@@ -19,15 +19,15 @@
  },
  "decision": "DESCRIPTIVE",
  "environment": {
-  "logical_cpus": 8,
-  "os": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 4,
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
   "process_count": 1,
-  "python": "3.13.5",
-  "sqlite": "3.49.1",
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/federation_world.py": "fc200040613ca742ddf1cae187da07c236089a15c1f495af390e3ddbe8a8de96"
+  "benchmarks/federation_world.py": "29e356aa0ff9d429d78f48f9362aeb2cd4ff56ad19d8148e200566db148d3807"
  },
  "model": {
   "id": null,
@@ -35,7 +35,7 @@
  },
  "prereg": null,
  "reason": "functional regression world; no superiority hypothesis",
- "repo_commit": "9260e482e05831db72afdada5820220448c15003",
+ "repo_commit": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
  "results": {
   "invariant_violations": 0
  },
@@ -50,7 +50,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "9260e482e05831db72afdada5820220448c15003",
+  "commit": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
   "dirty": false
  },
  "suite": "INT-02",
