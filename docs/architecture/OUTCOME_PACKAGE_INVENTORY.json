@@ -4,7 +4,7 @@
   "identical": 3,
   "incompatible": 0,
   "missing": 7,
-  "unique": 261
+  "unique": 262
  },
  "generated_by": "tools/outcome_package_inventory.py",
  "packages": {
@@ -67,7 +67,7 @@
     "semantic_advisory",
     "spool"
    ],
-   "public_names": 241,
+   "public_names": 242,
    "schema_ids": [
     "memory-fabric.agent-episode-trace.v1",
     "memory-fabric.agent-episode.v1",
@@ -887,6 +887,7 @@
    "classify",
    "classify_backend_error",
    "coverage_bound",
+   "decision_schema",
    "default_tools",
    "delegate",
    "describe",
