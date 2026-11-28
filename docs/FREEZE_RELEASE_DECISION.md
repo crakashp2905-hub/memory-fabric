@@ -14,7 +14,7 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | CORE | **HOLD** (engineering gates pass) | tenant, effect, correction, erasure, identity and migration suites pass; staging host and independent review missing |
 | VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo +0.035 on fresh data, below the strict 0.10 bar |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
-| MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team completes nothing on the test server |
+| MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
 | FEDERATION | **HOLD** | partition, clock-skew and physical multi-host measurements have not run |
 | WHOLE_PRODUCT | **NO_GO for 1.0** | depends on every component above and on external review |
 
@@ -86,9 +86,12 @@ that require a deployment.
   the lower-bound rule did not credit it.
 * Qwen2.5-3B (baseline prompt) was pre-registered and validated on fresh seeds 40-59: completion 0.595 vs
   0.22, 0 unsafe omissions; about twice the model time per task, less per completion.
-* The three-role team with real 3B calls completed 0/5 episodes: the observer omitted `arguments.tool`. The
-  loopback test server does not enforce JSON schemas, so the actor's constrained decoding was not in effect;
-  a schema-enforcing runtime is the next step. Every call was recorded; no scripted substitute ran.
+* The three-role team with real 3B calls still completes 0/5 episodes, now for a different reason. With
+  schema-constrained decoding working (per-tool typed argument schemas; the decoder's whitespace and
+  field-order limits set), every model step parses and is inference-backed. Each episode then exhausts the
+  30 s wall budget it shares with the scripted arms after the observer and two planner calls, at 7-20 s per
+  call on this CPU. The budget was not raised for the model arm after seeing this; faster inference
+  hardware is the next step. Every call was recorded; no scripted substitute ran.
 
 ## Automated security scan (DefectDojo, 2026-11-28)
 

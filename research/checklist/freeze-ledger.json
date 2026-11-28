@@ -688,7 +688,7 @@
     "qualification/agents/model_team.json"
    ],
    "model_result": "qualification/agents/model_team.json",
-   "note": "Real Qwen2.5-3B calls in all three roles; 0/5 completed (observer omitted arguments.tool); no scripted substitute.",
+   "note": "Real Qwen2.5-3B calls with schema-constrained decoding; every step parses (earlier runs: tool_not_named, then malformed arguments, then truncation, each fixed); 0/5 completed: each episode exhausts the shared 30 s wall budget after observer + 2 planner calls on CPU (7-20 s per call). Budget not raised for the model arm; no scripted substitute.",
    "status": "MODEL_VALIDATED",
    "tests": [
     "tests/test_outcome_model_actor.py"
