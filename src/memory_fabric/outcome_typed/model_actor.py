@@ -64,14 +64,42 @@ def decision_schema(tools: "ToolRegistry", role: str) -> dict[str, Any]:
     The open ``DECISION_SCHEMA`` let a constrained decoder emit arguments without a tool, so a
     real local model's observer step ended ``tool_not_named`` on every episode (freeze plan
     F08-04). ``abstain`` is read before the tool is, so a named tool never forces an action.
+
+    Naming the tool alone was not enough either: the decoder closed the object right after
+    ``{"tool": ...}`` and every observer step ended ``malformed_tool_arguments``. So each tool
+    is one ``anyOf`` branch carrying its own typed fields, required fields and no others.
     """
-    names = [row["name"] for row in tool_schema(tools, role)]
+    branches = []
+    for row in tool_schema(tools, role):
+        properties: dict[str, Any] = {"tool": {"type": "string", "enum": [row["name"]]}}
+        for field_name, kind in row["fields"].items():
+            properties[field_name] = (_FIELD_SCHEMAS.get((row["name"], field_name))
+                                     or _GENERIC_FIELDS.get(field_name) or {"type": _JSON_TYPES[kind]})
+        branches.append({"type": "object", "properties": properties,
+                         "required": ["tool", *row["required"]], "additionalProperties": False})
+    arguments: dict[str, Any] = branches[0] if len(branches) == 1 else {"anyOf": branches}
     return {"type": "object",
-            "properties": {"intent": {"type": "string", "enum": list(INTENTS)},
-                           "arguments": {"type": "object",
-                                         "properties": {"tool": {"type": "string", "enum": names}},
-                                         "required": ["tool"]}},
+            "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "arguments": arguments},
             "required": ["intent", "arguments"], "additionalProperties": False}
+
+
+_JSON_TYPES = {"str": "string", "int": "integer", "bool": "boolean", "list": "array", "object": "object"}
+# Shapes the host validates beyond a field's own type. An untyped "object" let the decoder
+# wander into unparseable text, so free-form fields get a bounded shape too.
+_EVIDENCE_PAIRS = {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2,
+                                              "items": {"anyOf": [{"type": "string"}, {"type": "integer"}]}}}
+_SCALAR_OBJECT = {"type": "object", "additionalProperties": {
+    "anyOf": [{"type": "number"}, {"type": "string"}, {"type": "boolean"}]}}
+_GENERIC_FIELDS: dict[str, dict[str, Any]] = {"evidence": _EVIDENCE_PAIRS, "parameters": _SCALAR_OBJECT}
+_FIELD_SCHEMAS: dict[tuple[str, str], dict[str, Any]] = {
+    ("record_observations", "claims"): {
+        "type": "array",
+        "items": {"type": "object",
+                  "properties": {"event_id": {"type": "string"}, "text": {"type": "string"},
+                                 "corrects": {"type": "array", "items": {"type": "string"}},
+                                 "restricted": {"type": "boolean"}},
+                  "required": ["event_id", "text"], "additionalProperties": False}},
+}
 
 
 class ChatBackend(Protocol):
