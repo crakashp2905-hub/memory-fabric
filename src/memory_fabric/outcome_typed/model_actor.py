@@ -32,7 +32,7 @@ from typing import Any, Callable, Mapping, Protocol, Sequence
 from .episode import ROLES, ActorBackendError, ToolRegistry, default_tools
 from .observations import _INTENTS, AgentObservation, AgentStep
 
-PROMPT_VERSION = "episode-actor-v1"
+PROMPT_VERSION = "episode-actor-v2"
 INTENTS = tuple(sorted(_INTENTS))
 
 SYSTEM_TEMPLATE = """You are the {role} in a three-role team (observer, planner, executor).
@@ -56,6 +56,22 @@ DECISION_SCHEMA: Mapping[str, Any] = {
     "required": ["intent", "arguments"],
     "additionalProperties": False,
 }
+
+
+def decision_schema(tools: "ToolRegistry", role: str) -> dict[str, Any]:
+    """The decision schema for one role: ``arguments.tool`` must name one of the role's tools.
+
+    The open ``DECISION_SCHEMA`` let a constrained decoder emit arguments without a tool, so a
+    real local model's observer step ended ``tool_not_named`` on every episode (freeze plan
+    F08-04). ``abstain`` is read before the tool is, so a named tool never forces an action.
+    """
+    names = [row["name"] for row in tool_schema(tools, role)]
+    return {"type": "object",
+            "properties": {"intent": {"type": "string", "enum": list(INTENTS)},
+                           "arguments": {"type": "object",
+                                         "properties": {"tool": {"type": "string", "enum": names}},
+                                         "required": ["tool"]}},
+            "required": ["intent", "arguments"], "additionalProperties": False}
 
 
 class ChatBackend(Protocol):
@@ -103,6 +119,7 @@ class ModelConfig:
         """One hash over the configuration, prompt template, output schema and tool schema."""
         return _sha256({"config": asdict(self), "prompt_version": PROMPT_VERSION,
                         "system_template": SYSTEM_TEMPLATE, "decision_schema": DECISION_SCHEMA,
+                        "role_schemas": {r: decision_schema(tools, r) for r in ROLES},
                         "tools": tool_schema(tools)})
 
 
@@ -194,7 +211,7 @@ class ModelActor:
             result = self.backend.chat(
                 self.config.model, messages, temperature=self.config.temperature,
                 num_predict=self.config.num_predict,
-                schema=DECISION_SCHEMA if self.config.constrained else None,
+                schema=decision_schema(self.tools, role) if self.config.constrained else None,
                 think=self.config.think, seed=self.config.seed, num_ctx=self.config.num_ctx)
         except ActorBackendError:
             raise
