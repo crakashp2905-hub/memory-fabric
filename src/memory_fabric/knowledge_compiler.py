@@ -254,7 +254,14 @@ def compile_docx(data: bytes, *, doc_id: str, version: str, uri: str = "") -> di
     if info.file_size > MAX_BYTES * 5:
         raise ValueError("document.xml expands past the size limit")
     w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    root = ET.fromstring(archive.read(info))
+    xml = archive.read(info)
+    # Same contract as document_formats: UTF-8 only, and no DTD or entity
+    # declarations, so an uploaded .docx cannot expand entities in the parser.
+    if b"\x00" in xml:
+        raise ValueError("document.xml must be UTF-8")
+    if b"<!DOCTYPE" in xml.upper() or b"<!ENTITY" in xml.upper():
+        raise ValueError("DOCX entity declarations are not supported")
+    root = ET.fromstring(xml)
     body = root.find(f"{w}body")
     sections: list[dict[str, Any]] = []
     stack: list[tuple[int, str]] = []

@@ -44,6 +44,7 @@ from .observability import report
 from .observability.auth import ENV_TOKEN
 from .outbox import MAX_ATTEMPTS
 from .protocol import PropagationState
+from .urls import require_http_url
 
 # --- terminal formatting ----------------------------------------------------
 
@@ -2857,6 +2858,11 @@ def _doctor_alert(fabric: MemoryFabric, args: argparse.Namespace,
                     else f"sound with {len(warnings)} warning(s)")
                  + ": " + ", ".join(f.name for f in failures + warnings)),
     }).encode()
+    try:
+        require_http_url(args.webhook, "--webhook")
+    except ValueError as exc:
+        print(f"doctor: alert to the webhook was not delivered: {exc}", file=sys.stderr)
+        return
     request = urllib.request.Request(args.webhook, data=body, method="POST",
                                      headers={"Content-Type": "application/json"})
     try:

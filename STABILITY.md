@@ -76,7 +76,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.txn`
 - `memory_fabric.vectors`
 
-## Beta (68)
+## Beta (69)
 
 - `memory_fabric.action_receipt`
 - `memory_fabric.actions`
@@ -144,6 +144,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.tour`
 - `memory_fabric.typedclaims`
 - `memory_fabric.upgrade_preview`
+- `memory_fabric.urls`
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 

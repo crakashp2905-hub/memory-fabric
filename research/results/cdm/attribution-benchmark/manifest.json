@@ -3,9 +3,9 @@
     "car_full_suffix": {
       "decision_flips": 8,
       "max_peak_memory_bytes": 7202,
-      "mean_cpu_nanoseconds": 4278178.3,
+      "mean_cpu_nanoseconds": 3775479.75,
       "mean_paired_utility_difference": -0.355,
-      "mean_wall_nanoseconds": 4285284.9,
+      "mean_wall_nanoseconds": 3767854.35,
       "n": 20,
       "normal_approx_95_interval": [
         -0.6392,
@@ -15,9 +15,9 @@
     "exact_shapley": {
       "decision_flips": 7,
       "max_peak_memory_bytes": 46753,
-      "mean_cpu_nanoseconds": 14522495.65,
+      "mean_cpu_nanoseconds": 13894812.45,
       "mean_paired_utility_difference": -0.32999999999999996,
-      "mean_wall_nanoseconds": 14556953.1,
+      "mean_wall_nanoseconds": 13886573.65,
       "n": 20,
       "normal_approx_95_interval": [
         -0.6158404560516048,
@@ -27,9 +27,9 @@
     "exact_subset_oracle": {
       "decision_flips": 8,
       "max_peak_memory_bytes": 7202,
-      "mean_cpu_nanoseconds": 3714994.95,
+      "mean_cpu_nanoseconds": 3250416.2,
       "mean_paired_utility_difference": -0.355,
-      "mean_wall_nanoseconds": 3713009.25,
+      "mean_wall_nanoseconds": 3243121.55,
       "n": 20,
       "normal_approx_95_interval": [
         -0.6392,
@@ -39,9 +39,9 @@
     "leave_one_out": {
       "decision_flips": 8,
       "max_peak_memory_bytes": 7202,
-      "mean_cpu_nanoseconds": 3684039.55,
+      "mean_cpu_nanoseconds": 3300954.65,
       "mean_paired_utility_difference": -0.355,
-      "mean_wall_nanoseconds": 3673557.05,
+      "mean_wall_nanoseconds": 3292130.15,
       "n": 20,
       "normal_approx_95_interval": [
         -0.6392,
@@ -51,9 +51,9 @@
     "random": {
       "decision_flips": 5,
       "max_peak_memory_bytes": 3530,
-      "mean_cpu_nanoseconds": 499864.8,
+      "mean_cpu_nanoseconds": 459041.65,
       "mean_paired_utility_difference": -0.205,
-      "mean_wall_nanoseconds": 491689.7,
+      "mean_wall_nanoseconds": 452344.65,
       "n": 20,
       "normal_approx_95_interval": [
         -0.3976050718029266,
@@ -63,9 +63,9 @@
     "recency": {
       "decision_flips": 4,
       "max_peak_memory_bytes": 3530,
-      "mean_cpu_nanoseconds": 457159.8,
+      "mean_cpu_nanoseconds": 417430.9,
       "mean_paired_utility_difference": -0.125,
-      "mean_wall_nanoseconds": 449840.65,
+      "mean_wall_nanoseconds": 411239.4,
       "n": 20,
       "normal_approx_95_interval": [
         -0.29732695362991945,
@@ -75,9 +75,9 @@
     "sampled_shapley": {
       "decision_flips": 8,
       "max_peak_memory_bytes": 281922,
-      "mean_cpu_nanoseconds": 652881068.2,
+      "mean_cpu_nanoseconds": 608715988.75,
       "mean_paired_utility_difference": -0.305,
-      "mean_wall_nanoseconds": 654963869.2,
+      "mean_wall_nanoseconds": 609058042.85,
       "n": 20,
       "normal_approx_95_interval": [
         -0.5543355338114739,
@@ -100,9 +100,9 @@
   "cost_quality_points": [
     {
       "arm": "car_full_suffix",
-      "cost_cpu_nanoseconds": 4278178.3,
+      "cost_cpu_nanoseconds": 3775479.75,
       "max_peak_memory_bytes": 7202,
-      "mean_wall_nanoseconds": 4285284.9,
+      "mean_wall_nanoseconds": 3767854.35,
       "quality_interval": [
         -0.6392,
         -0.07080000000000003
@@ -111,9 +111,9 @@
     },
     {
       "arm": "exact_shapley",
-      "cost_cpu_nanoseconds": 14522495.65,
+      "cost_cpu_nanoseconds": 13894812.45,
       "max_peak_memory_bytes": 46753,
-      "mean_wall_nanoseconds": 14556953.1,
+      "mean_wall_nanoseconds": 13886573.65,
       "quality_interval": [
         -0.6158404560516048,
         -0.044159543948395164
@@ -122,9 +122,9 @@
     },
     {
       "arm": "exact_subset_oracle",
-      "cost_cpu_nanoseconds": 3714994.95,
+      "cost_cpu_nanoseconds": 3250416.2,
       "max_peak_memory_bytes": 7202,
-      "mean_wall_nanoseconds": 3713009.25,
+      "mean_wall_nanoseconds": 3243121.55,
       "quality_interval": [
         -0.6392,
         -0.07080000000000003
@@ -133,9 +133,9 @@
     },
     {
       "arm": "leave_one_out",
-      "cost_cpu_nanoseconds": 3684039.55,
+      "cost_cpu_nanoseconds": 3300954.65,
       "max_peak_memory_bytes": 7202,
-      "mean_wall_nanoseconds": 3673557.05,
+      "mean_wall_nanoseconds": 3292130.15,
       "quality_interval": [
         -0.6392,
         -0.07080000000000003
@@ -144,9 +144,9 @@
     },
     {
       "arm": "random",
-      "cost_cpu_nanoseconds": 499864.8,
+      "cost_cpu_nanoseconds": 459041.65,
       "max_peak_memory_bytes": 3530,
-      "mean_wall_nanoseconds": 491689.7,
+      "mean_wall_nanoseconds": 452344.65,
       "quality_interval": [
         -0.3976050718029266,
         -0.012394928197073357
@@ -155,9 +155,9 @@
     },
     {
       "arm": "recency",
-      "cost_cpu_nanoseconds": 457159.8,
+      "cost_cpu_nanoseconds": 417430.9,
       "max_peak_memory_bytes": 3530,
-      "mean_wall_nanoseconds": 449840.65,
+      "mean_wall_nanoseconds": 411239.4,
       "quality_interval": [
         -0.29732695362991945,
         0.04732695362991948
@@ -166,9 +166,9 @@
     },
     {
       "arm": "sampled_shapley",
-      "cost_cpu_nanoseconds": 652881068.2,
+      "cost_cpu_nanoseconds": 608715988.75,
       "max_peak_memory_bytes": 281922,
-      "mean_wall_nanoseconds": 654963869.2,
+      "mean_wall_nanoseconds": 609058042.85,
       "quality_interval": [
         -0.5543355338114739,
         -0.05566446618852611
@@ -177,7 +177,7 @@
     }
   ],
   "cost_quality_protocol": "research/prereg/cdm-r8-cost-quality-pareto.md",
-  "csv_sha256": "3489c471ab5d17c033a6dedf561c784beb2f1290c1a213b7dff4a8e3f11bf2ea",
+  "csv_sha256": "a6fd70dff840042ac9cc071b541a639bf70973447b582c1217bfbbf50caa09f5",
   "generator_sha256": "0208986d88c29fe2581fbc26117c366ee6f8de9cc1a8d9d8aa919cf842017828",
   "known_limitations": [
     "synthetic worlds only",
@@ -188,9 +188,9 @@
   "pareto_frontier": [
     {
       "arm": "recency",
-      "cost_cpu_nanoseconds": 457159.8,
+      "cost_cpu_nanoseconds": 417430.9,
       "max_peak_memory_bytes": 3530,
-      "mean_wall_nanoseconds": 449840.65,
+      "mean_wall_nanoseconds": 411239.4,
       "quality_interval": [
         -0.29732695362991945,
         0.04732695362991948
@@ -200,7 +200,7 @@
   ],
   "preregistration": "research/prereg/cdm-r8-cost-quality-pareto.md",
   "preregistration_sha256": "bb601c75f4f174adfc7c491fbf0522d1cd92301965511659821b5271a2d22839",
-  "report_sha256": "e11eb46fb7ef5d8b894595a7911e2a13473a12f377d54c9b115d6f06c9031518",
+  "report_sha256": "28820d0260c34cb853b1b0b670e734850220995ba3a1c0031e5d599e6b88ce07",
   "schema": "cdm-attribution-benchmark-v1",
   "scope": "matched synthetic binary sensor worlds; proposal-score attribution; outcome utility evaluator-only",
   "seeds": [

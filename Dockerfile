@@ -41,6 +41,11 @@ USER fabric
 
 EXPOSE 8765
 
+# Liveness only: every route needs the token, so any HTTP answer (a 401
+# included) means the server is up; a refused or hung connection fails.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import http.client as h; c = h.HTTPConnection('127.0.0.1', 8765, timeout=4); c.request('HEAD', '/'); c.getresponse()"
+
 # `serve` binds loopback by default and refuses to serve unauthenticated on any
 # other address, which inside a container would mean nothing could reach it. So
 # the published surface is explicit: bind all interfaces, keep token auth on,
