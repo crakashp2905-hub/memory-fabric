@@ -55,6 +55,20 @@ def resolve_local(repo: str) -> str:
     return snaps[-1]
 
 
+def _alias_tokenization_utils(transformers: Any) -> None:
+    """transformers 5 removed ``transformers.tokenization_utils``; lm-format-enforcer 0.11
+    imports ``PreTrainedTokenizerBase`` from it (for a type name only). Alias the module."""
+    import sys
+    import types
+
+    try:
+        from transformers.tokenization_utils import PreTrainedTokenizerBase  # noqa: F401
+    except ImportError:  # the module may import (a lazy stub) while lacking the name
+        shim = types.ModuleType("transformers.tokenization_utils")
+        shim.PreTrainedTokenizerBase = transformers.PreTrainedTokenizerBase  # type: ignore[attr-defined]
+        sys.modules["transformers.tokenization_utils"] = shim
+
+
 class Model:
     def __init__(self, repo: str, threads: int, constrain: bool = False) -> None:
         import torch
@@ -71,7 +85,12 @@ class Model:
         self.torch = torch
         self.constrain = constrain
         if constrain:
-            import lmformatenforcer  # noqa: F401 - fail at start, not on the first request
+            # Fail at start, not on the first request: a per-request ImportError reaches the
+            # actor as "model unavailable" and the run records no inference at all.
+            _alias_tokenization_utils(transformers)
+            from lmformatenforcer.integrations.transformers import (  # noqa: F401
+                build_transformers_prefix_allowed_tokens_fn,
+            )
 
     def chat(self, messages: list[dict[str, Any]], options: dict[str, Any], schema: Any) -> dict[str, Any]:
         msgs = [dict(m) for m in messages]
