@@ -844,10 +844,16 @@
   },
   "F10-03": {
    "evidence": [
-    "benchmarks/federation_world.py"
+    "benchmarks/federation_world.py",
+    "benchmarks/federation_faults.py",
+    "qualification/federation-faults.json"
    ],
-   "note": "Partitions and delayed retractions in the federation world; clock skew and duplicate delivery are not separately measured.",
-   "status": "IMPLEMENTED"
+   "note": "Partition then rejoin under clock skew (-24 h..+24 h), triplicated deliveries, and 30% lost first attempts that arrive late and reordered through outbox retry: 50/50 runs converge within the 20-pass window (max 7), every replay leaves logs and acks unchanged. One process, in-process transport; physical multi-host stays F10-07.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_federation_faults.py"
+   ],
+   "verified_sha": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c"
   },
   "F10-04": {
    "evidence": [
