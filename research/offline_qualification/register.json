@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "52e8bb313baf54a0a5bd720d1f133d697c823ba2",
+    "commit": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
     "dirty": true
   },
   "summary": {
@@ -166,7 +166,7 @@
         "benchmarks/evidence_completeness.py": "72405347e6c454dcab58d05f6ef02b8da626eee776c4bf9d1551df3ae85f743d",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
         "docs/BENCHMARK_MANIFEST_ENVIRONMENT.md": "14f4f28bdc355d7e92d8584766f46133fabdfff173841a4c719a8c00e49ac7c5",
-        "research/results/BENCHMARK_SCOREBOARD.md": "0678062550a0185b6858303fd8ef3efeda941a962e9c339ce99ff722c65900f0",
+        "research/results/BENCHMARK_SCOREBOARD.md": "6d556513299cb50e083af04549e054e7418c91d9e81a348a17c177d3b06d1fbd",
         "research/results/e1-05-input-digests.json": "984e98089ae492280025ec52e46b877a13856256da5cea52a202e7ed5f3627ae",
         "research/results/e1-05-input-digests.xml": "1f5685ff159cc0de5616273af57cc14e262225ca662c2811d7295e8b40910dea"
       },
@@ -1508,8 +1508,8 @@
         "benchmarks/scoreboard.py": "cead8e03576f8b914ce827b6dfab904e6ce1c008b5662b5c23418672497595d6",
         "tests/test_status_at_head.py": "1c554645c6761492a35e6eecc23dcaf9114521759fdce757b8e62be31054b00a",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "475d1025cbc6871d692d7d6539f4b4f2062101b454c6730e9546df26903c5394",
-        "research/results/BENCHMARK_SCOREBOARD.md": "0678062550a0185b6858303fd8ef3efeda941a962e9c339ce99ff722c65900f0",
+        "research/results/MANIFEST.json": "07543ade836cea3c206345fe4ba8af8752db7e7ce68101fdd40f3963aabe342a",
+        "research/results/BENCHMARK_SCOREBOARD.md": "6d556513299cb50e083af04549e054e7418c91d9e81a348a17c177d3b06d1fbd",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
       "evidence_issues": {},

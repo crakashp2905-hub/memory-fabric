@@ -27,7 +27,7 @@
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/federation_world.py": "29e356aa0ff9d429d78f48f9362aeb2cd4ff56ad19d8148e200566db148d3807"
+  "benchmarks/federation_world.py": "a8e4cf44c9e39f4d99ad801654ef2fc232b948fc523a8573fc4cfefb311c16d9"
  },
  "model": {
   "id": null,
@@ -35,7 +35,7 @@
  },
  "prereg": null,
  "reason": "functional regression world; no superiority hypothesis",
- "repo_commit": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
+ "repo_commit": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
  "results": {
   "invariant_violations": 0
  },
@@ -50,7 +50,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
+  "commit": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
   "dirty": false
  },
  "suite": "INT-02",

@@ -1656,7 +1656,7 @@
   },
   {
    "file": "research/results/int02-federation-world.json",
-   "git_sha": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
+   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
    "missing": [
     "dataset_digest",
     "model_id",
