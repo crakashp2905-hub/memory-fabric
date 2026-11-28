@@ -241,3 +241,18 @@ class ModelTeamHarness(unittest.TestCase):
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
+
+
+def test_role_schema_requires_each_tools_own_arguments() -> None:
+    """A schema naming only the tool let a decoder stop at {"tool": ...} (malformed_tool_arguments)."""
+    from memory_fabric.outcome_typed.episode import default_tools
+    from memory_fabric.outcome_typed.model_actor import decision_schema
+
+    observer = decision_schema(default_tools(), "observer")["properties"]["arguments"]
+    assert observer["required"] == ["tool", "claims"] and observer["additionalProperties"] is False
+    assert observer["properties"]["claims"]["items"]["required"] == ["event_id", "text"]
+    planner = decision_schema(default_tools(), "planner")["properties"]["arguments"]["anyOf"]
+    by_tool = {b["properties"]["tool"]["enum"][0]: b for b in planner}
+    assert set(by_tool) == {"recall", "set_target"}
+    assert by_tool["set_target"]["required"] == ["tool", "evidence", "parameters", "target"]
+    assert by_tool["recall"]["properties"]["k"] == {"type": "integer"}
