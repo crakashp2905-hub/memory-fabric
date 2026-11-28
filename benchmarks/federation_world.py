@@ -35,12 +35,17 @@ def run_seed(seed: int, topology: str = "chain", *, clock_offsets_ms: Sequence[i
     if topology not in {"chain", "star"}:
         raise ValueError("topology must be chain or star")
     rng = random.Random(seed)
-    offsets = list(clock_offsets_ms) if clock_offsets_ms is not None else [None] * 5
+    offsets: list[int | None] = list(clock_offsets_ms) if clock_offsets_ms is not None else [None] * 5
+
+    def options(offset: int | None) -> dict[str, Any]:
+        if offset is None:
+            return {}
+        return {"clock": lambda: int(time.time() * 1000) + offset}
+
     stores = [MemoryFabric(":memory:", recognise_copies=False,
                            firewall=Firewall(rules=[rule_must_be_active,
                                rule_restricted_stays_private, rule_capabilities_must_be_granted]),
-                           **({} if offset is None else
-                              {"clock": (lambda o=offset: int(time.time() * 1000) + o)}))
+                           **options(offset))
               for offset in offsets]
     traces: list[dict[str, Any]] = []
     try:
