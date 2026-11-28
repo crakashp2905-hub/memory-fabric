@@ -8,15 +8,20 @@ from __future__ import annotations
 
 import json
 import random
+import time
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Sequence
 
 SEEDS = (1, 2, 3, 4, 5)
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run_seed(seed: int, topology: str = "chain") -> dict[str, Any]:
+def run_seed(seed: int, topology: str = "chain", *, clock_offsets_ms: Sequence[int] | None = None,
+             transport_wrap: Callable[[Any, dict[str, Any]], Any] | None = None,
+             max_passes: int = 10, on_pass: Callable[[], None] | None = None) -> dict[str, Any]:
+    """One seeded world. The keyword arguments are fault hooks (benchmarks.federation_faults);
+    their defaults reproduce the INT-02 run exactly."""
     from memory_fabric import MemoryFabric, LifecycleState
     from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
     from memory_fabric.dispatcher import Dispatcher
@@ -30,10 +35,13 @@ def run_seed(seed: int, topology: str = "chain") -> dict[str, Any]:
     if topology not in {"chain", "star"}:
         raise ValueError("topology must be chain or star")
     rng = random.Random(seed)
+    offsets = list(clock_offsets_ms) if clock_offsets_ms is not None else [None] * 5
     stores = [MemoryFabric(":memory:", recognise_copies=False,
                            firewall=Firewall(rules=[rule_must_be_active,
-                               rule_restricted_stays_private, rule_capabilities_must_be_granted]))
-              for _ in range(5)]
+                               rule_restricted_stays_private, rule_capabilities_must_be_granted]),
+                           **({} if offset is None else
+                              {"clock": (lambda o=offset: int(time.time() * 1000) + o)}))
+              for offset in offsets]
     traces: list[dict[str, Any]] = []
     try:
         gates = [ActionGate(store, ActionPolicy(
@@ -71,9 +79,14 @@ def run_seed(seed: int, topology: str = "chain") -> dict[str, Any]:
         stale_during_partition = sum(s.get(mid).lifecycle_state is LifecycleState.ACTIVE
                                      for s, mid in zip(stores[1:], copies[1:]))
         traces.append({"step": "partition", "stale_copies": stale_during_partition})
-        transport = InProcessTransport({s.store_id: s for s in stores})
+        by_id = {s.store_id: s for s in stores}
+        transport: Any = InProcessTransport(by_id)
+        if transport_wrap is not None:
+            transport = transport_wrap(transport, by_id)
         passes = 0
-        for _ in range(10):
+        for _ in range(max_passes):
+            if on_pass is not None:
+                on_pass()
             order = list(range(5))
             rng.shuffle(order)
             attempted = sum(Dispatcher(stores[i], transport).drain().attempted for i in order)
