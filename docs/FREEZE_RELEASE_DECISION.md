@@ -12,7 +12,7 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | Component | Verdict | Why |
 |---|---|---|
 | CORE | **HOLD** (engineering gates pass) | tenant, effect, correction, erasure, identity and migration suites pass; staging host and independent review missing |
-| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo below the strict 0.10 bar in both registered readers: v1 +0.035, v2 +0.055 (v2 beats the parser by +0.225, 0 unsafe) |
+| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo below the strict 0.10 bar in all three registered readers: v1 +0.035, v2 +0.055, v3 +0.075 (v2/v3 beat the parser by +0.22/+0.24, 0 unsafe) |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
 | MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
 | FEDERATION | **HOLD** | partitions, clock skew, duplicate and reordered deliveries converge in-process (50/50, [federation-faults.json](../qualification/federation-faults.json)); the physical multi-host measurement (F10-07) has not run |
@@ -75,6 +75,14 @@ contested-evidence cases ([qualification/reproductions.json](../qualification/re
   the placebo with the real reader, the oracle reaches only +0.17: a random note is often a doubt note,
   which is right on both-hot tasks. The 0.10 bar was about 60% of the real headroom; recorded here, not
   used to change the bar.
+* Reader v3 ([registration](../research/prereg/vega-reader-v3-ladder.json), sealed before its data): the
+  v2 arms with the margin thresholds refitted (same algorithm) on every design note, 0 errors in-sample.
+  Judged on holdout wordings no fit had seen, because the pilot split reuses four wordings for every seed.
+  S1 ([vega-v3-S1.json](../qualification/vega-v3-S1.json)): over the parser +0.24 (lower bound +0.11) PASS;
+  unsafe 0/600 PASS; over the shuffled placebo +0.075 (lower bound +0.035) **FAIL** against 0.10 (ceiling
+  +0.175). Doubt notes are read correctly; cleared notes in unseen wordings are not (12/32 against 32/32
+  for the oracle). The thresholds do not transfer: the reader's cleared margin is not separated from
+  neutral notes. A better reader, not a better threshold, is what is missing.
 
 ## CDM
 
