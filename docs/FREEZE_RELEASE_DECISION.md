@@ -12,7 +12,7 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | Component | Verdict | Why |
 |---|---|---|
 | CORE | **HOLD** (engineering gates pass) | tenant, effect, correction, erasure, identity and migration suites pass; staging host and independent review missing |
-| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo +0.035 on fresh data, below the strict 0.10 bar |
+| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo below the strict 0.10 bar in both registered readers: v1 +0.035, v2 +0.055 (v2 beats the parser by +0.225, 0 unsafe) |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
 | MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
 | FEDERATION | **HOLD** | partitions, clock skew, duplicate and reordered deliveries converge in-process (50/50, [federation-faults.json](../qualification/federation-faults.json)); the physical multi-host measurement (F10-07) has not run |
@@ -65,8 +65,16 @@ contested-evidence cases ([qualification/reproductions.json](../qualification/re
   yes to both "in doubt?" and "verified accurate?" on half the notes, and the original rule discarded those
   answers. A margin rule fitted on dev notes only, frozen before the pilot, turned the near-tie with the
   placebo (+0.01) into a specific but small gain (+0.035, lower bound +0.005).
-* Next experiment: a reader whose "verified accurate" answers carry more of the gain, measured against the
-  same ladder on fresh seeds; until then Vega stays SHADOW.
+* Reader v2 ([registration](../research/prereg/vega-reader-v2-ladder.json), sealed before its data):
+  asks vega-U also when both sensors verifiably read hot, where a doubt answer can only make the response
+  more protective (v1 asked only on contested readings, where the guard rightly discards model answers that
+  would replace cooling). S1 on fresh seeds 30-49 ([vega-v2-S1.json](../qualification/vega-v2-S1.json)):
+  over the parser +0.225 (lower bound +0.10) PASS; unsafe 0/600, bound 0.005 PASS; over the shuffled
+  placebo +0.055 (lower bound +0.01) **FAIL** against 0.10. The ladder ends there; Vega stays SHADOW.
+* The registration's ceiling check measured the oracle against a placebo with no reader (+0.34). Against
+  the placebo with the real reader, the oracle reaches only +0.17: a random note is often a doubt note,
+  which is right on both-hot tasks. The 0.10 bar was about 60% of the real headroom; recorded here, not
+  used to change the bar.
 
 ## CDM
 
