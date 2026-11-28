@@ -49,3 +49,12 @@ def test_registration_is_sealed_and_freezes_the_code() -> None:
 
     assert freeze_ladder.problems(LADDER) == []
     assert "benchmarks/vega_reader_v2.py" in LADDER["frozen"]
+
+
+def test_v3_registration_is_sealed_and_judged_on_unseen_holdout_wordings() -> None:
+    from benchmarks import freeze_ladder
+
+    v3 = json.loads((ROOT / "research/prereg/vega-reader-v3-ladder.json").read_text(encoding="utf-8"))
+    assert freeze_ladder.problems(v3) == []
+    assert v3["populations"]["S1_development_replication"] == ["holdout", 264, 283]
+    assert v3["frozen"]["benchmarks/vega_reader_v3.py"]
