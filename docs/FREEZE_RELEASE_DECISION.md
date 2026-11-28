@@ -15,7 +15,7 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo +0.035 on fresh data, below the strict 0.10 bar |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
 | MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
-| FEDERATION | **HOLD** | partition, clock-skew and physical multi-host measurements have not run |
+| FEDERATION | **HOLD** | partitions, clock skew, duplicate and reordered deliveries converge in-process (50/50, [federation-faults.json](../qualification/federation-faults.json)); the physical multi-host measurement (F10-07) has not run |
 | WHOLE_PRODUCT | **NO_GO for 1.0** | depends on every component above and on external review |
 
 ## Thresholds: strict first, gentler only on fresh data
