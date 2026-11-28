@@ -57,6 +57,8 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, Sequence
 
+from ..urls import require_http_url
+
 DEFAULT_HOST = "http://127.0.0.1:8009"
 DEFAULT_MODEL = "kev-latest"
 
@@ -177,7 +179,7 @@ class SystemOneClient:
     def __init__(self, host: str = DEFAULT_HOST, timeout: float = 600.0,
                  model: str = DEFAULT_MODEL, api_key: str | None = None,
                  retries: int = 2) -> None:
-        self.host = host.rstrip("/")
+        self.host = require_http_url(host, "System One host").rstrip("/")
         # Generous, because a cold CPU load of these weights is minutes and a
         # timeout loses the run rather than one call.
         self.timeout = timeout

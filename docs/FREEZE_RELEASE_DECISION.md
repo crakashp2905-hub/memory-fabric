@@ -90,6 +90,18 @@ that require a deployment.
   loopback test server does not enforce JSON schemas, so the actor's constrained decoding was not in effect;
   a schema-enforcing runtime is the next step. Every call was recorded; no scripted substitute ran.
 
+## Automated security scan (DefectDojo, 2026-11-28)
+
+Bandit, Semgrep, pip-audit, Gitleaks and Trivy reports were imported into an open-source DefectDojo
+instance (762 findings before fixes) and every finding was triaged by `tools/security_scan_triage.py`
+([security-scan-triage.json](../qualification/security-scan-triage.json); gate PASS, 0 unreviewed).
+Five were real and are fixed with tests (internal register D1-D5): outbound clients and the doctor
+webhook followed `file://` URLs; a quadratic identifier regex (6.4 s on 40 kB, now ~5 ms, output
+unchanged); the knowledge compiler parsed DOCX DTDs; the `documents` extra allowed pypdf versions with
+25 advisories (the lockfile already pinned a fixed one); the image had no HEALTHCHECK. The rest are false
+positives (593, e.g. file digests and detector fixtures read as secrets) or reviewed-by-design (115).
+This is a scanner triage, not the independent review: F09-08 stays BLOCKED.
+
 ## Blocked outside this repository
 
 Independent security review (F09-08, F14-01), supervised pilot and operator utility (F14-02, F14-04),

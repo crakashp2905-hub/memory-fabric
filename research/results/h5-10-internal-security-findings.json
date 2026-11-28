@@ -7,7 +7,7 @@
     "O7"
   ],
   "external_review_complete": false,
-  "findings_count": 15,
+  "findings_count": 20,
   "limitations": [
     "An independent external security review remains required; it cannot be completed by this local gate.",
     "Only findings present in the register are evaluated; absence is not proof of absence."

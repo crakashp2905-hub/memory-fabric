@@ -32,8 +32,13 @@ from .packets import PacketBundle, SemanticEvidencePacket
 
 SUPPORT_LABELS = ("supported", "contradicted", "unknown", "incomparable")
 RELEVANCE_LABELS = ("relevant", "partial", "irrelevant")
-_IDENT = re.compile(r"\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b"
-                    r"|\b[A-Z]{1,4}-?\d+[A-Za-z]?\b")
+# An identifier is a hyphenated alphanumeric token with a digit and a letter somewhere
+# from its start to the end of its [A-Za-z0-9-] run, or a short code like "TB2" / "P-7a".
+# The digit-and-letter condition was two lookaheads that rescanned the run from every word
+# boundary, so a 40 kB "a-a-a-..." took 6 s (semgrep regex_dos). It is now checked once per
+# run: once the run's remainder lacks a digit or a letter, neither branch can match there.
+_TOKEN = re.compile(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b|\b[A-Z]{1,4}-?\d+[A-Za-z]?\b")
+_RUN = re.compile(r"[A-Za-z0-9-]+")
 _QTY = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*(%|[A-Za-z]{1,4}\b)?")
 _NEGATION = re.compile(r"\b(not|no|never|without|isn't|wasn't|doesn't|didn't|cannot|can't)\b", re.I)
 _WORD = re.compile(r"[a-z0-9]+")
@@ -56,7 +61,18 @@ def relevance_question(query: str) -> Question:
 
 
 def identifiers(text: str) -> set[str]:
-    return {m.group(0).lower() for m in _IDENT.finditer(text)}
+    found: set[str] = set()
+    for run in _RUN.finditer(text):
+        chars = run.group(0)
+        last_digit = max((i for i, c in enumerate(chars) if c.isdigit()), default=-1)
+        last_letter = max((i for i, c in enumerate(chars) if c.isalpha()), default=-1)
+        cutoff = run.start() + min(last_digit, last_letter)
+        # endpos one past the run, so the closing word boundary sees the next character.
+        for m in _TOKEN.finditer(text, run.start(), min(len(text), run.end() + 1)):
+            if m.start() > cutoff:
+                break
+            found.add(m.group(0).lower())
+    return found
 
 
 def quantities(text: str) -> set[tuple[float, str]]:

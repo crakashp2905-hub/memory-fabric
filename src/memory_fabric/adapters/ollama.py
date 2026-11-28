@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
 from ..model import MemoryType
+from ..urls import require_http_url
 from .context import build_context
 
 DEFAULT_HOST = "http://127.0.0.1:11434"
@@ -100,7 +101,7 @@ class OllamaClient:
         keep_alive: str = KEEP_ALIVE,
         retries: int = 2,
     ) -> None:
-        self.host = host.rstrip("/")
+        self.host = require_http_url(host, "Ollama host").rstrip("/")
         # Generous by default: a cold load of a 7B model on a busy machine can
         # take minutes, and the first call to each model pays it. A timeout here
         # loses the whole run, which is a much worse failure than waiting.
