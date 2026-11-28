@@ -88,6 +88,13 @@ class Model:
             # Fail at start, not on the first request: a per-request ImportError reaches the
             # actor as "model unavailable" and the run records no inference at all.
             _alias_tokenization_utils(transformers)
+            # lm-format-enforcer's nested parsers build their own config from these variables,
+            # ignoring the one passed in: the default 12 whitespace characters let a 3B planner
+            # spend its whole 384-token budget on blank lines, and field order was free, so the
+            # tool name (which selects the argument branch) could come last.
+            os.environ.setdefault("LMFE_MAX_CONSECUTIVE_WHITESPACES", "1")
+            os.environ.setdefault("LMFE_STRICT_JSON_FIELD_ORDER", "true")
+            os.environ.setdefault("LMFE_MAX_JSON_ARRAY_LENGTH", "16")
             from lmformatenforcer.integrations.transformers import (  # noqa: F401
                 build_transformers_prefix_allowed_tokens_fn,
             )
@@ -105,10 +112,12 @@ class Model:
             gen["temperature"] = temperature
             self.torch.manual_seed(int(options.get("seed", 0)))
         if schema and self.constrain and isinstance(schema, dict):
-            from lmformatenforcer import JsonSchemaParser
+            from lmformatenforcer import CharacterLevelParserConfig, JsonSchemaParser
             from lmformatenforcer.integrations.transformers import build_transformers_prefix_allowed_tokens_fn
+            config = CharacterLevelParserConfig(max_consecutive_whitespaces=1, max_json_array_length=16,
+                                                force_json_field_order=True)  # see Model.__init__
             gen["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
-                self.tokenizer, JsonSchemaParser(schema))
+                self.tokenizer, JsonSchemaParser(schema, config))
         with self.lock, self.torch.no_grad():
             out = self.model.generate(input_ids=ids, attention_mask=encoded["attention_mask"], **gen,
                                       pad_token_id=self.tokenizer.eos_token_id)
