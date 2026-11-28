@@ -2692,10 +2692,10 @@
   {
    "experiment_id": "int02-federation-world",
    "file": "research/results/int02-federation-world.json",
-   "file_sha256": "7552c1ffb25e6126556cb35e7c284fd799c2bf2e9f83751261b38e2d63344f06",
+   "file_sha256": "9789200ea3dc080a81e2b2dabb213d36e73bcca7a42683c047a9acd662042cbf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c",
+   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
