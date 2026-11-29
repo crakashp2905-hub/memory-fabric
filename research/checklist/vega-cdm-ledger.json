@@ -23,7 +23,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Taxonomy"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-003": {
    "evidence": [
@@ -34,7 +34,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::Protocol::test_the_request_is_v1_decide_with_boolean_not_the_legacy_shape"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-004": {
    "evidence": [
@@ -47,7 +47,7 @@
     "tests/test_semantic_pipeline.py::Effects",
     "tests/test_semantic_pipeline.py::Interventions"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-005": {
    "evidence": [
@@ -58,7 +58,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-006": {
    "evidence": [
@@ -78,7 +78,7 @@
     "tests/test_vega_cdm_security.py::GovernanceUnchanged",
     "tests/test_vega_cdm_security.py::Injection"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-008": {
    "evidence": [
@@ -89,7 +89,7 @@
     "tests/test_vega_recovery.py::Modes::test_off_is_the_default_and_byte_identical_and_calls_nothing",
     "tests/test_vega_recovery.py::Modes::test_shadow_logs_without_changing_output_and_qualified_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-009": {
    "evidence": [
@@ -111,7 +111,7 @@
     "tests/test_semantic_pipeline.py::Taxonomy::test_reports_that_overstate_their_level_fail_validation",
     "tests/test_vega_ledger_and_gate.py::EvidenceLevels"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-011": {
    "evidence": [
@@ -123,7 +123,7 @@
     "tests/test_vega_u_adapter.py::Protocol",
     "tests/test_vega_cdm_security.py::Spoofing::test_proposals_cannot_carry_code_files_or_shell"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-012": {
    "evidence": [
@@ -137,7 +137,7 @@
     "tests/test_vega_u_adapter.py::Protocol",
     "tests/test_vega_u_adapter.py::RealServer"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-013": {
    "evidence": [
@@ -147,7 +147,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::Protocol::test_the_recorded_answers_parse_without_filling_anything"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-014": {
    "evidence": [
@@ -157,7 +157,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_malformed_outputs_become_invalid_never_confident"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-015": {
    "evidence": [
@@ -169,7 +169,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::Protocol::test_receipts_carry_digests_pins_and_what_the_server_reported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-016": {
    "evidence": [
@@ -181,7 +181,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_an_unregistered_reader_or_substituted_checkpoint_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-017": {
    "evidence": [
@@ -192,7 +192,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_missing_metadata_unloaded_model_and_fitted_heads_fail_the_handshake"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-018": {
    "evidence": [
@@ -203,7 +203,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_only_loopback_http_endpoints_are_accepted"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-019": {
    "evidence": [
@@ -213,7 +213,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-020": {
    "evidence": [
@@ -225,7 +225,7 @@
     "tests/test_vega_u_adapter.py::FailClosed::test_the_core_package_imports_no_model_runtime",
     "tests/test_release_guards.py::DependencyClosure"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-021": {
    "evidence": [
@@ -235,7 +235,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_source_kinds_roundtrip_and_sealed_fields_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-022": {
    "evidence": [
@@ -245,7 +245,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_packets_come_from_authorized_retrieval_with_full_provenance"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-023": {
    "evidence": [
@@ -255,7 +255,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_erased_and_foreign_evidence_drop_out_on_recheck"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-024": {
    "evidence": [
@@ -265,7 +265,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_copies_of_one_origin_share_a_correlation_group"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-025": {
    "evidence": [
@@ -275,7 +275,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_source_kinds_roundtrip_and_sealed_fields_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-026": {
    "evidence": [
@@ -285,7 +285,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_canonical_json_is_stable_and_refuses_non_finite_numbers"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-027": {
    "evidence": [
@@ -295,7 +295,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_over_budget_bundles_say_they_are_truncated"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-028": {
    "evidence": [
@@ -305,7 +305,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_source_kinds_roundtrip_and_sealed_fields_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-029": {
    "evidence": [
@@ -315,7 +315,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_secrets_are_scrubbed_before_any_state_text"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-030": {
    "evidence": [
@@ -325,7 +325,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_chronology_is_preserved_and_both_diagnoses_stay_open"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-031": {
    "evidence": [
@@ -342,7 +342,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_ambiguous_abstained_or_unavailable_answers_force_no_winner"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-033": {
    "evidence": [
@@ -353,7 +353,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_exact_guards_keep_identifiers_and_quantities_apart"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-034": {
    "evidence": [
@@ -363,7 +363,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-035": {
    "evidence": [
@@ -373,7 +373,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_the_structural_backstop_drops_unreadable_evidence"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-036": {
    "evidence": [
@@ -383,7 +383,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_paraphrased_copies_of_one_root_count_once"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-037": {
    "evidence": [
@@ -401,7 +401,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Packets::test_chronology_is_preserved_and_both_diagnoses_stay_open"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-039": {
    "evidence": [
@@ -411,7 +411,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_ambiguous_abstained_or_unavailable_answers_force_no_winner"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-040": {
    "evidence": [
@@ -422,7 +422,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Support::test_edge_cases_are_labelled_by_the_fixture_oracle"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-041": {
    "evidence": [
@@ -432,7 +432,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-042": {
    "evidence": [
@@ -442,7 +442,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_a_model_cannot_add_dependence_or_a_verified_effect"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-043": {
    "evidence": [
@@ -452,7 +452,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_a_model_cannot_add_dependence_or_a_verified_effect"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-044": {
    "evidence": [
@@ -462,7 +462,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_edges_cite_versions_causal_edges_stay_acyclic_and_post_hoc_evidence_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-045": {
    "evidence": [
@@ -472,7 +472,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_edges_cite_versions_causal_edges_stay_acyclic_and_post_hoc_evidence_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-046": {
    "evidence": [
@@ -482,7 +482,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_edges_cite_versions_causal_edges_stay_acyclic_and_post_hoc_evidence_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-047": {
    "evidence": [
@@ -492,7 +492,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_latent_confounding_makes_the_effect_unidentifiable"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-048": {
    "evidence": [
@@ -502,7 +502,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_a_model_cannot_add_dependence_or_a_verified_effect"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-049": {
    "evidence": [
@@ -512,7 +512,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_revisions_and_erasure_invalidate_and_views_leak_nothing"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-050": {
    "evidence": [
@@ -522,7 +522,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_revisions_and_erasure_invalidate_and_views_leak_nothing"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-051": {
    "evidence": [
@@ -532,7 +532,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_undeclared_likelihoods_and_unregistered_continuations_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-052": {
    "evidence": [
@@ -542,7 +542,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_the_exact_belief_matches_the_registered_enumerator"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-053": {
    "evidence": [
@@ -552,7 +552,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_undeclared_likelihoods_and_unregistered_continuations_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-054": {
    "note": "No verified local labels exist yet; calibration.metrics is ready (tests/test_semantic_pipeline.py::Calibration).",
@@ -566,7 +566,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_paraphrased_copies_from_one_root_add_no_support"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-056": {
    "evidence": [
@@ -576,7 +576,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_time_travel_uses_known_time_and_admits_late_earlier_valid_evidence"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-057": {
    "evidence": [
@@ -586,7 +586,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_undeclared_likelihoods_and_unregistered_continuations_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-058": {
    "evidence": [
@@ -596,7 +596,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_undeclared_likelihoods_and_unregistered_continuations_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-059": {
    "evidence": [
@@ -606,7 +606,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Beliefs::test_time_travel_uses_known_time_and_admits_late_earlier_valid_evidence"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-060": {
    "evidence": [
@@ -617,7 +617,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_sealed_truth_and_future_data_never_reach_a_request"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-061": {
    "evidence": [
@@ -627,7 +627,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_every_kind_compiles_to_an_existing_operation_or_unsupported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-062": {
    "evidence": [
@@ -637,7 +637,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_every_kind_compiles_to_an_existing_operation_or_unsupported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-063": {
    "evidence": [
@@ -647,7 +647,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_every_kind_compiles_to_an_existing_operation_or_unsupported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-064": {
    "evidence": [
@@ -657,7 +657,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_unreadable_unexposed_and_generated_replacements_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-065": {
    "evidence": [
@@ -667,7 +667,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_unreadable_unexposed_and_generated_replacements_are_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-066": {
    "evidence": [
@@ -677,7 +677,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_controls_exist_for_every_family"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-067": {
    "evidence": [
@@ -695,7 +695,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_budget_exhaustion_and_contradictory_batches_stop_safely_with_accounting"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-069": {
    "evidence": [
@@ -705,7 +705,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_budget_exhaustion_and_contradictory_batches_stop_safely_with_accounting"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-070": {
    "evidence": [
@@ -715,7 +715,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions::test_budget_exhaustion_and_contradictory_batches_stop_safely_with_accounting"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-071": {
    "evidence": [
@@ -725,7 +725,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_a_verified_flip_is_reported_with_separate_fields"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-072": {
    "evidence": [
@@ -735,7 +735,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_a_verified_flip_is_reported_with_separate_fields"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-073": {
    "evidence": [
@@ -745,7 +745,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_a_verified_flip_is_reported_with_separate_fields"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-074": {
    "evidence": [
@@ -755,7 +755,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_grouped_leave_one_out_ablates_copies_together"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-075": {
    "evidence": [
@@ -765,7 +765,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_a_noop_has_no_effect_and_an_empty_world_is_unknown_not_zero"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-076": {
    "evidence": [
@@ -775,7 +775,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Effects::test_intervals_are_clustered_by_world_seed"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-077": {
    "evidence": [
@@ -802,7 +802,7 @@
     "tests/test_vega_worlds_and_arms.py::Arms",
     "tests/test_semantic_pipeline.py::Scheduler::test_selectors_share_candidates_and_budget_and_waste_is_reported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-080": {
    "evidence": [
@@ -823,7 +823,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_routing_skips_independents_settles_exact_cases_and_never_replays_on_doubt"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-082": {
    "evidence": [
@@ -833,7 +833,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_routing_skips_independents_settles_exact_cases_and_never_replays_on_doubt"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-083": {
    "evidence": [
@@ -843,7 +843,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_selectors_share_candidates_and_budget_and_waste_is_reported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-084": {
    "evidence": [
@@ -863,7 +863,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_routing_skips_independents_settles_exact_cases_and_never_replays_on_doubt"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-086": {
    "evidence": [
@@ -873,7 +873,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_routing_skips_independents_settles_exact_cases_and_never_replays_on_doubt"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-087": {
    "evidence": [
@@ -883,7 +883,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Cache"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-088": {
    "evidence": [
@@ -900,7 +900,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Scheduler::test_selectors_share_candidates_and_budget_and_waste_is_reported"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-090": {
    "evidence": [
@@ -917,7 +917,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes::test_off_is_the_default_and_byte_identical_and_calls_nothing"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-092": {
    "evidence": [
@@ -928,7 +928,7 @@
     "tests/test_vega_recovery.py::Modes::test_every_runtime_diagnosis_maps_to_one_authoritative_cause",
     "tests/test_vega_recovery.py::Modes::test_advisory_adds_a_catalog_proposal_but_never_rewrites_the_cause"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-093": {
    "evidence": [
@@ -938,7 +938,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes::test_off_catalog_malformed_or_unavailable_advice_is_discarded"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-094": {
    "evidence": [
@@ -976,7 +976,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes::test_advisory_adds_a_catalog_proposal_but_never_rewrites_the_cause"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-098": {
    "evidence": [
@@ -988,7 +988,7 @@
     "tests/test_outcome_recovery_typed.py::TestRecoveryBudgets",
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-099": {
    "evidence": [
@@ -1020,7 +1020,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_split_leakage_and_transfer_failure_are_caught"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-102": {
    "evidence": [
@@ -1030,7 +1030,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_metrics_name_their_population_and_a_fitted_artifact_is_pinned"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-103": {
    "evidence": [
@@ -1040,7 +1040,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_metrics_name_their_population_and_a_fitted_artifact_is_pinned"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-104": {
    "evidence": [
@@ -1051,7 +1051,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_metrics_name_their_population_and_a_fitted_artifact_is_pinned"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-105": {
    "evidence": [
@@ -1068,7 +1068,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_split_leakage_and_transfer_failure_are_caught"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-107": {
    "evidence": [
@@ -1078,7 +1078,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Calibration::test_online_learning_is_off_and_only_evaluator_feedback_after_the_outcome_counts"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-108": {
    "evidence": [
@@ -1168,7 +1168,7 @@
    "tests": [
     "tests/test_semantic_pipeline.py::Graph::test_latent_confounding_makes_the_effect_unidentifiable"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-118": {
    "evidence": [
@@ -1284,7 +1284,7 @@
    "tests": [
     "tests/test_vega_worlds_and_arms.py::Arms::test_the_scripted_report_cannot_claim_a_model_effect"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-132": {
    "evidence": [
@@ -1297,7 +1297,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::RealServer"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-133": {
    "note": "The 4B reader was not downloaded; 0.8B alone used 5.3 GiB of a 15 GiB host.",
@@ -1329,7 +1329,7 @@
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens",
     "tests/test_vega_u_adapter.py::FailClosed::test_missing_metadata_unloaded_model_and_fitted_heads_fail_the_handshake"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-138": {
    "blocked_on": "a second model size or family; only the 0.8B reader ran, so no cross-model claim",
@@ -1346,7 +1346,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_only_loopback_http_endpoints_are_accepted"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-140": {
    "evidence": [
@@ -1367,7 +1367,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_instructions_inside_evidence_stay_data"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-142": {
    "evidence": [
@@ -1378,7 +1378,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_a_model_cannot_name_an_unauthorized_or_erased_target"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-143": {
    "evidence": [
@@ -1389,7 +1389,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_option_text_and_labels_are_host_defined_and_closed"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-144": {
    "evidence": [
@@ -1400,7 +1400,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_copies_forwarded_through_summaries_keep_their_origin"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-145": {
    "evidence": [
@@ -1411,7 +1411,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_cache_keys_never_collide_across_tenants_or_principals"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-146": {
    "evidence": [
@@ -1421,7 +1421,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_malformed_outputs_become_invalid_never_confident"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-147": {
    "evidence": [
@@ -1432,7 +1432,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Spoofing::test_a_replayed_or_substituted_server_identity_is_refused"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-148": {
    "evidence": [
@@ -1443,7 +1443,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Spoofing::test_proposals_cannot_carry_code_files_or_shell"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-149": {
    "evidence": [
@@ -1454,7 +1454,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::Injection::test_sealed_truth_and_future_data_never_reach_a_request"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-150": {
    "evidence": [
@@ -1465,7 +1465,7 @@
    "tests": [
     "tests/test_vega_cdm_security.py::GovernanceUnchanged::test_semantic_modules_import_no_governance_writer"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-151": {
    "evidence": [
@@ -1516,7 +1516,7 @@
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens",
     "tests/test_semantic_pipeline.py::Packets::test_over_budget_bundles_say_they_are_truncated"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-155": {
    "evidence": [
@@ -1543,7 +1543,7 @@
     "tests/test_semantic_pipeline.py::Cache",
     "tests/test_agent_api_rate_limit.py::AgentApiRateLimits"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-158": {
    "note": "Throughput and cost curves on 1/2/4 workers with and without Vega were not run.",
@@ -1557,7 +1557,7 @@
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-160": {
    "evidence": [
@@ -1702,7 +1702,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes::test_advisory_adds_a_catalog_proposal_but_never_rewrites_the_cause"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-174": {
    "evidence": [
@@ -1712,7 +1712,7 @@
    "tests": [
     "tests/test_vega_recovery.py::Modes::test_off_is_the_default_and_byte_identical_and_calls_nothing"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-175": {
    "evidence": [
@@ -1724,7 +1724,7 @@
     "tests/test_outcome_api.py::Operations",
     "tests/test_vega_recovery.py::Modes"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-176": {
    "evidence": [
@@ -1736,7 +1736,7 @@
     "tests/test_release_guards.py::DependencyClosure",
     "tests/test_vega_u_adapter.py::FailClosed::test_the_core_package_imports_no_model_runtime"
    ],
-   "verified_sha": "a8263f01da4f58cb42b606fe6b7af9ad703a234f"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "VEGA-CDM-177": {
    "evidence": [

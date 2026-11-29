@@ -162,7 +162,7 @@
     "tests/test_vega_next_security.py::Governance",
     "tests/test_cdm_verifier.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F02-07": {
    "evidence": [
@@ -172,7 +172,7 @@
    "tests": [
     "tests/test_omission_safety.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F02-08": {
    "evidence": [
@@ -220,7 +220,7 @@
    "tests": [
     "tests/test_semantic_quantities.py::AnnotatedFixtures"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F03-04": {
    "evidence": [
@@ -243,7 +243,7 @@
     "tests/test_causal_graph_constraints.py::Provenance::test_twenty_paraphrases_from_one_origin_are_one_edge",
     "tests/test_authority.py::TheBoundarySurvivesEveryTransformation"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F03-06": {
    "evidence": [
@@ -304,7 +304,7 @@
     "tests/test_omission_safety.py::ModelCannotLowerHazard",
     "tests/test_semantic_verification.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-03": {
    "evidence": [
@@ -341,7 +341,7 @@
     "tests/test_vega_u_adapter.py::FailClosed",
     "tests/test_vega_next_security.py::Isolation::test_an_inference_server_that_crashes_mid_answer_fails_closed"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-06": {
    "evidence": [
@@ -352,7 +352,7 @@
     "tests/test_vega_next_security.py::Governance::test_the_advisor_sees_only_current_authorized_evidence",
     "tests/test_vega_cdm_security.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-07": {
    "evidence": [
@@ -472,7 +472,7 @@
    "tests": [
     "tests/test_vega_recovery.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-01": {
    "evidence": [
@@ -495,7 +495,7 @@
     "tests/test_cdm_replay.py",
     "tests/test_cdm_capture.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-03": {
    "evidence": [
@@ -506,7 +506,7 @@
     "tests/test_history_query.py",
     "tests/test_cdm_privacy.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-04": {
    "evidence": [
@@ -518,7 +518,7 @@
     "tests/test_cdm_verifier.py",
     "tests/test_certificates.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-05": {
    "evidence": [
@@ -529,7 +529,7 @@
     "tests/test_vega_next_security.py::Isolation",
     "tests/test_cdm_timeout_teardown.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-06": {
    "evidence": [
@@ -540,7 +540,7 @@
     "tests/test_semantic_pipeline.py::Interventions",
     "tests/test_cdm_interventions.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-07": {
    "evidence": [
@@ -562,7 +562,7 @@
    "tests": [
     "tests/test_causal_graph_constraints.py::Tiers"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F07-01": {
    "evidence": [
@@ -602,7 +602,7 @@
    "tests": [
     "tests/test_outcome_cdm_dispatch.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F07-05": {
    "evidence": [
@@ -648,7 +648,7 @@
     "tests/test_cdm_replay.py",
     "tests/test_outcome_cdm_dispatch.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F08-01": {
    "evidence": [
@@ -748,7 +748,7 @@
     "tests/test_doc_links.py",
     "tests/test_vega_next_security.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-02": {
    "evidence": [
@@ -759,7 +759,7 @@
    "tests": [
     "tests/test_vega_next_security.py::Isolation::test_a_fork_bomb_is_contained_even_when_the_host_runs_as_root"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-03": {
    "evidence": [
@@ -781,7 +781,7 @@
     "tests/test_vega_next_security.py::Isolation::test_model_errors_carry_no_evidence_text",
     "tests/test_new_module_redaction.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-05": {
    "evidence": [
@@ -948,7 +948,7 @@
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens",
     "tests/test_vega_next_study.py::Arms::test_budget_exhaustion_returns_no_doubt_not_a_guess"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F11-05": {
    "evidence": [
