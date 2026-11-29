@@ -83,6 +83,14 @@ contested-evidence cases ([qualification/reproductions.json](../qualification/re
   +0.175). Doubt notes are read correctly; cleared notes in unseen wordings are not (12/32 against 32/32
   for the oracle). The thresholds do not transfer: the reader's cleared margin is not separated from
   neutral notes. A better reader, not a better threshold, is what is missing.
+* **Holdout policy breach (F01-08).** The v3 run read the holdout split, which the freeze plan forbids
+  until a development pilot has shown a specificity-positive margin; v2's development margin was +0.065,
+  under the bar, so that condition was not met. The run's rows, which contained the holdout's note
+  wordings, were committed in 18455a72 and removed from the tree afterwards; they remain in git history.
+  Every holdout seed uses the same four wordings, so the holdout is spent for any note-reading Vega claim,
+  including the original ladder's S3 population (seeds 200-263). A confirmatory Vega stage now needs a
+  world generator with new holdout wordings. The v3 verdict stays recorded as a FAIL and is not evidence
+  for any later stage.
 
 ## CDM
 
