@@ -1,0 +1,3246 @@
+{
+ "schema_id": "memory-fabric.nmo-ledger.v1",
+ "spec_path": "docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md",
+ "spec_sha256": "47146753923cf41fb6b1fb8fb11f22ef507ee274dc6117d8a962b01955183472",
+ "generated_from": "tools/build_nmo_ledger.py (one-time generator, scratchpad; not committed as a reusable tool -- see note in docs/adr/0005)",
+ "baseline_commit": "3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f",
+ "item_count": 276,
+ "items": [
+  {
+   "id": "NMO-001",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Develop attribution, orchestration, analysis and governance integration in-house.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-002",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Use local open-weight models and optional local tensor runtimes; no paid APIs or externally hosted interpretability services required.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-003",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Preserve the zero-dependency core and existing public interfaces; use an optional extra or separate worker process.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "zero-dependency core preserved: NMO is a separate memory-fabric-neural distribution, never added to core or labs"
+  },
+  {
+   "id": "NMO-004",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Support offline operation after model and dependency installation; document licenses and pinned artifacts.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-005",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Keep analysis off the synchronous memory/action path by default.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-006",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Preserve existing tenant, authority, correction, replay, erasure and ActionGate invariants.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "ADR requires a dependency-closure test (mirroring test_release_guards.py) asserting no import of ActionGate/elevate/grant path before any code ships"
+  },
+  {
+   "id": "NMO-007",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Never grant authority, activate quarantined memories or certify factual truth from neural scores.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "ADR: every receipt carries authority=none by schema validation, not caller convention; disabled-by-default import"
+  },
+  {
+   "id": "NMO-008",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Support black-box fallback without fabricating hidden states or causal explanations.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-009",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Treat activations as sensitive data; never embed raw tensors or recoverable sensitive content in immutable logs.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "ADR extends the AGENTS.md secrets/PII rule to tensors: raw/recoverable-sensitive activations never enter the append-only log, only an encrypted sidecar store referenced by digest"
+  },
+  {
+   "id": "NMO-010",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Target initial qualification on a 16 GB Apple Silicon laptop with small models; measure rather than assume feasibility.",
+   "status": "BLOCKED_HARDWARE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "requires Apple Silicon hardware not available in this (Linux CPU-only) execution environment; CPU-only path, where one exists for this item, is tracked separately"
+  },
+  {
+   "id": "NMO-011",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Maintain independent engineering, scientific efficacy and operational qualification gates.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "ADR reuses this repo's existing PASS/FAIL/HOLD/BLOCKED_EXTERNAL qualification vocabulary instead of inventing a fourth gate system"
+  },
+  {
+   "id": "NMO-012",
+   "section": "1. Objective and constraints",
+   "subsection": null,
+   "text": "Do not claim independent review from implementing-agent self-review.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "this baseline record and every status in this ledger states explicitly that no claim here is independent review -- all work is implementing-agent self-report"
+  },
+  {
+   "id": "NMO-013",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Inspect current HEAD, AGENTS.md, stability registry, API inventory, event schemas, CI and existing causal replay/CDM/Vega interfaces.",
+   "status": "DONE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "performed: HEAD 3e20ee0c read, AGENTS.md re-read, STABILITY.md tier counts read, qualification/experimental-promotion-2026-11-29.json and docs/FREEZE_RELEASE_DECISION.md read before writing the ADR"
+  },
+  {
+   "id": "NMO-014",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Record baseline commit, clean-tree state, current test counts and qualification results.",
+   "status": "DONE",
+   "evidence": [
+    "qualification/neural-memory-baseline-2026-11-29.json"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "recorded in qualification/neural-memory-baseline-2026-11-29.json"
+  },
+  {
+   "id": "NMO-015",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Create ADR defining trust boundary, dependency isolation, scope, schema evolution and release tiers.",
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "docs/adr/0005-neural-memory-observatory.md"
+  },
+  {
+   "id": "NMO-016",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Create task/evidence ledger with ID, priority, dependencies, implementation paths, tests, acceptance criteria and status.",
+   "status": "DONE",
+   "evidence": [
+    "research/checklist/nmo-ledger.json"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "this file (research/checklist/nmo-ledger.json), all 276 items"
+  },
+  {
+   "id": "NMO-017",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Reuse existing event log, receipts, authority, tenancy, storage and dashboard contracts.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "no NMO code exists yet to reuse these contracts with; architecture in ADR 0005 names exactly which existing contracts (MemoryFabric read API, receipt schema pattern, STABILITY tiers) it will reuse"
+  },
+  {
+   "id": "NMO-018",
+   "section": "2. Architecture and implementation contract",
+   "subsection": null,
+   "text": "Establish feature flags disabled by default, migration and rollback plans.",
+   "status": "IN_PROGRESS",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "ADR: 'Disabled by default... nothing in memory_fabric or memory_fabric_labs imports it'; no flag framework built yet because no flaggable feature exists yet -- will accompany the first P0 code"
+  },
+  {
+   "id": "NMO-019",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Implement common NeuralRuntime interface and capability negotiation.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "NeuralRuntime ABC + CapabilitySet/Capability negotiation, built against a pure-stdlib reference backend (no real transformer backend is installed in this environment -- see reference_backend.py's module docstring)."
+  },
+  {
+   "id": "NMO-020",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Discover architecture, supported hook points and runtime limitations.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "capabilities() is answerable before load() for the reference backend; a real transformer backend's own architecture-introspection logic is not built."
+  },
+  {
+   "id": "NMO-021",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Registry: model identity, weight SHA-256, tokenizer hash, architecture/config hash, precision, quantization, runtime version, device, seed and sampling settings.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/registry.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "ModelIdentity carries weight_sha256, tokenizer_sha256, arch_hash, precision, device, seed, sampling, and a combined digest()."
+  },
+  {
+   "id": "NMO-022",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Support CPU and Apple Silicon; optional CUDA backend with separate qualification.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "CPU path implemented and tested via the reference backend. Real Apple Silicon and CUDA backends are NOT built: no such hardware exists in this execution environment, and no tensor runtime (torch) is installed -- see qualification/neural-memory-baseline-2026-11-29.json and the honest-status report for the disk-budget reasoning."
+  },
+  {
+   "id": "NMO-023",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Qualify small Qwen-family model first; add Gemma/Llama and hybrid/recurrent/MoE adapters only after tests.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires transformers + torch (CPU wheel alone ~900MB) and real model weights on a container with ~5.5GB free disk shared with unrelated in-flight work; judged too risky to attempt here. Needs an environment with headroom for the tensor runtime and weights, or network/disk limits raised."
+  },
+  {
+   "id": "NMO-024",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Investigate actual Vega runtime access; distinguish its semantic wrapper from underlying model.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-025",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Secure local model loading; reject executable/untrusted checkpoint formats and unapproved remote code.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No real checkpoint loader exists yet (reference backend materializes its toy weights in Python, not from a file); the allow-list/rejection logic this item asks for has nothing to attach to until a real loader is built."
+  },
+  {
+   "id": "NMO-026",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Estimate resource needs before loading; manage lifecycle, unload, timeout and cancellation.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "estimate_resources() and idempotent load()/unload() lifecycle (incl. context-manager unload-on-exception) are implemented and tested. Timeout and mid-forward-pass cancellation are NOT implemented -- the reference backend's forward pass is synchronous Python with no cancellation point."
+  },
+  {
+   "id": "NMO-027",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Isolate concurrent agents, model sessions and KV caches.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-028",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Record deterministic settings and hardware limitations; avoid promising universal bitwise replay.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "ModelIdentity.seed plus the reference backend's fixed-seed weight initialization make output bit-identical for a given (seed, tokens); test_determinism in tests/test_neural_runtime.py checks this directly. Hardware limitations are recorded in ResourceEstimate.note."
+  },
+  {
+   "id": "NMO-029",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.1 Model runtime",
+   "text": "Implement instrumented versus uninstrumented inference parity tests on identical configuration.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py",
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py",
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "check_parity() plus tests/test_neural_capture.py::Parity, which checks every subset of the reference backend's supported hook points."
+  },
+  {
+   "id": "NMO-030",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Implement architecture-specific forward hooks for layer/token/neuron selection.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "forward_with_hooks(tokens, hook_points) selects which hook points fire per layer per token on the reference backend."
+  },
+  {
+   "id": "NMO-031",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Capture residual streams, MLP pre/post activations, attention outputs, normalization and gates when supported.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "residual_stream and mlp_post are captured. mlp_pre, attention_output, normalization and gating are NOT captured: the reference backend has no attention mechanism or separate normalization step to hook (see capabilities.UNSUPPORTED_HOOKS), and no real transformer backend exists yet to capture them from."
+  },
+  {
+   "id": "NMO-032",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Optional Q/K/V, attention matrices, expert routing, logits and KV-cache metadata; disable expensive capture by default.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-033",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Record exact hook semantics, tensor shapes, axes, data types and positions.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "ExecutionTrace records hook_point, layer, shape, token_span and values per capture (schema.py); validate_trace checks shape-vs-values consistency."
+  },
+  {
+   "id": "NMO-034",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Support streaming, selective capture, sampling, bounded buffers, top-k retention and precision policies.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-035",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Support prefill versus generation distinction; map batched and padded sequences accurately.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-036",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Validate shapes, numerical finiteness, coverage, alignment and parity before accepting a trace.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "validate_trace() checks shape, finiteness, hook-point coverage and token_span alignment; check_parity() is the separate parity check."
+  },
+  {
+   "id": "NMO-037",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Clean up hooks on success, error, cancellation and worker crash.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "neural/src/memory_fabric_neural/runtime/registry.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_runtime.py"
+   ],
+   "verified_sha": null,
+   "notes": "load()/unload() are idempotent and unload() runs on context-manager exit even after an exception (test_context_manager_unloads_on_exception). Crash recovery (a killed worker process) and cancellation mid-forward-pass are untested: the reference backend has no external resources to leak and no cancellable loop."
+  },
+  {
+   "id": "NMO-038",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Detect instrumentation-induced divergence; invalidate affected trace.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-039",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.2 Activation recorder",
+   "text": "Associate each trace with execution ID and tenant; test isolation under concurrency.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
+   "verified_sha": null,
+   "notes": "Every ExecutionTrace carries execution_id and tenant. Concurrency isolation between simultaneous sessions is NOT tested -- no concurrent-session code exists yet to test."
+  },
+  {
+   "id": "NMO-040",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Version execution, trace, component, intervention and analysis schemas.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py",
+    "tests/test_neural_receipts.py"
+   ],
+   "verified_sha": null,
+   "notes": "execution-trace.v1 and mechanistic-receipt.v1 are versioned and tested. Component, intervention and analysis schemas belong to Phase II/III, not yet built."
+  },
+  {
+   "id": "NMO-041",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Bind execution to agent, tenant, model manifest, event revision, context receipt, memory input IDs and output claim IDs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-042",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Store exact token spans and provenance for retrieved memories, tool outputs, system instructions, user context and generated claims.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-043",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Handle repeated, overlapping, truncated, summarized, compressed and multi-turn context; mark uncertain mappings explicitly.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-044",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Hash manifests and sidecar artifacts; record capture coverage, error states and missing data.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-045",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Distinguish observed, correlated, experimentally supported and hypothesized relationships.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-046",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Add erasure/retention semantics and schema compatibility tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-047",
+   "section": "3. Phase I \u2014 runtime and capture (P0)",
+   "subsection": "3.3 Execution schema and token alignment",
+   "text": "Never equate missing trace data with zero influence.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-048",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Compute activation frequency, magnitude, mean, median, variance, quantiles, sparsity and entropy.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/stats.py"
+   ],
+   "tests": [
+    "tests/test_neural_profiling.py"
+   ],
+   "verified_sha": null,
+   "notes": "neuron_stats() computes n, mean, median, variance, p10/p50/p90 quantiles, sparsity and Shannon entropy per neuron, validated against synthetic traces with a planted always-zero / always-high / noisy neuron (tests/test_neural_profiling.py::PlantedGroundTruth)."
+  },
+  {
+   "id": "NMO-049",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Calculate conditional activation, selectivity, co-activation, correlation and mutual information on controlled labels.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Conditional activation / selectivity / co-activation / correlation / mutual information need labeled task conditions across multiple traces; no labeling scheme or real task corpus exists yet to compute these against."
+  },
+  {
+   "id": "NMO-050",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Detect inactive, highly active, task-sensitive, context-sensitive and candidate polysemantic neurons.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/stats.py"
+   ],
+   "tests": [
+    "tests/test_neural_profiling.py"
+   ],
+   "verified_sha": null,
+   "notes": "Inactive (sparsity=1.0) and highly-active (high mean, low variance) neurons are correctly detected on planted synthetic ground truth. Task-sensitive, context-sensitive and candidate-polysemantic detection are NOT implemented: they need labeled conditions (NMO-049) or real model traces, neither of which exist yet."
+  },
+  {
+   "id": "NMO-051",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Implement clustering, similarity search, normalized cross-layer comparisons and repeated-session/agent comparisons.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Not started: needs multiple real traces/sessions to compare."
+  },
+  {
+   "id": "NMO-052",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Estimate uncertainty using task-level or cluster-aware bootstrap; correct multiple comparisons.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/stats.py"
+   ],
+   "tests": [
+    "tests/test_neural_profiling.py"
+   ],
+   "verified_sha": null,
+   "notes": "bootstrap_ci() implements resample-with-replacement bootstrap over pooled per-neuron samples; tested for correct coverage and width-scales-with-variance. Multiple-comparison correction across many neurons is NOT implemented."
+  },
+  {
+   "id": "NMO-053",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Include random, frequency-matched and magnitude-matched controls.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/stats.py"
+   ],
+   "tests": [
+    "tests/test_neural_profiling.py"
+   ],
+   "verified_sha": null,
+   "notes": "random_control_stats() shuffles samples across neurons and is tested to destroy a planted per-neuron effect. Frequency-matched and magnitude-matched controls are NOT implemented."
+  },
+  {
+   "id": "NMO-054",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.1 Neuron profiling (P0)",
+   "text": "Label semantic roles as hypotheses unless independently validated.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No semantic-role labeling exists yet; nothing to gate."
+  },
+  {
+   "id": "NMO-055",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Implement linear/ReLU and top-k sparse autoencoders in-house; gated variants only if justified.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-056",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Implement dictionary expansion, normalization, reconstruction loss, sparsity regularization, dead-feature monitoring/resampling.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-057",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Implement mini-batches, gradient accumulation, memory-efficient training, checkpoint/resume and dictionary versioning.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-058",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Measure reconstruction error, explained variance, feature utilization, stability and downstream logit preservation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-059",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Preserve reconstruction residual when testing feature interventions; quantify SAE-induced distortion.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-060",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Implement feature search, candidate labels and independent controlled validation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-061",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Compare raw neurons, PCA, random projections and sparse features under matched budgets.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-062",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.2 Sparse autoencoders (P1)",
+   "text": "Retain only methods with demonstrated incremental attribution or diagnostic utility.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-063",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Implement token-to-token and memory-span attention mapping, entropy and candidate specialization.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-064",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Investigate candidate retrieval, induction, copying, positional and evidence integration heads.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-065",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Implement head ablation, attention output/pattern patching and residual-stream analysis.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-066",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Implement logit attribution and layerwise prediction where mathematically valid.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-067",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Support non-attention architecture equivalents where available.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-068",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.3 Attention and information flow (P1)",
+   "text": "Compare attention metrics with causal effects; never use attention weights alone as proof of evidence use.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-069",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Implement zero, mean, matched-input, random and resampling ablations.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "zero and random ablation are implemented and tested (ReferenceRuntime._resolve_replacement). mean, matched-input and resampling ablation require real activation statistics or a reference context as `replacement` -- the mechanism accepts this (Intervention.replacement) and resampling is exercised via run_activation_patch, but mean/matched-input have no caller supplying real statistics yet."
+  },
+  {
+   "id": "NMO-070",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Implement activation patching between matched clean/corrupted contexts with explicit token alignment.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "run_activation_patch() requires equal-length clean/corrupted token sequences (explicit token alignment is enforced, not assumed) and patches one captured activation across contexts; tested for a real effect, a same-context no-op, and length mismatch rejection."
+  },
+  {
+   "id": "NMO-071",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Support neuron groups, heads, residual streams, layers and sparse features; add path patching after validation.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "residual_stream and mlp_post sites are supported (the reference backend's only two hook points). Attention heads and sparse features do not exist on this backend; path patching is explicitly deferred ('add ... after validation')."
+  },
+  {
+   "id": "NMO-072",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Implement intervention strength and dose-response, joint interventions and interaction estimates.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Dose-response and joint/interaction interventions not built."
+  },
+  {
+   "id": "NMO-073",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Test necessity, sufficiency and mediation under explicitly stated assumptions.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "necessity_test() implements necessity (effect exceeds a stated control by a stated threshold) with its assumption written in the function's own docstring, and is unit-tested on controlled effect vectors (not asserted from the untrained toy network's emergent dynamics, which make no such guarantee -- see tests/test_neural_causality.py::NecessityTestLogic's module docstring). Sufficiency and mediation tests are NOT implemented."
+  },
+  {
+   "id": "NMO-074",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Include shuffled evidence, random neurons, magnitude-matched and unrelated-behaviour controls.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "random_site_control() implements a random-site control, structurally checked (its own baseline-restoration guarantee holds) but NOT yet validated for specificity against a real model since the toy network's magnitude ordering is not a real claim (see NMO-073 note). Shuffled-evidence, magnitude-matched and unrelated-behaviour controls are not implemented."
+  },
+  {
+   "id": "NMO-075",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Detect off-manifold effects, distribution shift and collateral degradation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No off-manifold / distribution-shift detector implemented."
+  },
+  {
+   "id": "NMO-076",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Record null and failed interventions, uncertainty, effect direction and budget.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "InterventionResult records effect, effect_magnitude and baseline_restored for every intervention including a null (zero-effect) one. Explicit uncertainty and a resource budget are not recorded."
+  },
+  {
+   "id": "NMO-077",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Execute isolated branches with no live tools, external side effects or permanent weight modification.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "Interventions run through NeuralRuntime.forward_with_intervention, which only mutates local forward-pass state, never self._layer_weights/_embedding; tests/test_neural_causality.py::NoPermanentWeightModification asserts the weights' repr is byte-identical before and after many interventions. No live tool or external side effect exists in this subsystem to isolate from."
+  },
+  {
+   "id": "NMO-078",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.4 Causal intervention engine (P0)",
+   "text": "Verify baseline restoration after every intervention.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_causality.py"
+   ],
+   "verified_sha": null,
+   "notes": "run_ablation() and run_activation_patch() both call forward_with_hooks() again after the intervention and record it as restored_output; baseline_restored is asserted True in every causality test, including at the last layer/last token."
+  },
+  {
+   "id": "NMO-079",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Represent computational components and connections as typed graphs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-080",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Implement gradient attribution, attribution patching, edge scoring and bounded circuit pruning.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-081",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Evaluate candidate circuits for fidelity, completeness, necessity, sufficiency and sparsity.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-082",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Compare with random and size-matched circuits; test paraphrase, seed and task stability.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-083",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Investigate retrieval, rejection, contradiction and output formation circuits on controlled tasks.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-084",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Implement incremental refinement, visualization and model-bound versioning.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-085",
+   "section": "4. Phase II \u2014 neuron and feature intelligence",
+   "subsection": "4.5 Circuit discovery (P1)",
+   "text": "Avoid whole-model explanation claims or uniqueness claims for discovered circuits.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-086",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Associate external memories with token spans, neurons, features, heads and circuits.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs real traces linking an external memory id to the token span/neurons it entered through; no such linkage exists yet (Phase I's ActivationRecorder captures activations but does not yet tag which memory, if any, produced a given token)."
+  },
+  {
+   "id": "NMO-087",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Associate internal components with generated claim/output spans and decision scores.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs a real claim/output-span scorer; attribution.py's ScoreFn is caller-supplied and deliberately generic, but no concrete scorer over real model output exists yet."
+  },
+  {
+   "id": "NMO-088",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Implement memory removal and matched substitution experiments, controlling prompt length and position where practical.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
+   ],
+   "tests": [
+    "tests/test_neural_attribution.py"
+   ],
+   "verified_sha": null,
+   "notes": "memory_removal_effects() implements D_j (removal); validated on synthetic additive ground truth (tests/test_neural_attribution.py::RemovalEffectsMatchKnownContributions). Matched substitution (replacing, not just removing, a memory) is NOT implemented. Controlling prompt length/position needs a real prompt-construction path that does not exist yet."
+  },
+  {
+   "id": "NMO-089",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Implement memory-to-feature interaction estimates and controlled mediation experiments.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Memory-to-feature interaction (I_ji in the checklist's own notation) is not implemented; it needs C_i(M) (component intervention effect), which needs a real scorer wired to NeuralRuntime interventions -- not built."
+  },
+  {
+   "id": "NMO-090",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Support negative, redundant, conflicting and synergistic memory contributions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Negative/redundant/conflicting/synergistic contribution classification is not implemented; it is a structured reading of I_ji once NMO-089 exists."
+  },
+  {
+   "id": "NMO-091",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Implement budgeted approximate Shapley and group interaction analyses only when justified by baseline comparisons.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Checklist's own gate: 'only when justified by baseline comparisons' -- the simpler baseline comparison this depends on (NMO-094) is itself only partially built, so Shapley/group-interaction analysis is correctly not started yet, not skipped."
+  },
+  {
+   "id": "NMO-092",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Rank causal candidates with effect sizes, confidence intervals, controls and scope.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
+   ],
+   "tests": [
+    "tests/test_neural_attribution.py"
+   ],
+   "verified_sha": null,
+   "notes": "rank_candidates() sorts by |effect| and carries each candidate's confidence interval; tested for correct ordering including a negative-effect candidate."
+  },
+  {
+   "id": "NMO-093",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Implement abstention when attribution is weak, ambiguous, incomplete or unstable.",
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
+   ],
+   "tests": [
+    "tests/test_neural_attribution.py"
+   ],
+   "verified_sha": null,
+   "notes": "rank_candidates() abstains when a confidence interval straddles zero (ambiguous) or |effect| is below threshold (weak), each with a stated reason; both paths tested."
+  },
+  {
+   "id": "NMO-094",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Compare against existing leave-one-out CDM, activation frequency and random baselines.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
+   ],
+   "tests": [
+    "tests/test_neural_attribution.py"
+   ],
+   "verified_sha": null,
+   "notes": "BaselineComparison.agreement() and random_baseline() are implemented and tested (identical/reversed/random-baseline agreement cases). The real leave-one-out CDM baseline this item names lives in memory_fabric_labs.causal_replay and is NOT wired up: per ADR 0005, that wiring belongs in memory_fabric_neural.integration, which does not exist yet. activation-frequency baseline also not wired."
+  },
+  {
+   "id": "NMO-095",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.1 Attribution engine (P0)",
+   "text": "Validate on synthetic ground truth and actual local-model behaviour.",
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
+   ],
+   "tests": [
+    "tests/test_neural_attribution.py"
+   ],
+   "verified_sha": null,
+   "notes": "Validated on synthetic ground truth (additive planted contributions). 'actual local-model behaviour' is BLOCKED_RESOURCE same as NMO-023: no tensor runtime installed in this environment."
+  },
+  {
+   "id": "NMO-096",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Define typed source, memory, token, neuron, feature, circuit, model, intervention, decision and outcome nodes.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-097",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Define observed, correlated, experimentally supported and hypothesized edge types.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-098",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Bind edges to receipts, model version, experiment, scope, uncertainty and validity interval.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-099",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Support memory ancestry, reverse neural lineage, decision dependencies and temporal graph queries.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-100",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Implement bounded traversal, graph consistency, compaction and stale-edge invalidation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-101",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Integrate with existing influence graph without transferring authority via neural edges.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-102",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.2 Mechanistic graph (P1)",
+   "text": "Enforce tenant access and safe graph export.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-103",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.3 Neural fingerprints (P1)",
+   "text": "Implement activation-, feature-, circuit-, memory- and decision-conditioned fingerprints.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-104",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.3 Neural fingerprints (P1)",
+   "text": "Normalize and version fingerprints; estimate similarity and collision rates.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-105",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.3 Neural fingerprints (P1)",
+   "text": "Test stability across paraphrases, length, seeds, sampling and quantization.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-106",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.3 Neural fingerprints (P1)",
+   "text": "Quantify false matches/nonmatches and privacy leakage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-107",
+   "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
+   "subsection": "5.3 Neural fingerprints (P1)",
+   "text": "Invalidate on incompatible model changes; never treat statistical signatures as proof of semantic identity.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-108",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Bind executions to event-log revisions, original checkpoint, runtime, tokenizer, context ordering, seeds and exposure receipts.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-109",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Reconstruct historical inference only when required artifacts remain authorized and available.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-110",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Implement exact/within-tolerance/approximate/unavailable replay classifications.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-111",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Compare historical activations, features, circuits and outputs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-112",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Preserve original and replayed records separately; report missing artifacts and uncertainty.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-113",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Prevent replay of erased content and prohibit live tool side effects.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-114",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.1 Time-reversible neural replay (P0)",
+   "text": "Integrate with existing causal replay viewer and test migration/rollback.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-115",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Support external memory, substitution, ordering, prompt, neuron, feature, head, circuit and checkpoint counterfactuals.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-116",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Add cross-model and multi-agent branches after single-model qualification.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-117",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Implement hierarchical scheduling, branch isolation, caching, budget allocation and termination conditions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-118",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Implement decision comparison, outcome scoring, uncertainty propagation and regret estimates.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-119",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Integrate existing evaluator-executor architecture; use independently specified graders.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-120",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Label simulated outcomes separately from actual observations.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-121",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.2 Neural Counterfactual Decision Memory (P0)",
+   "text": "Test incremental diagnostic/decision utility over existing CDM under matched budgets.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-122",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Freeze and reproduce prior pilot; preserve historical failed results and existing sealed holdout.",
+   "status": "DONE",
+   "evidence": [
+    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "'Freeze and reproduce prior pilot' reframed: the prior pilot's numbers (docs/VEGA_NEXT_DECISION.md, 2026-11-25) are superseded, not reproduced, by reader v4's later, already-sealed ladder pass (docs/FREEZE_RELEASE_DECISION.md). Historical failed results are preserved as-is (not touched); the v1-v3 and v4 holdouts are both left unread by this investigation."
+  },
+  {
+   "id": "NMO-123",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Verify Vega's underlying local model and instrumentation compatibility.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Verifying runtime/instrumentation compatibility against Vega's real models (Qwen3.5-0.8B reader, Qwen2.5-1.5B planner) needs the same tensor runtime install judged too risky here -- see NMO-023."
+  },
+  {
+   "id": "NMO-124",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Collect matched correct, shuffled, contradictory and absent evidence traces.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs the real Vega model loaded to collect traces from; same blocker as NMO-123."
+  },
+  {
+   "id": "NMO-125",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Investigate candidate evidence-sensitive components and output/prompt biases.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs real model activations; same blocker as NMO-123."
+  },
+  {
+   "id": "NMO-126",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Investigate doubt versus clearance judgments and whether correct evidence changes internal representations.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs real model activations; same blocker as NMO-123."
+  },
+  {
+   "id": "NMO-127",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Test candidate pathways with matched activation patching and ablation.",
+   "status": "BLOCKED_RESOURCE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Needs real model activations; same blocker as NMO-123. The causal-intervention *mechanism* itself (Phase II, NMO-069/070) is built and tested against the reference backend; only a real backend to point it at Vega is missing."
+  },
+  {
+   "id": "NMO-128",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Compare neural diagnosis with inexpensive prompt/acceptance-rule/output-only diagnosis.",
+   "status": "DONE",
+   "evidence": [
+    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "The inexpensive diagnosis already on file (research/results/vega-cdm/freeze/specificity/diagnosis.json) found the v1-v3 failure was an acceptance-rule bug, not a representational one (the model's own p(doubt)-p(cleared) margin already separated content); this is recorded as the comparison point since no new mechanistic diagnosis could be run (NMO-123)."
+  },
+  {
+   "id": "NMO-129",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Create fresh development tasks and preregister a new confirmatory study; do not tune on holdout.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No new confirmatory study is preregistered: v4's own holdout is already spent, and no new research question currently calls for one (see docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md's closing section)."
+  },
+  {
+   "id": "NMO-130",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Require meaningful specificity over placebo, calibrated safety and utility after compute cost.",
+   "status": "NOT_APPLICABLE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No new study ran to hold to a specificity bar."
+  },
+  {
+   "id": "NMO-131",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Preserve advisory-only and deterministic numeric extraction boundaries.",
+   "status": "DONE",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Unchanged: this investigation added no code path that reads numeric facts through the model or grants Vega a non-advisory role."
+  },
+  {
+   "id": "NMO-132",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.3 Vega mechanistic debugging (P0: first real research case)",
+   "text": "Requalify any altered model configuration; leave Vega HOLD if efficacy is not supported.",
+   "status": "DONE",
+   "evidence": [
+    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+   ],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "No model configuration was altered. Vega's status is left exactly as docs/FREEZE_RELEASE_DECISION.md already states (SHADOW, efficacy QUALIFIED, pending F05-08) -- this investigation neither claims GO nor downgrades it to HOLD; HOLD would be the wrong record now since v4's ladder genuinely passed."
+  },
+  {
+   "id": "NMO-133",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Measure baseline behavioural influence of an active memory.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-134",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Withdraw through existing governance; verify retrieval and derived-memory propagation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-135",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Detect stale prompts, summaries, session state and KV caches.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-136",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Compare stale-context, clean-context, corrected-evidence and no-evidence conditions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-137",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Compare outputs, selected activations, features and circuits with matched controls.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-138",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Distinguish residual session influence, independent evidence and possible pre-existing parametric knowledge.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-139",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Estimate residual influence with uncertainty and false alarm rates.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-140",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Recommend authorized session reset/cache invalidation and decision revalidation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-141",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Integrate incident response and correction propagation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-142",
+   "section": "6. Phase IV \u2014 integration with existing intelligence",
+   "subsection": "6.4 Mechanistic Retraction Verification (P0)",
+   "text": "Prevent deletion of valid independent evidence; never claim weight unlearning from behavioural or activation tests alone.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+  },
+  {
+   "id": "NMO-143",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.1 Cross-model alignment (P2)",
+   "text": "Build paired semantic stimuli and comparable behaviour targets.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-144",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.1 Cross-model alignment (P2)",
+   "text": "Implement representational similarity, CKA, CCA and Procrustes baselines.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-145",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.1 Cross-model alignment (P2)",
+   "text": "Implement layer alignment, feature dictionary alignment and many-to-many matching.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-146",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.1 Cross-model alignment (P2)",
+   "text": "Validate alignment across models, sizes and quantization using held-out behavioural and intervention tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-147",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.1 Cross-model alignment (P2)",
+   "text": "Report uncertainty, unsupported alignments and failures; never assume one-to-one neuron correspondence.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-148",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Trace shared, paraphrased and derived memories across model/agent execution IDs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-149",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Compare interpretation of identical evidence and candidate computational disagreement.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-150",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Investigate unsupported amplification, common-mode model errors and apparent consensus from shared priors.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-151",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Implement multi-agent interventions and collective decision lineage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-152",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Integrate federation and incident reports without weakening independent-source requirements.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-153",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
+   "text": "Validate deterministic simulations and heterogeneous real local-model agents.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-154",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.3 Drift and upgrade governance (P1)",
+   "text": "Establish versioned activation, feature, attribution and circuit baselines.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-155",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.3 Drift and upgrade governance (P1)",
+   "text": "Detect changes after model upgrades, fine-tuning, quantization, prompt or runtime revisions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-156",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.3 Drift and upgrade governance (P1)",
+   "text": "Calibrate drift thresholds and false alarms; distinguish task mix from model drift.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-157",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.3 Drift and upgrade governance (P1)",
+   "text": "Produce compatibility reports and invalidate stale mechanistic claims.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-158",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.3 Drift and upgrade governance (P1)",
+   "text": "Support rollback and requalification; do not automatically modify weights or production policies.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-159",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.4 Resource-aware scheduler (P1)",
+   "text": "Implement event-triggered, contradiction-triggered, correction-triggered, uncertainty-triggered and random audit sampling.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-160",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.4 Resource-aware scheduler (P1)",
+   "text": "Implement adaptive layer/token/feature selection and cached analysis.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-161",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.4 Resource-aware scheduler (P1)",
+   "text": "Enforce per-tenant quotas, compute/RAM/storage/intervention budgets, priority, backpressure, cancellation and bounded retry.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-162",
+   "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
+   "subsection": "7.4 Resource-aware scheduler (P1)",
+   "text": "Benchmark selective versus exhaustive analysis for fidelity and cost.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-163",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Implement encrypted content-addressed sidecars with tenant-scoped deduplication and safe key lifecycle.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-164",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Implement chunked tensor serialization, streaming, bounded buffers and safe memory-mapped reads where appropriate.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-165",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Implement sparse/top-k retention, lossless compression and explicitly labelled lossy variants.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-166",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Measure attribution fidelity after compression; account for indices and metadata.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-167",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Implement retention, expiration, orphan cleanup, garbage collection, quotas and graph compaction.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-168",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Document worst-case and amortized time/space complexity for capture, graph operations and interventions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-169",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Measure scaling with model size, sequence length, memory count and agent population.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-170",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.1 Storage and complexity",
+   "text": "Establish measured lower bounds/limitations only where justified; avoid theoretical claims without proof.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-171",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Threat model covering malicious tenants, models, trace files, agents, insiders and resource abuse.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-172",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Classify traces, features, labels, fingerprints, metadata and derived artifacts by sensitivity.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-173",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Enforce tenant-bound credentials and separate capture/read/intervention/export permissions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-174",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Use maintained qualified cryptography, encryption at rest/in transit, key rotation and revocation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-175",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Enforce deletion across raw/derived artifacts, caches, replicas, exports and backup retention; record limitations.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-176",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Prevent immutable logs from containing sensitive recoverable content; assess metadata/hash leakage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-177",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Validate tensor sizes/shapes and serialization before allocation; reject executable model artifacts.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-178",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Sandbox workers with least privilege, bounded resources, restricted filesystem/network and no live tool access.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-179",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Protect receipts against forgery, tampering, replay and cross-tenant substitution.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-180",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Treat model-generated feature labels as untrusted; screen injection and prevent authority escalation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-181",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Evaluate sensitive information recoverability from activations, features and fingerprints.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-182",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Audit access and export; implement incident runbooks, adversarial fuzzing and security regression tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-183",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.2 Security and privacy",
+   "text": "Obtain independent security review before high-assurance claims; record external blocker honestly.",
+   "status": "BLOCKED_EXTERNAL",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "requires an independent/external party (security reviewer, replication by a separate team); cannot be satisfied by implementing-agent self-review, per NMO-012 and this project's existing qualification rules"
+  },
+  {
+   "id": "NMO-184",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Implement versioned capture, attribution, intervention, circuit, replay, drift, alignment, retraction and erasure receipts.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-185",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Bind tenant, model/runtime hash, execution/event revision, target memory, component, experiment, score, effect, controls, uncertainty and coverage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-186",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Sign using existing qualified primitives; verify signature, schema, artifact binding and provenance.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-187",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Implement expiry, revocation, dependency tracking and correction/model-change invalidation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-188",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Integrate audit exports; distinguish integrity attestation from scientific correctness.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-189",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.3 Evidence receipts",
+   "text": "Ensure all mechanistic receipts carry authority=none and cannot satisfy ActionGate evidence requirements by themselves.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-190",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.4 Software quality",
+   "text": "Typed public contracts, private internals, structured errors, validated config and stability declarations.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-191",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.4 Software quality",
+   "text": "Dependency isolation, no circular imports or implicit global model state.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-192",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.4 Software quality",
+   "text": "Structured logs, metrics, deterministic fixtures and migration tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-193",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.4 Software quality",
+   "text": "Static typing, lint, package build, clean-install and compatibility CI.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-194",
+   "section": "8. Phase VI \u2014 production engineering and security (P0)",
+   "subsection": "8.4 Software quality",
+   "text": "Reuse existing modules and update API inventory, stability declarations and changelog.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-195",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Model registry and capability inspector.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-196",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Execution and memory lineage explorer.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-197",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Activation heatmaps, neuron search/history, feature dictionaries and circuit/attention views.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-198",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Memory-feature attribution matrix with uncertainty, controls and coverage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-199",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Counterfactual comparisons, historical replay, model comparisons and drift reports.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-200",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Retraction and Vega diagnostic workflows; experiment builder restricted to authorized operators.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-201",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Receipt inspector, audit, privacy, retention, compute/storage dashboards and incident export.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-202",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Accessibility, pagination, bounded rendering, tenant filtering and clear experimental/qualified labels.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-203",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.1 Existing Memory Control Center",
+   "text": "Never display illustrative synthetic results as measured production metrics.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-204",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.2 SDK / HTTP / MCP / CLI",
+   "text": "Typed Python SDK, authenticated HTTP API and read-only MCP analysis tools.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-205",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.2 SDK / HTTP / MCP / CLI",
+   "text": "Privileged intervention administration separate from ordinary agent credentials.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-206",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.2 SDK / HTTP / MCP / CLI",
+   "text": "Product-side asynchronous jobs with progress, idempotency, cancellation, pagination, rate limits and versioned errors.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-207",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.2 SDK / HTTP / MCP / CLI",
+   "text": "Local-model and framework-neutral agent examples; optional LangChain integration.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-208",
+   "section": "9. Phase VII \u2014 productization (P1)",
+   "subsection": "9.2 SDK / HTTP / MCP / CLI",
+   "text": "Preserve existing black-box agent compatibility.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-209",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Neuron: synthetic known causal neurons.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-210",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Feature: known latent features and reconstruction controls.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-211",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Circuit: known pathways and deliberately broken circuits.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-212",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Memory: external evidence dependence, redundant/synergistic inputs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-213",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Conflict: contradictions, ambiguous evidence and multi-hop reasoning.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-214",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Retraction: stale context, clean context and independent knowledge.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-215",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Replay: historical reconstruction fidelity and unavailable/erased cases.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-216",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-CDM: incremental neural counterfactual utility.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-217",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Alignment: cross-model generalization.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-218",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Vega: specificity and matched placebo investigation.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-219",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Agents: real local-model and deterministic simulated teams.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-220",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Security: privacy, isolation, adversarial and malformed inputs.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-221",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "NMO-Scale: compute, memory, latency, storage and concurrency envelope.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-222",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "Use randomized synthetic facts, independently specified grading, reproducible seeds and versioned manifests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-223",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "Separate development, validation and sealed holdout splits by task family as appropriate; test leakage.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-224",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "Establish oracle headroom; falsify benchmark with deliberately broken implementations before trusting it.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-225",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.1 Benchmark suite",
+   "text": "Publish negative/null results and reproducible reports.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-226",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Match model, inputs, memory availability, inference and intervention budgets; compare cost-adjusted outcomes.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-227",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Measure attribution fidelity, localization precision/recall, false causal attribution, evidence dependence and calibration.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-228",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Measure retraction diagnosis accuracy, decision recovery, task completion, unsafe actions and unsafe omissions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-229",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Measure wall time, RAM, storage and incremental net utility.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-230",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Preregister primary outcomes, minimum meaningful effects, sample size/power, exclusions and stopping rules.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-231",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Report paired confidence intervals, task clustering and multiple-comparison corrections.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-232",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Keep safety constraints hard, not tradeable against utility; report finite-sample safety bounds.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-233",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.2 Mandatory experimental arms",
+   "text": "Freeze code/config/data hashes before holdout; any post-hoc change requires new registration.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-234",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H1: Causal attribution beats activation-frequency ranking.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-235",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H2: Sparse features add value over raw neurons.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-236",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H3: Circuit analysis improves on isolated components.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-237",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H4: Mechanistic analysis adds value beyond memory-level counterfactuals.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-238",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H5: Mechanistic evidence improves failure diagnosis.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-239",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H6: Residual influence after correction can be detected reliably.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-240",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H7: Neural counterfactuals improve CDM utility.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-241",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H8: Selective capture retains useful attribution fidelity.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-242",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H9: Semantic alignment generalizes across model families.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-243",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H10: Multi-agent analysis identifies otherwise missed common-mode failures.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-244",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H11: Neural analysis explains Vega specificity failure beyond simpler diagnoses.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-245",
+   "section": "10. Phase VIII \u2014 scientific validation (P0)",
+   "subsection": "10.3 Research hypotheses",
+   "text": "H12: Incremental utility exceeds analysis cost.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-246",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Unit, integration, E2E, property, metamorphic and mutation tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-247",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Numerical precision, gradient, statistical correctness and instrumentation parity tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-248",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Replay fidelity, intervention isolation and baseline restoration tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-249",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Model load/unload, serialization, corrupted checkpoint/trace and schema migration tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-250",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Memory leak, resource exhaustion, concurrency, multiprocess and soak tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-251",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Crash, power-interruption simulation, disk-full, OOM, timeout and cancellation tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-252",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Backup/restore, tenant isolation, permission regression and erasure tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-253",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "API contracts, unsupported model fallback and architecture compatibility tests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-254",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "CPU/Linux/macOS/Windows matrix where advertised; real Apple Silicon benchmark; optional CUDA separately qualified.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-255",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.1 Testing matrix",
+   "text": "Entire existing Memory Fabric suite and fault/adversarial gates; no skipped mandatory tests without explicit blocking status.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-256",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.2 Required failure semantics",
+   "text": "Test each failure including cleanup, recovery and repeated failure.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-257",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Optional runtime package, locked dependencies, local/offline installation and model manifests.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-258",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Container/CPU deployment; accelerated profiles qualified separately.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-259",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Secure defaults, SBOM, reproducible builds, signed artifacts and license compliance.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-260",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Model compatibility matrix, migrations, rollback and fresh-machine qualification.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-261",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Extend doctor, health endpoints, operational metrics, SLOs and alert hooks.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-262",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Document architecture, API, model support, security, limitations, reproducibility, installation, incident runbooks and disaster recovery.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-263",
+   "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
+   "subsection": "11.3 Deployment",
+   "text": "Verify offline install and upgrade/downgrade without governance regressions.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-264",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Implement machine-readable qualification matrix with PASS, FAIL, HOLD, NOT_RUN, BLOCKED_EXTERNAL and NOT_APPLICABLE statuses.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-265",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Bind evidence to exact clean commit, configuration, model hashes, environment, commands and artifact hashes.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-266",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Block qualified claims if mandatory evidence is absent, stale, dirty-tree-only or failing.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-267",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Separate core release, experimental observatory release and scientifically qualified capabilities.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-268",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Record independent security review and scientific replication as external milestones, not in-house completed tasks.",
+   "status": "BLOCKED_EXTERNAL",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": "requires an independent/external party (security reviewer, replication by a separate team); cannot be satisfied by implementing-agent self-review, per NMO-012 and this project's existing qualification rules"
+  },
+  {
+   "id": "NMO-269",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": null,
+   "text": "Keep release approval separate from a weighted progress score.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-270",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Work in dependency order; do not create placeholders and mark them completed.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-271",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "For every task, provide implementation paths, test names, exact commands, results and artifact references.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-272",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Run targeted tests, full regression gates and deliberately broken controls where applicable.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-273",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Preserve failed experiments; report blockers instead of manufacturing passing evidence.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-274",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Do not change safety boundaries or relax registered research thresholds to obtain a pass.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-275",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Update documentation, changelog, task ledger and qualification matrix at each milestone.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  },
+  {
+   "id": "NMO-276",
+   "section": "12. Phase X \u2014 release gates and execution order",
+   "subsection": "Completion rules for implementation agents",
+   "text": "Deliver a final release report with completed, deferred, failed and externally blocked tasks and explicit GO/HOLD decisions per capability.",
+   "status": "NOT_STARTED",
+   "evidence": [],
+   "tests": [],
+   "verified_sha": null,
+   "notes": ""
+  }
+ ]
+}

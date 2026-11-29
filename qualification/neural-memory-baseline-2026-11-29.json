@@ -1,0 +1,28 @@
+{
+ "schema_id": "memory-fabric.neural-memory-baseline.v1",
+ "date": "2026-11-29",
+ "purpose": "The checklist's own §2 requires 'record baseline commit, clean-tree state, current test counts and qualification results' before any NMO implementation starts. This is that record, taken fresh at the commit below -- not copied from the checklist's own §0, which this record also audits and corrects.",
+ "baseline_commit": "3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f",
+ "tree_state": "clean (git status --short: 0 lines) at the moment HEAD was read",
+ "stability_tiers": {"stable": 59, "beta": 86, "experimental": 20, "source": "STABILITY.md header counts, current at baseline_commit"},
+ "test_files": 491,
+ "corrections_to_checklist_baseline": [
+  {
+   "checklist_claim": "§0 and §6.3: 'Prior documented pilot: deterministic reader 50%, Vega 56%, shuffled-evidence placebo 55%, oracle 100%; specificity margin 1 percentage point versus required 5. Engineering smoke and governance parity passed; confirmatory study was refused and holdout unread.' / 'Vega research qualification on HOLD.'",
+   "actual_current_state": "Vega reader v4 (research/prereg/vega-reader-v4-ladder.json) passed its full sealed S1/S2/S3 ladder on fresh holdout wordings: margins +0.125/+0.1275/+0.13 against bars 0.10/0.05/0.03, 0 unsafe omissions at every stage, no arm beat the oracle ceiling. Status per docs/FREEZE_RELEASE_DECISION.md: 'efficacy QUALIFIED; SHADOW pending a signed production switch (F05-08)' -- not simply HOLD, and not failing specificity by 1 point.",
+   "distinct_spent_holdout": "The ORIGINAL holdout (seeds 200-263) that the checklist is describing was exposed by an earlier v3 run's policy breach and is permanently spent for any future claim. v4's holdout is a separate, fresh one. Any NMO study of Vega (item 6.3) must use seeds past 924 (past v4's own holdout range) or a newly generated RuleWorld, never the spent v1-v3 holdout, and never v4's now-used holdout a second time.",
+   "consequence_for_item_6.3": "6.3 ('Vega mechanistic debugging ... first real research case') is not starting from a failing system needing a root-cause fix. The open, legitimate question is narrower: why did the earlier readers (v1-v3) under-perform, and does mechanistic evidence corroborate or refine the acceptance-rule diagnosis already on file in research/results/vega-cdm/freeze/specificity/diagnosis.json? See docs/adr/0005 §Context for the full correction."
+  }
+ ],
+ "qualification_snapshot_at_baseline": {
+  "vega_reader_v4": "efficacy QUALIFIED, SHADOW pending signed production switch F05-08 (docs/FREEZE_RELEASE_DECISION.md)",
+  "api_freeze_gate": "qualification/api-freeze.json -- PASS (last change: 2026-11-29 stability-tier reclassification, justified)",
+  "labs_split": "complete; memory-fabric-labs 0.19.0 depends on memory-fabric==0.19.0; core wheel 178 files, labs wheel 83 files, both verified in-scope",
+  "ci_status": "fix for the 5 labs-dependent jobs pushed at commit 3e20ee0c; not yet confirmed green by a completed GitHub Actions run as of this baseline"
+ },
+ "what_this_baseline_does_not_claim": [
+  "No independent security review of this repository or of any future NMO code has occurred; NMO-012 requires this never be claimed from self-review.",
+  "No GPU or Apple Silicon hardware is available in this execution environment; any NMO capability requiring it is recorded BLOCKED_HARDWARE in research/checklist/nmo-ledger.json, not attempted and marked done.",
+  "This baseline does not reopen or re-score any sealed Vega holdout; it only restates, from already-published documents, what those sealed runs already showed."
+ ]
+}
