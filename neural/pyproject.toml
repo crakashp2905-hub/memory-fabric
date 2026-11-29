@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memory-fabric-neural"
+version = "0.1.0"
+description = "Neural Memory Observatory (NMO): optional mechanistic-interpretability subsystem for memory-fabric. Experimental; authority=none; disabled unless explicitly constructed. See docs/adr/0005."
+requires-python = ">=3.11"
+dependencies = ["memory-fabric==0.19.0"]
+
+[project.optional-dependencies]
+# Real transformer backends. Not installed by the P0 reference backend, which is pure stdlib
+# so the hook/trace/capability contract can be built and tested without a tensor runtime.
+backends = ["torch>=2.5", "transformers>=4.40"]
+test = ["pytest==9.0.3"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["memory_fabric_neural*"]

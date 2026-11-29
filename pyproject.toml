@@ -98,8 +98,9 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/memory_fabric", "labs/src/memory_fabric_labs", "memeval", "benchmarks"]
-mypy_path = "src:labs/src"
+files = ["src/memory_fabric", "labs/src/memory_fabric_labs", "neural/src/memory_fabric_neural",
+         "memeval", "benchmarks"]
+mypy_path = "src:labs/src:neural/src"
 # psycopg, anthropic and cryptography are optional; their absence must not
 # fail a check of the zero-dependency core.
 ignore_missing_imports = true

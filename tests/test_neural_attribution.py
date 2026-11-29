@@ -1,0 +1,110 @@
+"""NMO Phase III P0: attribution engine (checklist 5.1), validated on synthetic ground truth --
+a scoring function with known, additive per-memory contributions -- before any claim about a
+real local-model trace (which is NOT_STARTED; see research/checklist/nmo-ledger.json)."""
+
+from __future__ import annotations
+
+import random
+import unittest
+
+from memory_fabric_neural.provenance.attribution import (
+    BaselineComparison,
+    bootstrap_effect_ci,
+    memory_removal_effects,
+    random_baseline,
+    rank_candidates,
+)
+
+
+def _additive_score(contributions: dict[str, float]):
+    def score(memory_set: frozenset) -> float:
+        return sum(contributions.get(m, 0.0) for m in memory_set)
+    return score
+
+
+class RemovalEffectsMatchKnownContributions(unittest.TestCase):
+    def test_each_memorys_effect_equals_its_planted_contribution(self) -> None:
+        contributions = {"m1": 3.0, "m2": -1.0, "m3": 0.0}
+        score = _additive_score(contributions)
+        effects = {e.memory_id: e.effect for e in memory_removal_effects(score, frozenset(contributions))}
+        self.assertAlmostEqual(effects["m1"], 3.0)
+        self.assertAlmostEqual(effects["m2"], -1.0)
+        self.assertAlmostEqual(effects["m3"], 0.0)
+
+
+class RankingAndAbstention(unittest.TestCase):
+    def test_candidates_are_ranked_by_effect_magnitude(self) -> None:
+        contributions = {"big": 5.0, "small": 0.5, "negative": -4.0}
+        score = _additive_score(contributions)
+        effects = memory_removal_effects(score, frozenset(contributions))
+        ranked = rank_candidates(effects, cis={e.memory_id: (e.effect, e.effect) for e in effects})
+        self.assertEqual([c.memory_id for c in ranked], ["big", "negative", "small"])
+
+    def test_a_zero_effect_memory_abstains_as_weak(self) -> None:
+        contributions = {"irrelevant": 0.0, "real": 2.0}
+        score = _additive_score(contributions)
+        effects = memory_removal_effects(score, frozenset(contributions))
+        ranked = {c.memory_id: c for c in rank_candidates(
+            effects, cis={e.memory_id: (e.effect, e.effect) for e in effects})}
+        self.assertTrue(ranked["irrelevant"].abstain)
+        self.assertIn("weak", ranked["irrelevant"].abstain_reason)
+        self.assertFalse(ranked["real"].abstain)
+
+    def test_a_confidence_interval_straddling_zero_abstains_as_ambiguous(self) -> None:
+        contributions = {"m1": 1.0}
+        score = _additive_score(contributions)
+        effects = memory_removal_effects(score, frozenset(contributions))
+        ranked = rank_candidates(effects, cis={"m1": (-0.5, 0.5)})
+        self.assertTrue(ranked[0].abstain)
+        self.assertIn("straddles zero", ranked[0].abstain_reason)
+
+
+class BootstrapUncertainty(unittest.TestCase):
+    def test_a_stable_contribution_has_a_tight_interval_under_irrelevant_context_noise(self) -> None:
+        contributions = {"m1": 2.0, "unrelated_a": 0.0, "unrelated_b": 0.0}
+        score = _additive_score(contributions)
+        rng = random.Random(0)
+
+        def noise_fn(r: random.Random) -> frozenset:
+            # context always includes the two unrelated, zero-effect memories; m1 is added by
+            # the caller in bootstrap_effect_ci -- this should never move D_j since they're zero.
+            return frozenset({"unrelated_a", "unrelated_b"})
+
+        lo, hi = bootstrap_effect_ci(score, "m1", frozenset(contributions), rng, noise_fn=noise_fn)
+        self.assertAlmostEqual(lo, 2.0, places=6)
+        self.assertAlmostEqual(hi, 2.0, places=6)
+
+    def test_without_noise_fn_the_interval_is_a_degenerate_point(self) -> None:
+        contributions = {"m1": 1.5}
+        score = _additive_score(contributions)
+        lo, hi = bootstrap_effect_ci(score, "m1", frozenset(contributions), random.Random(0))
+        self.assertEqual(lo, hi)
+        self.assertAlmostEqual(lo, 1.5)
+
+
+class BaselineAgreement(unittest.TestCase):
+    def test_identical_rankings_score_perfect_agreement(self) -> None:
+        comp = BaselineComparison(candidate_effects={"a": 3.0, "b": 1.0, "c": -2.0},
+                                   baseline_effects={"a": 30.0, "b": 10.0, "c": -20.0})
+        self.assertEqual(comp.agreement(), 1.0)
+
+    def test_fully_reversed_rankings_score_zero_agreement(self) -> None:
+        comp = BaselineComparison(candidate_effects={"a": 3.0, "b": 1.0, "c": -2.0},
+                                   baseline_effects={"a": -3.0, "b": -1.0, "c": 2.0})
+        self.assertEqual(comp.agreement(), 0.0)
+
+    def test_random_baseline_rarely_agrees_perfectly_with_a_strong_real_signal(self) -> None:
+        contributions = {"a": 10.0, "b": 5.0, "c": -8.0, "d": 2.0, "e": -1.0}
+        score = _additive_score(contributions)
+        real = {e.memory_id: e.effect for e in memory_removal_effects(score, frozenset(contributions))}
+        agreements = []
+        for seed in range(20):
+            baseline = random_baseline(frozenset(contributions), random.Random(seed))
+            agreements.append(BaselineComparison(real, baseline).agreement())
+        # across 20 random baselines, the mean agreement with a real signal should hover near
+        # chance (0.5), not consistently near 1.0 -- otherwise the comparison itself is broken.
+        self.assertLess(sum(agreements) / len(agreements), 0.8)
+
+
+if __name__ == "__main__":
+    unittest.main()
