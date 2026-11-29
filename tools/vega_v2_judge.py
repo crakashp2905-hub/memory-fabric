@@ -81,9 +81,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--stage", choices=list(SEEDS), default="S1_development_replication")
     p.add_argument("--out", type=Path)
     p.add_argument("--ladder", type=Path, default=LADDER, help="a sealed v2-style ladder (v3 is research/prereg/vega-reader-v3-ladder.json)")
+    p.add_argument("--previous", type=Path, help="the judged record of the stage before this one")
     args = p.parse_args(argv)
-    report = judge(json.loads(args.run.read_text(encoding="utf-8")), args.stage,
-                   json.loads(args.ladder.read_text(encoding="utf-8")))
+    ladder = json.loads(args.ladder.read_text(encoding="utf-8"))
+    passed_before = False
+    if args.previous:
+        prev = json.loads(args.previous.read_text(encoding="utf-8"))
+        index = freeze_ladder.STAGES.index(args.stage)
+        passed_before = (index > 0 and prev.get("stage") == freeze_ladder.STAGES[index - 1]
+                         and prev.get("verdict") == "PASS" and prev.get("ladder_digest") == ladder["digest"])
+    report = judge(json.loads(args.run.read_text(encoding="utf-8")), args.stage, ladder, passed_before)
     print(json.dumps({k: v for k, v in report.items() if k != "model"}, indent=1))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
