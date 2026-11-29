@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.txn`
 - `memory_fabric.vectors`
 
-## Beta (69)
+## Beta (86)
 
 - `memory_fabric.action_receipt`
 - `memory_fabric.actions`
@@ -95,38 +95,54 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.authorization_receipt`
 - `memory_fabric.branching`
 - `memory_fabric.chains`
+- `memory_fabric.compaction`
 - `memory_fabric.conflicts`
 - `memory_fabric.connect`
 - `memory_fabric.consensus`
+- `memory_fabric.context_map`
 - `memory_fabric.context_receipt`
 - `memory_fabric.correction`
+- `memory_fabric.decay`
 - `memory_fabric.decision_records`
 - `memory_fabric.dependence`
+- `memory_fabric.docsource`
+- `memory_fabric.document_formats`
 - `memory_fabric.evidence_state`
 - `memory_fabric.evidence_status`
 - `memory_fabric.extraction`
 - `memory_fabric.freshness`
 - `memory_fabric.governance.directive`
 - `memory_fabric.hindsight`
+- `memory_fabric.import_preview`
 - `memory_fabric.incident`
+- `memory_fabric.independence`
 - `memory_fabric.influence`
 - `memory_fabric.integrations.__init__`
 - `memory_fabric.integrations.langchain`
 - `memory_fabric.integrations.tools`
+- `memory_fabric.knowledge_compiler`
 - `memory_fabric.lifecycle`
 - `memory_fabric.limits`
+- `memory_fabric.lossless_compaction`
 - `memory_fabric.manager`
+- `memory_fabric.mcp.__init__`
+- `memory_fabric.mcp.stdio`
+- `memory_fabric.mcp.tools`
+- `memory_fabric.mcp.wire`
 - `memory_fabric.migrate`
 - `memory_fabric.models`
+- `memory_fabric.navigation`
 - `memory_fabric.observability.control`
 - `memory_fabric.observability.health`
 - `memory_fabric.observability.incident_export`
 - `memory_fabric.observability.logs`
 - `memory_fabric.observability.metrics`
+- `memory_fabric.observability.outcomes`
 - `memory_fabric.observability.server`
 - `memory_fabric.offline`
 - `memory_fabric.oidc`
 - `memory_fabric.pilot`
+- `memory_fabric.portable`
 - `memory_fabric.posture`
 - `memory_fabric.presets`
 - `memory_fabric.reach`
@@ -140,6 +156,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.review`
 - `memory_fabric.stage_trace`
 - `memory_fabric.status`
+- `memory_fabric.summary_dependencies`
 - `memory_fabric.support_bundle`
 - `memory_fabric.tenancy`
 - `memory_fabric.tour`
@@ -149,41 +166,24 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (37)
+## Experimental (20)
 
 - `memory_fabric.claimcheck`
-- `memory_fabric.compaction`
-- `memory_fabric.context_map`
-- `memory_fabric.decay`
 - `memory_fabric.decision_models`
 - `memory_fabric.decision_router`
-- `memory_fabric.docsource`
-- `memory_fabric.document_formats`
 - `memory_fabric.evidence_completeness`
 - `memory_fabric.governance.model_screen`
 - `memory_fabric.history`
 - `memory_fabric.history_query`
-- `memory_fabric.import_preview`
-- `memory_fabric.independence`
 - `memory_fabric.integrity_archive`
-- `memory_fabric.knowledge_compiler`
-- `memory_fabric.lossless_compaction`
-- `memory_fabric.mcp.__init__`
-- `memory_fabric.mcp.stdio`
-- `memory_fabric.mcp.tools`
-- `memory_fabric.mcp.wire`
 - `memory_fabric.mental_models`
-- `memory_fabric.navigation`
 - `memory_fabric.objective`
 - `memory_fabric.objective_v2`
-- `memory_fabric.observability.outcomes`
-- `memory_fabric.portable`
 - `memory_fabric.receipts`
 - `memory_fabric.rulebook`
 - `memory_fabric.skills`
 - `memory_fabric.storage.__init__`
 - `memory_fabric.storage.postgres`
-- `memory_fabric.summary_dependencies`
 - `memory_fabric.tombstones`
 - `memory_fabric.tool_protocol`
 - `memory_fabric.trust`

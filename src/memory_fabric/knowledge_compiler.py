@@ -5,7 +5,7 @@ through docsource.import_document, including its screening and review workflow.
 """
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: imported by `document_formats.py`, itself promoted above; see qualification/experimental-promotion-2026-11-29.json
 
 import hashlib
 import re

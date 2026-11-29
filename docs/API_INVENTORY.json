@@ -655,25 +655,25 @@
       "module": "memory_fabric.compaction",
       "signature": "(fabric: MemoryFabric, episode_id: str, agent_id: str, summarise: Callable[[Sequence[Memory], Sequence[Sequence[Memory]]], str] | None = None, scope: str | None = None, tenant_id: str = 'tn_default', token_counter: Callable[[str], int] | None = None, tokenizer_provenance: str | None = None, max_summary_tokens: int | None = None) -> CompactionReport",
       "symbol": "memory_fabric.compaction.compact_session",
-      "tier": "experimental"
+      "tier": "beta"
     },
     {
       "module": "memory_fabric.compaction",
       "signature": "() -> dict[str, object]",
       "symbol": "memory_fabric.compaction.CompactionBudgetExceeded.to_dict",
-      "tier": "experimental"
+      "tier": "beta"
     },
     {
       "module": "memory_fabric.compaction",
       "signature": "(fabric: MemoryFabric, summary_id: str) -> dict[str, object]",
       "symbol": "memory_fabric.compaction.verify_compaction_certificate",
-      "tier": "experimental"
+      "tier": "beta"
     },
     {
       "module": "memory_fabric.compaction",
       "signature": "(fabric: MemoryFabric, episode_id: str) -> Memory | None",
       "symbol": "memory_fabric.compaction.summary_for",
-      "tier": "experimental"
+      "tier": "beta"
     },
     {
       "module": "memory_fabric.adapters.transcripts",
