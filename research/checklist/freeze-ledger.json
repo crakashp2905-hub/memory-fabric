@@ -46,10 +46,15 @@
   },
   "F01-05": {
    "evidence": [
-    "research/results/vega-cdm/next/ci-audit-pr42.json"
+    "research/results/vega-cdm/next/ci-audit-pr42.json",
+    "qualification/ci-audit-de3bd2ec.json"
    ],
-   "note": "35/35 jobs completed-success at the PR #42 head; the candidate's own CI is audited after it is pushed.",
-   "status": "IMPLEMENTED"
+   "note": "35/35 CI jobs completed-success on the candidate branch head de3bd2ec (run 428; qualification/ci-audit-de3bd2ec.json); run 427 at af9f6527 also green.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_freeze_release.py"
+   ],
+   "verified_sha": "96ca5f469b1622c07939c8b99492f5c434c697e4"
   },
   "F01-06": {
    "evidence": [
@@ -1074,10 +1079,15 @@
   },
   "F13-03": {
    "evidence": [
-    "research/results/vega-cdm/next/ci-audit-pr42.json"
+    "research/results/vega-cdm/next/ci-audit-pr42.json",
+    "qualification/ci-audit-de3bd2ec.json"
    ],
-   "note": "Audited at the PR head after push.",
-   "status": "IMPLEMENTED"
+   "note": "35/35 CI jobs completed-success on the candidate branch head de3bd2ec (run 428; qualification/ci-audit-de3bd2ec.json); run 427 at af9f6527 also green.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_freeze_release.py"
+   ],
+   "verified_sha": "96ca5f469b1622c07939c8b99492f5c434c697e4"
   },
   "F13-04": {
    "evidence": [
