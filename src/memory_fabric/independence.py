@@ -48,7 +48,7 @@ principle 9 applies: that waits on S2's result.
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: imported by `federation.py` (stable) and `consensus.py` (beta); see qualification/experimental-promotion-2026-11-29.json
 
 from typing import TYPE_CHECKING, Iterable, Sequence
 

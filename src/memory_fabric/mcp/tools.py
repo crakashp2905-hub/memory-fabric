@@ -59,7 +59,7 @@ structured result carries `trust: "untrusted-evidence"` for the same reason.
 
 
 from __future__ import annotations
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: builds the `memory-fabric mcp` server's tool table; see qualification/experimental-promotion-2026-11-29.json
 
 import secrets
 import time

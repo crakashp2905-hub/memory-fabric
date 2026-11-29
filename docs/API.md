@@ -483,7 +483,7 @@ Proposals and adoptions of objective changes, recorded in the store's log.
 
 ## Sessions
 
-### `compaction.compact_session` (experimental)
+### `compaction.compact_session` (beta)
 
 ```python
 compact_session(fabric: MemoryFabric, episode_id: str, agent_id: str, summarise: Callable[[Sequence[Memory], Sequence[Sequence[Memory]]], str] | None = None, scope: str | None = None, tenant_id: str = 'tn_default', token_counter: Callable[[str], int] | None = None, tokenizer_provenance: str | None = None, max_summary_tokens: int | None = None) -> CompactionReport
@@ -491,14 +491,14 @@ compact_session(fabric: MemoryFabric, episode_id: str, agent_id: str, summarise:
 
 Write one governed summary of an episode, returning used and omitted inputs. `summary_source_metadata` records each parent ID/version, version author, authoritative log sequence, recorded time, and valid-time interval. When a token budget is supplied, all usable inputs are compulsory and overflow raises `CompactionBudgetExceeded` before a summary is written. The report always includes exact UTF-8 byte counts; token counts require a supplied counter and explicit tokenizer provenance.
 
-### `compaction.CompactionBudgetExceeded` (experimental)
+### `compaction.CompactionBudgetExceeded` (beta)
 
 The complete required summary does not fit the declared token budget.
 
 - **`CompactionBudgetExceeded.to_dict() -> dict[str, object]`**
   Return a stable machine-readable failure with all compulsory inputs.
 
-### `compaction.verify_compaction_certificate` (experimental)
+### `compaction.verify_compaction_certificate` (beta)
 
 ```python
 verify_compaction_certificate(fabric: MemoryFabric, summary_id: str) -> dict[str, object]
@@ -506,7 +506,7 @@ verify_compaction_certificate(fabric: MemoryFabric, summary_id: str) -> dict[str
 
 Verify an active flat summary's exact source versions and proof edges.
 
-### `compaction.summary_for` (experimental)
+### `compaction.summary_for` (beta)
 
 ```python
 summary_for(fabric: MemoryFabric, episode_id: str) -> Memory | None

@@ -20,7 +20,7 @@ Rules every view follows:
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: builds the agent-outcomes dashboard panel `serve` exposes; see qualification/experimental-promotion-2026-11-29.json
 
 import json
 from pathlib import Path

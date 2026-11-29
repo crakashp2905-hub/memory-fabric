@@ -34,7 +34,7 @@ Token costs are estimates (characters / 4).
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: called from the CLI's forget/retention path; see qualification/experimental-promotion-2026-11-29.json
 
 import re
 from dataclasses import dataclass, field

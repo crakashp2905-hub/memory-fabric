@@ -24,7 +24,7 @@ or a destination that is not empty.
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: called from the CLI's export/import path; see qualification/experimental-promotion-2026-11-29.json
 
 import hashlib
 import json
