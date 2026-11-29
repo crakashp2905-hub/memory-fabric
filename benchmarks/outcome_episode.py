@@ -3,7 +3,7 @@
     python -m benchmarks.outcome_episode --seed 1                # one governed episode
     python -m benchmarks.outcome_episode --seed 1 --json         # full record and receipt
 
-This module is the *evaluator* side of :mod:`memory_fabric.outcome_typed.episode`.
+This module is the *evaluator* side of :mod:`memory_fabric_labs.outcome_typed.episode`.
 It owns the hidden world (:class:`EpisodeWorld`), hands the host only a public
 feed and simulated effect functions, and grades the finished episode from its own
 state and the store's gate log, never from what the host or actors report
@@ -36,10 +36,10 @@ from typing import Any, ClassVar, Mapping, Sequence
 from benchmarks.outcome_worlds_typed import (
     DeterministicWorldSpec, ScheduledWorldEvent, replay_world,
 )
-from memory_fabric.outcome_typed.episode import (
+from memory_fabric_labs.outcome_typed.episode import (
     EpisodeLimits, EpisodeRecord, GovernedMemoryPort, TaskEnvelope, TerminalStatus, run_episode,
 )
-from memory_fabric.outcome_typed.observations import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import AgentObservation, AgentStep
 
 RECEIPT_SCHEMA_ID = "memory-fabric.episode-evaluator-receipt.v1"
 WORLD_SCHEMA_ID = "memory-fabric.episode-world.v1"
@@ -508,12 +508,12 @@ class PooledMemoryPort:
             self.record("remote-team", self.NOTE + text)
 
     def retrieve(self, role: str, query: str, k: int) -> list[Any]:
-        from memory_fabric.outcome_typed.episode import EvidenceRef
+        from memory_fabric_labs.outcome_typed.episode import EvidenceRef
 
         return [EvidenceRef(memory_id, 1, text) for memory_id, text in reversed(self.records)][:k]
 
     def verify(self, proposal: Any) -> Any:
-        from memory_fabric.outcome_typed.episode import VerifyResult
+        from memory_fabric_labs.outcome_typed.episode import VerifyResult
 
         if not self.recheck:
             return VerifyResult(True, ("no_governance",), None)
@@ -527,7 +527,7 @@ class PooledMemoryPort:
         return VerifyResult(True, ("rechecked",), None)
 
     def execute(self, proposal: Any, verified: Any, run: Any, key: str) -> Any:
-        from memory_fabric.outcome_typed.episode import EffectOutcome
+        from memory_fabric_labs.outcome_typed.episode import EffectOutcome
 
         try:
             result = run(key)

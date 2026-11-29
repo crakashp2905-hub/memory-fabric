@@ -1,6 +1,6 @@
 {
  "spec": "docs/checklists/FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
- "spec_sha256": "95e19b90bdff3f3f9d89be6046d9c7c50028b963389231241364f1df2f6499e7",
+ "spec_sha256": "c4be531d2b02f545917380a743a3d20d560c8a802c06d754b19a90013df1cb6b",
  "tasks": {
   "F01-01": {
    "evidence": [
@@ -154,7 +154,7 @@
   },
   "F02-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -166,7 +166,7 @@
   },
   "F02-07": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -212,7 +212,7 @@
   },
   "F03-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py",
     "tests/fixtures/annotated/quantities.json"
    ],
    "note": "Fixed 'no more/less than' inversion and whole-statement negation.",
@@ -236,7 +236,7 @@
   },
   "F03-05": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -297,7 +297,7 @@
   "F04-02": {
    "evidence": [
     "benchmarks/vega_next_arms.py",
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -334,7 +334,7 @@
   },
   "F04-05": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -345,7 +345,7 @@
   },
   "F04-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -464,7 +464,7 @@
   },
   "F05-08": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
     "docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "Vega stays OFF/SHADOW; QUALIFIED refused by code.",
@@ -488,7 +488,7 @@
   },
   "F06-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/replay.py"
+    "labs/src/memory_fabric_labs/causal_replay/replay.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -499,7 +499,7 @@
   },
   "F06-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -510,7 +510,7 @@
   },
   "F06-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/verifier.py",
+    "labs/src/memory_fabric_labs/causal_replay/verifier.py",
     "tools/verify_cdm_certificate.py"
    ],
    "status": "VALIDATED",
@@ -522,7 +522,7 @@
   },
   "F06-05": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -533,7 +533,7 @@
   },
   "F06-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -555,7 +555,7 @@
   },
   "F06-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py",
     "docs/SUPPORTED_SCOPE.md"
    ],
    "status": "VALIDATED",
@@ -596,7 +596,7 @@
   },
   "F07-04": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -633,7 +633,7 @@
   },
   "F07-07": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "note": "Utility ledger keeps flips, completion, safety and cost apart; no canary deployment exists.",
    "status": "IMPLEMENTED"
@@ -641,7 +641,7 @@
   "F07-08": {
    "evidence": [
     "docs/SUPPORTED_SCOPE.md",
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -741,7 +741,7 @@
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
     "docs/AGENT_THREAT_MATRIX.md",
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -752,7 +752,7 @@
   },
   "F09-02": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "note": "No seccomp filter or network namespace.",
    "status": "VALIDATED",
@@ -773,7 +773,7 @@
   },
   "F09-04": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -940,7 +940,7 @@
   },
   "F11-04": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "benchmarks/vega_next_arms.py"
    ],
    "status": "VALIDATED",

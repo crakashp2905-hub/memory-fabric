@@ -24,8 +24,8 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from memory_fabric.causal_replay.semantic import packets
-from memory_fabric.causal_replay.semantic.verified_observations import verify
+from memory_fabric_labs.causal_replay.semantic import packets
+from memory_fabric_labs.causal_replay.semantic.verified_observations import verify
 
 from . import vega_margin_fit as mf
 from . import vega_next_arms as v1
@@ -104,7 +104,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     r.add_argument("--vega-url", default="http://127.0.0.1:8011")
     r.add_argument("--out", required=True)
     args = p.parse_args(argv)
-    from memory_fabric.adapters.vega_u import VegaClient
+    from memory_fabric_labs.adapters.vega_u import VegaClient
     if args.cmd == "fit":
         client = VegaClient(args.vega_url)
         body = fit_dev4(client)

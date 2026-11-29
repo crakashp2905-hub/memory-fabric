@@ -74,7 +74,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     r.add_argument("--out", required=True)
     args = p.parse_args(argv)
     if args.cmd == "fit":
-        from memory_fabric.adapters.vega_u import VegaClient
+        from memory_fabric_labs.adapters.vega_u import VegaClient
         client = VegaClient(args.vega_url)
         body = fit_design(client)
         body["model"] = client.handshake()
@@ -89,7 +89,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     advisor: Any = None
     level = "NO_ADVISOR"
     if args.advisor == "vega":
-        from memory_fabric.adapters.vega_u import VegaClient
+        from memory_fabric_labs.adapters.vega_u import VegaClient
         advisor, level = VegaClient(args.vega_url), "VEGA_MODEL_DEVELOPMENT"
     report = v2.run(args.split, range(args.seed_offset, args.seed_offset + args.seeds), advisor, level, acceptance)
     report["margin_fit_digest"] = body["digest"]

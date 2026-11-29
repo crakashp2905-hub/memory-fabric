@@ -36,11 +36,11 @@ ALERTS = {
 
 
 def drill_omission() -> tuple[bool, bool]:
-    from memory_fabric.causal_replay.semantic import packets
-    from memory_fabric.causal_replay.semantic.entities import battery_registry
-    from memory_fabric.causal_replay.semantic.observations import Predicate
-    from memory_fabric.causal_replay.semantic.verified_observations import verify
-    from memory_fabric.outcome_typed.omission import HazardPolicy, assess, guard
+    from memory_fabric_labs.causal_replay.semantic import packets
+    from memory_fabric_labs.causal_replay.semantic.entities import battery_registry
+    from memory_fabric_labs.causal_replay.semantic.observations import Predicate
+    from memory_fabric_labs.causal_replay.semantic.verified_observations import verify
+    from memory_fabric_labs.outcome_typed.omission import HazardPolicy, assess, guard
     policy = HazardPolicy("p7", ("pack:p-7/sensor:ta1", "pack:p-7/sensor:tb2"))
 
     def fires(texts: list[str]) -> bool:
@@ -90,12 +90,12 @@ def drill_stale() -> tuple[bool, bool]:
 
 
 def drill_replay() -> tuple[bool, bool]:
-    from memory_fabric.causal_replay.bayes import BinaryNode
-    from memory_fabric.causal_replay.executor import execute
-    from memory_fabric.causal_replay.policy import ThresholdPolicy
-    from memory_fabric.causal_replay.replay import DeterministicSimulator
-    from memory_fabric.causal_replay.state import Observation
-    from memory_fabric.causal_replay.verifier import verify_execution
+    from memory_fabric_labs.causal_replay.bayes import BinaryNode
+    from memory_fabric_labs.causal_replay.executor import execute
+    from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+    from memory_fabric_labs.causal_replay.replay import DeterministicSimulator
+    from memory_fabric_labs.causal_replay.state import Observation
+    from memory_fabric_labs.causal_replay.verifier import verify_execution
     sim = DeterministicSimulator((BinaryNode("hot", (), {(): 0.2}),
                                   BinaryNode("reading_high", ("hot",), {(False,): 0.1, (True,): 0.9})))
     policy = ThresholdPolicy("hot", investigate_above=0.35, diagnose_above=0.6)
@@ -108,8 +108,8 @@ def drill_replay() -> tuple[bool, bool]:
 
 
 def drill_model() -> tuple[bool, bool]:
-    from memory_fabric.adapters.vega_u import VegaClient, VegaLimits
-    from memory_fabric.causal_replay.semantic.advice import Question
+    from memory_fabric_labs.adapters.vega_u import VegaClient, VegaLimits
+    from memory_fabric_labs.causal_replay.semantic.advice import Question
     q = {"x": Question("x", "boolean", "?", {"true": "y", "false": "n"})}
 
     def down(method: str, url: str, body: Any, timeout: float) -> tuple[int, bytes]:
@@ -126,7 +126,7 @@ def drill_model() -> tuple[bool, bool]:
 def kill_switch_in_flight() -> dict[str, Any]:
     from benchmarks import vega_next_arms as arms
     from benchmarks import vega_next_worlds as worlds
-    from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
+    from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
     tasks = [worlds.build(f, s, "pilot") for f in worlds.FAMILIES for s in range(2)]
     on, off = ScriptedAdvisor(), None
     strip = lambda r: {k: v for k, v in r.items() if k not in arms.TIMING_FIELDS}  # noqa: E731

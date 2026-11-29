@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.state import Observation, update
-from memory_fabric.causal_replay.visualization import timeline
-from memory_fabric.causal_replay.viewer import render
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.visualization import timeline
+from memory_fabric_labs.causal_replay.viewer import render
 
 
 class TestVisualization(unittest.TestCase):

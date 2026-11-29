@@ -14,9 +14,9 @@ import os
 import unittest
 from pathlib import Path
 
-from memory_fabric.adapters.vega_u import (RECORDED_ENGINE_SHA256, VegaClient, VegaConfigError,
+from memory_fabric_labs.adapters.vega_u import (RECORDED_ENGINE_SHA256, VegaClient, VegaConfigError,
                                            VegaLimits, VegaPins, check_endpoint)
-from memory_fabric.causal_replay.semantic.advice import Question, parse_decision
+from memory_fabric_labs.causal_replay.semantic.advice import Question, parse_decision
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "vega_u" / "decide-0.19.0.json")
                      .read_text(encoding="utf-8"))
@@ -154,7 +154,7 @@ class FailClosed(unittest.TestCase):
         self.assertEqual(sum(1 for c in refused.transport.calls if c[0] == "POST"), 1)  # type: ignore[attr-defined]
 
     def test_the_core_package_imports_no_model_runtime(self):
-        import memory_fabric.adapters.vega_u as module
+        import memory_fabric_labs.adapters.vega_u as module
         source = Path(module.__file__).read_text(encoding="utf-8")
         for name in ("torch", "vegaml", "transformers", "huggingface_hub", "requests", "httpx"):
             self.assertNotIn(f"import {name}", source)

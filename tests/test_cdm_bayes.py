@@ -8,18 +8,18 @@ from fractions import Fraction
 import itertools
 from dataclasses import replace
 
-from memory_fabric.causal_replay.bayes import (BinaryNode, enumerate_posterior,
+from memory_fabric_labs.causal_replay.bayes import (BinaryNode, enumerate_posterior,
                                                independent_binary_oracle, marginal,
                                                sensitivity_sweep)
-from memory_fabric.causal_replay.state import Observation, update
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.types import CDMError
-from memory_fabric.causal_replay.certificates import (issue, masked_export, verify,
+from memory_fabric_labs.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.types import CDMError
+from memory_fabric_labs.causal_replay.certificates import (issue, masked_export, verify,
     verify_with_minimality_proof)
-from memory_fabric.causal_replay.verifier import verify_minimality_proof
-from memory_fabric.causal_replay.intervention import create
-from memory_fabric.causal_replay.replay import deterministic_simulator, replay
-from memory_fabric.causal_replay.types import BeliefReference, ReplayStatus
+from memory_fabric_labs.causal_replay.verifier import verify_minimality_proof
+from memory_fabric_labs.causal_replay.intervention import create
+from memory_fabric_labs.causal_replay.replay import deterministic_simulator, replay
+from memory_fabric_labs.causal_replay.types import BeliefReference, ReplayStatus
 from tools.verify_cdm_certificate import verify_json
 
 

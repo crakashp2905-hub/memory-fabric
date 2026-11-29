@@ -32,7 +32,7 @@ SCHEMA_ID = "memory-fabric.agent-outcome-source-bound.v1"
 
 def compute() -> dict[str, Any]:
     from benchmarks.outcome_arms import ARMS
-    from memory_fabric.outcome_typed import api, diagnosis, episode, observations
+    from memory_fabric_labs.outcome_typed import api, diagnosis, episode, observations
 
     tools = episode.default_tools()
     return {

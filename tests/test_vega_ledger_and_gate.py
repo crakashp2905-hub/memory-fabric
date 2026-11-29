@@ -30,14 +30,14 @@ class Ledger(unittest.TestCase):
         bad["tasks"][tid] = {"status": "VALIDATED", "evidence": ["docs/VEGA_CDM_GUIDE.md"],
                              "tests": ["tests/test_vega_u_adapter.py"], "verified_sha": "0" * 40}
         self.assertTrue(any("documentation alone" in p for p in ledger.validate(bad, self.spec)))
-        bad["tasks"][tid] = {"status": "VALIDATED", "evidence": ["src/memory_fabric/adapters/vega_u.py"],
+        bad["tasks"][tid] = {"status": "VALIDATED", "evidence": ["labs/src/memory_fabric_labs/adapters/vega_u.py"],
                              "verified_sha": "0" * 40}
         self.assertTrue(any("at least one test" in p for p in ledger.validate(bad, self.spec)))
 
     def test_model_validation_needs_a_recorded_real_inference(self):
         bad = copy.deepcopy(self.data)
         tid = next(iter(bad["tasks"]))
-        bad["tasks"][tid] = {"status": "MODEL_VALIDATED", "evidence": ["src/memory_fabric/adapters/vega_u.py"],
+        bad["tasks"][tid] = {"status": "MODEL_VALIDATED", "evidence": ["labs/src/memory_fabric_labs/adapters/vega_u.py"],
                              "tests": ["tests/test_vega_u_adapter.py"], "verified_sha": "0" * 40,
                              "model_result": "research/results/vega-cdm/development/scripted.json"}
         self.assertTrue(any("real inference" in p for p in ledger.validate(bad, self.spec)))
@@ -87,7 +87,7 @@ DEVELOPMENT_LEVELS = ("VEGA_MODEL_DEVELOPMENT", "NO_ADVISOR", "LOCAL_MODEL_DEVEL
 
 class EvidenceLevels(unittest.TestCase):
     def test_every_recorded_vega_report_states_a_level_it_can_carry(self):
-        from memory_fabric.causal_replay.semantic.taxonomy import check_report_level
+        from memory_fabric_labs.causal_replay.semantic.taxonomy import check_report_level
         for path in (ROOT / "research" / "results" / "vega-cdm").rglob("*.json"):
             data = json.loads(path.read_text(encoding="utf-8"))
             if data.get("schema_id") in RECORDS_WITHOUT_A_LEVEL:

@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 from typing import Callable, Literal
 
 from memory_fabric.actions_typed import ActionRequest
-from memory_fabric.outcome_typed import AgentObservation
+from memory_fabric_labs.outcome_typed import AgentObservation
 from benchmarks.outcome_matched_arms_typed import (
     CANONICAL_AGENT_ARM_SPECS,
     MatchedAgentArm,

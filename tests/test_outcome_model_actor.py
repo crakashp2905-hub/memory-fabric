@@ -15,11 +15,11 @@ from benchmarks.outcome_arms import ARMS, build_task, run_arm
 from benchmarks.outcome_episode import ScriptedTeam
 from benchmarks.outcome_model_team import not_run, run_model_team
 from memory_fabric.adapters.ollama import OllamaClient, OllamaError
-from memory_fabric.outcome_typed.episode import ActorBackendError
-from memory_fabric.outcome_typed.model_actor import (
+from memory_fabric_labs.outcome_typed.episode import ActorBackendError
+from memory_fabric_labs.outcome_typed.model_actor import (
     ModelActor, ModelConfig, classify_backend_error, parse_decision,
 )
-from memory_fabric.outcome_typed.observations import AgentObservation
+from memory_fabric_labs.outcome_typed.observations import AgentObservation
 
 CONFIG = ModelConfig(model="fake-model", digest="sha256:fake", runtime_version="fake")
 OBSERVATION_KEYS = {"schema_id", "task_id", "instruction", "visible_events", "permitted_tools",
@@ -105,7 +105,7 @@ class Plumbing(unittest.TestCase):
         self.assertEqual(planner["prompt_tokens"], 0)
 
     def test_any_pinned_setting_changes_the_fingerprint(self) -> None:
-        from memory_fabric.outcome_typed.episode import default_tools
+        from memory_fabric_labs.outcome_typed.episode import default_tools
 
         tools = default_tools()
         base = CONFIG.fingerprint(tools)
@@ -245,8 +245,8 @@ if __name__ == "__main__":  # pragma: no cover
 
 def test_role_schema_requires_each_tools_own_arguments() -> None:
     """A schema naming only the tool let a decoder stop at {"tool": ...} (malformed_tool_arguments)."""
-    from memory_fabric.outcome_typed.episode import default_tools
-    from memory_fabric.outcome_typed.model_actor import decision_schema
+    from memory_fabric_labs.outcome_typed.episode import default_tools
+    from memory_fabric_labs.outcome_typed.model_actor import decision_schema
 
     observer = decision_schema(default_tools(), "observer")["properties"]["arguments"]
     assert observer["required"] == ["tool", "claims"] and observer["additionalProperties"] is False

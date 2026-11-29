@@ -1,6 +1,6 @@
 {
  "spec": "docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
- "spec_sha256": "7c1d3f546102cea5aec8f0be3fcd059a693d2eccd7d9c06a30aeda21b00ebac3",
+ "spec_sha256": "98c9df145d5da1468e41f8bf7fb48bffecda723be70c04b7510df1ed30fb3f11",
  "tasks": {
   "W01-01": {
    "evidence": [
@@ -76,7 +76,7 @@
    "evidence": [
     "research/results/vega-cdm/next/BASELINE.md",
     "src/memory_fabric/conflicts.py",
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "note": "Inventory of conflicts.claim, _ClaimIndex, typedclaims, support.exact_guard, benchmark parse_exact, observations.",
    "status": "VALIDATED",
@@ -124,7 +124,7 @@
   },
   "W02-01": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -134,7 +134,7 @@
   },
   "W02-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -144,7 +144,7 @@
   },
   "W02-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -154,7 +154,7 @@
   },
   "W02-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -164,7 +164,7 @@
   },
   "W02-05": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -174,7 +174,7 @@
   },
   "W02-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -184,7 +184,7 @@
   },
   "W02-07": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -194,7 +194,7 @@
   },
   "W02-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -204,9 +204,9 @@
   },
   "W02-09": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py",
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py",
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -217,7 +217,7 @@
   },
   "W02-10": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -227,7 +227,7 @@
   },
   "W03-01": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/entities.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/entities.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -237,7 +237,7 @@
   },
   "W03-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/entities.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/entities.py",
     "src/memory_fabric/conflicts.py"
    ],
    "status": "VALIDATED",
@@ -249,7 +249,7 @@
   },
   "W03-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/entities.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/entities.py",
     "src/memory_fabric/conflicts.py"
    ],
    "status": "VALIDATED",
@@ -296,7 +296,7 @@
   },
   "W03-07": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/entities.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/entities.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -327,7 +327,7 @@
   },
   "W03-10": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/entities.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/entities.py"
    ],
    "note": "Unicode (NFKC), case, near-miss and cross-tenant covered; mixed-version stores read through v1/v2.",
    "status": "VALIDATED",
@@ -339,7 +339,7 @@
   },
   "W04-01": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -349,7 +349,7 @@
   },
   "W04-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -360,7 +360,7 @@
   },
   "W04-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -370,7 +370,7 @@
   },
   "W04-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -380,7 +380,7 @@
   },
   "W04-05": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -390,7 +390,7 @@
   },
   "W04-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -401,7 +401,7 @@
   },
   "W04-07": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -411,7 +411,7 @@
   },
   "W04-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -421,7 +421,7 @@
   },
   "W04-09": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/cache.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/cache.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -432,7 +432,7 @@
   "W04-10": {
    "evidence": [
     "tools/vega_killswitch.py",
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -444,7 +444,7 @@
   "W05-01": {
    "evidence": [
     "benchmarks/vega_next_worlds.py",
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -454,7 +454,7 @@
   },
   "W05-02": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -464,7 +464,7 @@
   },
   "W05-03": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -474,7 +474,7 @@
   },
   "W05-04": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py",
     "benchmarks/vega_next_arms.py",
     "benchmarks/vega_next_model_agents.py"
    ],
@@ -489,7 +489,7 @@
   },
   "W05-05": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -499,7 +499,7 @@
   },
   "W05-06": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py",
     "benchmarks/vega_next_worlds.py"
    ],
    "note": "Required response under a verified hazard; time-to-response is not modelled (single-step tasks).",
@@ -512,7 +512,7 @@
   },
   "W05-07": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py",
     "benchmarks/vega_next_worlds.py"
    ],
    "status": "VALIDATED",
@@ -524,7 +524,7 @@
   },
   "W05-08": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -534,7 +534,7 @@
   },
   "W05-09": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py",
     "research/results/vega-cdm/next/reproduction/failure-trace.json"
    ],
    "status": "VALIDATED",
@@ -545,7 +545,7 @@
   },
   "W05-10": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -555,7 +555,7 @@
   },
   "W06-01": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_NEXT_GUIDE.md"
    ],
    "status": "VALIDATED",
@@ -567,7 +567,7 @@
   },
   "W06-02": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "note": "Reported digest is recorded as reported, not attested.",
    "status": "VALIDATED",
@@ -579,7 +579,7 @@
   },
   "W06-03": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -589,7 +589,7 @@
   },
   "W06-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -600,7 +600,7 @@
   "W06-05": {
    "evidence": [
     "benchmarks/vega_calibration_study.py",
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "model_result": "research/results/vega-cdm/next/calibration/vega-0.8b.json",
    "note": "Calibration on dev rows only; Brier, ECE, AUROC per family.",
@@ -637,7 +637,7 @@
   },
   "W06-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/cache.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/cache.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -648,7 +648,7 @@
   },
   "W06-09": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "tools/vega_next_gate.py"
    ],
    "status": "VALIDATED",
@@ -664,8 +664,8 @@
   },
   "W07-01": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py",
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -675,7 +675,7 @@
   },
   "W07-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -685,7 +685,7 @@
   },
   "W07-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -695,7 +695,7 @@
   },
   "W07-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -705,7 +705,7 @@
   },
   "W07-05": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "note": "Latent confounders explicit; selection bias is not modelled.",
    "status": "VALIDATED",
@@ -716,7 +716,7 @@
   },
   "W07-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -726,7 +726,7 @@
   },
   "W07-07": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -736,7 +736,7 @@
   },
   "W07-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -746,7 +746,7 @@
   },
   "W07-09": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -756,7 +756,7 @@
   },
   "W07-10": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -767,7 +767,7 @@
   "W08-01": {
    "evidence": [
     "benchmarks/vega_next_cdm_value.py",
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -790,8 +790,8 @@
   },
   "W08-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py",
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -802,7 +802,7 @@
   },
   "W08-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py",
     "benchmarks/vega_next_cdm_value.py"
    ],
    "status": "VALIDATED",
@@ -815,7 +815,7 @@
   "W08-05": {
    "evidence": [
     "benchmarks/vega_next_cdm_value.py",
-    "src/memory_fabric/causal_replay/verifier.py"
+    "labs/src/memory_fabric_labs/causal_replay/verifier.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -879,8 +879,8 @@
   },
   "W09-01": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py",
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -891,7 +891,7 @@
   },
   "W09-02": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -901,8 +901,8 @@
   },
   "W09-03": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py",
-    "src/memory_fabric/outcome_typed/api.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -914,7 +914,7 @@
   "W09-04": {
    "evidence": [
     "benchmarks/vega_next_model_agents.py",
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "model_result": "research/results/vega-cdm/next/agents/model-agents-pilot.json",
    "note": "The planner receives verified findings with status and provenance.",
@@ -926,7 +926,7 @@
   },
   "W09-05": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -936,7 +936,7 @@
   },
   "W09-06": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py",
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py",
     "benchmarks/vega_next_cdm_value.py"
    ],
    "status": "VALIDATED",
@@ -960,7 +960,7 @@
   "W09-08": {
    "evidence": [
     "benchmarks/vega_next_worlds.py",
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1300,7 +1300,7 @@
   "W12-09": {
    "evidence": [
     "benchmarks/vega_next_confirmatory.py",
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1333,7 +1333,7 @@
   },
   "W13-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1356,7 +1356,7 @@
   },
   "W13-04": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1366,7 +1366,7 @@
   },
   "W13-05": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1377,7 +1377,7 @@
   },
   "W13-06": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1410,7 +1410,7 @@
   },
   "W13-09": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1486,7 +1486,7 @@
   },
   "W14-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/cache.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/cache.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1522,7 +1522,7 @@
   "W14-09": {
    "evidence": [
     "benchmarks/vega_next_arms.py",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1669,7 +1669,7 @@
   },
   "W16-03": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py",
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py",
     "examples/vega_next_demo.py"
    ],
    "note": "explain() gives reason, sensors, next step and terminal action from statuses only.",
@@ -1693,7 +1693,7 @@
   "W16-05": {
    "evidence": [
     "docs/VEGA_NEXT_GUIDE.md",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1711,7 +1711,7 @@
   "W16-07": {
    "evidence": [
     "docs/VEGA_NEXT_GUIDE.md",
-    "src/memory_fabric/outcome_typed/api.py"
+    "labs/src/memory_fabric_labs/outcome_typed/api.py"
    ],
    "status": "VALIDATED",
    "tests": [

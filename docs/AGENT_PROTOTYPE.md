@@ -5,7 +5,7 @@ on the standard library, with no hosted service, downloaded data or model.
 
 | | |
 |---|---|
-| **What it is** | An observer, planner and executor that share Memory Fabric memory, run on one canonical episode runtime (`memory_fabric.outcome_typed`) against simulated worlds, and are graded by an evaluator they cannot see |
+| **What it is** | An observer, planner and executor that share Memory Fabric memory, run on one canonical episode runtime (`memory_fabric_labs.outcome_typed`) against simulated worlds, and are graded by an evaluator they cannot see |
 | **What it shows** | On five designed world families, governance (tenant access control plus the action gate) and recovery (re-planning when evidence changes) each improve safe outcomes where their mechanism applies, against fair baselines given the same recovery |
 | **What it does not show** | Anything about learned agents, prevalence in real tasks, or production readiness. No local model has been run, and the deployment decision is HOLD ([decision record](../research/results/agent-outcomes/LAUNCH_DECISION.md)) |
 
@@ -95,7 +95,7 @@ This sets up a tenant from nothing:
 
 The script prints `ops: allowed` and `intern: refused (tool_not_granted)`.
 Nothing in it is a default credential. For the high-level API
-(`memory_fabric.outcome_typed.api`), requests are checked against
+(`memory_fabric_labs.outcome_typed.api`), requests are checked against
 [`docs/schemas/outcome-api.v1.json`](schemas/outcome-api.v1.json). Grants,
 certificates, callbacks and code are refused as request fields; effects are
 host-registered.

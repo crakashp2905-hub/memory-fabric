@@ -20,8 +20,8 @@ from benchmarks.outcome_report_typed import (
 from benchmarks.outcome_recovery import main, run_episode, run_paired, visible_observation
 from benchmarks.stats_typed import paired_bootstrap
 from examples.outcome_recovery_demo_typed import run_demo
-from memory_fabric.outcome_typed.demo import main as outcome_demo_main
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed.demo import main as outcome_demo_main
+from memory_fabric_labs.outcome_typed import (
     AgentObservation, AgentStep, DiagnosisSource, EpisodeAudit, EpisodeOutcome, EvidenceFailureCode,
     FailureCode, RECOVERY_ACTIONS, RecoveryAction, RecoveryEpisode, RecoveryLimits,
     RecoveryStatus, diagnose_access, diagnose_answerability, diagnose_certificate,
@@ -30,7 +30,7 @@ from memory_fabric.outcome_typed import (
 )
 from memory_fabric.answerability import Answerability
 from memory_fabric.certificates import CertificateVerification
-from memory_fabric.outcome_typed.observations import OracleTask, SCHEMA_ID
+from memory_fabric_labs.outcome_typed.observations import OracleTask, SCHEMA_ID
 from memory_fabric.enforcement import AccessDecision, RiskLevel, Verdict
 from memory_fabric.relevance import ReasonCode
 
@@ -432,7 +432,7 @@ class TestOutcomeContracts(unittest.TestCase):
             RecoveryEpisode("task-2").record("replan")
 
     def test_recovery_catalog_is_read_only_and_rejects_no_progress_cycles(self) -> None:
-        from memory_fabric.outcome_typed.recovery import RecoveryActionSpec
+        from memory_fabric_labs.outcome_typed.recovery import RecoveryActionSpec
 
         self.assertTrue(RECOVERY_ACTIONS)
         self.assertTrue(all(spec.read_only for spec in RECOVERY_ACTIONS.values()))
@@ -459,7 +459,7 @@ class TestOutcomeContracts(unittest.TestCase):
         self.assertIs(episode.status, RecoveryStatus.FAILED)
 
     def test_recovery_deadline_fails_closed(self) -> None:
-        with patch("memory_fabric.outcome_typed.recovery.time.monotonic",
+        with patch("memory_fabric_labs.outcome_typed.recovery.time.monotonic",
                    side_effect=[10.0, 12.0]):
             episode = RecoveryEpisode("task-1", RecoveryLimits(deadline_s=1.0))
             self.assertFalse(episode.record("inspect"))
@@ -886,7 +886,7 @@ class TestTerminalOutcomeProtocol(unittest.TestCase):
     def _case():
         from memory_fabric import MemoryFabric
         from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-        from memory_fabric.outcome_typed import outcomes as protocol
+        from memory_fabric_labs.outcome_typed import outcomes as protocol
 
         task_id = protocol.canonical_task_id("battery", 7, 3)
         _, capability = OracleTask.seal_for_evaluator(task_id, {

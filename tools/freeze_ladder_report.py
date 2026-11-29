@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchmarks import freeze_ladder  # noqa: E402
-from memory_fabric.outcome_typed.omission import coverage_bound  # noqa: E402
+from memory_fabric_labs.outcome_typed.omission import coverage_bound  # noqa: E402
 
 LADDER_DIR = ROOT / "research" / "results" / "vega-cdm" / "freeze" / "ladder"
 RUNS = {

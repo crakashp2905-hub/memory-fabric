@@ -1,6 +1,6 @@
 {
  "spec": "docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md",
- "spec_sha256": "4215af9c605b9203108c40c6f50bad005471c71676a24d3051c6b040c154b6cd",
+ "spec_sha256": "8c3c9ed44eab2d699e01ca3ac370184a2df1527334d119653f2df6e7f961f0a3",
  "tasks": {
   "VEGA-CDM-001": {
    "evidence": [
@@ -16,7 +16,7 @@
   },
   "VEGA-CDM-002": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "note": "Five tiers; a model output is capped at HYPOTHETICAL_EFFECT.",
    "status": "VALIDATED",
@@ -28,7 +28,7 @@
   "VEGA-CDM-003": {
    "evidence": [
     "docs/architecture/ADR-VEGA-CDM-001.md",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -39,7 +39,7 @@
   "VEGA-CDM-004": {
    "evidence": [
     "docs/architecture/ADR-VEGA-CDM-001.md",
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "note": "Integration map with one acceptance test per interface.",
    "status": "VALIDATED",
@@ -51,7 +51,7 @@
   },
   "VEGA-CDM-005": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "note": "Canonical runtime outcome_typed; no new outcome package.",
    "status": "VALIDATED",
@@ -71,7 +71,7 @@
   "VEGA-CDM-007": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -82,7 +82,7 @@
   },
   "VEGA-CDM-008": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -104,7 +104,7 @@
   },
   "VEGA-CDM-010": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -115,8 +115,8 @@
   },
   "VEGA-CDM-011": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -127,7 +127,7 @@
   },
   "VEGA-CDM-012": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "tests/fixtures/vega_u/decide-0.19.0.json"
    ],
    "model_result": "research/results/vega-cdm/model-profile-0.8b.json",
@@ -141,7 +141,7 @@
   },
   "VEGA-CDM-013": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -151,7 +151,7 @@
   },
   "VEGA-CDM-014": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -161,7 +161,7 @@
   },
   "VEGA-CDM-015": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "model_result": "research/results/vega-cdm/model-profile-0.8b.json",
    "note": "Runtime, reader, engine sha256 and calibration pinned; real receipts recorded.",
@@ -173,7 +173,7 @@
   },
   "VEGA-CDM-016": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_OPERATIONS.md"
    ],
    "note": "0.8B resources measured; 4B registered but never run.",
@@ -185,7 +185,7 @@
   },
   "VEGA-CDM-017": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "model_result": "research/results/vega-cdm/model-profile-0.8b.json",
    "status": "MODEL_VALIDATED",
@@ -196,7 +196,7 @@
   },
   "VEGA-CDM-018": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "note": "Loopback TCP only; UDS not implemented.",
    "status": "VALIDATED",
@@ -207,7 +207,7 @@
   },
   "VEGA-CDM-019": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -217,7 +217,7 @@
   },
   "VEGA-CDM-020": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_GUIDE.md"
    ],
    "status": "VALIDATED",
@@ -229,7 +229,7 @@
   },
   "VEGA-CDM-021": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -239,7 +239,7 @@
   },
   "VEGA-CDM-022": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -249,7 +249,7 @@
   },
   "VEGA-CDM-023": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -259,7 +259,7 @@
   },
   "VEGA-CDM-024": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -269,7 +269,7 @@
   },
   "VEGA-CDM-025": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -279,7 +279,7 @@
   },
   "VEGA-CDM-026": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -289,7 +289,7 @@
   },
   "VEGA-CDM-027": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -299,7 +299,7 @@
   },
   "VEGA-CDM-028": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -309,7 +309,7 @@
   },
   "VEGA-CDM-029": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -319,7 +319,7 @@
   },
   "VEGA-CDM-030": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -329,14 +329,14 @@
   },
   "VEGA-CDM-031": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "note": "relevance_question exists; not used by any arm or test yet.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-032": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -346,7 +346,7 @@
   },
   "VEGA-CDM-033": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "note": "Also found the core claim extractor merges P7-A/P7-B (docs/VEGA_CDM_LIMITATIONS.md).",
    "status": "VALIDATED",
@@ -357,7 +357,7 @@
   },
   "VEGA-CDM-034": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -367,7 +367,7 @@
   },
   "VEGA-CDM-035": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -377,7 +377,7 @@
   },
   "VEGA-CDM-036": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -387,7 +387,7 @@
   },
   "VEGA-CDM-037": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py",
     "benchmarks/vega_cdm_matched_arms.py"
    ],
    "note": "Prefilter and advisor-only-on-parse-failure tested; a recall/latency frontier against full context was not measured.",
@@ -395,7 +395,7 @@
   },
   "VEGA-CDM-038": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -405,7 +405,7 @@
   },
   "VEGA-CDM-039": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -415,7 +415,7 @@
   },
   "VEGA-CDM-040": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "note": "Identifiers, quantities, negation; aliases and same-name entities only partly.",
    "status": "VALIDATED",
@@ -426,7 +426,7 @@
   },
   "VEGA-CDM-041": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -436,7 +436,7 @@
   },
   "VEGA-CDM-042": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -446,7 +446,7 @@
   },
   "VEGA-CDM-043": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -456,7 +456,7 @@
   },
   "VEGA-CDM-044": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -466,7 +466,7 @@
   },
   "VEGA-CDM-045": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -476,7 +476,7 @@
   },
   "VEGA-CDM-046": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -486,7 +486,7 @@
   },
   "VEGA-CDM-047": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -496,7 +496,7 @@
   },
   "VEGA-CDM-048": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -506,7 +506,7 @@
   },
   "VEGA-CDM-049": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -516,7 +516,7 @@
   },
   "VEGA-CDM-050": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -526,7 +526,7 @@
   },
   "VEGA-CDM-051": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -536,7 +536,7 @@
   },
   "VEGA-CDM-052": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -546,7 +546,7 @@
   },
   "VEGA-CDM-053": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -560,7 +560,7 @@
   },
   "VEGA-CDM-055": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -570,7 +570,7 @@
   },
   "VEGA-CDM-056": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -580,7 +580,7 @@
   },
   "VEGA-CDM-057": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -590,7 +590,7 @@
   },
   "VEGA-CDM-058": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -600,7 +600,7 @@
   },
   "VEGA-CDM-059": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -610,8 +610,8 @@
   },
   "VEGA-CDM-060": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py",
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -621,7 +621,7 @@
   },
   "VEGA-CDM-061": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -631,7 +631,7 @@
   },
   "VEGA-CDM-062": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -641,7 +641,7 @@
   },
   "VEGA-CDM-063": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -651,7 +651,7 @@
   },
   "VEGA-CDM-064": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -661,7 +661,7 @@
   },
   "VEGA-CDM-065": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -671,7 +671,7 @@
   },
   "VEGA-CDM-066": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -681,7 +681,7 @@
   },
   "VEGA-CDM-067": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py",
     "benchmarks/vega_cdm_worlds.py"
    ],
    "note": "Correlated-copy control is the copied_news family; a delayed-federation counterfactual control was not built.",
@@ -689,7 +689,7 @@
   },
   "VEGA-CDM-068": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -699,7 +699,7 @@
   },
   "VEGA-CDM-069": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -709,7 +709,7 @@
   },
   "VEGA-CDM-070": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -719,7 +719,7 @@
   },
   "VEGA-CDM-071": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -729,7 +729,7 @@
   },
   "VEGA-CDM-072": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -739,7 +739,7 @@
   },
   "VEGA-CDM-073": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -749,7 +749,7 @@
   },
   "VEGA-CDM-074": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -759,7 +759,7 @@
   },
   "VEGA-CDM-075": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -769,7 +769,7 @@
   },
   "VEGA-CDM-076": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -779,15 +779,15 @@
   },
   "VEGA-CDM-077": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py",
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "note": "Causal edges are DAG-checked; intervention targets are not yet checked against graph descendants.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-078": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "note": "Factual verification runs first and failure yields NO_EFFECT_CERTIFIED; that path has no dedicated test.",
    "status": "IMPLEMENTED"
@@ -795,7 +795,7 @@
   "VEGA-CDM-079": {
    "evidence": [
     "benchmarks/vega_cdm_matched_arms.py",
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -817,7 +817,7 @@
   },
   "VEGA-CDM-081": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -827,7 +827,7 @@
   },
   "VEGA-CDM-082": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -837,7 +837,7 @@
   },
   "VEGA-CDM-083": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -857,7 +857,7 @@
   },
   "VEGA-CDM-085": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -867,7 +867,7 @@
   },
   "VEGA-CDM-086": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -877,7 +877,7 @@
   },
   "VEGA-CDM-087": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/cache.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/cache.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -887,14 +887,14 @@
   },
   "VEGA-CDM-088": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "note": "Separate Accounts meters exist; no test exercises them.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-089": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -904,14 +904,14 @@
   },
   "VEGA-CDM-090": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "note": "Wasted replays are reported; there is no learning selector to learn to skip.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-091": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -921,7 +921,7 @@
   },
   "VEGA-CDM-092": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -932,7 +932,7 @@
   },
   "VEGA-CDM-093": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -942,7 +942,7 @@
   },
   "VEGA-CDM-094": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "note": "The advisory reads only the API's own result; no multi-agent handoff test with the advisor exists.",
    "status": "IMPLEMENTED"
@@ -970,7 +970,7 @@
   },
   "VEGA-CDM-097": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -980,8 +980,8 @@
   },
   "VEGA-CDM-098": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1014,7 +1014,7 @@
   },
   "VEGA-CDM-101": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1024,7 +1024,7 @@
   },
   "VEGA-CDM-102": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1034,7 +1034,7 @@
   },
   "VEGA-CDM-103": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1044,7 +1044,7 @@
   },
   "VEGA-CDM-104": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "note": "Fit machinery only; no verified local labels have been fitted.",
    "status": "VALIDATED",
@@ -1055,14 +1055,14 @@
   },
   "VEGA-CDM-105": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "note": "Nothing writes back to the checkpoint; no calibrated-vs-uncalibrated ablation has run.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-106": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1072,7 +1072,7 @@
   },
   "VEGA-CDM-107": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1082,23 +1082,23 @@
   },
   "VEGA-CDM-108": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "note": "Admissibility rule tested; no prequential shadow evaluation loop exists.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-109": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py",
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "note": "Artifacts are versioned and OFF restores baseline; no atomic artifact rollback store.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-110": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py",
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "note": "Online learning disabled and QUALIFIED refused; nothing to activate.",
    "status": "IMPLEMENTED"
@@ -1161,7 +1161,7 @@
   "VEGA-CDM-117": {
    "evidence": [
     "benchmarks/vega_cdm_worlds.py",
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "note": "confounded family plus latent-confounder rule.",
    "status": "VALIDATED",
@@ -1278,7 +1278,7 @@
   },
   "VEGA-CDM-131": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scripted.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scripted.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1288,7 +1288,7 @@
   },
   "VEGA-CDM-132": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "tools/vega_cdm_profile.py"
    ],
    "model_result": "research/results/vega-cdm/model-profile-0.8b.json",
@@ -1310,7 +1310,7 @@
   },
   "VEGA-CDM-135": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "note": "Vega receipts carry runtime, digest and latency; there are no agent-model traces to record.",
    "status": "IMPLEMENTED"
@@ -1322,7 +1322,7 @@
   },
   "VEGA-CDM-137": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1338,7 +1338,7 @@
   },
   "VEGA-CDM-139": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_GUIDE.md"
    ],
    "note": "Served with HF_HUB_OFFLINE=1; client is loopback only with proxies bypassed. No packet-level egress audit.",
@@ -1361,7 +1361,7 @@
   "VEGA-CDM-141": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1372,7 +1372,7 @@
   "VEGA-CDM-142": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1383,7 +1383,7 @@
   "VEGA-CDM-143": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1394,7 +1394,7 @@
   "VEGA-CDM-144": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1405,7 +1405,7 @@
   "VEGA-CDM-145": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1415,7 +1415,7 @@
   },
   "VEGA-CDM-146": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1426,7 +1426,7 @@
   "VEGA-CDM-147": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1437,7 +1437,7 @@
   "VEGA-CDM-148": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1448,7 +1448,7 @@
   "VEGA-CDM-149": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1459,7 +1459,7 @@
   "VEGA-CDM-150": {
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
-    "src/memory_fabric/causal_replay/semantic/advice.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/advice.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1508,8 +1508,8 @@
   },
   "VEGA-CDM-154": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1520,7 +1520,7 @@
   },
   "VEGA-CDM-155": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_OPERATIONS.md"
    ],
    "note": "Separate process over loopback; no inference-crash injection test.",
@@ -1529,14 +1529,14 @@
   "VEGA-CDM-156": {
    "evidence": [
     "docs/VEGA_CDM_OPERATIONS.md",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "note": "Client deadline only; absence of an OS sandbox is stated.",
    "status": "IMPLEMENTED"
   },
   "VEGA-CDM-157": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/cache.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/cache.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1551,7 +1551,7 @@
   },
   "VEGA-CDM-159": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1696,7 +1696,7 @@
   },
   "VEGA-CDM-173": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py"
+    "labs/src/memory_fabric_labs/outcome_typed/api.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1706,7 +1706,7 @@
   },
   "VEGA-CDM-174": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -1716,7 +1716,7 @@
   },
   "VEGA-CDM-175": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/VEGA_CDM_GUIDE.md"
    ],
    "status": "VALIDATED",
@@ -1728,7 +1728,7 @@
   },
   "VEGA-CDM-176": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_GUIDE.md"
    ],
    "status": "VALIDATED",

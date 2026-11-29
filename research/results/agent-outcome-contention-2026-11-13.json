@@ -17,8 +17,8 @@
     "benchmarks/agent_scale.py": "9811369e9a85d5fa2f3745e9747d42c835bb0d311fa6be257b75e75a37e72bc6",
     "benchmarks/matched_agent_arms.py": "13c0882f6cfec2943466df8835d54460afd50c7f29a3669aeccde06e41b50cdd",
     "benchmarks/outcome_matched_arms.py": "242fdce4eee7ddd5f9fdef6a5b4ae5eb11c60b2bfd813671446f00f31d934abd",
-    "src/memory_fabric/outcome_protocol/observations.py": "dbe196371c11cd19006da8c01580c618f98d81e34ff1cef24e882fd15a420b2d",
-    "src/memory_fabric/outcome_protocol/runtime.py": "1b7687a7be0af8b00dd1d533f4608ff5e2d0cc924d61963dd88d5eb78b3bb3e4"
+    "labs/src/memory_fabric_labs/outcome_protocol/observations.py": "dbe196371c11cd19006da8c01580c618f98d81e34ff1cef24e882fd15a420b2d",
+    "labs/src/memory_fabric_labs/outcome_protocol/runtime.py": "1b7687a7be0af8b00dd1d533f4608ff5e2d0cc924d61963dd88d5eb78b3bb3e4"
   },
   "machine_architecture": "AMD64",
   "measurement": {

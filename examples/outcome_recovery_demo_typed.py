@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from memory_fabric.outcome_typed.demo import main, run_demo
+from memory_fabric_labs.outcome_typed.demo import main, run_demo
 
 __all__ = ["main", "run_demo"]
 

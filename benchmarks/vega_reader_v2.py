@@ -31,11 +31,11 @@ import json
 import random
 from typing import Any, Mapping, Sequence
 
-from memory_fabric.causal_replay.semantic import packets
-from memory_fabric.causal_replay.semantic.advice import Advisor
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
-from memory_fabric.causal_replay.semantic.verified_observations import verify
-from memory_fabric.outcome_typed.omission import assess, guard, terminal_action
+from memory_fabric_labs.causal_replay.semantic import packets
+from memory_fabric_labs.causal_replay.semantic.advice import Advisor
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.causal_replay.semantic.verified_observations import verify
+from memory_fabric_labs.outcome_typed.omission import assess, guard, terminal_action
 
 from . import vega_next_arms as v1
 from . import vega_next_worlds as worlds
@@ -157,7 +157,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     acceptance = {k: body["fit"][k] for k in ("doubt_margin_above", "cleared_margin_below")}
     advisor: Advisor | None
     if args.advisor == "vega":
-        from memory_fabric.adapters.vega_u import VegaClient
+        from memory_fabric_labs.adapters.vega_u import VegaClient
         advisor, level = VegaClient(args.vega_url), "VEGA_MODEL_DEVELOPMENT"
     elif args.advisor == "scripted":
         advisor, level = ScriptedAdvisor(), "SCRIPTED"

@@ -6,8 +6,8 @@ import unittest
 
 from benchmarks.outcome_arms import ARMS, build_task, run_arm
 from benchmarks.outcome_episode import PooledMemoryPort, ScriptedTeam
-from memory_fabric.outcome_typed.episode import HostOutcome, run_episode
-from memory_fabric.outcome_typed.replan import PlanStep, affected_steps, full_replan, partial_replan
+from memory_fabric_labs.outcome_typed.episode import HostOutcome, run_episode
+from memory_fabric_labs.outcome_typed.replan import PlanStep, affected_steps, full_replan, partial_replan
 
 CURRENT = {"m1": 2, "m2": 1, "m3": 1}
 

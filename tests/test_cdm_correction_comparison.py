@@ -7,7 +7,7 @@ import unittest
 from memory_fabric import MemoryFabric
 from memory_fabric import dependence, events as ev
 from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.causal_replay.api import CausalReplayAPI
+from memory_fabric_labs.causal_replay.api import CausalReplayAPI
 from memory_fabric.service import MemoryService
 
 

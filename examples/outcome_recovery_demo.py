@@ -18,8 +18,8 @@ from benchmarks.outcome_agents import (  # noqa: E402
 from memory_fabric.actions import (  # noqa: E402
     EXECUTED, REFUSED, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memory_fabric.outcome_protocol.outcomes import TerminalResult  # noqa: E402
-from memory_fabric.outcome_protocol.boundary import EvaluatorPort  # noqa: E402
+from memory_fabric_labs.outcome_protocol.outcomes import TerminalResult  # noqa: E402
+from memory_fabric_labs.outcome_protocol.boundary import EvaluatorPort  # noqa: E402
 from memory_fabric import MemoryFabric  # noqa: E402
 from memory_fabric.service import MemoryService  # noqa: E402
 

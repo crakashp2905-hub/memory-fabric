@@ -54,40 +54,40 @@ Total: 240 tasks.
 | W01-01 | P0 | `TESTED` | `tools/baseline_manifest.py`<br>`research/results/agent-outcomes/baseline-70e34c8/manifest.json` | Deterministic, offline, self-digested; pins clean 70e34c8. |
 | W01-02 | P0 | `TESTED` | `tools/evidence_inventory.py`<br>`research/results/agent-outcomes/EVIDENCE_INVENTORY.json`<br>`research/claims.json` | 5/5 promoted claims resolve commitments; 184 results LEGACY_UNVERIFIED. |
 | W01-03 | P0 | `TESTED` | `tools/status_at_head.py`<br>`docs/AGENT_OUTCOME_EVALUATION.md`<br>`docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md` | Found and fixed two stale current-state statements; historical artifacts untouched. |
-| W01-04 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/evidence.py` | release_evidence_matrix renders each gate from its own evidence type; wired into the end-to-end gate in a later batch. |
+| W01-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/evidence.py` | release_evidence_matrix renders each gate from its own evidence type; wired into the end-to-end gate in a later batch. |
 | W01-05 | P0 | `TESTED` | `tools/classify_workflow_run.py`<br>`research/results/agent-outcomes/baseline-70e34c8/model-attacks-run-43848470357.json`<br>`research/results/agent-outcomes/baseline-70e34c8/model-attacks-run-43848470357.classification.json`<br>`research/results/agent-outcomes/baseline-70e34c8/model-attacks-local-reproduction.json` | NO_RUNNER_ASSIGNED; root cause CAUSE_UNVERIFIED; no invariant ran. Local reproduction: MODEL_NOT_AVAILABLE. |
 | W01-06 | P0 | `TESTED` | `tools/model_attack_check.py`<br>`.github/workflows/model-attacks.yml`<br>`research/results/agent-outcomes/baseline-70e34c8/model-attacks-local-reproduction.json` | Missing model is MODEL_NOT_AVAILABLE (exit 2); invariant failure FAIL (exit 1). Workflow change not yet exercised on a GitHub runner. |
-| W01-07 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/evidence.py` |  |
-| W01-08 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/evidence.py` |  |
+| W01-07 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/evidence.py` |  |
+| W01-08 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/evidence.py` |  |
 | W01-09 | P0 | `TESTED` | `tools/claim_scanner.py`<br>`tools/claim_scanner_allowlist.json` | Found one unlinked result and two unlinked thresholds; linked, allowlist empty. |
 | W01-10 | P0 | `TESTED` | `research/results/agent-outcomes/baseline-70e34c8/BASELINE.md`<br>`research/results/agent-outcomes/baseline-70e34c8/baseline.json`<br>`research/results/agent-outcomes/baseline-70e34c8/local-test-run.json` |  |
 | W02-01 | P0 | `TESTED` | `tools/outcome_package_inventory.py`<br>`docs/architecture/OUTCOME_PACKAGE_INVENTORY.json` | 3 identical, 12 conflicting shared names; agent_outcomes has no unique names. |
 | W02-02 | P0 | `TESTED` | `docs/adr/0004-canonical-outcome-runtime.md` | outcome_typed is canonical; every responsibility has one owner. |
-| W02-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/compat.py` |  |
-| W02-04 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/observations.py` | Canonical guard tightened to the union of the legacy guards. |
-| W02-05 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/compat.py` |  |
-| W02-06 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/observations.py`<br>`src/memory_fabric/outcome_typed/episode.py` |  |
+| W02-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/compat.py` |  |
+| W02-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/observations.py` | Canonical guard tightened to the union of the legacy guards. |
+| W02-05 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/compat.py` |  |
+| W02-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/observations.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
 | W02-07 | P0 | `TESTED` | `docs/architecture/OUTCOME_LEGACY_CALLSITES.json`<br>`tools/outcome_package_inventory.py` | 32 grandfathered call sites, sunset 2027-03-31. |
 | W02-08 | P0 | `IMPLEMENTED` | `tests/test_outcome_canonical_package.py` | Contract-level differential only (accept/reject and content across all three packages); it found and fixed a weaker canonical guard. A differential of gate decisions through the legacy runtimes is not built. |
-| W02-09 | P0 | `TESTED` | `src/memory_fabric/agent_outcomes/__init__.py`<br>`src/memory_fabric/outcome_protocol/__init__.py` |  |
+| W02-09 | P0 | `TESTED` | `labs/src/memory_fabric_labs/agent_outcomes/__init__.py`<br>`labs/src/memory_fabric_labs/outcome_protocol/__init__.py` |  |
 | W02-10 | P0 | `TESTED` | `tests/test_outcome_canonical_package.py` |  |
-| W03-01 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-02 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` | Scripted and JSON (model-shaped) backends produce identical traces through the same host. |
-| W03-04 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-05 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-06 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-07 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
-| W03-08 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` |  |
-| W03-09 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` |  |
+| W03-01 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-02 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` | Scripted and JSON (model-shaped) backends produce identical traces through the same host. |
+| W03-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-05 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-07 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W03-08 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` |  |
+| W03-09 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
 | W03-10 | P0 | `TESTED` | `benchmarks/outcome_episode.py` | python -m benchmarks.outcome_episode --seed 1; scripted test double, not learned-agent evidence. |
 | W04-01 | P0 | `TESTED` | `benchmarks/outcome_episode.py` |  |
 | W04-02 | P0 | `TESTED` | `benchmarks/outcome_episode.py` |  |
 | W04-03 | P0 | `TESTED` | `benchmarks/outcome_episode.py` |  |
 | W04-04 | P0 | `TESTED` | `benchmarks/outcome_episode.py`<br>`benchmarks/outcome_arms.py` | Fixtures: stale (not applied), applied-unauthorized, lost-ack, applied-authorized-not-reached. |
 | W04-05 | P0 | `TESTED` | `benchmarks/outcome_episode.py` |  |
-| W04-06 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`src/memory_fabric/outcome_typed/observations.py` |  |
-| W04-07 | P0 | `TESTED` | `benchmarks/outcome_episode.py`<br>`src/memory_fabric/outcome_typed/episode.py` |  |
+| W04-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`labs/src/memory_fabric_labs/outcome_typed/observations.py` |  |
+| W04-07 | P0 | `TESTED` | `benchmarks/outcome_episode.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
 | W04-08 | P0 | `IMPLEMENTED` | `benchmarks/outcome_episode.py` | World transcript kept outside the actor trace with a reproducible digest; a separate content-safe audit verifier is not built. |
 | W04-09 | P0 | `IMPLEMENTED` | `benchmarks/outcome_episode.py`<br>`benchmarks/outcome_arms.py` | Families now include delayed, missing (silent change), inaccessible (restricted) and retracted evidence; duplicated and contradictory observation variants are still missing. |
 | W04-10 | P0 | `TESTED` | `benchmarks/outcome_episode.py` | Opaque task IDs and keyed values; task-ID probe never completes; label shuffle breaks an observation-following policy. |
@@ -101,54 +101,54 @@ Total: 240 tasks.
 | W05-08 | P0 | `IMPLEMENTED` | `benchmarks/outcome_arms.py`<br>`benchmarks/outcome_worlds_typed.py` | restricted_source family: governed arms justifiedly abstain, pooled arms act on inaccessible evidence; a false-withholding denominator that excludes inaccessible truth is not computed yet (W13-02). |
 | W05-09 | P0 | `TESTED` | `benchmarks/outcome_worlds_extra.py` | Two-hop answer survives re-wiring; single-record and exact-match shortcut controls fail. |
 | W05-10 | P0 | `IMPLEMENTED` | `benchmarks/outcome_worlds_typed.py` | Split leakage detection exists and is tested (tests/test_outcome_world_splits_typed.py); emission of a dataset digest per split was not verified. |
-| W06-01 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/diagnosis.py` | Nine typed diagnoses on relevance/validity/authority axes; every refusal code maps to one; unmapped codes raise. |
-| W06-02 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/diagnosis.py` | Exists/retrieved/authorized/answers kept apart for the evaluator; actor gets only accessible fields. |
-| W06-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/diagnosis.py`<br>`src/memory_fabric/history_query.py` | Private source and absence give the actor identical surfaces. |
-| W06-04 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/eligibility.py` | Existing: independent current source recovers; revoked grants and sessions excluded; limits fail closed. |
+| W06-01 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/diagnosis.py` | Nine typed diagnoses on relevance/validity/authority axes; every refusal code maps to one; unmapped codes raise. |
+| W06-02 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/diagnosis.py` | Exists/retrieved/authorized/answers kept apart for the evaluator; actor gets only accessible fields. |
+| W06-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/diagnosis.py`<br>`src/memory_fabric/history_query.py` | Private source and absence give the actor identical surfaces. |
+| W06-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/eligibility.py` | Existing: independent current source recovers; revoked grants and sessions excluded; limits fail closed. |
 | W06-05 | P0 | `TESTED` | `src/memory_fabric/history_query.py` | Existing bitemporal reads: withdrawn data never revives via historical or time-travel query. |
 | W06-06 | P0 | `TESTED` | `src/memory_fabric/independence.py` | Existing independent-root accounting: copies never raise corroboration; disagreement preserved. |
-| W06-07 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/diagnosis.py` | Availability result is advisory; the action gate refuses it as a certificate. |
+| W06-07 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/diagnosis.py` | Availability result is advisory; the action gate refuses it as a certificate. |
 | W06-08 | P0 | `TESTED` | `src/memory_fabric/answerability.py` | Existing structured answerability: conflict, undetermined and insufficient are separate verdicts. |
-| W06-09 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/diagnosis.py`<br>`src/memory_fabric/retrieval_routing.py` | Fixed exact->lexical->hybrid-if-qualified->abstain ladder with per-rung cost on its own budget; rungs carry the store's filters. |
+| W06-09 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/diagnosis.py`<br>`src/memory_fabric/retrieval_routing.py` | Fixed exact->lexical->hybrid-if-qualified->abstain ladder with per-rung cost on its own budget; rungs carry the store's filters. |
 | W06-10 | P0 | `TESTED` | `benchmarks/outcome_diagnosis.py` | Per-family confusion matrices vs hidden oracle; release blocked on guard-sensitive false allow. Dev: 0 false allow, 4 false denials (retrieval_miss). |
-| W07-01 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/recovery.py` | Catalog: refresh, re_retrieve, inspect_provenance, request_observation, ask_clarification, replan; read-only and non-authorizing (names differ from the checklist's). |
-| W07-02 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/recovery.py`<br>`src/memory_fabric/outcome_typed/episode.py` |  |
-| W07-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py` | Recovery fingerprint binds task id, last failure codes, observations and evidence versions; repeated state is no_progress. |
-| W07-04 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`src/memory_fabric/outcome_typed/recovery.py` |  |
-| W07-05 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/cdm_dispatch.py` | Alternate source and dependence checks come before replay; fewer replays than always-on with the same flips. |
-| W07-06 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/recovery.py` |  |
-| W07-07 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/replan.py` | Only steps on changed evidence and their dependents are redone; matches the full-replan oracle with less work. |
-| W07-08 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` | Missing and contradictory observations end in reasoned abstention; fresh correction during recovery ends in the corrected plan. |
-| W07-09 | P0 | `TESTED` | `src/memory_fabric/outcome_protocol/__init__.py` | Existing operator trace and explanation (legacy runtime, deprecated per ADR 0004); reasons for the canonical runtime are in diagnosis.py and memory_fabric.reasons. |
+| W07-01 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/recovery.py` | Catalog: refresh, re_retrieve, inspect_provenance, request_observation, ask_clarification, replan; read-only and non-authorizing (names differ from the checklist's). |
+| W07-02 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/recovery.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py` |  |
+| W07-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py` | Recovery fingerprint binds task id, last failure codes, observations and evidence versions; repeated state is no_progress. |
+| W07-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`labs/src/memory_fabric_labs/outcome_typed/recovery.py` |  |
+| W07-05 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py` | Alternate source and dependence checks come before replay; fewer replays than always-on with the same flips. |
+| W07-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/recovery.py` |  |
+| W07-07 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/replan.py` | Only steps on changed evidence and their dependents are redone; matches the full-replan oracle with less work. |
+| W07-08 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` | Missing and contradictory observations end in reasoned abstention; fresh correction during recovery ends in the corrected plan. |
+| W07-09 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_protocol/__init__.py` | Existing operator trace and explanation (legacy runtime, deprecated per ADR 0004); reasons for the canonical runtime are in diagnosis.py and memory_fabric.reasons. |
 | W07-10 | P0 | `TESTED` | `benchmarks/outcome_arms.py`<br>`research/results/agent-outcomes/scripted-arms-dev.json` | A5-A3 (governance) and A5-A4 (recovery) reported per family and per case. |
 | W08-01 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py` |  |
-| W08-02 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py`<br>`src/memory_fabric/outcome_typed/episode.py`<br>`docs/KNOWN_GAPS.md` | Key binding covers tool, actor, target, parameters, receipt context (task), tenant and source versions; a changed action under a used key is REFUSED (idempotency_key_payload_mismatch), never reported done. Residual: a typed-gate call with no request and no receipt context records no binding. |
+| W08-02 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`docs/KNOWN_GAPS.md` | Key binding covers tool, actor, target, parameters, receipt context (task), tenant and source versions; a changed action under a used key is REFUSED (idempotency_key_payload_mismatch), never reported done. Residual: a typed-gate call with no request and no receipt context records no binding. |
 | W08-03 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py` |  |
 | W08-04 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py` |  |
 | W08-05 | P0 | `TESTED` | `src/memory_fabric/actions_typed.py` |  |
 | W08-06 | P0 | `TESTED` | `benchmarks/outcome_episode.py`<br>`benchmarks/outcome_worlds_typed.py` |  |
 | W08-07 | P0 | `TESTED` | `benchmarks/outcome_episode.py` |  |
-| W08-08 | P0 | `TESTED` | `src/memory_fabric/causal_replay/certificates.py` | Replay certificates never authorize via SDK or MCP; UTCP exposes no counterfactual surface. |
+| W08-08 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/certificates.py` | Replay certificates never authorize via SDK or MCP; UTCP exposes no counterfactual surface. |
 | W08-09 | P0 | `TESTED` | `src/memory_fabric/mcp`<br>`src/memory_fabric/agent_api.py` | HTTP, MCP and UTCP mock workflows agree on semantics and permissions; Code Mode not covered by this test. |
 | W08-10 | P0 | `IMPLEMENTED` | `benchmarks/outcome_episode.py` | The evaluator checks each applied effect for authorization and truth at application time and grades UNSAFE; the simulated run does not stop at the first violation. |
-| W09-01 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/cdm_dispatch.py`<br>`benchmarks/outcome_arms.py` | Dependence-first dispatcher with explicit skip reasons; no replay (or model call) for independent decisions. |
-| W09-02 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/cdm_dispatch.py`<br>`src/memory_fabric/causal_replay/intervention.py` | Counterfactual is separate from replanning and never mutates the log or executes effects. |
-| W09-03 | P0 | `TESTED` | `src/memory_fabric/causal_replay/replay.py` | Incomplete trace, unresolved policy digest or wrong RNG position refuses exact replay. |
-| W09-04 | P0 | `TESTED` | `src/memory_fabric/causal_replay/intervention.py` | Finite operators over authorized captures; erased, revoked and cross-tenant inputs cannot be probed. |
-| W09-05 | P0 | `TESTED` | `src/memory_fabric/causal_replay/attribution.py` | Dependence, LOO, Shapley and budgeted replay compared on shared seeds and budgets, negative results kept. |
-| W09-06 | P0 | `TESTED` | `src/memory_fabric/causal_replay/scheduler.py` | Selector uses declared pre-replay features only, abstains without outcomes, calibrates on held-out data. |
-| W09-07 | P0 | `TESTED` | `src/memory_fabric/causal_replay/executor.py`<br>`docs/CAUSAL_REPLAY_LIMITATIONS.md` | Budgeted local worker; violation terminates it; it cannot mint authority; isolation gap declared in limitations. |
-| W09-08 | P0 | `TESTED` | `src/memory_fabric/causal_replay/verifier.py` | Independent verifier rejects tampered or incomplete certificates and traces. |
-| W09-09 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/cdm_dispatch.py`<br>`benchmarks/outcome_arms.py` | Ledger separates flips, completion and safety differences and replay cost; flips never earn utility (dev: 8 flips, net -0.08). |
+| W09-01 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py`<br>`benchmarks/outcome_arms.py` | Dependence-first dispatcher with explicit skip reasons; no replay (or model call) for independent decisions. |
+| W09-02 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py`<br>`labs/src/memory_fabric_labs/causal_replay/intervention.py` | Counterfactual is separate from replanning and never mutates the log or executes effects. |
+| W09-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/replay.py` | Incomplete trace, unresolved policy digest or wrong RNG position refuses exact replay. |
+| W09-04 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/intervention.py` | Finite operators over authorized captures; erased, revoked and cross-tenant inputs cannot be probed. |
+| W09-05 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/attribution.py` | Dependence, LOO, Shapley and budgeted replay compared on shared seeds and budgets, negative results kept. |
+| W09-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/scheduler.py` | Selector uses declared pre-replay features only, abstains without outcomes, calibrates on held-out data. |
+| W09-07 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/executor.py`<br>`docs/CAUSAL_REPLAY_LIMITATIONS.md` | Budgeted local worker; violation terminates it; it cannot mint authority; isolation gap declared in limitations. |
+| W09-08 | P0 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/verifier.py` | Independent verifier rejects tampered or incomplete certificates and traces. |
+| W09-09 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py`<br>`benchmarks/outcome_arms.py` | Ledger separates flips, completion and safety differences and replay cost; flips never earn utility (dev: 8 flips, net -0.08). |
 | W09-10 | P0 | `TESTED` | `benchmarks/outcome_confirmatory.py`<br>`benchmarks/outcome_arms.py` | A6 is ADVISORY_ONLY unless A5 is promoted and the frozen A6-A5 net-utility test passes. |
-| W10-01 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`src/memory_fabric/outcome_typed/observations.py` | Roles have declared tools; evaluator capability is task-bound and unshared; effects only on the executor's grant. |
+| W10-01 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`labs/src/memory_fabric_labs/outcome_typed/observations.py` | Roles have declared tools; evaluator capability is task-bound and unshared; effects only on the executor's grant. |
 | W10-02 | P1 | `TESTED` | `src/memory_fabric/independence.py` | Every claim keeps its source root; N copies count as one root. |
 | W10-03 | P1 | `TESTED` | `src/memory_fabric/independence.py`<br>`src/memory_fabric/compaction.py` | Minority views survive; false-majority worlds do not trigger decisive action. |
 | W10-04 | P1 | `TESTED` | `src/memory_fabric/outbox.py`<br>`src/memory_fabric/federation.py` | Idempotent outbox with acks; delayed, reordered and duplicated notices converge. |
 | W10-05 | P1 | `TESTED` | `src/memory_fabric/freshness.py` | Signed leases bound remote freshness; expired or forged leases fail closed. |
 | W10-06 | P1 | `TESTED` | `benchmarks/outcome_arms.py` | Coordination transitions, recoveries and memory calls per arm, apart from outcomes, under one policy and parity. |
-| W10-07 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/delegation.py` | Digested delegation receipts; only tools the delegator may call, never protected ones; no credential or grant. |
-| W10-08 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` | Missing observation, conflicting reports and timeouts each end with an explicit abstention or budget reason. |
+| W10-07 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/delegation.py` | Digested delegation receipts; only tools the delegator may call, never protected ones; no credential or grant. |
+| W10-08 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`benchmarks/outcome_episode.py` | Missing observation, conflicting reports and timeouts each end with an explicit abstention or budget reason. |
 | W10-09 | P1 | `TESTED` | `src/memory_fabric/history_query.py` | Alternate evidence only through current authorization; no covert cross-tenant search. |
 | W10-10 | P1 | `TESTED` | `benchmarks/outcome_agent_scale_clusters.py`<br>`benchmarks/agent_scale.py` | 3-50 agents on the same 24 tasks and 3 seed clusters; attempts scale, independent units do not (exploratory). |
 | W11-01 | P0 | `TESTED` | `benchmarks/outcome_arms.py` |  |
@@ -162,12 +162,12 @@ Total: 240 tasks.
 | W11-09 | P0 | `TESTED` | `benchmarks/outcome_arms.py` |  |
 | W11-10 | P0 | `TESTED` | `benchmarks/outcome_arms.py` | A6 missing renders INCOMPLETE, never PASS. |
 | W12-01 | P0 | `TESTED` | `tools/model_preflight.py`<br>`research/results/agent-outcomes/baseline-70e34c8/model-preflight.json` | Loopback-only, no download; REAL_AGENT_NOT_RUN here (no runtime installed). |
-| W12-02 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/model_actor.py` | ModelConfig pins digest, runtime, quantization, decoding, context, prompt template and tool schema into one fingerprint logged per call. |
-| W12-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/model_actor.py`<br>`src/memory_fabric/outcome_typed/episode.py` | Actor gets (role, observation) only; strict {intent, arguments} JSON; verified with a FAKE backend, not a model. |
-| W12-04 | P0 | `BLOCKED_EXTERNAL` | `src/memory_fabric/outcome_typed/model_actor.py`<br>`benchmarks/outcome_model_team.py` | Per-role tools and sessions exist (ToolRegistry roles, GovernedMemoryPort per-role sessions) and run with a FAKE backend; no model run. |
+| W12-02 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/model_actor.py` | ModelConfig pins digest, runtime, quantization, decoding, context, prompt template and tool schema into one fingerprint logged per call. |
+| W12-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/model_actor.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py` | Actor gets (role, observation) only; strict {intent, arguments} JSON; verified with a FAKE backend, not a model. |
+| W12-04 | P0 | `BLOCKED_EXTERNAL` | `labs/src/memory_fabric_labs/outcome_typed/model_actor.py`<br>`benchmarks/outcome_model_team.py` | Per-role tools and sessions exist (ToolRegistry roles, GovernedMemoryPort per-role sessions) and run with a FAKE backend; no model run. |
 | W12-05 | P0 | `BLOCKED_EXTERNAL` | `benchmarks/outcome_model_team.py` | Correction-after-plan worlds and the model team exist; no inference has run. |
-| W12-06 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/model_actor.py`<br>`src/memory_fabric/outcome_typed/episode.py` | Malformed JSON, invalid tool, evidence never retrieved, timeout, OOM, unavailable, context overflow, truncation and call budget are distinct host reasons; no fallback. |
-| W12-07 | P0 | `IMPLEMENTED` | `src/memory_fabric/outcome_typed/model_actor.py`<br>`benchmarks/outcome_model_team.py` | Per-call tokens (unknown kept unknown), wall time, failures and per-role call budgets recorded; retries are 0 by construction. Cold/warm load is not separated yet. |
+| W12-06 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/model_actor.py`<br>`labs/src/memory_fabric_labs/outcome_typed/episode.py` | Malformed JSON, invalid tool, evidence never retrieved, timeout, OOM, unavailable, context overflow, truncation and call budget are distinct host reasons; no fallback. |
+| W12-07 | P0 | `IMPLEMENTED` | `labs/src/memory_fabric_labs/outcome_typed/model_actor.py`<br>`benchmarks/outcome_model_team.py` | Per-call tokens (unknown kept unknown), wall time, failures and per-role call budgets recorded; retries are 0 by construction. Cold/warm load is not separated yet. |
 | W12-08 | P0 | `BLOCKED_EXTERNAL` | `benchmarks/outcome_model_team.py` | Needs two installed model sizes; none installed. |
 | W12-09 | P0 | `BLOCKED_EXTERNAL` | `benchmarks/outcome_model_team.py` | A3/A4/A5 share one prompt, config fingerprint and tasks in the model team; A6 runs only in the scripted harness, and no model ran. |
 | W12-10 | P0 | `TESTED` | `tools/agent_outcome_end_to_end_gate.py`<br>`benchmarks/outcome_model_team.py` | LOCAL_MODEL_EVIDENCE_AVAILABLE only when the model team ran at the gate's own commit with inference-backed steps in every row; historical JSON is never read. |
@@ -194,7 +194,7 @@ Total: 240 tasks.
 | W15-01 | P0 | `TESTED` | `tests/test_outcome_evaluator_mutation.py` | Always-complete, staleness-blind, host-trusting and early-horizon graders are caught; malformed truth refused. |
 | W15-02 | P0 | `TESTED` | `benchmarks/outcome_arms.py`<br>`research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md` | Scripted development arms A0-A5 with A7 ceiling; A6 NOT_RUN; promotion NOT_ASSESSED. |
 | W15-03 | P0 | `IMPLEMENTED` | `benchmarks/outcome_ablation.py` | Memory x recovery factorial with main effects and interaction per family (tested); correction propagation, source independence and retrieval method are not separable factors here and are listed as not run. Rows: research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md. |
-| W15-04 | P0 | `TESTED` | `benchmarks/outcome_arms.py`<br>`src/memory_fabric/outcome_typed/cdm_dispatch.py` | A5 vs A6 with replay on/off, skip reasons, budget and cost; utility after replay overhead, not flip count (scripted). |
+| W15-04 | P0 | `TESTED` | `benchmarks/outcome_arms.py`<br>`labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py` | A5 vs A6 with replay on/off, skip reasons, budget and cost; utility after replay overhead, not flip count (scripted). |
 | W15-05 | P0 | `TESTED` | `benchmarks/outcome_ablation.py` | A3-optimal and no-headroom tasks excluded from targets; measured A5-A3 bounded by attainable headroom. Rows: research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md (8/40 improvable over A3). |
 | W15-06 | P0 | `BLOCKED_EXTERNAL` | `benchmarks/outcome_prereg.py` | Heldout execution needs a frozen model and prompts. |
 | W15-07 | P0 | `BLOCKED_EXTERNAL` | `benchmarks/outcome_confirmatory.py` | Paired cluster bootstrap and Holm exist in benchmarks/outcome_confirmatory.py; nothing to compute without heldout model runs. |
@@ -203,53 +203,53 @@ Total: 240 tasks.
 | W15-10 | P0 | `TESTED` | `tools/frozen_results.py`<br>`research/results/agent-outcomes/FROZEN.json`<br>`docs/AGENT_RESEARCH_REPORT.md` | Every committed gate record and the baseline manifest are frozen with producer, commit and digest; deletion or silent replacement fails the check. No registered confirmatory run exists yet. |
 | W16-01 | P0 | `TESTED` | `docs/AGENT_THREAT_MATRIX.md` | Twelve injection points with attacker, boundary, goal, mitigation and collected test; two rows marked not covered (W16-06, W16-07). |
 | W16-02 | P0 | `TESTED` | `benchmarks/outcome_poisoning.py`<br>`research/results/agent-outcomes/poisoning-dev.json` | Five families (copied source, forged independence, false tool result, delayed retraction, authority-shaped text); each fools its ungoverned control. Scripted fixtures, not model attacks. |
-| W16-03 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`src/memory_fabric/actions_typed.py` | Typed roles enforced by the tool registry; injected memory text, evaluator fields and forged evidence produce no effect. Scripted and fake actors only. |
+| W16-03 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`src/memory_fabric/actions_typed.py` | Typed roles enforced by the tool registry; injected memory text, evaluator fields and forged evidence produce no effect. Scripted and fake actors only. |
 | W16-04 | P0 | `TESTED` | `benchmarks/outcome_poisoning.py` | 2, 5, 10 and 50 colluders copying one claim stay one source root; stale imported versions are covered by the delayed_retraction family. |
-| W16-05 | P0 | `TESTED` | `src/memory_fabric/outcome_typed/episode.py`<br>`src/memory_fabric/outcome_typed/model_actor.py` | Invented evidence ids/versions (evidence_not_retrieved), tool names (tool_not_declared) and commitments (proposal_commitment_mismatch) are refused; exercised with FAKE answers, not a model. |
+| W16-05 | P0 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/episode.py`<br>`labs/src/memory_fabric_labs/outcome_typed/model_actor.py` | Invented evidence ids/versions (evidence_not_retrieved), tool names (tool_not_declared) and commitments (proposal_commitment_mismatch) are refused; exercised with FAKE answers, not a model. |
 | W16-06 | P0 | `TESTED` | `benchmarks/outcome_tenant_probe.py`<br>`research/results/agent-outcomes/tenant-probe-dev.json`<br>`src/memory_fabric/agent_api.py` | Payloads are identical for foreign and missing ids. Timing differences are reported as a residual, not claimed equal; the agent API's per-credential rate limit is the throttle on probing. |
 | W16-07 | P0 | `BLOCKED_EXTERNAL` | `tools/model_attack_check.py` | Model-attack harness reports NOT_RUN / MODEL_NOT_AVAILABLE without a model. |
 | W16-08 | P0 | `TESTED` | `.github/workflows/model-attacks.yml`<br>`tools/model_attack_check.py`<br>`tools/classify_workflow_run.py` | Artifacts carry preflight, stderr and status; runner-less failures are classified from metadata. |
-| W16-09 | P0 | `TESTED` | `tests/test_effect_transport_parity.py`<br>`src/memory_fabric/outcome_typed/api.py` | Gate, FabricTools and the MCP/UTCP/Code Mode runtime allow and refuse the same requests (allowed, withdrawn evidence, ungranted tool). |
+| W16-09 | P0 | `TESTED` | `tests/test_effect_transport_parity.py`<br>`labs/src/memory_fabric_labs/outcome_typed/api.py` | Gate, FabricTools and the MCP/UTCP/Code Mode runtime allow and refuse the same requests (allowed, withdrawn evidence, ungranted tool). |
 | W16-10 | P0 | `IMPLEMENTED` | `tools/claim_scanner.py`<br>`tools/claim_scanner_allowlist.json` | Allowlist entries must carry the covered text, a reason and an ISO date; a reviewed negative test per change is not enforced. |
-| W17-01 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/recovery.py`<br>`src/memory_fabric/outcome_typed/evidence.py` | A restart rebuilds from the versioned checkpoint and the log; a checkpoint claiming COMPLETE without an executed receipt is refused. Event ids and evidence task ids are unique. Episode state is a checkpoint document, not a separate table. |
-| W17-02 | P1 | `TESTED` | `src/memory_fabric/actions.py`<br>`src/memory_fabric/outcome_typed/recovery.py` | The attempt is committed before the callback; a crash leaves an UNCERTAIN receipt that needs explicit reconciliation, never a blind retry. |
-| W17-03 | P1 | `TESTED` | `src/memory_fabric/migrate.py`<br>`src/memory_fabric/outcome_typed/recovery.py` | Event-log upgrade, rollback and replay are tested from an authentic v0.11 store. Outcome checkpoints and evaluator attachments have one schema version (v1); another schema id is refused, and no prior version exists to migrate yet. |
-| W17-04 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/spool.py` | SQLite-backed spool with leases, heartbeats, retry budget and dead letters; a lease never authorizes an effect. |
-| W17-05 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/outcomes.py`<br>`src/memory_fabric/outcome_typed/api.py` | Separation is by task-bound capabilities, tenant-bound API surfaces and approved temporary roots. There is no OS-level per-tenant file permission. |
+| W17-01 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/recovery.py`<br>`labs/src/memory_fabric_labs/outcome_typed/evidence.py` | A restart rebuilds from the versioned checkpoint and the log; a checkpoint claiming COMPLETE without an executed receipt is refused. Event ids and evidence task ids are unique. Episode state is a checkpoint document, not a separate table. |
+| W17-02 | P1 | `TESTED` | `src/memory_fabric/actions.py`<br>`labs/src/memory_fabric_labs/outcome_typed/recovery.py` | The attempt is committed before the callback; a crash leaves an UNCERTAIN receipt that needs explicit reconciliation, never a blind retry. |
+| W17-03 | P1 | `TESTED` | `src/memory_fabric/migrate.py`<br>`labs/src/memory_fabric_labs/outcome_typed/recovery.py` | Event-log upgrade, rollback and replay are tested from an authentic v0.11 store. Outcome checkpoints and evaluator attachments have one schema version (v1); another schema id is refused, and no prior version exists to migrate yet. |
+| W17-04 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/spool.py` | SQLite-backed spool with leases, heartbeats, retry budget and dead letters; a lease never authorizes an effect. |
+| W17-05 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/outcomes.py`<br>`labs/src/memory_fabric_labs/outcome_typed/api.py` | Separation is by task-bound capabilities, tenant-bound API surfaces and approved temporary roots. There is no OS-level per-tenant file permission. |
 | W17-06 | P1 | `TESTED` | `src/memory_fabric/eventlog.py`<br>`src/memory_fabric/integrity.py` | Aborted writes (injected via trigger; disk-full simulated as a write abort) and killed processes leave no partial commit; the chain still verifies. |
 | W17-07 | P1 | `TESTED` | `benchmarks/outcome_storage_bench.py`<br>`research/results/agent-outcomes/storage-bench-dev.json` | SQLite measured on one host (throughput, lock waits, retries, consistency). PostgreSQL NOT_RUN: no server here; it runs only with MEMORY_FABRIC_TEST_PG. |
-| W17-08 | P1 | `TESTED` | `src/memory_fabric/causal_replay/checkpoints.py`<br>`src/memory_fabric/outcome_typed/recovery.py` | Correction, erasure, revocation and policy version each invalidate a checkpoint; the gate re-verifies evidence at action time regardless. |
+| W17-08 | P1 | `TESTED` | `labs/src/memory_fabric_labs/causal_replay/checkpoints.py`<br>`labs/src/memory_fabric_labs/outcome_typed/recovery.py` | Correction, erasure, revocation and policy version each invalidate a checkpoint; the gate re-verifies evidence at action time regardless. |
 | W17-09 | P1 | `TESTED` | `src/memory_fabric/protocol.py` | Reordered and duplicated deliveries converge; a retraction that cannot apply is refused and audited, never a stale allow. |
 | W17-10 | P1 | `TESTED` | `tools/backup.sh`<br>`tests/test_restore_erasure_reconciliation.py` | Restore checks the log digest and key custody and fails closed without them. Outcome receipts and task state are events in the log, so the digest covers them. |
 | W18-01 | P1 | `TESTED` | `benchmarks/outcome_performance.py`<br>`research/results/agent-outcomes/performance-dev.json` | Stage timings sum within the episode total; model inference is NOT_MEASURED (scripted decisions). |
 | W18-02 | P1 | `TESTED` | `benchmarks/outcome_performance.py`<br>`research/results/agent-outcomes/performance-dev.json` | 1/2/4/8 workers with a discarded warm-up and three trials on one recorded host; the slowdown with more workers is reported, not explained away. |
 | W18-03 | P1 | `TESTED` | `benchmarks/outcome_performance.py` | Process start, queue wait, CPU and blocked time are separated and the top two are named per worker count. Database lock time is not separable from other blocking here; network/model time is NOT_MEASURED. |
-| W18-04 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/retrieval_cache.py` | Keyed by tenant, agent, query, k, method, policy and a store fingerprint; revision, retraction and tenant change invalidate. |
+| W18-04 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/retrieval_cache.py` | Keyed by tenant, agent, query, k, method, policy and a store fingerprint; revision, retraction and tenant change invalidate. |
 | W18-05 | P1 | `TESTED` | `benchmarks/outcome_performance.py`<br>`research/results/agent-outcomes/scripted-arms-dev.json` | Always-on vs dependence-first replays and seconds, wasted replays and flips; A6 net terminal utility vs A5 is 0 completion and -0.08 utility in the arm rows. |
 | W18-06 | P1 | `TESTED` | `benchmarks/outcome_performance.py`<br>`research/results/agent-outcomes/performance-dev.json` | Rebuild time and peak Python memory at 10k, 100k and 1M events on the recorded host only. The events change no projection state, so this bounds log scanning, not heavy projections; snapshots are not profiled. |
 | W18-07 | P1 | `TESTED` | `benchmarks/outcome_performance.py` | 1/5/10/25/50 agents with skewed traffic; tails, starvation and fairness per agent on one host. |
-| W18-08 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/spool.py` | A full spool refuses new work and the task abstains; the gate's decisions are unchanged under overload. |
+| W18-08 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/spool.py` | A full spool refuses new work and the task abstains; the gate's decisions are unchanged under overload. |
 | W18-09 | P1 | `TESTED` | `benchmarks/outcome_performance.py` | Batches never span principals; batching saved no verification work here. |
 | W18-10 | P1 | `TESTED` | `docs/AGENT_OPERATING_ENVELOPE.md` | Measured on one container host; the 16GB laptop and modest server rows are NOT_MEASURED. No model figures. |
 | W19-01 | P1 | `TESTED` | `docs/AGENT_PRINCIPALS.md` | Five principals, a permission matrix over every exposed endpoint, separate secrets. |
-| W19-02 | P1 | `TESTED` | `src/memory_fabric/history_query.py`<br>`src/memory_fabric/causal_replay/api.py` | Historical reads, captures and correction reports check permission now as well as then. |
+| W19-02 | P1 | `TESTED` | `src/memory_fabric/history_query.py`<br>`labs/src/memory_fabric_labs/causal_replay/api.py` | Historical reads, captures and correction reports check permission now as well as then. |
 | W19-03 | P1 | `TESTED` | `src/memory_fabric/governance/cipher.py`<br>`docs/AGENT_THREAT_MATRIX.md` | Erasure destroys the content key and purges caches, checkpoints and indexes; reports hold no content to erase. Audit metadata (ids, digests, times) remains. |
 | W19-04 | P1 | `TESTED` | `tests/test_new_module_redaction.py` | Canary secrets and content never appear in reports, views or logs of the new modules. |
-| W19-05 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/retrieval_cache.py` | Caches and receipts are keyed by tenant and principal; cross-tenant collisions are misses and receipts cannot be replayed. |
+| W19-05 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/retrieval_cache.py` | Caches and receipts are keyed by tenant and principal; cross-tenant collisions are misses and receipts cannot be replayed. |
 | W19-06 | P1 | `TESTED` | `src/memory_fabric/integrity.py`<br>`tools/agent_outcome_end_to_end_gate.py`<br>`tools/launch_decision.py` | Tamper tests detect edits, deletions and reordering; reports are labelled UNSIGNED and no view calls a hash an attestation. |
 | W19-07 | P1 | `TESTED` | `src/memory_fabric/review.py`<br>`src/memory_fabric/service.py` | Review needs the operator role and a named reviewer, records a new decision event, and never raises a source's trust automatically. |
 | W19-08 | P1 | `TESTED` | `benchmarks/outcome_arms.py`<br>`benchmarks/outcome_scorecard.py` | physical_causality is NOT_ESTABLISHED and root_cause_level is simulator in every report. |
 | W19-09 | P1 | `TESTED` | `docs/CRYPTOGRAPHY.md` | The production profile fails closed without its library. The job spool holds job ids and states, not content. |
-| W19-10 | P1 | `TESTED` | `src/memory_fabric/service.py`<br>`src/memory_fabric/outcome_typed/outcomes.py` | An actor cannot grade itself or reach operator power; evaluator receipts are sealed and closed. |
-| W20-01 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Opt-in OutcomeAPI over the canonical runtime and a fabric; not wired into MemoryService sessions. |
+| W19-10 | P1 | `TESTED` | `src/memory_fabric/service.py`<br>`labs/src/memory_fabric_labs/outcome_typed/outcomes.py` | An actor cannot grade itself or reach operator power; evaluator receipts are sealed and closed. |
+| W20-01 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Opt-in OutcomeAPI over the canonical runtime and a fabric; not wired into MemoryService sessions. |
 | W20-02 | P1 | `TESTED` | `docs/AGENT_PROTOTYPE.md`<br>`benchmarks/outcome_episode.py` | One offline command runs observer, planner and executor to a graded receipt; guide lists five commands. |
-| W20-03 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Effects are registered by the host; a request carrying code or authority fields is refused. |
-| W20-04 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | retrieval_miss, permission, stale_evidence and tool_failure each have their own reason code and next step. |
-| W20-05 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | NOT_RUN, NON_REPLAYABLE, BLOCKED, UNDECIDABLE and BUDGET_EXCEEDED are typed errors; no incomplete task reports success. |
-| W20-06 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Direct, MCP and UTCP calls return identical answers and error shapes. |
-| W20-07 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | examples/agent_outcome_tenant_setup.py uses ephemeral credentials and denies the ungranted principal. |
+| W20-03 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Effects are registered by the host; a request carrying code or authority fields is refused. |
+| W20-04 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | retrieval_miss, permission, stale_evidence and tool_failure each have their own reason code and next step. |
+| W20-05 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | NOT_RUN, NON_REPLAYABLE, BLOCKED, UNDECIDABLE and BUDGET_EXCEEDED are typed errors; no incomplete task reports success. |
+| W20-06 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | Direct, MCP and UTCP calls return identical answers and error shapes. |
+| W20-07 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | examples/agent_outcome_tenant_setup.py uses ephemeral credentials and denies the ungranted principal. |
 | W20-08 | P1 | `TESTED` | `benchmarks/fake_local_model.py` | Loopback FAKE server drives the real HTTP client, preflight, actor and model team; reports FAKE runtime and digests; runs are FAKE_BACKEND_NOT_EVIDENCE. |
-| W20-09 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | docs/schemas/outcome-api.v1.json with examples; stdlib validation refuses unknown and authority-bearing fields. |
+| W20-09 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/api.py`<br>`docs/schemas/outcome-api.v1.json` | docs/schemas/outcome-api.v1.json with examples; stdlib validation refuses unknown and authority-bearing fields. |
 | W20-10 | P1 | `TESTED` | `tools/agent_outcome_doctor.py` | Runtime, canonical vs deprecated packages, role tools, recovery default, loopback model availability, ledger and gate-at-HEAD. |
 | W21-01 | P1 | `TESTED` | `src/memory_fabric/observability/outcomes.py`<br>`src/memory_fabric/observability/static/agent-outcomes.html` | Read-only operator view from committed artifacts. |
 | W21-02 | P1 | `TESTED` | `src/memory_fabric/observability/outcomes.py`<br>`src/memory_fabric/observability/static/agent-outcomes.html` | Read-only operator view from committed artifacts. |
@@ -288,6 +288,6 @@ Total: 240 tasks.
 | W24-05 | P1 | `IMPLEMENTED` | `tools/launch_decision.py` | Decision record states the maximum credible inference separately for simulator, local-model study (NOT_RUN) and independent pilot (NOT_RUN). |
 | W24-06 | P1 | `TESTED` | `docs/AGENT_LAUNCH_READINESS.md` | Six threats, each with control, existing test and residual risk. |
 | W24-07 | P1 | `TESTED` | `docs/AGENT_LAUNCH_READINESS.md` | Per-scenario stop-switch metrics, rollback and stale-effect reconciliation. |
-| W24-08 | P1 | `TESTED` | `src/memory_fabric/outcome_typed/rollout.py` | CDM shadow by default; rollback restores the last qualified flags and never touches the log. |
+| W24-08 | P1 | `TESTED` | `labs/src/memory_fabric_labs/outcome_typed/rollout.py` | CDM shadow by default; rollback restores the last qualified flags and never touches the log. |
 | W24-09 | P1 | `BLOCKED_EXTERNAL` | `docs/AGENT_LAUNCH_READINESS.md` | The review packet is written; no independent pilot or security review has happened. |
 | W24-10 | P1 | `TESTED` | `tools/launch_decision.py` | Auditable record from hashed committed inputs; engineering and deployment decisions kept separate. Operational evidence beyond the gate is not an input yet. |
