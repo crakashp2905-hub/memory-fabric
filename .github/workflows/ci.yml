@@ -199,6 +199,8 @@ jobs:
       - run: python -m pip install -e ".[test]" "psycopg>=3.1"
       - name: Install memory-fabric-labs
         run: python -m pip install -e labs
+      - name: Install memory-fabric-neural
+        run: python -m pip install -e neural
       - name: Postgres-specific properties
         run: python -m unittest tests.test_postgres -v
       - name: Every storage-touching test module on Postgres
