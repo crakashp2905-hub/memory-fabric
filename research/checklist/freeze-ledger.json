@@ -429,7 +429,7 @@
     "qualification/ladder-results.json",
     "docs/FREEZE_RELEASE_DECISION.md"
    ],
-   "note": "S1 fails the strict bar: Vega stays HOLD.",
+   "note": "v1-v3 failed S1; reader v4 (fresh wordings, two replicated development pilots, sealed ladder ee0e811add4c) passes S1, S2 and S3 over the parser and the shuffled placebo with 0 unsafe (qualification/vega-v4-S3.json).",
    "status": "VALIDATED",
    "tests": [
     "tests/test_freeze_release.py::RecordedAnalyses::test_ladder_results_match_a_fresh_judgement_of_the_recorded_runs"
