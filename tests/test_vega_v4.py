@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from benchmarks import vega_reader_v4 as r4
 from benchmarks import vega_worlds_v4 as w4
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,12 +29,11 @@ def test_v4_worlds_keep_the_v1_world_and_change_only_the_note() -> None:
                    for i in w.items if i.key in ("note", "clear"))
 
 
-def test_holdout4_is_refused_without_a_registration(tmp_path: Path) -> None:
-    if r4.HOLDOUT_REGISTRATION.is_file():
-        pytest.skip("a holdout4 registration exists")
-    with pytest.raises(SystemExit, match="registration"):
-        r4.main(["run", "--fit", "research/results/vega-cdm/freeze/margin-fit-v4.json", "--split", "holdout4",
-                 "--advisor", "none", "--out", str(tmp_path / "x.json")])
+def test_holdout_runner_refuses_to_write_rows_into_the_repository() -> None:
+    from benchmarks import vega_reader_v4_holdout as h
+
+    with pytest.raises(SystemExit, match="outside the repository"):
+        h.main(["--stage", "S1_development_replication", "--out", str(ROOT / "rows.json")])
 
 
 def test_dev_protocol_is_sealed_and_freezes_the_code() -> None:

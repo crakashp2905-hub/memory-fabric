@@ -106,7 +106,9 @@ class Holdout(unittest.TestCase):
         # One-way holdout policy (F01-08): only a frozen registration's `run` may read it.
         for base in ("research/results", "qualification"):
             for path in (ROOT / base).rglob("*.json"):
-                self.assertNotIn('"split": "holdout"', path.read_text(encoding="utf-8"), path)
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn('"split": "holdout"', text, path)
+                self.assertNotIn('"split": "holdout4"', text, path)
 
 
 class Reproductions(unittest.TestCase):
