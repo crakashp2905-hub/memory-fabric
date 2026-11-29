@@ -12,7 +12,7 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | Component | Verdict | Why |
 |---|---|---|
 | CORE | **HOLD** (engineering gates pass) | tenant, effect, correction, erasure, identity and migration suites pass; staging host and independent review missing |
-| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | v1-v3 missed the strict 0.10 placebo bar; reader v4 passed S1 on fresh holdout wordings (+0.125, lower bound +0.055, 0 unsafe); S2 and S3 not yet run |
+| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | v1-v3 missed the strict 0.10 placebo bar; reader v4 passed S1 (+0.125) and S2 (+0.1275) on fresh holdout wordings, 0 unsafe; S3 not yet run |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
 | MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
 | FEDERATION | **HOLD** | partitions, clock skew, duplicate and reordered deliveries converge in-process (50/50, [federation-faults.json](../qualification/federation-faults.json)); the physical multi-host measurement (F10-07) has not run |
@@ -99,7 +99,9 @@ contested-evidence cases ([qualification/reproductions.json](../qualification/re
   once on holdout4 ([vega-v4-S1.json](../qualification/vega-v4-S1.json); raw rows kept out of the repo):
   over the shuffled placebo **+0.125 (lower bound +0.055) PASS**, over the parser +0.30 (+0.16) PASS,
   unsafe 0/600 (bound 0.005) PASS; no arm above the oracle (ceiling +0.165). First Vega reader to pass a
-  strict stage. S2 (400 fresh holdout4 tasks, margin 0.05, unsafe bound 0.01) is now eligible.
+  strict stage. S2 on 400 fresh holdout4 tasks ([vega-v4-S2.json](../qualification/vega-v4-S2.json)): over the
+  placebo +0.1275 (lower bound +0.0775) PASS against 0.05; over the parser +0.31 (+0.21) PASS; unsafe bound
+  0.0025 PASS against 0.01. S3 (640 tasks, margin 0.03, unsafe bound 0.005) is the confirmatory stage.
 
 ## CDM
 

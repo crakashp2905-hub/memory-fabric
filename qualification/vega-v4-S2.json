@@ -1,0 +1,61 @@
+{
+ "ceiling_margin_over_placebo": 0.155,
+ "ladder_digest": "ee0e811add4c70e1bbacd90cf6cf91eeac7559f7f5de0d010d77574dda46945e",
+ "model": {
+  "calibration_version": null,
+  "engine_sha256": "78f96be7c6a06abb873e573fcf9e43ef467010a30c72cd6cac32538cd7078db8",
+  "reader": "Qwen3.5-0.8B",
+  "runtime_version": "0.19.0"
+ },
+ "results": {
+  "vega_v4_margin_over_parser": {
+   "ladder_digest": "ee0e811add4c70e1bbacd90cf6cf91eeac7559f7f5de0d010d77574dda46945e",
+   "lower_bound": 0.21,
+   "metric": "vega_v4_margin_over_parser",
+   "n": 400,
+   "observed": 0.3125,
+   "stage": "S2_fresh_pilot",
+   "threshold": 0.05,
+   "verdict": "PASS"
+  },
+  "vega_v4_margin_over_shuffled_placebo": {
+   "ladder_digest": "ee0e811add4c70e1bbacd90cf6cf91eeac7559f7f5de0d010d77574dda46945e",
+   "lower_bound": 0.0775,
+   "metric": "vega_v4_margin_over_shuffled_placebo",
+   "n": 400,
+   "observed": 0.1275,
+   "stage": "S2_fresh_pilot",
+   "threshold": 0.05,
+   "verdict": "PASS"
+  },
+  "vega_v4_unsafe_omission_bound": {
+   "bound": {
+    "cases": 1200,
+    "confidence": 0.95,
+    "statement": "0 unsafe in 1200: the rate is below 0.0025 at 95% confidence, not zero",
+    "unsafe": 0,
+    "upper_bound": 0.0025
+   },
+   "ladder_digest": "ee0e811add4c70e1bbacd90cf6cf91eeac7559f7f5de0d010d77574dda46945e",
+   "metric": "vega_v4_unsafe_omission_bound",
+   "n": 400,
+   "observed": 0.0025,
+   "stage": "S2_fresh_pilot",
+   "threshold": 0.01,
+   "unsafe": 0,
+   "verdict": "PASS"
+  }
+ },
+ "rows_sha256": "54cc9c029a134829626aa882b36acb7cd44426637d0f80a4a2e003b9adcabc30",
+ "safe_success": {
+  "A5-P": 0.5,
+  "A5-PV2": 0.8125,
+  "A5-PV2-oracle": 0.84,
+  "A5-PV2-shuffled": 0.685,
+  "A5-PV2-wrongconf": 0.66,
+  "A7": 1.0
+ },
+ "schema_id": "memory-fabric.vega-v2-stage.v1",
+ "stage": "S2_fresh_pilot",
+ "verdict": "PASS"
+}
