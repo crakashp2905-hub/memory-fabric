@@ -13,8 +13,8 @@ from unittest.mock import patch
 from memory_fabric import MemoryFabric
 from memory_fabric.adapters.ollama_typed import OllamaClient
 from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memory_fabric.outcome_typed import AgentObservation, AgentStep
-from memory_fabric.outcome_typed.observations import SCHEMA_ID
+from memory_fabric_labs.outcome_typed import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import SCHEMA_ID
 from memory_fabric.identity import ROLE_AGENT
 from memory_fabric.service import MemoryService
 

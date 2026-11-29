@@ -12,8 +12,8 @@ from typing import Any, Mapping
 from urllib.parse import urlsplit
 
 from memory_fabric.actions import ActionExecution, ActionGate, ActionRequest, Grant
-from memory_fabric.outcome_protocol.boundary import AgentPort
-from memory_fabric.outcome_protocol.observations import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_protocol.boundary import AgentPort
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
 from memory_fabric.enforcement import RiskLevel
 from memory_fabric.service import Session
 

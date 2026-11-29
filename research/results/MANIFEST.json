@@ -175,7 +175,7 @@
   {
    "experiment_id": "agent-outcome-contention-2026-11-13",
    "file": "research/results/agent-outcome-contention-2026-11-13.json",
-   "file_sha256": "4bb62e08c2dec0381e3fec12ebfcd4a900c03427e446b08478276169844f90ef",
+   "file_sha256": "b29f4d73b91ef8a8f6f542655e1792479f8ccef9184da1d7ceef51f712c2a8cf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/agent-scale-v1.md",
    "git_sha": null,
@@ -193,7 +193,7 @@
   {
    "experiment_id": "agent-outcome-contention-2026-11-13.manifest",
    "file": "research/results/agent-outcome-contention-2026-11-13.manifest.json",
-   "file_sha256": "b3c2c2f6fd0398fcc6efa34035817542f171dc9dfb4fb411d0b88f81454ff32b",
+   "file_sha256": "ebe9ea0958fe51ef64aab437f8d9aa5a3cc1d79c380ba5094e41ea93b600a9bf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/agent-scale-v1.md",
    "git_sha": null,

@@ -13,25 +13,25 @@ from pathlib import Path
 
 from memory_fabric import MemoryFabric
 from memory_fabric.service import MemoryService
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.capture import (capture, capture_rng_state,
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.capture import (capture, capture_rng_state,
     record_decision, verify_decision_record)
-from memory_fabric.causal_replay.executor import (create_execution_checkpoint,
+from memory_fabric_labs.causal_replay.executor import (create_execution_checkpoint,
     execute, execute_from_checkpoint, execute_full_suffix, execute_step_intervention,
     execute_recorded, execute_captured,
     first_divergence)
-from memory_fabric.causal_replay.certificates import (issue_verified_recorded_replay,
+from memory_fabric_labs.causal_replay.certificates import (issue_verified_recorded_replay,
     verify as verify_replay_certificate)
-from memory_fabric.causal_replay.intervention import create as create_intervention
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.replay import deterministic_simulator
-from memory_fabric.causal_replay.state import (Observation,
+from memory_fabric_labs.causal_replay.intervention import create as create_intervention
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.replay import deterministic_simulator
+from memory_fabric_labs.causal_replay.state import (Observation,
     generated_belief_state_schema, update, validate_belief_state_record)
-from memory_fabric.causal_replay.types import (BudgetExceeded, Erased, NonReplayable,
+from memory_fabric_labs.causal_replay.types import (BudgetExceeded, Erased, NonReplayable,
     SimulatorForbidden, Unauthorized, ReplayStatus, digest_json)
-from memory_fabric.causal_replay.verifier import verify_execution
+from memory_fabric_labs.causal_replay.verifier import verify_execution
 from dataclasses import replace
-from memory_fabric.causal_replay.types import (BeliefReference, DecisionRecord, ReplayContext,
+from memory_fabric_labs.causal_replay.types import (BeliefReference, DecisionRecord, ReplayContext,
     ToolObservation, parse_record, serialize_record)
 
 
@@ -152,7 +152,7 @@ class TestReplay(unittest.TestCase):
             execute(prefix, simulator=self.simulator, policy=self.policy),
             simulator=self.simulator, policy=self.policy)
         cold = execute((*prefix, *suffix), simulator=self.simulator, policy=self.policy)
-        with patch("memory_fabric.causal_replay.executor.execute",
+        with patch("memory_fabric_labs.causal_replay.executor.execute",
                    side_effect=AssertionError("prefix replay must be skipped")):
             resumed = execute_from_checkpoint(checkpoint, suffix,
                 simulator=self.simulator, policy=self.policy, verify_prefix=False)
@@ -243,8 +243,8 @@ class TestReplay(unittest.TestCase):
         service.register_agent("projection-agent", b"projection-key", tenant_id="projection")
         session = service.session(service.issue("projection-agent"))
         memory_id = session.remember("historical replay evidence")
-        from memory_fabric.causal_replay.capture import capture
-        from memory_fabric.causal_replay.types import ReplayContext, SimulatorForbidden
+        from memory_fabric_labs.causal_replay.capture import capture
+        from memory_fabric_labs.causal_replay.types import ReplayContext, SimulatorForbidden
         captured = capture(fabric, session, [memory_id],
                            context=ReplayContext(fabric.log.head_seq))
         with self.assertRaises(SimulatorForbidden):

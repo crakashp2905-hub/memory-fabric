@@ -14,13 +14,13 @@ from memory_fabric.actions_typed import (
 from memory_fabric.certificates import (
     EVIDENCE_NOT_FOUND, INSUFFICIENT_INDEPENDENT_SUPPORT,
 )
-from memory_fabric.outcome_typed.observations import (
+from memory_fabric_labs.outcome_typed.observations import (
     AgentObservation,
     AgentStep,
     EvaluatorCapability,
     OracleTask,
 )
-from memory_fabric.outcome_typed.outcomes import (
+from memory_fabric_labs.outcome_typed.outcomes import (
     EpisodeAudit,
     EffectRecord,
     TerminalObjective,

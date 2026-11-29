@@ -31,8 +31,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from benchmarks import vega_next_arms as arms  # noqa: E402
 from benchmarks import vega_next_worlds as worlds  # noqa: E402
-from memory_fabric.causal_replay.semantic import packets  # noqa: E402
-from memory_fabric.causal_replay.semantic.verified_observations import verify  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic import packets  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.verified_observations import verify  # noqa: E402
 
 PILOT = ROOT / "research/results/vega-cdm/next/agents/model-agents-pilot.json"
 INTERVENTIONS = {"cool_pack", "recalibrate_probe", "cool_and_recalibrate"}

@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from benchmarks import freeze_ladder  # noqa: E402
 from freeze_ladder_report import paired  # noqa: E402
-from memory_fabric.outcome_typed.omission import coverage_bound  # noqa: E402
+from memory_fabric_labs.outcome_typed.omission import coverage_bound  # noqa: E402
 
 LADDER = ROOT / "research/prereg/vega-reader-v2-ladder.json"
 SEEDS = {"S1_development_replication": ("pilot", list(range(30, 50))),

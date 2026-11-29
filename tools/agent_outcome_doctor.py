@@ -49,14 +49,14 @@ def _head() -> str | None:
 
 def _legacy_status(name: str) -> dict[str, Any]:
     # Read the marker from source; importing would emit the DeprecationWarning.
-    path = ROOT / "src" / "memory_fabric" / name / "__init__.py"
+    path = ROOT / "labs" / "src" / "memory_fabric_labs" / name / "__init__.py"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
     return {"present": path.is_file(), "deprecated": "__deprecated__" in text}
 
 
 def diagnose(model: str | None = None, host: str | None = None) -> dict[str, Any]:
     import memory_fabric
-    from memory_fabric.outcome_typed.episode import ROLES, EpisodeRunner, default_tools
+    from memory_fabric_labs.outcome_typed.episode import ROLES, EpisodeRunner, default_tools
 
     tools = default_tools()
     visibility = {role: sorted(name for name in tools._specs  # noqa: SLF001 - read-only
@@ -69,7 +69,7 @@ def diagnose(model: str | None = None, host: str | None = None) -> dict[str, Any
         "runtime": {"python": platform.python_version(), "platform": platform.platform(),
                     "package_version": memory_fabric.__version__,
                     "schema_version": memory_fabric.SCHEMA_VERSION, "commit": _head()},
-        "outcome_runtime": {"canonical": "memory_fabric.outcome_typed",
+        "outcome_runtime": {"canonical": "memory_fabric_labs.outcome_typed",
                             "legacy": {name: _legacy_status(name) for name in LEGACY}},
         "agent_visibility": {"roles": list(ROLES), "tools_by_role": visibility,
                              "observation": "canonical AgentObservation only; evaluator "

@@ -31,6 +31,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--vega-url", default="http://127.0.0.1:8011")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args(argv)
+    # The privacy boundary (never write holdout rows into the repo) holds regardless of whether
+    # the registration below is still intact, so it is checked first.
+    if args.out.resolve().is_relative_to(ROOT):
+        raise SystemExit("--out must be outside the repository: the rows contain holdout wordings")
     if not LADDER.is_file():
         raise SystemExit("no sealed v4 registration")
     ladder = json.loads(LADDER.read_text(encoding="utf-8"))
@@ -39,13 +43,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     for path, digest in ladder["frozen"].items():
         if path != "margin_fit_digest" and hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
             raise SystemExit(f"{path} differs from the registration")
-    if args.out.resolve().is_relative_to(ROOT):
-        raise SystemExit("--out must be outside the repository: the rows contain holdout wordings")
     split, first, last = ladder["populations"][args.stage]
     body = mf.load(ROOT / ladder["fit"])
     if body["digest"] != ladder["frozen"]["margin_fit_digest"]:
         raise SystemExit("margin rule differs from the registration")
-    from memory_fabric.adapters.vega_u import VegaClient
+    from memory_fabric_labs.adapters.vega_u import VegaClient
     advisor = VegaClient(args.vega_url)
     acceptance = {k: body["fit"][k] for k in ("doubt_margin_above", "cleared_margin_below")}
     report = r4.run(split, list(range(first, last + 1)), advisor, "VEGA_MODEL_DEVELOPMENT", acceptance)

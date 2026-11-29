@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 import json
 
-from memory_fabric.causal_replay.types import (BeliefReference, CDMError, ReplayContext,
+from memory_fabric_labs.causal_replay.types import (BeliefReference, CDMError, ReplayContext,
                                                 DecisionRecord, ModelProvenance,
                                                 ToolObservation,
                                                 canonical_json, digest_json,

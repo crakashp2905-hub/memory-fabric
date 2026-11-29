@@ -10,16 +10,16 @@ from __future__ import annotations
 import unittest
 
 from memory_fabric import MemoryFabric
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.intervention import ReplacementFixture
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.replay import DeterministicSimulator
-from memory_fabric.causal_replay.semantic import (beliefs, cache, calibration, effects, graph,
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.intervention import ReplacementFixture
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.replay import DeterministicSimulator
+from memory_fabric_labs.causal_replay.semantic import (beliefs, cache, calibration, effects, graph,
                                                  interventions, packets, scheduler, support, taxonomy)
-from memory_fabric.causal_replay.semantic.advice import Answer, Question
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
-from memory_fabric.causal_replay.state import Observation
-from memory_fabric.causal_replay.types import CDMError
+from memory_fabric_labs.causal_replay.semantic.advice import Answer, Question
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.causal_replay.state import Observation
+from memory_fabric_labs.causal_replay.types import CDMError
 
 T = "tn_plant"
 
@@ -350,11 +350,11 @@ class Effects(unittest.TestCase):
         self.obs = (Observation("o1", "reading_high", True, "s/a", 1),)
 
     def _target(self):
-        from memory_fabric.causal_replay.types import BeliefReference
+        from memory_fabric_labs.causal_replay.types import BeliefReference
         return BeliefReference("o1", 1, T, "0" * 64)
 
     def test_a_verified_flip_is_reported_with_separate_fields(self):
-        from memory_fabric.causal_replay.intervention import create
+        from memory_fabric_labs.causal_replay.intervention import create
         fixture = ReplacementFixture("fx", Observation("o1", "reading_high", False, "s/a", 1))
         result = effects.evaluate(self.obs, create(self._target(), "replace", replacement=fixture),
                                   simulator=self.sim, policy=self.policy)
@@ -364,7 +364,7 @@ class Effects(unittest.TestCase):
         self.assertEqual(result.tier, "VALIDATED_COUNTERFACTUAL")
 
     def test_a_noop_has_no_effect_and_an_empty_world_is_unknown_not_zero(self):
-        from memory_fabric.causal_replay.intervention import create
+        from memory_fabric_labs.causal_replay.intervention import create
         self.assertEqual(effects.evaluate(self.obs, create(None, "noop"), simulator=self.sim,
                                           policy=self.policy).status, "NO_EFFECT")
         gone = effects.evaluate(self.obs, create(self._target(), "suppress"), simulator=self.sim,
@@ -376,7 +376,7 @@ class Effects(unittest.TestCase):
         from types import SimpleNamespace
         from unittest import mock
 
-        from memory_fabric.causal_replay.intervention import create
+        from memory_fabric_labs.causal_replay.intervention import create
         fixture = ReplacementFixture("fx", Observation("o1", "reading_high", False, "s/a", 1))
         failed = SimpleNamespace(verified=False, code="FINGERPRINT_MISMATCH", recomputed_final_fingerprint=None)
         with mock.patch.object(effects, "verify_execution", return_value=failed), \
@@ -403,7 +403,7 @@ class Effects(unittest.TestCase):
 class Scheduler(unittest.TestCase):
     def test_model_and_replay_costs_are_metered_separately(self):
         # VEGA-CDM-088 (freeze register FIX)
-        from memory_fabric.causal_replay.semantic.scheduler import Accounts
+        from memory_fabric_labs.causal_replay.semantic.scheduler import Accounts
         a, b = Accounts(), Accounts()
         a.model_calls += 2
         a.model_seconds += 0.5

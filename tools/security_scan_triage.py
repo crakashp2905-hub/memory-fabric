@@ -32,7 +32,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 HEX64 = re.compile(r"\b[0-9a-f]{64}\b")
 
-GUARDED_URLOPEN = ("src/memory_fabric/adapters/ollama.py", "src/memory_fabric/adapters/systemone.py",
+GUARDED_URLOPEN = ("src/memory_fabric/adapters/ollama.py", "labs/src/memory_fabric_labs/adapters/systemone.py",
                    "src/memory_fabric/transport.py")
 GUARDED_XML = ("src/memory_fabric/document_formats.py", "src/memory_fabric/knowledge_compiler.py")
 DETECTOR_FIXTURES = ("tests/test_sensitive_patterns.py", "tests/test_sensitive_redteam.py",

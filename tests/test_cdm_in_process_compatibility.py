@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from memory_fabric import MemoryFabric
-from memory_fabric.causal_replay import CausalReplayAPI
+from memory_fabric_labs.causal_replay import CausalReplayAPI
 from memory_fabric.service import MemoryService
 
 

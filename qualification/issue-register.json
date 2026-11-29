@@ -126,7 +126,7 @@
    "detail": "an installed local model checkpoint and loopback runtime (none here; preflight reports REAL_AGENT_NOT_RUN) Per-role tools and sessions exist (ToolRegistry roles, GovernedMemoryPort per-role sessions) and run with a FAKE backend; no model run.",
    "disposition": "VERIFY",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
     "benchmarks/outcome_model_team.py"
    ],
    "id": "agent-validation:W12-04",
@@ -155,7 +155,7 @@
    "detail": "Per-call tokens (unknown kept unknown), wall time, failures and per-role call budgets recorded; retries are 0 by construction. Cold/warm load is not separated yet.",
    "disposition": "VERIFY",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
     "benchmarks/outcome_model_team.py"
    ],
    "id": "agent-validation:W12-07",
@@ -437,7 +437,7 @@
    "detail": "relevance_question exists; not used by any arm or test yet.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py"
    ],
    "id": "vega-cdm:VEGA-CDM-031",
    "owner": "qualification owner",
@@ -451,7 +451,7 @@
    "detail": "Prefilter and advisor-only-on-parse-failure tested; a recall/latency frontier against full context was not measured.",
    "disposition": "VERIFY",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/support.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/support.py",
     "benchmarks/vega_cdm_matched_arms.py"
    ],
    "id": "vega-cdm:VEGA-CDM-037",
@@ -478,7 +478,7 @@
    "detail": "Correlated-copy control is the copied_news family; a delayed-federation counterfactual control was not built.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py",
     "benchmarks/vega_cdm_worlds.py"
    ],
    "id": "vega-cdm:VEGA-CDM-067",
@@ -493,8 +493,8 @@
    "detail": "Causal edges are DAG-checked; intervention targets are not yet checked against graph descendants.",
    "disposition": "VERIFY",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py",
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "id": "vega-cdm:VEGA-CDM-077",
    "owner": "CDM owner",
@@ -508,7 +508,7 @@
    "detail": "Factual verification runs first and failure yields NO_EFFECT_CERTIFIED; that path has no dedicated test.",
    "disposition": "FIX",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/effects.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/effects.py"
    ],
    "id": "vega-cdm:VEGA-CDM-078",
    "owner": "CDM owner",
@@ -522,7 +522,7 @@
    "detail": "Separate Accounts meters exist; no test exercises them.",
    "disposition": "FIX",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "id": "vega-cdm:VEGA-CDM-088",
    "owner": "CDM owner",
@@ -536,7 +536,7 @@
    "detail": "Wasted replays are reported; there is no learning selector to learn to skip.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py"
    ],
    "id": "vega-cdm:VEGA-CDM-090",
    "owner": "CDM owner",
@@ -550,7 +550,7 @@
    "detail": "The advisory reads only the API's own result; no multi-agent handoff test with the advisor exists.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "id": "vega-cdm:VEGA-CDM-094",
    "owner": "qualification owner",
@@ -564,7 +564,7 @@
    "detail": "Nothing writes back to the checkpoint; no calibrated-vs-uncalibrated ablation has run.",
    "disposition": "VERIFY",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "id": "vega-cdm:VEGA-CDM-105",
    "owner": "agent owner",
@@ -578,7 +578,7 @@
    "detail": "Admissibility rule tested; no prequential shadow evaluation loop exists.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py"
    ],
    "id": "vega-cdm:VEGA-CDM-108",
    "owner": "Vega owner",
@@ -592,8 +592,8 @@
    "detail": "Artifacts are versioned and OFF restores baseline; no atomic artifact rollback store.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py",
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "id": "vega-cdm:VEGA-CDM-109",
    "owner": "qualification owner",
@@ -607,8 +607,8 @@
    "detail": "Online learning disabled and QUALIFIED refused; nothing to activate.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/calibration.py",
-    "src/memory_fabric/outcome_typed/semantic_advisory.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py"
    ],
    "id": "vega-cdm:VEGA-CDM-110",
    "owner": "Vega owner",
@@ -752,7 +752,7 @@
    "detail": "Vega receipts carry runtime, digest and latency; there are no agent-model traces to record.",
    "disposition": "DOCUMENT_LIMIT",
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "id": "vega-cdm:VEGA-CDM-135",
    "owner": "qualification owner",
@@ -790,7 +790,7 @@
    "detail": "Separate process over loopback; no inference-crash injection test.",
    "disposition": "FIX",
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "docs/VEGA_CDM_OPERATIONS.md"
    ],
    "id": "vega-cdm:VEGA-CDM-155",
@@ -806,7 +806,7 @@
    "disposition": "VERIFY",
    "evidence": [
     "docs/VEGA_CDM_OPERATIONS.md",
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "id": "vega-cdm:VEGA-CDM-156",
    "owner": "Vega owner",

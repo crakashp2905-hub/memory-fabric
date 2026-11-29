@@ -6,14 +6,14 @@ import unittest
 from dataclasses import replace
 
 from memory_fabric import MemoryFabric
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.intervention import (ReplacementFixture,
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.intervention import (ReplacementFixture,
     SensitivityFixture, compose, create)
-from memory_fabric.causal_replay.capture import capture
-from memory_fabric.causal_replay.replay import (deterministic_simulator, replay,
+from memory_fabric_labs.causal_replay.capture import capture
+from memory_fabric_labs.causal_replay.replay import (deterministic_simulator, replay,
                                                 replay_captured)
-from memory_fabric.causal_replay.state import Observation
-from memory_fabric.causal_replay.types import (BeliefReference, InvalidIntervention,
+from memory_fabric_labs.causal_replay.state import Observation
+from memory_fabric_labs.causal_replay.types import (BeliefReference, InvalidIntervention,
     Erased, ReplayContext, ReplayStatus)
 from memory_fabric.service import MemoryService
 

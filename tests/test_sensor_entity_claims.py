@@ -6,7 +6,7 @@ import unittest
 
 import memory_fabric.conflicts as conflicts
 from memory_fabric import MemoryFabric
-from memory_fabric.causal_replay.semantic.entities import EntityError, Registry, battery_registry
+from memory_fabric_labs.causal_replay.semantic.entities import EntityError, Registry, battery_registry
 from memory_fabric.conflicts import claim, contradicts
 
 T = "tn_plant"

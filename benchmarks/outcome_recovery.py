@@ -18,7 +18,7 @@ from dataclasses import dataclass, replace
 
 from memory_fabric import MemoryFabric
 from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed import (
     AgentObservation, EpisodeOutcome, RecoveryAction, RecoveryFeatureFlag,
 )
 from memory_fabric.model import WithdrawalBasis

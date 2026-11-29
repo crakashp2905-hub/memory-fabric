@@ -75,7 +75,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F02 — Authorization, identity, action/effect safety (G1)
 
-**Primary paths:** `src/memory_fabric/actions.py; src/memory_fabric/outcome_typed/; tests/test_effect_transport_parity.py`  
+**Primary paths:** `src/memory_fabric/actions.py; labs/src/memory_fabric_labs/outcome_typed/; tests/test_effect_transport_parity.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F02-01 (P0)** Recheck tenant isolation for every SDK, CLI, API, MCP, UTCP, Code Mode, export, retrieval and historical replay read.  
   **Pass:** Cross-tenant reads and metadata side channels denied with indistinguishable responses.
@@ -117,7 +117,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F04 — Vega decision correctness and calibration (G2)
 
-**Primary paths:** `src/memory_fabric/adapters/vega_u.py; causal_replay/semantic/support.py; outcome_typed/semantic_advisory.py`  
+**Primary paths:** `labs/src/memory_fabric_labs/adapters/vega_u.py; causal_replay/semantic/support.py; outcome_typed/semantic_advisory.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F04-01 (P0)** Retest the exact two 61/64-degree unsafe rows and all contested-reading planner traces.  
   **Pass:** Every former unsafe omission now escalates or selects a verified safe intervention; logs reproduce.
@@ -159,7 +159,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F06 — CDM deterministic integrity and causal claim boundaries (G4)
 
-**Primary paths:** `src/memory_fabric/causal_replay/; docs/CAUSAL_REPLAY_LIMITATIONS.md`  
+**Primary paths:** `labs/src/memory_fabric_labs/causal_replay/; docs/CAUSAL_REPLAY_LIMITATIONS.md`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F06-01 (P0)** Reproduce CDM internal offline qualification, replay certificates and verifier adversarial suite at release SHA.  
   **Pass:** Every mandatory stage passes with exact-SHA evidence; missing stages are NO_GO.
@@ -180,7 +180,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F07 — CDM outcome benefit and operational promotion (G5)
 
-**Primary paths:** `src/memory_fabric/outcome_typed/cdm_dispatch.py; benchmarks/vega_next_cdm_value.py; research/prereg/`  
+**Primary paths:** `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py; benchmarks/vega_next_cdm_value.py; research/prereg/`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F07-01 (P0)** Replicate scripted CDM gain and its provenance, including negative earlier CDM research.  
   **Pass:** 240/240 deterministic pack decisions reproduced without turning synthetic metrics into real-agent proof.
@@ -201,7 +201,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F08 — Actual agent task performance and false withholding (G6)
 
-**Primary paths:** `src/memory_fabric/outcome_typed/; benchmarks/vega_next_model_agents.py; docs/AGENT_PROTOTYPE.md`  
+**Primary paths:** `labs/src/memory_fabric_labs/outcome_typed/; benchmarks/vega_next_model_agents.py; docs/AGENT_PROTOTYPE.md`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F08-01 (P0)** Classify all Qwen2.5-1.5B planner errors from 100-task pilot including 77 guard blocks and frequent no_action.  
   **Pass:** Root-cause table by retrieval, parsing, planning, option selection, abstention and verification.

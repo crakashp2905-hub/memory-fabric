@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memory_fabric.outcome_typed.diagnosis import (
+from memory_fabric_labs.outcome_typed.diagnosis import (
     AXIS, CODE_MAP, NOT_A_REFUSAL, Diagnosis, Rung, availability, classify, search_ladder,
 )
 from memory_fabric.reasons import REASONS

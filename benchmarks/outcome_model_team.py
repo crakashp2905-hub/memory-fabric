@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from memory_fabric.adapters.ollama import DEFAULT_HOST, OllamaClient
-from memory_fabric.outcome_typed.model_actor import ChatBackend, ModelActor, ModelConfig
+from memory_fabric_labs.outcome_typed.model_actor import ChatBackend, ModelActor, ModelConfig
 
 from .outcome_arms import ARMS, FAMILIES, NOT_RUN_ARMS, build_task, paired_difference, run_arm
 

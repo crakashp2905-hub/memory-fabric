@@ -8,10 +8,10 @@ from memory_fabric import events as ev
 
 from memory_fabric import MemoryFabric
 
-from memory_fabric.causal_replay.capture import (capture, record_decision,
+from memory_fabric_labs.causal_replay.capture import (capture, record_decision,
     validate_replay_option, verify_decision_record)
-from memory_fabric.causal_replay.intervention import create
-from memory_fabric.causal_replay.types import (CDMError, Erased,
+from memory_fabric_labs.causal_replay.intervention import create
+from memory_fabric_labs.causal_replay.types import (CDMError, Erased,
     NonReplayable, ReplayContext, parse_record, serialize_record)
 from memory_fabric.service import MemoryService
 
@@ -71,21 +71,21 @@ class TestCapture(unittest.TestCase):
 
     def test_revoked_session_after_recorded_history_refuses_without_metadata(self):
         self.service.revoke(self.owner.credential)
-        from memory_fabric.causal_replay.types import Unauthorized
+        from memory_fabric_labs.causal_replay.types import Unauthorized
         with self.assertRaises(Unauthorized) as caught:
             capture(self.fabric, self.owner, [self.mid], context=ReplayContext(self.head))
         self.assertNotIn(self.mid, str(caught.exception))
         self.assertNotIn("sensor calibration", str(caught.exception))
 
     def test_unverified_asserted_identity_is_rejected(self):
-        from memory_fabric.causal_replay.types import Unauthorized
+        from memory_fabric_labs.causal_replay.types import Unauthorized
         with self.assertRaises(Unauthorized):
             capture(self.fabric, object(), [self.mid],
                     context=ReplayContext(self.head))
 
     def test_revoked_session_cannot_capture(self):
         self.service.revoke(self.owner.credential)
-        from memory_fabric.causal_replay.types import Unauthorized
+        from memory_fabric_labs.causal_replay.types import Unauthorized
         with self.assertRaises(Unauthorized):
             capture(self.fabric, self.owner, [self.mid], context=ReplayContext(self.head))
 
@@ -137,11 +137,11 @@ class TestCapture(unittest.TestCase):
                             known_after_valid_now.evidence[0].digest)
 
     def test_partial_trace_refuses_exact_replay_when_policy_is_unavailable(self):
-        from memory_fabric.causal_replay.bayes import BinaryNode
-        from memory_fabric.causal_replay.executor import execute_recorded
-        from memory_fabric.causal_replay.policy import ThresholdPolicy
-        from memory_fabric.causal_replay.replay import DeterministicSimulator
-        from memory_fabric.causal_replay.state import Observation
+        from memory_fabric_labs.causal_replay.bayes import BinaryNode
+        from memory_fabric_labs.causal_replay.executor import execute_recorded
+        from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+        from memory_fabric_labs.causal_replay.replay import DeterministicSimulator
+        from memory_fabric_labs.causal_replay.state import Observation
 
         evidence = capture(self.fabric, self.owner, [self.mid],
                            context=ReplayContext(self.head)).evidence
@@ -156,7 +156,7 @@ class TestCapture(unittest.TestCase):
                              policy=wrong_policy, decision_record=record)
 
     def test_missing_decision_evidence_cannot_be_recorded_as_complete(self):
-        from memory_fabric.causal_replay.types import BeliefReference
+        from memory_fabric_labs.causal_replay.types import BeliefReference
 
         ref = BeliefReference("missing-evidence", 1, self.owner.tenant_id, "a" * 64)
         with self.assertRaises(Erased):

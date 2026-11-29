@@ -11,14 +11,14 @@ import random
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.causal_replay.attribution import (measure_computation,
+from memory_fabric_labs.causal_replay.attribution import (measure_computation,
     sampled_shapley)
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.intervention import create
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.replay import deterministic_simulator, replay
-from memory_fabric.causal_replay.state import Observation, update
-from memory_fabric.causal_replay.types import BeliefReference, digest_json
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.intervention import create
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.replay import deterministic_simulator, replay
+from memory_fabric_labs.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.types import BeliefReference, digest_json
 
 
 def _world(seed: int):

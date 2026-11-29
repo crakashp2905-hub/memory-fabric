@@ -1,10 +1,10 @@
-# ADR 0004 — One canonical outcome runtime: `memory_fabric.outcome_typed`
+# ADR 0004 — One canonical outcome runtime: `memory_fabric_labs.outcome_typed`
 
 **Status:** accepted 2026-11-21 (agent-validation checklist W02-02).
 
 **Context.** Three experimental packages implement agent-outcome contracts:
-`memory_fabric.agent_outcomes`, `memory_fabric.outcome_protocol` and
-`memory_fabric.outcome_typed`. They grew in parallel branches and were merged
+`memory_fabric_labs.agent_outcomes`, `memory_fabric_labs.outcome_protocol` and
+`memory_fabric_labs.outcome_typed`. They grew in parallel branches and were merged
 side by side (PR #34, PR #37) rather than reconciled. Two definitions of the same
 contract can disagree silently, and a fix applied to one copy leaves the others
 behind. The checklist forbids a fourth package and asks for one canonical runtime.
@@ -35,7 +35,7 @@ compares the three public surfaces from source. The committed snapshot is
   their union.
 
 **Decision.**
-1. `memory_fabric.outcome_typed` is the canonical outcome runtime. It writes
+1. `memory_fabric_labs.outcome_typed` is the canonical outcome runtime. It writes
    schema `memory-fabric.agent-outcomes.v3`. No new outcome logic is added
    anywhere else, and no fourth package is created.
    `tests/test_outcome_canonical_package.py` enforces this.

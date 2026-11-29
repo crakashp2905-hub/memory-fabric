@@ -17,14 +17,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from benchmarks import vega_cdm_matched_arms as arms  # noqa: E402
 from benchmarks import vega_cdm_worlds as worlds  # noqa: E402
-from memory_fabric.causal_replay.bayes import BinaryNode  # noqa: E402
-from memory_fabric.causal_replay.intervention import ReplacementFixture, create  # noqa: E402
-from memory_fabric.causal_replay.policy import ThresholdPolicy  # noqa: E402
-from memory_fabric.causal_replay.replay import DeterministicSimulator  # noqa: E402
-from memory_fabric.causal_replay.semantic import effects, packets, support  # noqa: E402
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor  # noqa: E402
-from memory_fabric.causal_replay.state import Observation  # noqa: E402
-from memory_fabric.causal_replay.types import BeliefReference  # noqa: E402
+from memory_fabric_labs.causal_replay.bayes import BinaryNode  # noqa: E402
+from memory_fabric_labs.causal_replay.intervention import ReplacementFixture, create  # noqa: E402
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy  # noqa: E402
+from memory_fabric_labs.causal_replay.replay import DeterministicSimulator  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic import effects, packets, support  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor  # noqa: E402
+from memory_fabric_labs.causal_replay.state import Observation  # noqa: E402
+from memory_fabric_labs.causal_replay.types import BeliefReference  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     print("DEMO ONLY: seeded synthetic world; the scripted advisor is not a model; no external action is performed.")
     if args.vega_url:
-        from memory_fabric.adapters.vega_u import VegaClient
+        from memory_fabric_labs.adapters.vega_u import VegaClient
         advisor = VegaClient(args.vega_url)
     else:
         advisor = ScriptedAdvisor()

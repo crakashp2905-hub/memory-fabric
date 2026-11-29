@@ -25,7 +25,7 @@ OUT = ROOT / "research" / "results" / "vega-cdm" / "next" / "baseline-manifest.j
 BASELINES = {"merged_main": "6314a7a8cba5b1d57103e73e05366b5426b980c0",
              "pr41_head": "1015a33447a1692457d33067b9e79066a5fbd7b0"}
 INPUTS = ("benchmarks/vega_cdm_worlds.py", "benchmarks/vega_cdm_matched_arms.py",
-          "src/memory_fabric/adapters/vega_u.py", "src/memory_fabric/conflicts.py",
+          "labs/src/memory_fabric_labs/adapters/vega_u.py", "src/memory_fabric/conflicts.py",
           "src/memory_fabric/validation.py", "research/results/vega-cdm/development/vega-0.8b.json",
           "research/results/vega-cdm/development/scripted.json", "research/prereg/vega-cdm-v1.json",
           "tests/fixtures/vega_u/decide-0.19.0.json")

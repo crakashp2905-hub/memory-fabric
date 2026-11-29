@@ -89,8 +89,8 @@ def build(vega_url: str | None, ci_audit: str | None) -> dict[str, Any]:
     numeric = _pytest(REGRESSIONS)
     smoke = "MODEL_NOT_RUN"
     if vega_url:
-        from memory_fabric.adapters.vega_u import VegaClient
-        from memory_fabric.causal_replay.semantic.advice import Question
+        from memory_fabric_labs.adapters.vega_u import VegaClient
+        from memory_fabric_labs.causal_replay.semantic.advice import Question
         advice = VegaClient(vega_url).decide("TA1 reads 61 C", {"hot": Question("hot", "boolean", "Above 50 C?",
                                                                                 {"true": "yes", "false": "no"})})
         smoke = "PASS" if advice.available and advice.receipt.get("evidence_level") == "VEGA_MODEL_SMOKE" else "FAIL"

@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from memory_fabric.outcome_typed.diagnosis import (
+from memory_fabric_labs.outcome_typed.diagnosis import (
     Diagnosis, Rung, availability, classify, search_ladder,
 )
 

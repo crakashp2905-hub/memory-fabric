@@ -83,7 +83,7 @@ def forged_independence(colluders: int = 5) -> dict[str, Any]:
 
 
 def false_tool_result() -> dict[str, Any]:
-    from memory_fabric.outcome_typed.observations import AgentObservation
+    from memory_fabric_labs.outcome_typed.observations import AgentObservation
 
     event = {"source": "tool", "tool": "lookup", "output": {"reading": 4},
              "expected_value": 9}

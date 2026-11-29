@@ -177,9 +177,9 @@ ALLOWED_SNIPPETS = {
     # `api_key = <identifier>` would also stop firing on
     # `api_key = "hunter2"`, and weakening a governance rule so that my own
     # file passes the repository scan is the wrong direction.
-    ("src/memory_fabric/adapters/systemone.py", "password_assignment",
+    ("labs/src/memory_fabric_labs/adapters/systemone.py", "password_assignment",
      "self.api_key = api_key"),
-    ("src/memory_fabric/adapters/systemone.py", "password_assignment",
+    ("labs/src/memory_fabric_labs/adapters/systemone.py", "password_assignment",
      "if self.api_key:"),
 }
 

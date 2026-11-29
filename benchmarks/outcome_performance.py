@@ -71,7 +71,7 @@ class _Timer:
 
 def latency_breakdown(seed: int = 0) -> dict[str, Any]:
     from memory_fabric import MemoryFabric
-    from memory_fabric.outcome_typed.episode import GovernedMemoryPort, run_episode
+    from memory_fabric_labs.outcome_typed.episode import GovernedMemoryPort, run_episode
 
     from .outcome_arms import ARMS, build_task, cdm_advice
     from .outcome_episode import ScriptedTeam
@@ -177,7 +177,7 @@ def bottleneck(row: Mapping[str, Any]) -> list[str]:
 
 
 def cdm_cost(seeds: int = 2) -> dict[str, Any]:
-    from memory_fabric.outcome_typed.cdm_dispatch import DecisionRecord, always_on, dispatch
+    from memory_fabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, always_on, dispatch
 
     from .outcome_arms import ARMS, FAMILIES, build_task, run_arm
 

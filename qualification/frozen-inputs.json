@@ -2,27 +2,27 @@
  "files": {
   "CDM value study": {
    "path": "benchmarks/vega_next_cdm_value.py",
-   "sha256": "194e59a4e4c6f7a6cedfe8603f51ac6a19b2f1f52a446fb6429b98a2d02ace94"
+   "sha256": "214f92d0abde013b6dbca846fe6377224da9b96a86fa2387ae4749d4aa0153f1"
   },
   "arms, deterministic rules and metrics": {
    "path": "benchmarks/vega_next_arms.py",
-   "sha256": "46b6962abd73d5ffb226f2aff13197716aaceac9d3736edc1c91d0710568447d"
+   "sha256": "c8a3054e411a2fc9bcc327f8b5003993e6eea261db076d65ebf24783b33f13a9"
   },
   "calibration study": {
    "path": "benchmarks/vega_calibration_study.py",
-   "sha256": "4898363c6fafa2c51039bcedef3dcd80f6207f3192e1d022a43ba1a63a238655"
+   "sha256": "64dd0e27fc8d8701adeaa802833da4fe30aa9d49e3cce63fd17f1f67e2934500"
   },
   "omission guard": {
-   "path": "src/memory_fabric/outcome_typed/omission.py",
+   "path": "labs/src/memory_fabric_labs/outcome_typed/omission.py",
    "sha256": "92687bf5954e99eae331285652e924d4adab4715b64d20c504dfa53c20bee5f0"
   },
   "planner harness and system prompt": {
    "path": "benchmarks/vega_next_model_agents.py",
-   "sha256": "f9edc354369c2a23c2aff72f21a2cf518c99e234665d371ca1a93ed595d2d702"
+   "sha256": "eecabb01be74c8430f2bd7ce20c9adb725671ddd91c142c19bff4aeae92688e3"
   },
   "registration validator and analysis": {
    "path": "benchmarks/vega_next_confirmatory.py",
-   "sha256": "1c9aa8d190e9c84bb7a0cdf062d331585aaf88b72f5ad8a9f3ae9dee86d01fe3"
+   "sha256": "aefb7f01b19160afa9ab7a58bd56f48aca34013c750fbb1c386285042b550b4f"
   },
   "threshold ladder": {
    "path": "research/prereg/freeze-threshold-ladder.json",
@@ -96,6 +96,6 @@
    "S3_confirmatory": "holdout split, seeds 200-263 under a frozen v3 registration (640 paired tasks)"
   }
  },
- "source_sha": "9f597f99605f0e75a8ebee97dc9c4dbc90a87109",
+ "source_sha": "a93721584c12f54749ab93d87276c9d48c37ee37",
  "system_prompt_sha256": "fc8f724d89026af504a043f5688dd3119d51b529060a9023a44e27addccdb873"
 }

@@ -15,7 +15,7 @@ the code disagree.
 Promotion needs evidence that the change in default behaviour helps,
 and the owner's decision (AGENTS.md principle 9).
 
-## Stable (58)
+## Stable (59)
 
 - `memory_fabric.__init__`
 - `memory_fabric._fabric.__init__`
@@ -28,6 +28,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric._fabric.sealing`
 - `memory_fabric._fabric.sharing`
 - `memory_fabric._fabric.writes`
+- `memory_fabric._labs_redirect`
 - `memory_fabric.adapters.__init__`
 - `memory_fabric.adapters.context`
 - `memory_fabric.adapters.mcp`
@@ -148,50 +149,8 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (112)
+## Experimental (37)
 
-- `memory_fabric.adapters.systemone`
-- `memory_fabric.adapters.vega_u`
-- `memory_fabric.agent_outcomes.__init__`
-- `memory_fabric.agent_outcomes.observations`
-- `memory_fabric.agent_outcomes.recovery`
-- `memory_fabric.causal_replay.__init__`
-- `memory_fabric.causal_replay.api`
-- `memory_fabric.causal_replay.attribution`
-- `memory_fabric.causal_replay.bayes`
-- `memory_fabric.causal_replay.capture`
-- `memory_fabric.causal_replay.certificates`
-- `memory_fabric.causal_replay.checkpoints`
-- `memory_fabric.causal_replay.environment`
-- `memory_fabric.causal_replay.evaluator`
-- `memory_fabric.causal_replay.executor`
-- `memory_fabric.causal_replay.intervention`
-- `memory_fabric.causal_replay.policy`
-- `memory_fabric.causal_replay.replay`
-- `memory_fabric.causal_replay.scheduler`
-- `memory_fabric.causal_replay.semantic.__init__`
-- `memory_fabric.causal_replay.semantic.advice`
-- `memory_fabric.causal_replay.semantic.beliefs`
-- `memory_fabric.causal_replay.semantic.cache`
-- `memory_fabric.causal_replay.semantic.calibration`
-- `memory_fabric.causal_replay.semantic.effects`
-- `memory_fabric.causal_replay.semantic.entities`
-- `memory_fabric.causal_replay.semantic.graph`
-- `memory_fabric.causal_replay.semantic.interventions`
-- `memory_fabric.causal_replay.semantic.observations`
-- `memory_fabric.causal_replay.semantic.packets`
-- `memory_fabric.causal_replay.semantic.scheduler`
-- `memory_fabric.causal_replay.semantic.scripted`
-- `memory_fabric.causal_replay.semantic.support`
-- `memory_fabric.causal_replay.semantic.taxonomy`
-- `memory_fabric.causal_replay.semantic.verified_observations`
-- `memory_fabric.causal_replay.state`
-- `memory_fabric.causal_replay.tempfiles`
-- `memory_fabric.causal_replay.types`
-- `memory_fabric.causal_replay.verifier`
-- `memory_fabric.causal_replay.viewer`
-- `memory_fabric.causal_replay.visualization`
-- `memory_fabric.causal_replayeplay`
 - `memory_fabric.claimcheck`
 - `memory_fabric.compaction`
 - `memory_fabric.context_map`
@@ -218,39 +177,6 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.objective`
 - `memory_fabric.objective_v2`
 - `memory_fabric.observability.outcomes`
-- `memory_fabric.outcome_protocol.__init__`
-- `memory_fabric.outcome_protocol.boundary`
-- `memory_fabric.outcome_protocol.eligibility`
-- `memory_fabric.outcome_protocol.metrics`
-- `memory_fabric.outcome_protocol.observations`
-- `memory_fabric.outcome_protocol.outcomes`
-- `memory_fabric.outcome_protocol.privacy`
-- `memory_fabric.outcome_protocol.recovery`
-- `memory_fabric.outcome_protocol.runtime`
-- `memory_fabric.outcome_typed.__init__`
-- `memory_fabric.outcome_typed.api`
-- `memory_fabric.outcome_typed.cdm_dispatch`
-- `memory_fabric.outcome_typed.compat`
-- `memory_fabric.outcome_typed.delegation`
-- `memory_fabric.outcome_typed.demo`
-- `memory_fabric.outcome_typed.diagnosis`
-- `memory_fabric.outcome_typed.eligibility`
-- `memory_fabric.outcome_typed.episode`
-- `memory_fabric.outcome_typed.evidence`
-- `memory_fabric.outcome_typed.limited_process`
-- `memory_fabric.outcome_typed.model_actor`
-- `memory_fabric.outcome_typed.observations`
-- `memory_fabric.outcome_typed.omission`
-- `memory_fabric.outcome_typed.outcomes`
-- `memory_fabric.outcome_typed.privacy`
-- `memory_fabric.outcome_typed.recovery`
-- `memory_fabric.outcome_typed.replan`
-- `memory_fabric.outcome_typed.replay_worker`
-- `memory_fabric.outcome_typed.retrieval_cache`
-- `memory_fabric.outcome_typed.rollout`
-- `memory_fabric.outcome_typed.runtime`
-- `memory_fabric.outcome_typed.semantic_advisory`
-- `memory_fabric.outcome_typed.spool`
 - `memory_fabric.portable`
 - `memory_fabric.receipts`
 - `memory_fabric.rulebook`

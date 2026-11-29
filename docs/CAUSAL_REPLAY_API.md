@@ -125,7 +125,7 @@ is refused:
 
 ```python
 import json
-from memory_fabric.causal_replay.types import DecisionRecord, parse_record, serialize_record
+from memory_fabric_labs.causal_replay.types import DecisionRecord, parse_record, serialize_record
 
 record = parse_record(DecisionRecord, json.loads(example_json))
 assert parse_record(DecisionRecord, serialize_record(record)) == record

@@ -13,7 +13,7 @@ import tracemalloc
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.causal_replay.scheduler import (Candidate, branch_recall_at_k,
+from memory_fabric_labs.causal_replay.scheduler import (Candidate, branch_recall_at_k,
     earliest_affected_index, select_priority)
 
 

@@ -129,7 +129,7 @@ Every document in the repository, by what you are trying to do.
 | [RELEASE_NOTES_0.11.0.md](RELEASE_NOTES_0.11.0.md) | 0.11.0 |
 | [RELEASE_EVALUATION.md](RELEASE_EVALUATION.md) | The release gate's evidence, per release |
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
-| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
+| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
 | [checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md](checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md) | The agent-validation checklist (240 tasks); status of each task is in the [task ledger](../research/checklist/AGENT_VALIDATION_LEDGER.md), and the starting point in the [baseline](../research/results/agent-outcomes/baseline-70e34c8/BASELINE.md) |
 | [checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md](checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md) | The Vega-U semantic causal memory plan (180 tasks); status per task is in the [evidence matrix](../research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md) |
 | [checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md](checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md) | The next Vega correctness and agent-validation plan (160 tasks); status per task in the [evidence matrix](../research/checklist/VEGA_NEXT_EVIDENCE_MATRIX.md) |

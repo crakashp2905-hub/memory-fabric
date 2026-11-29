@@ -30,8 +30,8 @@ from benchmarks.agent_scale import outcome_task_manifest  # noqa: E402
 from benchmarks.matched_agent_arms_protocol import ARMS as LEGACY_ARMS  # noqa: E402
 from benchmarks.matched_agent_arms_protocol import run as run_legacy_arm  # noqa: E402
 from benchmarks.manifest import capture_environment, head  # noqa: E402
-from memory_fabric.outcome_protocol.observations import AgentObservation, AgentStep  # noqa: E402
-from memory_fabric.outcome_protocol.runtime import AgentRuntime, ToolOutput  # noqa: E402
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep  # noqa: E402
+from memory_fabric_labs.outcome_protocol.runtime import AgentRuntime, ToolOutput  # noqa: E402
 
 OUTCOME_ARMS = (
     {"id": "A0", "name": "no_memory", "legacy_arm": "no_memory", "status": "RUN"},

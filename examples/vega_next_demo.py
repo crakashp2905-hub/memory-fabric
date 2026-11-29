@@ -16,12 +16,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from memory_fabric.causal_replay.semantic import packets  # noqa: E402
-from memory_fabric.causal_replay.semantic.advice import Answer  # noqa: E402
-from memory_fabric.causal_replay.semantic.entities import battery_registry  # noqa: E402
-from memory_fabric.causal_replay.semantic.observations import Predicate  # noqa: E402
-from memory_fabric.causal_replay.semantic.verified_observations import cross_check, verify  # noqa: E402
-from memory_fabric.outcome_typed.omission import HazardPolicy, assess, explain, guard  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic import packets  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.advice import Answer  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.entities import battery_registry  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.observations import Predicate  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.verified_observations import cross_check, verify  # noqa: E402
+from memory_fabric_labs.outcome_typed.omission import HazardPolicy, assess, explain, guard  # noqa: E402
 
 TEXTS = ("At 10:00 the A-side thermistor TA1 on pack P-7 was showing sixty-one degrees",
          "The second sensor on P-7, TB2, logged sixty-four degrees at 10:15")
@@ -39,8 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     for sensor, f in v.findings.items():
         print(f"VERIFIED READING  {sensor}: {f.status} above-50={f.value} from {', '.join(f.evidence_refs)}")
     if args.vega_url:
-        from memory_fabric.adapters.vega_u import VegaClient
-        from memory_fabric.causal_replay.semantic.advice import Question
+        from memory_fabric_labs.adapters.vega_u import VegaClient
+        from memory_fabric_labs.causal_replay.semantic.advice import Question
         q = {"hot": Question("hot", "boolean", "Does this report a temperature above 50 C?",
                              {"true": "above 50 C", "false": "at or below 50 C"})}
         answer = VegaClient(args.vega_url).decide(TEXTS[1], q).answers["hot"]

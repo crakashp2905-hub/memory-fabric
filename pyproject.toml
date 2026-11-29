@@ -71,7 +71,8 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["memory_fabric*"]
+# memory_fabric only: research code is the memory-fabric-labs distribution (labs/).
+include = ["memory_fabric", "memory_fabric.*"]
 
 [tool.setuptools.package-data]
 # The dashboard is served from disk at runtime, so it has to ship inside the
@@ -97,8 +98,8 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/memory_fabric", "memeval", "benchmarks"]
-mypy_path = "src"
+files = ["src/memory_fabric", "labs/src/memory_fabric_labs", "memeval", "benchmarks"]
+mypy_path = "src:labs/src"
 # psycopg, anthropic and cryptography are optional; their absence must not
 # fail a check of the zero-dependency core.
 ignore_missing_imports = true

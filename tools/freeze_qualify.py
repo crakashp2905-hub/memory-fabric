@@ -200,7 +200,7 @@ FROZEN_FILES = {"world generator and grader": "benchmarks/vega_next_worlds.py",
                 "calibration study": "benchmarks/vega_calibration_study.py",
                 "registration validator and analysis": "benchmarks/vega_next_confirmatory.py",
                 "CDM value study": "benchmarks/vega_next_cdm_value.py",
-                "omission guard": "src/memory_fabric/outcome_typed/omission.py",
+                "omission guard": "labs/src/memory_fabric_labs/outcome_typed/omission.py",
                 "threshold ladder": "research/prereg/freeze-threshold-ladder.json",
                 "v2 registration (refused)": "research/prereg/vega-cdm-v2.json"}
 

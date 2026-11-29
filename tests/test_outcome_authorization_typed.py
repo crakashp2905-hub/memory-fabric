@@ -18,11 +18,11 @@ from memory_fabric.events import EventType
 from memory_fabric.actions_typed import (
     GRANT_MISMATCH, REFUSED, UNCERTAIN, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed import (
     AgentObservation, AgentStep, RecoveryAction, RecoveryCause, RecoveryEpisode,
     RecoveryStatus, ReportedTaskStatus, diagnose_certificate, explain_task_failure,
 )
-from memory_fabric.outcome_typed.eligibility import EvidenceFailureCode
+from memory_fabric_labs.outcome_typed.eligibility import EvidenceFailureCode
 from memory_fabric.certificates import (
     EVIDENCE_OUTSIDE_CURRENT_VALIDITY, EVIDENCE_VERSION_MOVED,
 )

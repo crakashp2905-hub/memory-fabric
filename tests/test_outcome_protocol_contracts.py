@@ -9,10 +9,10 @@ from dataclasses import asdict, fields
 import unittest
 
 from benchmarks.outcome_protocol_report import canonical_report, zero_event_upper_bound
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     AgentObservation, AgentStep, EpisodeOutcome, RecoveryEpisode, RecoveryStatus,
 )
-from memory_fabric.outcome_protocol.outcomes import OracleTask
+from memory_fabric_labs.outcome_protocol.outcomes import OracleTask
 
 
 class TestOutcomeContracts(unittest.TestCase):

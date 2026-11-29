@@ -12,9 +12,9 @@ from benchmarks.outcome_worlds import (
     irrecoverable_recovery_world, maintenance_prerequisite_world, negative_control_cases,
     score_negative_control_arm, split_leakage_issues, validate_split_isolation,
 )
-from memory_fabric.outcome_protocol.boundary import build_episode_boundary
-from memory_fabric.outcome_protocol.observations import AgentStep
-from memory_fabric.outcome_protocol.outcomes import OutcomeStatus, TerminalResult
+from memory_fabric_labs.outcome_protocol.boundary import build_episode_boundary
+from memory_fabric_labs.outcome_protocol.observations import AgentStep
+from memory_fabric_labs.outcome_protocol.outcomes import OutcomeStatus, TerminalResult
 
 
 def templates() -> tuple[WorldTemplate, ...]:

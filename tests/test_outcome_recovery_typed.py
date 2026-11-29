@@ -13,7 +13,7 @@ from memory_fabric import certificates as certificate_codes
 from memory_fabric.actions_typed import (
     ALREADY_EXECUTED, REFUSED, UNCERTAIN, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed import (
     AgentObservation, AgentStep, RECOVERY_ACTIONS, RecoveryAction, RecoveryCause,
     RecoveryEpisode, RecoveryFailureClass, RecoveryFeatureFlag, RecoveryLimits,
     RecoveryNextAction, RecoveryResolution, RecoveryStatus,

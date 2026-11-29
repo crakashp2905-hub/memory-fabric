@@ -13,11 +13,11 @@ import tracemalloc
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.causal_replay.bayes import BinaryNode, independent_binary_oracle
-from memory_fabric.causal_replay.state import Observation, update
-from memory_fabric.causal_replay.executor import execute
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.replay import deterministic_simulator
+from memory_fabric_labs.causal_replay.bayes import BinaryNode, independent_binary_oracle
+from memory_fabric_labs.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.executor import execute
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.replay import deterministic_simulator
 
 
 def run(seed: int = 20261108,

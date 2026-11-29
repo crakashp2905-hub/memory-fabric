@@ -18,19 +18,19 @@ import outcome_package_inventory as inventory  # noqa: E402
 
 with warnings.catch_warnings():
     warnings.simplefilter("ignore", DeprecationWarning)
-    from memory_fabric.agent_outcomes import (  # noqa: E402
+    from memory_fabric_labs.agent_outcomes import (  # noqa: E402
         AgentObservation as V1Observation, AgentStep as V1Step, EpisodeOutcome as V1Outcome,
     )
-    from memory_fabric.outcome_protocol import (  # noqa: E402
+    from memory_fabric_labs.outcome_protocol import (  # noqa: E402
         AgentObservation as ProtocolObservation, AgentStep as ProtocolStep,
         RecoveryStatus as ProtocolRecoveryStatus,
     )
 
-from memory_fabric.outcome_typed import compat  # noqa: E402
-from memory_fabric.outcome_typed.observations import (  # noqa: E402
+from memory_fabric_labs.outcome_typed import compat  # noqa: E402
+from memory_fabric_labs.outcome_typed.observations import (  # noqa: E402
     AgentObservation, AgentStep, EpisodeOutcome, OracleTask,
 )
-from memory_fabric.outcome_typed.recovery import RecoveryStatus  # noqa: E402
+from memory_fabric_labs.outcome_typed.recovery import RecoveryStatus  # noqa: E402
 
 DIGEST = "a" * 64
 CONTRACT_CLASSES = {"AgentObservation", "AgentStep", "EpisodeOutcome", "RecoveryEpisode",
@@ -56,7 +56,7 @@ class Inventory(unittest.TestCase):
         self.assertTrue(modules)
         for module in modules:
             with self.subTest(module=module):
-                self.assertTrue((ROOT / "src" / "memory_fabric" / "outcome_typed"
+                self.assertTrue((ROOT / "labs" / "src" / "memory_fabric_labs" / "outcome_typed"
                                  / f"{module}.py").is_file())
 
 
@@ -167,7 +167,7 @@ class EvaluatorIsolation(unittest.TestCase):
 
     def test_actor_facing_modules_import_no_evaluator_code(self) -> None:
         for module in ("observations", "episode", "compat", "evidence"):
-            source = (ROOT / "src" / "memory_fabric" / "outcome_typed" / f"{module}.py").read_text()
+            source = (ROOT / "labs" / "src" / "memory_fabric_labs" / "outcome_typed" / f"{module}.py").read_text()
             imported = {node.module or "" for node in ast.walk(ast.parse(source))
                         if isinstance(node, ast.ImportFrom)}
             imported |= {alias.name for node in ast.walk(ast.parse(source))
@@ -186,24 +186,24 @@ class LegacyCallSites(unittest.TestCase):
             self.assertEqual(entry["status"], "GRANDFATHERED")
             self.assertRegex(entry["sunset"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertTrue((ROOT / entry["path"]).is_file(), entry["path"])
-        found = {(f"memory_fabric.{package}", path)
+        found = {(f"memory_fabric_labs.{package}", path)
                  for package, paths in inventory.legacy_callsites().items() for path in paths}
         self.assertEqual(found - listed, set(),
-                         "new legacy import: use memory_fabric.outcome_typed (ADR 0004)")
+                         "new legacy import: use memory_fabric_labs.outcome_typed (ADR 0004)")
 
     def test_legacy_packages_stay_importable_and_say_where_to_go(self) -> None:
         # A fresh interpreter: re-importing in this process would replace the package
         # object and break other tests that patch its submodules.
         import subprocess
 
-        for package in ("memory_fabric.agent_outcomes", "memory_fabric.outcome_protocol"):
+        for package in ("memory_fabric_labs.agent_outcomes", "memory_fabric_labs.outcome_protocol"):
             with self.subTest(package=package):
                 done = subprocess.run(
                     [sys.executable, "-W", "always::DeprecationWarning", "-c",
                      f"import {package} as m; print(m.__deprecated__['canonical'])"],
                     capture_output=True, text=True, cwd=ROOT, timeout=60)
                 self.assertEqual(done.returncode, 0, done.stderr)
-                self.assertEqual(done.stdout.strip(), "memory_fabric.outcome_typed")
+                self.assertEqual(done.stdout.strip(), "memory_fabric_labs.outcome_typed")
                 self.assertIn("DeprecationWarning", done.stderr)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", DeprecationWarning)
@@ -212,7 +212,7 @@ class LegacyCallSites(unittest.TestCase):
 
 class SurfaceGate(unittest.TestCase):
     def test_no_fourth_outcome_package(self) -> None:
-        packages = {path.name for path in (ROOT / "src" / "memory_fabric").iterdir()
+        packages = {path.name for path in (ROOT / "labs" / "src" / "memory_fabric_labs").iterdir()
                     if path.is_dir() and "outcome" in path.name}
         self.assertEqual(packages, OUTCOME_PACKAGES)
 

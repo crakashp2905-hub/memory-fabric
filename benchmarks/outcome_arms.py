@@ -4,7 +4,7 @@
     python -m benchmarks.outcome_arms --seeds 8 --out research/results/agent-outcomes/scripted-arms-dev.json
 
 Every actor arm runs the *same* scripted team, envelope, tools, budget, worlds
-and seeds through :mod:`memory_fabric.outcome_typed.episode`; arms differ only in
+and seeds through :mod:`memory_fabric_labs.outcome_typed.episode`; arms differ only in
 the memory port and whether recovery is enabled (:data:`ARMS`):
 
 ==  ==============================  ======================  =========
@@ -54,10 +54,10 @@ from benchmarks.outcome_episode import (
     build_correction_task, gate_executed_keys, grade_episode, seeded_ids,
 )
 from benchmarks.outcome_worlds_typed import DeterministicWorldSpec, ScheduledWorldEvent
-from memory_fabric.outcome_typed.episode import (
+from memory_fabric_labs.outcome_typed.episode import (
     EpisodeLimits, EvidenceRef, GovernedMemoryPort, TaskEnvelope, VerifyResult, run_episode,
 )
-from memory_fabric.outcome_typed.observations import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import AgentObservation, AgentStep
 
 SCHEMA_ID = "memory-fabric.scripted-matched-arms.v1"
 POLICY_ID = "benchmarks.outcome_episode.ScriptedTeam/v1"
@@ -291,8 +291,8 @@ def cdm_advice(task: Task, record: Any, memory: Any, fabric: Any) -> dict[str, A
     """
     from benchmarks.outcome_episode import _reading as _text_reading
     from memory_fabric.model import LifecycleState
-    from memory_fabric.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
-    from memory_fabric.outcome_typed.episode import EpisodeBudget
+    from memory_fabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
+    from memory_fabric_labs.outcome_typed.episode import EpisodeBudget
 
     proposal = record.proposal
     if proposal is None:
@@ -372,7 +372,7 @@ def coordination_overhead(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 
 def cdm_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """A6 against A5: replays, flips, wasted always-on replays and the utility ledger (W09-09)."""
-    from memory_fabric.outcome_typed.cdm_dispatch import REASONS, utility_ledger
+    from memory_fabric_labs.outcome_typed.cdm_dispatch import REASONS, utility_ledger
 
     a6 = [r for r in rows if r["arm"] == "A6"]
     if not a6:

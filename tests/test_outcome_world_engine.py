@@ -26,7 +26,7 @@ from benchmarks.outcome_worlds_typed import (
     run_incident_triage_actions,
     respond_to_irrecoverable_case,
 )
-from memory_fabric.outcome_typed import AgentObservation
+from memory_fabric_labs.outcome_typed import AgentObservation
 
 
 def _spec(seed: int = 41) -> DeterministicWorldSpec:
