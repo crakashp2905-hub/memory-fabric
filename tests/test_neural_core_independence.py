@@ -16,7 +16,7 @@ class CoreNeverImportsNeural(unittest.TestCase):
         core = ROOT / "src" / "memory_fabric"
         offenders = []
         for path in sorted(core.rglob("*.py")):
-            tree = ast.parse(path.read_text())
+            tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     names = [a.name for a in node.names]
