@@ -9,11 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 70 DONE, 33 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 162 NOT_STARTED.**
+**276 checklist items. 73 DONE, 34 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 158 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
-Fifth: 66 / 168. Sixth: 67 / 166.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162.) Full item-by-item detail, evidence paths
+and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -257,6 +257,27 @@ need a real governed session and a real model, neither of which exists here.
 **10 new tests for this pass (239 total for the neural package, up from 229); 0 known
 failures.**
 
+### Seventh pass (2026-11-30): complexity/operations documentation and install regression (checklist 8.1, 11.3)
+
+* **Complexity documentation (NMO-168/170)** — `docs/NMO_COMPLEXITY_AND_OPERATIONS.md` gives
+  time/space complexity for every capture, intervention, profiling and attribution operation,
+  read directly from the implementation (e.g. the reference backend's forward pass is
+  `O(L*T*D^2)`, matching its actual per-token matrix-vector product) rather than estimated, and
+  states explicitly what is *not* claimed (no real-model scaling curve, no measured memory
+  footprint) instead of presenting a toy model's trivial resource use as representative.
+* **Operations documentation (NMO-262)** — installation, limitations (no real tensor runtime,
+  no persistent storage, no worker sandboxing, no attention/generation distinction) and an
+  incident runbook for this package's own failure modes, cross-referenced with the ADR and
+  threat model rather than duplicating them.
+* **Install/upgrade regression check (NMO-263)** — `test_neural_install_regression.py`
+  reinstalls `memory-fabric-neural` in place (what an upgrade or downgrade does at the
+  package-manager level, exercised since this 0.1.0 package has no prior release to actually
+  upgrade from) and re-runs the core's own governance tests afterward, checking they still
+  pass rather than assuming they would.
+
+**1 new test file for this pass (240 total for the neural package, up from 239); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -322,10 +343,10 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 5 Mechanistic provenance | 7 | 3 | 12 | Real claim/output scorers and real memory-to-token linkage from an actual model; sparse-feature and circuit-level attribution are P1 |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 0 | 0 | 20 | Explicitly P1/P2 in the checklist's own priority marking; correctly not attempted before the P0 phases ahead of it are real |
-| 8 Security/evidence/quality | 13 | 5 | 12 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | The 12 remaining need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 15 | 5 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 1 | 1 | 12 | A typed SDK and standalone CLI now exist (fifth pass); no dashboard/HTTP API/MCP-analysis surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
-| 11 Reliability/deployment | 3 | 9 | 6 | The 6 need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify (disaster recovery, fresh-machine qualification against a real model) |
+| 11 Reliability/deployment | 4 | 10 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
 
 Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and
