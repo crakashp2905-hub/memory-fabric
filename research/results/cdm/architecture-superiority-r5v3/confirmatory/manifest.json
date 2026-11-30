@@ -1,10 +1,10 @@
 {
   "arms": {
     "exact_shapley": {
-      "max_peak_memory_bytes": 38375,
-      "mean_cpu_nanoseconds": 38281250.0,
+      "max_peak_memory_bytes": 37106,
+      "mean_cpu_nanoseconds": 19026416.35,
       "mean_utility_difference": -0.2,
-      "mean_wall_nanoseconds": 37433330.0,
+      "mean_wall_nanoseconds": 19033463.8,
       "n": 20,
       "normal_approx_95_interval": [
         -0.41844156149751743,
@@ -12,10 +12,10 @@
       ]
     },
     "leave_one_out": {
-      "max_peak_memory_bytes": 11383,
-      "mean_cpu_nanoseconds": 6250000.0,
+      "max_peak_memory_bytes": 12074,
+      "mean_cpu_nanoseconds": 3353536.45,
       "mean_utility_difference": -0.255,
-      "mean_wall_nanoseconds": 7310710.0,
+      "mean_wall_nanoseconds": 3347796.05,
       "n": 20,
       "normal_approx_95_interval": [
         -0.48448922231315084,
@@ -23,10 +23,10 @@
       ]
     },
     "oracle_one_removal": {
-      "max_peak_memory_bytes": 5775,
-      "mean_cpu_nanoseconds": 4687500.0,
+      "max_peak_memory_bytes": 5640,
+      "mean_cpu_nanoseconds": 2029260.15,
       "mean_utility_difference": 0.005,
-      "mean_wall_nanoseconds": 4641690.0,
+      "mean_wall_nanoseconds": 2022252.8,
       "n": 20,
       "normal_approx_95_interval": [
         -0.0048,
@@ -34,10 +34,10 @@
       ]
     },
     "random": {
-      "max_peak_memory_bytes": 3531,
-      "mean_cpu_nanoseconds": 2343750.0,
+      "max_peak_memory_bytes": 3413,
+      "mean_cpu_nanoseconds": 756259.05,
       "mean_utility_difference": -0.075,
-      "mean_wall_nanoseconds": 1437490.0,
+      "mean_wall_nanoseconds": 753593.15,
       "n": 20,
       "normal_approx_95_interval": [
         -0.22199999999999998,
@@ -45,10 +45,10 @@
       ]
     },
     "recency": {
-      "max_peak_memory_bytes": 3531,
-      "mean_cpu_nanoseconds": 1562500.0,
+      "max_peak_memory_bytes": 3398,
+      "mean_cpu_nanoseconds": 670031.1,
       "mean_utility_difference": -0.1,
-      "mean_wall_nanoseconds": 1375075.0,
+      "mean_wall_nanoseconds": 664364.15,
       "n": 20,
       "normal_approx_95_interval": [
         -0.2348964515158903,
@@ -56,10 +56,10 @@
       ]
     },
     "sampled_shapley": {
-      "max_peak_memory_bytes": 273591,
-      "mean_cpu_nanoseconds": 1830468750.0,
+      "max_peak_memory_bytes": 273480,
+      "mean_cpu_nanoseconds": 862490947.0,
       "mean_utility_difference": -0.2,
-      "mean_wall_nanoseconds": 1876393155.0,
+      "mean_wall_nanoseconds": 866452181.15,
       "n": 20,
       "normal_approx_95_interval": [
         -0.41844156149751743,
@@ -68,8 +68,8 @@
     }
   },
   "configuration_sha256": "42c4acd98c2013e4f9fc1db6382129b3ff0eb8ff7a084cfd5f0f40c206febaf9",
-  "csv_sha256": "2152a99c024598026403e2d3db7ae9eeb776bf4eadd4c0aa04b96eeb6a27efcb",
-  "generator_sha256": "b6b08cd26f80f258d19adcaa2e87e54df02a6ca2165da27edc6450da7f9cf081",
+  "csv_sha256": "72d0c7f7c9a3f058bc94d9c1cdd4a1af5da22192c914d35ee07e5a80b5533dc7",
+  "generator_sha256": "9ed4013c31de0fe11fb02db032234e5484318340e3ca268422254a820bfb099b",
   "limitations": [
     "No official reproduction of Shapley, CAR or another external system.",
     "Normal-approximation intervals are imprecise at these sample sizes.",
@@ -91,7 +91,7 @@
   "protocol": "CDM-R5-v3",
   "protocol_path": "research/prereg/cdm-r5-evaluator-executor-ablations.md",
   "protocol_sha256": "1818be9971bd6065170cb3fd096d39991da6d326c8acd5cb4502933d78b57227",
-  "report_sha256": "b60a93b55e2c99ba7df67bfdc8cc0ed46d261c29a0212957bfa80ff621921f52",
+  "report_sha256": "9802d7610fcae3e696c5236eb7fec1c54b50b2440e1ccd7682898731b8a40640",
   "safety": {
     "authority_changes": 0,
     "hidden_truth_visible_to_selectors": false,
@@ -124,13 +124,13 @@
     20261930
   ],
   "source_hashes": {
-    "benchmarks/cdm_architecture_superiority.py": "b6b08cd26f80f258d19adcaa2e87e54df02a6ca2165da27edc6450da7f9cf081",
-    "src/memory_fabric/causal_replay/attribution.py": "46457b23ed32b7fe7583aeb6c710cde5f83d4eec99ff34f3dce3aca9cda16ba0",
-    "src/memory_fabric/causal_replay/bayes.py": "20e4f34fced57795dc70552a4d7f2984485cba98363f7d408d5ffed40d5d5fa2",
-    "src/memory_fabric/causal_replay/policy.py": "cdf0072ec7cb3e266321d4b2baf4df67ea65ac2769562a17ba33bf6e01865d1c",
-    "src/memory_fabric/causal_replay/state.py": "5f4e1c1eea17f1173bdb80d0c3cb59513ab67857aa13162e166d8a552e07b4fc"
+    "benchmarks/cdm_architecture_superiority.py": "9ed4013c31de0fe11fb02db032234e5484318340e3ca268422254a820bfb099b",
+    "labs/src/memory_fabric_labs/causal_replay/attribution.py": "98541f6c2fe5403383f3b28e7b719afe106d3b320dc10137c30728c4d65083da",
+    "labs/src/memory_fabric_labs/causal_replay/bayes.py": "2547e58762e829481b6af3651ce6bc7ed57aa5cafc626fedd7f1283f8badf769",
+    "labs/src/memory_fabric_labs/causal_replay/policy.py": "cca5893120448cdd0593428a2d226fb130c0d464200ab2f215567e67a5eb622b",
+    "labs/src/memory_fabric_labs/causal_replay/state.py": "b90cec170b9c6b237daff1ba33183dccf54364066f2323d81dfed7e92fac20fe"
   },
   "split": "confirmatory",
   "status": "PASS",
-  "summary_sha256": "a6a3983cc853f153afeebf85be0078f01a47d04ed3fdf6007ab62a4b24aeda92"
+  "summary_sha256": "acb3239323cad1eae131c7af5006ac28de9bdaa0606a986dfb830099ce47ca7b"
 }

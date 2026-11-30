@@ -4,7 +4,7 @@ import pytest
 
 from memory_fabric import MemoryFabric
 from memory_fabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     RecoveryEpisode,
     RecoveryStatus,
     classify_evidence_failure,

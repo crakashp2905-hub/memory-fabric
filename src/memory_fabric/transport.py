@@ -43,6 +43,7 @@ from .protocol import (
     RejectionCode,
     Retraction,
 )
+from .urls import require_http_url
 
 MAX_BODY_BYTES = 256 * 1024
 """A retraction carries a digest, never the evidence, so a legitimate message is
@@ -77,6 +78,20 @@ class Peer:
     window of a rotation (RUNBOOKS.md §3). This store always *signs* with
     `key`; it *verifies* with whichever key the signature names, if that key
     is `key` or in here. Remove an old key to end its window."""
+
+
+def _peer_url(peer: Peer, path: str) -> str:
+    """The peer's endpoint joined with ``path``, refusing anything but http(s).
+
+    Checked where a request is sent, not when the peer is built: an inbound-only
+    peer carries a placeholder endpoint it never dials. ``urlopen`` would follow
+    ``file://`` and read a local file, so a bad scheme is a permanent failure.
+    """
+    try:
+        require_http_url(peer.endpoint, f"endpoint of peer {peer.store_id}")
+    except ValueError as exc:
+        raise TransportError(str(exc), permanent=True) from exc
+    return peer.endpoint.rstrip("/") + path
 
 
 class PeerRegistry:
@@ -247,7 +262,7 @@ class HttpTransport:
         offer = prepared.to_json()
         body = json.dumps({"offer": offer, "signature": sign_body(offer, peer.key, peer.key_id)},
                           default=str).encode("utf-8")
-        request = urllib.request.Request(peer.endpoint.rstrip("/") + "/federation/offer",
+        request = urllib.request.Request(_peer_url(peer, "/federation/offer"),
                                          data=body, headers={"Content-Type": "application/json"},
                                          method="POST")
         try:
@@ -265,7 +280,7 @@ class HttpTransport:
             raise TransportError(f"no peer configured for {recipient_store_id}", permanent=True)
         body = json.dumps({"notice": notice.to_json(),
                            "signature": notice.sign(peer.key, peer.key_id)}).encode("utf-8")
-        request = urllib.request.Request(peer.endpoint.rstrip("/") + "/federation/notice",
+        request = urllib.request.Request(_peer_url(peer, "/federation/notice"),
                                          data=body, headers={"Content-Type": "application/json"},
                                          method="POST")
         try:
@@ -289,7 +304,7 @@ class HttpTransport:
             }
         ).encode("utf-8")
         request = urllib.request.Request(
-            peer.endpoint.rstrip("/") + "/federation/retraction",
+            _peer_url(peer, "/federation/retraction"),
             data=body,
             headers={
                 "Content-Type": "application/json",

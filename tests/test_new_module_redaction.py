@@ -10,9 +10,9 @@ CANARY = "CANARY-7f3a-do-not-leak"
 
 class NoContentInReports(unittest.TestCase):
     def test_model_actor_logs_hash_the_prompt_and_keep_no_text(self) -> None:
-        from memory_fabric.outcome_typed.episode import EpisodeBudget, EpisodeLimits
-        from memory_fabric.outcome_typed.model_actor import ModelActor, ModelConfig
-        from memory_fabric.outcome_typed.observations import AgentObservation
+        from memory_fabric_labs.outcome_typed.episode import EpisodeBudget, EpisodeLimits
+        from memory_fabric_labs.outcome_typed.model_actor import ModelActor, ModelConfig
+        from memory_fabric_labs.outcome_typed.observations import AgentObservation
 
         class Echo:
             def chat(self, model, messages, **options):
@@ -40,10 +40,10 @@ class NoContentInReports(unittest.TestCase):
 
     def test_delegation_cache_and_dispatch_outputs_hold_no_content(self) -> None:
         from memory_fabric import MemoryFabric
-        from memory_fabric.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
-        from memory_fabric.outcome_typed.delegation import delegate
-        from memory_fabric.outcome_typed.episode import default_tools
-        from memory_fabric.outcome_typed.retrieval_cache import RetrievalCache
+        from memory_fabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
+        from memory_fabric_labs.outcome_typed.delegation import delegate
+        from memory_fabric_labs.outcome_typed.episode import default_tools
+        from memory_fabric_labs.outcome_typed.retrieval_cache import RetrievalCache
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)

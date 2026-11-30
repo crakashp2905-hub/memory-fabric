@@ -17,8 +17,8 @@ from memory_fabric.actions import (
     ALREADY_EXECUTED, EXECUTED, GRANT_REVOKED, REFUSED, TIMED_OUT, ActionGate,
     ActionPolicy, ActionRequest, ToolRule, reconciliation_ledger,
 )
-from memory_fabric.outcome_protocol import RecoveryEpisode
-from memory_fabric.outcome_protocol.observations import AgentObservation
+from memory_fabric_labs.outcome_protocol import RecoveryEpisode
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation
 from memory_fabric.certificates import EvidenceCertificate
 from memory_fabric.events import EventType
 from memory_fabric.service import MemoryService

@@ -11,7 +11,7 @@ import random
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.causal_replay.bayes import BinaryNode, enumerate_posterior, marginal
+from memory_fabric_labs.causal_replay.bayes import BinaryNode, enumerate_posterior, marginal
 
 
 def _network(size: int = 8) -> tuple[BinaryNode, ...]:

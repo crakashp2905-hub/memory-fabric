@@ -36,7 +36,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest==9.0.3", "psutil>=5.9", "setuptools>=77"]
-documents = ["pypdf>=6.0,<7"]
+documents = ["pypdf>=6.21.4,<7"]
 # Adapters only. `ollama` needs nothing — it speaks HTTP over urllib.
 claude = ["anthropic>=0.40"]
 # Optional storage backend for writers on more than one machine. The core and
@@ -71,7 +71,8 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["memory_fabric*"]
+# memory_fabric only: research code is the memory-fabric-labs distribution (labs/).
+include = ["memory_fabric", "memory_fabric.*"]
 
 [tool.setuptools.package-data]
 # The dashboard is served from disk at runtime, so it has to ship inside the
@@ -97,8 +98,9 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/memory_fabric", "memeval", "benchmarks"]
-mypy_path = "src"
+files = ["src/memory_fabric", "labs/src/memory_fabric_labs", "neural/src/memory_fabric_neural",
+         "memeval", "benchmarks"]
+mypy_path = "src:labs/src:neural/src"
 # psycopg, anthropic and cryptography are optional; their absence must not
 # fail a check of the zero-dependency core.
 ignore_missing_imports = true

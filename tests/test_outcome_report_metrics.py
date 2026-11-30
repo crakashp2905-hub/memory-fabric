@@ -11,7 +11,7 @@ from benchmarks.outcome_protocol_report import (
     evaluator_artifacts, evaluator_report, one_sided_exact_upper_bound,
     paired_cluster_bootstrap,
 )
-from memory_fabric.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memory_fabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
 
 
 def assessment(task_id: str, status: OutcomeStatus) -> OutcomeAssessment:

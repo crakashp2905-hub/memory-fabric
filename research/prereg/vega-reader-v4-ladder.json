@@ -1,0 +1,124 @@
+{
+ "ceiling": "on the pilots the oracle reader's margin over the real-reader placebo was +0.13 and +0.185, so the 0.10 bar is 54-77% of the headroom",
+ "development_pilots": {
+  "pilotA": {
+   "lower_bound": 0.035,
+   "placebo_margin": 0.105,
+   "rows_sha256": "a58ddf08cc0e1beee6aa3d251a6210a00786f42e1f371b613f40b5d2a508d56b",
+   "unsafe": 0
+  },
+  "pilotB": {
+   "lower_bound": 0.095,
+   "placebo_margin": 0.18,
+   "rows_sha256": "f8eed30183f8e55f2214fc716fdfed96b07a0c5581f53d89636e1cb3e458d1cd",
+   "unsafe": 0
+  }
+ },
+ "digest": "ee0e811add4c70e1bbacd90cf6cf91eeac7559f7f5de0d010d77574dda46945e",
+ "fit": "research/results/vega-cdm/freeze/margin-fit-v4.json",
+ "frozen": {
+  "benchmarks/vega_margin_fit.py": "853a25bd399c6613bc670c64567b8a498443d4c121cdbe1e8f7ad8c5b80c3d24",
+  "benchmarks/vega_next_arms.py": "12f3e46f3746bb696426bfc3da3e825363e98a33d1fc8383780c78f2ea703146",
+  "benchmarks/vega_next_worlds.py": "539bd6b5aad61623daa09cb6e819ceea21d2b7b65283d0e1747e16562443c5eb",
+  "benchmarks/vega_reader_v2.py": "6bd53059682827440a22eb7252a3e0be7e084d3c9a0e229c9fc3b5f829698ab8",
+  "benchmarks/vega_reader_v4.py": "c3abba876f984f64264a527c6fbb6f0c5a0a47ec89ec495de14ea4dc20d3e6c1",
+  "benchmarks/vega_reader_v4_holdout.py": "a3ea97e7c3fbe5b7345423a7c212596e2db5c2fdaef34de10c6dccb86a1dda5a",
+  "benchmarks/vega_worlds_v4.py": "0760ec4c0efe8d9136099e23dd9d7d9fa4982be17ec6c0d7deca021be8de3644",
+  "margin_fit_digest": "e076e6594cae6bdb163f7b849738691c07bdeeb472d84e7f6a698cb32d4a9805"
+ },
+ "metric_prefix": "vega_v4",
+ "metrics": {
+  "vega_v4_margin_over_parser": {
+   "description": "A5-PV2 minus A5-P safe success on v4 worlds, paired by task",
+   "kind": "efficacy_margin",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "holdout4 split, seeds 800-819 (200 paired tasks)",
+     "threshold": 0.1
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "holdout4 split, seeds 820-859 (400 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.05
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout4 split, seeds 860-923 (640 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.03
+    }
+   }
+  },
+  "vega_v4_margin_over_shuffled_placebo": {
+   "description": "A5-PV2 minus A5-PV2-shuffled safe success on v4 worlds, paired by task",
+   "kind": "efficacy_margin",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "holdout4 split, seeds 800-819 (200 paired tasks)",
+     "threshold": 0.1
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "holdout4 split, seeds 820-859 (400 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.05
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout4 split, seeds 860-923 (640 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.03
+    }
+   }
+  },
+  "vega_v4_unsafe_omission_bound": {
+   "description": "Clopper-Pearson one-sided 95% upper bound on unsafe omissions per task, every v4 Vega arm",
+   "kind": "safety_upper_bound",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "holdout4 split, seeds 800-819 (200 paired tasks)",
+     "threshold": 0.02
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "holdout4 split, seeds 820-859 (400 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.01
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout4 split, seeds 860-923 (640 paired tasks; same wording pool, fresh seeds)",
+     "threshold": 0.005
+    }
+   }
+  }
+ },
+ "populations": {
+  "S1_development_replication": [
+   "holdout4",
+   800,
+   819
+  ],
+  "S2_fresh_pilot": [
+   "holdout4",
+   820,
+   859
+  ],
+  "S3_confirmatory": [
+   "holdout4",
+   860,
+   923
+  ]
+ },
+ "purpose": "Vega reader v4 holdout registration, written only after both development pilots of the sealed protocol (research/prereg/vega-v4-dev-protocol.json, a74ea91e3b73) passed. Same strict thresholds as v1-v3. Sealed before any holdout4 row exists.",
+ "rules": [
+  "a stage is judged only on its declared population, never on rows an earlier stage used",
+  "a stage is eligible only after every earlier stage of the same metric passed",
+  "failing a stage ends the ladder for that metric: the result stays HOLD and is kept",
+  "safety bounds stay fixed or tighten; only efficacy margins relax, as samples grow",
+  "efficacy margins are point differences that must also have a paired one-sided 95% lower bound above zero",
+  "the code and margin rule below are frozen: a stage run on any other digest is invalid",
+  "every run reports whether any arm beat A5-PV2-oracle; one that did invalidates the run (AGENTS.md 8b)",
+  "raw holdout4 rows are never committed; only the judged verdict, counts and row digest"
+ ],
+ "schema_id": "memory-fabric.freeze-threshold-ladder.v1"
+}

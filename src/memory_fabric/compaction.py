@@ -34,7 +34,7 @@ passed as `summarise`, and its output goes through the same checks.
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: imported by `manager.py` (beta), on the CLI's maintain/doctor path; see qualification/experimental-promotion-2026-11-29.json
 
 from dataclasses import dataclass, field
 import hashlib

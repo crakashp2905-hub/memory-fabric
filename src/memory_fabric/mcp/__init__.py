@@ -15,7 +15,7 @@ specification (2026-07-28) made MCP **stateless**, and a server built from the
 older initialize-first tutorials is wrong for current clients.
 """
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: re-exports the stdio MCP server's wire types; see qualification/experimental-promotion-2026-11-29.json
 
 from .wire import (  # noqa: F401
     CURRENT_VERSION, LEGACY_VERSIONS, SUPPORTED_VERSIONS, McpError, Server,

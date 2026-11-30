@@ -27,8 +27,8 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from memory_fabric.causal_replay.semantic import packets
-from memory_fabric.causal_replay.semantic.advice import Advisor
+from memory_fabric_labs.causal_replay.semantic import packets
+from memory_fabric_labs.causal_replay.semantic.advice import Advisor
 
 from . import vega_next_arms as arms
 from . import vega_next_worlds as worlds
@@ -105,7 +105,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--vega-url", default="http://127.0.0.1:8011")
     p.add_argument("--out", required=True)
     args = p.parse_args(argv)
-    from memory_fabric.adapters.vega_u import VegaClient
+    from memory_fabric_labs.adapters.vega_u import VegaClient
     client = VegaClient(args.vega_url)
     rows = notes("dev", range(args.seeds))
     ask(rows, client)

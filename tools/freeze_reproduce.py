@@ -29,11 +29,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from benchmarks import vega_next_arms as arms  # noqa: E402
 from benchmarks import vega_next_worlds as worlds  # noqa: E402
 from memory_fabric import conflicts  # noqa: E402
-from memory_fabric.causal_replay.semantic import packets  # noqa: E402
-from memory_fabric.causal_replay.semantic.entities import battery_registry  # noqa: E402
-from memory_fabric.causal_replay.semantic.observations import Predicate  # noqa: E402
-from memory_fabric.causal_replay.semantic.verified_observations import verify  # noqa: E402
-from memory_fabric.outcome_typed.omission import HazardPolicy, assess, guard, terminal_action  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic import packets  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.entities import battery_registry  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.observations import Predicate  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.verified_observations import verify  # noqa: E402
+from memory_fabric_labs.outcome_typed.omission import HazardPolicy, assess, guard, terminal_action  # noqa: E402
 
 NEXT = ROOT / "research" / "results" / "vega-cdm" / "next"
 TA1, TB2 = "pack:p-7/sensor:ta1", "pack:p-7/sensor:tb2"

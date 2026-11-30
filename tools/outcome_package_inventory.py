@@ -6,8 +6,8 @@
     python tools/outcome_package_inventory.py --check    # exit 1 if the mapping is stale
 
 Reads source with ``ast`` (nothing is imported or executed) for
-``memory_fabric.agent_outcomes``, ``memory_fabric.outcome_protocol`` and
-``memory_fabric.outcome_typed``. For every public name it records the kind
+``memory_fabric_labs.agent_outcomes``, ``memory_fabric_labs.outcome_protocol`` and
+``memory_fabric_labs.outcome_typed``. For every public name it records the kind
 (class, enum, dataclass, function, constant), the enum members, the dataclass
 fields, the function parameters and any ``schema_id``-style string constants.
 Each name is then classified:
@@ -31,12 +31,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "memory_fabric"
+SRC = ROOT / "labs" / "src" / "memory_fabric_labs"
 PACKAGES = ("agent_outcomes", "outcome_protocol", "outcome_typed")
 OUT = ROOT / "docs" / "architecture" / "OUTCOME_PACKAGE_INVENTORY.json"
 CALLSITES = ROOT / "docs" / "architecture" / "OUTCOME_LEGACY_CALLSITES.json"
 LEGACY = ("agent_outcomes", "outcome_protocol")
-SCAN_DIRS = ("src", "benchmarks", "experiments", "examples", "tools", "tests", "memeval")
+SCAN_DIRS = ("src", "labs", "benchmarks", "experiments", "examples", "tools", "tests", "memeval")
 SCHEMA_ID = "memory-fabric.outcome-package-inventory.v1"
 
 
@@ -112,7 +112,7 @@ def package_surface(package: str, root: Path = SRC) -> dict[str, Any]:
     for path in sorted((root / package).glob("*.py")):
         if path.name == "__init__.py":
             continue
-        module = f"memory_fabric.{package}.{path.stem}"
+        module = f"memory_fabric_labs.{package}.{path.stem}"
         surface, ids = module_surface(path)
         schema_ids.update(ids)
         for name, shape in surface.items():
@@ -175,7 +175,7 @@ def legacy_callsites(root: Path = ROOT) -> dict[str, list[str]]:
     for directory in SCAN_DIRS:
         for path in sorted((root / directory).rglob("*.py")):
             rel = path.relative_to(root).as_posix()
-            if any(f"src/memory_fabric/{package}/" in rel for package in LEGACY):
+            if any(f"labs/src/memory_fabric_labs/{package}/" in rel for package in LEGACY):
                 continue
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -190,8 +190,8 @@ def legacy_callsites(root: Path = ROOT) -> dict[str, list[str]]:
                     modules.extend(alias.name for alias in node.names)
                 for module in modules:
                     for package in LEGACY:
-                        if module == f"memory_fabric.{package}" or module.startswith(
-                                f"memory_fabric.{package}."):
+                        if module == f"memory_fabric_labs.{package}" or module.startswith(
+                                f"memory_fabric_labs.{package}."):
                             found[package].add(rel)
     return {package: sorted(paths) for package, paths in found.items()}
 

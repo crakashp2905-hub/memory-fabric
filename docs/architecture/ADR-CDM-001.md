@@ -4,7 +4,7 @@ Status: accepted for experimental implementation. Date: 2026-11-08.
 
 ## Decision
 
-Implement CDM as an additive `memory_fabric.causal_replay` package with pure
+Implement CDM as an additive `memory_fabric_labs.causal_replay` package with pure
 typed records, explicit policy/updater registrations, and disposable simulation
 overlays. No existing stable method changes and no new dependency is added.
 

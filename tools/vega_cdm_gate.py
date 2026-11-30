@@ -52,8 +52,8 @@ def core() -> dict[str, Any]:
 def model(url: str | None) -> dict[str, Any]:
     if not url:
         return {"status": "MODEL_NOT_RUN", "reason": "no --vega-url; no checkpoint is downloaded by the gate"}
-    from memory_fabric.adapters.vega_u import VegaClient
-    from memory_fabric.causal_replay.semantic.advice import Question
+    from memory_fabric_labs.adapters.vega_u import VegaClient
+    from memory_fabric_labs.causal_replay.semantic.advice import Question
 
     client = VegaClient(url)
     advice = client.decide("pack P-7 sensor TA1 reads 61 C",
@@ -74,7 +74,7 @@ def research() -> dict[str, Any]:
 
 
 def docs() -> dict[str, Any]:
-    from memory_fabric.adapters.vega_u import RECORDED_ENGINE_SHA256, VegaPins
+    from memory_fabric_labs.adapters.vega_u import RECORDED_ENGINE_SHA256, VegaPins
 
     pins = VegaPins()
     fixture = json.loads((ROOT / "tests" / "fixtures" / "vega_u" / "decide-0.19.0.json").read_text())

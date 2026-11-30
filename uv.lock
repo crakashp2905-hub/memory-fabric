@@ -1113,7 +1113,7 @@ requires-dist = [
     { name = "psutil", marker = "extra == 'test'", specifier = ">=5.9" },
     { name = "psycopg", marker = "extra == 'postgres'", specifier = ">=3.1" },
     { name = "pyjwt", extras = ["crypto"], marker = "extra == 'oauth'", specifier = ">=2.10,<3" },
-    { name = "pypdf", marker = "extra == 'documents'", specifier = ">=6.0,<7" },
+    { name = "pypdf", marker = "extra == 'documents'", specifier = ">=6.21.4,<7" },
     { name = "pytest", marker = "extra == 'test'", specifier = "==9.0.3" },
     { name = "sentence-transformers", marker = "extra == 'retrieval-torch'", specifier = ">=3" },
     { name = "setuptools", marker = "extra == 'test'", specifier = ">=77" },

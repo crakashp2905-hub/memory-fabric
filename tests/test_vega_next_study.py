@@ -13,8 +13,8 @@ from benchmarks import vega_next_arms as arms
 from benchmarks import vega_next_cdm_value as cdm
 from benchmarks import vega_next_confirmatory as conf
 from benchmarks import vega_next_worlds as worlds
-from memory_fabric.causal_replay.semantic import calibration
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.causal_replay.semantic import calibration
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))

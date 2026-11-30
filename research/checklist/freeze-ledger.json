@@ -1,6 +1,6 @@
 {
  "spec": "docs/checklists/FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
- "spec_sha256": "95e19b90bdff3f3f9d89be6046d9c7c50028b963389231241364f1df2f6499e7",
+ "spec_sha256": "c4be531d2b02f545917380a743a3d20d560c8a802c06d754b19a90013df1cb6b",
  "tasks": {
   "F01-01": {
    "evidence": [
@@ -46,10 +46,15 @@
   },
   "F01-05": {
    "evidence": [
-    "research/results/vega-cdm/next/ci-audit-pr42.json"
+    "research/results/vega-cdm/next/ci-audit-pr42.json",
+    "qualification/ci-audit-de3bd2ec.json"
    ],
-   "note": "35/35 jobs completed-success at the PR #42 head; the candidate's own CI is audited after it is pushed.",
-   "status": "IMPLEMENTED"
+   "note": "35/35 CI jobs completed-success on the candidate branch head de3bd2ec (run 428; qualification/ci-audit-de3bd2ec.json); run 427 at af9f6527 also green.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_freeze_release.py"
+   ],
+   "verified_sha": "96ca5f469b1622c07939c8b99492f5c434c697e4"
   },
   "F01-06": {
    "evidence": [
@@ -149,7 +154,7 @@
   },
   "F02-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -157,17 +162,17 @@
     "tests/test_vega_next_security.py::Governance",
     "tests/test_cdm_verifier.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F02-07": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/omission.py"
+    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_omission_safety.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F02-08": {
    "evidence": [
@@ -207,7 +212,7 @@
   },
   "F03-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/observations.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py",
     "tests/fixtures/annotated/quantities.json"
    ],
    "note": "Fixed 'no more/less than' inversion and whole-statement negation.",
@@ -215,7 +220,7 @@
    "tests": [
     "tests/test_semantic_quantities.py::AnnotatedFixtures"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F03-04": {
    "evidence": [
@@ -231,14 +236,14 @@
   },
   "F03-05": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/graph.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_causal_graph_constraints.py::Provenance::test_twenty_paraphrases_from_one_origin_are_one_edge",
     "tests/test_authority.py::TheBoundarySurvivesEveryTransformation"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F03-06": {
    "evidence": [
@@ -292,14 +297,14 @@
   "F04-02": {
    "evidence": [
     "benchmarks/vega_next_arms.py",
-    "src/memory_fabric/causal_replay/semantic/verified_observations.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_omission_safety.py::ModelCannotLowerHazard",
     "tests/test_semantic_verification.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-03": {
    "evidence": [
@@ -329,25 +334,25 @@
   },
   "F04-05": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_vega_u_adapter.py::FailClosed",
     "tests/test_vega_next_security.py::Isolation::test_an_inference_server_that_crashes_mid_answer_fails_closed"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/packets.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_vega_next_security.py::Governance::test_the_advisor_sees_only_current_authorized_evidence",
     "tests/test_vega_cdm_security.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F04-07": {
    "evidence": [
@@ -424,7 +429,7 @@
     "qualification/ladder-results.json",
     "docs/FREEZE_RELEASE_DECISION.md"
    ],
-   "note": "S1 fails the strict bar: Vega stays HOLD.",
+   "note": "v1-v3 failed S1; reader v4 (fresh wordings, two replicated development pilots, sealed ladder ee0e811add4c) passes S1, S2 and S3 over the parser and the shuffled placebo with 0 unsafe (qualification/vega-v4-S3.json).",
    "status": "VALIDATED",
    "tests": [
     "tests/test_freeze_release.py::RecordedAnalyses::test_ladder_results_match_a_fresh_judgement_of_the_recorded_runs"
@@ -459,7 +464,7 @@
   },
   "F05-08": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/semantic_advisory.py",
+    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
     "docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "Vega stays OFF/SHADOW; QUALIFIED refused by code.",
@@ -467,7 +472,7 @@
    "tests": [
     "tests/test_vega_recovery.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-01": {
    "evidence": [
@@ -483,29 +488,29 @@
   },
   "F06-02": {
    "evidence": [
-    "src/memory_fabric/causal_replay/replay.py"
+    "labs/src/memory_fabric_labs/causal_replay/replay.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_cdm_replay.py",
     "tests/test_cdm_capture.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-03": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/beliefs.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_history_query.py",
     "tests/test_cdm_privacy.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-04": {
    "evidence": [
-    "src/memory_fabric/causal_replay/verifier.py",
+    "labs/src/memory_fabric_labs/causal_replay/verifier.py",
     "tools/verify_cdm_certificate.py"
    ],
    "status": "VALIDATED",
@@ -513,29 +518,29 @@
     "tests/test_cdm_verifier.py",
     "tests/test_certificates.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-05": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_vega_next_security.py::Isolation",
     "tests/test_cdm_timeout_teardown.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-06": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/interventions.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_semantic_pipeline.py::Interventions",
     "tests/test_cdm_interventions.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F06-07": {
    "evidence": [
@@ -550,14 +555,14 @@
   },
   "F06-08": {
    "evidence": [
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py",
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py",
     "docs/SUPPORTED_SCOPE.md"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_causal_graph_constraints.py::Tiers"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F07-01": {
    "evidence": [
@@ -591,13 +596,13 @@
   },
   "F07-04": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_outcome_cdm_dispatch.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F07-05": {
    "evidence": [
@@ -628,7 +633,7 @@
   },
   "F07-07": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "note": "Utility ledger keeps flips, completion, safety and cost apart; no canary deployment exists.",
    "status": "IMPLEMENTED"
@@ -636,14 +641,14 @@
   "F07-08": {
    "evidence": [
     "docs/SUPPORTED_SCOPE.md",
-    "src/memory_fabric/causal_replay/semantic/taxonomy.py"
+    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_cdm_replay.py",
     "tests/test_outcome_cdm_dispatch.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F08-01": {
    "evidence": [
@@ -688,7 +693,7 @@
     "qualification/agents/model_team.json"
    ],
    "model_result": "qualification/agents/model_team.json",
-   "note": "Real Qwen2.5-3B calls in all three roles; 0/5 completed (observer omitted arguments.tool); no scripted substitute.",
+   "note": "Real Qwen2.5-3B calls with schema-constrained decoding; every step parses (earlier runs: tool_not_named, then malformed arguments, then truncation, each fixed); 0/5 completed: each episode exhausts the shared 30 s wall budget after observer + 2 planner calls on CPU (7-20 s per call). Budget not raised for the model arm; no scripted substitute.",
    "status": "MODEL_VALIDATED",
    "tests": [
     "tests/test_outcome_model_actor.py"
@@ -736,25 +741,25 @@
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
     "docs/AGENT_THREAT_MATRIX.md",
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
     "tests/test_doc_links.py",
     "tests/test_vega_next_security.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-02": {
    "evidence": [
-    "src/memory_fabric/outcome_typed/limited_process.py"
+    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
    ],
    "note": "No seccomp filter or network namespace.",
    "status": "VALIDATED",
    "tests": [
     "tests/test_vega_next_security.py::Isolation::test_a_fork_bomb_is_contained_even_when_the_host_runs_as_root"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-03": {
    "evidence": [
@@ -768,7 +773,7 @@
   },
   "F09-04": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py"
+    "labs/src/memory_fabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -776,7 +781,7 @@
     "tests/test_vega_next_security.py::Isolation::test_model_errors_carry_no_evidence_text",
     "tests/test_new_module_redaction.py"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F09-05": {
    "evidence": [
@@ -844,10 +849,16 @@
   },
   "F10-03": {
    "evidence": [
-    "benchmarks/federation_world.py"
+    "benchmarks/federation_world.py",
+    "benchmarks/federation_faults.py",
+    "qualification/federation-faults.json"
    ],
-   "note": "Partitions and delayed retractions in the federation world; clock skew and duplicate delivery are not separately measured.",
-   "status": "IMPLEMENTED"
+   "note": "Partition then rejoin under clock skew (-24 h..+24 h), triplicated deliveries, and 30% lost first attempts that arrive late and reordered through outbox retry: 50/50 runs converge within the 20-pass window (max 7), every replay leaves logs and acks unchanged. One process, in-process transport; physical multi-host stays F10-07.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_federation_faults.py"
+   ],
+   "verified_sha": "e7f7c60e6af20ac2cd67d82112e79abb298f3b0c"
   },
   "F10-04": {
    "evidence": [
@@ -929,7 +940,7 @@
   },
   "F11-04": {
    "evidence": [
-    "src/memory_fabric/adapters/vega_u.py",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py",
     "benchmarks/vega_next_arms.py"
    ],
    "status": "VALIDATED",
@@ -937,7 +948,7 @@
     "tests/test_vega_u_adapter.py::FailClosed::test_timeouts_errors_and_budgets_fall_back_and_the_breaker_opens",
     "tests/test_vega_next_study.py::Arms::test_budget_exhaustion_returns_no_doubt_not_a_guess"
    ],
-   "verified_sha": "cb4e23006160559bbac7aea9e1b11984d54340f0"
+   "verified_sha": "c71c1935790f890c87f6e0722917b5f034d8f625"
   },
   "F11-05": {
    "evidence": [
@@ -1068,10 +1079,15 @@
   },
   "F13-03": {
    "evidence": [
-    "research/results/vega-cdm/next/ci-audit-pr42.json"
+    "research/results/vega-cdm/next/ci-audit-pr42.json",
+    "qualification/ci-audit-de3bd2ec.json"
    ],
-   "note": "Audited at the PR head after push.",
-   "status": "IMPLEMENTED"
+   "note": "35/35 CI jobs completed-success on the candidate branch head de3bd2ec (run 428; qualification/ci-audit-de3bd2ec.json); run 427 at af9f6527 also green.",
+   "status": "VALIDATED",
+   "tests": [
+    "tests/test_freeze_release.py"
+   ],
+   "verified_sha": "96ca5f469b1622c07939c8b99492f5c434c697e4"
   },
   "F13-04": {
    "evidence": [

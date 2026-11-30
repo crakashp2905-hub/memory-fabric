@@ -5,7 +5,7 @@ is an upper bound: independent support may prevent actual invalidation.
 """
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: called from `memory-fabric import --preview`; see qualification/experimental-promotion-2026-11-29.json
 
 from dataclasses import asdict, dataclass
 import hashlib

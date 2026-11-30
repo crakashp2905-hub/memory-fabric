@@ -5,7 +5,7 @@ CSV cell values remain strings, including spreadsheet formula-looking content.
 """
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: called from `memory-fabric import-docs`; see qualification/experimental-promotion-2026-11-29.json
 
 import csv
 import hashlib

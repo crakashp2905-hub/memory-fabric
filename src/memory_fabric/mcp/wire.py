@@ -69,7 +69,7 @@ recover from it, and a JSON-RPC error is something the host swallows.
 
 
 from __future__ import annotations
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: the MCP JSON-RPC envelope `mcp.stdio` and `mcp.tools` both import; see qualification/experimental-promotion-2026-11-29.json
 
 import json
 import sys

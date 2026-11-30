@@ -28,10 +28,10 @@ import time
 from typing import Any, Sequence
 
 from memory_fabric.adapters.ollama import OllamaClient
-from memory_fabric.causal_replay.semantic import packets
-from memory_fabric.causal_replay.semantic.advice import Advisor
-from memory_fabric.causal_replay.semantic.verified_observations import verify
-from memory_fabric.outcome_typed.omission import assess, guard, terminal_action
+from memory_fabric_labs.causal_replay.semantic import packets
+from memory_fabric_labs.causal_replay.semantic.advice import Advisor
+from memory_fabric_labs.causal_replay.semantic.verified_observations import verify
+from memory_fabric_labs.outcome_typed.omission import assess, guard, terminal_action
 
 from . import vega_next_arms as arms
 from . import vega_next_worlds as worlds
@@ -175,7 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 3
     advisor = None
     if args.vega_url:
-        from memory_fabric.adapters.vega_u import VegaClient
+        from memory_fabric_labs.adapters.vega_u import VegaClient
         advisor = VegaClient(args.vega_url)
     report = run(args.split, range(args.seed_offset, args.seed_offset + args.seeds), client, args.model, advisor,
                  prompt=args.prompt, arms_run=args.arms)

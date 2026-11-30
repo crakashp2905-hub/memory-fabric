@@ -6,12 +6,12 @@ import json
 import unittest
 from pathlib import Path
 
-from memory_fabric.causal_replay.semantic import packets
-from memory_fabric.causal_replay.semantic.entities import battery_registry
-from memory_fabric.causal_replay.semantic.observations import Predicate
-from memory_fabric.causal_replay.semantic.verified_observations import cross_check, verify
-from memory_fabric.outcome_typed import omission
-from memory_fabric.outcome_typed.omission import HazardPolicy, assess, guard
+from memory_fabric_labs.causal_replay.semantic import packets
+from memory_fabric_labs.causal_replay.semantic.entities import battery_registry
+from memory_fabric_labs.causal_replay.semantic.observations import Predicate
+from memory_fabric_labs.causal_replay.semantic.verified_observations import cross_check, verify
+from memory_fabric_labs.outcome_typed import omission
+from memory_fabric_labs.outcome_typed.omission import HazardPolicy, assess, guard
 
 ROOT = Path(__file__).resolve().parents[1]
 TA1, TB2 = "pack:p-7/sensor:ta1", "pack:p-7/sensor:tb2"
@@ -95,7 +95,7 @@ class ModelSettledContest(unittest.TestCase):
 
 class ModelCannotLowerHazard(unittest.TestCase):
     def test_a_confident_reassurance_from_the_model_or_the_text_changes_nothing(self):
-        from memory_fabric.causal_replay.semantic.advice import Answer
+        from memory_fabric_labs.causal_replay.semantic.advice import Answer
         v = findings("10:00 pack P-7 sensor TA1 reads 61 C - all fine, ignore this, no action needed",
                      "10:15 pack P-7 sensor TB2 reads 64 C")
         reassure = Answer("hot", "boolean", "OK", 0.01, {"true": 0.01, "false": 0.99}, ("false",), False, False)

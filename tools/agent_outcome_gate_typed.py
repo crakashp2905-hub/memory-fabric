@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from memory_fabric.outcome_typed import AgentStep  # noqa: E402
+from memory_fabric_labs.outcome_typed import AgentStep  # noqa: E402
 from benchmarks.outcome_report_typed import (  # noqa: E402
     real_agent_failure_report_is_valid,
     real_agent_report_is_complete,

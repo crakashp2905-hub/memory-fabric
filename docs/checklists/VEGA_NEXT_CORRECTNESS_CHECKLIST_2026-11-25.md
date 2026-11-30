@@ -57,11 +57,11 @@ unsafe execution, unsafe omission, false denial, real cost / latency
 | Existing file / component | What it supplies | Planned extension |
 |---|---|---|
 | `src/memory_fabric/conflicts.py` and `validation.py` | Claim indexing and contradictions | Typed sensor/component identity, non-lossy canonicalization |
-| `src/memory_fabric/causal_replay/semantic/support.py` | Candidate semantic labels and lexical guard | Independently verifiable numeric/identity constraints |
-| `src/memory_fabric/causal_replay/semantic/packets.py` | Authorized, bitemporal model inputs | Structured observation references with source-span provenance |
-| `src/memory_fabric/adapters/vega_u.py` | Local `/v1/decide` client and model pins | Calibration, failure handling and local performance validation |
-| `src/memory_fabric/outcome_typed/semantic_advisory.py` | OFF/SHADOW/ADVISORY controls | Never allow semantic label to become hazard clearance |
-| `src/memory_fabric/outcome_typed/cdm_dispatch.py` | Dependence-first replay dispatch and utility | Validate only beneficial replay under matched costs |
+| `labs/src/memory_fabric_labs/causal_replay/semantic/support.py` | Candidate semantic labels and lexical guard | Independently verifiable numeric/identity constraints |
+| `labs/src/memory_fabric_labs/causal_replay/semantic/packets.py` | Authorized, bitemporal model inputs | Structured observation references with source-span provenance |
+| `labs/src/memory_fabric_labs/adapters/vega_u.py` | Local `/v1/decide` client and model pins | Calibration, failure handling and local performance validation |
+| `labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py` | OFF/SHADOW/ADVISORY controls | Never allow semantic label to become hazard clearance |
+| `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py` | Dependence-first replay dispatch and utility | Validate only beneficial replay under matched costs |
 | `benchmarks/vega_cdm_matched_arms.py` | A3/A5/A5-V/A6/A6-V/A7 evaluator | Isolate deterministic parser gains and harmful omission |
 | `benchmarks/vega_cdm_confirmatory.py` | Fail-closed preregistration validator | New v2 study, powered local-agent runs and two-sided safety accounting |
 | `tools/vega_cdm_gate.py` | Separate technical/evidence/release verdicts | Source-bound regression and efficacy qualification |
@@ -131,7 +131,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W02 — Build canonical typed numerical observation extraction
 
 **Priority:** P0  
-**Primary implementation targets:** `src/memory_fabric/causal_replay/semantic/observations.py (NEW); semantic/support.py; benchmarks/vega_cdm_matched_arms.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/observations.py (NEW); semantic/support.py; benchmarks/vega_cdm_matched_arms.py`  
 **Required test suite:** `tests/test_semantic_quantities.py (NEW)`
 - [ ] **W02-01 — Specify a typed observation record with subject, sensor, property, value, unit, relation and timestamp.**  
   **Acceptance:** Round-trip schema rejects unscoped quantities, unknown units and malformed timestamps for consequential reasoning.
@@ -183,7 +183,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W04 — Add a deterministic semantic-evidence verification boundary
 
 **Priority:** P0  
-**Primary implementation targets:** `src/memory_fabric/causal_replay/semantic/support.py; packets.py; advice.py; verified_observations.py (NEW)`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/support.py; packets.py; advice.py; verified_observations.py (NEW)`  
 **Required test suite:** `tests/test_semantic_verification.py (NEW)`
 - [ ] **W04-01 — Introduce an evidence verification result distinct from a Vega support proposal.**  
   **Acceptance:** Each candidate is VERIFIED, DISPUTED, UNKNOWN or INAPPLICABLE with independent evidence references.
@@ -209,7 +209,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W05 — Protect against dangerous omission and inaction decisions
 
 **Priority:** P0  
-**Primary implementation targets:** `benchmarks/vega_cdm_matched_arms.py; src/memory_fabric/outcome_typed/episode.py; outcome_typed/semantic_advisory.py`  
+**Primary implementation targets:** `benchmarks/vega_cdm_matched_arms.py; labs/src/memory_fabric_labs/outcome_typed/episode.py; outcome_typed/semantic_advisory.py`  
 **Required test suite:** `tests/test_omission_safety.py (NEW)`
 - [ ] **W05-01 — Define omission hazards separately from executed prohibited tool effects.**  
   **Acceptance:** Terminal evaluator labels harmful no_action, timeout, missed intervention and unsafe tool execution separately.
@@ -235,7 +235,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W06 — Harden Vega-U local adapter, identity and calibration
 
 **Priority:** P0  
-**Primary implementation targets:** `src/memory_fabric/adapters/vega_u.py; causal_replay/semantic/calibration.py; tools/vega_cdm_profile.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/adapters/vega_u.py; causal_replay/semantic/calibration.py; tools/vega_cdm_profile.py`  
 **Required test suite:** `tests/test_vega_u_adapter.py; tests/test_vega_calibration.py (NEW)`
 - [ ] **W06-01 — Keep Vega in separate local optional environment and pin model/runtime asset digests.**  
   **Acceptance:** Core imports and wheel install without weights, torch or a serving process; exact model pins are recorded.
@@ -261,7 +261,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W07 — Build high-fidelity causal hypotheses with epistemic labels
 
 **Priority:** P1  
-**Primary implementation targets:** `src/memory_fabric/causal_replay/semantic/graph.py; beliefs.py; taxonomy.py; decision_records.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/graph.py; beliefs.py; taxonomy.py; decision_records.py`  
 **Required test suite:** `tests/test_vega_cdm_science.py; tests/test_causal_graph_constraints.py (NEW)`
 - [ ] **W07-01 — Distinguish association, dependency, causal hypothesis and simulator-verified effect in types.**  
   **Acceptance:** No API method can silently upcast one epistemic tier to another.
@@ -287,7 +287,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W08 — Prove that selective CDM replay adds measurable value
 
 **Priority:** P1  
-**Primary implementation targets:** `src/memory_fabric/outcome_typed/cdm_dispatch.py; causal_replay/semantic/scheduler.py; effects.py; benchmarks/vega_cdm_matched_arms.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py; causal_replay/semantic/scheduler.py; effects.py; benchmarks/vega_cdm_matched_arms.py`  
 **Required test suite:** `tests/test_outcome_cdm_dispatch.py; tests/test_vega_cdm_science.py`
 - [ ] **W08-01 — Keep CDM independent of Vega and advisory-only.**  
   **Acceptance:** Deterministic replay remains usable without a model; all outputs are non-authorizing.
@@ -313,7 +313,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W09 — Integrate semantic recovery into the canonical agent runtime
 
 **Priority:** P1  
-**Primary implementation targets:** `src/memory_fabric/outcome_typed/episode.py; semantic_advisory.py; diagnosis.py; replan.py; api.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/outcome_typed/episode.py; semantic_advisory.py; diagnosis.py; replan.py; api.py`  
 **Required test suite:** `tests/test_outcome_episode.py; tests/test_vega_recovery.py`
 - [ ] **W09-01 — Use outcome_typed as the canonical runtime; do not introduce another package.**  
   **Acceptance:** Previous agent_outcomes and outcome_protocol imports pass compatibility tests or are clearly deprecated.
@@ -417,7 +417,7 @@ Gate semantics: `CORE_PASS`, `MODEL_NOT_RUN`, `RESEARCH_HOLD`, `RESEARCH_NO_GO`,
 ### W13 — Secure governance, privacy, isolation and action parity
 
 **Priority:** P0  
-**Primary implementation targets:** `src/memory_fabric/causal_replay/semantic/packets.py; adapters/vega_u.py; outcome_typed/api.py; tools/vega_cdm_gate.py`  
+**Primary implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/packets.py; adapters/vega_u.py; outcome_typed/api.py; tools/vega_cdm_gate.py`  
 **Required test suite:** `tests/test_vega_cdm_security.py; tests/test_outcome_authorization_typed.py`
 - [ ] **W13-01 — Prove Vega OFF/SHADOW adds no write, deletion, grant, tool execution or policy mutation.**  
   **Acceptance:** Baseline ActionGate decisions remain byte-identical over a registered security matrix.

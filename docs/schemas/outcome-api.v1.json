@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "memory-fabric/outcome-api.v1",
   "title": "Outcome API run_task request (v1)",
-  "description": "Enforced by memory_fabric.outcome_typed.api.validate_request with the standard library. Authority-bearing and executable fields are refused; effects are host-registered and chosen by name.",
+  "description": "Enforced by memory_fabric_labs.outcome_typed.api.validate_request with the standard library. Authority-bearing and executable fields are refused; effects are host-registered and chosen by name.",
   "type": "object",
   "additionalProperties": false,
   "required": ["task_id", "objective"],

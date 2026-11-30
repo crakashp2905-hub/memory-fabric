@@ -60,7 +60,7 @@ builder, which would have to pass the same coverage check.
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: imported by `context_receipt.py` (beta), on a CLI command's path; see qualification/experimental-promotion-2026-11-29.json
 
 import hashlib
 import json

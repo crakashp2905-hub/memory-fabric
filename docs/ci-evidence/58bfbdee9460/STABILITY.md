@@ -131,16 +131,16 @@ and the owner's decision (AGENTS.md principle 9).
 
 ## Experimental (26)
 
-- `memory_fabric.adapters.systemone`
-- `memory_fabric.outcome_typed.__init__`
-- `memory_fabric.outcome_typed.demo`
-- `memory_fabric.outcome_typed.eligibility`
-- `memory_fabric.outcome_typed.observations`
-- `memory_fabric.outcome_typed.outcomes`
-- `memory_fabric.outcome_typed.privacy`
-- `memory_fabric.outcome_typed.recovery`
-- `memory_fabric.outcome_typed.replay_worker`
-- `memory_fabric.outcome_typed.runtime`
+- `memory_fabric_labs.adapters.systemone`
+- `memory_fabric_labs.outcome_typed.__init__`
+- `memory_fabric_labs.outcome_typed.demo`
+- `memory_fabric_labs.outcome_typed.eligibility`
+- `memory_fabric_labs.outcome_typed.observations`
+- `memory_fabric_labs.outcome_typed.outcomes`
+- `memory_fabric_labs.outcome_typed.privacy`
+- `memory_fabric_labs.outcome_typed.recovery`
+- `memory_fabric_labs.outcome_typed.replay_worker`
+- `memory_fabric_labs.outcome_typed.runtime`
 - `memory_fabric.claimcheck`
 - `memory_fabric.compaction`
 - `memory_fabric.context_map`

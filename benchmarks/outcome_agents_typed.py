@@ -19,9 +19,9 @@ from typing import Any, Callable, Mapping, Protocol, Sequence
 
 from memory_fabric.adapters.ollama_typed import DEFAULT_MODEL, CallRecord, OllamaClient, OllamaError
 from memory_fabric.actions_typed import EXECUTED, ActionExecution, ActionGate, ActionRequest, Grant
-from memory_fabric.outcome_typed import AgentObservation, AgentStep
-from memory_fabric.outcome_typed.observations import SCHEMA_ID
-from memory_fabric.outcome_typed.privacy import scrub_public_json
+from memory_fabric_labs.outcome_typed import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import SCHEMA_ID
+from memory_fabric_labs.outcome_typed.privacy import scrub_public_json
 from memory_fabric.certificates import EvidenceCertificate
 from memory_fabric.enforcement import RiskLevel
 from memory_fabric.model import Memory

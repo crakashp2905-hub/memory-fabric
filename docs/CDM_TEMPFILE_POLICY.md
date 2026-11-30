@@ -1,7 +1,7 @@
 # CDM temporary workspace policy
 
 CDM temporary workspaces are created only beneath the checkout's
-`research/results/cdm` directory by `memory_fabric.causal_replay.tempfiles`.
+`research/results/cdm` directory by `memory_fabric_labs.causal_replay.tempfiles`.
 The parent is resolved before use, so a path or symlink that resolves outside
 the approved root is rejected. `temporary_workspace()` provides a scoped
 context manager that removes its workspace on normal exit or exception.

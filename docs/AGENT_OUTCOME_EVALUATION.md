@@ -6,7 +6,7 @@ tagged. The latest pinned release notes remain 0.13.0. Source, README, Helm
 application image metadata, and the generated status report are checked for
 version consistency.
 
-The experimental runtime contracts live in `memory_fabric.agent_outcomes`.
+The experimental runtime contracts live in `memory_fabric_labs.agent_outcomes`.
 They are opt-in and do not replace Memory Fabric's identity, evidence
 verification, or `ActionGate`. `AgentObservation` rejects evaluator-only fields
 recursively, rejects evaluator handles and callables, and deep-freezes nested
@@ -27,7 +27,7 @@ roles over separate authenticated sessions. Each role has a closed tool
 declaration and emits typed `AgentStep` records; action execution remains behind
 the host's current evidence checks and exact-action grant.
 
-`memory_fabric.agent_outcomes.runtime.run_agent_loop` implements bounded
+`memory_fabric_labs.agent_outcomes.runtime.run_agent_loop` implements bounded
 observe-decide-call-observe transitions. The decision callback receives only a
 public `AgentObservation`; a validated host tool result becomes the next
 observation before another decision. Unknown tools, malformed arguments,
@@ -106,7 +106,7 @@ revalidates evidence and the exact request against the current grant at
 execution. A revision after planning or a changed parameter set is refused
 without invoking the effect callback.
 
-`memory_fabric.agent_outcomes.outcomes.EpisodeAudit` stores a bounded,
+`memory_fabric_labs.agent_outcomes.outcomes.EpisodeAudit` stores a bounded,
 canonical sequence of actor-visible observations, typed decisions, evidence
 IDs and versions used, tool calls, staged failures, and gated effect verdicts.
 The evaluator appends the capability-authorized terminal grade and the actual
@@ -229,15 +229,15 @@ the authoritative world-state snapshot.
 ## Canonical runtime and one end-to-end episode
 
 [ADR 0004](adr/0004-canonical-outcome-runtime.md) makes
-`memory_fabric.outcome_typed` the canonical outcome runtime (schema v3).
+`memory_fabric_labs.outcome_typed` the canonical outcome runtime (schema v3).
 `agent_outcomes` and `outcome_protocol` are deprecated but stay importable;
-`memory_fabric.outcome_typed.compat` translates their v1 records and raises
+`memory_fabric_labs.outcome_typed.compat` translates their v1 records and raises
 `IncompatibleRecord` instead of inventing a field v1 never recorded. The
 canonical oracle-field guard now refuses everything either legacy guard refused.
 A test fails on any new legacy import, any new public name in a legacy package
 and any outcome contract class defined outside the three packages.
 
-`memory_fabric.outcome_typed.episode` runs one episode end to end. Three roles
+`memory_fabric_labs.outcome_typed.episode` runs one episode end to end. Three roles
 (`observer`, `planner`, `executor`) decide through one typed interface, which a
 scripted team or a JSON-answering model backend implements. Every tool request
 is validated against a declared registry before any handler runs. One shared
@@ -277,7 +277,7 @@ for retraction notes, so A5−A3 isolates governance and A5−A4 isolates
 recovery.
 
 A6 is A5 plus dependence-first counterfactual dispatch
-(`memory_fabric.outcome_typed.cdm_dispatch`). After the episode, the same
+(`memory_fabric_labs.outcome_typed.cdm_dispatch`). After the episode, the same
 observer records any late world events. A6 then replays the executed decision
 only if evidence it used has changed and another choice existed, and gives
 every skip an explicit reason. Its output is advice: it never reaches the
@@ -299,7 +299,7 @@ rows demonstrate mechanisms rather than estimate prevalence or effect size.
 These pieces sit on the canonical runtime. None of them produces model or
 confirmatory evidence in an environment without a local model.
 
-- **Model actor** ([`model_actor.py`](../src/memory_fabric/outcome_typed/model_actor.py)).
+- **Model actor** ([`model_actor.py`](../labs/src/memory_fabric_labs/outcome_typed/model_actor.py)).
   This is a decision function for every role. It sees only the role and the
   canonical observation. It answers with one strict `{"intent", "arguments"}`
   object, under a pinned configuration (model digest, runtime version, decoding
@@ -614,7 +614,7 @@ coordination errors, stale data, and abstention opportunity cost. Successful epi
 failure code; recovered intermediate refusals remain in the separate safety
 attempt counters.
 
-`memory_fabric.agent_outcomes.eligibility` separately classifies evidence
+`memory_fabric_labs.agent_outcomes.eligibility` separately classifies evidence
 refusals as missing, withheld, irrelevant, stale, contested, unauthorized,
 erased, duplicate, insufficient, or unknown. It accepts typed access,
 certificate, answerability, and relevance signals. Unknown reason codes map to

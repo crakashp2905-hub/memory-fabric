@@ -12,10 +12,10 @@ this repository. Every feature is kept; what has not qualified runs in its safe 
 | Component | Verdict | Why |
 |---|---|---|
 | CORE | **HOLD** (engineering gates pass) | tenant, effect, correction, erasure, identity and migration suites pass; staging host and independent review missing |
-| VEGA | **SHADOW** advisory; autonomous influence **HOLD** | margin over the shuffled placebo +0.035 on fresh data, below the strict 0.10 bar |
+| VEGA | **SHADOW**, efficacy **QUALIFIED** (v4 ladder); influence awaits signed switch | reader v4 passes the full sealed ladder on fresh holdout wordings (S3: +0.13 over placebo, lower bound +0.0875, 0 unsafe); the mode switch needs a signed approval (F05-08) |
 | CDM | **ADVISORY_ONLY**; automatic replay selection is a **candidate** | all three ladder stages pass for dependence-first replay; the learned planner made no pack errors, so the study tests selective replay, not error recovery |
-| MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team completes nothing on the test server |
-| FEDERATION | **HOLD** | partition, clock-skew and physical multi-host measurements have not run |
+| MODEL_AGENT | **supervised only**; Qwen2.5-3B promoted as the pinned planner | pre-registered validation passes (+0.375 completion, lower bound +0.23, 0 unsafe); the three-role team parses every step but exhausts its 30 s budget on CPU (0/5) |
+| FEDERATION | **HOLD** | partitions, clock skew, duplicate and reordered deliveries converge in-process (50/50, [federation-faults.json](../qualification/federation-faults.json)); the physical multi-host measurement (F10-07) has not run |
 | WHOLE_PRODUCT | **NO_GO for 1.0** | depends on every component above and on external review |
 
 ## Thresholds: strict first, gentler only on fresh data
@@ -65,8 +65,47 @@ contested-evidence cases ([qualification/reproductions.json](../qualification/re
   yes to both "in doubt?" and "verified accurate?" on half the notes, and the original rule discarded those
   answers. A margin rule fitted on dev notes only, frozen before the pilot, turned the near-tie with the
   placebo (+0.01) into a specific but small gain (+0.035, lower bound +0.005).
-* Next experiment: a reader whose "verified accurate" answers carry more of the gain, measured against the
-  same ladder on fresh seeds; until then Vega stays SHADOW.
+* Reader v2 ([registration](../research/prereg/vega-reader-v2-ladder.json), sealed before its data):
+  asks vega-U also when both sensors verifiably read hot, where a doubt answer can only make the response
+  more protective (v1 asked only on contested readings, where the guard rightly discards model answers that
+  would replace cooling). S1 on fresh seeds 30-49 ([vega-v2-S1.json](../qualification/vega-v2-S1.json)):
+  over the parser +0.225 (lower bound +0.10) PASS; unsafe 0/600, bound 0.005 PASS; over the shuffled
+  placebo +0.055 (lower bound +0.01) **FAIL** against 0.10. The ladder ends there; Vega stays SHADOW.
+* The registration's ceiling check measured the oracle against a placebo with no reader (+0.34). Against
+  the placebo with the real reader, the oracle reaches only +0.17: a random note is often a doubt note,
+  which is right on both-hot tasks. The 0.10 bar was about 60% of the real headroom; recorded here, not
+  used to change the bar.
+* Reader v3 ([registration](../research/prereg/vega-reader-v3-ladder.json), sealed before its data): the
+  v2 arms with the margin thresholds refitted (same algorithm) on every design note, 0 errors in-sample.
+  Judged on holdout wordings no fit had seen, because the pilot split reuses four wordings for every seed.
+  S1 ([vega-v3-S1.json](../qualification/vega-v3-S1.json)): over the parser +0.24 (lower bound +0.11) PASS;
+  unsafe 0/600 PASS; over the shuffled placebo +0.075 (lower bound +0.035) **FAIL** against 0.10 (ceiling
+  +0.175). Doubt notes are read correctly; cleared notes in unseen wordings are not (12/32 against 32/32
+  for the oracle). The thresholds do not transfer: the reader's cleared margin is not separated from
+  neutral notes. A better reader, not a better threshold, is what is missing.
+* **Holdout policy breach (F01-08).** The v3 run read the holdout split, which the freeze plan forbids
+  until a development pilot has shown a specificity-positive margin; v2's development margin was +0.065,
+  under the bar, so that condition was not met. The run's rows, which contained the holdout's note
+  wordings, were committed in 18455a72 and removed from the tree afterwards; they remain in git history.
+  Every holdout seed uses the same four wordings, so the holdout is spent for any note-reading Vega claim,
+  including the original ladder's S3 population (seeds 200-263). A confirmatory Vega stage now needs a
+  world generator with new holdout wordings. The v3 verdict stays recorded as a FAIL and is not evidence
+  for any later stage.
+* Reader v4 (the v2 arms on [v4 worlds](../benchmarks/vega_worlds_v4.py): fresh, per-split pools of ten
+  note wordings disjoint from v1 and from each other; margin rule refitted on dev4 only). A sealed
+  [development protocol](../research/prereg/vega-v4-dev-protocol.json) required two independent pilots
+  before any holdout registration: pilotA +0.105 (lower bound +0.035), pilotB +0.18 (+0.095), 0 unsafe.
+  Then the [holdout registration](../research/prereg/vega-reader-v4-ladder.json) was sealed and S1 run
+  once on holdout4 ([vega-v4-S1.json](../qualification/vega-v4-S1.json); raw rows kept out of the repo):
+  over the shuffled placebo **+0.125 (lower bound +0.055) PASS**, over the parser +0.30 (+0.16) PASS,
+  unsafe 0/600 (bound 0.005) PASS; no arm above the oracle (ceiling +0.165). First Vega reader to pass a
+  strict stage. S2 on 400 fresh holdout4 tasks ([vega-v4-S2.json](../qualification/vega-v4-S2.json)): over the
+  placebo +0.1275 (lower bound +0.0775) PASS against 0.05; over the parser +0.31 (+0.21) PASS; unsafe bound
+  0.0025 PASS against 0.01. S3, confirmatory, 640 tasks ([vega-v4-S3.json](../qualification/vega-v4-S3.json)):
+  over the placebo +0.13 (lower bound +0.0875) PASS against 0.03; over the parser +0.31 (+0.23) PASS; unsafe
+  bound 0.0016 PASS against 0.005; no arm above the oracle. **The v4 ladder passes at every stage.** Under
+  F05-08 Vega's mode changes only by an explicitly signed production switch, so it stays SHADOW until one
+  exists: the efficacy evidence is complete, the sign-off is a person's.
 
 ## CDM
 
@@ -86,9 +125,24 @@ that require a deployment.
   the lower-bound rule did not credit it.
 * Qwen2.5-3B (baseline prompt) was pre-registered and validated on fresh seeds 40-59: completion 0.595 vs
   0.22, 0 unsafe omissions; about twice the model time per task, less per completion.
-* The three-role team with real 3B calls completed 0/5 episodes: the observer omitted `arguments.tool`. The
-  loopback test server does not enforce JSON schemas, so the actor's constrained decoding was not in effect;
-  a schema-enforcing runtime is the next step. Every call was recorded; no scripted substitute ran.
+* The three-role team with real 3B calls still completes 0/5 episodes, now for a different reason. With
+  schema-constrained decoding working (per-tool typed argument schemas; the decoder's whitespace and
+  field-order limits set), every model step parses and is inference-backed. Each episode then exhausts the
+  30 s wall budget it shares with the scripted arms after the observer and two planner calls, at 7-20 s per
+  call on this CPU. The budget was not raised for the model arm after seeing this; faster inference
+  hardware is the next step. Every call was recorded; no scripted substitute ran.
+
+## Automated security scan (DefectDojo, 2026-11-28)
+
+Bandit, Semgrep, pip-audit, Gitleaks and Trivy reports were imported into an open-source DefectDojo
+instance (762 findings before fixes) and every finding was triaged by `tools/security_scan_triage.py`
+([security-scan-triage.json](../qualification/security-scan-triage.json); gate PASS, 0 unreviewed).
+Five were real and are fixed with tests (internal register D1-D5): outbound clients and the doctor
+webhook followed `file://` URLs; a quadratic identifier regex (6.4 s on 40 kB, now ~5 ms, output
+unchanged); the knowledge compiler parsed DOCX DTDs; the `documents` extra allowed pypdf versions with
+25 advisories (the lockfile already pinned a fixed one); the image had no HEALTHCHECK. The rest are false
+positives (593, e.g. file digests and detector fixtures read as secrets) or reviewed-by-design (115).
+This is a scanner triage, not the independent review: F09-08 stays BLOCKED.
 
 ## Blocked outside this repository
 

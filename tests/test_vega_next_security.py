@@ -10,10 +10,10 @@ from typing import Any, Mapping
 
 from benchmarks import vega_next_arms as arms
 from benchmarks import vega_next_worlds as worlds
-from memory_fabric.adapters.vega_u import VegaClient, VegaLimits
-from memory_fabric.causal_replay.semantic.advice import Advice, Question
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
-from memory_fabric.outcome_typed import limited_process
+from memory_fabric_labs.adapters.vega_u import VegaClient, VegaLimits
+from memory_fabric_labs.causal_replay.semantic.advice import Advice, Question
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.outcome_typed import limited_process
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))

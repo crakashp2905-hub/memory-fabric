@@ -1,6 +1,6 @@
 # Agent outcome evaluation
 
-The experimental runtime contracts live in `memory_fabric.outcome_protocol`.
+The experimental runtime contracts live in `memory_fabric_labs.outcome_protocol`.
 They are opt-in and do not replace Memory Fabric's identity, evidence
 verification, or `ActionGate`. `AgentObservation` rejects evaluator-only fields
 recursively and has a stable canonical encoding and request digest. The
@@ -314,7 +314,7 @@ Terminal outcomes have separate user explanations:
 
 The terminal result comes from the evaluator after the episode. Do not show its
 expected digest, required effect list, or other acceptance labels in the live
-agent trace. `memory_fabric.outcome_protocol.metrics.operator_trace` produces an
+agent trace. `memory_fabric_labs.outcome_protocol.metrics.operator_trace` produces an
 allowlisted `operator_events` stream and a distinct
 `evaluator_view_after_episode` section. A display can render the first section
 during execution and reveal the second only after grading. For example:

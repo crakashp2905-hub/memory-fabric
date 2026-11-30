@@ -4,9 +4,9 @@ import hashlib
 
 import pytest
 
-from memory_fabric.outcome_protocol.boundary import build_episode_boundary
-from memory_fabric.outcome_protocol.observations import AgentObservation
-from memory_fabric.outcome_protocol.outcomes import (
+from memory_fabric_labs.outcome_protocol.boundary import build_episode_boundary
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation
+from memory_fabric_labs.outcome_protocol.outcomes import (
     EffectReceipt, OracleTask, OutcomeStatus, TerminalResult,
 )
 

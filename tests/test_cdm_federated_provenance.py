@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 
 from memory_fabric import MemoryFabric
-from memory_fabric.causal_replay.attribution import assess_fabric_source_roots
-from memory_fabric.causal_replay.attribution import assess_federated_versions
+from memory_fabric_labs.causal_replay.attribution import assess_fabric_source_roots
+from memory_fabric_labs.causal_replay.attribution import assess_federated_versions
 from memory_fabric.federation import offer
 from memory_fabric.governance.firewall import (Firewall,
     rule_capabilities_must_be_granted, rule_must_be_active,

@@ -29,8 +29,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.adapters.vega_u import VegaClient, VegaLimits, check_endpoint  # noqa: E402
-from memory_fabric.causal_replay.semantic.advice import Question  # noqa: E402
+from memory_fabric_labs.adapters.vega_u import VegaClient, VegaLimits, check_endpoint  # noqa: E402
+from memory_fabric_labs.causal_replay.semantic.advice import Question  # noqa: E402
 
 STATE = ("[ev-1@1] (observation, recorded 1000): pack P-7 sensor TA1 reads 61 C.\n"
          "[ev-2@1] (observation, recorded 1015): pack P-7 sensor TB2 reads 41 C.")

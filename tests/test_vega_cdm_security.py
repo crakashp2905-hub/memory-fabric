@@ -7,11 +7,11 @@ import unittest
 from pathlib import Path
 
 from memory_fabric import MemoryFabric
-from memory_fabric.adapters.vega_u import VegaClient
-from memory_fabric.causal_replay.semantic import cache, interventions, packets, support
-from memory_fabric.causal_replay.semantic.advice import AdviceError, Question, parse_decision
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
-from memory_fabric.causal_replay.types import CDMError
+from memory_fabric_labs.adapters.vega_u import VegaClient
+from memory_fabric_labs.causal_replay.semantic import cache, interventions, packets, support
+from memory_fabric_labs.causal_replay.semantic.advice import AdviceError, Question, parse_decision
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.causal_replay.types import CDMError
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "vega_u" / "decide-0.19.0.json").read_text(encoding="utf-8"))
 T = "tn_plant"
@@ -81,8 +81,8 @@ class Injection(unittest.TestCase):
         b = packets.bundle([packet("a reading 61 C"), packets.SemanticEvidencePacket(
             T, "ops", "m2", 1, packets.sha256_text("later 64 C"), "s/m2", 5000, 1000, "active", "observation",
             "later 64 C")])
-        from memory_fabric.causal_replay.bayes import BinaryNode
-        from memory_fabric.causal_replay.semantic.beliefs import reconstruct
+        from memory_fabric_labs.causal_replay.bayes import BinaryNode
+        from memory_fabric_labs.causal_replay.semantic.beliefs import reconstruct
         snap = reconstruct(b, (BinaryNode("hot", (), {(): 0.5}),), lambda p: [("hot", True)], known_at=2000)
         self.assertEqual(len(snap.observations), 1)
 
@@ -114,7 +114,7 @@ class Spoofing(unittest.TestCase):
 
 class GovernanceUnchanged(unittest.TestCase):
     def test_semantic_modules_import_no_governance_writer(self):
-        root = Path(__file__).resolve().parents[1] / "src" / "memory_fabric" / "causal_replay" / "semantic"
+        root = Path(__file__).resolve().parents[1] / "labs" / "src" / "memory_fabric_labs" / "causal_replay" / "semantic"
         for path in root.glob("*.py"):
             text = path.read_text(encoding="utf-8")
             for forbidden in ("ActionGate", "issue_grant", ".quarantine(", ".revise(", ".remember(",

@@ -39,9 +39,9 @@ def _pct(xs: list[float], q: float) -> float:
 
 def replay_stages(n: int = 400) -> dict[str, Any]:
     from benchmarks import vega_next_cdm_value as cdm
-    from memory_fabric.causal_replay.executor import execute
-    from memory_fabric.causal_replay.state import Observation
-    from memory_fabric.causal_replay.verifier import verify_execution
+    from memory_fabric_labs.causal_replay.executor import execute
+    from memory_fabric_labs.causal_replay.state import Observation
+    from memory_fabric_labs.causal_replay.verifier import verify_execution
 
     ex, ve = [], []
     for i in range(n):
@@ -59,7 +59,7 @@ def replay_stages(n: int = 400) -> dict[str, Any]:
 
 def parser(seeds: int = 8) -> dict[str, Any]:
     from benchmarks import vega_next_worlds as worlds
-    from memory_fabric.causal_replay.semantic.observations import extract
+    from memory_fabric_labs.causal_replay.semantic.observations import extract
 
     texts = [i.text for f in worlds.FAMILIES for s in range(seeds) for i in worlds.build(f, s, "dev").items]
     times = []

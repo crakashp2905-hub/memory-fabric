@@ -46,7 +46,7 @@ universal SLO.
 | audited_decision_repair | counterfactual replays per task (`cdm.replays`) | above the registered budget |
 
 **Stop-switch:** set the feature back with
-`memory_fabric.outcome_typed.rollout.Rollout.rollback(reason)`, which restores
+`memory_fabric_labs.outcome_typed.rollout.Rollout.rollback(reason)`, which restores
 the last qualified flags. Flags never touch the event log, so history stays
 consistent.
 
@@ -60,7 +60,7 @@ when the effect is confirmed absent.
 
 ## Feature flags and staged rollout
 
-Each feature moves `off -> shadow -> canary -> on` (`memory_fabric.outcome_typed.rollout`):
+Each feature moves `off -> shadow -> canary -> on` (`memory_fabric_labs.outcome_typed.rollout`):
 
 | Feature | Default | Needs to advance |
 |---|---|---|

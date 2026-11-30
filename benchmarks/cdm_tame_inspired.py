@@ -12,9 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.state import Observation, update
 
 TRAIN_SEEDS = tuple(range(20261201, 20261211))
 HELDOUT_SEEDS = tuple(range(20261211, 20261221))

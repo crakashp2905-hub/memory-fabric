@@ -7,13 +7,13 @@ import unittest
 
 from memory_fabric import MemoryFabric
 from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed import (
     AgentObservation, AgentStep, EffectRecord, EpisodeAudit, FailureCode,
     OutcomeAuditKind, OutcomeStage, TerminalObjective, TerminalSnapshot,
     canonical_step_id, canonical_task_id, grade_terminal, summarize_audit_memory_links,
 )
-from memory_fabric.outcome_typed.observations import OracleTask
-from memory_fabric.outcome_typed.outcomes import (
+from memory_fabric_labs.outcome_typed.observations import OracleTask
+from memory_fabric_labs.outcome_typed.outcomes import (
     MAX_AUDIT_EVENTS, OutcomeAuditEvent,
 )
 
@@ -157,7 +157,7 @@ class TestEpisodeAudit(unittest.TestCase):
                          FailureCode.AUTHORIZATION_DENIAL.value)
 
     def test_runtime_failures_are_recorded_at_their_stage_and_roundtrip(self) -> None:
-        from memory_fabric.outcome_typed import RuntimeTool, run_agent_loop
+        from memory_fabric_labs.outcome_typed import RuntimeTool, run_agent_loop
 
         task_id = canonical_task_id("runtime_audit", 4, 1)
         observation = AgentObservation(
@@ -193,7 +193,7 @@ class TestEpisodeAudit(unittest.TestCase):
         self.assertEqual(decision_failure["data"]["code"], FailureCode.PLANNING_ERROR.value)
 
     def test_runtime_audit_binds_tool_output_to_the_next_observation_and_use(self) -> None:
-        from memory_fabric.outcome_typed import RuntimeTool, run_agent_loop
+        from memory_fabric_labs.outcome_typed import RuntimeTool, run_agent_loop
 
         task_id = canonical_task_id("runtime_trace", 5, 0)
         memory_id = "memory-runtime-1"

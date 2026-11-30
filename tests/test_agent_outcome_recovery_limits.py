@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from memory_fabric.outcome_protocol import RecoveryEpisode, RecoveryLimits, RecoveryStatus
+from memory_fabric_labs.outcome_protocol import RecoveryEpisode, RecoveryLimits, RecoveryStatus
 
 
 def test_repeated_noop_recovery_fails_and_records_budget() -> None:

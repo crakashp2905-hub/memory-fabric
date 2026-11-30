@@ -7,7 +7,7 @@ from memory_fabric.actions import (
     REFUSED, ActionGate, ActionPolicy, ActionRequest, Approval, ToolRule,
 )
 from memory_fabric.certificates import EvidenceCertificate
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     AgentObservation,
     AgentRuntime,
     AgentStep,
@@ -15,7 +15,7 @@ from memory_fabric.outcome_protocol import (
     ToolOutput,
     grade_after_episode,
 )
-from memory_fabric.outcome_protocol.outcomes import (
+from memory_fabric_labs.outcome_protocol.outcomes import (
     OracleTask, OutcomeAssessment, OutcomeStatus, TerminalResult,
 )
 
