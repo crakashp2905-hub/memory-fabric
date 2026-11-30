@@ -71,6 +71,8 @@ class MechanisticReceipt:
             raise ValueError(f"unexpected schema_id {self.schema_id!r}")
         if self.kind not in RECEIPT_KINDS:
             raise ValueError(f"unknown receipt kind {self.kind!r}; known: {RECEIPT_KINDS}")
+        from .retraction import assert_no_weight_unlearning_claim
+        assert_no_weight_unlearning_claim(self.claim)
 
     def body(self) -> dict:
         """Everything a signature covers -- every binding field, explicitly, so a forged or

@@ -1754,11 +1754,16 @@
    "section": "6. Phase IV \u2014 integration with existing intelligence",
    "subsection": "6.4 Mechanistic Retraction Verification (P0)",
    "text": "Measure baseline behavioural influence of an active memory.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/retraction.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_retraction.py"
+   ],
    "verified_sha": null,
-   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+   "notes": "measure_baseline_influence() is exactly attribution.py's D_j for one memory, named for this use case rather than reimplemented; validated on a synthetic additive scoring function."
   },
   {
    "id": "NMO-134",
@@ -1787,11 +1792,16 @@
    "section": "6. Phase IV \u2014 integration with existing intelligence",
    "subsection": "6.4 Mechanistic Retraction Verification (P0)",
    "text": "Compare stale-context, clean-context, corrected-evidence and no-evidence conditions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/retraction.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_retraction.py"
+   ],
    "verified_sha": null,
-   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+   "notes": "compare_conditions() scores an arbitrary number of named conditions (the checklist names four: stale-context, clean-context, corrected-evidence, no-evidence) against any caller-supplied score function."
   },
   {
    "id": "NMO-137",
@@ -1820,11 +1830,16 @@
    "section": "6. Phase IV \u2014 integration with existing intelligence",
    "subsection": "6.4 Mechanistic Retraction Verification (P0)",
    "text": "Estimate residual influence with uncertainty and false alarm rates.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/retraction.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_retraction.py"
+   ],
    "verified_sha": null,
-   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+   "notes": "residual_influence() estimates residual effect (corrected vs no-evidence score), a bootstrap confidence interval from null-control conditions, and a false-alarm rate (fraction of null controls that would be flagged at the same magnitude); validated on synthetic scenarios with real residual influence, none, and a false-alarm-prone control set. Not yet validated against real session/KV-cache state (NMO-135, NOT_STARTED) since none exists."
   },
   {
    "id": "NMO-140",
@@ -1853,11 +1868,16 @@
    "section": "6. Phase IV \u2014 integration with existing intelligence",
    "subsection": "6.4 Mechanistic Retraction Verification (P0)",
    "text": "Prevent deletion of valid independent evidence; never claim weight unlearning from behavioural or activation tests alone.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/retraction.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_retraction.py"
+   ],
    "verified_sha": null,
-   "notes": "Requires a real NeuralRuntime backend (BLOCKED_RESOURCE, see NMO-023) plus integration with the existing causal-replay/CDM evaluator-executor architecture or live incident-response flow; neither the model access nor that integration layer (memory_fabric_neural.integration, per ADR 0005) exists yet."
+   "notes": "assert_no_weight_unlearning_claim() rejects any claim text asserting weight unlearning (a fixed denylist of terms); wired directly into MechanisticReceipt.__post_init__, so no receipt of any kind can be constructed with such a claim, not just ones explicitly checked by a caller."
   },
   {
    "id": "NMO-143",
