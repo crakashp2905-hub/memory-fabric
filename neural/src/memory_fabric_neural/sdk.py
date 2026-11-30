@@ -17,6 +17,7 @@ from .causality.interventions import InterventionResult, run_ablation, run_activ
 from .profiling.stats import NeuronStats, neuron_stats
 from .provenance.receipts import SCHEMA_ID, MechanisticReceipt
 from .runtime.base import NeuralRuntime
+from .runtime.black_box import BlackBoxCounterfactual, run_black_box_counterfactual
 from .runtime.capabilities import CapabilitySet
 
 
@@ -77,6 +78,14 @@ class NeuralSession:
               layer: int, token_pos: int) -> InterventionResult:
         return run_activation_patch(self.runtime, clean_tokens, corrupted_tokens,
                                      hook_point=hook_point, layer=layer, token_pos=token_pos)
+
+    def black_box_counterfactual(self, *, memory_id: str, tokens_with: list[int],
+                                  tokens_without: list[int]) -> BlackBoxCounterfactual:
+        """checklist 1/9.2 (NMO-008, NMO-207/208): L1 fallback for a caller with no hooked
+        activations to inspect, or one that deliberately wants to stay output-only. Works
+        against any runtime regardless of what capabilities() reports, including a backend
+        with zero supported hook points."""
+        return run_black_box_counterfactual(self.runtime, memory_id, tokens_with, tokens_without)
 
     def receipt(self, *, claim: str, confidence: float, kind: str = "capture",
                 score: float | None = None, effect: float | None = None,

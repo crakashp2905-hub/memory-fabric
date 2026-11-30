@@ -16,7 +16,8 @@ OFFLINE = ["getting_started", "quickstart", "wrong_memory_demo", "reference_agen
            "agent_on_the_fabric", "why_blocked", "memory_vs_json",
            "correction_spares_unrelated_action", "multi_agent_provenance_dispute",
            "correction_strategy_comparison", "outcome_recovery_demo", "outcome_recovery_demo_typed",
-           "agent_outcome_tenant_setup", "vega_cdm_demo", "vega_next_demo"]
+           "agent_outcome_tenant_setup", "vega_cdm_demo", "vega_next_demo",
+           "nmo_black_box_agent"]
 
 
 class Examples(unittest.TestCase):

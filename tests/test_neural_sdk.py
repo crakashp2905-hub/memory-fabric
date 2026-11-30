@@ -72,6 +72,17 @@ class Receipts(unittest.TestCase):
             self.assertEqual(receipt.kind, "attribution")
 
 
+class BlackBoxFallback(unittest.TestCase):
+    def test_black_box_counterfactual_delegates_and_stays_tier_l1(self) -> None:
+        rt = ReferenceRuntime(dim=4, layers=1)
+        with NeuralSession.open(rt, tenant="t") as session:
+            cf = session.black_box_counterfactual(
+                memory_id="m1", tokens_with=[1, 2, 3], tokens_without=[1]
+            )
+            self.assertEqual(cf.tier, "L1")
+            self.assertEqual(cf.memory_id, "m1")
+
+
 class RngHelper(unittest.TestCase):
     def test_new_rng_is_deterministic_for_the_same_seed(self) -> None:
         a, b = new_rng(0), new_rng(0)
