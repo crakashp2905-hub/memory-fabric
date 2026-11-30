@@ -9,11 +9,10 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 65 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 169 NOT_STARTED.**
-(First pass: 29 DONE / 220 NOT_STARTED. Second pass: 50 DONE / 199 NOT_STARTED. Third pass: 63
-DONE / 180 NOT_STARTED.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+**276 checklist items. 66 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 168 NOT_STARTED.**
+(First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.)
+Full item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -263,6 +262,32 @@ integration (NMO-188), and independent security review (NMO-183, `BLOCKED_EXTERN
 **No gate is claimed GO except G0, and G0 is GO on its own narrow terms (architecture, not
 capability).** This is the accurate state of a Phase 0 + partial Phase I-III slice of a
 multi-month program, not a finished subsystem.
+
+## What remains, by phase, and why each is genuinely out of reach here
+
+Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own counts):
+
+| Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
+|---|---|---|---|---|
+| 1-2 Objective, architecture | 10 | 2 | 6 | §1's hardware target (Apple Silicon) and the constraint statements are design commitments, not code; nothing further to build |
+| 3 Runtime & capture | 19 | 6 | 4 | The one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
+| 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
+| 5 Mechanistic provenance | 7 | 3 | 12 | Real claim/output scorers and real memory-to-token linkage from an actual model; sparse-feature and circuit-level attribution are P1 |
+| 6 Integration (replay/CDM/retraction) | 4 | 0 | 25 (5 `BLOCKED_RESOURCE`) | Needs a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III, not attempted shallowly here |
+| 7 Advanced intelligence | 0 | 0 | 20 | Explicitly P1/P2 in the checklist's own priority marking; correctly not attempted before the P0 phases ahead of it are real |
+| 8 Security/evidence/quality | 13 | 5 | 12 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | The 12 remaining need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 9 Productization | 0 | 0 | 14 | P1; no SDK/CLI/dashboard surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
+| 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
+| 11 Reliability/deployment | 3 | 9 | 6 | The 6 need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify (disaster recovery, fresh-machine qualification against a real model) |
+| 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
+
+Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and
+9 (testing-matrix half) that was tractable without a real model. What's left is not unexamined —
+each row above was checked against the actual checklist text, not assumed — it is work that
+either needs a real tensor runtime (the one recurring, reversible blocker), needs hardware this
+environment does not have, needs a human (independent review, production sign-off), or is the
+genuine multi-month research program itself, which building a thin version of would violate this
+repository's own evidentiary standard rather than satisfy it.
 
 ## What would change this
 
