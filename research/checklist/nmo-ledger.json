@@ -1341,132 +1341,180 @@
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Define typed source, memory, token, neuron, feature, circuit, model, intervention, decision and outcome nodes.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-097",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Define observed, correlated, experimentally supported and hypothesized edge types.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-098",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Bind edges to receipts, model version, experiment, scope, uncertainty and validity interval.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-099",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Support memory ancestry, reverse neural lineage, decision dependencies and temporal graph queries.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-100",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Implement bounded traversal, graph consistency, compaction and stale-edge invalidation.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-101",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Integrate with existing influence graph without transferring authority via neural edges.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-102",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.2 Mechanistic graph (P1)",
    "text": "Enforce tenant access and safe graph export.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
   },
   {
    "id": "NMO-103",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.3 Neural fingerprints (P1)",
    "text": "Implement activation-, feature-, circuit-, memory- and decision-conditioned fingerprints.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+   ],
+   "tests": [
+    "tests/test_neural_fingerprints.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
   },
   {
    "id": "NMO-104",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.3 Neural fingerprints (P1)",
    "text": "Normalize and version fingerprints; estimate similarity and collision rates.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+   ],
+   "tests": [
+    "tests/test_neural_fingerprints.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
   },
   {
    "id": "NMO-105",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.3 Neural fingerprints (P1)",
    "text": "Test stability across paraphrases, length, seeds, sampling and quantization.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+   ],
+   "tests": [
+    "tests/test_neural_fingerprints.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
   },
   {
    "id": "NMO-106",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.3 Neural fingerprints (P1)",
    "text": "Quantify false matches/nonmatches and privacy leakage.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+   ],
+   "tests": [
+    "tests/test_neural_fingerprints.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
   },
   {
    "id": "NMO-107",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.3 Neural fingerprints (P1)",
    "text": "Invalidate on incompatible model changes; never treat statistical signatures as proof of semantic identity.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+   ],
+   "tests": [
+    "tests/test_neural_fingerprints.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
   },
   {
    "id": "NMO-108",

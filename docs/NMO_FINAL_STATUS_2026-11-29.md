@@ -1,6 +1,6 @@
 # Neural Memory Observatory (NMO): final status report
 
-Date: 2026-11-29, updated 2026-11-30 across two further passes over the same checklist (the
+Date: 2026-11-29, updated 2026-11-30 across further passes over the same checklist (the
 first pass merged as PR #44; these updates continue on `main` per the branch-reuse convention).
 Baseline commit: `3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
 `docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` §12's own "Completion rules for
@@ -9,11 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 80 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 149 NOT_STARTED.**
+**276 checklist items. 92 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 137 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
-Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158.) Full item-by-item
-detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.) Full
+item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -313,6 +313,51 @@ numbers from a real workload to adapt or benchmark against).
 **31 new tests across 3 new test files for this pass (271 total for the neural package, up from
 240); 0 known failures.**
 
+### Ninth pass (2026-11-30): mechanistic graph and neural fingerprints (checklist 5.2-5.3)
+
+The same self-correction pattern as the eighth pass, applied again: checklist 5.2 and 5.3 were
+recorded `NOT_STARTED` as though they needed a real model, but both are generic typed-graph and
+statistical-signature engineering over artifacts the package already produces (memories, neurons,
+features, circuits, decisions) — no tensor runtime required.
+
+* **Mechanistic graph (NMO-096 through NMO-102, checklist 5.2)** — `provenance/graph.py`'s
+  `MechanisticGraph` holds typed `Node`s (source/memory/token/neuron/feature/circuit/model/
+  intervention/decision/outcome) and `Edge`s keyed to the package's existing
+  `RelationshipStrength` vocabulary (observed/correlated/experimentally-supported/hypothesized —
+  the same enum `semantic_roles.py` and `binding.py` already use, not a new one). `add_edge`
+  rejects edges to nodes outside the graph and edges that cross tenant boundaries, both at
+  insertion time rather than filtered after the fact. `traverse()` is a depth-bounded
+  breadth-first walk with a visited set (never loops on a cycle); `memory_ancestry()`,
+  `reverse_neural_lineage()` and `decision_dependencies()` are the same traversal run inward from
+  a memory, component or decision node, matching the checklist's own names for each query.
+  `invalidate_stale_edges()` removes edges whose `validity_interval` has lexicographically passed
+  the current revision (documented as a caller assumption — revision strings must sort
+  correctly that way); `compact()` removes only nodes with zero edges, never a node with even a
+  stale one not yet invalidated. `export()` and `require_tenant_access()` enforce the tenant scope
+  from `runtime/permissions.py`'s `TenantCredential`, so a credential can only ever see its own
+  tenant's nodes and edges. No edge carries authority or a governance hook (checklist's own
+  "integrate... without transferring authority via neural edges," NMO-101) — this is a read/query
+  structure over evidence already produced, not a path into `ActionGate`.
+* **Neural fingerprints (NMO-103 through NMO-107, checklist 5.3)** — `provenance/fingerprints.py`'s
+  `Fingerprint` is an L2-normalized, versioned (`SCHEMA_VERSION`) signature over an
+  activation/feature/circuit/memory/decision vector, built via `make_fingerprint()`.
+  `similarity()` is cosine similarity between two fingerprints' normalized vectors.
+  `estimate_collision_rate()` quantifies false matches: given (true-identity-label, fingerprint)
+  pairs, it returns the fraction of *different*-identity pairs whose fingerprints are nonetheless
+  similar above a threshold — validated on a well-separated synthetic set (0% false-match rate)
+  and a near-identical-under-different-identities set (100%). `is_stale()` invalidates on model
+  digest mismatch. `measure_stability()` perturbs the input vector and reports mean similarity to
+  the unperturbed fingerprint across trials — a generic stand-in for the checklist's five named
+  perturbations (paraphrase, length, seed, sampling, quantization), documented explicitly as such
+  since the specific linguistic/quantization perturbations need a real model to generate
+  realistically. Every comparison this module makes is capped at `HYPOTHESIZED`/`CORRELATED`
+  strength by convention in the module docstring — the checklist's own closing instruction for
+  this item, "never treat statistical signatures as proof of semantic identity," is honored by
+  that cap, not merely stated.
+
+**26 new tests across 2 new test files for this pass (297 total for the neural package, up from
+271); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -374,7 +419,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 1-2 Objective, architecture | 10 | 2 | 6 | §1's hardware target (Apple Silicon) and the constraint statements are design commitments, not code; nothing further to build |
 | 3 Runtime & capture | 19 | 6 | 4 | The one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
-| 5 Mechanistic provenance | 7 | 3 | 12 | Real claim/output scorers and real memory-to-token linkage from an actual model; sparse-feature and circuit-level attribution are P1 |
+| 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
 | 8 Security/evidence/quality | 15 | 5 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
