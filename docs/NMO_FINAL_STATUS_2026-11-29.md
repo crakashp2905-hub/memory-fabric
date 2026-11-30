@@ -1,18 +1,18 @@
 # Neural Memory Observatory (NMO): final status report
 
-Date: 2026-11-29, updated 2026-11-30 after a second pass over the same checklist (merged PR #44;
-this update continues on `main` per the branch-reuse convention). Baseline commit:
-`3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
+Date: 2026-11-29, updated 2026-11-30 across two further passes over the same checklist (the
+first pass merged as PR #44; these updates continue on `main` per the branch-reuse convention).
+Baseline commit: `3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
 `docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` §12's own "Completion rules for
 implementation agents": completed, deferred, failed and externally blocked work are distinguished
 below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 50 DONE, 17 IN_PROGRESS (real, partial, honestly scoped), 6
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 199 NOT_STARTED.**
-(2026-11-29's first pass: 29 DONE / 220 NOT_STARTED.) Full item-by-item detail, evidence paths and
-test names: `research/checklist/nmo-ledger.json`.
+**276 checklist items. 63 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 180 NOT_STARTED.**
+(2026-11-29's first pass: 29 DONE / 220 NOT_STARTED; the second pass: 50 DONE / 199 NOT_STARTED.)
+Full item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -146,6 +146,44 @@ same reasoning as the first pass):
 **41 new unit tests across 11 new test files for this pass (159 total for the neural package,
 up from 118); 0 known failures.**
 
+### Third pass (2026-11-30): Phase VI security and evidence-receipt items (checklist 8.2-8.4)
+
+* **Threat model (NMO-171)** — `docs/NMO_THREAT_MODEL.md`, 15 threats each with a control, a
+  test, and a stated residual risk — including the ones with **no** control yet (sidecar
+  storage, worker sandboxing), named honestly rather than assumed covered.
+* **Sensitivity classification (NMO-172)** — `provenance/sensitivity.py` assigns one of four
+  ordered levels to every artifact kind this package produces; raw activations and traces are
+  `RESTRICTED`, the highest level.
+* **Tenant-bound permissions and audit (NMO-173, 182)** — `runtime/permissions.py`'s four
+  independent capabilities (capture/read/intervene/export) plus a cross-tenant check that holds
+  even when every capability is granted; `runtime/audit.py`'s append-only `AccessAuditLog`.
+* **Tensor shape validation (NMO-177)** — `checkpoint_security.validate_tensor_shape()` rejects
+  a declared element count above a cap before any allocation.
+* **Receipt signing against forgery, tampering and cross-tenant substitution (NMO-179, 184-187,
+  189)** — `provenance/receipts.py` v2 (schema bumped per AGENTS.md rule 10, with
+  `migrate_v1_to_v2`): nine checklist receipt kinds, the full binding-field list (tenant, model
+  hash, event revision, target memory, component, experiment, score, effect, controls,
+  uncertainty, coverage), HMAC-SHA256 signing reusing this repository's own
+  `src/memory_fabric/receipts.py` primitive (not a new one), and expiry/revocation/`supersedes`
+  dependency tracking. `authority=none` reconfirmed under the new schema.
+* **Label-injection screening (NMO-180)** — `profiling/semantic_roles.py`'s
+  `screen_model_generated_label()` rejects governance-authority vocabulary in any label a model
+  (not a human) proposed.
+* **Software-quality structural checks (NMO-191)** — a new test walks the full import graph for
+  cycles and scans every module for module-level mutable state; it found and fixed two real
+  instances (plain `dict`s in `sensitivity.py` and `checkpoint_security.py`, now
+  `types.MappingProxyType`).
+
+**42 new tests across 4 new test files, plus 2 existing test files extended, for this pass (200
+total for the neural package, up from 159); 0 known failures.**
+
+Left honestly `NOT_STARTED`/`BLOCKED` in this pass: encryption at rest/in transit and
+cross-artifact deletion (NMO-174/175 — no persistent storage layer exists yet to encrypt or
+delete from), worker sandboxing (NMO-178 — this package runs in-process, with no live-tool
+surface to reach, which is an absence of opportunity rather than a designed sandbox), activation
+recoverability measurement (NMO-181, `BLOCKED_RESOURCE` — needs a real model), audit-export
+integration (NMO-188), and independent security review (NMO-183, `BLOCKED_EXTERNAL`).
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -190,7 +228,7 @@ up from 118); 0 known failures.**
 | G2 Attribution | **HOLD** | Synthetic recovery, matched controls (random site/baseline), and uncertainty/abstention are implemented and tested. Real-model validation is not met (same blocker). |
 | G3 Integration | **HOLD** | Not started: no replay/CDM/retraction receipts exist yet. |
 | G4 Research | **HOLD** | No preregistered held-out NMO study has run. Vega's own research status is independently GO-adjacent (SHADOW, QUALIFIED) but that is pre-existing work, not an NMO deliverable. |
-| G5 Security | **HOLD** | No adversarial evidence, isolation testing, or worker containment built for this subsystem yet. |
+| G5 Security | **HOLD** | A threat model, permission/audit model, receipt signing and checkpoint/tensor-shape validation are built and tested; worker containment, adversarial fuzzing and independent review are not — HOLD holds on those, not on an absence of any security work. |
 | G6 Performance | **HOLD** | No measured hardware/workload envelope exists; nothing has run on real weights to measure. |
 | G7 Product | **HOLD** | No SDK/CLI/dashboard surface for NMO exists; nothing to install, upgrade or roll back. |
 | G8 Release | **HOLD** | Correctly: a HOLD gate cannot pass while G1-G7 are open. This is itself evidence the gate structure is being honored rather than bypassed. |

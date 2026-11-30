@@ -13,12 +13,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 
 #: Safe: pure tensor containers, no embedded code path.
 ALLOWED_EXTENSIONS = (".safetensors", ".gguf")
 
-#: Rejected outright: pickle-based or otherwise able to execute code on load.
-REJECTED_EXTENSIONS = {
+#: Rejected outright: pickle-based or otherwise able to execute code on load. A read-only
+#: lookup table (checklist 8.4: 'no ... implicit global model state').
+REJECTED_EXTENSIONS = MappingProxyType({
     ".bin": "pickle-based (torch.load); can execute arbitrary code via __reduce__",
     ".pt": "pickle-based (torch.load); can execute arbitrary code via __reduce__",
     ".pth": "pickle-based (torch.load); can execute arbitrary code via __reduce__",
@@ -26,7 +28,7 @@ REJECTED_EXTENSIONS = {
     ".pkl": "raw pickle; can execute arbitrary code via __reduce__",
     ".h5": "HDF5 with Lambda-layer deserialization has a known arbitrary-code-execution path",
     ".py": "executable remote code, not a checkpoint",
-}
+})
 
 #: Magic bytes for formats this module can positively identify, independent of the extension
 #: (checklist: don't trust a renamed file). None means "accept by extension alone" (safetensors
@@ -91,6 +93,26 @@ def require_safe_checkpoint(path: Path) -> None:
     verdict = inspect_checkpoint(path)
     if not verdict.allowed:
         raise UnsafeCheckpointError(verdict)
+
+
+#: checklist 8.2: 'validate tensor sizes/shapes ... before allocation.' A sane upper bound on
+#: element count for one declared tensor shape, checked before any buffer is allocated for it --
+#: a malicious or corrupted header claiming an enormous shape must be rejected, not allocated.
+MAX_TENSOR_ELEMENTS = 10_000_000_000  # ~40GB at fp32; a deliberately generous but finite cap
+
+
+def validate_tensor_shape(shape: tuple[int, ...], *,
+                           max_elements: int = MAX_TENSOR_ELEMENTS) -> None:
+    if any(d < 0 for d in shape):
+        raise ValueError(f"tensor shape {shape} has a negative dimension")
+    if not shape:
+        return
+    count = 1
+    for d in shape:
+        count *= d
+        if count > max_elements:
+            raise ValueError(f"declared tensor shape {shape} has {count} elements, "
+                              f"exceeding the {max_elements} cap -- refusing to allocate")
 
 
 class UnsafeCheckpointError(ValueError):

@@ -120,6 +120,7 @@ Every document in the repository, by what you are trying to do.
 | [RELEASE_READINESS.md](RELEASE_READINESS.md) | Hard blockers and the definition of done, checked |
 | [VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md](VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md) | NMO item 6.3: why Vega's premise in the checklist was stale, and why no new mechanistic experiment ran |
 | [NMO_FINAL_STATUS_2026-11-29.md](NMO_FINAL_STATUS_2026-11-29.md) | Neural Memory Observatory: final status, per-gate GO/HOLD, against the 276-item checklist |
+| [NMO_THREAT_MODEL.md](NMO_THREAT_MODEL.md) | Neural Memory Observatory: threats, controls, tests and residual risk |
 
 ## Releases
 

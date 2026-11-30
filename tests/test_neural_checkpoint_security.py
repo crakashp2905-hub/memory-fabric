@@ -12,6 +12,7 @@ from memory_fabric_neural.runtime.checkpoint_security import (
     UnsafeCheckpointError,
     inspect_checkpoint,
     require_safe_checkpoint,
+    validate_tensor_shape,
 )
 
 
@@ -104,6 +105,29 @@ class UnknownAndMissingFiles(unittest.TestCase):
         verdict = inspect_checkpoint(Path("/nonexistent/model.safetensors"))
         self.assertFalse(verdict.allowed)
         self.assertIn("does not exist", verdict.reason)
+
+
+class TensorShapeValidation(unittest.TestCase):
+    """checklist 8.2: 'validate tensor sizes/shapes ... before allocation.'"""
+
+    def test_a_reasonable_shape_is_accepted(self) -> None:
+        validate_tensor_shape((1024, 1024))  # no exception
+
+    def test_a_shape_exceeding_the_element_cap_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            validate_tensor_shape((1_000_000, 1_000_000, 1_000_000))
+
+    def test_a_negative_dimension_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            validate_tensor_shape((-1, 10))
+
+    def test_an_empty_shape_is_accepted_as_a_scalar(self) -> None:
+        validate_tensor_shape(())
+
+    def test_a_custom_lower_cap_is_honored(self) -> None:
+        with self.assertRaises(ValueError):
+            validate_tensor_shape((100, 100), max_elements=1000)
+        validate_tensor_shape((10, 10), max_elements=1000)
 
 
 if __name__ == "__main__":
