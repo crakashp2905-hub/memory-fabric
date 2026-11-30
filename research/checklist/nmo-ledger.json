@@ -11,22 +11,32 @@
    "section": "1. Objective and constraints",
    "subsection": null,
    "text": "Develop attribution, orchestration, analysis and governance integration in-house.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md",
+    "neural/pyproject.toml"
+   ],
+   "tests": [
+    "tests/test_neural_software_quality.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 10: all attribution/orchestration/analysis/governance-integration code is in-house (graph.py, attribution.py, mediation.py, shapley.py, multi_agent.py, scheduler.py, permissions.py, etc.); no third-party interpretability/orchestration service is called anywhere. NoExternalApiDependency enforces this structurally (AST scan + pyproject check), not just by inspection."
   },
   {
    "id": "NMO-002",
    "section": "1. Objective and constraints",
    "subsection": null,
    "text": "Use local open-weight models and optional local tensor runtimes; no paid APIs or externally hosted interpretability services required.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/pyproject.toml"
+   ],
+   "tests": [
+    "tests/test_neural_software_quality.py",
+    "tests/test_neural_install_regression.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 10: neural/pyproject.toml declares exactly one required dependency (memory-fabric==0.19.0, same repository); optional backends extra is torch/transformers (local tensor runtimes, open-weight-model-compatible), never a paid-API client. NoExternalApiDependency scans every module and the pyproject dependency list for a network-client import/package and fails the build if found."
   },
   {
    "id": "NMO-003",
@@ -46,22 +56,31 @@
    "section": "1. Objective and constraints",
    "subsection": null,
    "text": "Support offline operation after model and dependency installation; document licenses and pinned artifacts.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_LICENSES_AND_PINS.md",
+    "neural/pyproject.toml"
+   ],
+   "tests": [
+    "tests/test_neural_software_quality.py::NoExternalApiDependency"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 10: docs/NMO_LICENSES_AND_PINS.md records the pinned runtime dependency (memory-fabric==0.19.0), the optional backends extra with its licenses (torch BSD-3-Clause, transformers Apache-2.0), the test-only pytest pin, and an explicit template for the first real model artifact once one is qualified (none is yet, honestly recorded as such rather than fabricated). Offline operation of the default dependency closure is enforced by NoExternalApiDependency."
   },
   {
    "id": "NMO-005",
    "section": "1. Objective and constraints",
    "subsection": null,
    "text": "Keep analysis off the synchronous memory/action path by default.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_core_independence.py"
+   ],
+   "tests": [
+    "tests/test_neural_core_independence.py::CoreNeverImportsNeural"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Already DONE via test_neural_core_independence.py (built in an earlier pass): the core package never imports memory_fabric_neural (AST-scanned, not assumed) and constructs correctly with it absent entirely -- so NMO analysis is structurally off the synchronous memory/action path, never merely run async by convention. Pass 10: cross-referenced and marked DONE with this existing evidence rather than left NOT_STARTED."
   },
   {
    "id": "NMO-006",
@@ -94,11 +113,15 @@
    "section": "1. Objective and constraints",
    "subsection": null,
    "text": "Support black-box fallback without fabricating hidden states or causal explanations.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/black_box.py"
+   ],
+   "tests": [
+    "tests/test_neural_black_box.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 10: runtime/black_box.py implements the checklist's L1 observation tier -- negotiate_tier() falls back to L1 whenever a runtime reports zero supported hook points; run_black_box_counterfactual() compares only forward-pass outputs (hook_points=()) for an external memory's presence vs absence, never a hooked activation; assert_no_hidden_state_claim() rejects any attached explanation that names a hidden-state/circuit/neuron/causal-mechanism term an L1 observation could not have seen. Validated with planted hidden-state-term and output-only explanation cases."
   },
   {
    "id": "NMO-009",

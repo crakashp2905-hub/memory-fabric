@@ -83,5 +83,38 @@ class NoImplicitGlobalModelState(unittest.TestCase):
         self.assertEqual(offenders, [], f"module-level mutable state found: {offenders}")
 
 
+class NoExternalApiDependency(unittest.TestCase):
+    """checklist 1 (NMO-001/NMO-002): 'develop ... in-house' and 'use local open-weight models
+    and optional local tensor runtimes; no paid APIs or externally hosted interpretability
+    services required.' A network-client import or dependency anywhere in this package would be
+    exactly such a hidden requirement; this test makes the constraint checked, not assumed."""
+
+    FORBIDDEN_TOP_LEVEL_IMPORTS = (
+        "requests", "httpx", "urllib3", "aiohttp", "openai", "anthropic", "boto3",
+    )
+
+    def test_no_module_imports_a_network_client_library(self) -> None:
+        offenders = []
+        for path in sorted(SRC.rglob("*.py")):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    names = [a.name.split(".")[0] for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    names = [node.module.split(".")[0]]
+                else:
+                    continue
+                for name in names:
+                    if name in self.FORBIDDEN_TOP_LEVEL_IMPORTS:
+                        offenders.append(f"{path.relative_to(ROOT)}:{node.lineno} imports {name!r}")
+        self.assertEqual(offenders, [], f"network-client imports found: {offenders}")
+
+    def test_pyproject_declares_no_network_client_dependency(self) -> None:
+        pyproject = (ROOT / "neural" / "pyproject.toml").read_text(encoding="utf-8")
+        for name in self.FORBIDDEN_TOP_LEVEL_IMPORTS:
+            self.assertNotIn(name, pyproject,
+                              f"{name!r} appears in neural/pyproject.toml's dependencies")
+
+
 if __name__ == "__main__":
     unittest.main()
