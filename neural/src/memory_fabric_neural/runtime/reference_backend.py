@@ -82,14 +82,18 @@ class ReferenceRuntime(NeuralRuntime):
             if len(iv.replacement) != len(original):
                 raise ValueError(f"intervention replacement has {len(iv.replacement)} values, "
                                   f"expected {len(original)}")
-            return list(iv.replacement)
-        if iv.kind == "zero":
-            return [0.0] * len(original)
-        if iv.kind == "random":
+            full = list(iv.replacement)
+        elif iv.kind == "zero":
+            full = [0.0] * len(original)
+        elif iv.kind == "random":
             rng = random.Random(f"ablation:{iv.hook_point}:{iv.layer}:{iv.token_pos}")
-            return [rng.uniform(-1.0, 1.0) for _ in original]
-        raise ValueError(f"intervention kind {iv.kind!r} needs an explicit `replacement` "
-                          f"(derived from real activation statistics, not guessed here)")
+            full = [rng.uniform(-1.0, 1.0) for _ in original]
+        else:
+            raise ValueError(f"intervention kind {iv.kind!r} needs an explicit `replacement` "
+                              f"(derived from real activation statistics, not guessed here)")
+        if iv.strength == 1.0:
+            return full
+        return [(1.0 - iv.strength) * o + iv.strength * r for o, r in zip(original, full)]
 
     def _do_forward(self, tokens: list[int], hook_points: tuple[str, ...],
                      interventions: tuple[Intervention, ...] = ()) -> ForwardResult:

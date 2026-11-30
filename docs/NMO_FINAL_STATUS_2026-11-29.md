@@ -1,15 +1,18 @@
 # Neural Memory Observatory (NMO): final status report
 
-Date: 2026-11-29. Baseline commit: `3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
+Date: 2026-11-29, updated 2026-11-30 after a second pass over the same checklist (merged PR #44;
+this update continues on `main` per the branch-reuse convention). Baseline commit:
+`3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
 `docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` §12's own "Completion rules for
 implementation agents": completed, deferred, failed and externally blocked work are distinguished
 below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 29 DONE, 17 IN_PROGRESS (real, partial, honestly scoped), 6
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 220 NOT_STARTED.**
-Full item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+**276 checklist items. 50 DONE, 17 IN_PROGRESS (real, partial, honestly scoped), 6
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 199 NOT_STARTED.**
+(2026-11-29's first pass: 29 DONE / 220 NOT_STARTED.) Full item-by-item detail, evidence paths and
+test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -70,8 +73,78 @@ named, with the specific reason it was not attempted.
   package; the full local suite (4,098 collected tests after this work, up from 4,052) passes, with
   `tools/count_tests.py --write` / `tools/status_at_head.py --write` kept current.
 
-**Total: 118 new unit tests across 6 new test files, 0 known failures, 0 skips attributable to
-this work.**
+**Total after the first pass: 118 new unit tests across 6 new test files, 0 known failures.**
+
+### Second pass (2026-11-30): the remaining P0 items that do not need a real tensor runtime
+
+The first pass left every P0 item that could be built against the reference backend without one
+honestly `NOT_STARTED` rather than guessed at. This pass went back through that list and built
+the ones that are genuinely tractable without `torch`/`transformers` (still not installed here,
+same reasoning as the first pass):
+
+* **Checkpoint security (NMO-025)** — `runtime/checkpoint_security.py` allow-lists
+  `.safetensors`/`.gguf` by extension *and* magic bytes, rejecting pickle-based formats
+  (`.bin`/`.pt`/`.pth`/`.ckpt`/`.pkl`, each able to execute arbitrary code via `__reduce__` on
+  load) and remote `.py` code, before any loader touches tensor content. A pickle payload
+  renamed to `.safetensors` is still caught — extension alone is never the whole check.
+* **Concurrent session isolation (NMO-027)** — `runtime/sessions.py`'s `SessionManager` gives
+  each agent an exclusive session with its own cache; a different agent cannot read or close it
+  (`ForeignSessionAccessError`), checked under real thread contention (50 concurrent opens, no
+  collisions).
+* **Bounded capture (NMO-034)** — `capture/bounded.py`: bounded buffers, sampling, top-k
+  retention by magnitude, a truncated-precision policy, applied to an already-captured trace
+  without mutating it.
+* **Divergence detection (NMO-038)** — `ActivationRecorder.record(check_divergence=True)` now
+  raises `DivergenceError` if attaching hooks changed the model's own output, before the trace
+  reaches any caller.
+* **Execution schema v2 (NMO-041 through 047)** — `capture/schema.py` bumped to
+  `execution-trace.v2` (AGENTS.md rule 10: versioned, with `migrate_v1_to_v2` and a
+  compatibility test): binds `agent_id`/`event_revision`/`context_receipt_id`/
+  `memory_input_ids`; `TokenProvenance` tags every token span's source and an `uncertain` flag
+  that requires a stated reason; `CaptureCoverage` records exactly which hook points went
+  missing (validated as a failure, never silently read as zero — NMO-047); `RelationshipStrength`
+  (observed/correlated/experimentally\_supported/hypothesized) is now the shared vocabulary for
+  every claim this package makes; `RetentionMetadata` for erasure/retention semantics.
+* **Dose-response and joint interventions (NMO-072)** — `Intervention.strength` blends original
+  and replacement activations; `dose_response()` sweeps strength and returns a monotonic effect
+  curve; `run_joint_ablation()` applies several interventions in one forward pass and reports an
+  interaction term.
+* **Off-manifold / collateral-degradation detection (NMO-075)** — `causality/manifold.py`'s
+  `z_scores()` flags a replacement that is itself implausible against the profiled activation
+  distribution.
+* **Conditional activation, selectivity, correlation, mutual information (NMO-049)** —
+  `profiling/conditional.py`, validated on a planted condition-selective neuron (selectivity
+  score > 0.8) versus a non-selective one (~0).
+* **Clustering and similarity search (NMO-051)** — `profiling/similarity.py`: cosine similarity,
+  nearest-neighbor search, deterministic correlation-threshold clustering with transitive
+  merging, cross-layer z-score normalization — all pure stdlib.
+* **Semantic role labels as hypotheses (NMO-054)** — `profiling/semantic_roles.py`'s
+  `SemanticRoleLabel` cannot be constructed above `HYPOTHESIZED` strength without naming
+  concrete `validation_evidence`; a structural rule, not a reviewer's judgment call.
+* **Memory-to-component and component-to-claim binding (NMO-086/087)** —
+  `provenance/binding.py` reads a trace's own `TokenProvenance` to bind memory IDs to the
+  activations whose token spans overlap them (`OBSERVED` strength, since the overlap is directly
+  in the trace — never a stronger causal claim), and binds activations to a claim/output span
+  with a caller-supplied decision score.
+* **Memory-to-feature interaction, mediation, and contribution classification (NMO-089/090)** —
+  `provenance/mediation.py` implements `I_ji` (the checklist's own notation) by reusing
+  `attribution.memory_removal_effects` against a component-effect function instead of a score
+  function — the same math, no new code; `mediation_ratio()`; and
+  `PairwiseInteraction.classify()` into negative/redundant/conflicting/synergistic, validated on
+  planted redundant (either memory alone suffices), synergistic (an AND-gate: both are jointly
+  required), and purely-additive scoring functions. (The sign convention is the *inverse* of the
+  naive one once the underlying quantities are *removal-from-full-set* effects rather than
+  standalone values — documented in the code, verified by the planted-scenario tests, not just
+  asserted.)
+* **Budgeted approximate Shapley, gated on justification (NMO-091)** —
+  `provenance/shapley.py`'s Monte Carlo estimator is checked against the exact textbook result
+  for an additive value function; `compute_shapley_if_justified()` refuses to run it at all
+  unless a cheap pairwise-interaction probe shows there is interaction worth the budget — a
+  purely additive scoring function is correctly refused, an AND-gate function is correctly
+  justified.
+
+**41 new unit tests across 11 new test files for this pass (159 total for the neural package,
+up from 118); 0 known failures.**
 
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
@@ -95,10 +168,13 @@ this work.**
   the checklist's own §12 instruction and §1's "do not claim independent review from
   implementing-agent self-review." Recorded `BLOCKED_EXTERNAL` (2 items) — these need a human
   reviewer and a separate team, not more agent time.
-* **Phase III items needing a real scorer or real memory-to-token linkage** (NMO-086, 087, 089,
-  090): the attribution *math* (`D_j`, ranking, abstention, baseline comparison) is built and
-  tested; wiring it to a real claim/output scorer and a real memory-to-token-span linkage needs
-  the same real backend as everything above.
+* **Phase III items still needing a real model** (NMO-049's task-sensitive/context-sensitive/
+  polysemantic-neuron detection beyond the planted-synthetic case, sparse autoencoders (P1,
+  NMO-055 onward), attention/circuit discovery (P1, needs a backend with attention — the
+  reference backend structurally has none)): the generic math (binding, `I_ji`, mediation,
+  classification, Shapley) is now built and tested on synthetic ground truth (NMO-086, 087, 089,
+  090, 091 all `DONE`); wiring it to a real claim/output scorer and real memory-to-token-span
+  linkage from an actual model still needs the real backend everything above is blocked on.
 * **Phase IV integration items (6.1 replay, 6.2 counterfactual decision memory, 6.4 retraction
   verification)**: all `NOT_STARTED`. Each requires the same real-model access plus deep
   integration with the existing causal-replay viewer, evaluator-executor CDM architecture, or

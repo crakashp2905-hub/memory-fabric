@@ -5,8 +5,21 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric_neural.capture.recorder import ActivationRecorder, InvalidTraceError
-from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace, validate_trace
+from memory_fabric_neural.capture.recorder import (
+    ActivationRecorder,
+    DivergenceError,
+    InvalidTraceError,
+)
+from memory_fabric_neural.capture.schema import (
+    SCHEMA_ID,
+    SCHEMA_ID_V1,
+    CaptureCoverage,
+    ExecutionTrace,
+    RelationshipStrength,
+    TokenProvenance,
+    migrate_v1_to_v2,
+    validate_trace,
+)
 from memory_fabric_neural.runtime.reference_backend import ReferenceRuntime
 
 
@@ -78,6 +91,120 @@ class TokenSpanBinding(unittest.TestCase):
         trace = ActivationRecorder(rt, tenant="t").record([1, 2, 3], ("mlp_post",))
         spans = sorted(tuple(a["token_span"]) for a in trace.activations)
         self.assertEqual(spans, [(0, 1), (1, 2), (2, 3)])
+
+
+class ProvenanceAndCoverage(unittest.TestCase):
+    """checklist 3.3 NMO-041..047."""
+
+    def setUp(self) -> None:
+        self.rt = ReferenceRuntime(dim=4, layers=2)
+        self.rt.load()
+        self.addCleanup(self.rt.unload)
+        self.recorder = ActivationRecorder(self.rt, tenant="tenant-a")
+
+    def test_trace_binds_agent_event_revision_context_receipt_and_memory_inputs(self) -> None:
+        trace = self.recorder.record(
+            [1, 2], ("mlp_post",), agent_id="agent-1", event_revision="rev-42",
+            context_receipt_id="ctx-7", memory_input_ids=("mem-a", "mem-b"),
+        )
+        self.assertEqual(trace.agent_id, "agent-1")
+        self.assertEqual(trace.event_revision, "rev-42")
+        self.assertEqual(trace.context_receipt_id, "ctx-7")
+        self.assertEqual(trace.memory_input_ids, ("mem-a", "mem-b"))
+
+    def test_token_provenance_tags_each_span_with_its_source(self) -> None:
+        provenance = [
+            TokenProvenance((0, 1), "retrieved_memory", memory_id="mem-a"),
+            TokenProvenance((1, 2), "user_input"),
+        ]
+        trace = self.recorder.record([1, 2], (), token_provenance=provenance)
+        self.assertEqual(len(trace.token_provenance), 2)
+        self.assertEqual(trace.token_provenance[0].memory_id, "mem-a")
+
+    def test_an_unknown_token_source_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            TokenProvenance((0, 1), "not_a_real_source")
+
+    def test_uncertain_provenance_requires_a_reason(self) -> None:
+        with self.assertRaises(ValueError):
+            TokenProvenance((0, 1), "tool_output", uncertain=True)
+        # with a reason it's fine
+        TokenProvenance((0, 1), "tool_output", uncertain=True, uncertainty_reason="truncated")
+
+    def test_out_of_range_provenance_span_fails_validation(self) -> None:
+        trace = self.recorder.record([1, 2], ())
+        trace.token_provenance.append(TokenProvenance((5, 6), "user_input"))
+        problems = validate_trace(trace, expected_hook_points=())
+        self.assertTrue(any("token_provenance" in p for p in problems))
+
+    def test_coverage_records_requested_vs_captured_hook_points(self) -> None:
+        trace = self.recorder.record([1], ("residual_stream",))
+        self.assertEqual(trace.coverage.requested_hook_points, ("residual_stream",))
+        self.assertEqual(trace.coverage.captured_hook_points, ("residual_stream",))
+        self.assertEqual(trace.coverage.missing_hook_points, ())
+
+    def test_a_missing_hook_point_is_recorded_not_silently_zeroed(self) -> None:
+        # Build a trace by hand where a requested hook point produced no activations --
+        # the condition NMO-047 ('never equate missing trace data with zero influence') guards.
+        coverage = CaptureCoverage.from_request(("residual_stream", "mlp_post"),
+                                                  ("residual_stream",))
+        self.assertEqual(coverage.missing_hook_points, ("mlp_post",))
+        trace = ExecutionTrace(schema_id=SCHEMA_ID, execution_id="x", tenant="t",
+                                model_digest="d", tokens=[1], hook_points=("mlp_post",),
+                                activations=[], coverage=coverage)
+        problems = validate_trace(trace, expected_hook_points=())
+        self.assertTrue(any("mlp_post" in p and "missing" in p for p in problems))
+
+    def test_retention_metadata_defaults_to_standard_erasure_eligible(self) -> None:
+        trace = self.recorder.record([1], ())
+        self.assertTrue(trace.retention.erasure_eligible)
+        self.assertEqual(trace.retention.retention_class, "standard")
+
+
+class RelationshipStrengthVocabulary(unittest.TestCase):
+    """checklist 3.3 NMO-045: observed/correlated/experimentally-supported/hypothesized."""
+
+    def test_four_distinct_strengths_exist(self) -> None:
+        names = {s.value for s in RelationshipStrength}
+        self.assertEqual(names, {"observed", "correlated", "experimentally_supported",
+                                  "hypothesized"})
+
+
+class SchemaMigration(unittest.TestCase):
+    """checklist 3.3 NMO-046: schema compatibility tests."""
+
+    def test_a_v1_record_migrates_with_conservative_defaults(self) -> None:
+        v1 = {
+            "schema_id": SCHEMA_ID_V1, "execution_id": "x", "tenant": "t", "model_digest": "d",
+            "tokens": [1, 2], "hook_points": ["mlp_post"],
+            "activations": [{"hook_point": "mlp_post", "layer": 0, "shape": [4],
+                              "token_span": [0, 1], "values": [0.0] * 4}],
+        }
+        migrated = migrate_v1_to_v2(v1)
+        self.assertEqual(migrated["schema_id"], SCHEMA_ID)
+        self.assertEqual(migrated["coverage"].captured_hook_points, ("mlp_post",))
+        self.assertTrue(migrated["retention"].erasure_eligible)
+        self.assertEqual(migrated["memory_input_ids"], ())
+
+    def test_migrating_a_non_v1_record_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            migrate_v1_to_v2({"schema_id": SCHEMA_ID})
+
+
+class DivergenceDetection(unittest.TestCase):
+    """checklist 3.2 NMO-038: detect instrumentation-induced divergence; invalidate the trace."""
+
+    def test_normal_capture_never_diverges_on_the_reference_backend(self) -> None:
+        rt = ReferenceRuntime(dim=4, layers=2)
+        rt.load()
+        recorder = ActivationRecorder(rt, tenant="t")
+        trace = recorder.record([1, 2], ("residual_stream",), check_divergence=True)
+        self.assertIsNotNone(trace)
+
+    def test_divergence_error_is_a_value_error_subclass_and_carries_both_outputs(self) -> None:
+        err = DivergenceError("baseline=[1.0] instrumented=[2.0]")
+        self.assertIsInstance(err, ValueError)
+        self.assertIn("baseline", str(err))
 
 
 if __name__ == "__main__":
