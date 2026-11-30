@@ -122,6 +122,7 @@ Every document in the repository, by what you are trying to do.
 | [NMO_FINAL_STATUS_2026-11-29.md](NMO_FINAL_STATUS_2026-11-29.md) | Neural Memory Observatory: final status, per-gate GO/HOLD, against the 276-item checklist |
 | [NMO_THREAT_MODEL.md](NMO_THREAT_MODEL.md) | Neural Memory Observatory: threats, controls, tests and residual risk |
 | [NMO_COMPLEXITY_AND_OPERATIONS.md](NMO_COMPLEXITY_AND_OPERATIONS.md) | Neural Memory Observatory: time/space complexity, installation, limitations, incident runbook |
+| [NMO_LICENSES_AND_PINS.md](NMO_LICENSES_AND_PINS.md) | Neural Memory Observatory: dependency licenses, pinned versions, offline-operation record |
 
 ## Releases
 

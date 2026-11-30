@@ -9,11 +9,12 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 92 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 137 NOT_STARTED.**
+**276 checklist items. 97 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 132 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
-Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.) Full
-item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
+Tenth: 97 / 132.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -358,6 +359,47 @@ features, circuits, decisions) — no tensor runtime required.
 **26 new tests across 2 new test files for this pass (297 total for the neural package, up from
 271); 0 known failures.**
 
+### Tenth pass (2026-11-30): the remaining §1/§3 constraint items that are checkable facts, not research
+
+A last sweep of the five remaining `NOT_STARTED` items in checklist §1 found that four are
+architectural constraints already true of the package as built, verifiable with a test rather
+than a real model — the same "checked, not assumed" pattern already used for the dependency
+boundary (`DependencyClosure`) and global state (`NoImplicitGlobalModelState`) — plus one
+(black-box fallback) that is a small, genuinely buildable piece of infrastructure.
+
+* **In-house development and no paid APIs (NMO-001/NMO-002, checklist 1)** —
+  `test_neural_software_quality.py::NoExternalApiDependency` AST-scans every module under
+  `memory_fabric_neural` for a network-client import (`requests`, `httpx`, `openai`,
+  `anthropic`, `boto3`, etc.) and checks `neural/pyproject.toml`'s dependency list for the same,
+  failing the build if either is found. `neural/pyproject.toml` declares exactly one required
+  dependency (`memory-fabric==0.19.0`, this same repository); the optional `backends` extra is
+  `torch`/`transformers` — local tensor runtimes compatible with open-weight models, never a
+  paid-API client.
+* **Analysis off the synchronous memory/action path (NMO-005, checklist 1)** — already proven,
+  not newly built: `test_neural_core_independence.py::CoreNeverImportsNeural` (an earlier pass)
+  AST-scans the core package and shows it never imports `memory_fabric_neural`, and constructs
+  correctly with it absent entirely. That is a stronger guarantee than "runs asynchronously by
+  convention" — the core is structurally incapable of depending on NMO analysis on its default
+  path. Cross-referenced and marked `DONE` with this existing evidence rather than left
+  `NOT_STARTED` for want of a fresh look.
+* **Licenses and pinned artifacts (NMO-004, checklist 1)** — `docs/NMO_LICENSES_AND_PINS.md`
+  records the one pinned runtime dependency, the optional backends extra's licenses (`torch`
+  BSD-3-Clause, `transformers` Apache-2.0), the test-only `pytest` pin, and an explicit
+  not-yet-filled template for the first real model artifact — honestly recorded as absent (no
+  model has been downloaded or qualified in this environment) rather than fabricated.
+* **Black-box fallback (NMO-008, checklist 1)** — `runtime/black_box.py` implements the
+  checklist's own L1 observation tier: `negotiate_tier()` returns `"L1"` whenever a runtime
+  reports zero supported hook points rather than silently proceeding as if white-box access
+  existed; `run_black_box_counterfactual()` compares only forward-pass outputs (requesting zero
+  hook points) for an external memory's presence vs. absence — the memory is the intervention,
+  applied in the prompt, not inside the model; `assert_no_hidden_state_claim()` rejects any
+  attached explanation naming a hidden-state, neuron, circuit, attention-head or
+  causal-mechanism term an L1-tier observation could not have seen, directly enforcing the
+  checklist's own "without fabricating hidden states or causal explanations."
+
+**7 new tests in 1 new test file plus 2 new tests added to an existing one for this pass (306
+total for the neural package, up from 297); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -416,7 +458,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
-| 1-2 Objective, architecture | 10 | 2 | 6 | §1's hardware target (Apple Silicon) and the constraint statements are design commitments, not code; nothing further to build |
+| 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 19 | 6 | 4 | The one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
