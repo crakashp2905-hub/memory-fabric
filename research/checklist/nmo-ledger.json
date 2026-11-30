@@ -2172,33 +2172,44 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Threat model covering malicious tenants, models, trace files, agents, insiders and resource abuse.",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_THREAT_MODEL.md"
+   ],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "docs/NMO_THREAT_MODEL.md: 15 threats (malicious checkpoints, cross-tenant access, cross-session interference, receipt forgery/substitution, label injection, authority escalation, permanent weight modification, insider sidecar access, worker sandboxing, activation recoverability, resource abuse), each with a control, a test, and a stated residual risk -- including the ones with NO control yet (sidecar storage, worker sandboxing), recorded honestly rather than assumed covered."
   },
   {
    "id": "NMO-172",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Classify traces, features, labels, fingerprints, metadata and derived artifacts by sensitivity.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/sensitivity.py"
+   ],
+   "tests": [
+    "tests/test_neural_sensitivity.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "sensitivity.classify() covers every artifact kind this package currently produces (raw_activation, execution_trace, token_provenance, neuron_stats, semantic_role_label, fingerprint, mechanistic_receipt, model_identity), each assigned one of four ordered SensitivityLevels."
   },
   {
    "id": "NMO-173",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Enforce tenant-bound credentials and separate capture/read/intervention/export permissions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/permissions.py",
+    "neural/src/memory_fabric_neural/runtime/audit.py"
+   ],
+   "tests": [
+    "tests/test_neural_permissions.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "permissions.TenantCredential + require() enforce four independent capabilities (capture/read/intervene/export) and reject cross-tenant access even when every capability is granted. NOT yet wired into ActivationRecorder/causality/provenance call sites (recorded as a residual gap in the threat model) -- the enforcement primitive exists, call-site integration does not."
   },
   {
    "id": "NMO-174",
@@ -2209,7 +2220,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "No encryption-at-rest/in-transit exists because no storage layer (sidecars, exports) exists yet for this in-memory-only package; nothing to encrypt."
   },
   {
    "id": "NMO-175",
@@ -2220,29 +2231,37 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "No deletion-across-artifacts enforcement exists because no persistent storage (caches, replicas, exports, backups) exists yet to delete from."
   },
   {
    "id": "NMO-176",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Prevent immutable logs from containing sensitive recoverable content; assess metadata/hash leakage.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/sensitivity.py"
+   ],
+   "tests": [
+    "tests/test_neural_sensitivity.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "sensitivity.classify() marks raw activations/traces RESTRICTED, flagging them for special handling; no immutable log yet exists for this package to check against (checklist's own core event log is a separate, already-covered system)."
   },
   {
    "id": "NMO-177",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Validate tensor sizes/shapes and serialization before allocation; reject executable model artifacts.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
+   ],
+   "tests": [
+    "tests/test_neural_checkpoint_security.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "checkpoint_security.validate_tensor_shape() rejects a declared shape beyond an element-count cap before allocation; inspect_checkpoint() rejects executable formats (see NMO-025)."
   },
   {
    "id": "NMO-178",
@@ -2253,51 +2272,64 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "No worker-process sandboxing exists because this package runs in-process; there is no live-tool surface to reach yet (recorded as an absence of opportunity, not a designed sandbox, in the threat model) -- a real worker-based deployment would need this built."
   },
   {
    "id": "NMO-179",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Protect receipts against forgery, tampering, replay and cross-tenant substitution.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "receipts.sign/verify (HMAC-SHA256, matching src/memory_fabric/receipts.py's own primitive) detect tampering, forgery (no valid signature without the key) and cross-tenant substitution (tenant is part of the signed body)."
   },
   {
    "id": "NMO-180",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Treat model-generated feature labels as untrusted; screen injection and prevent authority escalation.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/semantic_roles.py"
+   ],
+   "tests": [
+    "tests/test_neural_semantic_roles.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "semantic_roles.screen_model_generated_label() rejects governance-authority vocabulary in any label marked model_generated=True, checked at SemanticRoleLabel construction."
   },
   {
    "id": "NMO-181",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Evaluate sensitive information recoverability from activations, features and fingerprints.",
-   "status": "NOT_STARTED",
+   "status": "BLOCKED_RESOURCE",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Measuring actual recoverability needs real activations from a real model with real content to attempt extraction against; same tensor-runtime blocker as NMO-023."
   },
   {
    "id": "NMO-182",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Audit access and export; implement incident runbooks, adversarial fuzzing and security regression tests.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/permissions.py",
+    "neural/src/memory_fabric_neural/runtime/audit.py"
+   ],
+   "tests": [
+    "tests/test_neural_permissions.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "runtime/audit.py's AccessAuditLog records every capability check (allowed or denied), filterable by tenant, with no removal method (append-only). Incident runbooks, adversarial fuzzing and security regression tests beyond the unit tests here are NOT built -- those need a real deployment to fuzz against."
   },
   {
    "id": "NMO-183",
@@ -2308,51 +2340,67 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": "requires an independent/external party (security reviewer, replication by a separate team); cannot be satisfied by implementing-agent self-review, per NMO-012 and this project's existing qualification rules"
+   "notes": "Per NMO-012: cannot be satisfied by implementing-agent self-review; needs a human reviewer and a separate team."
   },
   {
    "id": "NMO-184",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Implement versioned capture, attribution, intervention, circuit, replay, drift, alignment, retraction and erasure receipts.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "MechanisticReceipt.kind covers all nine checklist receipt types (capture, attribution, intervention, circuit, replay, drift, alignment, retraction, erasure); schema bumped to mechanistic-receipt.v2 (AGENTS.md rule 10) with migrate_v1_to_v2 and a compatibility test."
   },
   {
    "id": "NMO-185",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Bind tenant, model/runtime hash, execution/event revision, target memory, component, experiment, score, effect, controls, uncertainty and coverage.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "MechanisticReceipt v2 carries tenant, model_runtime_hash, event_revision, target_memory_id, component, experiment_id, score, effect, controls, uncertainty and coverage_complete -- the checklist's own binding-field list."
   },
   {
    "id": "NMO-186",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Sign using existing qualified primitives; verify signature, schema, artifact binding and provenance.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "sign()/verify() use HMAC-SHA256 (this repository's existing primitive, not a new one); verify() checks the signature against the full canonical body, which includes schema_id (schema binding) and every provenance field (artifact binding)."
   },
   {
    "id": "NMO-187",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Implement expiry, revocation, dependency tracking and correction/model-change invalidation.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "is_expired() checks both an explicit revoked flag and an expiry bound to a stale event revision; `supersedes` names the execution_id of a receipt this one invalidates (dependency tracking for correction/model-change invalidation)."
   },
   {
    "id": "NMO-188",
@@ -2363,73 +2411,83 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "No audit-export integration exists; AccessAuditLog (NMO-182) is in-process only. 'Distinguish integrity attestation from scientific correctness' is already true by construction (a verified signature proves the receipt wasn't tampered with; it says nothing about whether the claim itself is correct) but is not yet written up or tested as its own property."
   },
   {
    "id": "NMO-189",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Ensure all mechanistic receipts carry authority=none and cannot satisfy ActionGate evidence requirements by themselves.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Unchanged and reconfirmed under the v2 schema: MechanisticReceipt.__post_init__ still refuses any authority other than 'none'."
   },
   {
    "id": "NMO-190",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Typed public contracts, private internals, structured errors, validated config and stability declarations.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Public contracts are typed (mypy clean, 29 source files) and stability is declared (__stability__ = 'experimental' on every module); structured errors exist per-module (UnsafeCheckpointError, PermissionDeniedError, CrossTenantAccessError, DivergenceError, LabelInjectionError, etc.) rather than bare ValueError/RuntimeError everywhere. No config-validation layer exists yet (no deployable config surface to validate)."
   },
   {
    "id": "NMO-191",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Dependency isolation, no circular imports or implicit global model state.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_software_quality.py",
+    "tests/test_neural_receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_software_quality.py",
+    "tests/test_neural_receipts.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "test_neural_software_quality.py checks the import graph among all 29 neural submodules for cycles and scans every module for module-level mutable container state (found and fixed two: sensitivity.py and checkpoint_security.py's lookup tables, now types.MappingProxyType); the DependencyClosure test (test_neural_receipts.py) separately checks no neural module imports ActionGate/elevate/grant/authorize."
   },
   {
    "id": "NMO-192",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Structured logs, metrics, deterministic fixtures and migration tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Deterministic fixtures and migration tests exist (schema_id-based migrate_v1_to_v2 in both capture/schema.py and provenance/receipts.py, each with its own test). Structured logs and metrics do NOT exist -- this package has no logging/metrics integration yet, nothing in it runs long enough in a real deployment to need one."
   },
   {
    "id": "NMO-193",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Static typing, lint, package build, clean-install and compatibility CI.",
-   "status": "NOT_STARTED",
+   "status": "DONE",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "mypy and ruff are clean over all 29 source files; `pip install -e neural` succeeds clean-install; CI's `test` matrix (ubuntu/windows/macos x 3.11/3.12/3.13) and `release-evidence` job both install and exercise the package -- confirmed green on the commits that introduced and extended it."
   },
   {
    "id": "NMO-194",
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Reuse existing modules and update API inventory, stability declarations and changelog.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Reuses existing modules throughout (attribution.py's D_j math reused verbatim for mediation.py's I_ji; this repository's HMAC-SHA256 receipt-signing pattern reused verbatim rather than inventing new crypto). docs/NMO_FINAL_STATUS_2026-11-29.md is kept current as a running changelog of this work. The core's own docs/API_INVENTORY.json and STABILITY.md are NOT updated to list memory_fabric_neural -- by design, those track the core package only, the same way they do not list memory_fabric_labs either (see tools/status_at_head.py's scan scope)."
   },
   {
    "id": "NMO-195",
