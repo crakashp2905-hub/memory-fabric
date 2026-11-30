@@ -3055,121 +3055,131 @@
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Unit, integration, E2E, property, metamorphic and mutation tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "214 unit tests exist across 32 test files for memory_fabric_neural; the Phase II/III modules are specifically validated against planted synthetic ground truth (the 'known-answer test' pattern AGENTS.md requires of estimators). Integration/E2E, property-based, metamorphic and mutation testing (this repo's own tools/mutation_check.py targets specific core/labs modules, not yet extended to neural/) are NOT built for this package."
   },
   {
    "id": "NMO-247",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Numerical precision, gradient, statistical correctness and instrumentation parity tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Instrumentation parity is tested directly (ActivationRecorder.check_parity, DivergenceError) and numerically (ReferenceRuntime determinism tests). Statistical correctness is checked for profiling/attribution math against known analytic results (e.g. shapley_value matches the exact additive-function Shapley value). No gradient tests exist because nothing in this package computes gradients (the reference backend has no training loop; a real backend's gradients, if used for attribution patching, are NOT_STARTED)."
   },
   {
    "id": "NMO-248",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Replay fidelity, intervention isolation and baseline restoration tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Intervention isolation and baseline restoration are directly tested (NoPermanentWeightModification, baseline_restored on every InterventionResult). Replay fidelity is NOT_STARTED -- no replay system exists (Phase IV, NMO-108 etc.)."
   },
   {
    "id": "NMO-249",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Model load/unload, serialization, corrupted checkpoint/trace and schema migration tests.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_core_independence.py",
+    "tests/test_neural_serialization.py"
+   ],
+   "tests": [
+    "tests/test_neural_core_independence.py",
+    "tests/test_neural_serialization.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Load/unload lifecycle tested (test_neural_runtime.py::Lifecycle); corrupted-checkpoint rejection tested (test_neural_checkpoint_security.py); schema migration tested twice (capture/schema.py and provenance/receipts.py, each v1->v2 with its own test); serialization round-trip now tested directly for both ExecutionTrace and MechanisticReceipt (dataclass -> JSON -> dataclass, including a signed receipt that still verifies after the round trip)."
   },
   {
    "id": "NMO-250",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Memory leak, resource exhaustion, concurrency, multiprocess and soak tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Concurrency is tested under real thread contention (SessionManager, 50 concurrent opens). Memory leak, resource exhaustion, multiprocess and soak tests are NOT_STARTED -- they need a real sustained workload (a real model, real traffic) to be meaningful; testing them against the reference backend's trivial compute would not demonstrate anything about real resource behavior."
   },
   {
    "id": "NMO-251",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Crash, power-interruption simulation, disk-full, OOM, timeout and cancellation tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Cleanup-after-error is tested (ReferenceRuntime's context manager unloads on exception; rejected interventions never touch stored weights, confirmed by a direct byte-identity check). Crash/power-interruption simulation, disk-full, OOM, timeout and cancellation tests are NOT_STARTED -- no disk I/O, no async/cancellation mechanism, and no long-running operation exists in this package yet for any of those to apply to."
   },
   {
    "id": "NMO-252",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Backup/restore, tenant isolation, permission regression and erasure tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Tenant isolation and permission regression are tested directly (test_neural_permissions.py). Backup/restore and erasure tests are NOT_STARTED -- no persistent storage exists yet to back up, restore or erase from."
   },
   {
    "id": "NMO-253",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "API contracts, unsupported model fallback and architecture compatibility tests.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Unsupported-model fallback is tested with an explicit, typed status (test_neural_failure_semantics.py::UnsupportedModel) rather than a silent no-op. Formal API-contract tests (e.g. a frozen public-surface snapshot, matching the core's own tools/api_inventory-style check) and architecture-compatibility tests across real model families are NOT_STARTED."
   },
   {
    "id": "NMO-254",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "CPU/Linux/macOS/Windows matrix where advertised; real Apple Silicon benchmark; optional CUDA separately qualified.",
-   "status": "NOT_STARTED",
+   "status": "IN_PROGRESS",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "CPU/Linux/macOS/Windows is covered by CI's own `test` matrix (ubuntu-latest, windows-latest, macos-latest x Python 3.11/3.12/3.13), confirmed green with memory-fabric-neural installed on every leg. Real Apple Silicon benchmark is BLOCKED_HARDWARE (NMO-010); optional CUDA backend is BLOCKED_RESOURCE (same as NMO-023, no tensor runtime installed here)."
   },
   {
    "id": "NMO-255",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "Entire existing Memory Fabric suite and fault/adversarial gates; no skipped mandatory tests without explicit blocking status.",
-   "status": "NOT_STARTED",
+   "status": "DONE",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Confirmed directly: the full local suite (4190+ tests including the entire existing Memory Fabric suite) passes with memory-fabric-neural installed, and CI's adversarial-gate and other fault/gate jobs are unaffected (neural/ is not installed into jobs that don't need it, confirmed by grep in the ci.yml fix commits). No mandatory test is skipped for this package; the 62 pre-existing skips are unrelated and individually justified elsewhere in the repo."
   },
   {
    "id": "NMO-256",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.2 Required failure semantics",
    "text": "Test each failure including cleanup, recovery and repeated failure.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "tests/test_neural_failure_semantics.py"
+   ],
+   "tests": [
+    "tests/test_neural_failure_semantics.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "6 of the checklist's 13 failure-semantics rows are directly tested (unsupported model, capture divergence, intervention error, corrupt trace, insufficient confidence, security violation) plus the Phase IX-specific 'neural worker unavailable -> core remains operational' row (test_neural_core_independence.py). The remaining 6 rows (timeout/resource limit, model version changes' automatic invalidation trigger, disk full/OOM, historical checkpoint missing, memory erased, evidence withdrawn) have no control yet and are recorded as such directly in the test file, checked against this ledger entry's own status so the two cannot silently drift apart."
   },
   {
    "id": "NMO-257",
