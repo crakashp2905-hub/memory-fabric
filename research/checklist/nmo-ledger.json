@@ -2593,22 +2593,33 @@
    "section": "9. Phase VII \u2014 productization (P1)",
    "subsection": "9.2 SDK / HTTP / MCP / CLI",
    "text": "Typed Python SDK, authenticated HTTP API and read-only MCP analysis tools.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/sdk.py",
+    "neural/src/memory_fabric_neural/cli.py",
+    "neural/pyproject.toml"
+   ],
+   "tests": [
+    "tests/test_neural_sdk.py",
+    "tests/test_neural_cli.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "sdk.NeuralSession is a typed facade (explicit parameters, no **kwargs passthrough) over capture/causality/profiling/receipts; cli.py is a standalone console script (`memory-fabric-neural doctor`/`models`), deliberately NOT wired into memory_fabric's own CLI since that always opens a store before dispatch, the wrong shape for an optional package's own health check (see cli.py's module docstring). An authenticated HTTP API and read-only MCP analysis tools are NOT built -- those need a real deployment surface this package does not have yet."
   },
   {
    "id": "NMO-205",
    "section": "9. Phase VII \u2014 productization (P1)",
    "subsection": "9.2 SDK / HTTP / MCP / CLI",
    "text": "Privileged intervention administration separate from ordinary agent credentials.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/permissions.py"
+   ],
+   "tests": [
+    "tests/test_neural_permissions.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "permissions.Capability.INTERVENE is one of four independent capabilities, separate from CAPTURE/READ/EXPORT; a credential holding every other capability still cannot intervene without INTERVENE specifically granted (test_neural_permissions.py::CapabilitySeparation). Not yet wired to a real administrative-credential issuance flow -- the separation primitive exists, an actual admin/agent credential split in a real deployment does not yet."
   },
   {
    "id": "NMO-206",

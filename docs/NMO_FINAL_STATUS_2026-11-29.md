@@ -9,10 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 66 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 168 NOT_STARTED.**
-(First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.)
-Full item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+**276 checklist items. 67 DONE, 32 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 166 NOT_STARTED.**
+(First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
+Fifth: 66 / 168.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -210,6 +211,26 @@ integration (NMO-188), and independent security review (NMO-183, `BLOCKED_EXTERN
 **14 new tests across 3 new test files for this pass (214 total for the neural package, up from
 200); 0 known failures.**
 
+### Fifth pass (2026-11-30): typed Python SDK and standalone CLI (checklist 9.2)
+
+* **`sdk.NeuralSession` (NMO-204)** — a typed facade (explicit parameters throughout, no
+  `**kwargs` passthrough that would lose types at the SDK's own boundary) over capture,
+  causality, profiling and receipts, so a caller does not have to assemble those primitives by
+  hand the way every test file in this package does.
+* **`cli.py` / `memory-fabric-neural` console script (NMO-204)** — deliberately a *separate*
+  entry point from `memory-fabric`'s own CLI, not a subcommand wired into it: that CLI's
+  dispatch always opens a store before running a command, which is the wrong shape for a
+  health check about an optional package that may not even be installed. `doctor` reports
+  version, stability tier and backend capabilities; `models` honestly reports that no model
+  registry is populated yet rather than fabricating one.
+* **Privileged intervention separation (NMO-205)** — confirmed already true of
+  `permissions.Capability.INTERVENE` (built in the third pass) and recorded as such: a
+  credential holding every other capability still cannot intervene without `INTERVENE`
+  specifically granted.
+
+**15 new tests across 2 new test files for this pass (229 total for the neural package, up from
+214); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -276,7 +297,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 6 Integration (replay/CDM/retraction) | 4 | 0 | 25 (5 `BLOCKED_RESOURCE`) | Needs a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III, not attempted shallowly here |
 | 7 Advanced intelligence | 0 | 0 | 20 | Explicitly P1/P2 in the checklist's own priority marking; correctly not attempted before the P0 phases ahead of it are real |
 | 8 Security/evidence/quality | 13 | 5 | 12 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | The 12 remaining need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
-| 9 Productization | 0 | 0 | 14 | P1; no SDK/CLI/dashboard surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
+| 9 Productization | 1 | 1 | 12 | A typed SDK and standalone CLI now exist (fifth pass); no dashboard/HTTP API/MCP-analysis surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 3 | 9 | 6 | The 6 need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify (disaster recovery, fresh-machine qualification against a real model) |
 | 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
