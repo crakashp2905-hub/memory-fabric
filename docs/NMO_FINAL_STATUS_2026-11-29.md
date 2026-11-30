@@ -9,10 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 63 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 180 NOT_STARTED.**
-(2026-11-29's first pass: 29 DONE / 220 NOT_STARTED; the second pass: 50 DONE / 199 NOT_STARTED.)
-Full item-by-item detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+**276 checklist items. 65 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 169 NOT_STARTED.**
+(First pass: 29 DONE / 220 NOT_STARTED. Second pass: 50 DONE / 199 NOT_STARTED. Third pass: 63
+DONE / 180 NOT_STARTED.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -183,6 +184,32 @@ delete from), worker sandboxing (NMO-178 — this package runs in-process, with 
 surface to reach, which is an absence of opportunity rather than a designed sandbox), activation
 recoverability measurement (NMO-181, `BLOCKED_RESOURCE` — needs a real model), audit-export
 integration (NMO-188), and independent security review (NMO-183, `BLOCKED_EXTERNAL`).
+
+### Fourth pass (2026-11-30): testing-matrix and required-failure-semantics items (checklist 11.1-11.2)
+
+* **Core independence (part of NMO-249/256)** — `test_neural_core_independence.py` proves two
+  things directly rather than by inspection: no module under `src/memory_fabric` imports
+  `memory_fabric_neural` (an AST scan), and `MemoryFabric()` still constructs and works in a
+  subprocess where `memory_fabric_neural` is poisoned to fail on import — checklist 11.2's
+  "neural worker unavailable -> core remains operational," checked, not assumed.
+* **Serialization round-trip (NMO-249)** — `test_neural_serialization.py`: `ExecutionTrace` and
+  a *signed* `MechanisticReceipt` both survive a dataclass → JSON → dataclass round trip with
+  every field intact, and the round-tripped receipt still verifies against its original
+  signature.
+* **Required failure semantics (NMO-256)** — `test_neural_failure_semantics.py` maps 6 of the
+  checklist's 13 failure-table rows to a direct test each (unsupported model → explicit typed
+  status; capture divergence → invalidate before returning; intervention error → baseline still
+  restored; corrupt trace → rejected before acceptance; insufficient confidence → abstain;
+  security violation → the specific operation is blocked, others unaffected) and records the
+  other 6 (timeout/resource limit, automatic model-version invalidation, disk full/OOM,
+  historical-checkpoint-missing, memory-erased, evidence-withdrawn) as not yet built, with a
+  test that checks the ledger's own status for NMO-256 rather than letting the two drift apart.
+* Confirmed directly (NMO-254/255) rather than re-claimed: CI's `test` matrix already covers
+  Linux/macOS/Windows × Python 3.11/3.12/3.13 with `memory-fabric-neural` installed on every
+  leg, and the entire existing Memory Fabric suite passes unaffected.
+
+**14 new tests across 3 new test files for this pass (214 total for the neural package, up from
+200); 0 known failures.**
 
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
