@@ -52,7 +52,7 @@ class DependencyClosure(unittest.TestCase):
     def test_no_neural_module_imports_a_governance_mutation_symbol(self) -> None:
         src = ROOT / "neural" / "src" / "memory_fabric_neural"
         for path in sorted(src.rglob("*.py")):
-            tree = ast.parse(path.read_text())
+            tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.ImportFrom):
                     for alias in node.names:
@@ -62,7 +62,7 @@ class DependencyClosure(unittest.TestCase):
     def test_no_mandatory_runtime_dependency_beyond_the_core(self) -> None:
         import tomllib
 
-        project = tomllib.loads((ROOT / "neural" / "pyproject.toml").read_text())["project"]
+        project = tomllib.loads((ROOT / "neural" / "pyproject.toml").read_text(encoding="utf-8"))["project"]
         self.assertEqual(project["dependencies"], ["memory-fabric==0.19.0"])
         self.assertNotIn("memory-fabric-labs", project["dependencies"])
 

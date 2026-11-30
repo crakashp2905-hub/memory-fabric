@@ -128,7 +128,7 @@ class NotYetImplementedFailureSemantics(unittest.TestCase):
         from pathlib import Path
 
         ledger = json.loads((Path(__file__).resolve().parents[1] /
-                              "research/checklist/nmo-ledger.json").read_text())
+                              "research/checklist/nmo-ledger.json").read_text(encoding="utf-8"))
         by_id = {item["id"]: item for item in ledger["items"]}
         row = by_id["NMO-256"]  # "Test each failure including cleanup, recovery and repeated failure"
         self.assertIn(row["status"], ("NOT_STARTED", "IN_PROGRESS"),

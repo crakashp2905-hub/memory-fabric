@@ -22,7 +22,7 @@ def _module_name(path: Path) -> str:
 
 
 def _imports(path: Path) -> set[str]:
-    tree = ast.parse(path.read_text())
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     found = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -76,7 +76,7 @@ class NoImplicitGlobalModelState(unittest.TestCase):
     def test_no_module_level_mutable_container_assignment(self) -> None:
         offenders = []
         for path in sorted(SRC.rglob("*.py")):
-            tree = ast.parse(path.read_text())
+            tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in tree.body:  # module level only, not inside functions/classes
                 if isinstance(node, ast.Assign) and isinstance(node.value, self.MUTABLE_TYPES):
                     offenders.append(f"{path.relative_to(ROOT)}:{node.lineno}")
