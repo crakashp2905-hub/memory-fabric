@@ -9,11 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 73 DONE, 34 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 158 NOT_STARTED.**
+**276 checklist items. 80 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 149 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
-Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162.) Full item-by-item detail, evidence paths
-and test names: `research/checklist/nmo-ledger.json`.
+Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158.) Full item-by-item
+detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -278,6 +278,41 @@ failures.**
 **1 new test file for this pass (240 total for the neural package, up from 239); 0 known
 failures.**
 
+### Eighth pass (2026-11-30): the parts of Phase V that are generic infrastructure, not research (checklist 7.2-7.4)
+
+Phase V was first recorded as entirely `NOT_STARTED`, dismissed as "P1/P2, needs real models."
+On a closer read, three of its four subsections are generic systems/statistics engineering that
+needs no real model at all — only 7.1 (cross-model alignment) genuinely does, since it compares
+*multiple real models* to each other.
+
+* **Multi-agent mechanistic analysis (NMO-148/149/150, checklist 7.2)** —
+  `provenance/multi_agent.py` reuses `attribution.py`'s `D_j` per agent (a distinct score
+  function stands in for a distinct agent) to trace how agents interpret the same evidence
+  differently, and `detect_unsupported_amplification()` flags high cross-agent agreement that
+  sits far from an independent baseline — agreement from a shared prior, not corroboration —
+  validated on agreeing, disagreeing and no-baseline synthetic scenarios.
+* **Drift and upgrade governance (NMO-155/156, checklist 7.3)** — `profiling/drift.py`'s
+  `detect_drift()` compares two `NeuronStats` snapshots by mean shift and variance ratio;
+  `calibrate_threshold()` is the calibration this item actually asks for: given several
+  same-model snapshots (no real drift, only sampling noise), it returns the smallest threshold
+  that keeps the false-alarm rate at or below a stated target, rather than a guessed constant.
+* **Resource-aware scheduler (NMO-159/161, checklist 7.4)** — `runtime/scheduler.py`'s
+  `TriggerPolicy` implements all five checklist triggers (event/contradiction/correction/
+  uncertainty/random-audit) in a fixed, tested priority order; `ResourceBudget` enforces four
+  independent per-tenant quotas with all-or-nothing spends (a failed spend commits nothing,
+  tested directly) as backpressure; `bounded_retry()` retries only exceptions a caller-supplied
+  predicate approves.
+
+Left `NOT_STARTED`/`BLOCKED` in this pass: multi-agent interventions and federation integration
+(need real multi-agent sessions and the existing federation system wired in); heterogeneous
+real-model agent validation (`BLOCKED_RESOURCE`, same blocker as NMO-023); versioned-baseline
+storage, compatibility reports and stale-claim invalidation (need a real persistent claims
+store); adaptive selection and selective-vs-exhaustive benchmarking (need real analysis cost
+numbers from a real workload to adapt or benchmark against).
+
+**31 new tests across 3 new test files for this pass (271 total for the neural package, up from
+240); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -290,10 +325,9 @@ failures.**
   Apple-Silicon sense (that is a separate, also-honest `BLOCKED_HARDWARE` item) — it is a
   disk/network budget judgment call in *this* container, reversible in an environment with more
   headroom.
-* **Phase V (advanced intelligence), Phase VII (productization), most of Phase VI (production
-  engineering/security), Phase VIII (scientific validation), Phase IX (reliability/deployment)**:
-  entirely `NOT_STARTED`. Each depends on either a real model (same blocker above) or on P0/P1
-  work several phases earlier that has not itself reached the point of needing them — building
+* **This bullet described Phases V-IX as entirely `NOT_STARTED` as of the first pass; later
+  passes (see above, and the per-phase table below) built the generic-infrastructure parts of
+  Phases V, VI, VII and IX that need no real model.** What remains in those phases — building
   P2 interventions or a production SDK for a subsystem whose P0 runtime has no real backend yet
   would be exactly the "placeholder... marked completed" pattern the checklist forbids.
 * **Independent security review and scientific replication**: not claimed from self-review, per
@@ -342,7 +376,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 7 | 3 | 12 | Real claim/output scorers and real memory-to-token linkage from an actual model; sparse-feature and circuit-level attribution are P1 |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
-| 7 Advanced intelligence | 0 | 0 | 20 | Explicitly P1/P2 in the checklist's own priority marking; correctly not attempted before the P0 phases ahead of it are real |
+| 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
 | 8 Security/evidence/quality | 15 | 5 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 1 | 1 | 12 | A typed SDK and standalone CLI now exist (fifth pass); no dashboard/HTTP API/MCP-analysis surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |

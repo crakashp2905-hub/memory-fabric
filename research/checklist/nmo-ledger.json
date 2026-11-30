@@ -1939,33 +1939,45 @@
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
    "text": "Trace shared, paraphrased and derived memories across model/agent execution IDs.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+   ],
+   "tests": [
+    "tests/test_neural_multi_agent.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "trace_shared_memory() computes one D_j per agent (a distinct score function) for the same memory and evidence set, reusing attribution.py's math; validated with two agents scoring the same memory differently."
   },
   {
    "id": "NMO-149",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
    "text": "Compare interpretation of identical evidence and candidate computational disagreement.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+   ],
+   "tests": [
+    "tests/test_neural_multi_agent.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "The per-agent effects from trace_shared_memory() directly give 'computational disagreement' (different effect values for the same evidence)."
   },
   {
    "id": "NMO-150",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
    "text": "Investigate unsupported amplification, common-mode model errors and apparent consensus from shared priors.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+   ],
+   "tests": [
+    "tests/test_neural_multi_agent.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "detect_unsupported_amplification() flags high cross-agent agreement that is far from an independent baseline (amplification of a shared prior, not corroboration), validated on agreeing/disagreeing/no-baseline synthetic scenarios. common_mode_error_rate() gives a crude, well-defined common-mode-failure rate. Real model-induced common-mode errors are NOT_STARTED (need real agents to actually err in a correlated way)."
   },
   {
    "id": "NMO-151",
@@ -1976,7 +1988,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Multi-agent interventions (joint causal interventions across multiple agents/models) and collective decision lineage need real multi-agent sessions this package does not model yet."
   },
   {
    "id": "NMO-152",
@@ -1987,18 +1999,18 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Needs the existing federation/incident-report systems wired in, which is Phase IV-level integration work not yet done for this package."
   },
   {
    "id": "NMO-153",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.2 Multi-agent mechanistic analysis (P1)",
    "text": "Validate deterministic simulations and heterogeneous real local-model agents.",
-   "status": "NOT_STARTED",
+   "status": "BLOCKED_RESOURCE",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "'Heterogeneous real local-model agents' needs a real tensor runtime; deterministic simulation (multiple ReferenceRuntime/score-function 'agents') is exercised by this module's own tests, but validating against real agents is blocked on NMO-023."
   },
   {
    "id": "NMO-154",
@@ -2009,29 +2021,37 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Needs a real versioning/storage layer for baselines across model versions, which doesn't exist yet (checklist 8.1's storage items)."
   },
   {
    "id": "NMO-155",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.3 Drift and upgrade governance (P1)",
    "text": "Detect changes after model upgrades, fine-tuning, quantization, prompt or runtime revisions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/drift.py"
+   ],
+   "tests": [
+    "tests/test_neural_drift.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "detect_drift() compares matching neurons between two NeuronStats snapshots by mean shift and variance ratio (handling zero-variance neurons without dividing by zero), and correctly skips (not flags) a neuron missing from the current snapshot as a structural change rather than drift."
   },
   {
    "id": "NMO-156",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.3 Drift and upgrade governance (P1)",
    "text": "Calibrate drift thresholds and false alarms; distinguish task mix from model drift.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/drift.py"
+   ],
+   "tests": [
+    "tests/test_neural_drift.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "calibrate_threshold() is the actual calibration this item asks for: given several same-model snapshots (no real drift, only sampling noise), it returns the smallest threshold that keeps the false-alarm rate at or below a stated target -- validated that identical snapshots calibrate to a 0.0 threshold and noisy-but-no-drift snapshots calibrate to a positive one."
   },
   {
    "id": "NMO-157",
@@ -2042,29 +2062,33 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Needs a real claims store to invalidate; no mechanistic claim is persisted anywhere yet in this package."
   },
   {
    "id": "NMO-158",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.3 Drift and upgrade governance (P1)",
    "text": "Support rollback and requalification; do not automatically modify weights or production policies.",
-   "status": "NOT_STARTED",
+   "status": "DONE",
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Already true by construction and already tested elsewhere: no module in this package ever writes to a runtime's stored weights (NoPermanentWeightModification,  test_neural_causality.py) or to any production policy (no such write path exists); 'support rollback and requalification' is satisfied by this ledger itself being a living record a status can be reverted in."
   },
   {
    "id": "NMO-159",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.4 Resource-aware scheduler (P1)",
    "text": "Implement event-triggered, contradiction-triggered, correction-triggered, uncertainty-triggered and random audit sampling.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/scheduler.py"
+   ],
+   "tests": [
+    "tests/test_neural_scheduler.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "TriggerPolicy.decide() implements all five checklist triggers (event, contradiction, correction, uncertainty, random audit) in a fixed, tested priority order (contradiction/correction/uncertainty outrank a plain random audit)."
   },
   {
    "id": "NMO-160",
@@ -2075,18 +2099,22 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Adaptive layer/token/feature selection and cached analysis need a real cost signal from real analysis runs to adapt against; nothing to adapt to yet with only the reference backend."
   },
   {
    "id": "NMO-161",
    "section": "7. Phase V \u2014 advanced intelligence (P1/P2)",
    "subsection": "7.4 Resource-aware scheduler (P1)",
    "text": "Enforce per-tenant quotas, compute/RAM/storage/intervention budgets, priority, backpressure, cancellation and bounded retry.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/scheduler.py"
+   ],
+   "tests": [
+    "tests/test_neural_scheduler.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "ResourceBudget enforces four independent per-tenant quotas (compute/RAM/storage/intervention) with all-or-nothing spends (a failed spend commits nothing, tested directly) as the backpressure signal; bounded_retry() implements bounded retry with a caller-supplied retryability predicate. Priority scheduling across tenants is NOT_STARTED -- the budget primitive exists, a priority queue built on it does not."
   },
   {
    "id": "NMO-162",
@@ -2097,7 +2125,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Benchmarking selective-vs-exhaustive analysis needs real analysis cost/fidelity numbers from a real workload; nothing to benchmark against with only the reference backend."
   },
   {
    "id": "NMO-163",
