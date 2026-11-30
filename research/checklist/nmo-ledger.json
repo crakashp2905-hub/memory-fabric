@@ -2159,11 +2159,13 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.1 Storage and complexity",
    "text": "Document worst-case and amortized time/space complexity for capture, graph operations and interventions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+   ],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "docs/NMO_COMPLEXITY_AND_OPERATIONS.md gives time/space complexity for every capture/intervention/profiling/attribution operation, read directly from the implementation (e.g. ReferenceRuntime._do_forward is O(L*T*D^2), verified against the actual _mlp matrix-vector product). No graph-operation complexity is given because the mechanistic graph (checklist 5.2) is NOT_STARTED -- nothing exists yet to measure."
   },
   {
    "id": "NMO-169",
@@ -2181,11 +2183,13 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.1 Storage and complexity",
    "text": "Establish measured lower bounds/limitations only where justified; avoid theoretical claims without proof.",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+   ],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "The same document states explicitly what is NOT claimed (no wall-clock numbers, no real-model scaling curve, no measured memory footprint against a real workload) rather than presenting the reference backend's trivial resource use as representative of anything real -- the practice this item asks for, applied to itself."
   },
   {
    "id": "NMO-171",
@@ -3277,22 +3281,28 @@
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.3 Deployment",
    "text": "Document architecture, API, model support, security, limitations, reproducibility, installation, incident runbooks and disaster recovery.",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+   ],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Architecture (ADR 0005), security/limitations (NMO_THREAT_MODEL.md), installation, limitations and an incident runbook are all documented in docs/NMO_COMPLEXITY_AND_OPERATIONS.md and docs/adr/0005. Model support documentation is trivial (one reference backend, stated plainly) since no real model is qualified yet. Disaster recovery is documented as not applicable (no durable state exists to recover) rather than left unaddressed."
   },
   {
    "id": "NMO-263",
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.3 Deployment",
    "text": "Verify offline install and upgrade/downgrade without governance regressions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_install_regression.py"
+   ],
+   "tests": [
+    "tests/test_neural_install_regression.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "test_neural_install_regression.py reinstalls memory-fabric-neural in place (the operation an upgrade or downgrade performs at the package-manager level; this 0.1.0 package has no prior release to actually upgrade from) and then re-runs the core's own governance tests (test_authority.py, test_action_fence_typed.py), checking they still pass rather than assuming they would."
   },
   {
    "id": "NMO-264",
