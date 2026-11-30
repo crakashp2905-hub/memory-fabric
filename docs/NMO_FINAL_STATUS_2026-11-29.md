@@ -9,10 +9,10 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 67 DONE, 32 IN_PROGRESS (real, partial, honestly scoped), 7
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 166 NOT_STARTED.**
+**276 checklist items. 70 DONE, 33 IN_PROGRESS (real, partial, honestly scoped), 7
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 162 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
-Fifth: 66 / 168.) Full item-by-item detail, evidence paths and test names:
+Fifth: 66 / 168. Sixth: 67 / 166.) Full item-by-item detail, evidence paths and test names:
 `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -231,6 +231,32 @@ integration (NMO-188), and independent security review (NMO-183, `BLOCKED_EXTERN
 **15 new tests across 2 new test files for this pass (229 total for the neural package, up from
 214); 0 known failures.**
 
+### Sixth pass (2026-11-30): mechanistic retraction verification (checklist 6.4)
+
+* **Baseline behavioural influence (NMO-133)** — `measure_baseline_influence()` is exactly
+  `attribution.py`'s `D_j` for one memory, named for this use case rather than reimplemented:
+  the checklist's "measure baseline behavioural influence of an active memory" is the same
+  question `D_j` already answers.
+* **Multi-condition comparison (NMO-136)** — `compare_conditions()` scores an arbitrary number
+  of named conditions (the checklist's own stale-context/clean-context/corrected-evidence/
+  no-evidence four) against any caller-supplied scorer.
+* **Residual-influence estimate with a false-alarm rate (NMO-139)** — `residual_influence()`
+  computes the leftover effect after a correction, a bootstrap confidence interval, and a
+  false-alarm rate (how often null-control conditions, where there is nothing to detect, would
+  be flagged at the same magnitude) — validated on three synthetic scenarios: real residual
+  influence, none, and a control set that *should* trigger false alarms.
+* **The weight-unlearning claim guard (NMO-142)** — `assert_no_weight_unlearning_claim()` is
+  wired directly into `MechanisticReceipt.__post_init__`, so no receipt of any kind can claim
+  weight unlearning from a behavioural or activation test — structurally, not by convention,
+  matching the pattern already used for the authority and label-injection guards.
+
+Left `NOT_STARTED` in this pass: withdrawing anything through governance, detecting stale
+session/KV-cache state, and incident-response integration (NMO-134/135/137/138/140/141) — all
+need a real governed session and a real model, neither of which exists here.
+
+**10 new tests for this pass (239 total for the neural package, up from 229); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -294,7 +320,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 3 Runtime & capture | 19 | 6 | 4 | The one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 7 | 3 | 12 | Real claim/output scorers and real memory-to-token linkage from an actual model; sparse-feature and circuit-level attribution are P1 |
-| 6 Integration (replay/CDM/retraction) | 4 | 0 | 25 (5 `BLOCKED_RESOURCE`) | Needs a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III, not attempted shallowly here |
+| 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 0 | 0 | 20 | Explicitly P1/P2 in the checklist's own priority marking; correctly not attempted before the P0 phases ahead of it are real |
 | 8 Security/evidence/quality | 13 | 5 | 12 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | The 12 remaining need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 1 | 1 | 12 | A typed SDK and standalone CLI now exist (fifth pass); no dashboard/HTTP API/MCP-analysis surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
