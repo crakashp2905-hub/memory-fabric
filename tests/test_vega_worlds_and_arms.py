@@ -12,7 +12,7 @@ from pathlib import Path
 
 from benchmarks import vega_cdm_matched_arms as arms
 from benchmarks import vega_cdm_worlds as worlds
-from memory_fabric.causal_replay.semantic.scripted import ScriptedAdvisor
+from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,7 +98,7 @@ class Arms(unittest.TestCase):
         self.assertEqual(canon, ctl)
 
     def test_the_scripted_report_cannot_claim_a_model_effect(self):
-        from memory_fabric.causal_replay.semantic.taxonomy import check_report_level
+        from memory_fabric_labs.causal_replay.semantic.taxonomy import check_report_level
         self.assertEqual(self.report["evidence_level"], "SCRIPTED")
         self.assertEqual(check_report_level({"evidence_level": "SCRIPTED", "verdict": self.report["verdict"]}), [])
         self.assertTrue(all(set(r["advisor_levels"]) <= {"SCRIPTED"} for r in self.report["rows"]))

@@ -71,7 +71,7 @@ CDM-144 completion: the frozen first-party comparator is a self-contained evalua
 CDM-149 completion: added `execute_full_suffix, which replays all events from a validated affected index using an integrity-bound prefix and full suffix continuation. Six cut-point comparisons match cold replay exactly; focused test, Ruff/mypy and all nine offline stages pass. Gate: 135 tests, 1,100 files, digest c265b4c5b9285dcc52c32df9f7356122d2675718031d7361406f7fef32536953.
 
 
-CDM-150 completion: added a locally authored CAR-inspired step-intervention comparator in `src/memory_fabric/causal_replay/executor.py`. It performs a declared evidence suppression, preserves the unaffected prefix, replays the complete dependent suffix using the full-suffix oracle, and returns both traces with explicit limitations. Focused controls, Ruff/mypy, and all nine offline stages pass; 139 focused tests, 1,100 files, digest c265b4c5b9285dcc52c32df9f7356122d2675718031d7361406f7fef32536953.
+CDM-150 completion: added a locally authored CAR-inspired step-intervention comparator in `labs/src/memory_fabric_labs/causal_replay/executor.py`. It performs a declared evidence suppression, preserves the unaffected prefix, replays the complete dependent suffix using the full-suffix oracle, and returns both traces with explicit limitations. Focused controls, Ruff/mypy, and all nine offline stages pass; 139 focused tests, 1,100 files, digest c265b4c5b9285dcc52c32df9f7356122d2675718031d7361406f7fef32536953.
 
 
 

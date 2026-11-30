@@ -15,10 +15,10 @@
 
 ### Verified starting point
 
-- `src/memory_fabric/adapters/systemone.py` currently targets **Kev/TypeSafe** `POST /v1/systemone` with `noul`, `choice`, `score`; it is **not protocol-compatible as written** with vegaml's `POST /v1/decide` using `boolean`, `choice`, `score` and `{state, questions, mode?, alpha?, views?}`. Write a separate Vega-U protocol adapter rather than silent format coercion.
+- `labs/src/memory_fabric_labs/adapters/systemone.py` currently targets **Kev/TypeSafe** `POST /v1/systemone` with `noul`, `choice`, `score`; it is **not protocol-compatible as written** with vegaml's `POST /v1/decide` using `boolean`, `choice`, `score` and `{state, questions, mode?, alpha?, views?}`. Write a separate Vega-U protocol adapter rather than silent format coercion.
 - `src/memory_fabric/decision_models.py` provides typed proposal validation and optional escalation; keep it authoritative for proposal structure, **not tool permission**.
-- `src/memory_fabric/causal_replay/`: `capture.py`, `intervention.py`, `replay.py`, `attribution.py`, `verifier.py`, `scheduler.py`, `api.py`, `bayes.py` provide existing first-party mechanisms.
-- `src/memory_fabric/decision_records.py` and `src/memory_fabric/outcome_typed/` contain version-bound dependency records and experimental agent-outcome runtime hooks. **Do not create another outcome package.**
+- `labs/src/memory_fabric_labs/causal_replay/`: `capture.py`, `intervention.py`, `replay.py`, `attribution.py`, `verifier.py`, `scheduler.py`, `api.py`, `bayes.py` provide existing first-party mechanisms.
+- `src/memory_fabric/decision_records.py` and `labs/src/memory_fabric_labs/outcome_typed/` contain version-bound dependency records and experimental agent-outcome runtime hooks. **Do not create another outcome package.**
 - Previous CDM confirmatory architecture-superiority result: mean +0.055 with interval [-0.0528, +0.1628], **no registered superiority**. Existing A5-versus-A3 scripted development result is 0.00 on 10 cases; A5-versus-A4 is +0.20. No registered real-agent outcome result establishes a benefit of Vega.
 - Core Memory Fabric is zero mandatory runtime dependencies. Vega runtime and checkpoint remain **optional external model assets** run locally. This meets "no hosted dependencies" but **not** "all code and model weights authored from scratch".
 
@@ -198,7 +198,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S01. Vega-U adapter and versioned inference contract
 
-**Implementation targets:** `src/memory_fabric/adapters/vega_u.py`, `src/memory_fabric/decision_models.py`, `tests/test_vega_u_adapter.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/adapters/vega_u.py`, `src/memory_fabric/decision_models.py`, `tests/test_vega_u_adapter.py`
 
 - [ ] **VEGA-CDM-011 — Define VegaDecisionProvider protocol in the existing adapters layer, returning only typed, advisory decisions**  
   **Done when:** Frozen request/response contracts expose no ability to mutate store, invoke tools or approve evidence.
@@ -223,7 +223,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S02. Evidence packet, provenance and temporal boundaries
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/packets.py`, `src/memory_fabric/causal_replay/capture.py`, `tests/test_semantic_packets.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/packets.py`, `labs/src/memory_fabric_labs/causal_replay/capture.py`, `tests/test_semantic_packets.py`
 
 - [ ] **VEGA-CDM-021 — Define SemanticEvidencePacket with tenant, principal scope, evidence ID/version, content hash, origin root, known_at, valid_at, status and visible text**  
   **Done when:** Schema validation rejects missing or inconsistent provenance.
@@ -248,7 +248,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S03. Semantic relevance and support detection
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/support.py`, `src/memory_fabric/answerability.py`, `tests/test_semantic_support.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/support.py`, `src/memory_fabric/answerability.py`, `tests/test_semantic_support.py`
 
 - [ ] **VEGA-CDM-031 — Define a typed relevance question over a bounded, authorized candidate set**  
   **Done when:** Model may choose relevant/partial/irrelevant but cannot activate memories.
@@ -273,7 +273,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S04. Causal-semantic candidate graph
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/graph.py`, `src/memory_fabric/influence.py`, `src/memory_fabric/lineage.py`, `tests/test_semantic_graph.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/graph.py`, `src/memory_fabric/influence.py`, `src/memory_fabric/lineage.py`, `tests/test_semantic_graph.py`
 
 - [ ] **VEGA-CDM-041 — Represent a typed property graph of observation, claim, belief, decision, action and outcome nodes**  
   **Done when:** Node IDs preserve source, version and time identity.
@@ -298,7 +298,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S05. Belief reconstruction and semantic state
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/beliefs.py`, `src/memory_fabric/causal_replay/bayes.py`, `tests/test_semantic_beliefs.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py`, `labs/src/memory_fabric_labs/causal_replay/bayes.py`, `tests/test_semantic_beliefs.py`
 
 - [ ] **VEGA-CDM-051 — Define a belief snapshot as observed evidence plus model proposal plus deterministic update status**  
   **Done when:** Belief evidence and generated semantic output are separate data types.
@@ -323,7 +323,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S06. Typed intervention generation and safety
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/interventions.py`, `src/memory_fabric/causal_replay/intervention.py`, `tests/test_semantic_interventions.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py`, `labs/src/memory_fabric_labs/causal_replay/intervention.py`, `tests/test_semantic_interventions.py`
 
 - [ ] **VEGA-CDM-061 — Define a closed intervention proposal vocabulary: WITHHOLD, REPLACE, DELAY, DUPLICATE, REORDER_ALLOWED, SWAP_POLICY and NO_OP**  
   **Done when:** Every proposal compiles to existing validated Intervention types or explicit UNSUPPORTED.
@@ -348,7 +348,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S07. Independent replay and causal-effect estimation
 
-**Implementation targets:** `src/memory_fabric/causal_replay/replay.py`, `src/memory_fabric/causal_replay/verifier.py`, `src/memory_fabric/causal_replay/semantic/effects.py`, `tests/test_semantic_effects.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/replay.py`, `labs/src/memory_fabric_labs/causal_replay/verifier.py`, `labs/src/memory_fabric_labs/causal_replay/semantic/effects.py`, `tests/test_semantic_effects.py`
 
 - [ ] **VEGA-CDM-071 — Replay matched factual and intervention worlds under identical pinned policy, seed and environmental assumptions**  
   **Done when:** Paired runs differ only in registered intervention and causal descendants.
@@ -373,7 +373,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S08. Budgeted causal replay selector
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/scheduler.py`, `src/memory_fabric/causal_replay/scheduler.py`, `tests/test_vega_scheduler.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/scheduler.py`, `labs/src/memory_fabric_labs/causal_replay/scheduler.py`, `tests/test_vega_scheduler.py`
 
 - [ ] **VEGA-CDM-081 — Define replay-value decision as expected improvement under a bounded cost, not only high semantic confidence**  
   **Done when:** Ranking function is documented with measurable inputs and a no-replay option.
@@ -398,7 +398,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S09. Correction-driven agent recovery and multi-agent memory
 
-**Implementation targets:** `src/memory_fabric/outcome_typed/runtime.py`, `src/memory_fabric/outcome_typed/eligibility.py`, `tests/test_vega_recovery.py`
+**Implementation targets:** `labs/src/memory_fabric_labs/outcome_typed/runtime.py`, `labs/src/memory_fabric_labs/outcome_typed/eligibility.py`, `tests/test_vega_recovery.py`
 
 - [ ] **VEGA-CDM-091 — Add optional semantic advisory to the existing canonical outcome runtime only; no fourth outcome stack**  
   **Done when:** OFF mode matches old behavior byte-for-byte for registered public records.
@@ -423,7 +423,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S10. Model calibration and optional supervised learning
 
-**Implementation targets:** `src/memory_fabric/causal_replay/semantic/calibration.py`, `tests/test_vega_calibration.py`, `research/results/vega-cdm/`
+**Implementation targets:** `labs/src/memory_fabric_labs/causal_replay/semantic/calibration.py`, `tests/test_vega_calibration.py`, `research/results/vega-cdm/`
 
 - [ ] **VEGA-CDM-101 — Define independent calibration splits by world family, time, source root and template**  
   **Done when:** No paraphrase of calibration task appears in confirmatory set.
@@ -548,7 +548,7 @@ python -m benchmarks.vega_cdm_confirmatory --registration research/prereg/vega-c
 
 ### S15. Performance, runtime isolation and deployment
 
-**Implementation targets:** `tools/vega_cdm_profile.py`, `src/memory_fabric/causal_replay/semantic/cache.py`, `docs/VEGA_CDM_OPERATIONS.md`
+**Implementation targets:** `tools/vega_cdm_profile.py`, `labs/src/memory_fabric_labs/causal_replay/semantic/cache.py`, `docs/VEGA_CDM_OPERATIONS.md`
 
 - [ ] **VEGA-CDM-151 — Measure cold and warm model startup plus batch decision latency for 0.8B on CPU/MPS where supported**  
   **Done when:** p50, p95, p99 with hardware/memory and model version pinned.

@@ -175,7 +175,7 @@
   {
    "experiment_id": "agent-outcome-contention-2026-11-13",
    "file": "research/results/agent-outcome-contention-2026-11-13.json",
-   "file_sha256": "4bb62e08c2dec0381e3fec12ebfcd4a900c03427e446b08478276169844f90ef",
+   "file_sha256": "b29f4d73b91ef8a8f6f542655e1792479f8ccef9184da1d7ceef51f712c2a8cf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/agent-scale-v1.md",
    "git_sha": null,
@@ -193,7 +193,7 @@
   {
    "experiment_id": "agent-outcome-contention-2026-11-13.manifest",
    "file": "research/results/agent-outcome-contention-2026-11-13.manifest.json",
-   "file_sha256": "b3c2c2f6fd0398fcc6efa34035817542f171dc9dfb4fb411d0b88f81454ff32b",
+   "file_sha256": "ebe9ea0958fe51ef64aab437f8d9aa5a3cc1d79c380ba5094e41ea93b600a9bf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/agent-scale-v1.md",
    "git_sha": null,
@@ -2568,7 +2568,7 @@
   {
    "experiment_id": "h5-10-internal-security-findings",
    "file": "research/results/h5-10-internal-security-findings.json",
-   "file_sha256": "709bb4c1c03f33518ee48683d4e7b2ad20198f993c16ab270377643125867dcc",
+   "file_sha256": "6087493ca0fc08279e363bbabf9f197e4424540c718177380cf99e436dd61af6",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,
@@ -2692,10 +2692,10 @@
   {
    "experiment_id": "int02-federation-world",
    "file": "research/results/int02-federation-world.json",
-   "file_sha256": "c5f80c5ab56d2709552261f6f5958648feeb2145e5dafb2d3203506307a5e15f",
+   "file_sha256": "9789200ea3dc080a81e2b2dabb213d36e73bcca7a42683c047a9acd662042cbf",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e05831db72afdada5820220448c15003",
+   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,

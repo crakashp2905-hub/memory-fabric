@@ -5,15 +5,15 @@ from __future__ import annotations
 import time
 import unittest
 
-from memory_fabric.causal_replay.scheduler import (Candidate, ReplayBudget, check_budget,
+from memory_fabric_labs.causal_replay.scheduler import (Candidate, ReplayBudget, check_budget,
     branch_recall_at_k, earliest_affected_index, replay_frontier, select_centrality, select_priority,
     select_random, select_recency)
-from memory_fabric.causal_replay.types import BudgetExceeded, CDMError
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.executor import execute
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.replay import deterministic_simulator
-from memory_fabric.causal_replay.state import Observation
+from memory_fabric_labs.causal_replay.types import BudgetExceeded, CDMError
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.executor import execute
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.replay import deterministic_simulator
+from memory_fabric_labs.causal_replay.state import Observation
 
 
 class TestScheduler(unittest.TestCase):

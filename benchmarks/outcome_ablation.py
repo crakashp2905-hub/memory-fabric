@@ -138,7 +138,7 @@ def _noisy_planner(rate: float, seed: int) -> Any:
     """A scripted planner that proposes a wrong value with probability ``rate`` (a proxy, not a model)."""
     import random as _random
 
-    from memory_fabric.outcome_typed.observations import AgentStep
+    from memory_fabric_labs.outcome_typed.observations import AgentStep
 
     from .outcome_episode import ScriptedTeam
 

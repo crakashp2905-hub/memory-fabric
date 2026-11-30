@@ -21,8 +21,8 @@ from benchmarks.outcome_report_typed import (
     run_real_agent_gate,
 )
 from memory_fabric.adapters.ollama_typed import CallRecord, OllamaClient, OllamaError
-from memory_fabric.outcome_typed import AgentObservation, AgentStep
-from memory_fabric.outcome_typed.observations import SCHEMA_ID
+from memory_fabric_labs.outcome_typed import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import SCHEMA_ID
 from tools.agent_outcome_gate_typed import local_model_evidence_result
 
 

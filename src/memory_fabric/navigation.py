@@ -28,7 +28,7 @@ assumed (`research/prereg/k1-topic-navigation.md`).
 
 from __future__ import annotations
 
-__stability__ = "experimental"
+__stability__ = "beta"  # promoted 2026-11-29: imported by `adapters/mcp.py` (stable), the agent tool-call path; see qualification/experimental-promotion-2026-11-29.json
 
 import math
 import re

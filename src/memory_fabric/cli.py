@@ -44,6 +44,7 @@ from .observability import report
 from .observability.auth import ENV_TOKEN
 from .outbox import MAX_ATTEMPTS
 from .protocol import PropagationState
+from .urls import require_http_url
 
 # --- terminal formatting ----------------------------------------------------
 
@@ -2218,6 +2219,26 @@ def cmd_agents_catalog(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_getting_started() -> int:
+    """What `memory-fabric` with no command prints, instead of argparse's usage error.
+
+    A bare invocation is the first thing almost everyone tries; a two-line argparse error
+    ("the following arguments are required: command") answers nothing. This runs no command
+    and opens no store, so it has nothing to get wrong.
+    """
+    print(f"{C.BOLD}Memory Fabric{C.RESET} — governed, provenance-tracked memory for agents.\n")
+    print("See it work, nothing written to disk:")
+    print(f"  {C.DIM}$ memory-fabric tour{C.RESET}")
+    print("\nTry it against a real (throwaway) store:")
+    print(f"  {C.DIM}$ memory-fabric demo{C.RESET}")
+    print(f"  {C.DIM}$ memory-fabric --db memory.db attention{C.RESET}")
+    print(f"  {C.DIM}$ memory-fabric --db memory.db serve{C.RESET}")
+    print("\nRun it as an MCP server for an agent:")
+    print(f"  {C.DIM}$ memory-fabric mcp{C.RESET}")
+    print(f"\nEvery command: {C.DIM}$ memory-fabric --help{C.RESET}")
+    return 0
+
+
 def cmd_tour(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     """One fact, four agents, one correction, told in the terminal (`tour.py`)."""
     from .tour import run
@@ -2857,6 +2878,11 @@ def _doctor_alert(fabric: MemoryFabric, args: argparse.Namespace,
                     else f"sound with {len(warnings)} warning(s)")
                  + ": " + ", ".join(f.name for f in failures + warnings)),
     }).encode()
+    try:
+        require_http_url(args.webhook, "--webhook")
+    except ValueError as exc:
+        print(f"doctor: alert to the webhook was not delivered: {exc}", file=sys.stderr)
+        return
     request = urllib.request.Request(args.webhook, data=body, method="POST",
                                      headers={"Content-Type": "application/json"})
     try:
@@ -3745,6 +3771,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return mcp_main(raw[1:])
 
     configure_output()
+    if not raw:
+        return cmd_getting_started()
     parser = build_parser()
     args = parser.parse_args(argv)
     from .observability.logs import configure as configure_logs

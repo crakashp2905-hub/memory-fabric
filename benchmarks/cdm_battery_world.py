@@ -6,9 +6,9 @@ import argparse
 import json
 import math
 
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.state import Observation, update
 
 
 def independent_oracle(nodes: tuple[BinaryNode, ...], observed: dict[str, bool],

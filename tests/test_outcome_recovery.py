@@ -13,14 +13,14 @@ from memory_fabric.decision_records import (
     DecisionEdge, DecisionLedger, DecisionOption, DecisionReevaluationReceipt,
     DecisionRecord, EvidenceVersion,
 )
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     RecoveryEpisode,
     classify_evidence_failure,
     classify_recovery_failure,
     RecoveryFailureClass,
 )
-from memory_fabric.outcome_protocol.metrics import operator_trace
-from memory_fabric.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memory_fabric_labs.outcome_protocol.metrics import operator_trace
+from memory_fabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
 from memory_fabric.exposure import AlwaysExposePolicy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -250,7 +250,7 @@ def test_checkpoint_survives_process_crash_and_reconciles_idempotently(tmp_path:
         sys.path.insert(0, {str(ROOT / 'src')!r})
         from memory_fabric import MemoryFabric
         from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-        from memory_fabric.outcome_protocol import RecoveryEpisode
+        from memory_fabric_labs.outcome_protocol import RecoveryEpisode
         fabric = MemoryFabric({str(database)!r})
         certificate = fabric.certify("pressure_safe", [{memory_id!r}], "operator")
         gate = ActionGate(fabric, ActionPolicy(

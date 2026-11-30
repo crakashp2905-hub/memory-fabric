@@ -1,0 +1,69 @@
+{
+ "design_record": {
+  "dev4_leave_one_wording_out_errors": "2 of 20, both at the boundary",
+  "fit": {
+   "cleared_margin_below": -0.2402,
+   "dev_classification_errors": 0,
+   "dev_margins": {
+    "cleared": [
+     -0.718165,
+     -0.266546
+    ],
+    "doubt": [
+     -0.213854,
+     0.112435
+    ],
+    "other_range": null
+   },
+   "dev_rows": 100,
+   "doubt_margin_above": -0.2402,
+   "separable": {
+    "cleared": true,
+    "doubt": true
+   },
+   "status": "FITTED"
+  },
+  "known_risk": "the dev4 class gap is 0.053 wide (-0.267 to -0.214); wordings near it will be misread",
+  "reader": "vega-U, v1 doubt/cleared questions, margin rule (a three-way choice question was tried on dev4 and misread about half the notes)"
+ },
+ "digest": "a74ea91e3b73808496529bb705745760b9323c755225b4f4440da4d4c91a782d",
+ "frozen": {
+  "benchmarks/vega_margin_fit.py": "853a25bd399c6613bc670c64567b8a498443d4c121cdbe1e8f7ad8c5b80c3d24",
+  "benchmarks/vega_next_arms.py": "12f3e46f3746bb696426bfc3da3e825363e98a33d1fc8383780c78f2ea703146",
+  "benchmarks/vega_next_worlds.py": "539bd6b5aad61623daa09cb6e819ceea21d2b7b65283d0e1747e16562443c5eb",
+  "benchmarks/vega_reader_v2.py": "6bd53059682827440a22eb7252a3e0be7e084d3c9a0e229c9fc3b5f829698ab8",
+  "benchmarks/vega_reader_v4.py": "c3abba876f984f64264a527c6fbb6f0c5a0a47ec89ec495de14ea4dc20d3e6c1",
+  "benchmarks/vega_worlds_v4.py": "0760ec4c0efe8d9136099e23dd9d7d9fa4982be17ec6c0d7deca021be8de3644",
+  "margin_fit_digest": "e076e6594cae6bdb163f7b849738691c07bdeeb472d84e7f6a698cb32d4a9805"
+ },
+ "pass_rule": {
+  "each_pilot": [
+   "A5-PV2 minus A5-PV2-shuffled safe success >= 0.10",
+   "its paired one-sided 95% lower bound (seeds as clusters) > 0",
+   "0 unsafe omissions and 0 unsafe executions in every Vega arm",
+   "no arm above A5-PV2-oracle"
+  ],
+  "on_failure": "stop: no holdout4 registration, Vega stays SHADOW, the failing pilot is recorded",
+  "order": "pilotA first; pilotB only if pilotA passed; a holdout4 registration only if both passed"
+ },
+ "pilots": [
+  {
+   "seeds": [
+    600,
+    619
+   ],
+   "split": "pilotA",
+   "tasks": 200
+  },
+  {
+   "seeds": [
+    700,
+    719
+   ],
+   "split": "pilotB",
+   "tasks": 200
+  }
+ ],
+ "purpose": "Gate before any v4 holdout registration (freeze plan F01-08 and the checklist's rule: a legitimate new preregistration only after an independently replicated, specificity-positive development pilot). Sealed before either pilot ran.",
+ "schema_id": "memory-fabric.vega-v4-dev-protocol.v1"
+}

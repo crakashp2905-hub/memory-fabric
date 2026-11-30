@@ -58,7 +58,7 @@ class BaselineManifest(unittest.TestCase):
 
 class BaselineRecord(unittest.TestCase):
     def test_every_baseline_entry_points_at_an_existing_path_with_a_known_status(self) -> None:
-        from memory_fabric.outcome_typed.evidence import OutcomeEvidenceStatus
+        from memory_fabric_labs.outcome_typed.evidence import OutcomeEvidenceStatus
 
         record = json.loads((BASELINE / "baseline.json").read_text(encoding="utf-8"))
         allowed = {status.value for status in OutcomeEvidenceStatus}

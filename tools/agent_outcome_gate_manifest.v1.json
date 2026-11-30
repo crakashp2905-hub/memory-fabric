@@ -46,7 +46,7 @@
         "benchmarks/outcome_agents.py",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_worlds.py",
-        "src/memory_fabric/outcome_protocol",
+        "labs/src/memory_fabric_labs/outcome_protocol",
         "tests/test_agent_outcome_operator_trace.py",
         "benchmarks/outcome_matched_arms.py",
         "tests/test_outcome_matched_arms.py",

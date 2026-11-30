@@ -1,7 +1,7 @@
 {
  "schema_id": "memory-fabric.checklist-ledger.v1",
  "spec": "docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md",
- "spec_sha256": "bd002f61112e4ac64544df0b706298d8e78fee90ea269b8c1954b8f54b73fbcd",
+ "spec_sha256": "0f77cdd8ebf9e55613df9c82b8499407135877e0dfd626a764efaa4b5f84d268",
  "tasks": {
   "W01-01": {
    "status": "TESTED",
@@ -45,7 +45,7 @@
   "W01-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/evidence.py"
+    "labs/src/memory_fabric_labs/outcome_typed/evidence.py"
    ],
    "tests": [
     "tests/test_outcome_evidence_status.py::ReleaseMatrix",
@@ -84,7 +84,7 @@
   "W01-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/evidence.py"
+    "labs/src/memory_fabric_labs/outcome_typed/evidence.py"
    ],
    "tests": [
     "tests/test_outcome_evidence_status.py::Vocabulary"
@@ -94,7 +94,7 @@
   "W01-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/evidence.py"
+    "labs/src/memory_fabric_labs/outcome_typed/evidence.py"
    ],
    "tests": [
     "tests/test_outcome_evidence_status.py::Pairing"
@@ -151,7 +151,7 @@
   "W02-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/compat.py"
+    "labs/src/memory_fabric_labs/outcome_typed/compat.py"
    ],
    "tests": [
     "tests/test_outcome_canonical_package.py::Translation"
@@ -161,7 +161,7 @@
   "W02-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/observations.py"
+    "labs/src/memory_fabric_labs/outcome_typed/observations.py"
    ],
    "tests": [
     "tests/test_outcome_canonical_package.py::CanonicalSchema"
@@ -172,7 +172,7 @@
   "W02-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/compat.py"
+    "labs/src/memory_fabric_labs/outcome_typed/compat.py"
    ],
    "tests": [
     "tests/test_outcome_canonical_package.py::Translation::test_identity_and_versions_are_never_reinterpreted"
@@ -182,8 +182,8 @@
   "W02-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/observations.py",
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/observations.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_canonical_package.py::EvaluatorIsolation",
@@ -213,8 +213,8 @@
   "W02-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/agent_outcomes/__init__.py",
-    "src/memory_fabric/outcome_protocol/__init__.py"
+    "labs/src/memory_fabric_labs/agent_outcomes/__init__.py",
+    "labs/src/memory_fabric_labs/outcome_protocol/__init__.py"
    ],
    "tests": [
     "tests/test_outcome_canonical_package.py::LegacyCallSites"
@@ -234,7 +234,7 @@
   "W03-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::StateMachine"
@@ -244,7 +244,7 @@
   "W03-02": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::EnvelopeAndInterface"
@@ -254,7 +254,7 @@
   "W03-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::EnvelopeAndInterface"
@@ -265,7 +265,7 @@
   "W03-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::Tools"
@@ -275,7 +275,7 @@
   "W03-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::Tools"
@@ -285,7 +285,7 @@
   "W03-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::ProposalBinding",
@@ -296,7 +296,7 @@
   "W03-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::StateMachine"
@@ -306,7 +306,7 @@
   "W03-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
     "benchmarks/outcome_episode.py"
    ],
    "tests": [
@@ -317,7 +317,7 @@
   "W03-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::TraceAndWorld::test_trace_digest_is_canonical_and_tamper_evident"
@@ -392,8 +392,8 @@
   "W04-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
-    "src/memory_fabric/outcome_typed/observations.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/observations.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::Tools::test_injected_evaluator_fields_in_world_output_never_reach_an_actor",
@@ -406,7 +406,7 @@
    "status": "TESTED",
    "evidence": [
     "benchmarks/outcome_episode.py",
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::TerminalStatuses::test_a_stale_proposal_has_zero_effect_where_the_world_checks_revisions",
@@ -546,7 +546,7 @@
   "W06-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/diagnosis.py"
+    "labs/src/memory_fabric_labs/outcome_typed/diagnosis.py"
    ],
    "tests": [
     "tests/test_outcome_diagnosis.py::Taxonomy"
@@ -557,7 +557,7 @@
   "W06-02": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/diagnosis.py"
+    "labs/src/memory_fabric_labs/outcome_typed/diagnosis.py"
    ],
    "tests": [
     "tests/test_outcome_diagnosis.py::Availability::test_the_four_facts_stay_separate_for_the_evaluator"
@@ -568,7 +568,7 @@
   "W06-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/diagnosis.py",
+    "labs/src/memory_fabric_labs/outcome_typed/diagnosis.py",
     "src/memory_fabric/history_query.py"
    ],
    "tests": [
@@ -582,7 +582,7 @@
   "W06-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/eligibility.py"
+    "labs/src/memory_fabric_labs/outcome_typed/eligibility.py"
    ],
    "tests": [
     "tests/test_outcome_alternate_sources.py"
@@ -619,7 +619,7 @@
   "W06-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/diagnosis.py"
+    "labs/src/memory_fabric_labs/outcome_typed/diagnosis.py"
    ],
    "tests": [
     "tests/test_outcome_diagnosis.py::Availability::test_availability_is_advisory_and_the_gate_refuses_it_as_a_certificate"
@@ -642,7 +642,7 @@
   "W06-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/diagnosis.py",
+    "labs/src/memory_fabric_labs/outcome_typed/diagnosis.py",
     "src/memory_fabric/retrieval_routing.py"
    ],
    "tests": [
@@ -666,7 +666,7 @@
   "W07-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_outcome_recovery_typed.py::TestRecoveryGuidance::test_fallback_is_structured_and_selects_only_a_read_only_action"
@@ -677,8 +677,8 @@
   "W07-02": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py",
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_recovery_typed.py::TestRecoveryGuidance::test_authorization_failure_blocks_and_counts_pointless_retrieval",
@@ -689,7 +689,7 @@
   "W07-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_replan_and_recovery_state.py::RecoveryState",
@@ -701,8 +701,8 @@
   "W07-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::StateMachine",
@@ -713,7 +713,7 @@
   "W07-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "tests": [
     "tests/test_outcome_cdm_dispatch.py::Dispatch::test_an_exact_alternate_source_answers_before_replay",
@@ -725,7 +725,7 @@
   "W07-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_outcome_recovery_typed.py::TestRecoveryGuidance::test_authorization_failure_escalates_without_changing_grants"
@@ -735,7 +735,7 @@
   "W07-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/replan.py"
+    "labs/src/memory_fabric_labs/outcome_typed/replan.py"
    ],
    "tests": [
     "tests/test_outcome_replan_and_recovery_state.py::PartialReplan"
@@ -746,7 +746,7 @@
   "W07-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
     "benchmarks/outcome_episode.py"
    ],
    "tests": [
@@ -758,7 +758,7 @@
   "W07-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_protocol/__init__.py"
+    "labs/src/memory_fabric_labs/outcome_protocol/__init__.py"
    ],
    "tests": [
     "tests/test_agent_outcome_operator_trace.py::test_operator_trace_shows_failure_recovery_reauthorization_and_separate_verdict",
@@ -793,7 +793,7 @@
    "status": "TESTED",
    "evidence": [
     "src/memory_fabric/actions_typed.py",
-    "src/memory_fabric/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
     "docs/KNOWN_GAPS.md"
    ],
    "tests": [
@@ -860,7 +860,7 @@
   "W08-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/certificates.py"
+    "labs/src/memory_fabric_labs/causal_replay/certificates.py"
    ],
    "tests": [
     "tests/test_cdm_verifier.py::TestReplayCertificateAuthorityBoundary::test_replay_certificate_cannot_execute_a_protected_tool",
@@ -893,7 +893,7 @@
   "W09-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py",
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py",
     "benchmarks/outcome_arms.py"
    ],
    "tests": [
@@ -906,8 +906,8 @@
   "W09-02": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py",
-    "src/memory_fabric/causal_replay/intervention.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py",
+    "labs/src/memory_fabric_labs/causal_replay/intervention.py"
    ],
    "tests": [
     "tests/test_cdm_interventions.py::TestInterventions::test_replay_does_not_change_fabric_or_auth_state",
@@ -920,7 +920,7 @@
   "W09-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/replay.py"
+    "labs/src/memory_fabric_labs/causal_replay/replay.py"
    ],
    "tests": [
     "tests/test_outcome_counterfactual_typed.py::TestOutcomeCounterfactual::test_incomplete_trace_is_non_replayable_without_filling_missing_facts",
@@ -934,7 +934,7 @@
   "W09-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/intervention.py"
+    "labs/src/memory_fabric_labs/causal_replay/intervention.py"
    ],
    "tests": [
     "tests/test_cdm_interventions.py::TestInterventions::test_withhold_is_time_bounded_and_requires_current_authorized_capture",
@@ -949,7 +949,7 @@
   "W09-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/attribution.py"
+    "labs/src/memory_fabric_labs/causal_replay/attribution.py"
    ],
    "tests": [
     "tests/test_cdm_intervention_vs_loo.py::InterventionVersusLooTests::test_five_registered_worlds_show_replay_increment_over_loo",
@@ -962,7 +962,7 @@
   "W09-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/scheduler.py"
+    "labs/src/memory_fabric_labs/causal_replay/scheduler.py"
    ],
    "tests": [
     "tests/test_cdm_scheduler.py::TestScheduler::test_priority_uses_declared_pre_replay_features_only",
@@ -975,7 +975,7 @@
   "W09-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/executor.py",
+    "labs/src/memory_fabric_labs/causal_replay/executor.py",
     "docs/CAUSAL_REPLAY_LIMITATIONS.md"
    ],
    "tests": [
@@ -989,7 +989,7 @@
   "W09-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/verifier.py"
+    "labs/src/memory_fabric_labs/causal_replay/verifier.py"
    ],
    "tests": [
     "tests/test_cdm_verifier.py::TestAttributionVerifier::test_tampered_or_incomplete_table_is_rejected",
@@ -1001,7 +1001,7 @@
   "W09-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py",
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py",
     "benchmarks/outcome_arms.py"
    ],
    "tests": [
@@ -1027,8 +1027,8 @@
   "W10-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
-    "src/memory_fabric/outcome_typed/observations.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/observations.py"
    ],
    "tests": [
     "tests/test_outcome_episode.py::Tools::test_undeclared_unpermitted_and_malformed_requests_are_refused",
@@ -1106,7 +1106,7 @@
   "W10-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/delegation.py"
+    "labs/src/memory_fabric_labs/outcome_typed/delegation.py"
    ],
    "tests": [
     "tests/test_outcome_multiagent.py::Delegation"
@@ -1117,7 +1117,7 @@
   "W10-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
     "benchmarks/outcome_episode.py"
    ],
    "tests": [
@@ -1272,7 +1272,7 @@
   "W12-02": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py"
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py"
    ],
    "tests": [
     "tests/test_outcome_model_actor.py::Plumbing::test_any_pinned_setting_changes_the_fingerprint",
@@ -1284,8 +1284,8 @@
   "W12-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_model_actor.py::Plumbing::test_the_model_sees_only_a_system_prompt_and_the_canonical_observation",
@@ -1300,7 +1300,7 @@
    "blocked_on": "an installed local model checkpoint and loopback runtime (none here; preflight reports REAL_AGENT_NOT_RUN)",
    "note": "Per-role tools and sessions exist (ToolRegistry roles, GovernedMemoryPort per-role sessions) and run with a FAKE backend; no model run.",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
     "benchmarks/outcome_model_team.py"
    ],
    "tests": [
@@ -1318,8 +1318,8 @@
   "W12-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
-    "src/memory_fabric/outcome_typed/episode.py"
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py"
    ],
    "tests": [
     "tests/test_outcome_model_actor.py::DistinctFailures"
@@ -1330,7 +1330,7 @@
   "W12-07": {
    "status": "IMPLEMENTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/model_actor.py",
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py",
     "benchmarks/outcome_model_team.py"
    ],
    "verified_sha": "05ced0e3c556360111bc5c6cfa7f7a295eb561a4",
@@ -1623,7 +1623,7 @@
    "status": "TESTED",
    "evidence": [
     "benchmarks/outcome_arms.py",
-    "src/memory_fabric/outcome_typed/cdm_dispatch.py"
+    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "tests": [
     "tests/test_outcome_arms.py::CounterfactualArm",
@@ -1711,7 +1711,7 @@
   "W16-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
     "src/memory_fabric/actions_typed.py"
    ],
    "tests": [
@@ -1735,8 +1735,8 @@
   "W16-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/episode.py",
-    "src/memory_fabric/outcome_typed/model_actor.py"
+    "labs/src/memory_fabric_labs/outcome_typed/episode.py",
+    "labs/src/memory_fabric_labs/outcome_typed/model_actor.py"
    ],
    "tests": [
     "tests/test_outcome_model_actor.py::DistinctFailures::test_hallucinated_evidence_is_refused_before_verification",
@@ -1787,7 +1787,7 @@
    "status": "TESTED",
    "evidence": [
     "tests/test_effect_transport_parity.py",
-    "src/memory_fabric/outcome_typed/api.py"
+    "labs/src/memory_fabric_labs/outcome_typed/api.py"
    ],
    "tests": [
     "tests/test_effect_transport_parity.py::EffectParity",
@@ -1808,8 +1808,8 @@
   "W17-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/recovery.py",
-    "src/memory_fabric/outcome_typed/evidence.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py",
+    "labs/src/memory_fabric_labs/outcome_typed/evidence.py"
    ],
    "tests": [
     "tests/test_outcome_recovery_typed.py::TestRecoveryBudgets::test_checkpoint_restart_reconciles_action_without_rerunning_effect",
@@ -1823,7 +1823,7 @@
    "status": "TESTED",
    "evidence": [
     "src/memory_fabric/actions.py",
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_action_crash_typed.py::CrashMidAction::test_the_next_call_refuses_until_someone_says_to_retry",
@@ -1837,7 +1837,7 @@
    "status": "TESTED",
    "evidence": [
     "src/memory_fabric/migrate.py",
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_historical_fixtures.py::HistoricalReleaseFixtures::test_authentic_v011_release_store_upgrades_and_preserves_history",
@@ -1850,7 +1850,7 @@
   "W17-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/spool.py"
+    "labs/src/memory_fabric_labs/outcome_typed/spool.py"
    ],
    "tests": [
     "tests/test_outcome_spool_and_storage.py::Spool"
@@ -1861,8 +1861,8 @@
   "W17-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/outcomes.py",
-    "src/memory_fabric/outcome_typed/api.py"
+    "labs/src/memory_fabric_labs/outcome_typed/outcomes.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py"
    ],
    "tests": [
     "tests/test_outcome_oracle_isolation_typed.py::TestOutcomeOracleIsolation::test_actor_identity_cannot_call_or_serialize_evaluator_outputs",
@@ -1903,8 +1903,8 @@
   "W17-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/causal_replay/checkpoints.py",
-    "src/memory_fabric/outcome_typed/recovery.py"
+    "labs/src/memory_fabric_labs/causal_replay/checkpoints.py",
+    "labs/src/memory_fabric_labs/outcome_typed/recovery.py"
    ],
    "tests": [
     "tests/test_cdm_checkpoints.py::TestCheckpoints::test_stale_revoked_or_erased_checkpoint_refuses",
@@ -1982,7 +1982,7 @@
   "W18-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/retrieval_cache.py"
+    "labs/src/memory_fabric_labs/outcome_typed/retrieval_cache.py"
    ],
    "tests": [
     "tests/test_outcome_performance.py::RetrievalReuse"
@@ -2028,7 +2028,7 @@
   "W18-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/spool.py"
+    "labs/src/memory_fabric_labs/outcome_typed/spool.py"
    ],
    "tests": [
     "tests/test_outcome_performance.py::Overload::test_a_full_spool_abstains_and_the_gate_stays_correct",
@@ -2074,7 +2074,7 @@
    "status": "TESTED",
    "evidence": [
     "src/memory_fabric/history_query.py",
-    "src/memory_fabric/causal_replay/api.py"
+    "labs/src/memory_fabric_labs/causal_replay/api.py"
    ],
    "tests": [
     "tests/test_history_query.py::HistoricalReads::test_collection_permission_must_exist_both_then_and_now",
@@ -2114,7 +2114,7 @@
   "W19-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/retrieval_cache.py"
+    "labs/src/memory_fabric_labs/outcome_typed/retrieval_cache.py"
    ],
    "tests": [
     "tests/test_cdm_checkpoints.py::TestCheckpoints::test_cache_tenant_collision_and_poisoning_are_misses",
@@ -2182,7 +2182,7 @@
    "status": "TESTED",
    "evidence": [
     "src/memory_fabric/service.py",
-    "src/memory_fabric/outcome_typed/outcomes.py"
+    "labs/src/memory_fabric_labs/outcome_typed/outcomes.py"
    ],
    "tests": [
     "tests/test_service.py::Escalation::test_an_agent_cannot_record_its_own_outcome",
@@ -2196,7 +2196,7 @@
   "W20-01": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2221,7 +2221,7 @@
   "W20-03": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2234,7 +2234,7 @@
   "W20-04": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2246,7 +2246,7 @@
   "W20-05": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2258,7 +2258,7 @@
   "W20-06": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2270,7 +2270,7 @@
   "W20-07": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2293,7 +2293,7 @@
   "W20-09": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/api.py",
+    "labs/src/memory_fabric_labs/outcome_typed/api.py",
     "docs/schemas/outcome-api.v1.json"
    ],
    "tests": [
@@ -2747,7 +2747,7 @@
   "W24-08": {
    "status": "TESTED",
    "evidence": [
-    "src/memory_fabric/outcome_typed/rollout.py"
+    "labs/src/memory_fabric_labs/outcome_typed/rollout.py"
    ],
    "tests": [
     "tests/test_research_and_launch.py::Rollout"

@@ -31,8 +31,8 @@ SCHEMA_ID = "memory-fabric.repro-capsule.v1"
 SOURCES = ("benchmarks/outcome_episode.py", "benchmarks/outcome_arms.py",
            "benchmarks/outcome_ablation.py", "benchmarks/outcome_worlds_extra.py",
            "benchmarks/outcome_retrieval_baselines.py", "benchmarks/outcome_poisoning.py",
-           "benchmarks/outcome_worlds_typed.py", "src/memory_fabric/outcome_typed/episode.py",
-           "src/memory_fabric/outcome_typed/cdm_dispatch.py")
+           "benchmarks/outcome_worlds_typed.py", "labs/src/memory_fabric_labs/outcome_typed/episode.py",
+           "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py")
 
 
 def _digest(value: Any) -> str:

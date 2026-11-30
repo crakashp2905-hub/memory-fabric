@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     AgentEpisodeAudit,
     AgentObservation,
     AgentRuntime,
     AgentStep,
     ToolOutput,
 )
-from memory_fabric.outcome_protocol.boundary import EvaluatorPort
-from memory_fabric.outcome_protocol.outcomes import OracleTask, TerminalResult, OutcomeStatus
-from memory_fabric.outcome_protocol import RecoveryEpisode, operator_trace
+from memory_fabric_labs.outcome_protocol.boundary import EvaluatorPort
+from memory_fabric_labs.outcome_protocol.outcomes import OracleTask, TerminalResult, OutcomeStatus
+from memory_fabric_labs.outcome_protocol import RecoveryEpisode, operator_trace
 
 
 def test_audit_reconstructs_observations_steps_failure_and_terminal_grade() -> None:

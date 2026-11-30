@@ -26,9 +26,9 @@ import json
 import sys
 from typing import Any, Sequence
 
-from memory_fabric.causal_replay.semantic import calibration
-from memory_fabric.causal_replay.semantic.advice import Advisor, Question
-from memory_fabric.causal_replay.semantic.observations import Predicate, evaluate, extract
+from memory_fabric_labs.causal_replay.semantic import calibration
+from memory_fabric_labs.causal_replay.semantic.advice import Advisor, Question
+from memory_fabric_labs.causal_replay.semantic.observations import Predicate, evaluate, extract
 
 from . import vega_next_worlds as worlds
 
@@ -135,7 +135,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--pilot-seeds", type=int, help="pilot seeds (default: same as --seeds)")
     parser.add_argument("--pilot-seed-offset", type=int, default=0)
     args = parser.parse_args(argv)
-    from memory_fabric.adapters.vega_u import VegaClient
+    from memory_fabric_labs.adapters.vega_u import VegaClient
     client = VegaClient(args.vega_url)
     pilot = None if args.pilot_seeds is None else range(args.pilot_seed_offset,
                                                          args.pilot_seed_offset + args.pilot_seeds)

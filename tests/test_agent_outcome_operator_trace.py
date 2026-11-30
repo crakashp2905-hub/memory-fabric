@@ -4,10 +4,10 @@ import hashlib
 
 from memory_fabric import MemoryFabric
 from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     RecoveryEpisode, explain_task_outcome, operator_trace,
 )
-from memory_fabric.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memory_fabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
 
 
 def test_operator_trace_shows_failure_recovery_reauthorization_and_separate_verdict() -> None:

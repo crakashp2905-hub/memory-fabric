@@ -270,3 +270,10 @@ __all__ = [
     "LineageView",
     "Explanation",
 ]
+
+# Lets the old research-package import paths keep working (with a DeprecationWarning, until
+# 2027-03-31) when memory-fabric-labs is installed, and fail with an install hint when it is
+# not. Placed last so it never shadows a name this module legitimately defines.
+from ._labs_redirect import install as _install_labs_redirect  # noqa: E402
+
+_install_labs_redirect()

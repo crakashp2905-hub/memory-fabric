@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric.outcome_typed import (
+from memory_fabric_labs.outcome_typed import (
     OutcomeBenefitLabel, PolicyFlipLabel, ReplayContractStatus,
     ReplayFidelityLabel, build_authorized_replay_contract,
     dispatch_counterfactual_replay, label_counterfactual_evidence,

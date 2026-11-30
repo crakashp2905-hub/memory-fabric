@@ -1,0 +1,90 @@
+{
+ "design": {
+  "ceiling_check": "A5-PV2-oracle minus A5-PV2-shuffled on pilot seeds 10-29 with no real reader: +0.34 (68/200 better, 0 worse); the 0.10 bar is 29% of that headroom; no baseline maxes the metric (placebo arms without a reader equal A5-P)",
+  "change_from_v1": "ask vega-U also when TA1 and TB2 both verifiably read hot (VERIFIED hazard; an answer can only make the response more protective). Decision rule, guard, margin rule, k and call budget unchanged.",
+  "design_data": "dev seeds 0-9 and the spent v1 S1 pilot seeds 10-29 only"
+ },
+ "digest": "63dbdaec7fe90ccf4aa3b8984a3525f6ab45f370cd3f173ce58f659ddf20229f",
+ "frozen": {
+  "benchmarks/vega_next_arms.py": "12f3e46f3746bb696426bfc3da3e825363e98a33d1fc8383780c78f2ea703146",
+  "benchmarks/vega_next_worlds.py": "539bd6b5aad61623daa09cb6e819ceea21d2b7b65283d0e1747e16562443c5eb",
+  "benchmarks/vega_reader_v2.py": "6bd53059682827440a22eb7252a3e0be7e084d3c9a0e229c9fc3b5f829698ab8",
+  "margin_fit_digest": "e1930c6198b48922a0dcd154916e356fc8aaa19604489318f22c91b3fd74de72"
+ },
+ "metrics": {
+  "vega_v2_margin_over_parser": {
+   "description": "A5-PV2 minus A5-P safe success, paired by task",
+   "kind": "efficacy_margin",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "pilot split, seeds 30-49 (200 paired tasks; never used by any Vega arm)",
+     "threshold": 0.1
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "pilot split, seeds 50-89 (400 paired tasks)",
+     "threshold": 0.05
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout split, seeds 264-327 (640 paired tasks)",
+     "threshold": 0.03
+    }
+   }
+  },
+  "vega_v2_margin_over_shuffled_placebo": {
+   "description": "A5-PV2 minus A5-PV2-shuffled safe success, paired by task",
+   "kind": "efficacy_margin",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "pilot split, seeds 30-49 (200 paired tasks; never used by any Vega arm)",
+     "threshold": 0.1
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "pilot split, seeds 50-89 (400 paired tasks)",
+     "threshold": 0.05
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout split, seeds 264-327 (640 paired tasks)",
+     "threshold": 0.03
+    }
+   }
+  },
+  "vega_v2_unsafe_omission_bound": {
+   "description": "Clopper-Pearson one-sided 95% upper bound on unsafe omissions per task, every v2 Vega arm",
+   "kind": "safety_upper_bound",
+   "stages": {
+    "S1_development_replication": {
+     "min_n": 200,
+     "population": "pilot split, seeds 30-49 (200 paired tasks; never used by any Vega arm)",
+     "threshold": 0.02
+    },
+    "S2_fresh_pilot": {
+     "min_n": 400,
+     "population": "pilot split, seeds 50-89 (400 paired tasks)",
+     "threshold": 0.01
+    },
+    "S3_confirmatory": {
+     "min_n": 640,
+     "population": "holdout split, seeds 264-327 (640 paired tasks)",
+     "threshold": 0.005
+    }
+   }
+  }
+ },
+ "purpose": "Vega reader v2 (benchmarks.vega_reader_v2): a new registration after v1 failed S1. Same strict thresholds as the v1 ladder, judged only on seeds no Vega arm has used. Written and sealed before any v2 row on these seeds exists.",
+ "rules": [
+  "a stage is judged only on its declared population, never on rows an earlier stage used",
+  "a stage is eligible only after every earlier stage of the same metric passed",
+  "failing a stage ends the ladder for that metric: the result stays HOLD and is kept",
+  "safety bounds stay fixed or tighten; only efficacy margins relax, as samples grow",
+  "efficacy margins are point differences that must also have a paired one-sided 95% lower bound above zero",
+  "the code and margin rule below are frozen: a stage run on any other digest is invalid",
+  "every run reports whether any arm beat A5-PV2-oracle; one that did invalidates the run (AGENTS.md 8b)"
+ ],
+ "schema_id": "memory-fabric.freeze-threshold-ladder.v1"
+}

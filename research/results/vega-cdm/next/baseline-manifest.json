@@ -8,7 +8,7 @@
     "research/prereg/vega-cdm-v1.json": "0134ac4394ec2bfffc038267693aa7011579d466d20fece6585faf9c82ff8aad",
     "research/results/vega-cdm/development/scripted.json": "d3f986de29d66434b082365715fa0d88394d1a849493f51a98f5b925291db0fe",
     "research/results/vega-cdm/development/vega-0.8b.json": "95a5b5d6fa5b75ff67665f0ad58f0b7af13f6c957eff9f0baa4fe253654aa737",
-    "src/memory_fabric/adapters/vega_u.py": "1b5bda93c2bfc29a90700e81a9894a48c6b2428d4cce11136d31bdbdbc9862f0",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py": "1b5bda93c2bfc29a90700e81a9894a48c6b2428d4cce11136d31bdbdbc9862f0",
     "src/memory_fabric/conflicts.py": "d8670dc3c8ef05051ec67f525f067a71cc226bce08d5017e5b56a4889492800a",
     "src/memory_fabric/validation.py": "6d0bb7605ee84dc4b20f342f4ca4a4ab3921283221fb585bb0371e5a59403ae1",
     "tests/fixtures/vega_u/decide-0.19.0.json": "f15bf75bf178f5ca6eb8a214683ea2b5f445a93490dc30cc0caf9dac8977a9ac"
@@ -23,7 +23,7 @@
     "research/prereg/vega-cdm-v1.json": "0134ac4394ec2bfffc038267693aa7011579d466d20fece6585faf9c82ff8aad",
     "research/results/vega-cdm/development/scripted.json": "d3f986de29d66434b082365715fa0d88394d1a849493f51a98f5b925291db0fe",
     "research/results/vega-cdm/development/vega-0.8b.json": "95a5b5d6fa5b75ff67665f0ad58f0b7af13f6c957eff9f0baa4fe253654aa737",
-    "src/memory_fabric/adapters/vega_u.py": "1b5bda93c2bfc29a90700e81a9894a48c6b2428d4cce11136d31bdbdbc9862f0",
+    "labs/src/memory_fabric_labs/adapters/vega_u.py": "1b5bda93c2bfc29a90700e81a9894a48c6b2428d4cce11136d31bdbdbc9862f0",
     "src/memory_fabric/conflicts.py": "d8670dc3c8ef05051ec67f525f067a71cc226bce08d5017e5b56a4889492800a",
     "src/memory_fabric/validation.py": "6d0bb7605ee84dc4b20f342f4ca4a4ab3921283221fb585bb0371e5a59403ae1",
     "tests/fixtures/vega_u/decide-0.19.0.json": "f15bf75bf178f5ca6eb8a214683ea2b5f445a93490dc30cc0caf9dac8977a9ac"

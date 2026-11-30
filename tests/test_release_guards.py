@@ -84,7 +84,7 @@ class ContractMutations(unittest.TestCase):
     """Each manipulation of evidence is rejected by the evaluator or a gate (W23-06)."""
 
     def test_a_flipped_hidden_outcome_breaks_the_seal(self) -> None:
-        from memory_fabric.outcome_typed.observations import OracleTask
+        from memory_fabric_labs.outcome_typed.observations import OracleTask
 
         oracle, capability = OracleTask.seal_for_evaluator(
             "task-m1", {"truth": {"value": 4}, "eligibility": {}, "reward": {}})
@@ -165,7 +165,7 @@ class DependencyClosure(unittest.TestCase):
         import ast
 
         stdlib = set(sys.stdlib_module_names)
-        files = sorted((ROOT / "src/memory_fabric/outcome_typed").glob("*.py"))
+        files = sorted((ROOT / "labs/src/memory_fabric_labs/outcome_typed").glob("*.py"))
         files.append(ROOT / "src/memory_fabric/observability/outcomes.py")
         for path in files:
             tree = ast.parse(path.read_text())
@@ -178,11 +178,12 @@ class DependencyClosure(unittest.TestCase):
                     continue
                 for name in names:
                     top = name.split(".")[0]
-                    self.assertTrue(top in stdlib or top == "memory_fabric",
+                    self.assertTrue(top in stdlib or top in ("memory_fabric", "memory_fabric_labs"),
                                     f"{path.name} imports {name}")
 
     def test_the_scripted_demo_runs_with_site_packages_disabled(self) -> None:
-        env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+            [str(ROOT / "src"), str(ROOT / "labs" / "src"), str(ROOT)]))
         done = subprocess.run([sys.executable, "-S", "-m", "benchmarks.outcome_episode", "--seed", "1"],
                               cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
         self.assertEqual(done.returncode, 0, done.stderr)

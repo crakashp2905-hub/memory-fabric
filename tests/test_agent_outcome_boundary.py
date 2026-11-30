@@ -5,10 +5,10 @@ import random
 
 import pytest
 
-import memory_fabric.outcome_protocol as agent_api
-from memory_fabric.outcome_protocol.boundary import build_episode_boundary
-from memory_fabric.outcome_protocol.observations import AgentObservation, AgentStep
-from memory_fabric.outcome_protocol.outcomes import (
+import memory_fabric_labs.outcome_protocol as agent_api
+from memory_fabric_labs.outcome_protocol.boundary import build_episode_boundary
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_protocol.outcomes import (
     EffectReceipt, OracleTask, TerminalResult,
 )
 

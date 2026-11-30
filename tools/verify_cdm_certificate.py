@@ -11,7 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.causal_replay.certificates import verify  # noqa: E402
+from memory_fabric_labs.causal_replay.certificates import verify  # noqa: E402
 
 
 def verify_json(data: str) -> bool:

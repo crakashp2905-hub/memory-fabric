@@ -20,7 +20,7 @@ when a later stage fails):
                 model, ``REAL_AGENT_NOT_RUN`` - never a scripted substitute, never a failure
 
 The report renders a release-evidence matrix in which each gate carries only its
-own evidence type (``memory_fabric.outcome_typed.evidence``): this gate can make
+own evidence type (``memory_fabric_labs.outcome_typed.evidence``): this gate can make
 the synthetic outcome gate ``SCRIPTED_PASS``, and nothing else. Main CI, model
 attacks, real agents, confirmatory evidence and independent review stay
 ``NOT_RUN`` unless their own evidence is supplied. Exit 1 if a required stage
@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.outcome_typed.evidence import (  # noqa: E402
+from memory_fabric_labs.outcome_typed.evidence import (  # noqa: E402
     EvidenceType, GateEvidence, OutcomeEvidenceStatus, release_evidence_matrix,
 )
 

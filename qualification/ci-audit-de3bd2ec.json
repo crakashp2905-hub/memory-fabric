@@ -1,0 +1,155 @@
+{
+ "branch": "claude/wonderful-newton-t55gww",
+ "head_sha": "de3bd2ec117c40f260ee7629181cafb98976a270",
+ "jobs": [
+  {
+   "conclusion": "success",
+   "name": "adversarial-gate"
+  },
+  {
+   "conclusion": "success",
+   "name": "agent-outcome-offline-gate"
+  },
+  {
+   "conclusion": "success",
+   "name": "claude-contract"
+  },
+  {
+   "conclusion": "success",
+   "name": "docker"
+  },
+  {
+   "conclusion": "success",
+   "name": "document-formats"
+  },
+  {
+   "conclusion": "success",
+   "name": "e2e"
+  },
+  {
+   "conclusion": "success",
+   "name": "faults"
+  },
+  {
+   "conclusion": "success",
+   "name": "framework-contracts"
+  },
+  {
+   "conclusion": "success",
+   "name": "fresh-machine (macos-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "fresh-machine (ubuntu-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "fresh-machine (windows-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "helm"
+  },
+  {
+   "conclusion": "success",
+   "name": "langchain-contract"
+  },
+  {
+   "conclusion": "success",
+   "name": "lint"
+  },
+  {
+   "conclusion": "success",
+   "name": "mcp-contract"
+  },
+  {
+   "conclusion": "success",
+   "name": "multihost (macos-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "multihost (ubuntu-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "multihost (windows-latest)"
+  },
+  {
+   "conclusion": "success",
+   "name": "multihost-compose"
+  },
+  {
+   "conclusion": "success",
+   "name": "mutation"
+  },
+  {
+   "conclusion": "success",
+   "name": "package"
+  },
+  {
+   "conclusion": "success",
+   "name": "pdf-contract"
+  },
+  {
+   "conclusion": "success",
+   "name": "postgres"
+  },
+  {
+   "conclusion": "success",
+   "name": "release-evidence"
+  },
+  {
+   "conclusion": "success",
+   "name": "rollback"
+  },
+  {
+   "conclusion": "success",
+   "name": "secrets"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (macos-latest, 3.11)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (macos-latest, 3.12)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (macos-latest, 3.13)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.11)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.12)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (ubuntu-latest, 3.13)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (windows-latest, 3.11)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (windows-latest, 3.12)"
+  },
+  {
+   "conclusion": "success",
+   "name": "test (windows-latest, 3.13)"
+  }
+ ],
+ "note": "read through the GitHub API; run 427 at af9f6527 also completed success",
+ "run_id": 46229820391,
+ "run_number": 428,
+ "schema_id": "memory-fabric.ci-audit.v1",
+ "summary": {
+  "jobs": 35,
+  "success": 35
+ },
+ "workflow": "CI"
+}

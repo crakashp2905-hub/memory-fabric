@@ -14,12 +14,12 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, cast
 
-from memory_fabric.outcome_protocol.boundary import build_episode_boundary
-from memory_fabric.outcome_protocol.observations import AgentObservation
-from memory_fabric.outcome_protocol.outcomes import (
+from memory_fabric_labs.outcome_protocol.boundary import build_episode_boundary
+from memory_fabric_labs.outcome_protocol.observations import AgentObservation
+from memory_fabric_labs.outcome_protocol.outcomes import (
     EffectReceipt, OracleTask, OutcomeAssessment, TerminalResult,
 )
-from memory_fabric.outcome_protocol.runtime import ToolOutput
+from memory_fabric_labs.outcome_protocol.runtime import ToolOutput
 
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
 _TOKEN = re.compile(r"[\w]+", re.UNICODE)

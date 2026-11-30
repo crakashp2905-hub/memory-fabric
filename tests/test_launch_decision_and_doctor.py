@@ -117,7 +117,7 @@ class NoOverclaimedIntegrity(unittest.TestCase):
 class Doctor(unittest.TestCase):
     def test_reports_the_canonical_runtime_roles_and_ledger(self) -> None:
         report = doctor.diagnose()
-        self.assertEqual(report["outcome_runtime"]["canonical"], "memory_fabric.outcome_typed")
+        self.assertEqual(report["outcome_runtime"]["canonical"], "memory_fabric_labs.outcome_typed")
         self.assertTrue(all(v["deprecated"] for v in report["outcome_runtime"]["legacy"].values()))
         self.assertEqual(report["agent_visibility"]["tools_by_role"]["executor"], ["execute_proposal"])
         self.assertTrue(report["recovery"]["enabled_by_default"])

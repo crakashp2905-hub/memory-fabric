@@ -91,8 +91,8 @@ class CdmRegistration(unittest.TestCase):
 
 class Rollout(unittest.TestCase):
     def test_cdm_is_advisory_by_default_and_advances_only_on_evidence(self) -> None:
-        from memory_fabric.outcome_typed.rollout import Rollout as R
-        from memory_fabric.outcome_typed.rollout import RolloutRefused
+        from memory_fabric_labs.outcome_typed.rollout import Rollout as R
+        from memory_fabric_labs.outcome_typed.rollout import RolloutRefused
 
         rollout = R()
         self.assertTrue(rollout.advisory("cdm"))
@@ -105,8 +105,8 @@ class Rollout(unittest.TestCase):
 
     def test_rollback_restores_the_last_qualified_flags_and_leaves_the_log_alone(self) -> None:
         from memory_fabric import MemoryFabric
-        from memory_fabric.outcome_typed.rollout import DEFAULTS
-        from memory_fabric.outcome_typed.rollout import Rollout as R
+        from memory_fabric_labs.outcome_typed.rollout import DEFAULTS
+        from memory_fabric_labs.outcome_typed.rollout import Rollout as R
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)
@@ -119,7 +119,7 @@ class Rollout(unittest.TestCase):
         self.assertTrue(fabric.log.chain.verify(fabric.log.read()).ok)
 
     def test_the_launch_doc_matches_the_flag_defaults(self) -> None:
-        from memory_fabric.outcome_typed.rollout import DEFAULTS
+        from memory_fabric_labs.outcome_typed.rollout import DEFAULTS
 
         text = (ROOT / "docs" / "AGENT_LAUNCH_READINESS.md").read_text()
         for feature, default in DEFAULTS.items():

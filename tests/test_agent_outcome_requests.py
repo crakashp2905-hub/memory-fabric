@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from memory_fabric.outcome_protocol import (
+from memory_fabric_labs.outcome_protocol import (
     MAX_TOOL_REQUEST_BYTES,
     AgentObservation,
     AgentRuntime,

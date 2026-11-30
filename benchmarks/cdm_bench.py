@@ -12,9 +12,9 @@ import time
 from pathlib import Path
 from typing import cast
 
-from memory_fabric.causal_replay.bayes import BinaryNode
-from memory_fabric.causal_replay.policy import ThresholdPolicy
-from memory_fabric.causal_replay.state import Observation, update
+from memory_fabric_labs.causal_replay.bayes import BinaryNode
+from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
+from memory_fabric_labs.causal_replay.state import Observation, update
 from benchmarks.cdm_battery_world import independent_oracle
 
 

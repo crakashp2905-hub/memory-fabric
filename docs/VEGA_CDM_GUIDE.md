@@ -37,7 +37,7 @@ caller falls back to its deterministic path.
 ## Connect
 
 ```python
-from memory_fabric.adapters.vega_u import VegaClient
+from memory_fabric_labs.adapters.vega_u import VegaClient
 client = VegaClient("http://127.0.0.1:8011")   # loopback only; proxies are bypassed
 client.handshake()                              # fails closed on any identity mismatch
 ```

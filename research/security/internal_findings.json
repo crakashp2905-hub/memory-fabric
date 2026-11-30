@@ -132,6 +132,56 @@
       "verification_tests": ["tests/test_access_log_chain.py"]
     },
     {
+      "id": "D1",
+      "title": "Outbound HTTP clients followed any urllib scheme, including file://",
+      "severity": "low",
+      "status": "fixed",
+      "exploit_preconditions": "Control of an outbound endpoint setting: an Ollama or System One host, a federation peer endpoint, or `doctor --webhook`. urlopen on file:// would read a local file into the response path. Found by Bandit B310 and Semgrep dynamic-urllib-use-detected (DefectDojo review 2026-11-28).",
+      "verified_fix": "memory_fabric.urls.require_http_url refuses any scheme but http/https and host-less URLs; the adapters check at construction, federation checks when a request is sent (inbound-only peers keep placeholder endpoints), doctor reports and skips a bad webhook.",
+      "verification_tests": ["tests/test_outbound_url_safety.py::test_other_schemes_and_hostless_urls_are_refused", "tests/test_outbound_url_safety.py::test_clients_refuse_non_http_hosts", "tests/test_outbound_url_safety.py::test_doctor_webhook_refuses_file_url"],
+      "limitations": ["Destination hosts are not allow-listed; an operator may still point a client at any http(s) host"]
+    },
+    {
+      "id": "D2",
+      "title": "Identifier extraction regex was quadratic (ReDoS)",
+      "severity": "medium",
+      "status": "fixed",
+      "exploit_preconditions": "Text reaching causal_replay.semantic.support.identifiers: a 40 kB run like 'a-a-a-...' took 6.4 s of CPU per call. Found by Semgrep regex_dos and confirmed by timing.",
+      "verified_fix": "The two lookaheads are evaluated once per [A-Za-z0-9-] run instead of from every word boundary; output equals the original regex on 200,000 random strings (20,000 in the test) and the adversarial input now takes ~5 ms.",
+      "verification_tests": ["tests/test_outbound_url_safety.py::test_identifiers_match_the_original_regex_and_run_in_linear_time"],
+      "limitations": []
+    },
+    {
+      "id": "D3",
+      "title": "Knowledge compiler parsed DOCX XML without refusing DTD/entity declarations",
+      "severity": "low",
+      "status": "fixed",
+      "exploit_preconditions": "An uploaded .docx whose document.xml declares entities. Python's expat does not fetch external entities and limits amplification, so impact was bounded; document_formats already refused declarations. Found by Bandit B314 and Semgrep use-defused-xml.",
+      "verified_fix": "compile_docx applies the same UTF-8 and no-DOCTYPE/ENTITY contract as document_formats before parsing.",
+      "verification_tests": ["tests/test_outbound_url_safety.py::test_knowledge_compiler_refuses_entity_declarations"],
+      "limitations": []
+    },
+    {
+      "id": "D4",
+      "title": "documents extra allowed pypdf versions with 25 published advisories",
+      "severity": "medium",
+      "status": "fixed",
+      "exploit_preconditions": "An install that resolves pypdf without uv.lock (pip install memory-fabric[documents]) could pick pypdf < 6.21.4, which has 25 advisories (PYSEC-2026-4153..4160, CVE-2026-113786..119209) for crafted PDFs. uv.lock already pinned 6.21.4. Found by pip-audit.",
+      "verified_fix": "pyproject documents extra floor raised to pypdf>=6.21.4,<7 (lockfile specifier updated); pip-audit over the exported uv.lock reports no known vulnerabilities in 333 packages.",
+      "verification_tests": ["tests/test_outbound_url_safety.py::test_documents_extra_excludes_pypdf_versions_with_known_advisories"],
+      "limitations": []
+    },
+    {
+      "id": "D5",
+      "title": "Container image had no HEALTHCHECK",
+      "severity": "low",
+      "status": "fixed",
+      "exploit_preconditions": "Operational: an orchestrator could not tell a hung server from a healthy one. Found by Trivy DS-0026.",
+      "verified_fix": "Dockerfile HEALTHCHECK opens a connection and accepts any HTTP answer (every route needs the token, so 401 means alive).",
+      "verification_tests": ["tests/test_outbound_url_safety.py::test_container_image_declares_a_healthcheck"],
+      "limitations": []
+    },
+    {
       "id": "O7",
       "title": "Independent security audit has not been commissioned",
       "severity": "external",

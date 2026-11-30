@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric.outcome_typed.cdm_dispatch import (
+from memory_fabric_labs.outcome_typed.cdm_dispatch import (
     NON_REPLAYABLE, REPLAYED, RESOLVED_BY_ALTERNATE_SOURCE, SKIP_BUDGET, SKIP_INDEPENDENT,
     SKIP_NO_ALTERNATIVE, DecisionRecord, always_on, dispatch, utility_ledger,
 )

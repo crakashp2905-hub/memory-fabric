@@ -19,12 +19,12 @@ from benchmarks.outcome_episode import (
     run_governed_episode, seeded_ids,
 )
 from memory_fabric import MemoryFabric
-from memory_fabric.outcome_typed.episode import (
+from memory_fabric_labs.outcome_typed.episode import (
     ROLES, TRANSITIONS, ActorTrace, EpisodeBudget, EpisodeLimits, GovernedMemoryPort,
     HostOutcome, Phase, Proposal, TerminalStatus, ToolRejected, default_tools,
     json_decisions, run_episode, trace_digest,
 )
-from memory_fabric.outcome_typed.observations import AgentObservation, AgentStep
+from memory_fabric_labs.outcome_typed.observations import AgentObservation, AgentStep
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -337,7 +337,7 @@ class TraceAndWorld(unittest.TestCase):
         world, _ = build_correction_task(1)
         with self.assertRaises(ValueError):
             AgentObservation("t1", "x", ({"world": world},), (), {})
-        source = (ROOT / "src" / "memory_fabric" / "outcome_typed" / "episode.py").read_text()
+        source = (ROOT / "labs" / "src" / "memory_fabric_labs" / "outcome_typed" / "episode.py").read_text()
         imported = {node.module for node in ast.walk(ast.parse(source))
                     if isinstance(node, ast.ImportFrom) and node.module}
         self.assertFalse(any(name.startswith(("benchmarks", "experiments")) for name in imported))
@@ -400,7 +400,7 @@ class NegativeControlsAndIntegrity(unittest.TestCase):
 class IdempotencyThroughThePort(unittest.TestCase):
     def test_a_reused_effect_key_with_changed_parameters_is_refused(self) -> None:
         from memory_fabric import MemoryFabric
-        from memory_fabric.outcome_typed.episode import Proposal
+        from memory_fabric_labs.outcome_typed.episode import Proposal
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)

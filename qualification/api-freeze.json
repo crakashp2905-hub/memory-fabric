@@ -5,6 +5,12 @@
    "inventory_sha256": "b92af45c1750cfd1d11d0ba2aa66d5dd17bccfc6304e64b10c926203cfa6fff1",
    "justification": "break-fix: a stale or unbound human approval could authorize a modified action at execution time",
    "test_or_threat": "freeze plan F02-05; tests/test_authority.py::ExactActionGrants::test_a_stale_or_unbound_approval_is_void_at_execution, tests/test_action_fence_typed.py::ApprovalBinding"
+  },
+  {
+   "change": "stability-tier reclassification for 17 core modules (decay, docsource, document_formats, import_preview, portable, mcp.__init__/stdio/tools/wire, observability.outcomes, compaction, context_map, independence, navigation, summary_dependencies, lossless_compaction, knowledge_compiler): experimental -> beta",
+   "inventory_sha256": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
+   "justification": "evidence-based promotion, not a behaviour change: no signature, output shape or test changed. Each module is reachable, without reaching into an internal submodule by hand, from a documented CLI command, the MCP server, the dashboard, or another already-promoted module; the 20 experimental modules with no such path were left as they were.",
+   "test_or_threat": "qualification/experimental-promotion-2026-11-29.json (full reachability evidence per module); AGENTS.md principle 9 (promotion needs evidence and the owner's decision)"
   }
  ],
  "freeze_base_sha": "4c3ed1ff70806f08ee1bc04ce64bac1157fce306",
