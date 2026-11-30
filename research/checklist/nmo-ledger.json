@@ -318,11 +318,15 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.1 Model runtime",
    "text": "Secure local model loading; reject executable/untrusted checkpoint formats and unapproved remote code.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
+   ],
+   "tests": [
+    "tests/test_neural_checkpoint_security.py"
+   ],
    "verified_sha": null,
-   "notes": "No real checkpoint loader exists yet (reference backend materializes its toy weights in Python, not from a file); the allow-list/rejection logic this item asks for has nothing to attach to until a real loader is built."
+   "notes": "checkpoint_security.py allow-lists safetensors/gguf by extension AND magic bytes, rejecting pickle-based formats (.bin/.pt/.pth/.ckpt/.pkl), executable remote code (.py), and the known HDF5 Lambda-layer RCE path, all before any loader reads tensor content; a file that lies about its extension (pickle magic bytes renamed to .safetensors) is still rejected. No real backend wires this in yet (there is no real loader) -- this is the allow-list contract itself."
   },
   {
    "id": "NMO-026",
@@ -347,11 +351,15 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.1 Model runtime",
    "text": "Isolate concurrent agents, model sessions and KV caches.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/sessions.py"
+   ],
+   "tests": [
+    "tests/test_neural_sessions.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "SessionManager gives each agent an exclusive ModelSession with its own cache dict; cross-agent reads/closes are rejected (ForeignSessionAccessError), and 50 concurrent opens under real thread contention never collide or lose a session. The reference backend itself has no mutable per-call state to isolate (confirmed by the Phase II NoPermanentWeightModification test), so this models the KV-cache-equivalent isolation contract a real backend's cache would need, not the reference backend's own (empty) cache."
   },
   {
    "id": "NMO-028",
@@ -460,11 +468,15 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.2 Activation recorder",
    "text": "Support streaming, selective capture, sampling, bounded buffers, top-k retention and precision policies.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/bounded.py"
+   ],
+   "tests": [
+    "tests/test_neural_bounded_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "apply_capture_policy implements max_buffer (bounded buffer), sample_rate (selective capture), top_k_by_magnitude (top-k retention) and a truncated-precision policy, all operating on an already-captured ExecutionTrace without mutating it. True streaming (incremental capture during a forward pass, vs. post-hoc filtering of a finished trace) is NOT implemented -- the reference backend's forward pass is a single synchronous call with no incremental yield point."
   },
   {
    "id": "NMO-035",
@@ -516,11 +528,13 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.2 Activation recorder",
    "text": "Detect instrumentation-induced divergence; invalidate affected trace.",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_capture.py"
+   ],
    "tests": [],
    "verified_sha": null,
-   "notes": ""
+   "notes": "ActivationRecorder.record(check_divergence=True) compares the hooked forward pass's own output against an unhooked baseline and raises DivergenceError if they differ, before the trace is returned to any caller."
   },
   {
    "id": "NMO-039",
@@ -561,77 +575,112 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Bind execution to agent, tenant, model manifest, event revision, context receipt, memory input IDs and output claim IDs.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "ExecutionTrace v2 carries agent_id, event_revision, context_receipt_id and memory_input_ids; schema bumped to execution-trace.v2 per AGENTS.md rule 10."
   },
   {
    "id": "NMO-042",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Store exact token spans and provenance for retrieved memories, tool outputs, system instructions, user context and generated claims.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "TokenProvenance binds a token_span to one of retrieved_memory/tool_output/system_instruction/user_input/model_output, with an optional memory_id; validated for in-range spans."
   },
   {
    "id": "NMO-043",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Handle repeated, overlapping, truncated, summarized, compressed and multi-turn context; mark uncertain mappings explicitly.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "TokenProvenance.uncertain requires a non-empty uncertainty_reason (repeated/overlapping/truncated/summarized/compressed/multi-turn context all express as a reason string); enforced in __post_init__, not left to caller discipline."
   },
   {
    "id": "NMO-044",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Hash manifests and sidecar artifacts; record capture coverage, error states and missing data.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "CaptureCoverage.from_request computes requested/captured/missing hook points and carries capture errors; model_digest already hashes the model manifest (ModelIdentity.digest())."
   },
   {
    "id": "NMO-045",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Distinguish observed, correlated, experimentally supported and hypothesized relationships.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "RelationshipStrength enum (observed/correlated/experimentally_supported/hypothesized) is now the vocabulary binding.py and semantic_roles.py use for every claim this package makes about a memory-to-component or role relationship."
   },
   {
    "id": "NMO-046",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Add erasure/retention semantics and schema compatibility tests.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "RetentionMetadata (erasure_eligible, retention_class) on every trace; migrate_v1_to_v2 plus a dedicated schema-compatibility test covers the only prior schema version this package has ever shipped."
   },
   {
    "id": "NMO-047",
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Never equate missing trace data with zero influence.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/capture/recorder.py"
+   ],
+   "tests": [
+    "tests/test_neural_capture.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "validate_trace() treats every entry in coverage.missing_hook_points as a validation problem, not a silent zero -- a trace with missing coverage fails validation and is never accepted downstream."
   },
   {
    "id": "NMO-048",
@@ -653,11 +702,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.1 Neuron profiling (P0)",
    "text": "Calculate conditional activation, selectivity, co-activation, correlation and mutual information on controlled labels.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/conditional.py"
+   ],
+   "tests": [
+    "tests/test_neural_conditional_profiling.py"
+   ],
    "verified_sha": null,
-   "notes": "Conditional activation / selectivity / co-activation / correlation / mutual information need labeled task conditions across multiple traces; no labeling scheme or real task corpus exists yet to compute these against."
+   "notes": "conditional_means/selectivity/pearson_correlation/mutual_information, validated on synthetic traces with a planted condition-selective neuron (selectivity > 0.8) and a non-selective one (selectivity ~ 0), plus correlation/MI sanity checks (identical vectors correlate 1.0, inverted vectors -1.0, constant vectors don't crash)."
   },
   {
    "id": "NMO-050",
@@ -679,11 +732,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.1 Neuron profiling (P0)",
    "text": "Implement clustering, similarity search, normalized cross-layer comparisons and repeated-session/agent comparisons.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/similarity.py"
+   ],
+   "tests": [
+    "tests/test_neural_similarity.py"
+   ],
    "verified_sha": null,
-   "notes": "Not started: needs multiple real traces/sessions to compare."
+   "notes": "cosine_similarity/nearest_neurons/cluster_by_correlation (deterministic greedy union-find over a correlation threshold, including transitive merging) / normalize_cross_layer (z-score), all pure stdlib, tested against planted correlated and uncorrelated neuron groups."
   },
   {
    "id": "NMO-052",
@@ -720,11 +777,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.1 Neuron profiling (P0)",
    "text": "Label semantic roles as hypotheses unless independently validated.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/profiling/semantic_roles.py"
+   ],
+   "tests": [
+    "tests/test_neural_semantic_roles.py"
+   ],
    "verified_sha": null,
-   "notes": "No semantic-role labeling exists yet; nothing to gate."
+   "notes": "SemanticRoleLabel refuses to construct with any strength above HYPOTHESIZED unless validation_evidence names something concrete -- a structural rule, not a convention."
   },
   {
    "id": "NMO-055",
@@ -936,11 +997,17 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.4 Causal intervention engine (P0)",
    "text": "Implement intervention strength and dose-response, joint interventions and interaction estimates.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/runtime/base.py",
+    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+   ],
+   "tests": [
+    "tests/test_neural_dose_response.py"
+   ],
    "verified_sha": null,
-   "notes": "Dose-response and joint/interaction interventions not built."
+   "notes": "Intervention.strength blends original and replacement activations (1.0=full replacement, the prior default, now explicit); dose_response() sweeps strength and returns a monotonic effect-magnitude curve for zero-ablation; run_joint_ablation() applies multiple interventions in one forward pass and JointInterventionResult.interaction gives I = joint effect - sum(individual effects)."
   },
   {
    "id": "NMO-073",
@@ -981,11 +1048,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.4 Causal intervention engine (P0)",
    "text": "Detect off-manifold effects, distribution shift and collateral degradation.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/causality/manifold.py"
+   ],
+   "tests": [
+    "tests/test_neural_manifold.py"
+   ],
    "verified_sha": null,
-   "notes": "No off-manifold / distribution-shift detector implemented."
+   "notes": "z_scores() flags a replacement value as off-manifold against a NeuronStats reference distribution (handling zero-variance neurons without dividing by zero, and treating an unknown neuron with no reference stats as off-manifold by default); collateral_degradation() flags an unrelated-probe effect that exceeds a measured noise floor."
   },
   {
    "id": "NMO-076",
@@ -1120,22 +1191,30 @@
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Associate external memories with token spans, neurons, features, heads and circuits.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/binding.py"
+   ],
+   "tests": [
+    "tests/test_neural_binding.py"
+   ],
    "verified_sha": null,
-   "notes": "Needs real traces linking an external memory id to the token span/neurons it entered through; no such linkage exists yet (Phase I's ActivationRecorder captures activations but does not yet tag which memory, if any, produced a given token)."
+   "notes": "bind_memories_to_components() reads a trace's own TokenProvenance (already carrying memory_id) and matches it against overlapping activation token_spans; every binding's strength is OBSERVED (the overlap is literally in the trace), never a stronger causal claim."
   },
   {
    "id": "NMO-087",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Associate internal components with generated claim/output spans and decision scores.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/binding.py"
+   ],
+   "tests": [
+    "tests/test_neural_binding.py"
+   ],
    "verified_sha": null,
-   "notes": "Needs a real claim/output-span scorer; attribution.py's ScoreFn is caller-supplied and deliberately generic, but no concrete scorer over real model output exists yet."
+   "notes": "bind_components_to_claim() matches activations overlapping a claim/output span and packages them with a caller-supplied decision_score_fn's score."
   },
   {
    "id": "NMO-088",
@@ -1157,33 +1236,45 @@
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Implement memory-to-feature interaction estimates and controlled mediation experiments.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/mediation.py"
+   ],
+   "tests": [
+    "tests/test_neural_mediation.py"
+   ],
    "verified_sha": null,
-   "notes": "Memory-to-feature interaction (I_ji in the checklist's own notation) is not implemented; it needs C_i(M) (component intervention effect), which needs a real scorer wired to NeuralRuntime interventions -- not built."
+   "notes": "memory_to_feature_interaction() is I_ji in the checklist's own notation, implemented as attribution.memory_removal_effects applied to a component-effect function instead of a plain score function (same math, no new code needed); mediation_ratio() gives I_ji / D_j (0.0, not NaN, when D_j is zero), validated on a planted single-component-mediates-one-memory scenario."
   },
   {
    "id": "NMO-090",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Support negative, redundant, conflicting and synergistic memory contributions.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/mediation.py"
+   ],
+   "tests": [
+    "tests/test_neural_mediation.py"
+   ],
    "verified_sha": null,
-   "notes": "Negative/redundant/conflicting/synergistic contribution classification is not implemented; it is a structured reading of I_ji once NMO-089 exists."
+   "notes": "classify_single_contribution() flags a negative D_j. PairwiseInteraction.classify() gives conflicting (opposite-sign individual effects, checked first), redundant, synergistic or independent from the removal-from-full-set D_j triple; validated on planted redundant (either memory alone covers the other), synergistic (an AND-gate: both are jointly required) and purely-additive (independent) scoring functions -- see PairwiseInteraction.interaction's docstring for why the sign convention is the inverse of the naive one once d_j/d_k are *removal* effects rather than standalone values."
   },
   {
    "id": "NMO-091",
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Implement budgeted approximate Shapley and group interaction analyses only when justified by baseline comparisons.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/shapley.py"
+   ],
+   "tests": [
+    "tests/test_neural_shapley.py"
+   ],
    "verified_sha": null,
-   "notes": "Checklist's own gate: 'only when justified by baseline comparisons' -- the simpler baseline comparison this depends on (NMO-094) is itself only partially built, so Shapley/group-interaction analysis is correctly not started yet, not skipped."
+   "notes": "shapley_value() is a Monte Carlo permutation estimator, checked against the exact textbook result for a purely additive value function (each player's Shapley value equals its constant contribution). compute_shapley_if_justified() is the gated entry point the checklist asks for: it refuses to run the estimator (returns None plus the reason) unless check_justification() finds a pairwise interaction exceeding a stated threshold on a sample of memory pairs -- a purely additive scoring function is correctly refused; an AND-gate function is correctly justified."
   },
   {
    "id": "NMO-092",

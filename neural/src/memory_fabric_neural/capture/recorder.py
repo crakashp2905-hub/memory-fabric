@@ -5,7 +5,7 @@ instrumenting the model never changed what it computed."""
 from __future__ import annotations
 
 from ..runtime.base import NeuralRuntime
-from .schema import ExecutionTrace, validate_trace
+from .schema import ExecutionTrace, TokenProvenance, validate_trace
 
 
 class InvalidTraceError(ValueError):
@@ -14,16 +14,34 @@ class InvalidTraceError(ValueError):
         self.problems = problems
 
 
+class DivergenceError(ValueError):
+    """checklist 3.2 NMO-038: raised when attaching hooks changed the model's own output --
+    the trace that triggered it must never be trusted for analysis."""
+
+
 class ActivationRecorder:
     def __init__(self, runtime: NeuralRuntime, *, tenant: str) -> None:
         self.runtime = runtime
         self.tenant = tenant
 
-    def record(self, tokens: list[int], hook_points: tuple[str, ...]) -> ExecutionTrace:
+    def record(self, tokens: list[int], hook_points: tuple[str, ...], *,
+               agent_id: str | None = None, event_revision: str | None = None,
+               context_receipt_id: str | None = None, memory_input_ids: tuple[str, ...] = (),
+               token_provenance: list[TokenProvenance] | None = None,
+               check_divergence: bool = False) -> ExecutionTrace:
         result = self.runtime.forward_with_hooks(tokens, hook_points)
+        if check_divergence:
+            baseline = self.runtime.forward_with_hooks(tokens, ()).output
+            if baseline != result.output:
+                raise DivergenceError(
+                    f"instrumentation changed the model's output for tokens={tokens}: "
+                    f"baseline={baseline} instrumented={result.output}"
+                )
         trace = ExecutionTrace.from_forward_result(
             tenant=self.tenant, identity=self.runtime.identity, tokens=tokens,
-            hook_points=hook_points, result=result,
+            hook_points=hook_points, result=result, agent_id=agent_id,
+            event_revision=event_revision, context_receipt_id=context_receipt_id,
+            memory_input_ids=memory_input_ids, token_provenance=token_provenance,
         )
         problems = validate_trace(trace, expected_hook_points=hook_points)
         if problems:

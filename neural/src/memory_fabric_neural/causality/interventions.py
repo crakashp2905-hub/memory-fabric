@@ -29,15 +29,68 @@ class InterventionResult:
 
 
 def run_ablation(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, layer: int,
-                  token_pos: int, kind: str, replacement: list[float] | None = None) -> InterventionResult:
+                  token_pos: int, kind: str, replacement: list[float] | None = None,
+                  strength: float = 1.0) -> InterventionResult:
     """One ablation at one site, plus the before/after/restored triple needed to show the effect
     is real and that nothing about the runtime's own state changed."""
     baseline = runtime.forward_with_hooks(tokens, ()).output
-    iv = Intervention(hook_point, layer, token_pos, kind, replacement)
+    iv = Intervention(hook_point, layer, token_pos, kind, replacement, strength=strength)
     intervened = runtime.forward_with_intervention(tokens, (), (iv,)).output
     restored = runtime.forward_with_hooks(tokens, ()).output
     effect = [a - b for a, b in zip(intervened, baseline)]
     return InterventionResult(baseline, intervened, restored, effect)
+
+
+def dose_response(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, layer: int,
+                   token_pos: int, kind: str, strengths: tuple[float, ...],
+                   replacement: list[float] | None = None) -> list[tuple[float, float]]:
+    """checklist 4.4, NMO-072: 'intervention strength and dose-response.' Returns
+    (strength, effect_magnitude) pairs; strength=0.0 is always a no-op (checked by the caller
+    of this module via test), so the curve has a real zero point, not an extrapolated one."""
+    return [(s, run_ablation(runtime, tokens, hook_point=hook_point, layer=layer,
+                              token_pos=token_pos, kind=kind, replacement=replacement,
+                              strength=s).effect_magnitude)
+            for s in strengths]
+
+
+@dataclass
+class JointInterventionResult:
+    joint: InterventionResult
+    individual: dict[str, InterventionResult]  # keyed by a label the caller chooses
+
+    @property
+    def interaction(self) -> float:
+        """checklist 4.4, NMO-072: 'joint interventions and interaction estimates.' I = effect of
+        both together minus the sum of each alone; I != 0 means the sites' effects are not
+        independent (synergistic if I > 0 in the same direction, interfering if I < 0)."""
+        return self.joint.effect_magnitude - sum(r.effect_magnitude for r in self.individual.values())
+
+
+def run_joint_ablation(runtime: NeuralRuntime, tokens: list[int], *,
+                        sites: dict[str, tuple[str, int, int, str]]) -> JointInterventionResult:
+    """checklist 4.4, NMO-072: 'joint interventions.' `sites` maps a label to
+    (hook_point, layer, token_pos, kind); every site is ablated in the same forward pass, and
+    each is also ablated alone, so `.interaction` is computable."""
+    baseline = runtime.forward_with_hooks(tokens, ()).output
+    ivs = tuple(Intervention(hp, layer, pos, kind) for hp, layer, pos, kind in sites.values())
+    intervened = runtime.forward_with_intervention(tokens, (), ivs).output
+    restored = runtime.forward_with_hooks(tokens, ()).output
+    joint = InterventionResult(baseline, intervened, restored,
+                                [a - b for a, b in zip(intervened, baseline)])
+    individual = {
+        label: run_ablation(runtime, tokens, hook_point=hp, layer=layer, token_pos=pos, kind=kind)
+        for label, (hp, layer, pos, kind) in sites.items()
+    }
+    return JointInterventionResult(joint, individual)
+
+
+def sufficiency_test(component_result: InterventionResult, *, full_removal: InterventionResult,
+                      threshold: float = 0.0) -> bool:
+    """checklist 4.4: 'test ... sufficiency under explicitly stated assumptions.' Assumption:
+    a component is sufficient to explain the fully-ablated effect if ablating it alone already
+    accounts for at least as much of the output change as removing everything does (within
+    `threshold`) -- i.e. the rest contributes no more than this one component already does."""
+    return component_result.effect_magnitude >= full_removal.effect_magnitude - threshold
 
 
 def run_activation_patch(runtime: NeuralRuntime, clean_tokens: list[int], corrupted_tokens: list[int],
