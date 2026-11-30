@@ -2760,22 +2760,32 @@
    "section": "9. Phase VII \u2014 productization (P1)",
    "subsection": "9.2 SDK / HTTP / MCP / CLI",
    "text": "Local-model and framework-neutral agent examples; optional LangChain integration.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "examples/nmo_black_box_agent.py"
+   ],
+   "tests": [
+    "tests/test_examples_run.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 11: examples/nmo_black_box_agent.py is a framework-neutral example (no LangChain, no torch) -- it runs an ordinary memory-fabric agent step, then the same agent asking NMO's SDK for an L1 black-box comparison via NeuralSession.black_box_counterfactual(), using ReferenceRuntime so no real model is required. Registered and run in test_examples_run.py like every other example."
   },
   {
    "id": "NMO-208",
    "section": "9. Phase VII \u2014 productization (P1)",
    "subsection": "9.2 SDK / HTTP / MCP / CLI",
    "text": "Preserve existing black-box agent compatibility.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "examples/nmo_black_box_agent.py",
+    "tests/test_neural_core_independence.py"
+   ],
+   "tests": [
+    "tests/test_examples_run.py",
+    "tests/test_neural_core_independence.py::CoreNeverImportsNeural"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 11: examples/nmo_black_box_agent.py's run_black_box_agent_step() uses only memory-fabric's pre-NMO public API (no memory_fabric_neural import in that function) and is proven to still run correctly with memory_fabric_neural installed and imported elsewhere in the same process -- demonstrating existing black-box agent compatibility is preserved, on top of the structural guarantee test_neural_core_independence.py already gives (core never imports neural)."
   },
   {
    "id": "NMO-209",

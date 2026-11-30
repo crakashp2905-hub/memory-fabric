@@ -9,11 +9,11 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 97 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 132 NOT_STARTED.**
+**276 checklist items. 99 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 130 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
-Tenth: 97 / 132.) Full item-by-item detail, evidence paths and test names:
+Tenth: 97 / 132. Eleventh: 99 / 130.) Full item-by-item detail, evidence paths and test names:
 `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -400,6 +400,23 @@ boundary (`DependencyClosure`) and global state (`NoImplicitGlobalModelState`) �
 **7 new tests in 1 new test file plus 2 new tests added to an existing one for this pass (306
 total for the neural package, up from 297); 0 known failures.**
 
+### Eleventh pass (2026-11-30): framework-neutral black-box agent example (checklist 9.2)
+
+* **Local-model/framework-neutral agent example and black-box compatibility (NMO-207/NMO-208,
+  checklist 9.2)** — `examples/nmo_black_box_agent.py` runs an ordinary agent step using only
+  memory-fabric's existing pre-NMO public API (no `memory_fabric_neural` import in that
+  function), then the same agent asking NMO's SDK for an L1 black-box comparison via the new
+  `NeuralSession.black_box_counterfactual()` (checklist 9.2's typed-SDK facade over Pass 10's
+  `runtime/black_box.py`). No LangChain or real tensor runtime is required —
+  `ReferenceRuntime` stands in — so this runs with no key, no GPU and no network, matching
+  every other example's "DEMO ONLY" convention and registered in
+  `tests/test_examples_run.py` alongside them. That the ordinary agent step still runs
+  unchanged with NMO installed and imported elsewhere in the same process is the checked
+  evidence for NMO-208, on top of the structural guarantee `test_neural_core_independence.py`
+  already gives (the core never imports NMO at all).
+
+**2 new tests for this pass (308 total for the neural package, up from 306); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -465,7 +482,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
 | 8 Security/evidence/quality | 15 | 5 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
-| 9 Productization | 1 | 1 | 12 | A typed SDK and standalone CLI now exist (fifth pass); no dashboard/HTTP API/MCP-analysis surface exists for a subsystem whose P0 capability layer (Phase IV) isn't built yet |
+| 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 4 | 10 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
