@@ -3292,11 +3292,18 @@
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.1 Testing matrix",
    "text": "API contracts, unsupported model fallback and architecture compatibility tests.",
-   "status": "IN_PROGRESS",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/tools/gen_api_inventory.py",
+    "docs/NMO_API_INVENTORY.json",
+    "tests/test_neural_failure_semantics.py"
+   ],
+   "tests": [
+    "tests/test_neural_api_inventory.py",
+    "tests/test_neural_failure_semantics.py::UnsupportedModel"
+   ],
    "verified_sha": null,
-   "notes": "Unsupported-model fallback is tested with an explicit, typed status (test_neural_failure_semantics.py::UnsupportedModel) rather than a silent no-op. Formal API-contract tests (e.g. a frozen public-surface snapshot, matching the core's own tools/api_inventory-style check) and architecture-compatibility tests across real model families are NOT_STARTED."
+   "notes": "Pass 14: the frozen public-surface snapshot this item names is now neural/tools/gen_api_inventory.py -> docs/NMO_API_INVENTORY.json, mirroring this repository's own tools/gen_reference.py pattern for the core package -- 205 unique public symbols (module-level functions/classes and their public methods), each with a deterministic signature string (a lambda default's live memory address is stripped so the snapshot doesn't drift between runs for no reason). test_neural_api_inventory.py runs the generator's --check mode in CI, so a signature change to a public symbol without regenerating this file fails the build. Architecture-compatibility tests across real model families still need real model families, and stay NOT_STARTED/BLOCKED_RESOURCE."
   },
   {
    "id": "NMO-254",

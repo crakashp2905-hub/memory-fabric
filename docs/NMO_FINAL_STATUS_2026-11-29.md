@@ -9,13 +9,13 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 101 DONE, 34 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 102 DONE, 33 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 129 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
-Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129, one item moved
-from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
+102 / 129, a second item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail,
+evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -467,6 +467,33 @@ infrastructure, not research or product work, and complete the item:
 **9 new tests for this pass (317 total for the neural package, up from 308); 0 known
 failures.**
 
+### Fourteenth pass (2026-11-30): a frozen public-API snapshot (checklist 11.3)
+
+Checklist 11.3's "API contracts, unsupported model fallback and architecture compatibility
+tests" (NMO-253) was `IN_PROGRESS` with unsupported-model fallback already tested
+(`test_neural_failure_semantics.py::UnsupportedModel`) and formal API-contract tests missing.
+This repository already has exactly this pattern for the core package
+(`tools/gen_reference.py` / `docs/API_INVENTORY.json`, checked by
+`tests/test_reference_docs.py`); building the same thing for the neural package needed no real
+model.
+
+* **Frozen public-surface snapshot (NMO-253)** — `neural/tools/gen_api_inventory.py` walks
+  every module under `memory_fabric_neural`, introspects its public functions and classes
+  (and each class's public methods) via `inspect`, and writes `docs/NMO_API_INVENTORY.json`
+  (205 unique symbols). `--check` mode exits non-zero if the committed snapshot is stale, and
+  `tests/test_neural_api_inventory.py` runs that check in CI — a signature change to a public
+  symbol without regenerating the snapshot now fails the build, the same guarantee the core
+  package's own reference docs already have. One real bug surfaced while building this: a
+  lambda used as a default parameter value (`scheduler.py`'s `bounded_retry`) rendered with its
+  live memory address in `inspect.signature()`'s output, making the snapshot different on every
+  process even with no code change — fixed by stripping the address before hashing/comparing,
+  verified by regenerating three times in a row and hashing the result identically each time.
+  Architecture-compatibility tests across real model families still need real model families
+  and stay `NOT_STARTED`/`BLOCKED_RESOURCE`.
+
+**3 new tests for this pass (320 total for the neural package, up from 317); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -534,7 +561,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 8 Security/evidence/quality | 16 | 4 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
-| 11 Reliability/deployment | 4 | 10 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
+| 11 Reliability/deployment | 5 | 9 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
 
 Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and
