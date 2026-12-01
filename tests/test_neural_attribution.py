@@ -7,8 +7,10 @@ from __future__ import annotations
 import random
 import unittest
 
+from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace
 from memory_fabric_neural.provenance.attribution import (
     BaselineComparison,
+    activation_frequency_baseline,
     bootstrap_effect_ci,
     memory_removal_effects,
     memory_substitution_effects,
@@ -132,6 +134,47 @@ class BaselineAgreement(unittest.TestCase):
         # across 20 random baselines, the mean agreement with a real signal should hover near
         # chance (0.5), not consistently near 1.0 -- otherwise the comparison itself is broken.
         self.assertLess(sum(agreements) / len(agreements), 0.8)
+
+
+def _trace_with_memory_inputs(memory_input_ids: tuple[str, ...]) -> ExecutionTrace:
+    return ExecutionTrace(schema_id=SCHEMA_ID, execution_id="e", tenant="t", model_digest="d",
+                           tokens=[0], hook_points=(), memory_input_ids=memory_input_ids)
+
+
+class ActivationFrequencyBaseline(unittest.TestCase):
+    """checklist 5.1 (NMO-094): 'activation frequency ... baselines.' A naive 'used more often
+    must matter more' baseline, counted from real trace data (memory_input_ids), that a real
+    attribution method must beat to demonstrate it measures something beyond usage counting."""
+
+    def test_counts_equal_the_number_of_traces_each_memory_appears_in(self) -> None:
+        traces = [
+            _trace_with_memory_inputs(("m1", "m2")),
+            _trace_with_memory_inputs(("m1",)),
+            _trace_with_memory_inputs(("m2", "m3")),
+        ]
+        baseline = activation_frequency_baseline(traces)
+        self.assertEqual(baseline, {"m1": 2.0, "m2": 2.0, "m3": 1.0})
+
+    def test_a_memory_never_used_is_absent_not_zero(self) -> None:
+        baseline = activation_frequency_baseline([_trace_with_memory_inputs(("m1",))])
+        self.assertNotIn("unused", baseline)
+
+    def test_no_traces_gives_an_empty_baseline(self) -> None:
+        self.assertEqual(activation_frequency_baseline([]), {})
+
+    def test_frequent_but_causally_irrelevant_memory_disagrees_with_a_real_signal(self) -> None:
+        contributions = {"rare_but_causal": 10.0, "frequent_but_inert": 0.0}
+        score = _additive_score(contributions)
+        real = {e.memory_id: e.effect
+                for e in memory_removal_effects(score, frozenset(contributions))}
+        traces = [_trace_with_memory_inputs(("frequent_but_inert",)) for _ in range(5)]
+        traces.append(_trace_with_memory_inputs(("rare_but_causal",)))
+        baseline = activation_frequency_baseline(traces)
+        # the baseline ranks the frequent-but-inert memory above the rare-but-causal one;
+        # the real signal ranks the opposite way -- they disagree.
+        self.assertGreater(baseline["frequent_but_inert"], baseline["rare_but_causal"])
+        self.assertLess(real["frequent_but_inert"], real["rare_but_causal"])
+        self.assertEqual(BaselineComparison(real, baseline).agreement(), 0.0)
 
 
 if __name__ == "__main__":

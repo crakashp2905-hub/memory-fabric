@@ -17,6 +17,8 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Callable
 
+from ..capture.schema import ExecutionTrace
+
 ScoreFn = Callable[[frozenset], float]
 
 
@@ -167,3 +169,18 @@ def random_baseline(memory_set: frozenset, rng: random.Random) -> dict[str, floa
     """checklist 5.1: 'random ... baselines.' Assigns each memory an effect drawn independently
     of the real scoring function, so a candidate method must beat this to mean anything."""
     return {m: rng.uniform(-1.0, 1.0) for m in memory_set}
+
+
+def activation_frequency_baseline(traces: list[ExecutionTrace]) -> dict[str, float]:
+    """checklist 5.1: 'activation frequency ... baselines.' Assigns each memory an effect equal
+    to how many already-captured traces claim it among their memory_input_ids -- a naive
+    'memories used more often must matter more causally' baseline. A real attribution method
+    must beat this (per BaselineComparison.agreement()) to show it measures something beyond
+    simple usage counting. This counts real trace data; it does not run the real leave-one-out
+    CDM baseline this checklist item also names, which lives in memory_fabric_labs.causal_replay
+    and is reached only from memory_fabric_neural.integration (not yet built, per ADR 0005)."""
+    counts: dict[str, int] = {}
+    for trace in traces:
+        for memory_id in trace.memory_input_ids:
+            counts[memory_id] = counts.get(memory_id, 0) + 1
+    return {memory_id: float(count) for memory_id, count in counts.items()}

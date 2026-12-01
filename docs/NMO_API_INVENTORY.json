@@ -365,6 +365,12 @@
     },
     {
       "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.activation_frequency_baseline",
+      "kind": "function",
+      "signature": "(traces: 'list[ExecutionTrace]') -> 'dict[str, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
       "symbol": "memory_fabric_neural.provenance.attribution.bootstrap_effect_ci",
       "kind": "function",
       "signature": "(score_fn: 'ScoreFn', memory_id: 'str', memory_set: 'frozenset', rng: 'random.Random', *, n_boot: 'int' = 100, noise_fn: 'Callable[[random.Random], frozenset] | None' = None) -> 'tuple[float, float]'"

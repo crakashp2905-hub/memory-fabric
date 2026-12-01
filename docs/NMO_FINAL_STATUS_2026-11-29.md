@@ -727,6 +727,29 @@ flagged polysemantic; a neuron strong under two distinct conditions is).
 **9 new tests for this pass (352 total for the neural package, up from 343); 0 known
 failures.**
 
+### Twenty-fourth pass (2026-11-30): activation-frequency baseline (checklist 5.1)
+
+Checklist 5.1's "compare against existing leave-one-out CDM, activation frequency and random
+baselines" (NMO-094) had `random_baseline()` built; the activation-frequency baseline named in
+the same bullet did not, and needed no real model — only real trace data this package already
+produces.
+
+* **Activation-frequency baseline (part of NMO-094)** — `attribution.py`'s new
+  `activation_frequency_baseline()` counts, from already-captured `ExecutionTrace`s'
+  `memory_input_ids`, how many traces each memory participated in, and uses that count as its
+  naive "effect" — a real attribution method must beat this (via `BaselineComparison.agreement()`)
+  to demonstrate it measures causal contribution rather than simple usage counting. Validated
+  on synthetic ground truth: a memory used frequently but with zero real causal contribution
+  disagrees entirely (`agreement() == 0.0`) with a real signal that correctly ranks a
+  rarely-used-but-causal memory higher.
+
+This does not flip NMO-094 to `DONE` — the real leave-one-out CDM baseline the same bullet
+names still lives in `memory_fabric_labs.causal_replay` and is genuinely not wired up; per ADR
+0005 that wiring belongs in `memory_fabric_neural.integration`, which does not exist yet.
+
+**4 new tests for this pass (356 total for the neural package, up from 352); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
