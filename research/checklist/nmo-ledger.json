@@ -1346,10 +1346,11 @@
     "neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py"
+    "tests/test_neural_attribution.py::BaselineAgreement",
+    "tests/test_neural_attribution.py::ActivationFrequencyBaseline"
    ],
    "verified_sha": null,
-   "notes": "BaselineComparison.agreement() and random_baseline() are implemented and tested (identical/reversed/random-baseline agreement cases). The real leave-one-out CDM baseline this item names lives in memory_fabric_labs.causal_replay and is NOT wired up: per ADR 0005, that wiring belongs in memory_fabric_neural.integration, which does not exist yet. activation-frequency baseline also not wired."
+   "notes": "Pass 24: BaselineComparison.agreement() and random_baseline() were already implemented and tested. The activation-frequency baseline this item also names is now implemented -- attribution.py's activation_frequency_baseline() counts, from real ExecutionTrace data (memory_input_ids), how many traces each memory appears in, and uses that count as its naive 'causal' effect -- a real attribution method must beat this to show it measures something beyond simple usage counting. Validated on synthetic ground truth: a memory used frequently but with zero real causal contribution disagrees with a real signal that correctly ranks a rarely-used-but-causal memory higher (BaselineComparison.agreement() == 0.0). The real leave-one-out CDM baseline this item also names still lives in memory_fabric_labs.causal_replay and is NOT wired up -- per ADR 0005, that wiring belongs in memory_fabric_neural.integration, which does not exist yet."
   },
   {
    "id": "NMO-095",
