@@ -1,0 +1,1237 @@
+{
+  "schema": "memory-fabric-neural-public-api/1",
+  "generated_by": "neural/tools/gen_api_inventory.py",
+  "compatibility_policy": "Every module here is __stability__ = 'experimental' (ADR 0005); a signature change needs a regeneration of this file, not a stability or deprecation guarantee -- experimental modules make none.",
+  "symbols": [
+    {
+      "module": "memory_fabric_neural.capture.bounded",
+      "symbol": "memory_fabric_neural.capture.bounded.CapturePolicy",
+      "kind": "class",
+      "signature": "(max_buffer: 'int | None' = None, sample_rate: 'float' = 1.0, top_k_by_magnitude: 'int | None' = None, precision: 'str' = 'full') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.bounded",
+      "symbol": "memory_fabric_neural.capture.bounded.apply_capture_policy",
+      "kind": "function",
+      "signature": "(trace: 'ExecutionTrace', policy: 'CapturePolicy', *, rng: 'random.Random') -> 'ExecutionTrace'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.recorder",
+      "symbol": "memory_fabric_neural.capture.recorder.ActivationRecorder",
+      "kind": "class",
+      "signature": "(runtime: 'NeuralRuntime', *, tenant: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.recorder",
+      "symbol": "memory_fabric_neural.capture.recorder.ActivationRecorder.check_parity",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.recorder",
+      "symbol": "memory_fabric_neural.capture.recorder.ActivationRecorder.record",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]', *, agent_id: 'str | None' = None, event_revision: 'str | None' = None, context_receipt_id: 'str | None' = None, memory_input_ids: 'tuple[str, ...]' = (), token_provenance: 'list[TokenProvenance] | None' = None, check_divergence: 'bool' = False) -> 'ExecutionTrace'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.recorder",
+      "symbol": "memory_fabric_neural.capture.recorder.DivergenceError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.capture.recorder",
+      "symbol": "memory_fabric_neural.capture.recorder.InvalidTraceError",
+      "kind": "class",
+      "signature": "(problems: 'list[str]') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.CaptureCoverage",
+      "kind": "class",
+      "signature": "(requested_hook_points: 'tuple[str, ...]' = <factory>, captured_hook_points: 'tuple[str, ...]' = <factory>, missing_hook_points: 'tuple[str, ...]' = <factory>, errors: 'tuple[str, ...]' = <factory>) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.ExecutionTrace",
+      "kind": "class",
+      "signature": "(schema_id: 'str', execution_id: 'str', tenant: 'str', model_digest: 'str', tokens: 'list[int]', hook_points: 'tuple[str, ...]', activations: 'list[dict]' = <factory>, agent_id: 'str | None' = None, event_revision: 'str | None' = None, context_receipt_id: 'str | None' = None, memory_input_ids: 'tuple[str, ...]' = <factory>, token_provenance: 'list[TokenProvenance]' = <factory>, coverage: 'CaptureCoverage | None' = None, retention: 'RetentionMetadata' = <factory>) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.RelationshipStrength",
+      "kind": "class",
+      "signature": "(*values)"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.RetentionMetadata",
+      "kind": "class",
+      "signature": "(erasure_eligible: 'bool' = True, retention_class: 'str' = 'standard') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.TokenProvenance",
+      "kind": "class",
+      "signature": "(token_span: 'tuple[int, int]', source: 'str', memory_id: 'str | None' = None, uncertain: 'bool' = False, uncertainty_reason: 'str' = '') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.migrate_v1_to_v2",
+      "kind": "function",
+      "signature": "(record: 'dict') -> 'dict'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.validate_trace",
+      "kind": "function",
+      "signature": "(trace: 'ExecutionTrace', *, expected_hook_points: 'tuple[str, ...]') -> 'list[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.InterventionResult",
+      "kind": "class",
+      "signature": "(baseline_output: 'list[float]', intervened_output: 'list[float]', restored_output: 'list[float]', effect: 'list[float]') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.JointInterventionResult",
+      "kind": "class",
+      "signature": "(joint: 'InterventionResult', individual: 'dict[str, InterventionResult]') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.dose_response",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', strengths: 'tuple[float, ...]', replacement: 'list[float] | None' = None) -> 'list[tuple[float, float]]'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.necessity_test",
+      "kind": "function",
+      "signature": "(result: 'InterventionResult', *, control: 'InterventionResult', threshold: 'float' = 0.0) -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.random_site_control",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, hook_point: 'str', real_layer: 'int', real_token_pos: 'int', kind: 'str', rng: 'random.Random', num_layers: 'int') -> 'InterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.run_ablation",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', replacement: 'list[float] | None' = None, strength: 'float' = 1.0) -> 'InterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.run_activation_patch",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', clean_tokens: 'list[int]', corrupted_tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int') -> 'InterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.run_joint_ablation",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, sites: 'dict[str, tuple[str, int, int, str]]') -> 'JointInterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.sufficiency_test",
+      "kind": "function",
+      "signature": "(component_result: 'InterventionResult', *, full_removal: 'InterventionResult', threshold: 'float' = 0.0) -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.manifold",
+      "symbol": "memory_fabric_neural.causality.manifold.ManifoldVerdict",
+      "kind": "class",
+      "signature": "(neuron: 'int', value: 'float', z_score: 'float', off_manifold: 'bool') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.causality.manifold",
+      "symbol": "memory_fabric_neural.causality.manifold.collateral_degradation",
+      "kind": "function",
+      "signature": "(unrelated_effect_magnitude: 'float', *, baseline_noise_floor: 'float') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.manifold",
+      "symbol": "memory_fabric_neural.causality.manifold.z_scores",
+      "kind": "function",
+      "signature": "(values: 'list[float]', stats_by_neuron: 'dict[int, NeuronStats]', *, threshold: 'float' = 3.0) -> 'list[ManifoldVerdict]'"
+    },
+    {
+      "module": "memory_fabric_neural.cli",
+      "symbol": "memory_fabric_neural.cli.build_parser",
+      "kind": "function",
+      "signature": "() -> 'argparse.ArgumentParser'"
+    },
+    {
+      "module": "memory_fabric_neural.cli",
+      "symbol": "memory_fabric_neural.cli.cmd_doctor",
+      "kind": "function",
+      "signature": "(_args: 'argparse.Namespace') -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.cli",
+      "symbol": "memory_fabric_neural.cli.cmd_models",
+      "kind": "function",
+      "signature": "(_args: 'argparse.Namespace') -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.cli",
+      "symbol": "memory_fabric_neural.cli.main",
+      "kind": "function",
+      "signature": "(argv: 'list[str] | None' = None) -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.collect_samples_by_condition",
+      "kind": "function",
+      "signature": "(traces_by_condition: 'dict[str, list[ExecutionTrace]]', *, hook_point: 'str', layer: 'int') -> 'dict[str, list[list[float]]]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.conditional_means",
+      "kind": "function",
+      "signature": "(samples_by_condition: 'dict[str, list[list[float]]]') -> 'dict[str, list[float]]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.mutual_information",
+      "kind": "function",
+      "signature": "(a: 'list[float]', b: 'list[float]', *, bins: 'int' = 5) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.pearson_correlation",
+      "kind": "function",
+      "signature": "(a: 'list[float]', b: 'list[float]') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.selectivity",
+      "kind": "function",
+      "signature": "(means_by_condition: 'dict[str, list[float]]', neuron: 'int') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.drift",
+      "symbol": "memory_fabric_neural.profiling.drift.DriftReport",
+      "kind": "class",
+      "signature": "(neuron: 'int', mean_shift: 'float', variance_ratio: 'float', drifted: 'bool') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.drift",
+      "symbol": "memory_fabric_neural.profiling.drift.calibrate_threshold",
+      "kind": "function",
+      "signature": "(repeated_baseline_snapshots: 'list[list[NeuronStats]]', *, false_alarm_target: 'float' = 0.05) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.drift",
+      "symbol": "memory_fabric_neural.profiling.drift.detect_drift",
+      "kind": "function",
+      "signature": "(baseline: 'list[NeuronStats]', current: 'list[NeuronStats]', *, mean_shift_threshold: 'float') -> 'list[DriftReport]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.semantic_roles",
+      "symbol": "memory_fabric_neural.profiling.semantic_roles.LabelInjectionError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.semantic_roles",
+      "symbol": "memory_fabric_neural.profiling.semantic_roles.SemanticRoleLabel",
+      "kind": "class",
+      "signature": "(target: 'str', role: 'str', strength: 'RelationshipStrength', validation_evidence: 'str' = '', model_generated: 'bool' = False) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.semantic_roles",
+      "symbol": "memory_fabric_neural.profiling.semantic_roles.screen_model_generated_label",
+      "kind": "function",
+      "signature": "(role: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.similarity",
+      "symbol": "memory_fabric_neural.profiling.similarity.cluster_by_correlation",
+      "kind": "function",
+      "signature": "(samples: 'dict[int, list[float]]', *, threshold: 'float' = 0.8) -> 'list[set[int]]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.similarity",
+      "symbol": "memory_fabric_neural.profiling.similarity.cosine_similarity",
+      "kind": "function",
+      "signature": "(a: 'list[float]', b: 'list[float]') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.similarity",
+      "symbol": "memory_fabric_neural.profiling.similarity.nearest_neurons",
+      "kind": "function",
+      "signature": "(query: 'list[float]', candidates: 'dict[int, list[float]]', *, k: 'int' = 5) -> 'list[tuple[int, float]]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.similarity",
+      "symbol": "memory_fabric_neural.profiling.similarity.normalize_cross_layer",
+      "kind": "function",
+      "signature": "(samples: 'list[float]') -> 'list[float]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.NeuronStats",
+      "kind": "class",
+      "signature": "(neuron: 'int', layer: 'int', hook_point: 'str', n: 'int', mean: 'float', median: 'float', variance: 'float', quantiles: 'dict[str, float]', sparsity: 'float', entropy: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.bootstrap_ci",
+      "kind": "function",
+      "signature": "(values: 'list[float]', rng: 'random.Random', *, n_boot: 'int' = 200, alpha: 'float' = 0.05) -> 'tuple[float, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.collect_samples",
+      "kind": "function",
+      "signature": "(traces: 'list[ExecutionTrace]', *, hook_point: 'str', layer: 'int') -> 'list[list[float]]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.neuron_stats",
+      "kind": "function",
+      "signature": "(traces: 'list[ExecutionTrace]', *, hook_point: 'str', layer: 'int') -> 'list[NeuronStats]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.random_control_stats",
+      "kind": "function",
+      "signature": "(traces: 'list[ExecutionTrace]', rng: 'random.Random', *, hook_point: 'str', layer: 'int') -> 'list[NeuronStats]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.BaselineComparison",
+      "kind": "class",
+      "signature": "(candidate_effects: 'dict[str, float]', baseline_effects: 'dict[str, float]') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.BaselineComparison.agreement",
+      "kind": "method",
+      "signature": "(self) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.RankedCandidate",
+      "kind": "class",
+      "signature": "(memory_id: 'str', effect: 'float', confidence_interval: 'tuple[float, float]', abstain: 'bool', abstain_reason: 'str' = '') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.RemovalEffect",
+      "kind": "class",
+      "signature": "(memory_id: 'str', score_with: 'float', score_without: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.bootstrap_effect_ci",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_id: 'str', memory_set: 'frozenset', rng: 'random.Random', *, n_boot: 'int' = 100, noise_fn: 'Callable[[random.Random], frozenset] | None' = None) -> 'tuple[float, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.memory_removal_effects",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset') -> 'list[RemovalEffect]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.random_baseline",
+      "kind": "function",
+      "signature": "(memory_set: 'frozenset', rng: 'random.Random') -> 'dict[str, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.rank_candidates",
+      "kind": "function",
+      "signature": "(effects: 'list[RemovalEffect]', cis: 'dict[str, tuple[float, float]]', *, abstain_threshold: 'float' = 1e-09) -> 'list[RankedCandidate]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.binding",
+      "symbol": "memory_fabric_neural.provenance.binding.ClaimComponentBinding",
+      "kind": "class",
+      "signature": "(claim_span: 'tuple[int, int]', component: 'ComponentRef', decision_score: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.binding",
+      "symbol": "memory_fabric_neural.provenance.binding.ComponentRef",
+      "kind": "class",
+      "signature": "(hook_point: 'str', layer: 'int', token_span: 'tuple[int, int]') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.binding",
+      "symbol": "memory_fabric_neural.provenance.binding.MemoryComponentBinding",
+      "kind": "class",
+      "signature": "(memory_id: 'str', component: 'ComponentRef', strength: 'RelationshipStrength' = <RelationshipStrength.OBSERVED: 'observed'>) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.binding",
+      "symbol": "memory_fabric_neural.provenance.binding.bind_components_to_claim",
+      "kind": "function",
+      "signature": "(trace: 'ExecutionTrace', *, claim_span: 'tuple[int, int]', decision_score_fn) -> 'list[ClaimComponentBinding]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.binding",
+      "symbol": "memory_fabric_neural.provenance.binding.bind_memories_to_components",
+      "kind": "function",
+      "signature": "(trace: 'ExecutionTrace') -> 'list[MemoryComponentBinding]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.CollisionEstimate",
+      "kind": "class",
+      "signature": "(false_match_rate: 'float', n_pairs: 'int') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.Fingerprint",
+      "kind": "class",
+      "signature": "(kind: 'str', schema_version: 'str', vector: 'tuple[float, ...]', digest: 'str', model_digest: 'str') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.estimate_collision_rate",
+      "kind": "function",
+      "signature": "(fingerprints: 'list[tuple[str, Fingerprint]]', *, similarity_threshold: 'float' = 0.95) -> 'CollisionEstimate'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.is_stale",
+      "kind": "function",
+      "signature": "(fingerprint: 'Fingerprint', *, current_model_digest: 'str') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.make_fingerprint",
+      "kind": "function",
+      "signature": "(values: 'list[float]', *, kind: 'str', model_digest: 'str') -> 'Fingerprint'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.measure_stability",
+      "kind": "function",
+      "signature": "(values: 'list[float]', *, kind: 'str', model_digest: 'str', perturbation: 'float', rng: 'random.Random', trials: 'int' = 10) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.similarity",
+      "kind": "function",
+      "signature": "(a: 'Fingerprint', b: 'Fingerprint') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.Edge",
+      "kind": "class",
+      "signature": "(source: 'str', target: 'str', strength: 'RelationshipStrength', receipt_id: 'str | None' = None, model_version: 'str | None' = None, experiment_id: 'str | None' = None, scope: 'str' = 'private', uncertainty: 'tuple[float, float] | None' = None, validity_interval: 'tuple[str, str | None]' = ('', None)) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.GraphConsistencyError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph",
+      "kind": "class",
+      "signature": "() -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.add_edge",
+      "kind": "method",
+      "signature": "(self, edge: 'Edge') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.add_node",
+      "kind": "method",
+      "signature": "(self, node: 'Node') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.compact",
+      "kind": "method",
+      "signature": "(self) -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.decision_dependencies",
+      "kind": "method",
+      "signature": "(self, decision_id: 'str') -> 'set[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.export",
+      "kind": "method",
+      "signature": "(self, credential: 'TenantCredential') -> 'dict'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.invalidate_stale_edges",
+      "kind": "method",
+      "signature": "(self, *, current_revision: 'str') -> 'list[Edge]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.memory_ancestry",
+      "kind": "method",
+      "signature": "(self, memory_id: 'str') -> 'set[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.neighbors",
+      "kind": "method",
+      "signature": "(self, node_id: 'str', *, direction: 'str' = 'out') -> 'list[Edge]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.require_tenant_access",
+      "kind": "method",
+      "signature": "(self, node_id: 'str', credential: 'TenantCredential') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.reverse_neural_lineage",
+      "kind": "method",
+      "signature": "(self, component_id: 'str') -> 'set[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.MechanisticGraph.traverse",
+      "kind": "method",
+      "signature": "(self, start: 'str', *, direction: 'str' = 'out', max_depth: 'int' = 10) -> 'set[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.graph",
+      "symbol": "memory_fabric_neural.provenance.graph.Node",
+      "kind": "class",
+      "signature": "(kind: 'str', node_id: 'str', tenant: 'str') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.PairwiseInteraction",
+      "kind": "class",
+      "signature": "(memory_j: 'str', memory_k: 'str', d_j: 'float', d_k: 'float', d_joint: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.PairwiseInteraction.classify",
+      "kind": "method",
+      "signature": "(self, *, epsilon: 'float' = 1e-09) -> 'Classification'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.classify_single_contribution",
+      "kind": "function",
+      "signature": "(effect: 'float') -> 'Classification'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.mediation_ratio",
+      "kind": "function",
+      "signature": "(d_j: 'float', i_ji: 'float') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.memory_to_feature_interaction",
+      "kind": "function",
+      "signature": "(component_effect_fn: 'ComponentEffectFn', memory_set: 'frozenset') -> 'list[RemovalEffect]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.mediation",
+      "symbol": "memory_fabric_neural.provenance.mediation.pairwise_interaction",
+      "kind": "function",
+      "signature": "(score_fn: 'Callable[[frozenset], float]', memory_j: 'str', memory_k: 'str', memory_set: 'frozenset') -> 'PairwiseInteraction'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.multi_agent",
+      "symbol": "memory_fabric_neural.provenance.multi_agent.AgentInterpretation",
+      "kind": "class",
+      "signature": "(agent_id: 'str', memory_id: 'str', effect: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.multi_agent",
+      "symbol": "memory_fabric_neural.provenance.multi_agent.AmplificationVerdict",
+      "kind": "class",
+      "signature": "(memory_id: 'str', agent_agreement: 'float', mean_effect: 'float', amplification_suspected: 'bool') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.multi_agent",
+      "symbol": "memory_fabric_neural.provenance.multi_agent.common_mode_error_rate",
+      "kind": "function",
+      "signature": "(agent_errors: 'dict[str, bool]') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.multi_agent",
+      "symbol": "memory_fabric_neural.provenance.multi_agent.detect_unsupported_amplification",
+      "kind": "function",
+      "signature": "(interpretations: 'list[AgentInterpretation]', *, independent_baseline_effect: 'float | None', agreement_threshold: 'float' = 0.9, tolerance: 'float' = 1e-09) -> 'AmplificationVerdict'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.multi_agent",
+      "symbol": "memory_fabric_neural.provenance.multi_agent.trace_shared_memory",
+      "kind": "function",
+      "signature": "(agent_scores: 'dict[str, ScoreFn]', memory_id: 'str', memory_set: 'frozenset') -> 'list[AgentInterpretation]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.MechanisticReceipt",
+      "kind": "class",
+      "signature": "(schema_id: 'str', execution_id: 'str', claim: 'str', confidence: 'float', kind: 'str' = 'capture', authority: 'str' = 'none', supporting_trace_ids: 'tuple[str, ...]' = <factory>, tenant: 'str' = '', model_runtime_hash: 'str' = '', event_revision: 'str | None' = None, target_memory_id: 'str | None' = None, component: 'tuple[str, int, int, int] | None' = None, experiment_id: 'str | None' = None, score: 'float | None' = None, effect: 'float | None' = None, controls: 'tuple[str, ...]' = <factory>, uncertainty: 'tuple[float, float] | None' = None, coverage_complete: 'bool' = True, expiry: 'str | None' = None, revoked: 'bool' = False, supersedes: 'str | None' = None, signature: 'str | None' = None) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.MechanisticReceipt.body",
+      "kind": "method",
+      "signature": "(self) -> 'dict'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.is_expired",
+      "kind": "function",
+      "signature": "(receipt: 'MechanisticReceipt', *, current_revision: 'str | None' = None) -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.migrate_v1_to_v2",
+      "kind": "function",
+      "signature": "(record: 'dict') -> 'dict'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.new_execution_id",
+      "kind": "function",
+      "signature": "() -> 'str'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.sign",
+      "kind": "function",
+      "signature": "(receipt: 'MechanisticReceipt', key: 'bytes') -> 'str'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.verify",
+      "kind": "function",
+      "signature": "(receipt: 'MechanisticReceipt', key: 'bytes') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.receipts",
+      "symbol": "memory_fabric_neural.provenance.receipts.with_signature",
+      "kind": "function",
+      "signature": "(receipt: 'MechanisticReceipt', key: 'bytes') -> 'MechanisticReceipt'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.ResidualInfluenceEstimate",
+      "kind": "class",
+      "signature": "(estimate: 'float', confidence_interval: 'tuple[float, float]', false_alarm_rate: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.WeightUnlearningClaimError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.assert_no_weight_unlearning_claim",
+      "kind": "function",
+      "signature": "(claim: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.compare_conditions",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', conditions: 'dict[str, frozenset]') -> 'dict[str, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.measure_baseline_influence",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_id: 'str', memory_set: 'frozenset') -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.retraction",
+      "symbol": "memory_fabric_neural.provenance.retraction.residual_influence",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', *, corrected_condition: 'frozenset', no_evidence_condition: 'frozenset', null_control_conditions: 'list[frozenset]', rng: 'random.Random', n_boot: 'int' = 200) -> 'ResidualInfluenceEstimate'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.sensitivity",
+      "symbol": "memory_fabric_neural.provenance.sensitivity.SensitivityLevel",
+      "kind": "class",
+      "signature": "(*values)"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.sensitivity",
+      "symbol": "memory_fabric_neural.provenance.sensitivity.at_least",
+      "kind": "function",
+      "signature": "(level: 'SensitivityLevel', floor: 'SensitivityLevel') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.sensitivity",
+      "symbol": "memory_fabric_neural.provenance.sensitivity.classify",
+      "kind": "function",
+      "signature": "(artifact_kind: 'str') -> 'SensitivityLevel'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.shapley",
+      "symbol": "memory_fabric_neural.provenance.shapley.JustificationResult",
+      "kind": "class",
+      "signature": "(justified: 'bool', reason: 'str', max_abs_interaction: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.shapley",
+      "symbol": "memory_fabric_neural.provenance.shapley.check_justification",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset', *, interaction_threshold: 'float' = 1e-06, max_pairs: 'int' = 20) -> 'JustificationResult'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.shapley",
+      "symbol": "memory_fabric_neural.provenance.shapley.compute_shapley_if_justified",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset', rng: 'random.Random', *, budget: 'int' = 100, interaction_threshold: 'float' = 1e-06) -> 'tuple[dict[str, float] | None, JustificationResult]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.shapley",
+      "symbol": "memory_fabric_neural.provenance.shapley.shapley_value",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_id: 'str', memory_set: 'frozenset', rng: 'random.Random', *, budget: 'int' = 100) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.shapley",
+      "symbol": "memory_fabric_neural.provenance.shapley.shapley_values",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset', rng: 'random.Random', *, budget: 'int' = 100) -> 'dict[str, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessAuditLog",
+      "kind": "class",
+      "signature": "() -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessAuditLog.denied",
+      "kind": "method",
+      "signature": "(self) -> 'tuple[AccessRecord, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessAuditLog.entries",
+      "kind": "method",
+      "signature": "(self) -> 'tuple[AccessRecord, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessAuditLog.for_tenant",
+      "kind": "method",
+      "signature": "(self, tenant: 'str') -> 'tuple[AccessRecord, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessAuditLog.record",
+      "kind": "method",
+      "signature": "(self, credential: 'TenantCredential', capability: 'Capability', resource: 'str', *, allowed: 'bool', reason: 'str' = '') -> 'AccessRecord'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.AccessRecord",
+      "kind": "class",
+      "signature": "(tenant: 'str', agent_id: 'str', capability: 'Capability', resource: 'str', allowed: 'bool', reason: 'str', timestamp: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.ForwardResult",
+      "kind": "class",
+      "signature": "(output: 'list[float]', captured: 'list[HookPayload]') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.HookPayload",
+      "kind": "class",
+      "signature": "(hook_point: 'str', layer: 'int', shape: 'tuple[int, ...]', token_span: 'tuple[int, int]', values: 'list') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.Intervention",
+      "kind": "class",
+      "signature": "(hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', replacement: 'list[float] | None' = None, strength: 'float' = 1.0) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime",
+      "kind": "class",
+      "signature": "(identity: 'ModelIdentity') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.capabilities",
+      "kind": "method",
+      "signature": "(self) -> 'CapabilitySet'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.estimate_resources",
+      "kind": "method",
+      "signature": "(self) -> 'ResourceEstimate'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.forward_with_hooks",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]' = ()) -> 'ForwardResult'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.forward_with_intervention",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]', interventions: \"tuple['Intervention', ...]\") -> 'ForwardResult'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.load",
+      "kind": "method",
+      "signature": "(self) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.NeuralRuntime.unload",
+      "kind": "method",
+      "signature": "(self) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.base",
+      "symbol": "memory_fabric_neural.runtime.base.ResourceEstimate",
+      "kind": "class",
+      "signature": "(approx_bytes: 'int', device: 'str', note: 'str' = '') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.black_box",
+      "symbol": "memory_fabric_neural.runtime.black_box.BlackBoxCounterfactual",
+      "kind": "class",
+      "signature": "(memory_id: 'str', output_with: 'tuple[float, ...]', output_without: 'tuple[float, ...]', tier: 'str' = 'L1') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.black_box",
+      "symbol": "memory_fabric_neural.runtime.black_box.HiddenStateClaimError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.black_box",
+      "symbol": "memory_fabric_neural.runtime.black_box.assert_no_hidden_state_claim",
+      "kind": "function",
+      "signature": "(explanation: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.black_box",
+      "symbol": "memory_fabric_neural.runtime.black_box.negotiate_tier",
+      "kind": "function",
+      "signature": "(capabilities: 'CapabilitySet') -> 'str'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.black_box",
+      "symbol": "memory_fabric_neural.runtime.black_box.run_black_box_counterfactual",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', memory_id: 'str', tokens_with: 'list[int]', tokens_without: 'list[int]') -> 'BlackBoxCounterfactual'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.Capability",
+      "kind": "class",
+      "signature": "(hook_point: 'str', supported: 'bool', reason: 'str' = '') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.CapabilitySet",
+      "kind": "class",
+      "signature": "(capabilities: 'dict[str, Capability]') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.CapabilitySet.require",
+      "kind": "method",
+      "signature": "(self, hook_point: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.CapabilitySet.supported_hook_points",
+      "kind": "method",
+      "signature": "(self) -> 'tuple[str, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.CapabilitySet.supports",
+      "kind": "method",
+      "signature": "(self, hook_point: 'str') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.capabilities",
+      "symbol": "memory_fabric_neural.runtime.capabilities.UnsupportedHookError",
+      "kind": "class",
+      "signature": "(hook_point: 'str', reason: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.checkpoint_security",
+      "symbol": "memory_fabric_neural.runtime.checkpoint_security.CheckpointVerdict",
+      "kind": "class",
+      "signature": "(path: 'str', allowed: 'bool', reason: 'str') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.checkpoint_security",
+      "symbol": "memory_fabric_neural.runtime.checkpoint_security.UnsafeCheckpointError",
+      "kind": "class",
+      "signature": "(verdict: 'CheckpointVerdict') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.checkpoint_security",
+      "symbol": "memory_fabric_neural.runtime.checkpoint_security.inspect_checkpoint",
+      "kind": "function",
+      "signature": "(path: 'Path') -> 'CheckpointVerdict'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.checkpoint_security",
+      "symbol": "memory_fabric_neural.runtime.checkpoint_security.require_safe_checkpoint",
+      "kind": "function",
+      "signature": "(path: 'Path') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.checkpoint_security",
+      "symbol": "memory_fabric_neural.runtime.checkpoint_security.validate_tensor_shape",
+      "kind": "function",
+      "signature": "(shape: 'tuple[int, ...]', *, max_elements: 'int' = 10000000000) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.Capability",
+      "kind": "class",
+      "signature": "(*values)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.CrossTenantAccessError",
+      "kind": "class",
+      "signature": "(credential: 'TenantCredential', resource_tenant: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.PermissionDeniedError",
+      "kind": "class",
+      "signature": "(credential: 'TenantCredential', capability: 'Capability') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.TenantCredential",
+      "kind": "class",
+      "signature": "(tenant: 'str', agent_id: 'str', capabilities: 'frozenset[Capability]' = <factory>) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.TenantCredential.can",
+      "kind": "method",
+      "signature": "(self, capability: 'Capability') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.permissions",
+      "symbol": "memory_fabric_neural.runtime.permissions.require",
+      "kind": "function",
+      "signature": "(credential: 'TenantCredential', capability: 'Capability', *, resource_tenant: 'str | None' = None) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.reference_backend",
+      "symbol": "memory_fabric_neural.runtime.reference_backend.ReferenceRuntime",
+      "kind": "class",
+      "signature": "(*, vocab_size: 'int' = 64, dim: 'int' = 8, layers: 'int' = 3, identity: 'ModelIdentity | None' = None) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.reference_backend",
+      "symbol": "memory_fabric_neural.runtime.reference_backend.ReferenceRuntime.capabilities",
+      "kind": "method",
+      "signature": "(self) -> 'CapabilitySet'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.reference_backend",
+      "symbol": "memory_fabric_neural.runtime.reference_backend.ReferenceRuntime.estimate_resources",
+      "kind": "method",
+      "signature": "(self) -> 'ResourceEstimate'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.registry",
+      "symbol": "memory_fabric_neural.runtime.registry.ModelIdentity",
+      "kind": "class",
+      "signature": "(name: 'str', weight_sha256: 'str', tokenizer_sha256: 'str', arch_hash: 'str', precision: 'str', device: 'str', seed: 'int', sampling: 'dict[str, float | int | bool | str]' = <factory>) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.registry",
+      "symbol": "memory_fabric_neural.runtime.registry.ModelIdentity.digest",
+      "kind": "method",
+      "signature": "(self) -> 'str'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.registry",
+      "symbol": "memory_fabric_neural.runtime.registry.hash_bytes",
+      "kind": "function",
+      "signature": "(data: 'bytes') -> 'str'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.AnalysisEvent",
+      "kind": "class",
+      "signature": "(event_id: 'str', contradiction: 'bool' = False, correction: 'bool' = False, uncertainty: 'float | None' = None) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.BudgetExceededError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.ResourceBudget",
+      "kind": "class",
+      "signature": "(tenant: 'str', compute_quota: 'float', ram_quota: 'float', storage_quota: 'float', intervention_quota: 'int') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.ResourceBudget.remaining_compute",
+      "kind": "method",
+      "signature": "(self) -> 'float'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.ResourceBudget.reset",
+      "kind": "method",
+      "signature": "(self) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.ResourceBudget.spend",
+      "kind": "method",
+      "signature": "(self, *, compute: 'float' = 0.0, ram: 'float' = 0.0, storage: 'float' = 0.0, interventions: 'int' = 0) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.TriggerDecision",
+      "kind": "class",
+      "signature": "(event_id: 'str', triggered: 'bool', reason: 'TriggerReason | None') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.TriggerPolicy",
+      "kind": "class",
+      "signature": "(uncertainty_threshold: 'float' = 0.3, random_audit_rate: 'float' = 0.0, always_trigger_on_event: 'bool' = False) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.TriggerPolicy.decide",
+      "kind": "method",
+      "signature": "(self, event: 'AnalysisEvent', rng: 'random.Random') -> 'TriggerDecision'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.TriggerReason",
+      "kind": "class",
+      "signature": "(*values)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.scheduler",
+      "symbol": "memory_fabric_neural.runtime.scheduler.bounded_retry",
+      "kind": "function",
+      "signature": "(fn, *, max_attempts: 'int' = 3, is_retryable=<function <lambda>>)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.ForeignSessionAccessError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.ModelSession",
+      "kind": "class",
+      "signature": "(session_id: 'str', agent_id: 'str', cache: 'dict' = <factory>, closed: 'bool' = False) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionAlreadyClosedError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager",
+      "kind": "class",
+      "signature": "() -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager.active_agent_ids",
+      "kind": "method",
+      "signature": "(self) -> 'frozenset[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager.active_count",
+      "kind": "method",
+      "signature": "(self) -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager.close",
+      "kind": "method",
+      "signature": "(self, session_id: 'str', *, agent_id: 'str') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager.get",
+      "kind": "method",
+      "signature": "(self, session_id: 'str', *, agent_id: 'str') -> 'ModelSession'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.sessions",
+      "symbol": "memory_fabric_neural.runtime.sessions.SessionManager.open",
+      "kind": "method",
+      "signature": "(self, agent_id: 'str') -> 'ModelSession'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.LogRecord",
+      "kind": "class",
+      "signature": "(level: 'str', event: 'str', fields: 'tuple[tuple[str, object], ...]', timestamp: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.LogRecord.as_dict",
+      "kind": "method",
+      "signature": "(self) -> 'dict[str, object]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.Metrics",
+      "kind": "class",
+      "signature": "() -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.Metrics.counters",
+      "kind": "method",
+      "signature": "(self) -> 'dict[str, int]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.Metrics.gauges",
+      "kind": "method",
+      "signature": "(self) -> 'dict[str, float]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.Metrics.increment",
+      "kind": "method",
+      "signature": "(self, name: 'str', by: 'int' = 1) -> 'int'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.Metrics.set_gauge",
+      "kind": "method",
+      "signature": "(self, name: 'str', value: 'float') -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.StructuredLogger",
+      "kind": "class",
+      "signature": "() -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.StructuredLogger.filter",
+      "kind": "method",
+      "signature": "(self, *, level: 'str | None' = None, event: 'str | None' = None) -> 'tuple[LogRecord, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.StructuredLogger.log",
+      "kind": "method",
+      "signature": "(self, level: 'str', event: 'str', **fields: 'object') -> 'LogRecord'"
+    },
+    {
+      "module": "memory_fabric_neural.runtime.telemetry",
+      "symbol": "memory_fabric_neural.runtime.telemetry.StructuredLogger.records",
+      "kind": "method",
+      "signature": "(self) -> 'tuple[LogRecord, ...]'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession",
+      "kind": "class",
+      "signature": "(runtime: 'NeuralRuntime', tenant: 'str') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.ablate",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', replacement: 'list[float] | None' = None, strength: 'float' = 1.0) -> 'InterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.black_box_counterfactual",
+      "kind": "method",
+      "signature": "(self, *, memory_id: 'str', tokens_with: 'list[int]', tokens_without: 'list[int]') -> 'BlackBoxCounterfactual'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.capabilities",
+      "kind": "method",
+      "signature": "(self) -> 'CapabilitySet'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.capture",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]', *, agent_id: 'str | None' = None, event_revision: 'str | None' = None, context_receipt_id: 'str | None' = None, memory_input_ids: 'tuple[str, ...]' = (), token_provenance: 'list[TokenProvenance] | None' = None, check_divergence: 'bool' = False) -> 'ExecutionTrace'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.check_parity",
+      "kind": "method",
+      "signature": "(self, tokens: 'list[int]', hook_points: 'tuple[str, ...]') -> 'bool'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.close",
+      "kind": "method",
+      "signature": "(self) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.patch",
+      "kind": "method",
+      "signature": "(self, clean_tokens: 'list[int]', corrupted_tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int') -> 'InterventionResult'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.profile",
+      "kind": "method",
+      "signature": "(self, traces: 'list[ExecutionTrace]', *, hook_point: 'str', layer: 'int') -> 'list[NeuronStats]'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.NeuralSession.receipt",
+      "kind": "method",
+      "signature": "(self, *, claim: 'str', confidence: 'float', kind: 'str' = 'capture', score: 'float | None' = None, effect: 'float | None' = None, controls: 'tuple[str, ...]' = ()) -> 'MechanisticReceipt'"
+    },
+    {
+      "module": "memory_fabric_neural.sdk",
+      "symbol": "memory_fabric_neural.sdk.new_rng",
+      "kind": "function",
+      "signature": "(seed: 'int') -> 'random.Random'"
+    }
+  ]
+}
