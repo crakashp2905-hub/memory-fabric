@@ -3339,10 +3339,11 @@
     "tests/test_neural_failure_semantics.py"
    ],
    "tests": [
-    "tests/test_neural_failure_semantics.py"
+    "tests/test_neural_failure_semantics.py",
+    "tests/test_neural_fingerprints.py::ModelVersionChangeInvalidation"
    ],
    "verified_sha": null,
-   "notes": "6 of the checklist's 13 failure-semantics rows are directly tested (unsupported model, capture divergence, intervention error, corrupt trace, insufficient confidence, security violation) plus the Phase IX-specific 'neural worker unavailable -> core remains operational' row (test_neural_core_independence.py). The remaining 6 rows (timeout/resource limit, model version changes' automatic invalidation trigger, disk full/OOM, historical checkpoint missing, memory erased, evidence withdrawn) have no control yet and are recorded as such directly in the test file, checked against this ledger entry's own status so the two cannot silently drift apart."
+   "notes": "7 of the checklist's 13 failure-semantics rows are directly tested (unsupported model, capture divergence, intervention error, corrupt trace, insufficient confidence, security violation, and -- new in pass 20 -- model version changes' automatic invalidation trigger) plus the Phase IX-specific 'neural worker unavailable -> core remains operational' row (test_neural_core_independence.py). Pass 20: the 'model version changes' row was previously recorded as having no automatic trigger wired up, but fingerprints.py's sweep_stale_fingerprints() (new this pass) is exactly that -- given a batch of fingerprints and the current model digest, it returns every one that is now stale in one pass, so a model swap does not need per-fingerprint manual checks. The remaining 5 rows (timeout/resource limit, disk full/OOM, historical checkpoint missing, memory erased, evidence withdrawn) have no control yet and are recorded as such directly in the test file, checked against this ledger entry's own status so the two cannot silently drift apart."
   },
   {
    "id": "NMO-257",

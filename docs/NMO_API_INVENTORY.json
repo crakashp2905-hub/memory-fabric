@@ -436,6 +436,12 @@
       "signature": "(a: 'Fingerprint', b: 'Fingerprint') -> 'float'"
     },
     {
+      "module": "memory_fabric_neural.provenance.fingerprints",
+      "symbol": "memory_fabric_neural.provenance.fingerprints.sweep_stale_fingerprints",
+      "kind": "function",
+      "signature": "(fingerprints: 'list[Fingerprint]', *, current_model_digest: 'str') -> 'list[Fingerprint]'"
+    },
+    {
       "module": "memory_fabric_neural.provenance.graph",
       "symbol": "memory_fabric_neural.provenance.graph.Edge",
       "kind": "class",

@@ -14,6 +14,7 @@ from memory_fabric_neural.provenance.fingerprints import (
     make_fingerprint,
     similarity,
     measure_stability,
+    sweep_stale_fingerprints,
 )
 
 
@@ -99,6 +100,25 @@ class Stability(unittest.TestCase):
         large = measure_stability([1.0, 2.0, 3.0], kind="activation", model_digest="d",
                                 perturbation=5.0, rng=random.Random(0))
         self.assertGreaterEqual(small, large)
+
+
+class ModelVersionChangeInvalidation(unittest.TestCase):
+    """checklist 11.2's 'model version changes' failure row (NMO-256): sweep_stale_fingerprints()
+    is the automatic invalidation trigger -- a caller swapping the current model does not check
+    each fingerprint one at a time."""
+
+    def test_sweep_returns_only_fingerprints_from_a_different_model(self) -> None:
+        current = [make_fingerprint([1.0], kind="activation", model_digest="model-current")
+                   for _ in range(3)]
+        stale = [make_fingerprint([2.0], kind="activation", model_digest="model-old")
+                  for _ in range(2)]
+        swept = sweep_stale_fingerprints(current + stale, current_model_digest="model-current")
+        self.assertEqual(len(swept), 2)
+        self.assertTrue(all(fp.model_digest == "model-old" for fp in swept))
+
+    def test_sweep_returns_nothing_when_no_model_change_occurred(self) -> None:
+        fps = [make_fingerprint([1.0], kind="memory", model_digest="model-a") for _ in range(4)]
+        self.assertEqual(sweep_stale_fingerprints(fps, current_model_digest="model-a"), [])
 
 
 if __name__ == "__main__":

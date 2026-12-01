@@ -89,3 +89,13 @@ def measure_stability(values: list[float], *, kind: str, model_digest: str, pert
         perturbed = make_fingerprint(perturbed_values, kind=kind, model_digest=model_digest)
         similarities.append(similarity(base, perturbed))
     return sum(similarities) / len(similarities)
+
+
+def sweep_stale_fingerprints(fingerprints: list[Fingerprint], *,
+                              current_model_digest: str) -> list[Fingerprint]:
+    """checklist 11.2's 'model version changes' failure row (NMO-256): the automatic
+    invalidation trigger `is_stale()` by itself didn't provide -- a caller that swaps the
+    current model in no longer has to check each fingerprint one at a time; this call returns
+    every one that is now stale under the new model, in one pass, so a model-version change can
+    be wired to a single sweep rather than scattered per-fingerprint checks."""
+    return [fp for fp in fingerprints if is_stale(fp, current_model_digest=current_model_digest)]

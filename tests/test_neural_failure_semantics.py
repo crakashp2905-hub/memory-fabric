@@ -12,6 +12,7 @@ from memory_fabric_neural.capture.recorder import ActivationRecorder, InvalidTra
 from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace
 from memory_fabric_neural.causality.interventions import run_ablation
 from memory_fabric_neural.provenance.attribution import memory_removal_effects, rank_candidates
+from memory_fabric_neural.provenance.fingerprints import make_fingerprint, sweep_stale_fingerprints
 from memory_fabric_neural.runtime.capabilities import UnsupportedHookError
 from memory_fabric_neural.runtime.permissions import (
     Capability,
@@ -114,14 +115,26 @@ class SecurityViolation(unittest.TestCase):
         require(cred, Capability.READ)  # the permitted operation is still unaffected
 
 
+class ModelVersionChanges(unittest.TestCase):
+    """checklist 11.2 row: 'Model version changes -> automatic invalidation.' Pass 20 closed
+    the gap this file's docstring used to name: `sweep_stale_fingerprints()` is the automatic
+    invalidation trigger -- a caller does not check each fingerprint one at a time when the
+    model it was captured from is swapped out."""
+
+    def test_fingerprints_from_a_superseded_model_are_automatically_swept(self) -> None:
+        old_fp = make_fingerprint([1.0, 2.0], kind="activation", model_digest="model-v1")
+        current_fp = make_fingerprint([3.0, 4.0], kind="activation", model_digest="model-v2")
+        stale = sweep_stale_fingerprints([old_fp, current_fp], current_model_digest="model-v2")
+        self.assertEqual(stale, [old_fp])
+
+
 class NotYetImplementedFailureSemantics(unittest.TestCase):
     """checklist 11.2 rows with no control yet: 'Timeout or resource limit' (no async/
-    cancellation mechanism exists), 'Model version changes' (partially covered by receipts.py's
-    is_expired/supersedes, but no automatic invalidation trigger wires it up yet), 'Disk full /
-    OOM' (no disk I/O exists in this package to exhaust), 'Historical checkpoint missing' and
-    'Memory erased' (no replay system exists, Phase IV), 'Evidence withdrawn' (needs governance
-    integration, Phase IV). Checked against the ledger rather than just asserted in a docstring,
-    so marking one DONE without adding its test here would be caught."""
+    cancellation mechanism exists), 'Disk full / OOM' (no disk I/O exists in this package to
+    exhaust), 'Historical checkpoint missing' and 'Memory erased' (no replay system exists,
+    Phase IV), 'Evidence withdrawn' (needs governance integration, Phase IV). Checked against
+    the ledger rather than just asserted in a docstring, so marking one DONE without adding its
+    test here would be caught."""
 
     def test_the_ledger_agrees_these_failure_rows_are_not_yet_built(self) -> None:
         import json
