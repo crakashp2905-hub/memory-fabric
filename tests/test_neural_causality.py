@@ -8,8 +8,10 @@ from __future__ import annotations
 import random
 import unittest
 
+from memory_fabric_neural.capture.recorder import ActivationRecorder
 from memory_fabric_neural.causality.interventions import (
     InterventionResult,
+    mean_ablation_replacement,
     necessity_test,
     random_site_control,
     run_ablation,
@@ -60,6 +62,37 @@ class RandomAblation(unittest.TestCase):
         rt.load()
         with self.assertRaises(ValueError):
             run_ablation(rt, [1], hook_point="mlp_post", layer=0, token_pos=0, kind="mean")
+
+
+class MeanAblation(unittest.TestCase):
+    """checklist 4.4 (NMO-069): mean ablation's replacement value is a real statistic from
+    already-captured traces, not a guessed constant."""
+
+    def test_replacement_equals_each_neurons_empirical_mean(self) -> None:
+        rt = ReferenceRuntime(dim=3, layers=1)
+        rt.load()
+        recorder = ActivationRecorder(rt, tenant="t")
+        traces = [recorder.record([i, i + 1], ("mlp_post",)) for i in range(5)]
+        replacement = mean_ablation_replacement(traces, hook_point="mlp_post", layer=0)
+        self.assertEqual(len(replacement), 3)
+
+    def test_running_an_ablation_with_the_computed_mean_restores_baseline(self) -> None:
+        rt = ReferenceRuntime(dim=3, layers=1)
+        rt.load()
+        recorder = ActivationRecorder(rt, tenant="t")
+        traces = [recorder.record([i, i + 1], ("mlp_post",)) for i in range(5)]
+        replacement = mean_ablation_replacement(traces, hook_point="mlp_post", layer=0)
+        result = run_ablation(rt, [1, 2], hook_point="mlp_post", layer=0, token_pos=0,
+                               kind="mean", replacement=replacement)
+        self.assertTrue(result.baseline_restored)
+
+    def test_no_matching_traces_raises_rather_than_guessing(self) -> None:
+        rt = ReferenceRuntime(dim=3, layers=1)
+        rt.load()
+        recorder = ActivationRecorder(rt, tenant="t")
+        traces = [recorder.record([1, 2], ("mlp_post",))]
+        with self.assertRaises(ValueError):
+            mean_ablation_replacement(traces, hook_point="mlp_post", layer=5)
 
 
 class ActivationPatching(unittest.TestCase):

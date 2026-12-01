@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 107 DONE, 29 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 108 DONE, 28 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -18,9 +18,10 @@ Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. 
 106 / 128 (this pass also fixed a real CI failure: cross-machine nondeterminism in the
 API-inventory generator). Nineteenth: 106 / 128, mutation testing extended to the neural
 package (no ledger item flipped). Twentieth: 106 / 128, another stale note closed (model
-version changes' automatic invalidation trigger). Twenty-first: 107 / 128, a sixth item moved
-from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+version changes' automatic invalidation trigger). Twenty-first: 107 / 128 (this pass also
+fixed a second real CI failure: Enum-signature version drift between Python 3.11 and 3.12).
+Twenty-second: 108 / 128, a seventh item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item
+detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -678,6 +679,27 @@ substitute. No real prompt-construction path was needed.
 **3 new tests for this pass (338 total for the neural package, up from 335); 0 known
 failures.**
 
+### Twenty-second pass (2026-11-30): the last ablation kind, and two cross-references (checklist 4.4)
+
+Checklist 4.4's "implement zero, mean, matched-input, random and resampling ablations"
+(NMO-069) had zero and random built directly, and the other three recorded as needing "real
+activation statistics or a reference context that does not exist." That was only half true:
+`run_activation_patch()` (built earlier for activation patching specifically) already *is* a
+matched-input/resampling ablation — it patches in a real captured activation from a
+token-aligned donor context, which is exactly what those two kind names mean. The one
+genuinely missing piece was mean ablation.
+
+* **Mean ablation (part of NMO-069)** — `interventions.py`'s new `mean_ablation_replacement()`
+  computes each neuron's own empirical mean from already-captured traces (reusing
+  `profiling/stats.py`'s `neuron_stats()`) as the replacement value — "ablate to the population
+  mean" is a real statistic computed from real traces, not a guessed constant, and the function
+  raises rather than silently returning zero when no matching traces exist. All five named
+  ablation kinds are now either directly implemented or built from a real captured/computed
+  value; NMO-069 moves to `DONE`.
+
+**3 new tests for this pass (343 total for the neural package, up from 340); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -738,7 +760,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
-| 4 Neuron/feature intelligence | 12 | 6 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
+| 4 Neuron/feature intelligence | 13 | 5 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
