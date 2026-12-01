@@ -740,15 +740,16 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.1 Neuron profiling (P0)",
    "text": "Detect inactive, highly active, task-sensitive, context-sensitive and candidate polysemantic neurons.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/stats.py"
+    "neural/src/memory_fabric_neural/profiling/conditional.py"
    ],
    "tests": [
-    "tests/test_neural_profiling.py"
+    "tests/test_neural_conditional_profiling.py::TaskAndContextSensitiveDetection",
+    "tests/test_neural_conditional_profiling.py::CandidatePolysemanticDetection"
    ],
    "verified_sha": null,
-   "notes": "Inactive (sparsity=1.0) and highly-active (high mean, low variance) neurons are correctly detected on planted synthetic ground truth. Task-sensitive, context-sensitive and candidate-polysemantic detection are NOT implemented: they need labeled conditions (NMO-049) or real model traces, neither of which exist yet."
+   "notes": "Pass 23: inactive (sparsity=1.0) and highly-active (high mean, low variance) neurons are correctly detected on planted synthetic ground truth. Task-sensitive and context-sensitive detection are now also implemented -- detect_task_sensitive_neurons() flags neurons whose conditional selectivity() (NMO-049's own machinery) meets a threshold, so a neuron that depends on which caller-labeled condition produced it is flagged without needing real model traces or a particular notion of 'task' vs 'context' beyond the condition labels themselves. Candidate-polysemantic detection is also implemented -- detect_candidate_polysemantic_neurons() flags a neuron only when multiple distinct conditions drive it comparably strongly (deliberately independent of selectivity, which is highest for a single-condition specialist, the opposite case). Both are a structural candidate signal only, never a semantic claim about what a neuron represents -- that needs qualitative review this module cannot do. Validated on synthetic planted ground truth."
   },
   {
    "id": "NMO-051",

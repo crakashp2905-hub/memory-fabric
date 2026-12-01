@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 108 DONE, 28 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 109 DONE, 27 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -20,8 +20,9 @@ API-inventory generator). Nineteenth: 106 / 128, mutation testing extended to th
 package (no ledger item flipped). Twentieth: 106 / 128, another stale note closed (model
 version changes' automatic invalidation trigger). Twenty-first: 107 / 128 (this pass also
 fixed a second real CI failure: Enum-signature version drift between Python 3.11 and 3.12).
-Twenty-second: 108 / 128, a seventh item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item
-detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+Twenty-second: 108 / 128, a seventh item moved from `IN_PROGRESS` to `DONE`. Twenty-third:
+109 / 128, an eighth item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail,
+evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -700,6 +701,32 @@ genuinely missing piece was mean ablation.
 **3 new tests for this pass (343 total for the neural package, up from 340); 0 known
 failures.**
 
+### Twenty-third pass (2026-11-30): task/context-sensitive and candidate-polysemantic neurons (checklist 4.1)
+
+Checklist 4.1's "detect inactive, highly active, task-sensitive, context-sensitive and
+candidate polysemantic neurons" (NMO-050) had only inactive/highly-active detection built; the
+rest were recorded as needing "labeled conditions (NMO-049) or real model traces." NMO-049
+(already `DONE`) had in fact already built exactly the labeled-condition machinery this needs
+— `conditional.py`'s `selectivity()`, computed from caller-labeled synthetic conditions, not a
+real model.
+
+* **Task/context-sensitive detection (part of NMO-050)** —
+  `detect_task_sensitive_neurons()` flags any neuron whose selectivity across caller-labeled
+  conditions meets a threshold: it responds differently to different conditions, whatever
+  "task" or "context" those condition labels mean to the caller.
+* **Candidate-polysemantic detection (part of NMO-050)** —
+  `detect_candidate_polysemantic_neurons()` is deliberately independent of `selectivity()`,
+  which is *highest* for a single-condition specialist — the opposite of polysemantic. It
+  instead flags a neuron only when several distinct conditions drive it comparably strongly
+  (each within a configurable ratio of its own peak response), a purely structural candidate
+  signal, never a semantic claim about what the neuron represents.
+
+Both validated on synthetic planted ground truth (a clean single-condition specialist is never
+flagged polysemantic; a neuron strong under two distinct conditions is).
+
+**9 new tests for this pass (352 total for the neural package, up from 343); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -760,7 +787,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
-| 4 Neuron/feature intelligence | 13 | 5 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
+| 4 Neuron/feature intelligence | 14 | 4 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
