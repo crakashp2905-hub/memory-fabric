@@ -207,5 +207,42 @@ class DivergenceDetection(unittest.TestCase):
         self.assertIn("baseline", str(err))
 
 
+class ConcurrencyIsolation(unittest.TestCase):
+    """checklist 3.3 (NMO-039): 'associate each trace with execution ID and tenant; test
+    isolation under concurrency.' runtime/sessions.py's own docstring establishes why this is
+    safe to test without a real model: 'A NeuralRuntime instance holds fixed weights but no
+    per-call mutable state' -- so many tenants can share one loaded runtime concurrently, and
+    this test proves no trace ever comes back tagged with, or shaped like, the wrong tenant's
+    call."""
+
+    def test_concurrent_recorders_sharing_one_runtime_never_cross_contaminate_traces(self) -> None:
+        import concurrent.futures
+
+        rt = ReferenceRuntime(dim=4, layers=2)
+        rt.load()
+        self.addCleanup(rt.unload)
+
+        tenants = [f"tenant-{i}" for i in range(4)]
+        recorders = {t: ActivationRecorder(rt, tenant=t) for t in tenants}
+
+        def record_for(tenant: str, call_index: int) -> ExecutionTrace:
+            tokens = [call_index % 7, (call_index + 1) % 7]
+            return recorders[tenant].record(tokens, ("residual_stream",))
+
+        jobs = [(tenants[i % len(tenants)], i) for i in range(80)]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            traces = list(pool.map(lambda job: record_for(*job), jobs))
+
+        for (tenant, call_index), trace in zip(jobs, traces):
+            self.assertEqual(trace.tenant, tenant)
+            expected_tokens = [call_index % 7, (call_index + 1) % 7]
+            self.assertEqual(trace.tokens, expected_tokens)
+            single_threaded = recorders[tenant].record(expected_tokens, ("residual_stream",))
+            self.assertEqual(trace.activations, single_threaded.activations)
+
+        execution_ids = [t.execution_id for t in traces]
+        self.assertEqual(len(execution_ids), len(set(execution_ids)))
+
+
 if __name__ == "__main__":
     unittest.main()
