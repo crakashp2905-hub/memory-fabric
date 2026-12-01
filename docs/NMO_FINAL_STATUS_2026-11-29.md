@@ -888,7 +888,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after twenty-seven passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -904,13 +904,30 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and
-9 (testing-matrix half) that was tractable without a real model. What's left is not unexamined —
-each row above was checked against the actual checklist text, not assumed — it is work that
-either needs a real tensor runtime (the one recurring, reversible blocker), needs hardware this
-environment does not have, needs a human (independent review, production sign-off), or is the
-genuine multi-month research program itself, which building a thin version of would violate this
-repository's own evidentiary standard rather than satisfy it.
+Twenty-seven passes found and built everything across every phase that was tractable without a
+real model, real hardware, a real deployment or real multi-agent sessions — including, in later
+passes, several items an earlier pass had too hastily marked blocked when a later pass's own
+generic infrastructure had in fact already closed the gap (ten such stale notes were found and
+corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed genuinely
+blocked, 176, 182, 192, 246 (partially), 256, and 018). What's left is not unexamined — every
+remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
+once, across this pass sequence, not assumed stale-but-untouched — it is work that either needs
+a real tensor runtime (the one recurring, reversible blocker), needs hardware this environment
+does not have, needs a human (independent review, production sign-off), needs a real running
+deployment or service, needs real multi-agent sessions actually erring in correlated ways, or is
+the genuine multi-month research program itself, which building a thin version of would violate
+this repository's own evidentiary standard rather than satisfy it.
+
+**This is the honest stopping point for this environment.** Three real CI bugs were also found
+and fixed along the way (cross-machine module-order nondeterminism, Python-version-dependent
+Enum signature rendering, a CI job silently missing a package install) — none of them checklist
+items, all of them real defects this session introduced and then caught and corrected itself.
+Further passes over the same ledger without a change to what this environment can run would not
+find more genuine work; they would either repeat this sweep with no new result, or manufacture
+placeholder work AGENTS.md explicitly forbids ("do not create placeholders and mark them
+completed"). The next genuinely new progress on this checklist needs one of: a tensor runtime
+and real model weights (see below), Apple Silicon hardware, a real multi-component deployment
+to integrate against, or a human reviewer — none of which this session can produce for itself.
 
 ## What would change this
 
