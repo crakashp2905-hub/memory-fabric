@@ -293,6 +293,18 @@
     },
     {
       "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.frequency_matched_control",
+      "kind": "function",
+      "signature": "(target: 'NeuronStats', population: 'list[NeuronStats]') -> 'NeuronStats'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
+      "symbol": "memory_fabric_neural.profiling.stats.magnitude_matched_control",
+      "kind": "function",
+      "signature": "(target: 'NeuronStats', population: 'list[NeuronStats]') -> 'NeuronStats'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.stats",
       "symbol": "memory_fabric_neural.profiling.stats.neuron_stats",
       "kind": "function",
       "signature": "(traces: 'list[ExecutionTrace]', *, hook_point: 'str', layer: 'int') -> 'list[NeuronStats]'"

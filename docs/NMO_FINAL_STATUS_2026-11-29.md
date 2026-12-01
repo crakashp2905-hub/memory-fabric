@@ -9,13 +9,13 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 104 DONE, 32 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 105 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
-102 / 129. Fifteenth: 103 / 128. Sixteenth: 104 / 128, a third item moved from `IN_PROGRESS`
-to `DONE`.) Full item-by-item detail, evidence paths and test names:
+102 / 129. Fifteenth: 103 / 128. Sixteenth: 104 / 128. Seventeenth: 105 / 128, a fourth item
+moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
 `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -543,6 +543,29 @@ weights but no per-call mutable state." The note had simply gone stale.
 
 **1 new test for this pass (325 total for the neural package, up from 324); 0 known failures.**
 
+### Seventeenth pass (2026-11-30): frequency- and magnitude-matched controls (checklist 4.1/4.2)
+
+Checklist 4.1's "include random, frequency-matched and magnitude-matched controls" (NMO-053)
+had only the random control built (`random_control_stats()`, which shuffles samples across
+neurons to destroy structure). Frequency- and magnitude-matched controls are a different,
+equally generic kind of control — pick a *real* other neuron matched on a statistic, rather
+than a synthetic shuffled one — and needed no real model to build or validate.
+
+* **Matched controls (NMO-053, partially NMO-074)** — `profiling/stats.py`'s
+  `frequency_matched_control()` and `magnitude_matched_control()` each pick the neuron in a
+  population (excluding the target) whose sparsity or mean magnitude, respectively, is closest
+  to the target's. A finding attributed to the target neuron that also reappears in its
+  matched control was never specific to that neuron's identity — only to how often, or how
+  strongly, any neuron like it fires. Validated on synthetic ground truth: four planted
+  neurons in two frequency/magnitude-matched pairs, where each matched-control call correctly
+  picks the other member of its own pair and never the target itself, and raises rather than
+  guessing when no candidate neuron exists. This also fills magnitude-matched control, one of
+  NMO-074's remaining gaps (its shuffled-evidence and unrelated-behaviour controls, and
+  validation against a real model, stay as previously recorded).
+
+**3 new tests for this pass (328 total for the neural package, up from 325); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -603,7 +626,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
-| 4 Neuron/feature intelligence | 11 | 7 | 20 | NMO-079's typed graph representation of computational components is already satisfied by Phase III's MechanisticGraph (cross-referenced, twelfth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
+| 4 Neuron/feature intelligence | 12 | 6 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
