@@ -2588,11 +2588,17 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Structured logs, metrics, deterministic fixtures and migration tests.",
-   "status": "IN_PROGRESS",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/telemetry.py",
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_telemetry.py"
+   ],
    "verified_sha": null,
-   "notes": "Deterministic fixtures and migration tests exist (schema_id-based migrate_v1_to_v2 in both capture/schema.py and provenance/receipts.py, each with its own test). Structured logs and metrics do NOT exist -- this package has no logging/metrics integration yet, nothing in it runs long enough in a real deployment to need one."
+   "notes": "Pass 13: structured logs and metrics (the two sub-parts missing from this compound item) are now runtime/telemetry.py -- StructuredLogger emits typed, JSON-serializable LogRecords (level/event/fields, non-serializable field values rejected at construction) and Metrics is a simple in-process counter/gauge collector. Deterministic fixtures and migration tests already existed (capture/schema.py and provenance/receipts.py's own migrate_v1_to_v2, each with its own test), so all four named sub-parts of this item are now covered. A health endpoint exposing these metrics is NMO-261's job and genuinely needs a running service this environment does not have; the collector itself needs none."
   },
   {
    "id": "NMO-193",

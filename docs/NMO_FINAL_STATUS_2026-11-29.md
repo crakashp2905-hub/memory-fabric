@@ -9,12 +9,13 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 100 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 101 DONE, 34 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 129 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
-Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129.) Full item-by-item detail, evidence
-paths and test names: `research/checklist/nmo-ledger.json`.
+Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129, one item moved
+from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -445,6 +446,27 @@ be split into a fiction of sub-items the checklist itself does not enumerate. Th
 stop, not a paused search: twelve consecutive passes have now exhausted what is buildable
 without a real tensor runtime, real hardware, or a human reviewer.
 
+### Thirteenth pass (2026-11-30): structured logs and metrics (checklist 8.4)
+
+Checklist 8.4's "structured logs, metrics, deterministic fixtures and migration tests" was
+recorded `IN_PROGRESS` with two of its four sub-parts already covered (deterministic fixtures
+and migration tests, via `capture/schema.py` and `provenance/receipts.py`'s existing
+`migrate_v1_to_v2`) and two genuinely missing. Those two are generic, stdlib-only
+infrastructure, not research or product work, and complete the item:
+
+* **Structured logs and metrics (NMO-192)** — `runtime/telemetry.py`'s `StructuredLogger`
+  emits typed `LogRecord`s (level/event/fields) that reject a non-JSON-serializable field at
+  construction — "structured" is enforced, not just claimed — and `Metrics` is a simple
+  in-process counter/gauge collector (`increment()` rejects a negative delta; a gauge is
+  overwritten, never accumulated, keeping the two namespaces' semantics distinct). Neither is
+  wired to a specific logging backend or wire format — this package is a library, not a
+  running service, so there is nothing to emit *to* yet; a health endpoint reading these
+  metrics (checklist 11.3, NMO-261) is product/deployment work this environment genuinely
+  cannot build, but the collector itself needed no service to exist and be tested.
+
+**9 new tests for this pass (317 total for the neural package, up from 308); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -509,7 +531,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
-| 8 Security/evidence/quality | 15 | 5 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 16 | 4 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 4 | 10 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
