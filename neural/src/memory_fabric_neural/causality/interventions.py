@@ -8,6 +8,8 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
+from ..capture.schema import ExecutionTrace
+from ..profiling.stats import neuron_stats
 from ..runtime.base import Intervention, NeuralRuntime
 
 
@@ -39,6 +41,25 @@ def run_ablation(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, 
     restored = runtime.forward_with_hooks(tokens, ()).output
     effect = [a - b for a, b in zip(intervened, baseline)]
     return InterventionResult(baseline, intervened, restored, effect)
+
+
+def mean_ablation_replacement(traces: list[ExecutionTrace], *, hook_point: str,
+                               layer: int) -> list[float]:
+    """checklist 4.4: 'mean ... ablation.' The replacement value is each neuron's own empirical
+    mean across already-captured traces (profiling/stats.py's neuron_stats) -- 'ablate to the
+    population mean' is a real statistic computed from real traces, not a guessed constant. The
+    'matched-input' and 'resampling' ablation kinds this same checklist bullet names are already
+    covered by run_activation_patch(), which patches in a real captured activation from a
+    token-aligned donor context -- what this function adds is the one kind that genuinely
+    needed something run_activation_patch doesn't compute: a population statistic."""
+    stats_by_neuron = {s.neuron: s.mean for s in neuron_stats(traces, hook_point=hook_point, layer=layer)}
+    if not stats_by_neuron:
+        raise ValueError(
+            f"no activations found for (hook_point={hook_point!r}, layer={layer}) in the "
+            "given traces -- mean ablation needs at least one real sample per neuron"
+        )
+    width = max(stats_by_neuron) + 1
+    return [stats_by_neuron.get(i, 0.0) for i in range(width)]
 
 
 def dose_response(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, layer: int,

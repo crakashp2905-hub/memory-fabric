@@ -107,6 +107,12 @@
     },
     {
       "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.mean_ablation_replacement",
+      "kind": "function",
+      "signature": "(traces: 'list[ExecutionTrace]', *, hook_point: 'str', layer: 'int') -> 'list[float]'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
       "symbol": "memory_fabric_neural.causality.interventions.necessity_test",
       "kind": "function",
       "signature": "(result: 'InterventionResult', *, control: 'InterventionResult', threshold: 'float' = 0.0) -> 'bool'"

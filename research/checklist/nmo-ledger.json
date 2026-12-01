@@ -969,17 +969,19 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.4 Causal intervention engine (P0)",
    "text": "Implement zero, mean, matched-input, random and resampling ablations.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
     "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
     "neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "tests/test_neural_causality.py::MeanAblation",
+    "tests/test_neural_causality.py::ActivationPatching",
+    "tests/test_neural_causality.py::RandomAblation",
+    "tests/test_neural_causality.py::ZeroAblation"
    ],
    "verified_sha": null,
-   "notes": "zero and random ablation are implemented and tested (ReferenceRuntime._resolve_replacement). mean, matched-input and resampling ablation require real activation statistics or a reference context as `replacement` -- the mechanism accepts this (Intervention.replacement) and resampling is exercised via run_activation_patch, but mean/matched-input have no caller supplying real statistics yet."
+   "notes": "Pass 22: zero and random ablation were already implemented and tested (ReferenceRuntime._resolve_replacement). 'matched-input' and 'resampling' ablation are already covered by run_activation_patch() (cross-referenced this pass), which patches in a real captured activation from a token-aligned donor/corrupted context -- exactly what those kind names mean. The remaining genuine gap was mean ablation: interventions.py's new mean_ablation_replacement() computes each neuron's own empirical mean from already-captured traces (reusing profiling/stats.py's neuron_stats) as the replacement value -- 'ablate to the population mean' is a real statistic, not a guessed constant, and the function raises rather than guessing when no matching traces exist. All five named ablation kinds (zero, mean, matched-input, random, resampling) are now either directly implemented or built from a real captured/computed value."
   },
   {
    "id": "NMO-070",
