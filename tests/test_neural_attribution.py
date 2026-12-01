@@ -11,6 +11,7 @@ from memory_fabric_neural.provenance.attribution import (
     BaselineComparison,
     bootstrap_effect_ci,
     memory_removal_effects,
+    memory_substitution_effects,
     random_baseline,
     rank_candidates,
 )
@@ -30,6 +31,33 @@ class RemovalEffectsMatchKnownContributions(unittest.TestCase):
         self.assertAlmostEqual(effects["m1"], 3.0)
         self.assertAlmostEqual(effects["m2"], -1.0)
         self.assertAlmostEqual(effects["m3"], 0.0)
+
+
+class MatchedSubstitutionEffects(unittest.TestCase):
+    """checklist 5.1 (NMO-088): 'matched substitution experiments.' Unlike removal, the memory
+    slot stays occupied -- isolating whether this memory's content mattered from whether the
+    slot being occupied at all mattered."""
+
+    def test_substituting_with_a_zero_contribution_memory_equals_the_removal_effect(self) -> None:
+        contributions = {"m1": 3.0, "m2": -1.0, "sub": 0.0}
+        score = _additive_score(contributions)
+        memory_set = frozenset({"m1", "m2"})
+        sub_effects = {e.memory_id: e.effect for e in
+                       memory_substitution_effects(score, memory_set, {"m1": "sub"})}
+        removal_effects = {e.memory_id: e.effect for e in memory_removal_effects(score, memory_set)}
+        self.assertAlmostEqual(sub_effects["m1"], removal_effects["m1"])
+
+    def test_substituting_with_a_nonzero_contribution_memory_differs_from_removal(self) -> None:
+        contributions = {"m1": 3.0, "m2": -1.0, "sub": 1.0}
+        score = _additive_score(contributions)
+        memory_set = frozenset({"m1", "m2"})
+        effect = memory_substitution_effects(score, memory_set, {"m1": "sub"})[0]
+        self.assertAlmostEqual(effect.effect, 2.0)  # 3.0 (m1) - 1.0 (sub), not 3.0 (pure removal)
+
+    def test_a_substitute_for_a_memory_not_in_the_set_is_rejected(self) -> None:
+        score = _additive_score({"m1": 1.0})
+        with self.assertRaises(ValueError):
+            memory_substitution_effects(score, frozenset({"m1"}), {"not-present": "sub"})
 
 
 class RankingAndAbstention(unittest.TestCase):

@@ -1248,15 +1248,15 @@
    "section": "5. Phase III \u2014 mechanistic memory provenance (P0/P1)",
    "subsection": "5.1 Attribution engine (P0)",
    "text": "Implement memory removal and matched substitution experiments, controlling prompt length and position where practical.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
     "neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py"
+    "tests/test_neural_attribution.py::MatchedSubstitutionEffects"
    ],
    "verified_sha": null,
-   "notes": "memory_removal_effects() implements D_j (removal); validated on synthetic additive ground truth (tests/test_neural_attribution.py::RemovalEffectsMatchKnownContributions). Matched substitution (replacing, not just removing, a memory) is NOT implemented. Controlling prompt length/position needs a real prompt-construction path that does not exist yet."
+   "notes": "Pass 21: memory_removal_effects() implements D_j (removal); validated on synthetic additive ground truth (tests/test_neural_attribution.py::RemovalEffectsMatchKnownContributions). Matched substitution is now also implemented -- memory_substitution_effects() computes the effect of replacing a memory with a caller-chosen matched substitute rather than removing it, isolating whether a memory's content mattered from whether the slot being occupied at all mattered (the distinction removal alone cannot make). The matching itself (same length/position/type) is the caller's responsibility, since this score-agnostic module has no prompt-construction path to match against -- exactly the checklist's own 'where practical' caveat, which in this environment it currently is not. Validated on synthetic ground truth: substituting with a zero-contribution memory reproduces the pure removal effect exactly; substituting with a nonzero-contribution memory gives a numerically distinct effect."
   },
   {
    "id": "NMO-089",

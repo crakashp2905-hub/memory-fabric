@@ -15,6 +15,7 @@ it) whose name does not start with `_`, and every such class's own public method
 from __future__ import annotations
 
 import argparse
+import enum
 import importlib
 import inspect
 import json
@@ -38,6 +39,12 @@ SCHEMA = "memory-fabric-neural-public-api/1"
 
 
 def _signature_str(obj: Any) -> str:
+    if isinstance(obj, type) and issubclass(obj, enum.Enum):
+        # inspect.signature() on an Enum class resolves to EnumMeta.__call__/__new__, whose own
+        # signature changed between Python 3.11 and 3.12 (unrelated to anything in this
+        # package's own code) -- an Enum's public surface is its member names, not a
+        # constructor, so report those instead: version-independent and more meaningful.
+        return f"Enum members: {sorted(m.name for m in obj)}"
     try:
         return _FUNC_REPR_ADDRESS.sub(r"\1>", str(inspect.signature(obj)))
     except (ValueError, TypeError):

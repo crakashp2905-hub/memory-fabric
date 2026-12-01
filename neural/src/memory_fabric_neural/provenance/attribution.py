@@ -53,6 +53,43 @@ def memory_removal_effects(score_fn: ScoreFn, memory_set: frozenset) -> list[Rem
     return out
 
 
+@dataclass
+class SubstitutionEffect:
+    """D_j^sub = S(f(x, M)) - S(f(x, M with m_j replaced by a matched substitute)) -- the
+    'matched substitution' variant checklist 5.1 asks for alongside removal. Unlike removal,
+    the memory slot stays occupied: a large substitution effect means *this memory's content*
+    mattered, not merely that *some* memory occupied that slot (which pure removal cannot
+    distinguish from a slot-presence effect)."""
+
+    memory_id: str
+    substitute_id: str
+    score_with_original: float
+    score_with_substitute: float
+
+    @property
+    def effect(self) -> float:
+        return self.score_with_original - self.score_with_substitute
+
+
+def memory_substitution_effects(score_fn: ScoreFn, memory_set: frozenset,
+                                 substitutes: dict[str, str]) -> list[SubstitutionEffect]:
+    """checklist 5.1: 'matched substitution experiments, controlling prompt length and position
+    where practical.' `substitutes` maps each memory_id to a caller-chosen matched replacement
+    (same length/position/type, etc.) -- the matching itself is the caller's responsibility,
+    since this module has no prompt-construction path to match against ('where practical' is
+    exactly this environment, where it currently is not)."""
+    baseline = score_fn(memory_set)
+    out = []
+    for memory_id, substitute_id in substitutes.items():
+        if memory_id not in memory_set:
+            raise ValueError(f"substitute given for {memory_id!r}, which is not in memory_set")
+        substituted = (memory_set - {memory_id}) | {substitute_id}
+        out.append(SubstitutionEffect(memory_id=memory_id, substitute_id=substitute_id,
+                                       score_with_original=baseline,
+                                       score_with_substitute=score_fn(substituted)))
+    return out
+
+
 def bootstrap_effect_ci(score_fn: ScoreFn, memory_id: str, memory_set: frozenset,
                          rng: random.Random, *, n_boot: int = 100,
                          noise_fn: Callable[[random.Random], frozenset] | None = None,

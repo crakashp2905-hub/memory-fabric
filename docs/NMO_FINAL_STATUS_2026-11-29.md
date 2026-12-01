@@ -9,15 +9,18 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 106 DONE, 30 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 107 DONE, 29 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
 102 / 129. Fifteenth: 103 / 128. Sixteenth: 104 / 128. Seventeenth: 105 / 128. Eighteenth:
-106 / 128, a fifth item moved from `IN_PROGRESS` to `DONE`; this pass also fixed a real CI
-failure (cross-machine nondeterminism in the API-inventory generator).) Full item-by-item
-detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+106 / 128 (this pass also fixed a real CI failure: cross-machine nondeterminism in the
+API-inventory generator). Nineteenth: 106 / 128, mutation testing extended to the neural
+package (no ledger item flipped). Twentieth: 106 / 128, another stale note closed (model
+version changes' automatic invalidation trigger). Twenty-first: 107 / 128, a sixth item moved
+from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -650,6 +653,31 @@ the primitive this row needs — `is_stale()` — just not wired up to a batch t
 **4 new tests for this pass (335 total for the neural package, up from 331); 0 known
 failures.**
 
+### Twenty-first pass (2026-11-30): matched substitution experiments (checklist 5.1)
+
+Checklist 5.1's "memory removal and matched substitution experiments" (NMO-088) had only
+removal built. Because `attribution.py` is deliberately score-agnostic — it takes a
+caller-supplied `score_fn(memory_set) -> float` and never evaluates a model itself — matched
+substitution is just as generic as removal: instead of comparing against the memory set with
+`m_j` removed, compare against the set with `m_j` replaced by a caller-chosen matched
+substitute. No real prompt-construction path was needed.
+
+* **Matched substitution (NMO-088)** — `attribution.py`'s new `memory_substitution_effects()`
+  takes a `substitutes` mapping (`memory_id -> substitute_id`) and computes each substitution's
+  effect the same way `memory_removal_effects()` computes removal's, except the memory slot
+  stays occupied — isolating whether a memory's *content* mattered from whether the slot being
+  occupied at all mattered, a distinction pure removal cannot make. The matching itself (same
+  length/position/type) stays the caller's responsibility, since this module has no
+  prompt-construction path to match against — exactly the checklist's own "where practical"
+  caveat, which in this environment it currently is not. Validated on synthetic ground truth:
+  substituting with a zero-contribution memory reproduces the pure removal effect exactly;
+  substituting with a nonzero-contribution one gives a numerically distinct effect, and
+  substituting for a memory not in the set is rejected rather than silently computed on a
+  nonsensical set.
+
+**3 new tests for this pass (338 total for the neural package, up from 335); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -711,7 +739,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 12 | 6 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
-| 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
+| 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
 | 8 Security/evidence/quality | 17 | 3 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
