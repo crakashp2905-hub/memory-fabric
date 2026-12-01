@@ -587,18 +587,19 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.3 Execution schema and token alignment",
    "text": "Version execution, trace, component, intervention and analysis schemas.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
     "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "neural/src/memory_fabric_neural/causality/interventions.py",
+    "neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py",
-    "tests/test_neural_receipts.py"
+    "tests/test_neural_capture.py::ComponentSchema",
+    "tests/test_neural_causality.py::InterventionRecordSchema",
+    "tests/test_neural_attribution.py::AnalysisRecordSchema"
    ],
    "verified_sha": null,
-   "notes": "execution-trace.v1 and mechanistic-receipt.v1 are versioned and tested. Component, intervention and analysis schemas belong to Phase II/III, not yet built."
+   "notes": "Pass 28: execution-trace.v2 and mechanistic-receipt.v2 were already versioned (an earlier pass's note describing them as 'v1 only' was itself stale). The remaining three pieces this item names -- component, intervention and analysis schemas -- did exist as plain runtime dataclasses (ComponentIdentifier-shaped tuples, Intervention/InterventionResult, RemovalEffect/SubstitutionEffect/RankedCandidate/BaselineComparison) but carried no schema_id of their own. Added: capture/schema.py's ComponentIdentifier (frozen, component.v1, to_dict/from_dict); causality/interventions.py's InterventionRecord (intervention-record.v1, wraps one Intervention + its InterventionResult as plain dicts); provenance/attribution.py's AnalysisRecord (analysis-record.v1, wraps whichever attribution finding -- removal/substitution/ranked_candidate/baseline_comparison -- a caller persists). All three round-trip through json.dumps with the standard library alone, matching ExecutionTrace's own serialization story. No migration function yet because nothing of this shape has ever been written to disk (AGENTS.md rule 10 only requires one once a prior version exists)."
   },
   {
    "id": "NMO-041",

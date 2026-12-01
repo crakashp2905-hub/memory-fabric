@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 113 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 114 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -26,7 +26,8 @@ activation-frequency baseline added (no ledger item flipped: the real CDM baseli
 stays genuinely missing). Twenty-fifth: 111 / 128, two more items moved to `DONE` (this pass
 also fixed a third real CI failure: the dedicated `mutation` job never installed the neural
 package, silently failing since the nineteenth pass). Twenty-sixth: 112 / 128, a ninth stale
-note closed. Twenty-seventh: 113 / 128, a tenth item moved to `DONE`.) Full item-by-item
+note closed. Twenty-seventh: 113 / 128, a tenth item moved to `DONE`. Twenty-eighth: 114 / 128, an eleventh
+item moved to `DONE` (component/intervention/analysis schemas versioned).) Full item-by-item
 detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -834,6 +835,39 @@ pass, already is one: append-only, no removal method, exactly the kind of log th
 **2 new tests for this pass (359 total for the neural package, up from 357); 0 known
 failures.**
 
+### Twenty-eighth pass (2026-12-01): versioning the component/intervention/analysis schemas (checklist 3.3)
+
+Checklist 3.3's "version execution, trace, component, intervention and analysis schemas"
+(NMO-040) was recorded as having two of its five pieces done (`execution-trace.v2`,
+`mechanistic-receipt.v2` — the note describing them as "v1 only" was itself stale, since an
+earlier pass had already bumped both to v2 with a migration function) and three genuinely
+missing: component, intervention and analysis schemas "belong to Phase II/III, not yet built."
+But Phase II and III's own data already existed — `Intervention`/`InterventionResult` in
+`causality/interventions.py`, and `RemovalEffect`/`SubstitutionEffect`/`RankedCandidate`/
+`BaselineComparison` in `provenance/attribution.py` — just with no `schema_id` of their own, so
+nothing was versioned or serializable the way `ExecutionTrace` is.
+
+* **`ComponentIdentifier` (NMO-040)** — a frozen dataclass in `capture/schema.py`
+  (`component.v1`) naming one addressable site inside a model: `(hook_point, layer, neuron)`,
+  with `neuron=None` meaning the whole layer/hook_point. `to_dict()`/`from_dict()` round-trip
+  through plain JSON-safe types.
+* **`InterventionRecord` (NMO-040)** — in `causality/interventions.py`
+  (`intervention-record.v1`), `InterventionRecord.from_intervention()` wraps one `Intervention`
+  and its `InterventionResult` as plain dicts (`json.dumps`-safe), the versioned form a caller
+  persists or exports.
+* **`AnalysisRecord` (NMO-040)** — in `provenance/attribution.py` (`analysis-record.v1`), one
+  constructor per attribution-finding shape this package returns
+  (`from_removal_effect`/`from_substitution_effect`/`from_ranked_candidate`/
+  `from_baseline_comparison`), rejecting any other `kind` string.
+
+No migration function was added for any of the three: AGENTS.md rule 10 requires one once a
+prior version exists on disk, and nothing of this shape has ever been persisted before now —
+adding a migration path for a version that never shipped would be exactly the kind of
+unearned completeness this report tries not to claim.
+
+**4 new tests for this pass (363 total for the neural package, up from 359); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -888,12 +922,12 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after twenty-seven passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after twenty-eight passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 16 | 0 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback, feature flags/migration/rollback) are now verified by tests, not just stated (tenth and twenty-sixth passes); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
-| 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
+| 3 Runtime & capture | 21 | 4 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); component/intervention/analysis schemas versioned (twenty-eighth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 14 | 4 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
@@ -904,12 +938,14 @@ Per-phase status after twenty-seven passes (`research/checklist/nmo-ledger.json`
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Twenty-seven passes found and built everything across every phase that was tractable without a
+Twenty-eight passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked when a later pass's own
 generic infrastructure had in fact already closed the gap (ten such stale notes were found and
 corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed genuinely
-blocked, 176, 182, 192, 246 (partially), 256, and 018). What's left is not unexamined — every
+blocked, 176, 182, 192, 246 (partially), 256, and 018), plus one item (NMO-040) whose own note
+claimed component/intervention/analysis schemas were "not yet built" when the underlying data
+already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
 once, across this pass sequence, not assumed stale-but-untouched — it is work that either needs
 a real tensor runtime (the one recurring, reversible blocker), needs hardware this environment

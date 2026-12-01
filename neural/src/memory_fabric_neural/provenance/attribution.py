@@ -22,6 +22,55 @@ from ..capture.schema import ExecutionTrace
 ScoreFn = Callable[[frozenset], float]
 
 
+#: checklist 3.3: "version execution, trace, component, intervention and analysis schemas" --
+#: the versioned, serializable envelope for one attribution finding. None of RemovalEffect /
+#: SubstitutionEffect / RankedCandidate / BaselineComparison below carry a schema_id of their
+#: own; this wraps whichever one a caller persists or exports.
+ANALYSIS_SCHEMA_ID = "memory-fabric-neural.analysis-record.v1"
+
+ANALYSIS_KINDS = ("removal", "substitution", "ranked_candidate", "baseline_comparison")
+
+
+@dataclass
+class AnalysisRecord:
+    kind: str
+    payload: dict
+    schema_id: str = ANALYSIS_SCHEMA_ID
+
+    def __post_init__(self) -> None:
+        if self.kind not in ANALYSIS_KINDS:
+            raise ValueError(f"unknown analysis kind {self.kind!r}; known: {ANALYSIS_KINDS}")
+
+    @classmethod
+    def from_removal_effect(cls, e: "RemovalEffect") -> "AnalysisRecord":
+        return cls(kind="removal", payload={"memory_id": e.memory_id,
+                                             "score_with": e.score_with,
+                                             "score_without": e.score_without,
+                                             "effect": e.effect})
+
+    @classmethod
+    def from_substitution_effect(cls, e: "SubstitutionEffect") -> "AnalysisRecord":
+        return cls(kind="substitution",
+                    payload={"memory_id": e.memory_id, "substitute_id": e.substitute_id,
+                             "score_with_original": e.score_with_original,
+                             "score_with_substitute": e.score_with_substitute,
+                             "effect": e.effect})
+
+    @classmethod
+    def from_ranked_candidate(cls, c: "RankedCandidate") -> "AnalysisRecord":
+        return cls(kind="ranked_candidate",
+                    payload={"memory_id": c.memory_id, "effect": c.effect,
+                             "confidence_interval": list(c.confidence_interval),
+                             "abstain": c.abstain, "abstain_reason": c.abstain_reason})
+
+    @classmethod
+    def from_baseline_comparison(cls, b: "BaselineComparison") -> "AnalysisRecord":
+        return cls(kind="baseline_comparison",
+                    payload={"candidate_effects": dict(b.candidate_effects),
+                             "baseline_effects": dict(b.baseline_effects),
+                             "agreement": b.agreement()})
+
+
 @dataclass
 class RemovalEffect:
     """D_j = S(f(x, M)) - S(f(x, M without m_j)) -- checklist 5.1's own notation."""

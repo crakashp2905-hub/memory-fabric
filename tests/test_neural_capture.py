@@ -11,9 +11,11 @@ from memory_fabric_neural.capture.recorder import (
     InvalidTraceError,
 )
 from memory_fabric_neural.capture.schema import (
+    COMPONENT_SCHEMA_ID,
     SCHEMA_ID,
     SCHEMA_ID_V1,
     CaptureCoverage,
+    ComponentIdentifier,
     ExecutionTrace,
     RelationshipStrength,
     TokenProvenance,
@@ -242,6 +244,30 @@ class ConcurrencyIsolation(unittest.TestCase):
 
         execution_ids = [t.execution_id for t in traces]
         self.assertEqual(len(execution_ids), len(set(execution_ids)))
+
+
+class ComponentSchema(unittest.TestCase):
+    """checklist 3.3: 'version execution, trace, component, intervention and analysis
+    schemas' -- the component piece."""
+
+    def test_a_component_identifier_round_trips_through_dict(self) -> None:
+        c = ComponentIdentifier(hook_point="residual_stream", layer=1, neuron=3)
+        self.assertEqual(c.schema_id, COMPONENT_SCHEMA_ID)
+        rebuilt = ComponentIdentifier.from_dict(c.to_dict())
+        self.assertEqual(rebuilt, c)
+
+    def test_neuron_none_means_the_whole_layer_or_hook_point(self) -> None:
+        c = ComponentIdentifier(hook_point="mlp_post", layer=0)
+        self.assertIsNone(c.neuron)
+
+    def test_a_record_with_the_wrong_schema_id_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            ComponentIdentifier.from_dict({"schema_id": "bogus", "hook_point": "x", "layer": 0})
+
+    def test_component_identifiers_are_frozen(self) -> None:
+        c = ComponentIdentifier(hook_point="residual_stream", layer=0)
+        with self.assertRaises(Exception):
+            c.layer = 1  # type: ignore[misc]
 
 
 if __name__ == "__main__":

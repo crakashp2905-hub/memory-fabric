@@ -10,6 +10,8 @@ import unittest
 
 from memory_fabric_neural.capture.recorder import ActivationRecorder
 from memory_fabric_neural.causality.interventions import (
+    INTERVENTION_SCHEMA_ID,
+    InterventionRecord,
     InterventionResult,
     mean_ablation_replacement,
     necessity_test,
@@ -17,6 +19,7 @@ from memory_fabric_neural.causality.interventions import (
     run_ablation,
     run_activation_patch,
 )
+from memory_fabric_neural.runtime.base import Intervention
 from memory_fabric_neural.runtime.capabilities import UnsupportedHookError
 from memory_fabric_neural.runtime.reference_backend import ReferenceRuntime
 
@@ -156,6 +159,36 @@ class NoPermanentWeightModification(unittest.TestCase):
                 run_ablation(rt, [1, 2, 3], hook_point="mlp_post", layer=layer, token_pos=pos,
                              kind="zero")
         self.assertEqual(before, repr(rt._layer_weights))
+
+
+class InterventionRecordSchema(unittest.TestCase):
+    """checklist 3.3: 'version execution, trace, component, intervention and analysis
+    schemas' -- the intervention piece."""
+
+    def setUp(self) -> None:
+        self.rt = ReferenceRuntime(dim=4, layers=2)
+        self.rt.load()
+        self.addCleanup(self.rt.unload)
+
+    def test_a_record_built_from_a_real_ablation_carries_the_schema_id(self) -> None:
+        iv = Intervention("mlp_post", layer=0, token_pos=0, kind="zero")
+        result = run_ablation(self.rt, [1, 2, 3], hook_point=iv.hook_point, layer=iv.layer,
+                               token_pos=iv.token_pos, kind=iv.kind)
+        record = InterventionRecord.from_intervention(iv, result)
+        self.assertEqual(record.schema_id, INTERVENTION_SCHEMA_ID)
+        self.assertEqual(record.intervention["hook_point"], "mlp_post")
+        self.assertEqual(record.result["baseline_restored"], result.baseline_restored)
+
+    def test_the_record_is_plain_dicts_so_it_serializes_with_the_standard_library_alone(
+        self,
+    ) -> None:
+        import json
+
+        iv = Intervention("mlp_post", layer=0, token_pos=0, kind="zero")
+        result = run_ablation(self.rt, [1, 2, 3], hook_point=iv.hook_point, layer=iv.layer,
+                               token_pos=iv.token_pos, kind=iv.kind)
+        record = InterventionRecord.from_intervention(iv, result)
+        json.dumps({"intervention": record.intervention, "result": record.result})  # no raise
 
 
 if __name__ == "__main__":
