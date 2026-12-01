@@ -44,6 +44,20 @@ class NeuralApiInventory(unittest.TestCase):
         second = _run_and_hash()
         self.assertEqual(first, second)
 
+    def test_symbols_are_grouped_by_module_in_sorted_order(self) -> None:
+        """A real CI failure (pass 17) traced to this: pkgutil.walk_packages() does not
+        guarantee a stable module order -- it follows whatever order the filesystem happens to
+        hand back, which differed between this session's container and the CI runner even for
+        an identical source tree, so a snapshot generated in one came back "stale" in the
+        other. Asserting the module order is sorted here means that bug class fails fast and
+        locally, not three CI jobs later."""
+        inventory = json.loads((ROOT / "docs/NMO_API_INVENTORY.json").read_text(encoding="utf-8"))
+        modules_in_order = []
+        for entry in inventory["symbols"]:
+            if not modules_in_order or modules_in_order[-1] != entry["module"]:
+                modules_in_order.append(entry["module"])
+        self.assertEqual(modules_in_order, sorted(modules_in_order))
+
 
 if __name__ == "__main__":
     unittest.main()
