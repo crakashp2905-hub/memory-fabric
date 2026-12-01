@@ -61,7 +61,7 @@
       "module": "memory_fabric_neural.capture.schema",
       "symbol": "memory_fabric_neural.capture.schema.RelationshipStrength",
       "kind": "class",
-      "signature": "(*values)"
+      "signature": "Enum members: ['CORRELATED', 'EXPERIMENTALLY_SUPPORTED', 'HYPOTHESIZED', 'OBSERVED']"
     },
     {
       "module": "memory_fabric_neural.capture.schema",
@@ -341,6 +341,12 @@
     },
     {
       "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.SubstitutionEffect",
+      "kind": "class",
+      "signature": "(memory_id: 'str', substitute_id: 'str', score_with_original: 'float', score_with_substitute: 'float') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
       "symbol": "memory_fabric_neural.provenance.attribution.bootstrap_effect_ci",
       "kind": "function",
       "signature": "(score_fn: 'ScoreFn', memory_id: 'str', memory_set: 'frozenset', rng: 'random.Random', *, n_boot: 'int' = 100, noise_fn: 'Callable[[random.Random], frozenset] | None' = None) -> 'tuple[float, float]'"
@@ -350,6 +356,12 @@
       "symbol": "memory_fabric_neural.provenance.attribution.memory_removal_effects",
       "kind": "function",
       "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset') -> 'list[RemovalEffect]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.memory_substitution_effects",
+      "kind": "function",
+      "signature": "(score_fn: 'ScoreFn', memory_set: 'frozenset', substitutes: 'dict[str, str]') -> 'list[SubstitutionEffect]'"
     },
     {
       "module": "memory_fabric_neural.provenance.attribution",
@@ -685,7 +697,7 @@
       "module": "memory_fabric_neural.provenance.sensitivity",
       "symbol": "memory_fabric_neural.provenance.sensitivity.SensitivityLevel",
       "kind": "class",
-      "signature": "(*values)"
+      "signature": "Enum members: ['INTERNAL', 'PUBLIC', 'RESTRICTED', 'SENSITIVE']"
     },
     {
       "module": "memory_fabric_neural.provenance.sensitivity",
@@ -931,7 +943,7 @@
       "module": "memory_fabric_neural.runtime.permissions",
       "symbol": "memory_fabric_neural.runtime.permissions.Capability",
       "kind": "class",
-      "signature": "(*values)"
+      "signature": "Enum members: ['CAPTURE', 'EXPORT', 'INTERVENE', 'READ']"
     },
     {
       "module": "memory_fabric_neural.runtime.permissions",
@@ -1057,7 +1069,7 @@
       "module": "memory_fabric_neural.runtime.scheduler",
       "symbol": "memory_fabric_neural.runtime.scheduler.TriggerReason",
       "kind": "class",
-      "signature": "(*values)"
+      "signature": "Enum members: ['CONTRADICTION', 'CORRECTION', 'EVENT', 'RANDOM_AUDIT', 'UNCERTAINTY']"
     },
     {
       "module": "memory_fabric_neural.runtime.scheduler",

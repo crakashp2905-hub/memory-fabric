@@ -58,6 +58,22 @@ class NeuralApiInventory(unittest.TestCase):
                 modules_in_order.append(entry["module"])
         self.assertEqual(modules_in_order, sorted(modules_in_order))
 
+    def test_enum_classes_report_members_not_a_python_version_dependent_constructor(self) -> None:
+        """A second real CI failure (pass 21): inspect.signature() on an Enum class resolves to
+        EnumMeta.__call__/__new__, whose own signature changed between Python 3.11 and 3.12 --
+        unrelated to anything in this package's own code, but enough to make a snapshot
+        generated on one Python version look "stale" on another. Reproduced locally across
+        3.11/3.12/3.13 venvs and fixed by reporting an Enum's member names instead of its
+        constructor signature, which is both version-independent and more meaningful."""
+        inventory = json.loads((ROOT / "docs/NMO_API_INVENTORY.json").read_text(encoding="utf-8"))
+        found_an_enum = False
+        for entry in inventory["symbols"]:
+            if entry["kind"] == "class" and entry["signature"].startswith("Enum members:"):
+                found_an_enum = True
+                self.assertNotIn("EnumType", entry["signature"])
+                self.assertNotIn("boundary", entry["signature"])
+        self.assertTrue(found_an_enum, "expected at least one Enum class in the inventory")
+
 
 if __name__ == "__main__":
     unittest.main()
