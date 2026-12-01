@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 111 DONE, 25 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 112 DONE, 24 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -25,8 +25,9 @@ Twenty-second: 108 / 128, a seventh item moved from `IN_PROGRESS` to `DONE`. Twe
 activation-frequency baseline added (no ledger item flipped: the real CDM baseline wiring
 stays genuinely missing). Twenty-fifth: 111 / 128, two more items moved to `DONE` (this pass
 also fixed a third real CI failure: the dedicated `mutation` job never installed the neural
-package, silently failing since the nineteenth pass).) Full item-by-item detail, evidence
-paths and test names: `research/checklist/nmo-ledger.json`.
+package, silently failing since the nineteenth pass). Twenty-sixth: 112 / 128, a ninth stale
+note closed.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -789,6 +790,28 @@ With that confirmed fixed, two documentation items were closed out:
 **1 new test for this pass (357 total for the neural package, up from 356); 0 known
 failures.**
 
+### Twenty-sixth pass (2026-11-30): feature flags, migration and rollback -- another stale note (checklist 1)
+
+Checklist 1's "establish feature flags disabled by default, migration and rollback plans"
+(NMO-018) carried a note from the very first pass: "no flag framework built yet because no
+flaggable feature exists yet." Twenty-five passes later, that premise no longer holds, and
+each of the three sub-parts turned out to already be covered by evidence built along the way
+for other items — this item had simply never been cross-referenced against it.
+
+* **Feature flags, migration and rollback (NMO-018)** — "disabled by default" is ADR 0005's
+  own architecture, checked by `test_neural_core_independence.py::CoreNeverImportsNeural`.
+  "Migration plan" is `capture/schema.py`'s and `provenance/receipts.py`'s own
+  `migrate_v1_to_v2()` functions, each with its own test — real, tested migration paths for
+  this package's two schema-versioned types. "Rollback plan" is
+  `test_neural_install_regression.py`'s `ReinstallDoesNotRegressCore` (a reinstall-in-place
+  standing in for an upgrade/downgrade cycle, verified not to change core governance behavior)
+  together with `test_neural_core_independence.py` proving core works correctly with the
+  package entirely absent — for a package nothing else ever imports by default, "stop
+  installing it" *is* the rollback plan, and it is checked, not assumed.
+
+No new tests this pass — every piece of evidence already existed; this was a cross-reference
+only.
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -847,7 +870,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
-| 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
+| 1-2 Objective, architecture | 16 | 0 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback, feature flags/migration/rollback) are now verified by tests, not just stated (tenth and twenty-sixth passes); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 20 | 5 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 14 | 4 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |

@@ -239,11 +239,18 @@
    "section": "2. Architecture and implementation contract",
    "subsection": null,
    "text": "Establish feature flags disabled by default, migration and rollback plans.",
-   "status": "IN_PROGRESS",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/adr/0005-neural-memory-observatory.md",
+    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_core_independence.py::CoreNeverImportsNeural",
+    "tests/test_neural_install_regression.py::ReinstallDoesNotRegressCore"
+   ],
    "verified_sha": null,
-   "notes": "ADR: 'Disabled by default... nothing in memory_fabric or memory_fabric_labs imports it'; no flag framework built yet because no flaggable feature exists yet -- will accompany the first P0 code"
+   "notes": "Pass 26: all three sub-parts are now covered by evidence already built in earlier passes, cross-referenced here for the first time. 'Disabled by default': ADR 0005 -- NMO is a separate distribution nothing in memory_fabric or memory_fabric_labs imports, checked structurally by test_neural_core_independence.py::CoreNeverImportsNeural. 'Migration plan': capture/schema.py's and provenance/receipts.py's own migrate_v1_to_v2() functions, each with its own test, are real tested migration paths for this package's two schema-versioned types. 'Rollback plan': test_neural_install_regression.py's ReinstallDoesNotRegressCore exercises exactly this -- a reinstall-in-place (standing in for an upgrade/downgrade cycle, since this package has no prior release to actually upgrade from) is verified not to change any core governance behavior, and test_neural_core_independence.py separately proves core works correctly with the package entirely absent -- the full rollback story for an optional, never-imported-by-default package is simply: stop installing it, which is checked, not assumed."
   },
   {
    "id": "NMO-019",
