@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric_neural.runtime.audit import AccessAuditLog
+from memory_fabric_neural.runtime.audit import AccessAuditLog, RawContentInAuditLogError
 from memory_fabric_neural.runtime.permissions import (
     Capability,
     CrossTenantAccessError,
@@ -69,6 +69,19 @@ class AuditLog(unittest.TestCase):
         self.assertFalse(hasattr(log, "delete"))
         self.assertFalse(hasattr(log, "clear"))
         self.assertFalse(hasattr(log, "remove"))
+
+    def test_a_resource_identifier_within_the_cap_is_accepted(self) -> None:
+        log = AccessAuditLog()
+        cred = TenantCredential("tenant-a", "agent-1", frozenset({Capability.READ}))
+        log.record(cred, Capability.READ, "trace-" + "x" * 50, allowed=True)
+        self.assertEqual(len(log.entries()), 1)
+
+    def test_a_resource_that_looks_like_raw_content_is_rejected(self) -> None:
+        log = AccessAuditLog()
+        cred = TenantCredential("tenant-a", "agent-1", frozenset({Capability.READ}))
+        with self.assertRaises(RawContentInAuditLogError):
+            log.record(cred, Capability.READ, "x" * 500, allowed=True)
+        self.assertEqual(len(log.entries()), 0)  # the rejected call never got appended
 
 
 if __name__ == "__main__":

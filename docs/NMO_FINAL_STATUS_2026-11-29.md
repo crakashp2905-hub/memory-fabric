@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 112 DONE, 24 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 113 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -26,8 +26,8 @@ activation-frequency baseline added (no ledger item flipped: the real CDM baseli
 stays genuinely missing). Twenty-fifth: 111 / 128, two more items moved to `DONE` (this pass
 also fixed a third real CI failure: the dedicated `mutation` job never installed the neural
 package, silently failing since the nineteenth pass). Twenty-sixth: 112 / 128, a ninth stale
-note closed.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+note closed. Twenty-seventh: 113 / 128, a tenth item moved to `DONE`.) Full item-by-item
+detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -812,6 +812,28 @@ for other items — this item had simply never been cross-referenced against it.
 No new tests this pass — every piece of evidence already existed; this was a cross-reference
 only.
 
+### Twenty-seventh pass (2026-11-30): preventing sensitive content in the audit log (checklist 8.2)
+
+Checklist 8.2's "prevent immutable logs from containing sensitive recoverable content; assess
+metadata/hash leakage" (NMO-176) was recorded as having "no immutable log yet exists for this
+package to check against" — but `runtime/audit.py`'s `AccessAuditLog`, built in an earlier
+pass, already is one: append-only, no removal method, exactly the kind of log this item means.
+
+* **Audit-log content guard (NMO-176)** — `AccessAuditLog.record()` now enforces
+  `_assert_resource_is_a_reference()`: a `resource` argument over 200 characters is rejected
+  outright, catching the case where a caller accidentally logs a whole serialized payload
+  instead of a short trace/memory/session id. This is a structural heuristic, not a content
+  classifier — appropriate for a log with no way to remove an entry once written. The
+  "metadata/hash leakage" half of this item is answered by inspection: every field
+  `AccessRecord` actually stores (tenant, agent_id, capability, resource, allowed, reason,
+  timestamp) is an identifier, a boolean or a short reason string, never a hash or raw
+  payload, so there is no leakage channel beyond the identifiers themselves, which are not
+  secret. A new mutant in `tools/mutation_check.py` kills this guard if removed (32/32 mutants
+  killed, up from 31).
+
+**2 new tests for this pass (359 total for the neural package, up from 357); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -876,7 +898,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
-| 8 Security/evidence/quality | 18 | 2 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); API inventory cross-referenced (twenty-fifth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 19 | 1 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); API inventory cross-referenced (twenty-fifth pass); audit-log content guard added (twenty-seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
