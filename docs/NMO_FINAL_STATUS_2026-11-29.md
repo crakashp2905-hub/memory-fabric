@@ -626,6 +626,30 @@ each has a test that notices it gone.
 No new ledger items moved to `DONE` this pass (106 / 30 / 128 unchanged); this entry exists so
 the work is not silently undocumented.
 
+### Twentieth pass (2026-11-30): the "model version changes" failure row was stale too
+
+`test_neural_failure_semantics.py`'s own docstring named a gap: the checklist's "model version
+changes" failure-semantics row was "partially covered by receipts.py's is_expired/supersedes,
+but no automatic invalidation trigger wires it up yet." That was true when written, but
+`fingerprints.py` (built in a later pass, for a different checklist item) already has exactly
+the primitive this row needs — `is_stale()` — just not wired up to a batch trigger. The same
+"a note went stale after a later pass changed what exists" pattern as NMO-039.
+
+* **Automatic invalidation on model version change (part of NMO-256)** —
+  `fingerprints.py`'s new `sweep_stale_fingerprints()` takes a batch of fingerprints and the
+  current model digest and returns every one that is now stale in one pass — the "automatic
+  trigger" the checklist row asks for, so a caller swapping the current model does not check
+  each fingerprint one at a time. `test_neural_failure_semantics.py` now has its own
+  `ModelVersionChanges` test class for this row, moved out of the file's "not yet implemented"
+  docstring. 7 of 13 checklist 11.2 rows are now directly tested, up from 6; NMO-256 stays
+  `IN_PROGRESS` — timeout/resource limit, disk full/OOM, historical checkpoint missing, memory
+  erased and evidence withdrawn still have no control and genuinely need either an
+  async/cancellation mechanism, disk I/O, or Phase IV's replay/governance integration, none of
+  which exist yet.
+
+**4 new tests for this pass (335 total for the neural package, up from 331); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
