@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
+from typing import Callable
 
 from ..capture.schema import ExecutionTrace
 from ..profiling.stats import neuron_stats
@@ -34,6 +35,43 @@ class InterventionResult:
     @property
     def effect_magnitude(self) -> float:
         return sum(abs(e) for e in self.effect)
+
+    @property
+    def effect_direction(self) -> int:
+        """checklist 4.4: 'record ... effect direction.' +1/-1 for a net increase/decrease,
+        0 for a null intervention (sum of a signed, element-wise effect is itself signed, but
+        callers should not have to re-derive this from the raw vector each time)."""
+        total = sum(self.effect)
+        if total > 0:
+            return 1
+        if total < 0:
+            return -1
+        return 0
+
+
+class BudgetExhaustedError(RuntimeError):
+    pass
+
+
+@dataclass
+class InterventionBudget:
+    """checklist 4.4: 'record ... budget.' A cap on how many interventions a caller may run in
+    one session; consume() raises once exhausted rather than letting a caller run interventions
+    indefinitely with no accounting."""
+
+    limit: int
+    spent: int = 0
+
+    def consume(self, n: int = 1) -> None:
+        if self.spent + n > self.limit:
+            raise BudgetExhaustedError(
+                f"intervention budget exhausted: {self.spent}/{self.limit} spent, "
+                f"{n} more requested")
+        self.spent += n
+
+    @property
+    def remaining(self) -> int:
+        return self.limit - self.spent
 
 
 @dataclass
@@ -69,6 +107,37 @@ def run_ablation(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, 
     restored = runtime.forward_with_hooks(tokens, ()).output
     effect = [a - b for a, b in zip(intervened, baseline)]
     return InterventionResult(baseline, intervened, restored, effect)
+
+
+def intervention_effect_ci(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str,
+                            layer: int, token_pos: int, kind: str, rng: random.Random,
+                            replacement: list[float] | None = None, strength: float = 1.0,
+                            n_boot: int = 20,
+                            noise_fn: Callable[[list[float] | None, random.Random],
+                                                list[float] | None] | None = None,
+                            ) -> tuple[float, float]:
+    """checklist 4.4: 'record ... uncertainty.' Mirrors provenance.attribution's
+    bootstrap_effect_ci: with no noise_fn, the reference backend's forward pass is
+    deterministic, so there is nothing to resample over and this returns a degenerate point
+    interval; `noise_fn` lets a caller perturb the replacement across trials (e.g. jitter a
+    mean-ablation replacement by measurement noise) to get a real percentile interval on
+    effect_magnitude."""
+    if noise_fn is None:
+        result = run_ablation(runtime, tokens, hook_point=hook_point, layer=layer,
+                               token_pos=token_pos, kind=kind, replacement=replacement,
+                               strength=strength)
+        return (result.effect_magnitude, result.effect_magnitude)
+    magnitudes = []
+    for _ in range(n_boot):
+        perturbed = noise_fn(replacement, rng)
+        result = run_ablation(runtime, tokens, hook_point=hook_point, layer=layer,
+                               token_pos=token_pos, kind=kind, replacement=perturbed,
+                               strength=strength)
+        magnitudes.append(result.effect_magnitude)
+    magnitudes.sort()
+    lo = magnitudes[int(0.025 * len(magnitudes))]
+    hi = magnitudes[int(0.975 * len(magnitudes)) - 1]
+    return (lo, max(lo, hi))
 
 
 def mean_ablation_replacement(traces: list[ExecutionTrace], *, hook_point: str,

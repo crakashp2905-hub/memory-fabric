@@ -1097,17 +1097,17 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.4 Causal intervention engine (P0)",
    "text": "Record null and failed interventions, uncertainty, effect direction and budget.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "neural/src/memory_fabric_neural/causality/interventions.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "tests/test_neural_causality.py::EffectDirection",
+    "tests/test_neural_causality.py::InterventionBudgetTracking",
+    "tests/test_neural_causality.py::InterventionUncertainty"
    ],
    "verified_sha": null,
-   "notes": "InterventionResult records effect, effect_magnitude and baseline_restored for every intervention including a null (zero-effect) one. Explicit uncertainty and a resource budget are not recorded."
+   "notes": "Pass 29: InterventionResult already recorded effect/effect_magnitude/baseline_restored for every intervention including a null (zero-effect) one. Added the three genuinely missing pieces: effect_direction (a signed +1/0/-1 property, so a caller doesn't re-derive the sign of sum(effect) by hand every time); InterventionBudget (a cap + consume()/remaining tracker that raises BudgetExhaustedError once exhausted, so a session has an explicit, enforced limit on how many interventions it runs rather than none); and intervention_effect_ci (mirrors provenance.attribution.bootstrap_effect_ci's own pattern: a degenerate point interval with no noise_fn, since the reference backend's forward pass is deterministic and there is nothing to resample over, or a real percentile interval when a caller supplies noise_fn to perturb the replacement across trials). 'Failed interventions' already surfaces as whatever run_ablation itself raises (ValueError for an unsupported hook point, etc.) -- there is no separate failure state to record because nothing here catches and discards an exception."
   },
   {
    "id": "NMO-077",
