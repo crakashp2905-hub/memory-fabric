@@ -564,16 +564,16 @@
    "section": "3. Phase I \u2014 runtime and capture (P0)",
    "subsection": "3.2 Activation recorder",
    "text": "Associate each trace with execution ID and tenant; test isolation under concurrency.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
+    "neural/src/memory_fabric_neural/runtime/sessions.py",
     "neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "tests/test_neural_capture.py::ConcurrencyIsolation"
    ],
    "verified_sha": null,
-   "notes": "Every ExecutionTrace carries execution_id and tenant. Concurrency isolation between simultaneous sessions is NOT tested -- no concurrent-session code exists yet to test."
+   "notes": "Pass 16: the earlier note ('no concurrent-session code exists yet to test') was wrong -- runtime/sessions.py's SessionManager already exists and its own docstring establishes why concurrency is safe here: 'A NeuralRuntime instance holds fixed weights but no per-call mutable state.' test_neural_capture.py::ConcurrencyIsolation now exercises exactly this: 4 tenants' ActivationRecorders share one loaded ReferenceRuntime across an 8-worker thread pool (80 concurrent record() calls), and every returned trace is checked against a single-threaded re-run with the same tokens for (a) the correct tenant tag, (b) the correct input tokens, and (c) byte-identical activations -- proving no trace is ever cross-contaminated or corrupted by concurrent access, and that every execution_id stays unique across all 80 calls."
   },
   {
    "id": "NMO-040",
