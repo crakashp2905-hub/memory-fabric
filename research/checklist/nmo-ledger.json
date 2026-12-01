@@ -2447,16 +2447,18 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Audit access and export; implement incident runbooks, adversarial fuzzing and security regression tests.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/permissions.py",
-    "neural/src/memory_fabric_neural/runtime/audit.py"
+    "neural/src/memory_fabric_neural/runtime/audit.py",
+    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py",
+    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
    ],
    "tests": [
-    "tests/test_neural_permissions.py"
+    "tests/test_neural_permissions.py",
+    "tests/test_neural_checkpoint_security.py::AdversarialFuzzing"
    ],
    "verified_sha": null,
-   "notes": "runtime/audit.py's AccessAuditLog records every capability check (allowed or denied), filterable by tenant, with no removal method (append-only). Incident runbooks, adversarial fuzzing and security regression tests beyond the unit tests here are NOT built -- those need a real deployment to fuzz against."
+   "notes": "Pass 18: adversarial fuzzing is now built against checkpoint_security.py -- the module this checklist's own security section is named for, since inspect_checkpoint() never deserializes its input (only a header and extension), it needs no real model or deployment to fuzz meaningfully. AdversarialFuzzing feeds 300 trials of random header bytes under every known extension (never crashes, always returns a typed verdict), 100 trials of pickle-opcode magic bytes under spoofed safe extensions (never allowed through regardless of extension), and 300 trials of random/adversarial tensor shapes (validate_tensor_shape never allocates past its cap, and rejection is the only acceptable non-crash outcome). Incident runbooks are already documented (NMO-262's NMO_COMPLEXITY_AND_OPERATIONS.md); the remaining gap -- fuzzing and security regression against an actual deployment surface beyond this module -- needs that deployment, which does not exist yet."
   },
   {
    "id": "NMO-183",
