@@ -251,6 +251,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -e .
       - run: pip install -e labs
+      - run: pip install -e neural --no-deps
       - run: python tools/mutation_check.py
       - run: python tools/fuzz_security_boundaries.py
       - run: python tools/rate_limit_qualification.py
