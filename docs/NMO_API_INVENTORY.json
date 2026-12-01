@@ -53,6 +53,18 @@
     },
     {
       "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.ComponentIdentifier",
+      "kind": "class",
+      "signature": "(hook_point: 'str', layer: 'int', neuron: 'int | None' = None, schema_id: 'str' = 'memory-fabric-neural.component.v1') -> None"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
+      "symbol": "memory_fabric_neural.capture.schema.ComponentIdentifier.to_dict",
+      "kind": "method",
+      "signature": "(self) -> 'dict'"
+    },
+    {
+      "module": "memory_fabric_neural.capture.schema",
       "symbol": "memory_fabric_neural.capture.schema.ExecutionTrace",
       "kind": "class",
       "signature": "(schema_id: 'str', execution_id: 'str', tenant: 'str', model_digest: 'str', tokens: 'list[int]', hook_points: 'tuple[str, ...]', activations: 'list[dict]' = <factory>, agent_id: 'str | None' = None, event_revision: 'str | None' = None, context_receipt_id: 'str | None' = None, memory_input_ids: 'tuple[str, ...]' = <factory>, token_provenance: 'list[TokenProvenance]' = <factory>, coverage: 'CaptureCoverage | None' = None, retention: 'RetentionMetadata' = <factory>) -> None"
@@ -86,6 +98,12 @@
       "symbol": "memory_fabric_neural.capture.schema.validate_trace",
       "kind": "function",
       "signature": "(trace: 'ExecutionTrace', *, expected_hook_points: 'tuple[str, ...]') -> 'list[str]'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.InterventionRecord",
+      "kind": "class",
+      "signature": "(intervention: 'dict', result: 'dict', schema_id: 'str' = 'memory-fabric-neural.intervention-record.v1') -> None"
     },
     {
       "module": "memory_fabric_neural.causality.interventions",
@@ -332,6 +350,12 @@
       "symbol": "memory_fabric_neural.profiling.stats.random_control_stats",
       "kind": "function",
       "signature": "(traces: 'list[ExecutionTrace]', rng: 'random.Random', *, hook_point: 'str', layer: 'int') -> 'list[NeuronStats]'"
+    },
+    {
+      "module": "memory_fabric_neural.provenance.attribution",
+      "symbol": "memory_fabric_neural.provenance.attribution.AnalysisRecord",
+      "kind": "class",
+      "signature": "(kind: 'str', payload: 'dict', schema_id: 'str' = 'memory-fabric-neural.analysis-record.v1') -> None"
     },
     {
       "module": "memory_fabric_neural.provenance.attribution",

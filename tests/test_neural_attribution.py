@@ -9,6 +9,8 @@ import unittest
 
 from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace
 from memory_fabric_neural.provenance.attribution import (
+    ANALYSIS_SCHEMA_ID,
+    AnalysisRecord,
     BaselineComparison,
     activation_frequency_baseline,
     bootstrap_effect_ci,
@@ -175,6 +177,41 @@ class ActivationFrequencyBaseline(unittest.TestCase):
         self.assertGreater(baseline["frequent_but_inert"], baseline["rare_but_causal"])
         self.assertLess(real["frequent_but_inert"], real["rare_but_causal"])
         self.assertEqual(BaselineComparison(real, baseline).agreement(), 0.0)
+
+
+class AnalysisRecordSchema(unittest.TestCase):
+    """checklist 3.3: 'version execution, trace, component, intervention and analysis
+    schemas' -- the analysis piece."""
+
+    def test_a_removal_effect_wraps_into_a_versioned_record(self) -> None:
+        contributions = {"m1": 3.0, "m2": -1.0}
+        score = _additive_score(contributions)
+        effect = memory_removal_effects(score, frozenset(contributions))[0]
+        record = AnalysisRecord.from_removal_effect(effect)
+        self.assertEqual(record.schema_id, ANALYSIS_SCHEMA_ID)
+        self.assertEqual(record.kind, "removal")
+        self.assertEqual(record.payload["memory_id"], effect.memory_id)
+
+    def test_a_baseline_comparison_wraps_into_a_versioned_record_with_its_agreement(self) -> None:
+        comparison = BaselineComparison({"m1": 1.0, "m2": 2.0}, {"m1": 1.0, "m2": 2.0})
+        record = AnalysisRecord.from_baseline_comparison(comparison)
+        self.assertEqual(record.kind, "baseline_comparison")
+        self.assertAlmostEqual(record.payload["agreement"], 1.0)
+
+    def test_an_unknown_kind_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            AnalysisRecord(kind="not_a_real_kind", payload={})
+
+    def test_the_payload_is_plain_dicts_so_it_serializes_with_the_standard_library_alone(
+        self,
+    ) -> None:
+        import json
+
+        contributions = {"m1": 3.0}
+        score = _additive_score(contributions)
+        effect = memory_removal_effects(score, frozenset(contributions))[0]
+        record = AnalysisRecord.from_removal_effect(effect)
+        json.dumps(record.payload)  # no raise
 
 
 if __name__ == "__main__":

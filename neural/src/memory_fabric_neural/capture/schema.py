@@ -85,6 +85,32 @@ class RetentionMetadata:
     retention_class: str = "standard"
 
 
+#: checklist 3.3: "version execution, trace, component, intervention and analysis schemas" --
+#: a component is one addressable site inside a model that a trace, intervention or analysis
+#: result can refer to: (hook_point, layer, neuron), with neuron=None meaning the whole
+#: layer/hook_point rather than one unit.
+COMPONENT_SCHEMA_ID = "memory-fabric-neural.component.v1"
+
+
+@dataclass(frozen=True)
+class ComponentIdentifier:
+    hook_point: str
+    layer: int
+    neuron: int | None = None
+    schema_id: str = COMPONENT_SCHEMA_ID
+
+    def to_dict(self) -> dict:
+        return {"schema_id": self.schema_id, "hook_point": self.hook_point,
+                "layer": self.layer, "neuron": self.neuron}
+
+    @classmethod
+    def from_dict(cls, record: dict) -> "ComponentIdentifier":
+        if record.get("schema_id") != COMPONENT_SCHEMA_ID:
+            raise ValueError(f"unexpected component schema_id {record.get('schema_id')!r}")
+        return cls(hook_point=record["hook_point"], layer=record["layer"],
+                    neuron=record.get("neuron"))
+
+
 @dataclass
 class ExecutionTrace:
     schema_id: str

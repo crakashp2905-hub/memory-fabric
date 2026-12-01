@@ -13,6 +13,12 @@ from ..profiling.stats import neuron_stats
 from ..runtime.base import Intervention, NeuralRuntime
 
 
+#: checklist 3.3: "version execution, trace, component, intervention and analysis schemas" --
+#: Intervention/InterventionResult above are plain runtime objects with no schema_id of their
+#: own; this is the versioned, serializable envelope a caller persists or exports.
+INTERVENTION_SCHEMA_ID = "memory-fabric-neural.intervention-record.v1"
+
+
 @dataclass
 class InterventionResult:
     baseline_output: list[float]
@@ -28,6 +34,28 @@ class InterventionResult:
     @property
     def effect_magnitude(self) -> float:
         return sum(abs(e) for e in self.effect)
+
+
+@dataclass
+class InterventionRecord:
+    """The versioned, serializable form of one intervention and its result."""
+
+    intervention: dict
+    result: dict
+    schema_id: str = INTERVENTION_SCHEMA_ID
+
+    @classmethod
+    def from_intervention(cls, iv: Intervention,
+                           result: InterventionResult) -> "InterventionRecord":
+        return cls(
+            intervention={"hook_point": iv.hook_point, "layer": iv.layer,
+                          "token_pos": iv.token_pos, "kind": iv.kind,
+                          "replacement": iv.replacement, "strength": iv.strength},
+            result={"baseline_output": result.baseline_output,
+                    "intervened_output": result.intervened_output,
+                    "restored_output": result.restored_output, "effect": result.effect,
+                    "baseline_restored": result.baseline_restored},
+        )
 
 
 def run_ablation(runtime: NeuralRuntime, tokens: list[int], *, hook_point: str, layer: int,
