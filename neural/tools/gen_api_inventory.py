@@ -48,8 +48,14 @@ def _public_symbols() -> list[dict[str, str]]:
     import memory_fabric_neural
 
     symbols: list[dict[str, str]] = []
-    for module_info in pkgutil.walk_packages(memory_fabric_neural.__path__,
-                                               prefix="memory_fabric_neural."):
+    # pkgutil.walk_packages does not guarantee a stable order -- it follows whatever order the
+    # filesystem (or zip index, or finder) happens to hand back, which can differ between
+    # machines, OSes and Python versions even for an identical source tree. Sort explicitly so
+    # the snapshot is deterministic across environments, not just across repeated runs on one.
+    module_infos = sorted(pkgutil.walk_packages(memory_fabric_neural.__path__,
+                                                 prefix="memory_fabric_neural."),
+                          key=lambda m: m.name)
+    for module_info in module_infos:
         if any(part.startswith("_") for part in module_info.name.split(".")):
             continue
         module = importlib.import_module(module_info.name)
