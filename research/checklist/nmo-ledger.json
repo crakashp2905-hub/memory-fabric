@@ -785,15 +785,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.1 Neuron profiling (P0)",
    "text": "Include random, frequency-matched and magnitude-matched controls.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
     "neural/src/memory_fabric_neural/profiling/stats.py"
    ],
    "tests": [
-    "tests/test_neural_profiling.py"
+    "tests/test_neural_profiling.py::MatchedControls"
    ],
    "verified_sha": null,
-   "notes": "random_control_stats() shuffles samples across neurons and is tested to destroy a planted per-neuron effect. Frequency-matched and magnitude-matched controls are NOT implemented."
+   "notes": "Pass 17: profiling/stats.py's frequency_matched_control() and magnitude_matched_control() complete this item -- unlike random_control_stats() (which shuffles samples to destroy structure), these pick a real other neuron from the population matched on sparsity (activation frequency) or mean magnitude respectively. An effect attributed to a target neuron that also reappears in its matched control was never specific to that neuron's identity. Validated on synthetic ground truth (4 planted neurons in two frequency/magnitude pairs; each matched-control call correctly picks the other member of its own pair, never the target itself, and raises rather than guessing when no candidate exists)."
   },
   {
    "id": "NMO-054",
@@ -1064,7 +1064,7 @@
     "tests/test_neural_causality.py"
    ],
    "verified_sha": null,
-   "notes": "random_site_control() implements a random-site control, structurally checked (its own baseline-restoration guarantee holds) but NOT yet validated for specificity against a real model since the toy network's magnitude ordering is not a real claim (see NMO-073 note). Shuffled-evidence, magnitude-matched and unrelated-behaviour controls are not implemented."
+   "notes": "random_site_control() implements a random-site control, structurally checked (its own baseline-restoration guarantee holds) but NOT yet validated for specificity against a real model since the toy network's magnitude ordering is not a real claim (see NMO-073 note). Shuffled-evidence, magnitude-matched and unrelated-behaviour controls are not implemented. Pass 17: magnitude-matched control is now implemented (profiling/stats.py::magnitude_matched_control, shared with NMO-053) -- the remaining gaps for this item (shuffled-evidence and unrelated-behaviour controls validated against a real model) stay as previously recorded."
   },
   {
    "id": "NMO-075",
