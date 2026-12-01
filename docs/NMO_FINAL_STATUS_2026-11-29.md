@@ -9,13 +9,13 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 102 DONE, 33 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 129 NOT_STARTED.**
+**276 checklist items. 103 DONE, 33 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
-102 / 129, a second item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail,
-evidence paths and test names: `research/checklist/nmo-ledger.json`.
+102 / 129. Fifteenth: 103 / 128.) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -494,6 +494,35 @@ model.
 **3 new tests for this pass (320 total for the neural package, up from 317); 0 known
 failures.**
 
+### Fifteenth pass (2026-11-30): a machine-readable qualification matrix (checklist 12)
+
+Checklist 12's own instructions for *how to run this checklist* (NMO-269 through NMO-276 —
+dependency order, no placeholders, report blockers honestly, preserve failed experiments,
+never relax thresholds) are the methodology already followed across all fifteen passes; NMO-264
+asked for one more concrete artifact on top of that methodology: "a machine-readable
+qualification matrix with PASS, FAIL, HOLD, NOT_RUN, BLOCKED_EXTERNAL and NOT_APPLICABLE
+statuses."
+
+* **Qualification matrix (NMO-264)** — `neural/tools/gen_qualification_matrix.py` parses this
+  status doc's own "GO/HOLD per release gate" table and emits
+  `research/nmo_qualification_matrix.json`, so the two can never silently disagree — the same
+  "generated, cannot drift" pattern as `tools/gen_reference.py` and
+  `neural/tools/gen_api_inventory.py`, applied to a status rollup rather than a code signature.
+  The status doc's own GO/HOLD vocabulary maps onto the checklist's separately-named
+  PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE vocabulary as GO→PASS, HOLD→HOLD — the
+  only two values actually in use at this commit; the schema validates all six but is not padded with
+  FAIL/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE gates that don't reflect anything true.
+  `tests/test_neural_qualification_matrix.py` checks the generator is current, every status
+  used is in the checklist's vocabulary, all nine gates G0-G8 are covered, and G8 specifically
+  is never reported `PASS` while its dependencies are open.
+
+A further check of the remaining `IN_PROGRESS` items at this point (NMO-139, NMO-150, NMO-204
+among them) confirmed each remaining gap genuinely needs a real session, real multi-agent
+setup, or a real running service — nothing else found in this pass.
+
+**4 new tests for this pass (324 total for the neural package, up from 320); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -562,7 +591,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 5 | 9 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 0 | 0 | 12 (1 `BLOCKED_EXTERNAL`) | Gated on every phase above plus human sign-off; correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
 Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and
 9 (testing-matrix half) that was tractable without a real model. What's left is not unexamined —
