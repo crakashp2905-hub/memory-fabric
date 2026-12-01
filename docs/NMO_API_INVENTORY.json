@@ -101,6 +101,24 @@
     },
     {
       "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.BudgetExhaustedError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.InterventionBudget",
+      "kind": "class",
+      "signature": "(limit: 'int', spent: 'int' = 0) -> None"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.InterventionBudget.consume",
+      "kind": "method",
+      "signature": "(self, n: 'int' = 1) -> 'None'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
       "symbol": "memory_fabric_neural.causality.interventions.InterventionRecord",
       "kind": "class",
       "signature": "(intervention: 'dict', result: 'dict', schema_id: 'str' = 'memory-fabric-neural.intervention-record.v1') -> None"
@@ -122,6 +140,12 @@
       "symbol": "memory_fabric_neural.causality.interventions.dose_response",
       "kind": "function",
       "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', strengths: 'tuple[float, ...]', replacement: 'list[float] | None' = None) -> 'list[tuple[float, float]]'"
+    },
+    {
+      "module": "memory_fabric_neural.causality.interventions",
+      "symbol": "memory_fabric_neural.causality.interventions.intervention_effect_ci",
+      "kind": "function",
+      "signature": "(runtime: 'NeuralRuntime', tokens: 'list[int]', *, hook_point: 'str', layer: 'int', token_pos: 'int', kind: 'str', rng: 'random.Random', replacement: 'list[float] | None' = None, strength: 'float' = 1.0, n_boot: 'int' = 20, noise_fn: 'Callable[[list[float] | None, random.Random], list[float] | None] | None' = None) -> 'tuple[float, float]'"
     },
     {
       "module": "memory_fabric_neural.causality.interventions",

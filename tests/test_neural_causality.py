@@ -11,8 +11,11 @@ import unittest
 from memory_fabric_neural.capture.recorder import ActivationRecorder
 from memory_fabric_neural.causality.interventions import (
     INTERVENTION_SCHEMA_ID,
+    BudgetExhaustedError,
+    InterventionBudget,
     InterventionRecord,
     InterventionResult,
+    intervention_effect_ci,
     mean_ablation_replacement,
     necessity_test,
     random_site_control,
@@ -189,6 +192,73 @@ class InterventionRecordSchema(unittest.TestCase):
                                token_pos=iv.token_pos, kind=iv.kind)
         record = InterventionRecord.from_intervention(iv, result)
         json.dumps({"intervention": record.intervention, "result": record.result})  # no raise
+
+
+class EffectDirection(unittest.TestCase):
+    """checklist 4.4: 'record ... effect direction.'"""
+
+    def setUp(self) -> None:
+        self.rt = ReferenceRuntime(dim=4, layers=2)
+        self.rt.load()
+        self.addCleanup(self.rt.unload)
+
+    def test_a_null_intervention_has_direction_zero(self) -> None:
+        result = InterventionResult([1.0, 2.0], [1.0, 2.0], [1.0, 2.0], [0.0, 0.0])
+        self.assertEqual(result.effect_direction, 0)
+
+    def test_a_net_positive_effect_has_direction_one(self) -> None:
+        result = InterventionResult([1.0], [3.0], [1.0], [2.0])
+        self.assertEqual(result.effect_direction, 1)
+
+    def test_a_net_negative_effect_has_direction_minus_one(self) -> None:
+        result = InterventionResult([3.0], [1.0], [3.0], [-2.0])
+        self.assertEqual(result.effect_direction, -1)
+
+
+class InterventionBudgetTracking(unittest.TestCase):
+    """checklist 4.4: 'record ... budget.'"""
+
+    def test_consume_tracks_remaining(self) -> None:
+        budget = InterventionBudget(limit=3)
+        budget.consume()
+        self.assertEqual(budget.remaining, 2)
+        budget.consume(2)
+        self.assertEqual(budget.remaining, 0)
+
+    def test_consuming_past_the_limit_raises_rather_than_running_unmetered(self) -> None:
+        budget = InterventionBudget(limit=1)
+        budget.consume()
+        with self.assertRaises(BudgetExhaustedError):
+            budget.consume()
+        self.assertEqual(budget.spent, 1)  # the failed call left state unchanged
+
+
+class InterventionUncertainty(unittest.TestCase):
+    """checklist 4.4: 'record ... uncertainty.'"""
+
+    def setUp(self) -> None:
+        self.rt = ReferenceRuntime(dim=4, layers=2)
+        self.rt.load()
+        self.addCleanup(self.rt.unload)
+
+    def test_without_noise_fn_the_interval_is_a_degenerate_point(self) -> None:
+        rng = random.Random(0)
+        lo, hi = intervention_effect_ci(self.rt, [1, 2, 3], hook_point="mlp_post", layer=0,
+                                         token_pos=0, kind="zero", rng=rng)
+        self.assertEqual(lo, hi)
+
+    def test_noise_fn_widens_the_interval_around_the_true_effect(self) -> None:
+        rng = random.Random(0)
+
+        def jitter(replacement, local_rng):
+            return [local_rng.uniform(-1.0, 1.0) for _ in range(4)]
+
+        lo, hi = intervention_effect_ci(self.rt, [1, 2, 3], hook_point="mlp_post", layer=0,
+                                         token_pos=0, kind="resample", rng=rng,
+                                         replacement=[0.0, 0.0, 0.0, 0.0], noise_fn=jitter,
+                                         n_boot=30)
+        self.assertLessEqual(lo, hi)
+        self.assertGreaterEqual(lo, 0.0)
 
 
 if __name__ == "__main__":

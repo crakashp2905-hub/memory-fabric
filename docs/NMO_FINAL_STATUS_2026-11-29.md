@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 114 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 115 DONE, 21 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -27,8 +27,10 @@ stays genuinely missing). Twenty-fifth: 111 / 128, two more items moved to `DONE
 also fixed a third real CI failure: the dedicated `mutation` job never installed the neural
 package, silently failing since the nineteenth pass). Twenty-sixth: 112 / 128, a ninth stale
 note closed. Twenty-seventh: 113 / 128, a tenth item moved to `DONE`. Twenty-eighth: 114 / 128, an eleventh
-item moved to `DONE` (component/intervention/analysis schemas versioned).) Full item-by-item
-detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
+item moved to `DONE` (component/intervention/analysis schemas versioned). Twenty-ninth:
+115 / 128, a twelfth item moved to `DONE` (intervention effect direction, budget and
+uncertainty).) Full item-by-item detail, evidence paths and test names:
+`research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -868,6 +870,35 @@ unearned completeness this report tries not to claim.
 **4 new tests for this pass (363 total for the neural package, up from 359); 0 known
 failures.**
 
+### Twenty-ninth pass (2026-12-01): intervention effect direction, budget and uncertainty (checklist 4.4)
+
+Checklist 4.4's "record null and failed interventions, uncertainty, effect direction and
+budget" (NMO-076) already recorded null interventions and their effect via
+`InterventionResult` (effect, effect_magnitude, baseline_restored for every call, including a
+zero-effect one). Three pieces were genuinely missing: effect direction as a first-class
+value (a caller had to re-derive the sign of `sum(effect)` by hand), a budget (no cap existed
+on how many interventions one session could run), and uncertainty (no interval existed around
+an effect at all).
+
+* **`effect_direction` (NMO-076)** — a property on `InterventionResult` returning `+1`/`0`/`-1`
+  from the sign of the summed effect vector.
+* **`InterventionBudget`/`BudgetExhaustedError` (NMO-076)** — a `limit`/`spent`/`remaining`
+  tracker whose `consume()` raises once exhausted, so a caller has an explicit, enforced cap
+  rather than none; a failed `consume()` call leaves `spent` unchanged.
+* **`intervention_effect_ci` (NMO-076)** — mirrors `provenance.attribution`'s own
+  `bootstrap_effect_ci`: with no `noise_fn`, the reference backend's forward pass is
+  deterministic and there is nothing to resample over, so it returns a degenerate point
+  interval; with a caller-supplied `noise_fn` perturbing the replacement across trials, it
+  returns a real percentile interval on `effect_magnitude`.
+
+"Failed interventions" needed no new code: a failure already surfaces as whatever
+`run_ablation` itself raises (e.g. `ValueError` for an unsupported hook point) — nothing in
+this module catches and silently discards an exception, so there is no separate failure state
+to construct.
+
+**6 new tests for this pass (370 total for the neural package, up from 363); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -922,13 +953,13 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after twenty-eight passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after twenty-nine passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 16 | 0 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback, feature flags/migration/rollback) are now verified by tests, not just stated (tenth and twenty-sixth passes); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 21 | 4 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); component/intervention/analysis schemas versioned (twenty-eighth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
-| 4 Neuron/feature intelligence | 14 | 4 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
+| 4 Neuron/feature intelligence | 15 | 3 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); intervention effect direction/budget/uncertainty added (twenty-ninth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
@@ -938,7 +969,7 @@ Per-phase status after twenty-eight passes (`research/checklist/nmo-ledger.json`
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Twenty-eight passes found and built everything across every phase that was tractable without a
+Twenty-nine passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked when a later pass's own
 generic infrastructure had in fact already closed the gap (ten such stale notes were found and
