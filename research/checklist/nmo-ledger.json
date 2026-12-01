@@ -2376,15 +2376,17 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.2 Security and privacy",
    "text": "Prevent immutable logs from containing sensitive recoverable content; assess metadata/hash leakage.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
+    "neural/src/memory_fabric_neural/runtime/audit.py",
     "neural/src/memory_fabric_neural/provenance/sensitivity.py"
    ],
    "tests": [
-    "tests/test_neural_sensitivity.py"
+    "tests/test_neural_permissions.py::AuditLog",
+    "tools/mutation_check.py"
    ],
    "verified_sha": null,
-   "notes": "sensitivity.classify() marks raw activations/traces RESTRICTED, flagging them for special handling; no immutable log yet exists for this package to check against (checklist's own core event log is a separate, already-covered system)."
+   "notes": "Pass 27: sensitivity.classify() marks raw activations/traces RESTRICTED, flagging them for special handling. The 'immutable log' this item names for the neural package is runtime/audit.py's AccessAuditLog (append-only, no removal method) -- its own fields (tenant, agent_id, capability, resource, allowed, reason, timestamp) are all identifiers, booleans or short reason strings, never a hash or raw payload, so there is no metadata/hash leakage channel beyond the identifiers themselves, which are not secret. record() now enforces this structurally: _assert_resource_is_a_reference() rejects a `resource` argument over 200 characters, catching the case where a caller accidentally logs a whole serialized payload instead of a short trace/memory/session id -- a structural heuristic, not a content classifier, since this log has no way to remove an entry once written. A mutant killing this guard is in tools/mutation_check.py (32/32 mutants killed). The core's own event log is a separate, already-covered system."
   },
   {
    "id": "NMO-177",

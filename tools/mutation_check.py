@@ -153,6 +153,10 @@ MUTANTS = [
            "            raise WeightUnlearningClaimError(",
            "    for term in FORBIDDEN_CLAIM_TERMS:\n        if False:\n"
            "            raise WeightUnlearningClaimError(", ("tests.test_neural_retraction",)),
+    Mutant("raw content can be written into the append-only access audit log (NMO-176)",
+           "neural/src/memory_fabric_neural/runtime/audit.py",
+           "    if len(resource) > MAX_RESOURCE_IDENTIFIER_LENGTH:",
+           "    if False:", ("tests.test_neural_permissions",)),
 ]
 
 

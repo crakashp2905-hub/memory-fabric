@@ -802,6 +802,12 @@
       "signature": "(tenant: 'str', agent_id: 'str', capability: 'Capability', resource: 'str', allowed: 'bool', reason: 'str', timestamp: 'float') -> None"
     },
     {
+      "module": "memory_fabric_neural.runtime.audit",
+      "symbol": "memory_fabric_neural.runtime.audit.RawContentInAuditLogError",
+      "kind": "class",
+      "signature": "(...)"
+    },
+    {
       "module": "memory_fabric_neural.runtime.base",
       "symbol": "memory_fabric_neural.runtime.base.ForwardResult",
       "kind": "class",
