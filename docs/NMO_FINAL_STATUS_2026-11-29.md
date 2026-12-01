@@ -9,7 +9,7 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 109 DONE, 27 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 111 DONE, 25 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
@@ -21,8 +21,12 @@ package (no ledger item flipped). Twentieth: 106 / 128, another stale note close
 version changes' automatic invalidation trigger). Twenty-first: 107 / 128 (this pass also
 fixed a second real CI failure: Enum-signature version drift between Python 3.11 and 3.12).
 Twenty-second: 108 / 128, a seventh item moved from `IN_PROGRESS` to `DONE`. Twenty-third:
-109 / 128, an eighth item moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail,
-evidence paths and test names: `research/checklist/nmo-ledger.json`.
+109 / 128, an eighth item moved from `IN_PROGRESS` to `DONE`. Twenty-fourth: 109 / 128,
+activation-frequency baseline added (no ledger item flipped: the real CDM baseline wiring
+stays genuinely missing). Twenty-fifth: 111 / 128, two more items moved to `DONE` (this pass
+also fixed a third real CI failure: the dedicated `mutation` job never installed the neural
+package, silently failing since the nineteenth pass).) Full item-by-item detail, evidence
+paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -750,6 +754,41 @@ names still lives in `memory_fabric_labs.causal_replay` and is genuinely not wir
 **4 new tests for this pass (356 total for the neural package, up from 352); 0 known
 failures.**
 
+### Twenty-fifth pass (2026-11-30): a third real CI bug, then closing out documentation (checklist 8.4, 11.3)
+
+Checking each named CI job individually rather than only the `test (...)` matrix surfaced a
+real failure that had been silently present since the nineteenth pass: the dedicated
+`mutation` job's own baseline check (`python tools/mutation_check.py`'s own
+"baseline failed: tests.test_neural_checkpoint_security does not pass unmutated") failed on
+every commit from the one that first added a `memory_fabric_neural` mutant onward. Root cause,
+confirmed from the job log: that job's workflow steps only ever installed the core and labs
+packages, never `neural`, so the mutant's named test module couldn't even import — a gap that
+had nothing to do with the mutants or the mutated code itself.
+
+* **CI fix: the `mutation` job never installed `neural`** — `.github/workflows/ci.yml` now
+  installs `memory-fabric-neural` in that job before running `mutation_check.py`, verified
+  locally (31/31 mutants killed with `neural` installed). A new regression test,
+  `test_suite_hygiene.py::TestMutationJobInstallsEveryPackageItsMutantsNeed`, parses
+  `MUTANTS` for every distinct package its named test modules need and checks the `mutation`
+  job's own steps install it — so this exact class of gap (a CI job silently skipping a
+  package its own tests need) fails fast locally instead of three jobs and six passes later.
+
+With that confirmed fixed, two documentation items were closed out:
+
+* **NMO-194 ("update API inventory")** — `docs/NMO_API_INVENTORY.json`, built in an earlier
+  pass but not yet cross-referenced against this item, is exactly the API inventory it asks
+  for, kept current by its own generator's CI check.
+* **NMO-262 (document API and reproducibility)** — `docs/NMO_COMPLEXITY_AND_OPERATIONS.md`
+  gained the two sections this item still needed: **API** (pointing at the frozen snapshot
+  above) and **Reproducibility** (every randomized operation takes an explicit seeded
+  `random.Random`; `ReferenceRuntime` is fixed-seed and deterministic; the exact commands to
+  reproduce the test suite from a clean checkout). The other seven sub-parts of this item
+  (architecture, security, limitations, installation, incident runbooks, disaster recovery,
+  and model-support documentation) were already covered in earlier passes.
+
+**1 new test for this pass (357 total for the neural package, up from 356); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -814,10 +853,10 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
-| 8 Security/evidence/quality | 17 | 3 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 18 | 2 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); API inventory cross-referenced (twenty-fifth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
-| 11 Reliability/deployment | 5 | 9 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
+| 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
 Four consecutive passes found and built everything in Phases 1-3, 6 (security/quality half) and

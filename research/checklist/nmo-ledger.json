@@ -2622,11 +2622,16 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.4 Software quality",
    "text": "Reuse existing modules and update API inventory, stability declarations and changelog.",
-   "status": "IN_PROGRESS",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_API_INVENTORY.json",
+    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+   ],
+   "tests": [
+    "tests/test_neural_api_inventory.py"
+   ],
    "verified_sha": null,
-   "notes": "Reuses existing modules throughout (attribution.py's D_j math reused verbatim for mediation.py's I_ji; this repository's HMAC-SHA256 receipt-signing pattern reused verbatim rather than inventing new crypto). docs/NMO_FINAL_STATUS_2026-11-29.md is kept current as a running changelog of this work. The core's own docs/API_INVENTORY.json and STABILITY.md are NOT updated to list memory_fabric_neural -- by design, those track the core package only, the same way they do not list memory_fabric_labs either (see tools/status_at_head.py's scan scope)."
+   "notes": "Reuses existing modules throughout (attribution.py's D_j math reused verbatim for mediation.py's I_ji; this repository's HMAC-SHA256 receipt-signing pattern reused verbatim rather than inventing new crypto). docs/NMO_FINAL_STATUS_2026-11-29.md is kept current as a running changelog of this work. Pass 25: 'update API inventory' is now satisfied -- docs/NMO_API_INVENTORY.json (built earlier, kept current by neural/tools/gen_api_inventory.py's own CI check) is the API inventory for this package; stability declarations (__stability__ = 'experimental' on every module) are current. The core's own docs/API_INVENTORY.json and STABILITY.md are deliberately NOT updated to list memory_fabric_neural -- by design, those track the core package only, the same way they do not list memory_fabric_labs either (see tools/status_at_head.py's scan scope)."
   },
   {
    "id": "NMO-195",
@@ -3414,13 +3419,16 @@
    "section": "11. Phase IX \u2014 reliability, deployment and release (P0)",
    "subsection": "11.3 Deployment",
    "text": "Document architecture, API, model support, security, limitations, reproducibility, installation, incident runbooks and disaster recovery.",
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "evidence": [
-    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md",
+    "docs/adr/0005-neural-memory-observatory.md",
+    "docs/NMO_THREAT_MODEL.md",
+    "docs/NMO_API_INVENTORY.json"
    ],
    "tests": [],
    "verified_sha": null,
-   "notes": "Architecture (ADR 0005), security/limitations (NMO_THREAT_MODEL.md), installation, limitations and an incident runbook are all documented in docs/NMO_COMPLEXITY_AND_OPERATIONS.md and docs/adr/0005. Model support documentation is trivial (one reference backend, stated plainly) since no real model is qualified yet. Disaster recovery is documented as not applicable (no durable state exists to recover) rather than left unaddressed."
+   "notes": "Pass 25: all nine sub-parts of this item are now covered. Architecture (ADR 0005), security/limitations (NMO_THREAT_MODEL.md), installation, an incident runbook, and disaster recovery (documented as not applicable -- no durable state exists to recover) were already in docs/NMO_COMPLEXITY_AND_OPERATIONS.md. This pass added the two missing sub-parts to the same document: API (the frozen docs/NMO_API_INVENTORY.json snapshot, built in an earlier pass but not yet cross-referenced here) and reproducibility (every randomized operation takes an explicit seeded random.Random, ReferenceRuntime is fixed-seed and deterministic, and the exact commands to reproduce the test suite from a clean checkout). Model support documentation stays trivial-but-honest (one reference backend, stated plainly, since no real model is qualified yet)."
   },
   {
    "id": "NMO-263",
