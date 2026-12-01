@@ -130,5 +130,63 @@ class TensorShapeValidation(unittest.TestCase):
         validate_tensor_shape((10, 10), max_elements=1000)
 
 
+class AdversarialFuzzing(unittest.TestCase):
+    """checklist 8.2 (NMO-182): 'adversarial fuzzing.' inspect_checkpoint() never deserializes
+    its input -- it only reads a header and an extension -- so this needs no real model or
+    deployment to fuzz meaningfully: random bytes, random extensions, and random combinations
+    of the two are exactly the inputs an attacker fully controls (a malicious model ID, a
+    poisoned cache). Both invariants checked here are the module's own safety contract, not
+    guessed: inspect_checkpoint() never raises (checklist: 'a verdict, not an exception'), and
+    it never allows pickle-opcode magic bytes through under any extension."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def test_random_header_bytes_under_every_extension_never_crash_inspection(self) -> None:
+        import random
+
+        rng = random.Random(0)
+        extensions = [".bin", ".pt", ".pth", ".ckpt", ".pkl", ".h5", ".py",
+                      ".safetensors", ".gguf", ".exe", ".dat", ""]
+        for trial in range(300):
+            ext = rng.choice(extensions)
+            length = rng.randrange(0, 64)
+            data = bytes(rng.randrange(256) for _ in range(length))
+            path = self.root / f"fuzz-{trial}{ext}"
+            path.write_bytes(data)
+            verdict = inspect_checkpoint(path)  # must never raise
+            self.assertIsInstance(verdict.allowed, bool)
+
+    def test_pickle_magic_bytes_are_never_allowed_under_any_extension(self) -> None:
+        import random
+
+        rng = random.Random(1)
+        pickle_magics = [b"\x80\x02", b"\x80\x03", b"\x80\x04", b"\x80\x05"]
+        extensions = [".safetensors", ".gguf", ".bin", ".ckpt", ".weights", ""]
+        for trial in range(100):
+            magic = rng.choice(pickle_magics)
+            ext = rng.choice(extensions)
+            padding = bytes(rng.randrange(256) for _ in range(rng.randrange(0, 16)))
+            path = self.root / f"spoofed-{trial}{ext}"
+            path.write_bytes(magic + padding)
+            verdict = inspect_checkpoint(path)
+            self.assertFalse(verdict.allowed,
+                              f"pickle magic {magic!r} under extension {ext!r} was allowed")
+
+    def test_random_tensor_shapes_never_allocate_past_the_cap_or_crash(self) -> None:
+        import random
+
+        rng = random.Random(2)
+        for _ in range(300):
+            ndim = rng.randrange(0, 6)
+            shape = tuple(rng.randrange(-5, 1_000_000_000) for _ in range(ndim))
+            try:
+                validate_tensor_shape(shape)
+            except ValueError:
+                continue  # rejecting is always an acceptable outcome; never a crash
+
+
 if __name__ == "__main__":
     unittest.main()

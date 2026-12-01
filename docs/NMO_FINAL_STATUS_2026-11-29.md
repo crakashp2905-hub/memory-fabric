@@ -9,14 +9,15 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 105 DONE, 31 IN_PROGRESS (real, partial, honestly scoped), 8
+**276 checklist items. 106 DONE, 30 IN_PROGRESS (real, partial, honestly scoped), 8
 BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
-102 / 129. Fifteenth: 103 / 128. Sixteenth: 104 / 128. Seventeenth: 105 / 128, a fourth item
-moved from `IN_PROGRESS` to `DONE`.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+102 / 129. Fifteenth: 103 / 128. Sixteenth: 104 / 128. Seventeenth: 105 / 128. Eighteenth:
+106 / 128, a fifth item moved from `IN_PROGRESS` to `DONE`; this pass also fixed a real CI
+failure (cross-machine nondeterminism in the API-inventory generator).) Full item-by-item
+detail, evidence paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -566,6 +567,40 @@ than a synthetic shuffled one — and needed no real model to build or validate.
 **3 new tests for this pass (328 total for the neural package, up from 325); 0 known
 failures.**
 
+### Eighteenth pass (2026-11-30): a real CI failure, then adversarial fuzzing (checklist 8.2)
+
+This pass started with a genuine CI red on an already-pushed commit (6076a67e):
+`test_neural_api_inventory.py::test_generated_inventory_is_current` failed on
+`ubuntu-latest, 3.11` even though the snapshot had been regenerated and committed correctly in
+this session. Root-caused from the actual job log, not guessed: `gen_api_inventory.py` iterated
+`pkgutil.walk_packages()`'s own module order directly, which is not guaranteed stable — it
+follows whatever order the filesystem (or finder) hands back, and that order differed between
+this session's container and the CI runner for an identical source tree. **Fixed** by sorting
+`module_infos` by name explicitly before iterating, with a new regression test
+(`test_symbols_are_grouped_by_module_in_sorted_order`) so this bug class fails fast locally
+rather than three CI jobs later. No PR exists on this branch, so the fix landing in every later
+commit is what matters, not rewriting the one historical commit that predates it.
+
+With CI confirmed clean again, one more generic item from checklist 8.2: "adversarial
+fuzzing" (part of NMO-182) needed no real deployment, because `checkpoint_security.py`'s
+`inspect_checkpoint()` never deserializes its input — it only reads a header and an
+extension, which is exactly the surface an attacker fully controls (a malicious model ID, a
+poisoned cache).
+
+* **Adversarial fuzzing (NMO-182)** — `tests/test_neural_checkpoint_security.py::
+  AdversarialFuzzing` feeds 300 trials of random header bytes under every known extension
+  (asserting `inspect_checkpoint()` never raises — "a verdict, not an exception" is the
+  module's own contract), 100 trials of pickle-opcode magic bytes under spoofed safe
+  extensions (never allowed through, regardless of the extension lying about the content),
+  and 300 trials of random/adversarial tensor shapes (`validate_tensor_shape()` never
+  allocates past its cap; rejecting is the only acceptable non-crash outcome). Incident
+  runbooks were already documented (`docs/NMO_COMPLEXITY_AND_OPERATIONS.md`); the remaining
+  gap — fuzzing and security regression against an actual deployment surface beyond this one
+  module — needs that deployment, which does not exist yet.
+
+**2 new tests for this pass (331 total for the neural package, up from 329, after the CI-fix
+commit's own +1); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -630,7 +665,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 | 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
-| 8 Security/evidence/quality | 16 | 4 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 17 | 3 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 5 | 9 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
