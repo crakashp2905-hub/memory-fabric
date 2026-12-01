@@ -10,6 +10,8 @@ from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace
 from memory_fabric_neural.profiling.conditional import (
     collect_samples_by_condition,
     conditional_means,
+    detect_candidate_polysemantic_neurons,
+    detect_task_sensitive_neurons,
     mutual_information,
     pearson_correlation,
     selectivity,
@@ -78,6 +80,49 @@ class CorrelationAndMutualInformation(unittest.TestCase):
         a = [0.0, 1.0, 2.0, 3.0, 4.0, 1.0, 3.0, 0.0, 2.0, 4.0]
         b = [4.0, 1.0, 0.0, 2.0, 3.0, 0.0, 2.0, 4.0, 1.0, 3.0]
         self.assertGreaterEqual(mutual_information(a, b), -1e-9)
+
+
+class TaskAndContextSensitiveDetection(unittest.TestCase):
+    """checklist 4.1 (NMO-050): 'detect task-sensitive, context-sensitive neurons.' Built on
+    the same conditional-means machinery as NMO-049's selectivity(), with planted ground truth
+    showing a selective neuron is flagged and a neuron constant across conditions is not."""
+
+    def test_a_planted_condition_selective_neuron_is_flagged(self) -> None:
+        means = {"positive": [5.0, 1.0], "negative": [0.0, 1.0], "neutral": [0.1, 1.0]}
+        flagged = detect_task_sensitive_neurons(means, threshold=0.5)
+        self.assertIn(0, flagged)
+        self.assertNotIn(1, flagged)
+
+    def test_threshold_controls_how_strict_the_flag_is(self) -> None:
+        means = {"a": [3.0], "b": [2.0]}  # selectivity = (3-2)/(3+2) = 0.2
+        self.assertEqual(detect_task_sensitive_neurons(means, threshold=0.5), [])
+        self.assertEqual(detect_task_sensitive_neurons(means, threshold=0.1), [0])
+
+
+class CandidatePolysemanticDetection(unittest.TestCase):
+    """checklist 4.1 (NMO-050): 'candidate polysemantic neurons.' Deliberately independent of
+    selectivity() -- a single-condition specialist has high selectivity and exactly one active
+    condition, so it is never flagged here; a neuron comparably strong under several distinct
+    conditions is."""
+
+    def test_a_single_condition_specialist_is_not_flagged(self) -> None:
+        means = {"a": [10.0], "b": [0.0], "c": [0.1]}
+        self.assertEqual(detect_candidate_polysemantic_neurons(means), [])
+
+    def test_a_neuron_strong_under_two_distinct_conditions_is_flagged(self) -> None:
+        means = {"a": [10.0], "b": [9.0], "c": [0.1]}
+        self.assertEqual(detect_candidate_polysemantic_neurons(means), [0])
+
+    def test_min_active_conditions_can_require_a_third(self) -> None:
+        means = {"a": [10.0], "b": [9.0], "c": [8.0]}
+        self.assertEqual(detect_candidate_polysemantic_neurons(means, min_active_conditions=3), [0])
+        means_two_only = {"a": [10.0], "b": [9.0], "c": [0.0]}
+        self.assertEqual(
+            detect_candidate_polysemantic_neurons(means_two_only, min_active_conditions=3), [])
+
+    def test_an_all_zero_neuron_does_not_crash(self) -> None:
+        means = {"a": [0.0], "b": [0.0]}
+        self.assertEqual(detect_candidate_polysemantic_neurons(means), [])
 
 
 if __name__ == "__main__":

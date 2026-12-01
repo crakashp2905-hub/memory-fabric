@@ -45,6 +45,42 @@ def selectivity(means_by_condition: dict[str, list[float]], neuron: int) -> floa
     return (best - second) / denom if denom else 0.0
 
 
+def detect_task_sensitive_neurons(means_by_condition: dict[str, list[float]], *,
+                                   threshold: float = 0.5) -> list[int]:
+    """checklist 4.1 (NMO-050): 'detect task-sensitive, context-sensitive neurons.' A neuron is
+    flagged when its selectivity across conditions (task labels, context labels -- whatever the
+    caller's `means_by_condition` keys mean) meets or exceeds `threshold`: its activation
+    depends on which condition produced it, not just noise. Conditions are caller-labeled
+    (checklist's own 'controlled labels'); this says nothing about *which* task or context a
+    neuron responds to, only that it responds differently to different ones."""
+    n_neurons = len(next(iter(means_by_condition.values())))
+    return [i for i in range(n_neurons) if selectivity(means_by_condition, i) >= threshold]
+
+
+def detect_candidate_polysemantic_neurons(means_by_condition: dict[str, list[float]], *,
+                                           dominance_ratio: float = 0.5,
+                                           min_active_conditions: int = 2) -> list[int]:
+    """checklist 4.1 (NMO-050): 'candidate polysemantic neurons.' A conservative, purely
+    structural flag, deliberately independent of `selectivity()` (which measures top-1-vs-top-2
+    *preference* and is highest for a single-condition specialist, the opposite of what this
+    asks) -- a neuron is a *candidate* when at least `min_active_conditions` conditions each
+    drive it to within `dominance_ratio` of its own strongest response, meaning several
+    distinct conditions light the neuron up comparably rather than one dominant feature. This
+    is a candidate signal for further investigation only, never a semantic claim about what the
+    neuron represents -- that needs qualitative review this module cannot do."""
+    n_neurons = len(next(iter(means_by_condition.values())))
+    candidates = []
+    for neuron in range(n_neurons):
+        magnitudes = [abs(means[neuron]) for means in means_by_condition.values()]
+        peak = max(magnitudes)
+        if peak == 0:
+            continue
+        active = sum(1 for m in magnitudes if m >= dominance_ratio * peak)
+        if active >= min_active_conditions:
+            candidates.append(neuron)
+    return candidates
+
+
 def pearson_correlation(a: list[float], b: list[float]) -> float:
     """checklist 4.1: 'co-activation, correlation.' Pearson's r between two neurons' sample
     vectors across the same pool of traces; 0.0 when either is constant (undefined correlation,

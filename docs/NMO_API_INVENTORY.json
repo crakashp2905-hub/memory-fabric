@@ -203,6 +203,18 @@
     },
     {
       "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.detect_candidate_polysemantic_neurons",
+      "kind": "function",
+      "signature": "(means_by_condition: 'dict[str, list[float]]', *, dominance_ratio: 'float' = 0.5, min_active_conditions: 'int' = 2) -> 'list[int]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
+      "symbol": "memory_fabric_neural.profiling.conditional.detect_task_sensitive_neurons",
+      "kind": "function",
+      "signature": "(means_by_condition: 'dict[str, list[float]]', *, threshold: 'float' = 0.5) -> 'list[int]'"
+    },
+    {
+      "module": "memory_fabric_neural.profiling.conditional",
       "symbol": "memory_fabric_neural.profiling.conditional.mutual_information",
       "kind": "function",
       "signature": "(a: 'list[float]', b: 'list[float]', *, bins: 'int' = 5) -> 'float'"
