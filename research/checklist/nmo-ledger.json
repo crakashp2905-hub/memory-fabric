@@ -1137,11 +1137,15 @@
    "section": "4. Phase II \u2014 neuron and feature intelligence",
    "subsection": "4.5 Circuit discovery (P1)",
    "text": "Represent computational components and connections as typed graphs.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "neural/src/memory_fabric_neural/provenance/graph.py"
+   ],
+   "tests": [
+    "tests/test_neural_graph.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 12: provenance/graph.py's MechanisticGraph already represents exactly this -- typed Node kinds include neuron/feature/circuit/model alongside source/memory/token/intervention/decision/outcome, and Edge carries a RelationshipStrength plus model_version/experiment_id/uncertainty for the connection between them. Cross-referenced from checklist 5.2 (built pass 9) to 4.5: the representation is generic and population-agnostic. What this item does NOT cover -- discovering which circuits exist via gradient attribution/edge scoring (NMO-080), evaluating candidate circuits (NMO-081/082), or investigating specific circuit types (NMO-083) -- genuinely needs real model activations and stays NOT_STARTED/BLOCKED_RESOURCE."
   },
   {
    "id": "NMO-080",

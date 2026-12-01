@@ -9,12 +9,12 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 99 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 130 NOT_STARTED.**
+**276 checklist items. 100 DONE, 35 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 129 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
-Tenth: 97 / 132. Eleventh: 99 / 130.) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129.) Full item-by-item detail, evidence
+paths and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -417,6 +417,34 @@ total for the neural package, up from 297); 0 known failures.**
 
 **2 new tests for this pass (308 total for the neural package, up from 306); 0 known failures.**
 
+### Twelfth pass (2026-11-30): one more cross-reference, then a genuine stop
+
+A final scan of every remaining `NOT_STARTED` item for anything already satisfied by generic
+infrastructure built in an earlier pass (the same check applied before Phase V, 5.2/5.3, and
+§1) found exactly one: checklist 4.5's "represent computational components and connections as
+typed graphs" (NMO-079) is already what `provenance/graph.py`'s `MechanisticGraph` does — its
+`NODE_KINDS` already include `neuron`, `feature`, `circuit` and `model` alongside the
+memory-provenance kinds, and its `Edge` already carries the generic connection metadata
+(`RelationshipStrength`, `model_version`, `experiment_id`, `uncertainty`) this item asks for.
+Marked `DONE` with that existing evidence. What this item does **not** cover — and what stays
+genuinely `NOT_STARTED`/`BLOCKED_RESOURCE` — is everything checklist 4.5 asks for *beyond* the
+representation itself: actually discovering which circuits exist via gradient attribution and
+edge scoring (NMO-080), evaluating candidate circuits for fidelity/necessity/sufficiency
+(NMO-081/082), or investigating specific circuit types on real attention (NMO-083). Those
+need real model activations with real attention heads, which this environment does not have.
+
+Every other remaining `NOT_STARTED` item was checked against this same question in this pass
+(sparse autoencoders, attention/circuit discovery, Phase IV integration, Phase VI's remaining
+security items, Phase VII's dashboard, Phase VIII's scientific validation, Phase IX's remaining
+reliability items, Phase X's release gates) and none of the rest are generic infrastructure
+mistakenly left unbuilt — compound items like NMO-259 ("secure defaults, SBOM, reproducible
+builds, signed artifacts and license compliance") have some already-covered sub-parts (license
+compliance: `docs/NMO_LICENSES_AND_PINS.md`) but marking the whole item `DONE` for a partial
+match would be exactly the overclaiming AGENTS.md forbids, so it stays `NOT_STARTED` rather than
+be split into a fiction of sub-items the checklist itself does not enumerate. This is a genuine
+stop, not a paused search: twelve consecutive passes have now exhausted what is buildable
+without a real tensor runtime, real hardware, or a human reviewer.
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -477,7 +505,7 @@ Per-phase status after four passes (`research/checklist/nmo-ledger.json`'s own c
 |---|---|---|---|---|
 | 1-2 Objective, architecture | 15 | 1 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback) are now verified by tests, not just stated (tenth pass); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 19 | 6 | 4 | The one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
-| 4 Neuron/feature intelligence | 10 | 7 | 21 | The 21 need either real model traces or are P1 (sparse autoencoders, attention/circuit discovery — the reference backend structurally has no attention to analyze) |
+| 4 Neuron/feature intelligence | 11 | 7 | 20 | NMO-079's typed graph representation of computational components is already satisfied by Phase III's MechanisticGraph (cross-referenced, twelfth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 19 | 3 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
