@@ -601,6 +601,31 @@ poisoned cache).
 **2 new tests for this pass (331 total for the neural package, up from 329, after the CI-fix
 commit's own +1); 0 known failures.**
 
+### Nineteenth pass (2026-11-30): extending mutation testing to the neural package (checklist 8.4)
+
+NMO-246's own note named a specific gap: "this repository's own `tools/mutation_check.py`
+targets specific core/labs modules, not yet extended to `neural/`." That tool is dependency-free
+and curated by design (a mutant that only teaches "a comment changed" is worthless; every
+mutant here is a security check whose removal is a real bug), so extending it needed no real
+model — only identifying the neural package's own most security-critical guards and proving
+each has a test that notices it gone.
+
+* **Mutation testing for `memory_fabric_neural`'s security guards** — four new mutants in
+  `tools/mutation_check.py`: the mechanistic-receipt `authority='none'` enforcement
+  (`provenance/receipts.py`), the mechanistic graph's cross-tenant edge rejection
+  (`provenance/graph.py`), the checkpoint pickle-magic-bytes detection regardless of a renamed
+  extension (`runtime/checkpoint_security.py`), and the weight-unlearning-claim guard
+  (`provenance/retraction.py`). All four are killed by their named test modules; running the
+  full tool (`python tools/mutation_check.py`) now reports 31/31 mutants killed, up from 27,
+  with zero survivors. This does not flip NMO-246 to `DONE` — integration/E2E, property-based
+  and metamorphic testing are still genuinely absent for this package, and honestly need either
+  real multi-component workflows (Phase IV) or a property-testing framework decision this
+  repository has not made for any package, core included — but it is real, checked progress on
+  a named gap, not left unexamined.
+
+No new ledger items moved to `DONE` this pass (106 / 30 / 128 unchanged); this entry exists so
+the work is not silently undocumented.
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model

@@ -3215,7 +3215,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": "214 unit tests exist across 32 test files for memory_fabric_neural; the Phase II/III modules are specifically validated against planted synthetic ground truth (the 'known-answer test' pattern AGENTS.md requires of estimators). Integration/E2E, property-based, metamorphic and mutation testing (this repo's own tools/mutation_check.py targets specific core/labs modules, not yet extended to neural/) are NOT built for this package."
+   "notes": "214 unit tests exist across 32 test files for memory_fabric_neural; the Phase II/III modules are specifically validated against planted synthetic ground truth (the 'known-answer test' pattern AGENTS.md requires of estimators). Pass 19: tools/mutation_check.py is now extended to memory_fabric_neural -- 4 curated mutants on its most security-critical guards (mechanistic-receipt authority='none' enforcement, the graph's cross-tenant edge rejection, the checkpoint pickle-magic-bytes detection, and the weight-unlearning-claim guard), all 4 killed by their named test modules (31/31 total mutants killed including the pre-existing core/labs ones). Integration/E2E, property-based and metamorphic testing are still NOT built for this package -- those need either real multi-component workflows (Phase IV, not yet built) or a property-testing framework decision this repository has not made for any package yet, core included."
   },
   {
    "id": "NMO-247",
