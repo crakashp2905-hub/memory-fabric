@@ -3560,11 +3560,17 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Work in dependency order; do not create placeholders and mark them completed.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+   ],
+   "tests": [
+    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Two structural checks, not narrative self-certification. (1) Dependency order: generalizes G8 Release's own reason field (\"cannot pass while G1-G7 are open\") into a check over every gate G0..G8 -- once any gate fails to reach PASS, no later gate may be PASS either. (2) No placeholders: every DONE/IN_PROGRESS ledger item must carry real evidence/tests or a substantive (>=20 char) note; a negative test (test_a_placeholder_completion_is_caught) proves the check actually catches a placeholder, not just that today's ledger passes it."
   },
   {
    "id": "NMO-271",

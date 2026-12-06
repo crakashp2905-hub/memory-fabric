@@ -41,6 +41,25 @@ class QualificationMatrix(unittest.TestCase):
         by_gate = {g["gate"]: g for g in matrix["gates"]}
         self.assertEqual(by_gate["G8 Release"]["status"], "HOLD")
 
+    def test_gates_only_pass_in_dependency_order(self) -> None:
+        """checklist 12 (NMO-270): 'work in dependency order.' G8 Release's own reason field
+        already says in words that it 'cannot pass while G1-G7 are open' -- this generalizes
+        that into a structural check over every gate, not just G8: once any gate in the
+        ordered G0..G8 sequence is not PASS, no later gate may be PASS either, whatever its
+        own individual evidence looks like."""
+        matrix = json.loads((ROOT / "research/nmo_qualification_matrix.json")
+                             .read_text(encoding="utf-8"))
+        by_index = sorted(matrix["gates"], key=lambda g: int(g["gate"].split()[0][1:]))
+        blocked_at: str | None = None
+        for gate in by_index:
+            if blocked_at is not None:
+                self.assertNotEqual(
+                    gate["status"], "PASS",
+                    f"{gate['gate']} is PASS after {blocked_at} failed to reach PASS -- "
+                    "release gates must be satisfied in dependency order")
+            if gate["status"] != "PASS":
+                blocked_at = gate["gate"]
+
     def test_release_decisions_are_categorical_not_a_weighted_score(self) -> None:
         """checklist 12 (NMO-269): 'keep release approval separate from a weighted progress
         score.' Each gate's decision is one of the checklist's own named statuses, never a
