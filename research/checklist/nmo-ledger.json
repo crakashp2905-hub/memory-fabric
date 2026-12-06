@@ -2555,11 +2555,16 @@
    "section": "8. Phase VI \u2014 production engineering and security (P0)",
    "subsection": "8.3 Evidence receipts",
    "text": "Integrate audit exports; distinguish integrity attestation from scientific correctness.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness"
+   ],
    "verified_sha": null,
-   "notes": "No audit-export integration exists; AccessAuditLog (NMO-182) is in-process only. 'Distinguish integrity attestation from scientific correctness' is already true by construction (a verified signature proves the receipt wasn't tampered with; it says nothing about whether the claim itself is correct) but is not yet written up or tested as its own property."
+   "notes": "Pass 34: audit-export integration (AccessAuditLog/NMO-182 is in-process only) is still genuinely not built, so this stays IN_PROGRESS, not DONE. But the second half -- \"distinguish integrity attestation from scientific correctness\" -- was already true by construction (verify() checks only that the signed body matches its signature; it has no notion of whether claim is true) and is now enforced by a test: a correctly-signed receipt carrying a flatly false scientific claim still verifies, and verification cannot distinguish a true claim from a false one signed the same way."
   },
   {
    "id": "NMO-189",
