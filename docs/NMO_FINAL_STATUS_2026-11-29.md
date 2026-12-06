@@ -982,6 +982,12 @@ NMO-276: the thing they ask for already held, just not as a checkable fact.
 
 Nothing new was built as a capability for this pass; two regression tests now enforce
 constraints that already held by construction, closing the gap between "true" and "checked."
+This pass also found and fixed a real CI bug of its own making: the new AST scan read source
+files with `Path.read_text()`'s default encoding, which is the platform locale, not UTF-8 —
+fine on Linux and macOS, but Windows CI decodes as cp1252 and two core files
+(`observability/control.py`, `tour.py`) contain a non-ASCII character cp1252 can't represent,
+crashing the test with `UnicodeDecodeError` instead of running its assertion. Fixed by pinning
+`encoding="utf-8"` explicitly.
 
 **1 new test counted toward the neural package (376 total, up from 375, in
 `tests/test_neural_qualification_matrix.py`); 2 more added to the shared core suite in
@@ -1074,10 +1080,12 @@ deployment or service, needs real multi-agent sessions actually erring in correl
 the genuine multi-month research program itself, which building a thin version of would violate
 this repository's own evidentiary standard rather than satisfy it.
 
-**This is the honest stopping point for this environment.** Three real CI bugs were also found
+**This is the honest stopping point for this environment.** Four real CI bugs were also found
 and fixed along the way (cross-machine module-order nondeterminism, Python-version-dependent
-Enum signature rendering, a CI job silently missing a package install) — none of them checklist
-items, all of them real defects this session introduced and then caught and corrected itself.
+Enum signature rendering, a CI job silently missing a package install, and a thirty-second-pass
+test that read source files with Python's platform-default encoding and crashed on Windows'
+cp1252 instead of UTF-8) — none of them checklist items, all of them real defects this session
+introduced and then caught and corrected itself.
 Further passes over the same ledger without a change to what this environment can run would not
 find more genuine work; they would either repeat this sweep with no new result, or manufacture
 placeholder work AGENTS.md explicitly forbids ("do not create placeholders and mark them
