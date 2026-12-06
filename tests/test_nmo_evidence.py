@@ -67,6 +67,34 @@ class EvidenceValidation(unittest.TestCase):
         ledger["items"][0]["tests"] = ["tools/mutation_check.py"]
         self.assertEqual(validate(_write(self.tmp_path, ledger)), [])
 
+    def test_no_done_or_in_progress_item_is_a_placeholder(self) -> None:
+        """checklist 12 (NMO-270): 'do not create placeholders and mark them completed.' A
+        DONE or IN_PROGRESS item with no evidence/tests pointing at anything real and no
+        substantive note explaining itself is exactly that -- a status with nothing behind
+        it. Every real item today backs its claim with one or the other; this makes that
+        checkable going forward rather than a one-off audit."""
+        placeholders = [
+            item["id"] for item in LEDGER["items"]
+            if item["status"] in ("DONE", "IN_PROGRESS")
+            and not item.get("evidence") and not item.get("tests")
+            and len((item.get("notes") or "").strip()) < 20
+        ]
+        self.assertEqual(placeholders, [])
+
+    def test_a_placeholder_completion_is_caught(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["status"] = "DONE"
+        ledger["items"][0]["evidence"] = []
+        ledger["items"][0]["tests"] = []
+        ledger["items"][0]["notes"] = "done"
+        placeholders = [
+            item["id"] for item in ledger["items"]
+            if item["status"] in ("DONE", "IN_PROGRESS")
+            and not item.get("evidence") and not item.get("tests")
+            and len((item.get("notes") or "").strip()) < 20
+        ]
+        self.assertEqual(placeholders, [ledger["items"][0]["id"]])
+
     def test_a_nested_invocation_does_not_spawn_a_pytest_subprocess(self) -> None:
         """NMO-266's own evidence names this file's EvidenceValidation class, so running
         this class via pytest -- exactly what validate() does for any ``tests/`` entry --

@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 119 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 122 NOT_STARTED.**
+**276 checklist items. 120 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 121 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -41,7 +41,11 @@ genuinely new validator rather than a stale-note closure (NMO-266: a tool that b
 checklist claim if its evidence is absent, stale, dirty-tree-only or failing). Thirty-fourth:
 119 / 122, a thirteenth stale note closed in part (NMO-188's "distinguish integrity attestation
 from scientific correctness" half, already true by construction, now enforced by a test; the
-item stays `IN_PROGRESS` since its audit-export-integration half is still genuinely missing).)
+item stays `IN_PROGRESS` since its audit-export-integration half is still genuinely missing).
+Thirty-fifth: 120 / 121, a thirteenth item moved to `DONE` (NMO-270: "work in dependency order;
+do not create placeholders and mark them completed," one of the checklist's own completion
+rules for implementation agents, closed with two structural tests rather than narrative
+self-certification).)
 Full item-by-item detail, evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
@@ -1069,6 +1073,36 @@ claim from a false one signed the same way. The item moves `NOT_STARTED` → `IN
 
 **2 new tests (22 total in `tests/test_neural_receipts.py`, up from 20); 0 known failures.**
 
+### Thirty-fifth pass (2026-12-06): dependency order and no placeholders, made checkable (checklist 12)
+
+NMO-270 through NMO-275 are the checklist's own §12 "Completion rules for implementation
+agents" -- process rules for how an implementation agent should conduct the work, not NMO
+technical deliverables. Closing one by narrative self-certification ("I did work in dependency
+order") would be exactly the kind of unverifiable claim these rules exist to prevent. NMO-270
+("work in dependency order; do not create placeholders and mark them completed") splits into
+two halves that are each independently checkable at this commit:
+
+* **Dependency order.** `research/nmo_qualification_matrix.json`'s own G8 Release gate already
+  says in its `reason` field that it "cannot pass while G1-G7 are open" -- true at this commit
+  only because nobody has hand-edited it to say otherwise. `test_gates_only_pass_in_dependency_order`
+  (`tests/test_neural_qualification_matrix.py`) generalizes that one gate's prose into a
+  structural check over the full ordered G0..G8 sequence: once any gate fails to reach `PASS`,
+  no later gate may be `PASS` either.
+* **No placeholders.** A one-off script confirmed, and
+  `test_no_done_or_in_progress_item_is_a_placeholder` (`tests/test_nmo_evidence.py`) now
+  enforces going forward, that zero `DONE`/`IN_PROGRESS` ledger items lack both real
+  evidence/tests and a substantive (>=20 char) note -- i.e. no placeholder completion exists in
+  the real ledger at this commit. A companion negative test
+  (`test_a_placeholder_completion_is_caught`) proves the check actually catches a
+  constructed placeholder rather than only passing on the ledger's already-clean state at this
+  commit.
+
+NMO-265 and NMO-271 through NMO-275 remain open; this pass closes only the one half of §12's
+meta-rules that had a concrete, checkable claim behind it.
+
+**2 new tests (6 total in `tests/test_neural_qualification_matrix.py`, up from 4; 8 total in
+`tests/test_nmo_evidence.py`, up from 6); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1123,7 +1157,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-four passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-five passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1137,9 +1171,9 @@ Per-phase status after thirty-four passes (`research/checklist/nmo-ledger.json`'
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 5 | 0 | 7 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 6 | 0 | 6 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); dependency order and no-placeholder-completions are now enforced by tests (thirty-fifth pass, NMO-270); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-four passes found and built everything across every phase that was tractable without a
+Thirty-five passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
 or already-true constraint never cross-referenced or enforced (fifteen such stale notes were
