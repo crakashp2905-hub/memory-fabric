@@ -13,6 +13,14 @@ would still claim the item DONE. This tool catches all three:
   run; a failing or uncollectable one fails this tool. A `tests` entry naming a script meant to
   be run directly (e.g. ``tools/mutation_check.py``) is checked for existence/tracking only.
 
+Also checks checklist 12 (NMO-265: "bind evidence to the exact clean commit that verified it").
+A DONE item's `verified_sha`, when set, must be a 40-hex commit that is an ancestor of HEAD --
+mirroring the same check `tools/checklist_ledger.py --history` makes for the other ledger. This
+only runs when the checkout has full history (``git rev-parse --is-shallow-repository`` is
+false); most CI jobs use a shallow checkout, where "is this sha an ancestor" cannot be answered
+at all, so it is skipped there rather than guessed at -- the 40-hex syntax check still runs
+everywhere.
+
     python tools/validate_nmo_evidence.py           # validate research/checklist/nmo-ledger.json
     python tools/validate_nmo_evidence.py --ledger other.json   # validate a different file (tests)
 
@@ -26,11 +34,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+_SHA40 = re.compile(r"[0-9a-f]{40}")
 
 # NMO-266's own ledger entry names this file's test class as its evidence (the same
 # pattern ReleaseSeparation uses for itself in tests/test_release_guards.py). That class
@@ -51,14 +61,32 @@ def _is_path_entry(entry: str) -> bool:
     return "/" in entry or "\\" in entry
 
 
+def _is_shallow() -> bool:
+    done = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                           cwd=ROOT, capture_output=True, text=True, check=True)
+    return done.stdout.strip() == "true"
+
+
+def _is_ancestor_of_head(sha: str) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
+                           cwd=ROOT, capture_output=True, text=True).returncode == 0
+
+
 def validate(ledger_path: Path) -> list[str]:
     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     tracked = _tracked_files()
+    shallow = _is_shallow()
     violations: list[str] = []
     test_node_ids: list[tuple[str, str]] = []
 
     for item in ledger["items"]:
         item_id = item["id"]
+        sha = item.get("verified_sha")
+        if item["status"] == "DONE" and sha is not None:
+            if not (isinstance(sha, str) and _SHA40.fullmatch(sha)):
+                violations.append(f"{item_id}: verified_sha {sha!r} is not a 40-hex commit")
+            elif not shallow and not _is_ancestor_of_head(sha):
+                violations.append(f"{item_id}: verified_sha {sha[:12]} is not an ancestor of HEAD")
         for entry in item.get("evidence", []):
             if not _is_path_entry(entry):
                 continue
