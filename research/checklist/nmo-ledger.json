@@ -3602,11 +3602,17 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Deliver a final release report with completed, deferred, failed and externally blocked tasks and explicit GO/HOLD decisions per capability.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "docs/NMO_FINAL_STATUS_2026-11-29.md",
+    "research/nmo_qualification_matrix.json",
+    "neural/tools/gen_qualification_matrix.py"
+   ],
+   "tests": [
+    "tests/test_neural_qualification_matrix.py"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 31: this item was never cross-referenced against docs/NMO_FINAL_STATUS_2026-11-29.md, which already is the deliverable this item asks for -- it distinguishes completed, deferred (IN_PROGRESS), failed and externally/resource/hardware-blocked tasks (its 'What is genuinely new and working' and 'What was not built, and exactly why' sections), and gives an explicit GO/HOLD decision per release gate (its 'GO/HOLD per release gate' table, G0-G8), stated explicitly as 'not a weighted progress score' (checklist 12's own NMO-269 wording). research/nmo_qualification_matrix.json (neural/tools/gen_qualification_matrix.py, NMO-264) turns that same table into the checklist's own PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE vocabulary, generated so the two documents cannot silently disagree -- verified by tests/test_neural_qualification_matrix.py, including a test that a gate not yet satisfied is never reported as PASS. Nothing new was built for this pass; this closes a gap in cross-referencing, not in capability."
   }
  ]
 }
