@@ -3492,11 +3492,16 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": null,
    "text": "Block qualified claims if mandatory evidence is absent, stale, dirty-tree-only or failing.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tools/validate_nmo_evidence.py",
+    "tests/test_nmo_evidence.py"
+   ],
+   "tests": [
+    "tests/test_nmo_evidence.py::EvidenceValidation"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Closed: built tools/validate_nmo_evidence.py, which checks every path-shaped evidence/tests entry in this ledger for existence, git-tracking (not dirty-tree-only) and, for tests/ entries, actually passing under pytest -- not just collected. tests/test_nmo_evidence.py proves it catches each of the three failure modes (missing path, uncommitted path, stale/failing test id) against deliberately-mutated copies of the real ledger, plus that a non-pytest tool script reference is checked for existence/tracking only, not mis-collected as a test."
   },
   {
    "id": "NMO-267",
