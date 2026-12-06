@@ -3503,11 +3503,19 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": null,
    "text": "Separate core release, experimental observatory release and scientifically qualified capabilities.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_release_guards.py::ReleaseSeparation",
+    "src/memory_fabric/_labs_redirect.py",
+    "pyproject.toml",
+    "neural/pyproject.toml",
+    "labs/pyproject.toml"
+   ],
+   "tests": [
+    "tests/test_release_guards.py::ReleaseSeparation"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 32: the three releases checklist 12 asks to be kept separate already are -- separate distributions (memory-fabric, memory-fabric-neural, memory-fabric-labs), with a one-way dependency the core's own module (_labs_redirect.py) states in its own docstring ('The core never imports them'). Added a static-import AST scan over every file in src/memory_fabric/ (excluding that one deliberate dynamic redirect shim) asserting none statically imports memory_fabric_neural or memory_fabric_labs, plus a check that all three pyproject.toml files declare distinct distribution names. 'Scientifically qualified capabilities' (Vega's SHADOW/QUALIFIED status) already lives in its own separate checklist/evidence matrix (research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md, docs/VEGA_NEXT_GUIDE.md), independent of both releases."
   },
   {
    "id": "NMO-268",
@@ -3525,11 +3533,17 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": null,
    "text": "Keep release approval separate from a weighted progress score.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tests/test_neural_qualification_matrix.py",
+    "research/nmo_qualification_matrix.json",
+    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+   ],
+   "tests": [
+    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_release_decisions_are_categorical_not_a_weighted_score"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Pass 32: the status doc's own GO/HOLD table already makes this true by construction -- each gate's decision is a named status (GO/HOLD), never a number derived from the ledger's DONE count, and the headline explicitly says so ('not a weighted progress score'). Added a test asserting every field on every gate in research/nmo_qualification_matrix.json is non-numeric, so a future change could not silently reintroduce a score without failing this test."
   },
   {
    "id": "NMO-270",

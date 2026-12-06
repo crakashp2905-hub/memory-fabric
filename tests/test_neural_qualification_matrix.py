@@ -41,6 +41,20 @@ class QualificationMatrix(unittest.TestCase):
         by_gate = {g["gate"]: g for g in matrix["gates"]}
         self.assertEqual(by_gate["G8 Release"]["status"], "HOLD")
 
+    def test_release_decisions_are_categorical_not_a_weighted_score(self) -> None:
+        """checklist 12 (NMO-269): 'keep release approval separate from a weighted progress
+        score.' Each gate's decision is one of the checklist's own named statuses, never a
+        number derived from how many ledger items are DONE -- so no gate, and no field on a
+        gate, may be numeric."""
+        matrix = json.loads((ROOT / "research/nmo_qualification_matrix.json")
+                             .read_text(encoding="utf-8"))
+        for gate in matrix["gates"]:
+            for key, value in gate.items():
+                self.assertNotIsInstance(
+                    value, (int, float),
+                    f"{gate['gate']}.{key} is numeric ({value!r}); a release gate's decision "
+                    "must be a named status, not a score")
+
 
 if __name__ == "__main__":
     unittest.main()
