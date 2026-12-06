@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 116 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 126 NOT_STARTED.**
+**276 checklist items. 118 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 124 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -34,8 +34,10 @@ no NMO code existed yet to reuse the architecture's named contracts with, which 
 true -- moved `NOT_STARTED` to `IN_PROGRESS`, not `DONE`, since 3 of the item's 6 named
 contracts still have nothing to reuse them with). Thirty-first: 116 / 126, a twelfth stale note
 closed (NMO-276 asked for exactly the final release report with GO/HOLD decisions this document
-and the qualification matrix already are, just never cross-referenced back).) Full item-by-item
-detail, evidence paths
+and the qualification matrix already are, just never cross-referenced back). Thirty-second:
+118 / 124, two more of the same kind (NMO-267, NMO-269: release separation and "no weighted
+score" already held by construction, now enforced by tests).) Full item-by-item detail,
+evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -956,6 +958,36 @@ for anything this report and that matrix do not already provide.
 
 **0 new tests for this pass (375 total for the neural package, unchanged); 0 known failures.**
 
+### Thirty-second pass (2026-12-06): two more release-gate rules, made checkable (checklist 12)
+
+Two more of checklist 12's own completion rules were `NOT_STARTED` for the same reason as
+NMO-276: the thing they ask for already held, just not as a checkable fact.
+
+* **Release separation (NMO-267)** — "separate core release, experimental observatory release
+  and scientifically qualified capabilities." The three already are separate distributions
+  (`memory-fabric`, `memory-fabric-neural`, `memory-fabric-labs`), and `src/memory_fabric/
+  _labs_redirect.py`'s own docstring already states "the core never imports" the other two — but
+  nothing tested it. Added an AST scan over every file in `src/memory_fabric/` (excluding that
+  one deliberate, dynamic compatibility shim) asserting none statically imports
+  `memory_fabric_neural` or `memory_fabric_labs`, plus a check that all three `pyproject.toml`
+  files declare distinct names. "Scientifically qualified capabilities" (Vega's SHADOW/QUALIFIED
+  status) already lives in its own separate evidence matrix
+  (`research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md`), independent of either release.
+* **No weighted progress score (NMO-269)** — "keep release approval separate from a weighted
+  progress score." This document's own GO/HOLD table already makes this true by construction
+  (every gate's decision is a named status, never a number derived from the ledger's DONE
+  count) and its headline already says so in words. Added a test asserting every field on every
+  gate in `research/nmo_qualification_matrix.json` is non-numeric, so a future change could not
+  silently reintroduce a score without failing it.
+
+Nothing new was built as a capability for this pass; two regression tests now enforce
+constraints that already held by construction, closing the gap between "true" and "checked."
+
+**1 new test counted toward the neural package (376 total, up from 375, in
+`tests/test_neural_qualification_matrix.py`); 2 more added to the shared core suite in
+`tests/test_release_guards.py` (not filtered by the neural package's own `-k test_neural`
+count); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1010,7 +1042,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-one passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-two passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1024,14 +1056,14 @@ Per-phase status after thirty-one passes (`research/checklist/nmo-ledger.json`'s
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 2 | 0 | 10 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 4 | 0 | 8 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-one passes found and built everything across every phase that was tractable without a
+Thirty-two passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
-never cross-referenced back to the item asking for it (twelve such stale notes were found
-and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
-genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, and 276), plus one item (NMO-040)
+or already-true constraint never cross-referenced or enforced (fourteen such stale notes were
+found and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
+genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, and 269), plus one item (NMO-040)
 whose own note claimed component/intervention/analysis schemas were "not yet built" when the
 underlying data already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
