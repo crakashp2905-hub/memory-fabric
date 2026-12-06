@@ -204,7 +204,7 @@ class ReleaseSeparation(unittest.TestCase):
         for path in sorted((ROOT / "src" / "memory_fabric").rglob("*.py")):
             if path.name == "_labs_redirect.py":
                 continue
-            tree = ast.parse(path.read_text())
+            tree = ast.parse(path.read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     names = [alias.name for alias in node.names]
@@ -223,7 +223,7 @@ class ReleaseSeparation(unittest.TestCase):
         import tomllib
 
         names = {
-            tomllib.loads((ROOT / rel).read_text())["project"]["name"]
+            tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))["project"]["name"]
             for rel in ("pyproject.toml", "neural/pyproject.toml", "labs/pyproject.toml")
         }
         self.assertEqual(names, {"memory-fabric", "memory-fabric-neural", "memory-fabric-labs"})
