@@ -1133,14 +1133,18 @@ deployment or service, needs real multi-agent sessions actually erring in correl
 the genuine multi-month research program itself, which building a thin version of would violate
 this repository's own evidentiary standard rather than satisfy it.
 
-**This is the honest stopping point for this environment.** Five real CI/correctness bugs were
+**This is the honest stopping point for this environment.** Six real CI/correctness bugs were
 also found and fixed along the way (cross-machine module-order nondeterminism,
 Python-version-dependent Enum signature rendering, a CI job silently missing a package install,
 a thirty-second-pass test that read source files with Python's platform-default encoding and
-crashed on Windows' cp1252 instead of UTF-8, and a thirty-third-pass self-referential evidence
-entry that made the new evidence validator spawn an unbounded recursive chain of pytest
-subprocesses, caught by direct process-tree inspection and by cancelling the affected CI run
-before it could exhaust a runner) — none of them checklist items, all of them real defects this
+crashed on Windows' cp1252 instead of UTF-8, a thirty-third-pass self-referential evidence entry
+that made the new evidence validator spawn an unbounded recursive chain of pytest subprocesses
+(caught by direct process-tree inspection and by cancelling the affected CI run before it could
+exhaust a runner), and — surfaced only once Windows CI actually ran the fix — the validator's
+own path-detection heuristic silently skipping any evidence path built with
+`str(Path.relative_to(...))` on Windows, since that produces backslashes rather than the
+forward slashes the heuristic checked for, making the dirty-tree-only check a silent no-op for
+such a path) — none of them checklist items, all of them real defects this
 session introduced and then caught and corrected itself.
 Further passes over the same ledger without a change to what this environment can run would not
 find more genuine work; they would either repeat this sweep with no new result, or manufacture

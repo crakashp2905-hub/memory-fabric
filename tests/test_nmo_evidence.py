@@ -48,7 +48,7 @@ class EvidenceValidation(unittest.TestCase):
         scratch.write_text("# not committed\n", encoding="utf-8")
         try:
             ledger = copy.deepcopy(LEDGER)
-            ledger["items"][0]["evidence"] = [str(scratch.relative_to(ROOT))]
+            ledger["items"][0]["evidence"] = [scratch.relative_to(ROOT).as_posix()]
             violations = validate(_write(self.tmp_path, ledger))
             self.assertTrue(any("dirty-tree-only" in v for v in violations))
         finally:

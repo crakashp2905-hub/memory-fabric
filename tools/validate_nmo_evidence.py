@@ -17,8 +17,8 @@ would still claim the item DONE. This tool catches all three:
     python tools/validate_nmo_evidence.py --ledger other.json   # validate a different file (tests)
 
 Items whose `evidence`/`tests` are empty, or whose entries are prose rather than a path (no
-``/``), are not claims this tool can check and are left alone -- NMO-013/131/158/193's own
-notes are themselves the evidence for those items, which this tool does not second-guess.
+``/`` or ``\\``), are not claims this tool can check and are left alone -- NMO-013/131/158/193's
+own notes are themselves the evidence for those items, which this tool does not second-guess.
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ def _tracked_files() -> set[str]:
 
 
 def _is_path_entry(entry: str) -> bool:
-    return "/" in entry
+    return "/" in entry or "\\" in entry
 
 
 def validate(ledger_path: Path) -> list[str]:
@@ -62,7 +62,10 @@ def validate(ledger_path: Path) -> list[str]:
         for entry in item.get("evidence", []):
             if not _is_path_entry(entry):
                 continue
-            path = entry.split("::", 1)[0]
+            # git ls-files always reports forward-slash paths, even on Windows; normalize
+            # so a backslash-separated path (e.g. from str(Path.relative_to(...)) on
+            # Windows) still compares correctly against `tracked`.
+            path = entry.split("::", 1)[0].replace("\\", "/")
             if not (ROOT / path).exists():
                 violations.append(f"{item_id}: evidence path does not exist: {entry!r}")
             elif path not in tracked:
@@ -70,7 +73,7 @@ def validate(ledger_path: Path) -> list[str]:
         for entry in item.get("tests", []):
             if not _is_path_entry(entry):
                 continue
-            path = entry.split("::", 1)[0]
+            path = entry.split("::", 1)[0].replace("\\", "/")
             if not (ROOT / path).exists():
                 violations.append(f"{item_id}: test reference does not exist: {entry!r}")
             elif path not in tracked:
