@@ -228,11 +228,16 @@
    "section": "2. Architecture and implementation contract",
    "subsection": null,
    "text": "Reuse existing event log, receipts, authority, tenancy, storage and dashboard contracts.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "neural/src/memory_fabric_neural/runtime/permissions.py",
+    "neural/src/memory_fabric_neural/provenance/receipts.py"
+   ],
+   "tests": [
+    "tests/test_neural_permissions.py::TenantIdReusesTheCoresFormatRule"
+   ],
    "verified_sha": null,
-   "notes": "no NMO code exists yet to reuse these contracts with; architecture in ADR 0005 names exactly which existing contracts (MemoryFabric read API, receipt schema pattern, STABILITY tiers) it will reuse"
+   "notes": "Pass 30: the prior note ('no NMO code exists yet to reuse these contracts with') was itself stale by the time this item was re-checked -- receipts.py already reuses the core's exact HMAC-SHA256 signing/_canonical pattern (src/memory_fabric/receipts.py) and its authority='none' discipline mirrors ActionGate's own; permissions.py's capability separation parallels the core's authorization shape. What genuinely was not reused: the tenancy contract's id-format rule. TenantCredential now validates its tenant field against memory_fabric.tenancy.TENANT_ID -- the exact regex TenantRouter enforces because a tenant id becomes a directory name there -- so a tenant id this package accepts is always one the core would also accept later. What remains genuinely unreused: the event log (no persistent state exists in this package at all), storage (same reason) and the dashboard contract (no dashboard surface exists for this package to appear in). Not promoted to DONE: 3 of 6 named contracts (event log, storage, dashboard) have nothing here to reuse them with yet."
   },
   {
    "id": "NMO-018",

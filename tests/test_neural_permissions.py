@@ -15,6 +15,31 @@ from memory_fabric_neural.runtime.permissions import (
 )
 
 
+class TenantIdReusesTheCoresFormatRule(unittest.TestCase):
+    """checklist 2: 'reuse existing ... tenancy ... contracts.' TenantCredential's tenant id
+    must stay valid for src/memory_fabric/tenancy.py's TenantRouter, which uses it as a
+    directory name."""
+
+    def test_a_well_formed_tenant_id_is_accepted(self) -> None:
+        TenantCredential("tenant-a", "agent-1")  # no raise
+
+    def test_an_uppercase_tenant_id_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            TenantCredential("Tenant-A", "agent-1")
+
+    def test_an_empty_tenant_id_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            TenantCredential("", "agent-1")
+
+    def test_a_tenant_id_starting_with_a_separator_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            TenantCredential("-escape", "agent-1")
+
+    def test_an_overlong_tenant_id_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            TenantCredential("a" * 65, "agent-1")
+
+
 class CapabilitySeparation(unittest.TestCase):
     def test_a_credential_with_only_capture_cannot_intervene(self) -> None:
         cred = TenantCredential("tenant-a", "agent-1", frozenset({Capability.CAPTURE}))

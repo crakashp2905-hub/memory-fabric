@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 115 DONE, 21 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 128 NOT_STARTED.**
+**276 checklist items. 115 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 127 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -29,8 +29,11 @@ package, silently failing since the nineteenth pass). Twenty-sixth: 112 / 128, a
 note closed. Twenty-seventh: 113 / 128, a tenth item moved to `DONE`. Twenty-eighth: 114 / 128, an eleventh
 item moved to `DONE` (component/intervention/analysis schemas versioned). Twenty-ninth:
 115 / 128, a twelfth item moved to `DONE` (intervention effect direction, budget and
-uncertainty).) Full item-by-item detail, evidence paths and test names:
-`research/checklist/nmo-ledger.json`.
+uncertainty). Thirtieth: 115 / 127, an eleventh stale note closed (NMO-017's own note claimed
+no NMO code existed yet to reuse the architecture's named contracts with, which was no longer
+true -- moved `NOT_STARTED` to `IN_PROGRESS`, not `DONE`, since 3 of the item's 6 named
+contracts still have nothing to reuse them with).) Full item-by-item detail, evidence paths
+and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
 program" (ten phases, twelve hypotheses, eight release gates); it also explicitly warns against
@@ -899,6 +902,36 @@ to construct.
 **6 new tests for this pass (370 total for the neural package, up from 363); 0 known
 failures.**
 
+### Thirtieth pass (2026-12-06): closing a stale "nothing to reuse yet" note (checklist 2)
+
+Checklist 2's architecture contract asks this package to "reuse existing event log, receipts,
+authority, tenancy, storage and dashboard contracts" (NMO-017), recorded `NOT_STARTED` with the
+note "no NMO code exists yet to reuse these contracts with." That was true when first written
+but had gone stale: by this pass, `provenance/receipts.py` already reuses the core's exact
+HMAC-SHA256 signing/`_canonical` pattern and its `authority='none'` discipline mirrors
+`ActionGate`'s own, and `runtime/permissions.py`'s capability separation parallels the core's
+authorization shape — two of the six named contracts were genuinely reused, just never
+cross-referenced back to this item.
+
+A third piece was reusable but had not been: the tenancy contract's id-format rule.
+`src/memory_fabric/tenancy.py`'s `TenantRouter` restricts tenant ids to
+`[a-z0-9][a-z0-9_-]{0,63}` because an id becomes a directory name and must not escape its
+root. `TenantCredential` had no such check at all — any string was accepted.
+
+* **Tenant-id format reuse (NMO-017)** — `TenantCredential.__post_init__` now validates
+  `tenant` against `memory_fabric.tenancy.TENANT_ID`, the identical regex, so a tenant id this
+  package accepts is always one the core would also accept later. `neural`'s existing
+  dependency on `memory-fabric` (already pinned in `neural/pyproject.toml`) made this an
+  import, not a new coupling.
+
+Not promoted to `DONE`: three of the six named contracts (event log, storage, dashboard) still
+have nothing in this package to reuse them with, since no persistent state or dashboard surface
+exists here at all — moved to `IN_PROGRESS` instead, with the note naming exactly which three
+pieces are reused and which three are not.
+
+**5 new tests for this pass (375 total for the neural package, up from 370); 0 known
+failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -953,11 +986,11 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after twenty-nine passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
-| 1-2 Objective, architecture | 16 | 0 | 1 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback, feature flags/migration/rollback) are now verified by tests, not just stated (tenth and twenty-sixth passes); the one remaining item (NMO-017, full dashboard-contract reuse) is `NOT_STARTED` because no dashboard surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
+| 1-2 Objective, architecture | 16 | 1 | 0 (1 `BLOCKED_HARDWARE`) | §1's checkable constraints (in-house, no paid APIs, off-path analysis, licenses/pins, black-box fallback, feature flags/migration/rollback) are now verified by tests, not just stated (tenth and twenty-sixth passes); NMO-017's reusable pieces (receipt signing, capability separation, now the tenancy id-format rule) are built (thirtieth pass) but event-log/storage/dashboard reuse is `IN_PROGRESS` because no such surface exists yet to reuse a contract with; Apple Silicon is `BLOCKED_HARDWARE` |
 | 3 Runtime & capture | 21 | 4 | 3 (1 `BLOCKED_RESOURCE`) | Trace/tenant isolation under real concurrency now tested (sixteenth pass); component/intervention/analysis schemas versioned (twenty-eighth pass); the one real gap (NMO-023, qualifying a real small model) is `BLOCKED_RESOURCE`: no tensor runtime installed |
 | 4 Neuron/feature intelligence | 15 | 3 | 20 | NMO-079's typed graph representation is already satisfied by Phase III's MechanisticGraph (twelfth pass); frequency/magnitude-matched controls built (seventeenth pass); mean ablation added, matched-input/resampling cross-referenced to run_activation_patch (twenty-second pass); task/context-sensitive and candidate-polysemantic detection built on NMO-049's own selectivity machinery (twenty-third pass); intervention effect direction/budget/uncertainty added (twenty-ninth pass); the other 20 need either real model traces or are P1 (sparse autoencoders, attention/circuit *discovery* itself — the reference backend structurally has no attention to analyze) |
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
@@ -969,14 +1002,14 @@ Per-phase status after twenty-nine passes (`research/checklist/nmo-ledger.json`'
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 1 | 0 | 11 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Twenty-nine passes found and built everything across every phase that was tractable without a
+Thirty passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked when a later pass's own
-generic infrastructure had in fact already closed the gap (ten such stale notes were found and
-corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed genuinely
-blocked, 176, 182, 192, 246 (partially), 256, and 018), plus one item (NMO-040) whose own note
-claimed component/intervention/analysis schemas were "not yet built" when the underlying data
-already existed everywhere but a schema_id. What's left is not unexamined — every
+generic infrastructure had in fact already closed the gap (eleven such stale notes were found
+and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
+genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, and 017), plus one item (NMO-040)
+whose own note claimed component/intervention/analysis schemas were "not yet built" when the
+underlying data already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
 once, across this pass sequence, not assumed stale-but-untouched — it is work that either needs
 a real tensor runtime (the one recurring, reversible blocker), needs hardware this environment
