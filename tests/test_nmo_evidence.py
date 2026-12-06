@@ -12,7 +12,7 @@ import unittest
 import unittest.mock as mock
 from pathlib import Path
 
-from tools.validate_nmo_evidence import _NESTED_GUARD_ENV, validate
+from tools.validate_nmo_evidence import _NESTED_GUARD_ENV, _is_shallow, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = json.loads((ROOT / "research/checklist/nmo-ledger.json").read_text(encoding="utf-8"))
@@ -66,6 +66,22 @@ class EvidenceValidation(unittest.TestCase):
         ledger = copy.deepcopy(LEDGER)
         ledger["items"][0]["tests"] = ["tools/mutation_check.py"]
         self.assertEqual(validate(_write(self.tmp_path, ledger)), [])
+
+    def test_a_malformed_verified_sha_is_caught(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["status"] = "DONE"
+        ledger["items"][0]["verified_sha"] = "not-a-commit"
+        violations = validate(_write(self.tmp_path, ledger))
+        self.assertTrue(any("not a 40-hex commit" in v for v in violations))
+
+    def test_a_verified_sha_that_is_not_an_ancestor_of_head_is_caught(self) -> None:
+        if _is_shallow():
+            self.skipTest("ancestor check is inert on a shallow checkout, as documented")
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["status"] = "DONE"
+        ledger["items"][0]["verified_sha"] = "0" * 40
+        violations = validate(_write(self.tmp_path, ledger))
+        self.assertTrue(any("is not an ancestor of HEAD" in v for v in violations))
 
     def test_no_done_or_in_progress_item_is_a_placeholder(self) -> None:
         """checklist 12 (NMO-270): 'do not create placeholders and mark them completed.' A

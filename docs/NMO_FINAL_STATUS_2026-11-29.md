@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 120 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 121 NOT_STARTED.**
+**276 checklist items. 120 DONE, 24 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 120 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -45,7 +45,10 @@ item stays `IN_PROGRESS` since its audit-export-integration half is still genuin
 Thirty-fifth: 120 / 121, a thirteenth item moved to `DONE` (NMO-270: "work in dependency order;
 do not create placeholders and mark them completed," one of the checklist's own completion
 rules for implementation agents, closed with two structural tests rather than narrative
-self-certification).)
+self-certification). Thirty-sixth: 120 / 120, a fourteenth stale note closed in part (NMO-265's
+own `verified_sha` field sat unused across all 120 `DONE` items; backfilled from git history and
+now enforced going forward -- `NOT_STARTED` -> `IN_PROGRESS`, not `DONE`, since configuration,
+model and artifact hashes remain unaddressed).)
 Full item-by-item detail, evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
@@ -1103,6 +1106,37 @@ meta-rules that had a concrete, checkable claim behind it.
 **2 new tests (6 total in `tests/test_neural_qualification_matrix.py`, up from 4; 8 total in
 `tests/test_nmo_evidence.py`, up from 6); 0 known failures.**
 
+### Thirty-sixth pass (2026-12-06): binding evidence to the exact commit, backfilled (checklist 12, NMO-265 partial)
+
+NMO-265 asks to "bind evidence to exact clean commit, configuration, model hashes, environment,
+commands and artifact hashes." The ledger schema already had a `verified_sha` field for exactly
+this, but it sat unused: 0 of 120 `DONE` items had it set, so the binding this item asks for did
+not exist yet -- not a stale note, a genuine gap. Only the commit half is addressable here (no
+real model runs to hash, no artifact store beyond the evidence paths NMO-266 already checks).
+
+Rather than set `verified_sha` by hand for 120 items, it was recovered from the branch's own
+history: for each `DONE` item, the first commit (in `git log --follow --reverse` order) at which
+`research/checklist/nmo-ledger.json` already showed that item as `DONE` is the exact commit that
+verified it. A one-off walk over all 37 commits that have ever touched the ledger file found
+such a commit for every one of the 120 current `DONE` items, and that value was written back into
+each item's `verified_sha`.
+
+`tools/validate_nmo_evidence.py` now enforces this going forward: a `DONE` item's `verified_sha`,
+when present, must be a syntactically valid 40-hex commit, and (mirroring the same check
+`tools/checklist_ledger.py --history` already makes for the other ledger) must be an ancestor of
+HEAD. The ancestor check is skipped on a shallow checkout (`git rev-parse
+--is-shallow-repository`) -- most of this repository's CI jobs use one, where "is this commit an
+ancestor" cannot be decided from the history actually present, so the check is skipped there
+rather than guessed at; the 40-hex syntax check still runs everywhere. Two new tests
+(`test_a_malformed_verified_sha_is_caught`, `test_a_verified_sha_that_is_not_an_ancestor_of_head_is_caught`,
+the second skipped on a shallow checkout) prove the check actually catches both failure modes
+where history is available, not just that the backfilled values happen to pass at this commit.
+
+NMO-265 moves `NOT_STARTED` -> `IN_PROGRESS`: the exact-commit half is now real, backfilled and
+enforced, but configuration, model hashes, environment and artifact hashes remain unaddressed.
+
+**2 new tests (10 total in `tests/test_nmo_evidence.py`, up from 8); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1157,7 +1191,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-five passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-six passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1171,15 +1205,15 @@ Per-phase status after thirty-five passes (`research/checklist/nmo-ledger.json`'
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 6 | 0 | 6 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); dependency order and no-placeholder-completions are now enforced by tests (thirty-fifth pass, NMO-270); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 6 | 1 | 5 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); dependency order and no-placeholder-completions are now enforced by tests (thirty-fifth pass, NMO-270); evidence is now bound to the exact commit that verified it, backfilled from git history (thirty-sixth pass, NMO-265 -- partial: configuration/model/artifact hashes remain unaddressed); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-five passes found and built everything across every phase that was tractable without a
+Thirty-six passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
-or already-true constraint never cross-referenced or enforced (fifteen such stale notes were
+or already-true constraint never cross-referenced or enforced (sixteen such stale notes were
 found and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
-genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, 269, and 188
-(partially)), plus one item (NMO-040)
+genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, 269, 188
+(partially), and 265 (partially)), plus one item (NMO-040)
 whose own note claimed component/intervention/analysis schemas were "not yet built" when the
 underlying data already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
