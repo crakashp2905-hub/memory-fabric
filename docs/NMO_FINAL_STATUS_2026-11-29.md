@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 118 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 124 NOT_STARTED.**
+**276 checklist items. 119 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 123 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -36,7 +36,9 @@ contracts still have nothing to reuse them with). Thirty-first: 116 / 126, a twe
 closed (NMO-276 asked for exactly the final release report with GO/HOLD decisions this document
 and the qualification matrix already are, just never cross-referenced back). Thirty-second:
 118 / 124, two more of the same kind (NMO-267, NMO-269: release separation and "no weighted
-score" already held by construction, now enforced by tests).) Full item-by-item detail,
+score" already held by construction, now enforced by tests). Thirty-third: 119 / 123, a
+genuinely new validator rather than a stale-note closure (NMO-266: a tool that blocks a
+checklist claim if its evidence is absent, stale, dirty-tree-only or failing).) Full item-by-item detail,
 evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
@@ -994,6 +996,35 @@ crashing the test with `UnicodeDecodeError` instead of running its assertion. Fi
 `tests/test_release_guards.py` (not filtered by the neural package's own `-k test_neural`
 count); 0 known failures.**
 
+### Thirty-third pass (2026-12-06): an evidence validator -- a genuinely new capability (checklist 12)
+
+Unlike the three passes before it, NMO-266 ("block qualified claims if mandatory evidence is
+absent, stale, dirty-tree-only or failing") was not a stale note: nothing in the repository had
+ever checked that a ledger item's `evidence`/`tests` fields pointed at anything real. A path
+could be renamed or deleted, a test id could go stale, or a file could exist only in the dirty
+working tree without ever being committed, and the ledger would still claim the item `DONE`.
+
+Built `tools/validate_nmo_evidence.py`: for every path-shaped `evidence`/`tests` entry across
+all 276 items it checks (1) the path exists on disk, (2) the path is tracked by `git ls-files`
+(not dirty-tree-only), and (3) for any entry under `tests/` (a pytest node id) that the
+referenced test(s) actually pass under `pytest`, not merely collect. A `tests` entry naming a
+script meant to be run directly rather than pytest-collected (e.g. `tools/mutation_check.py`,
+referenced by NMO-176) is checked for existence/tracking only — the first version of this tool
+did run every `tests` entry through pytest indiscriminately, and that script's own
+`tests_pass(modules)` function matched pytest's default test-name heuristic, producing a
+spurious collection error unrelated to any real failure; fixed by scoping the pytest-run step to
+entries under `tests/` only. Items whose `evidence`/`tests` are legitimately empty, or whose
+notes are prose rather than a path (NMO-013/131/158/193 and others, each verified by a narrative
+check rather than a file), are left alone — this tool does not second-guess them.
+
+`tests/test_nmo_evidence.py` proves the validator actually catches each failure mode, against
+deliberately-mutated copies of the real ledger: a renamed/deleted evidence path, an evidence
+path that exists on disk but was never committed, and a stale test node id that no longer
+exists — plus that the real ledger currently has zero violations, and that a tool-script
+`tests` entry is checked for existence/tracking only, not mis-collected as a test.
+
+**5 new tests (4436 total, up from 4431, in `tests/test_nmo_evidence.py`); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1048,7 +1079,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-two passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-three passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1062,9 +1093,9 @@ Per-phase status after thirty-two passes (`research/checklist/nmo-ledger.json`'s
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 4 | 0 | 8 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 5 | 0 | 7 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-two passes found and built everything across every phase that was tractable without a
+Thirty-three passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
 or already-true constraint never cross-referenced or enforced (fourteen such stale notes were

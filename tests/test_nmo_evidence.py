@@ -1,0 +1,69 @@
+"""checklist 12 (NMO-266): "block qualified claims if mandatory evidence is absent, stale,
+dirty-tree-only or failing." tools/validate_nmo_evidence.py is the enforcement; these tests
+prove it actually catches each of the three failure modes, not just that it passes today."""
+
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from tools.validate_nmo_evidence import validate
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER = json.loads((ROOT / "research/checklist/nmo-ledger.json").read_text(encoding="utf-8"))
+
+
+def _write(tmp_path: Path, ledger: dict) -> Path:
+    path = tmp_path / "ledger.json"
+    path.write_text(json.dumps(ledger), encoding="utf-8")
+    return path
+
+
+class EvidenceValidation(unittest.TestCase):
+    def setUp(self) -> None:
+        import tempfile
+
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.tmp_path = Path(self._tmpdir.name)
+
+    def tearDown(self) -> None:
+        self._tmpdir.cleanup()
+
+    def test_the_real_ledger_currently_has_no_violations(self) -> None:
+        self.assertEqual(validate(ROOT / "research/checklist/nmo-ledger.json"), [])
+
+    def test_a_renamed_or_deleted_evidence_path_is_caught(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["evidence"] = ["src/memory_fabric/this_file_does_not_exist.py"]
+        violations = validate(_write(self.tmp_path, ledger))
+        self.assertTrue(any("does not exist" in v for v in violations))
+
+    def test_an_uncommitted_dirty_tree_only_file_is_caught(self) -> None:
+        scratch = ROOT / "tests" / "_nmo_evidence_scratch_uncommitted.py"
+        scratch.write_text("# not committed\n", encoding="utf-8")
+        try:
+            ledger = copy.deepcopy(LEDGER)
+            ledger["items"][0]["evidence"] = [str(scratch.relative_to(ROOT))]
+            violations = validate(_write(self.tmp_path, ledger))
+            self.assertTrue(any("dirty-tree-only" in v for v in violations))
+        finally:
+            scratch.unlink()
+
+    def test_a_stale_test_reference_is_caught(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["tests"] = [
+            "tests/test_release_guards.py::ThisClassWasRenamedOrDeleted"
+        ]
+        violations = validate(_write(self.tmp_path, ledger))
+        self.assertTrue(any("not all passing" in v for v in violations))
+
+    def test_a_tool_script_entry_is_checked_for_existence_only_not_pytest_collected(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["tests"] = ["tools/mutation_check.py"]
+        self.assertEqual(validate(_write(self.tmp_path, ledger)), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
