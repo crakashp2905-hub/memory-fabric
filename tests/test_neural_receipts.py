@@ -137,6 +137,36 @@ class ExpiryAndRevocation(unittest.TestCase):
         self.assertFalse(is_expired(r, current_revision="rev-1"))
 
 
+class IntegrityAttestationIsNotScientificCorrectness(unittest.TestCase):
+    """checklist 12 (NMO-188): 'distinguish integrity attestation from scientific correctness.'
+    A valid signature proves the receipt wasn't forged, tampered with, replayed or
+    cross-tenant-substituted after it was sealed (Signing, above) -- it says nothing about
+    whether the claim it carries is actually true. verify() must pass identically for a
+    correct claim and a flatly wrong one, since a scientifically false claim, signed honestly
+    at capture time, was never tampered with."""
+
+    def setUp(self) -> None:
+        self.key = b"test-signing-key"
+
+    def test_a_correctly_signed_but_scientifically_false_claim_still_verifies(self) -> None:
+        false_claim = MechanisticReceipt(
+            schema_id=SCHEMA_ID, execution_id="e1",
+            claim="neuron 42 causes the model to always answer 'yes'", confidence=0.97,
+        )
+        signed = with_signature(false_claim, self.key)
+        self.assertTrue(verify(signed, self.key))
+
+    def test_verification_cannot_tell_a_true_claim_from_a_false_one(self) -> None:
+        true_claim = MechanisticReceipt(schema_id=SCHEMA_ID, execution_id="e1",
+                                         claim="ablating neuron 42 reduces output by 0.1",
+                                         confidence=0.6)
+        false_claim = MechanisticReceipt(schema_id=SCHEMA_ID, execution_id="e2",
+                                          claim="ablating neuron 42 reduces output by 99.0",
+                                          confidence=0.6)
+        self.assertEqual(verify(with_signature(true_claim, self.key), self.key),
+                          verify(with_signature(false_claim, self.key), self.key))
+
+
 class SchemaMigration(unittest.TestCase):
     def test_a_v1_record_migrates_with_conservative_defaults(self) -> None:
         v1 = {"schema_id": SCHEMA_ID_V1, "execution_id": "e1", "claim": "c", "confidence": 0.5,

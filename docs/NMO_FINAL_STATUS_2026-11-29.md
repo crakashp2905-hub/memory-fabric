@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 119 DONE, 22 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 123 NOT_STARTED.**
+**276 checklist items. 119 DONE, 23 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 122 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -38,8 +38,11 @@ and the qualification matrix already are, just never cross-referenced back). Thi
 118 / 124, two more of the same kind (NMO-267, NMO-269: release separation and "no weighted
 score" already held by construction, now enforced by tests). Thirty-third: 119 / 123, a
 genuinely new validator rather than a stale-note closure (NMO-266: a tool that blocks a
-checklist claim if its evidence is absent, stale, dirty-tree-only or failing).) Full item-by-item detail,
-evidence paths
+checklist claim if its evidence is absent, stale, dirty-tree-only or failing). Thirty-fourth:
+119 / 122, a thirteenth stale note closed in part (NMO-188's "distinguish integrity attestation
+from scientific correctness" half, already true by construction, now enforced by a test; the
+item stays `IN_PROGRESS` since its audit-export-integration half is still genuinely missing).)
+Full item-by-item detail, evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
 This is not a shortfall to apologize for. The checklist itself describes "a multi-month research
@@ -1047,6 +1050,25 @@ that is already running them.
 
 **6 new tests (4437 total, up from 4431, in `tests/test_nmo_evidence.py`); 0 known failures.**
 
+### Thirty-fourth pass (2026-12-06): integrity attestation is not scientific correctness (checklist 8.3 / 12)
+
+NMO-188 ("integrate audit exports; distinguish integrity attestation from scientific
+correctness") was already split in its own note: audit-export integration is genuinely not
+built (`AccessAuditLog`, NMO-182, is in-process only, with nothing wiring it to an external
+export path), but the second half was already true by construction and simply never checked.
+`neural/src/memory_fabric_neural/provenance/receipts.py`'s `verify()` checks only that a
+receipt's signed body matches its stored HMAC tag; it has no notion of whether `claim` is
+scientifically true. A receipt signed honestly at capture time, carrying a claim that later
+turns out to be flatly wrong, was never tampered with -- so it must still verify, and it does.
+
+Added `IntegrityAttestationIsNotScientificCorrectness` to `tests/test_neural_receipts.py`:
+proves a correctly-signed but scientifically false claim ("neuron 42 causes the model to
+always answer 'yes'") still passes `verify()`, and that verification cannot distinguish a true
+claim from a false one signed the same way. The item moves `NOT_STARTED` → `IN_PROGRESS`, not
+`DONE` -- audit-export integration is still open.
+
+**2 new tests (22 total in `tests/test_neural_receipts.py`, up from 20); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1101,7 +1123,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-three passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-four passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1111,18 +1133,19 @@ Per-phase status after thirty-three passes (`research/checklist/nmo-ledger.json`
 | 5 Mechanistic provenance | 20 | 2 | 0 | The mechanistic graph and neural fingerprints (5.2-5.3) are generic structures and built (ninth pass); matched substitution added (twenty-first pass); remaining items (5.1's real claim/output scorers and real memory-to-token linkage) are `IN_PROGRESS`, bounded by the same real-model blocker as Phase I-II |
 | 6 Integration (replay/CDM/retraction) | 7 | 1 | 21 (5 `BLOCKED_RESOURCE`) | Retraction's attribution-reuse items (D_j, multi-condition comparison, residual influence, the weight-unlearning guard) are built (sixth pass); replay, CDM scheduling and the governance/session-state half of retraction need a real model plus deep integration with the existing causal-replay viewer and evaluator-executor CDM architecture — substantial, separately-scoped engineering the checklist itself places after Phase I-III |
 | 7 Advanced intelligence | 7 | 1 | 12 (1 `BLOCKED_RESOURCE`) | 7.2-7.4's generic infrastructure (multi-agent tracing, drift calibration, scheduling) is built (eighth pass); 7.1 cross-model alignment is P2 and genuinely needs multiple real models to compare |
-| 8 Security/evidence/quality | 19 | 1 | 10 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); API inventory cross-referenced (twenty-fifth pass); audit-log content guard added (twenty-seventh pass); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
+| 8 Security/evidence/quality | 19 | 2 | 9 (2 `BLOCKED_RESOURCE`/`EXTERNAL`) | Complexity/limitations documentation added (seventh pass); structured logs/metrics added (thirteenth pass); adversarial fuzzing against checkpoint_security added (eighteenth pass); API inventory cross-referenced (twenty-fifth pass); audit-log content guard added (twenty-seventh pass); integrity-attestation-is-not-correctness enforced as a test (thirty-fourth pass, NMO-188 -- its audit-export half stays open); the rest need persistent storage (to encrypt or delete from) or a real worker process (to sandbox) that don't exist yet, or independent review that cannot come from this session |
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
 | 12 Release gates | 5 | 0 | 7 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-three passes found and built everything across every phase that was tractable without a
+Thirty-four passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
-or already-true constraint never cross-referenced or enforced (fourteen such stale notes were
+or already-true constraint never cross-referenced or enforced (fifteen such stale notes were
 found and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
-genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, and 269), plus one item (NMO-040)
+genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, 269, and 188
+(partially)), plus one item (NMO-040)
 whose own note claimed component/intervention/analysis schemas were "not yet built" when the
 underlying data already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
