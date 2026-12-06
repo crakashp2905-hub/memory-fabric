@@ -25,11 +25,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# NMO-266's own ledger entry names this file's test class as its evidence (the same
+# pattern ReleaseSeparation uses for itself in tests/test_release_guards.py). That class
+# includes a test that calls validate(), which would otherwise spawn a pytest subprocess
+# that re-collects that same class -- re-running that test, which calls validate() again,
+# spawning another subprocess, without end. This guard breaks the cycle: a nested
+# invocation (recognized by the env var it sets on its own subprocess) skips the
+# test-execution step entirely, since the outer invocation already covers it.
+_NESTED_GUARD_ENV = "MEMORY_FABRIC_NMO_EVIDENCE_VALIDATOR_NESTED"
 
 
 def _tracked_files() -> set[str]:
@@ -71,11 +81,12 @@ def validate(ledger_path: Path) -> list[str]:
                 # is checked for existence/tracking above but not pytest-collected here.
                 test_node_ids.append((item_id, entry))
 
-    if test_node_ids:
+    if test_node_ids and not os.environ.get(_NESTED_GUARD_ENV):
         node_ids = sorted({node for _, node in test_node_ids})
+        env = dict(os.environ, **{_NESTED_GUARD_ENV: "1"})
         run = subprocess.run(
             [sys.executable, "-m", "pytest", "-q", *node_ids],
-            cwd=ROOT, capture_output=True, text=True,
+            cwd=ROOT, capture_output=True, text=True, env=env,
         )
         if run.returncode != 0:
             tail = "\n".join(run.stdout.splitlines()[-40:])

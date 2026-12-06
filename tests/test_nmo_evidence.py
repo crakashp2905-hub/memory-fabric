@@ -6,10 +6,13 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+import subprocess
 import unittest
+import unittest.mock as mock
 from pathlib import Path
 
-from tools.validate_nmo_evidence import validate
+from tools.validate_nmo_evidence import _NESTED_GUARD_ENV, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = json.loads((ROOT / "research/checklist/nmo-ledger.json").read_text(encoding="utf-8"))
@@ -63,6 +66,24 @@ class EvidenceValidation(unittest.TestCase):
         ledger = copy.deepcopy(LEDGER)
         ledger["items"][0]["tests"] = ["tools/mutation_check.py"]
         self.assertEqual(validate(_write(self.tmp_path, ledger)), [])
+
+    def test_a_nested_invocation_does_not_spawn_a_pytest_subprocess(self) -> None:
+        """NMO-266's own evidence names this file's EvidenceValidation class, so running
+        this class via pytest -- exactly what validate() does for any ``tests/`` entry --
+        would otherwise re-run this very test, which calls validate() again, spawning
+        another pytest subprocess collecting this same class, without end. The
+        nested-invocation guard (an env var validate() sets on its own subprocess) must
+        stop that before it starts: confirmed here by spying on subprocess.run and
+        asserting no pytest subprocess is spawned when the guard env var is already set,
+        even though a real ``tests/`` entry is present."""
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["tests"] = ["tests/test_release_guards.py::ReleaseSeparation"]
+        path = _write(self.tmp_path, ledger)
+        with mock.patch.dict(os.environ, {_NESTED_GUARD_ENV: "1"}):
+            with mock.patch("subprocess.run", wraps=subprocess.run) as spy:
+                self.assertEqual(validate(path), [])
+                pytest_calls = [c for c in spy.call_args_list if "pytest" in c.args[0]]
+                self.assertEqual(pytest_calls, [])
 
 
 if __name__ == "__main__":

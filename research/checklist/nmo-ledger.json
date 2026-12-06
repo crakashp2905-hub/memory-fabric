@@ -3498,10 +3498,10 @@
     "tests/test_nmo_evidence.py"
    ],
    "tests": [
-    "tests/test_nmo_evidence.py::EvidenceValidation"
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations"
    ],
    "verified_sha": null,
-   "notes": "Closed: built tools/validate_nmo_evidence.py, which checks every path-shaped evidence/tests entry in this ledger for existence, git-tracking (not dirty-tree-only) and, for tests/ entries, actually passing under pytest -- not just collected. tests/test_nmo_evidence.py proves it catches each of the three failure modes (missing path, uncommitted path, stale/failing test id) against deliberately-mutated copies of the real ledger, plus that a non-pytest tool script reference is checked for existence/tracking only, not mis-collected as a test."
+   "notes": "Closed: built tools/validate_nmo_evidence.py, which checks every path-shaped evidence/tests entry in this ledger for existence, git-tracking (not dirty-tree-only) and, for tests/ entries, actually passing under pytest -- not just collected. tests/test_nmo_evidence.py proves it catches each of the three failure modes (missing path, uncommitted path, stale/failing test id) against deliberately-mutated copies of the real ledger, plus that a non-pytest tool script reference is checked for existence/tracking only, not mis-collected as a test. This entry's own `tests` field names one specific method, not the whole class: naming the class would make validate()'s own subprocess re-run every method in it (including ones with real side effects, like the dirty-tree-only test's scratch file), racing against the outer pytest run that is already executing them. A second real bug this pass found and fixed: referencing this file's own test class as evidence creates exactly the self-reference loop that scenario describes -- validate() spawning a subprocess that re-collects the test calling validate(), without end -- fixed with an environment-variable nested-invocation guard (tools/validate_nmo_evidence.py's MEMORY_FABRIC_NMO_EVIDENCE_VALIDATOR_NESTED), proven by test_a_nested_invocation_does_not_spawn_a_pytest_subprocess."
   },
   {
    "id": "NMO-267",
