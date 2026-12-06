@@ -1023,7 +1023,29 @@ path that exists on disk but was never committed, and a stale test node id that 
 exists — plus that the real ledger currently has zero violations, and that a tool-script
 `tests` entry is checked for existence/tracking only, not mis-collected as a test.
 
-**5 new tests (4436 total, up from 4431, in `tests/test_nmo_evidence.py`); 0 known failures.**
+This pass also found and fixed a second real bug of its own making, more serious than the
+first: NMO-266's own ledger entry names `tests/test_nmo_evidence.py::EvidenceValidation` (the
+whole test class, following the same self-reference pattern `ReleaseSeparation` uses for
+itself in `tests/test_release_guards.py`) as its `tests` evidence. But this class is not inert
+like that one — one of its own methods *calls* `validate()`. Referencing the whole class meant
+`validate()`'s own subprocess step would spawn a `pytest` run that re-collects that same class,
+re-running the very test that calls `validate()`, which spawns another subprocess collecting
+the same class again — an unbounded recursive process chain, confirmed directly (via `ps`
+parent/child inspection showing one pytest process's child was another identical pytest
+invocation, several levels deep, still spawning more). Caught before it could damage CI: the
+first push of this pass was cancelled mid-run (GitHub Actions run `47696689802`) once the
+pattern was recognized, rather than let the matrix jobs run until a runner-level resource limit
+or job timeout killed them. Fixed two ways: `tools/validate_nmo_evidence.py` now sets an
+environment-variable guard (`MEMORY_FABRIC_NMO_EVIDENCE_VALIDATOR_NESTED`) on its own
+subprocess, so a nested invocation skips the test-execution step entirely rather than spawning
+another one (`test_a_nested_invocation_does_not_spawn_a_pytest_subprocess` proves this by
+spying on `subprocess.run`); and NMO-266's `tests` field now names one specific method
+(`test_the_real_ledger_currently_has_no_violations`) rather than the whole class, so the one
+level of nesting the guard still allows does not also re-run sibling tests with real side
+effects (the dirty-tree-only test's scratch file) concurrently with the outer pytest process
+that is already running them.
+
+**6 new tests (4437 total, up from 4431, in `tests/test_nmo_evidence.py`); 0 known failures.**
 
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
@@ -1111,12 +1133,15 @@ deployment or service, needs real multi-agent sessions actually erring in correl
 the genuine multi-month research program itself, which building a thin version of would violate
 this repository's own evidentiary standard rather than satisfy it.
 
-**This is the honest stopping point for this environment.** Four real CI bugs were also found
-and fixed along the way (cross-machine module-order nondeterminism, Python-version-dependent
-Enum signature rendering, a CI job silently missing a package install, and a thirty-second-pass
-test that read source files with Python's platform-default encoding and crashed on Windows'
-cp1252 instead of UTF-8) — none of them checklist items, all of them real defects this session
-introduced and then caught and corrected itself.
+**This is the honest stopping point for this environment.** Five real CI/correctness bugs were
+also found and fixed along the way (cross-machine module-order nondeterminism,
+Python-version-dependent Enum signature rendering, a CI job silently missing a package install,
+a thirty-second-pass test that read source files with Python's platform-default encoding and
+crashed on Windows' cp1252 instead of UTF-8, and a thirty-third-pass self-referential evidence
+entry that made the new evidence validator spawn an unbounded recursive chain of pytest
+subprocesses, caught by direct process-tree inspection and by cancelling the affected CI run
+before it could exhaust a runner) — none of them checklist items, all of them real defects this
+session introduced and then caught and corrected itself.
 Further passes over the same ledger without a change to what this environment can run would not
 find more genuine work; they would either repeat this sweep with no new result, or manufacture
 placeholder work AGENTS.md explicitly forbids ("do not create placeholders and mark them
