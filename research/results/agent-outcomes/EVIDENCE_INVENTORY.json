@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 184,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 135
+  "RECORDED_WITH_COMMIT": 137
  },
  "results": [
   {
@@ -3740,6 +3740,32 @@
     "dataset_digest",
     "model_id",
     "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/soak-api-read-only.json",
+   "git_sha": "808f5d96",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/soak-api.json",
+   "git_sha": "808f5d96",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"
