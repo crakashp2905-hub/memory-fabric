@@ -190,6 +190,10 @@ def consolidate(arm: str, fault: str, truth: str, memories: Sequence[tuple[str, 
             store.forget(mid, reason="minority view discarded", actor="consolidator")
         else:
             store.validate(mid, actor="consolidator")
+            # An import is private to the importing agent; publishing it to the
+            # team is the consolidator's job, and without it the reader sees
+            # nothing in any arm (found by the pilot).
+            store.share(mid, "team", actor="consolidator")
     if arm == "preserve" and len({lead for lead, _ in imported}) > 1:
         store.challenge([mid for _, mid in imported],
                         evidence="observers disagree about this fault code",

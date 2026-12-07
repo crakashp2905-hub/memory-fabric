@@ -83,6 +83,13 @@ def test_plain_text_unknown_tools_and_broken_json_are_not_calls(text):
     assert srv.parse_tool_calls(text, [TOOL]) == []
 
 
+def test_several_calls_in_one_reply_are_all_found():
+    text = ('{"tool": "recall", "arguments": {"query": "a"}} '
+            '{"tool": "recall", "arguments": {"query": "b"}} ANSWER: x')
+    assert [c["function"]["arguments"]["query"] for c in srv.parse_tool_calls(text, [TOOL])] \
+        == ["a", "b"]
+
+
 def test_no_tools_offered_means_no_calls_even_if_the_text_looks_like_one():
     assert srv.parse_tool_calls('{"tool": "recall", "arguments": {}}', None) == []
 

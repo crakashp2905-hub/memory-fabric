@@ -115,3 +115,15 @@ observer's own lead, and naming two or more actions still makes it unusable.
 The reader's answer parsing is **unchanged**. The reader is given the option
 list and asked for an `ANSWER:` line, so naming an option is part of the task
 being scored. Thresholds, arms and sizes are unchanged.
+
+**Two harness defects found by the same pilot, fixed before the registered run.**
+Neither changes the design.
+
+1. The reader recalled **nothing in any arm**. An import arrives private to
+   the importing agent, and reads enforce scope, so the reader could not see
+   the consolidator's memories. The consolidator now shares each validated
+   import to `team`. That is publishing, which is its role.
+2. The model server lost tool calls when a model emitted **several** in one
+   reply, because one pattern spanned all of them. It now decodes them one at
+   a time. The harness still honours only the first call, under the
+   one-test budget.
