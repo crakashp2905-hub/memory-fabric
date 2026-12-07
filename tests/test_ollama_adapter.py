@@ -221,3 +221,16 @@ class TestAgent(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_ollama_host_follows_ollamas_own_variable(monkeypatch):
+    from memory_fabric.adapters.ollama import DEFAULT_HOST, OllamaClient
+
+    monkeypatch.delenv("OLLAMA_HOST", raising=False)
+    assert OllamaClient().host == DEFAULT_HOST
+    monkeypatch.setenv("OLLAMA_HOST", "gpu-box.internal:11434")
+    assert OllamaClient().host == "http://gpu-box.internal:11434"
+    monkeypatch.setenv("OLLAMA_HOST", "https://models.example/")
+    assert OllamaClient().host == "https://models.example"
+    # An explicit argument still wins.
+    assert OllamaClient("http://127.0.0.1:9").host == "http://127.0.0.1:9"

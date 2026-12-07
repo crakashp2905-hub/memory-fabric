@@ -1,0 +1,64 @@
+{
+  "commit": "808f5d96",
+  "machine": "Linux x86_64, 4 CPUs, Python 3.13.18",
+  "minutes": 5.0,
+  "agents": 10,
+  "window_s": 60.0,
+  "read_only": true,
+  "ok": 11213,
+  "errors": 0,
+  "p50_ms": 241.4,
+  "p99_ms": 547.4,
+  "windows": [
+    {
+      "window": 1,
+      "ok": 2287,
+      "errors": 0,
+      "ops_per_s": 38.1,
+      "p50_ms": 239.6,
+      "p99_ms": 539.3,
+      "rss_mib": 58.0,
+      "db_mib": 21.31
+    },
+    {
+      "window": 2,
+      "ok": 2234,
+      "errors": 0,
+      "ops_per_s": 37.2,
+      "p50_ms": 249.4,
+      "p99_ms": 558.8,
+      "rss_mib": 59.3,
+      "db_mib": 38.57
+    },
+    {
+      "window": 3,
+      "ok": 2253,
+      "errors": 0,
+      "ops_per_s": 37.5,
+      "p50_ms": 242.3,
+      "p99_ms": 538.4,
+      "rss_mib": 84.9,
+      "db_mib": 55.27
+    },
+    {
+      "window": 4,
+      "ok": 2258,
+      "errors": 0,
+      "ops_per_s": 37.6,
+      "p50_ms": 235.5,
+      "p99_ms": 525.8,
+      "rss_mib": 106.2,
+      "db_mib": 72.55
+    },
+    {
+      "window": 5,
+      "ok": 2171,
+      "errors": 0,
+      "ops_per_s": 36.2,
+      "p50_ms": 241.0,
+      "p99_ms": 546.0,
+      "rss_mib": 123.8,
+      "db_mib": 89.3
+    }
+  ]
+}

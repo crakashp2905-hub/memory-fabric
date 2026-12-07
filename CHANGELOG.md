@@ -28,6 +28,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   reported in windows so drift in latency or memory shows.
 - `docs/REVIEW_PACKET.md` (brief for an independent reviewer) and
   `docs/PILOT_ACCEPTANCE.md` (the pilot release gate, fixed in advance).
+- CI `coverage` job: branch coverage over `src/memory_fabric`, failing under 80%
+  (83% when added).
+- `experiments/soak_api.py --read-only`: the no-growth control for the soak.
+  `DEPLOYMENT.md` gains "Growth under sustained load", with sizing figures.
+- `OllamaClient` reads `OLLAMA_HOST` (Ollama's own variable) when no host is
+  passed, so agents can use a model server on another machine.
+- `tools/ollama_compat_server.py`: serves GGUF models through llama.cpp behind
+  the Ollama API (`/api/chat` with tools and JSON schemas, `/api/embed`,
+  `/api/tags`), for hosts where Ollama cannot be installed.
+- `experiments/live_validation.py` and `docs/LIVE_AGENTS.md`: running real
+  open-weight model agents on a store for days. HTTP agents and gated SDK
+  agents, a world whose answers change on a schedule, an operator loop, and
+  the pilot acceptance criteria checked at the end.
 
 ## [0.19.0] - 2026-12-07
 

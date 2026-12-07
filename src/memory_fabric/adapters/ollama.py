@@ -23,6 +23,7 @@ __stability__ = "beta"
 
 import hashlib
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -34,6 +35,18 @@ from ..urls import require_http_url
 from .context import build_context
 
 DEFAULT_HOST = "http://127.0.0.1:11434"
+
+
+def default_host() -> str:
+    """`OLLAMA_HOST` if set, else the local default.
+
+    Ollama's own variable, so an agent pointed at a model server on another
+    machine is configured the way Ollama users already configure it. Ollama
+    accepts a bare `host:port` there; a scheme is added when it is missing."""
+    value = os.environ.get("OLLAMA_HOST", "").strip()
+    if not value:
+        return DEFAULT_HOST
+    return value if "://" in value else f"http://{value}"
 DEFAULT_MODEL = "qwen2.5:3b"
 DEFAULT_EMBED_MODEL = "nomic-embed-text"
 KEEP_ALIVE = "10m"
@@ -96,12 +109,12 @@ class OllamaClient:
 
     def __init__(
         self,
-        host: str = DEFAULT_HOST,
+        host: str | None = None,
         timeout: float = 600.0,
         keep_alive: str = KEEP_ALIVE,
         retries: int = 2,
     ) -> None:
-        self.host = require_http_url(host, "Ollama host").rstrip("/")
+        self.host = require_http_url(host or default_host(), "Ollama host").rstrip("/")
         # Generous by default: a cold load of a 7B model on a busy machine can
         # take minutes, and the first call to each model pays it. A timeout here
         # loses the whole run, which is a much worse failure than waiting.

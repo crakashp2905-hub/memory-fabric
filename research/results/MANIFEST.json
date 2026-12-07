@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 324,
+ "results": 326,
  "missing_field_counts": {
   "git_sha": 184,
-  "prereg": 114,
-  "dataset_digest": 319,
-  "model_id": 285,
-  "prompt_hash": 324,
-  "seed": 232,
-  "cost": 298,
-  "verdict": 239
+  "prereg": 116,
+  "dataset_digest": 321,
+  "model_id": 287,
+  "prompt_hash": 326,
+  "seed": 234,
+  "cost": 300,
+  "verdict": 241
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 309
+  "unclassified": 311
  },
  "rows": [
   {
@@ -647047,6 +647047,42 @@
    "population": "unclassified",
    "prompt_hash": null,
    "seed": 5,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "soak-api-read-only",
+   "file": "research/results/soak-api-read-only.json",
+   "file_sha256": "1e2a82647e1ef179a24d641dbe203393d3a632603f13b4fba850d727f919e0d6",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "808f5d96",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "soak-api",
+   "file": "research/results/soak-api.json",
+   "file_sha256": "27cf160e53c5374fc40b51919ab6676c3bb064a54a0ae47b8d567a677c36106d",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "808f5d96",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
    "config": null,
    "cost": null,
    "verdict": null,
