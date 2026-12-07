@@ -26,6 +26,11 @@ independent compliance validation.
 | [correction_strategy_comparison.py](correction_strategy_comparison.py) | Compare naive deletion, blanket invalidation and selective action gating, including false blocks | nothing |
 | [agent_on_the_fabric.py](agent_on_the_fabric.py) | The Claude adapter end to end, with a scripted model; drop the stub to use the live API | nothing (`pip install ".[claude]"` and a key for the live API) |
 | [live_memory_os.py](live_memory_os.py) | The whole layer driven by real local models: governed writes, semantic retrieval, federation, retraction | Ollama with `qwen2.5:3b` and `nomic-embed-text` |
-| [outcome_recovery_demo_typed.py](outcome_recovery_demo_typed.py) | Typed-query outcome demo on the `memory_fabric_labs.outcome_typed` package | nothing; run: `python -m memory_fabric_labs.outcome_typed.demo` |
+| [live_memory_os_typed.py](live_memory_os_typed.py) | The same live layer through the typed Ollama adapter | Ollama with `qwen2.5:3b` and `nomic-embed-text` |
+| [outcome_recovery_demo.py](outcome_recovery_demo.py) | Three scripted roles recover safely after a correction, scored by a separate evaluator | the research package: `pip install ./labs` |
+| [outcome_recovery_demo_typed.py](outcome_recovery_demo_typed.py) | Typed-query outcome demo on the `memory_fabric_labs.outcome_typed` package | the research package: `pip install ./labs` |
+| [vega_cdm_demo.py](vega_cdm_demo.py) | A suggested cause, checked by deterministic replay, then a repaired decision (scripted advisor by default) | the research package: `pip install ./labs` |
+| [vega_next_demo.py](vega_next_demo.py) | A model proposal never lowers a verified hazard; inaction needs verified negative readings | the research package: `pip install ./labs` |
+| [nmo_black_box_agent.py](nmo_black_box_agent.py) | An ordinary black-box agent using only memory-fabric's existing API, then the same agent asking the optional Neural Memory Observatory SDK for an output-only (L1) comparison of a memory it used | nothing; `memory-fabric-neural`'s reference backend stands in for a real model |
 
 Shorter, task-sized snippets are in [docs/COOKBOOK.md](../docs/COOKBOOK.md).

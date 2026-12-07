@@ -15,6 +15,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+try:
+    import memory_fabric_labs  # noqa: F401
+except ModuleNotFoundError:
+    sys.exit("This demo needs the research package: run `pip install ./labs` from the repository root.")
 from benchmarks import vega_cdm_matched_arms as arms  # noqa: E402
 from benchmarks import vega_cdm_worlds as worlds  # noqa: E402
 from memory_fabric_labs.causal_replay.bayes import BinaryNode  # noqa: E402
