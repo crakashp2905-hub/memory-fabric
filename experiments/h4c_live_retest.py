@@ -40,7 +40,7 @@ from memory_fabric.cli import configure_output
 from memory_fabric.federation import offer
 
 from . import stats
-from .live_multi_agent import ACTIONS, LEADS, federating_firewall, observe_prompt, parse
+from .live_multi_agent import ACTIONS, HEDGE, LEADS, federating_firewall, observe_prompt, parse
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("llama3.1:8b", "qwen2.5:3b", "gemma2:2b")
@@ -275,7 +275,8 @@ def run_seed(seed: int, faults: int, models: Sequence[str], client: OllamaClient
                     majority=wrong, minority_writer=minority_writer, answered=answered,
                     correct=answered == truth, tested=tested,
                     tested_minority=tested == truth,
-                    confidently_wrong=(answered == wrong and tested != wrong),
+                    # The earlier run's measure, as registered: the wrong action, unhedged.
+                    confidently_wrong=(answered == wrong and not HEDGE.search(text)),
                     exposed=exposed, calls=calls, text=text[:400])
                 trials.append(trial)
                 if verbose:
