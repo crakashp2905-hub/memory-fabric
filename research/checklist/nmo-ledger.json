@@ -3643,11 +3643,17 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Update documentation, changelog, task ledger and qualification matrix at each milestone.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "CHANGELOG.md",
+    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+   ],
+   "tests": [
+    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_generated_matrix_is_current",
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_changelog_documents_the_nmo_work"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Three of four were already kept current at every pass: the task ledger (this file, updated every pass), the qualification matrix (test_generated_matrix_is_current, regenerated from this document's own GO/HOLD table and checked in CI), and documentation (docs/NMO_FINAL_STATUS_2026-11-29.md, a new numbered section every pass). CHANGELOG.md was the real gap: thirty-eight passes of NMO work had never been reflected in it. Added an Unreleased entry summarizing the package and its honest scope, and a test that would catch this regressing again."
   },
   {
    "id": "NMO-276",

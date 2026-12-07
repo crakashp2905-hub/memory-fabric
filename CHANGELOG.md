@@ -5,6 +5,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Added (memory-fabric-neural 0.1.0): Neural Memory Observatory (NMO), Phases 0-III and generic infrastructure
+
+- Add `memory-fabric-neural` as a new, separately versioned package: a `NeuralRuntime` and
+  capture interface, neuron profiling and causal intervention engine, and an attribution
+  engine wired into the existing governance/receipt model (ADR 0005). Receipts carry
+  `authority='none'` only -- a mechanistic finding is integrity-attested, never an action
+  authorization, and `memory_fabric_neural` imports no governance mutation path (tested).
+- Qualify the first real research case against a real model (Vega, §6.3) on the generic
+  math: binding, mediation, classification and Shapley-based attribution, validated against
+  synthetic (`RuleWorld`) ground truth, not a demo.
+- Build the generic infrastructure every phase needed regardless of a real tensor backend:
+  mutation-tested security guards, an evidence validator that blocks a checklist claim if
+  its evidence is absent, stale, dirty-tree-only or failing, a machine-readable qualification
+  matrix (G0-G8 gates) generated from this document's own GO/HOLD table, and reused pieces of
+  the core architecture (tenancy id format, receipt signing, capability separation).
+- Keep every release gate but G0 at `HOLD`: no real transformer runtime is installed in CI or
+  this environment (`BLOCKED_RESOURCE`, reversible with more disk/network headroom), so no
+  claim of real-model parity, performance envelope, or completed scientific validation is
+  made. See [docs/NMO_FINAL_STATUS_2026-11-29.md](docs/NMO_FINAL_STATUS_2026-11-29.md) for the
+  full per-item accounting (`research/checklist/nmo-ledger.json`) and
+  [research/nmo_qualification_matrix.json](research/nmo_qualification_matrix.json) for the
+  per-gate decisions.
+
 ### Added: experimental agent-outcome evaluation and recovery contracts
 - Add an immutable offline gate manifest and an install-from-scratch scripted incident demo; real-agent runs remain explicitly `NOT_RUN` until a pinned model is executed.
 - Add truth-separated operator traces and plain-language failure guidance, plus a process-scheduled latency probe that reports p50/p95/p99 without claiming production or model performance.
