@@ -153,6 +153,19 @@ class EvidenceValidation(unittest.TestCase):
         ]
         self.assertEqual(unexplained, [ledger["items"][0]["id"]])
 
+    def test_the_changelog_documents_the_nmo_work(self) -> None:
+        """checklist 12 (NMO-275): 'update documentation, changelog, task ledger and
+        qualification matrix at each milestone.' The task ledger (this file) and the
+        qualification matrix (test_generated_matrix_is_current, tests/
+        test_neural_qualification_matrix.py) were already kept current at every pass; the
+        documentation (docs/NMO_FINAL_STATUS_2026-11-29.md) was too. CHANGELOG.md was not --
+        thirty-eight passes of real NMO work across memory-fabric-neural had never been
+        reflected in it. This checks the one piece that was actually missing, not the ones
+        that were already fine."""
+        unreleased = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split(
+            "## [Unreleased]", 1)[1].split("\n## [", 1)[0]
+        self.assertIn("memory-fabric-neural", unreleased)
+
 
 if __name__ == "__main__":
     unittest.main()
