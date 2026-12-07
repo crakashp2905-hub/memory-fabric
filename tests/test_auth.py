@@ -200,6 +200,18 @@ class TestAuthenticateUnit(unittest.TestCase):
         )
         self.assertEqual(outcome.redirect_to, "/api/memories?state=active&sort=value")
 
+    def test_redirect_never_leaves_the_server(self) -> None:
+        # `//host` and `/\\host` are scheme-relative to a browser.
+        for path in ("//evil.example/x", "/\\evil.example/x", "/\\/evil.example"):
+            with self.subTest(path=path):
+                outcome = self.auth.authenticate(
+                    f"{path}?token={TOKEN}", Headers({"Host": "localhost:8765"})
+                )
+                self.assertTrue(outcome.ok)
+                target = outcome.redirect_to or ""
+                self.assertTrue(target.startswith("/"), target)
+                self.assertFalse(target.startswith(("//", "/\\")), target)
+
     def test_cookie_is_httponly_and_samesite_strict(self) -> None:
         header = self.auth.cookie_header()
         self.assertIn("HttpOnly", header)

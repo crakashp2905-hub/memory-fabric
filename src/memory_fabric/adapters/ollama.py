@@ -123,7 +123,7 @@ class OllamaClient:
                 self.host + path, data=body, headers={"Content-Type": "application/json"}
             )
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:  # scheme checked by require_http_url  # nosec B310
                     return json.load(response)
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode("utf-8", "replace")[:400]
@@ -160,7 +160,7 @@ class OllamaClient:
     def inventory(self) -> list[dict[str, Any]]:
         """Return local model names, digests, and quantization metadata."""
         try:
-            with urllib.request.urlopen(self.host + "/api/tags", timeout=10) as response:
+            with urllib.request.urlopen(self.host + "/api/tags", timeout=10) as response:  # scheme checked by require_http_url  # nosec B310
                 models = json.load(response).get("models", [])
                 if not isinstance(models, list):
                     raise ValueError("Ollama model inventory is not a list")

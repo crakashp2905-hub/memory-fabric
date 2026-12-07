@@ -419,6 +419,27 @@ jobs:
       - run: python -m ruff check
       - run: python -m mypy
 
+  security-scan:
+    # Known-vulnerability audit of the installed extras, and bandit on the
+    # package at medium severity and confidence. Every finding bandit raises
+    # at that level carries an inline `# nosec` with the reason it is safe;
+    # a new one fails this job until it is fixed or reasoned the same way.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Audit the resolved extras for known vulnerabilities
+        run: |
+          python -m venv /tmp/audit
+          /tmp/audit/bin/pip install -q ".[crypto,oauth,postgres,documents,claude,langchain]" "pip-audit==2.10.1"
+          /tmp/audit/bin/pip-audit --skip-editable --progress-spinner off
+      - name: Static security scan (bandit, medium and above)
+        run: |
+          python -m pip install "bandit==1.9.4"
+          python -m bandit -q -r src/memory_fabric -ll -ii
+
   langchain-contract:
     # The LangChain retriever against the real library; the main jobs install
     # nothing, so there it is skipped.
