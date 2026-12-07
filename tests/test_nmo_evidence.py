@@ -162,9 +162,11 @@ class EvidenceValidation(unittest.TestCase):
         thirty-eight passes of real NMO work across memory-fabric-neural had never been
         reflected in it. This checks the one piece that was actually missing, not the ones
         that were already fine."""
-        unreleased = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split(
-            "## [Unreleased]", 1)[1].split("\n## [", 1)[0]
-        self.assertIn("memory-fabric-neural", unreleased)
+        # The unreleased section plus the newest release: the entry moves into the
+        # release section when one is cut, and must not disappear on the way.
+        unreleased, latest = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split(
+            "## [Unreleased]", 1)[1].split("\n## [", 2)[:2]
+        self.assertIn("memory-fabric-neural", unreleased + latest)
 
 
 if __name__ == "__main__":
