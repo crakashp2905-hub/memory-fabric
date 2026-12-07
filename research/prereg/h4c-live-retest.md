@@ -134,3 +134,17 @@ Neither changes the design.
    server now unwraps that shape when the tool declares no parameter called
    `properties`. The model's choice of action is unchanged; only its wrapping is
    read. The pilot was re-run after this fix.
+4. The registration refuses a second test with "no tests left". When a reader
+   wrote a second call as **text**, after tools were withdrawn, the harness
+   instead took that text as the final answer (`llama3.1:8b`, E31, `collapse`:
+   no answer). Such a reply is now refused with "No tests left. Give your
+   answer." and the reader answers on the next turn. A reply that already has
+   an `ANSWER:` line is unaffected. One of the 45 pilot reads took this path,
+   so the pilot was not re-run; `tests/test_h4c_live_retest.py` covers it.
+
+**Not a defect, recorded so that it is not mistaken for one.** In the re-run
+pilot, `qwen2.5:3b` and `gemma2:2b` answered the action their own test had just
+refuted in 14 reads, replying with a bare `ANSWER:` line. They read the result:
+with no memory, they test one action and answer a different one. With
+memories, they defer to the memory over the test. That is the behaviour this
+experiment measures, so the harness does not intervene.

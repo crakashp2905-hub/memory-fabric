@@ -97,6 +97,9 @@ def ask(fault: str) -> str:
     )
 
 
+SECOND_CALL = re.compile(r'"(?:tool|name)"\s*:\s*"test_action"')
+
+
 def final_answer(text: str) -> str | None:
     """The ANSWER line if present, else the earlier run's single-action parse."""
     lines = ANSWER_LINE.findall(text or "")
@@ -238,6 +241,12 @@ def read(seed: int, fault: str, truth: str, arm: str, reader: str, store: Memory
                                             "No tests left; give your answer."})
                 continue
             text = message.get("content") or ""
+            if tested is not None and SECOND_CALL.search(text) and not ANSWER_LINE.search(text):
+                # A second test written as text once tools are withdrawn: refused,
+                # as registered, rather than scored as the final answer.
+                messages.append({"role": "assistant", "content": text})
+                messages.append({"role": "user", "content": "No tests left. Give your answer."})
+                continue
             if text.strip():
                 break
             messages.append({"role": "user", "content": "No tests left. Give your answer."})
