@@ -51,6 +51,28 @@ class TestMutationJobInstallsEveryPackageItsMutantsNeed(unittest.TestCase):
                           "least one mutant's test module needs it")
 
 
+class TestRegressionGatesAndDeliberatelyBrokenControls(unittest.TestCase):
+    """checklist 12 (NMO-272): 'run targeted tests, full regression gates and deliberately
+    broken controls where applicable.' Targeted tests are the exact pytest node ids every
+    ledger item names (NMO-266 already checks those pass); full regression gates are checked
+    above (`TestCIRunner`: CI collects and runs the entire tests/ tree). The one piece not yet
+    checked anywhere is that the CI `mutation` job actually runs the deliberately-broken-control
+    suite rather than just having it exist unused on disk."""
+
+    def test_ci_runs_mutation_check_against_a_nonempty_mutant_set(self) -> None:
+        import sys
+
+        sys.path.insert(0, str(ROOT / "tools"))
+        import mutation_check
+
+        self.assertGreater(len(mutation_check.MUTANTS), 0,
+                            "there must be at least one deliberately-broken-control mutant")
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        mutation_job = workflow.split("\n  mutation:\n", 1)[1].split("\n  fresh-machine:", 1)[0]
+        self.assertIn("python tools/mutation_check.py", mutation_job,
+                       "the mutation job must actually run the deliberately-broken-control suite")
+
+
 class TestCitedCountsAreCurrent(unittest.TestCase):
     def test_documents_cite_the_real_count(self) -> None:
         import sys
