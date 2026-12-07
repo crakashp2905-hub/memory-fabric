@@ -3583,11 +3583,16 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "For every task, provide implementation paths, test names, exact commands, results and artifact references.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "tools/validate_nmo_evidence.py"
+   ],
+   "tests": [
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations",
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Stale note, closed by cross-referencing two pieces already built for NMO-266 and NMO-270 rather than a new mechanism: 'implementation paths' and 'artifact references' are the evidence field (every entry checked to exist and be committed); 'test names' and 'exact commands' are the tests field (exact pytest node ids, each one an exact command); 'results' are checked passing by the same validator. For the handful of items with no structured evidence/tests (NMO-013, 131, 158, 193, 255), the substantive note itself names the commands run and their results in prose -- the same floor NMO-270's no-placeholder test already enforces. Nothing here needed a new check: the three pieces already jointly guarantee every DONE/IN_PROGRESS item carries what this rule asks for, in one form or the other."
   },
   {
    "id": "NMO-272",
