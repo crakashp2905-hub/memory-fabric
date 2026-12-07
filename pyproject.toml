@@ -36,7 +36,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest==9.0.3", "psutil>=5.9", "setuptools>=77"]
-documents = ["pypdf>=6.21.4,<7"]
+documents = ["pypdf>=7.2.0,<8"]
 # Adapters only. `ollama` needs nothing — it speaks HTTP over urllib.
 claude = ["anthropic>=0.40"]
 # Optional storage backend for writers on more than one machine. The core and
@@ -50,7 +50,7 @@ crypto = ["cryptography>=42"]
 # Standards-based OAuth 2.0 JWT access-token validation for agent-api.
 oauth = ["PyJWT[crypto]>=2.10,<3"]
 # PDF import (knowledge_compiler.compile_pdf): the text layer, no OCR.
-pdf = ["pypdf>=4"]
+pdf = ["pypdf>=7.2.0"]
 # Trained retrieval (memory_fabric.retrievers): ONNX models on CPU, no PyTorch.
 retrieval = ["fastembed>=0.5"]
 # The same with sentence-transformers, for teams already on PyTorch or a GPU.
