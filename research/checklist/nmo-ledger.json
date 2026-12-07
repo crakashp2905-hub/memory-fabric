@@ -3611,22 +3611,32 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Preserve failed experiments; report blockers instead of manufacturing passing evidence.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    "research/checklist/nmo-ledger.json"
+   ],
+   "tests": [
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_every_blocked_or_not_applicable_item_reports_why",
+    "tests/test_nmo_evidence.py::EvidenceValidation::test_a_blank_blocker_note_is_caught"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "The half this environment can check: every BLOCKED_RESOURCE/BLOCKED_EXTERNAL/BLOCKED_HARDWARE/NOT_APPLICABLE item in the real ledger already has a substantive (>=20 char) note explaining the blocker, never a bare status with nothing behind it -- now enforced by a test, with a negative test proving it actually catches a blank one. 'Preserve failed experiments' has no NMO-specific instance yet to point at: no NMO experiment has run (Phase 10 is entirely NOT_STARTED, blocked on a real tensor runtime), so there is nothing failed to preserve or hide. Closed on the checkable half; nothing here to manufacture for the other half."
   },
   {
    "id": "NMO-274",
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Do not change safety boundaries or relax registered research thresholds to obtain a pass.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "IN_PROGRESS",
+   "evidence": [
+    "benchmarks/freeze_ladder.py"
+   ],
+   "tests": [
+    "tests/test_freeze_release.py::Ladder::test_editing_a_threshold_after_sealing_is_detected",
+    "tests/test_freeze_release.py::Ladder::test_safety_bounds_never_relax_and_efficacy_margins_never_tighten"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Partial, by reuse rather than a new NMO-specific mechanism: this repository already has generic infrastructure for exactly this rule -- benchmarks/freeze_ladder.py seals a threshold ladder by content digest, detects any post-seal edit, and separately asserts safety bounds only ever tighten and efficacy margins never loosen (tests/test_freeze_release.py, built for the VEGA/freeze-plan work, not NMO). It is ready to reuse the moment NMO registers its own preregistered thresholds, but Phase 10 (scientific validation) is entirely NOT_STARTED today -- no NMO threshold has ever been registered, so there is nothing NMO-specific yet for this mechanism to have protected. Stays IN_PROGRESS, not DONE, same reasoning as NMO-017's reuse items."
   },
   {
    "id": "NMO-275",
