@@ -54,7 +54,7 @@ pdf = ["pypdf>=4"]
 # Trained retrieval (memory_fabric.retrievers): ONNX models on CPU, no PyTorch.
 retrieval = ["fastembed>=0.5"]
 # The same with sentence-transformers, for teams already on PyTorch or a GPU.
-retrieval-torch = ["sentence-transformers>=3"]
+retrieval-torch = ["sentence-transformers>=6.3.0"]
 
 [project.scripts]
 memory-fabric = "memory_fabric.cli:main"
