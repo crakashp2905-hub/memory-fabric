@@ -125,7 +125,7 @@ jobs:
 
       - name: SBOM attestation for every distribution file
         if: github.event.repository.visibility == 'public' || vars.ATTEST == 'true'
-        uses: actions/attest-sbom@v2
+        uses: actions/attest-sbom@v4
         with:
           subject-path: "dist/*"
           sbom-path: sbom.spdx.json
@@ -192,7 +192,7 @@ jobs:
 
       - name: SBOM attestation for the image
         if: github.event.repository.visibility == 'public' || vars.ATTEST == 'true'
-        uses: actions/attest-sbom@v2
+        uses: actions/attest-sbom@v4
         with:
           subject-name: ${{ steps.meta.outputs.image }}
           subject-digest: ${{ steps.push.outputs.digest }}
