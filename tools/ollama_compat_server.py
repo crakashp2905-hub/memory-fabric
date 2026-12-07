@@ -141,7 +141,10 @@ def parse_tool_calls(text: str, tools: Sequence[Mapping[str, Any]] | None
     """
     if not tools:
         return []
-    names = {t.get("function", t).get("name") for t in tools}
+    declared = {t.get("function", t).get("name"):
+                set(((t.get("function", t).get("parameters") or {}).get("properties") or {}))
+                for t in tools}
+    names = set(declared)
     stripped = re.sub(r"</?tool_call>|```(?:json)?", "", text).strip()
     # Decode objects one at a time: a model may emit several calls in one reply,
     # and one regex from the first "{" to the last "}" spans them all, which is
@@ -168,6 +171,13 @@ def parse_tool_calls(text: str, tools: Sequence[Mapping[str, Any]] | None
                 args = json.loads(args)
             except json.JSONDecodeError:
                 args = {}
+        # Small models sometimes echo the schema's shape around their values:
+        # {"properties": {"action": "x"}, "required": [...]}. Unwrap it when the
+        # tool declares no parameter called "properties".
+        if (isinstance(args, dict) and isinstance(args.get("properties"), dict)
+                and "properties" not in declared.get(name, set())
+                and set(args) <= {"properties", "required", "type"}):
+            args = args["properties"]
         if name in names and isinstance(args, dict):
             calls.append({"function": {"name": name, "arguments": args}})
     return calls

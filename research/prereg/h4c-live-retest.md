@@ -127,3 +127,10 @@ Neither changes the design.
    reply, because one pattern spanned all of them. It now decodes them one at
    a time. The harness still honours only the first call, under the
    one-test budget.
+3. `gemma2:2b`, given memories that disagree, wrapped its test call in the
+   tool schema's shape (`{"properties": {"action": "swap_pilot_cable"},
+   "required": [...]}`). The server rejected the call as invalid, so the reader
+   spent its one test on nothing in 3 of its 5 arms on the first fault. The
+   server now unwraps that shape when the tool declares no parameter called
+   `properties`. The model's choice of action is unchanged; only its wrapping is
+   read. The pilot was re-run after this fix.
