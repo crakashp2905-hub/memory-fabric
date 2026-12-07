@@ -58,7 +58,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -e .
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: results
       - run: find results | head -50 && python -m benchmarks.tau2_knowledge --summarise results
