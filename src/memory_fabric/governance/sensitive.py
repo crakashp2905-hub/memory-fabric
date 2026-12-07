@@ -40,6 +40,9 @@ _PATTERNS: list[tuple[str, str, Pattern[str]]] = [
     ("slack_token", "high", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b")),
     ("anthropic_key", "high", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{16,}\b")),
     ("openai_key", "high", re.compile(r"\bsk-[A-Za-z0-9]{32,}\b")),
+    ("openai_project_key", "high",
+     re.compile(r"\bsk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}")),
+    ("github_fine_grained_token", "high", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{50,}")),
     ("jwt", "high", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
     # --- added 2026-10-13 -------------------------------------------------
     #
@@ -93,7 +96,9 @@ _PATTERNS: list[tuple[str, str, Pattern[str]]] = [
     # repr, and its fractional part passes the Luhn check.
     ("credit_card", "high", re.compile(r"(?<![.\d])\b(?:\d[ -]*?){13,19}\b")),
     ("ssn_us", "high", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
-    ("email", "medium", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]{2,}\b")),
+    # Bounded to the RFC 5321 lengths: unbounded, a long run with no `@` made
+    # this quadratic, and a single 256 KiB write took minutes to scan.
+    ("email", "medium", re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.-]{2,253}\b")),
     ("ipv4", "medium", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")),
     ("phone", "medium", re.compile(r"(?<!\d)\+?\d[\d ()-]{8,}\d(?!\d)")),
 ]

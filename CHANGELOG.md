@@ -5,6 +5,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Security
+- Current-format OpenAI keys (`sk-proj-`, `sk-svcacct-`, `sk-admin-`) and GitHub
+  fine-grained tokens (`github_pat_`) are high-severity patterns, so a memory
+  holding one is quarantined on write. Before, only the medium-severity entropy
+  fallback caught them and the memory was stored as a candidate.
+- The sensitive-data email pattern is bounded to RFC 5321 lengths. Unbounded, it
+  was quadratic on long text with no `@`, so one large write could take minutes
+  to screen.
+- The dashboard drains a refused write's body only up to 1 MiB, in chunks; the
+  refusal runs before authentication.
+- The dashboard's post-token redirect never leaves the server (`/\host` paths
+  go to `/`).
+- The federation server answers a non-numeric `Content-Length` or a non-object
+  JSON body with a coded 400 instead of dropping the connection.
+- Details and severities: docs/SECURITY_REVIEW.md §5.
+
+### Added
+- CI `security-scan` job (`pip-audit` over the extras, `bandit` at medium and
+  above), a CodeQL workflow, and Dependabot for pip, Docker and Actions.
+- `experiments/soak_api.py`: a timed soak of one `agent-api` process,
+  reported in windows so drift in latency or memory shows.
+- `docs/REVIEW_PACKET.md` (brief for an independent reviewer) and
+  `docs/PILOT_ACCEPTANCE.md` (the pilot release gate, fixed in advance).
+
 ## [0.19.0] - 2026-12-07
 
 Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade notes: [docs/RELEASE_NOTES_0.19.0.md](docs/RELEASE_NOTES_0.19.0.md).

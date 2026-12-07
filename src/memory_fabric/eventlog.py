@@ -209,7 +209,7 @@ class EventLog:
         type_list = list(types)
         placeholders = ",".join("?" * len(type_list))
         rows = self._conn.execute(
-            f"SELECT * FROM events WHERE type IN ({placeholders}) ORDER BY seq ASC", type_list
+            f"SELECT * FROM events WHERE type IN ({placeholders}) ORDER BY seq ASC", type_list  # identifiers are constants; values are bound parameters  # nosec B608
         )
         return [_row_to_event(r) for r in rows]
 

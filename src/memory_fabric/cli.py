@@ -343,7 +343,7 @@ def cmd_anchor(fabric: MemoryFabric, args: argparse.Namespace) -> int:
             if target.startswith(("http://", "https://")):
                 request = urllib.request.Request(target, data=line.encode(), method="POST",
                                                  headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(request, timeout=10) as response:
+                with urllib.request.urlopen(request, timeout=10) as response:  # scheme checked by require_http_url  # nosec B310
                     response.read()
             elif target.startswith(("dir:", "git:")):
                 folder = pathlib.Path(target[4:])
@@ -2886,7 +2886,7 @@ def _doctor_alert(fabric: MemoryFabric, args: argparse.Namespace,
     request = urllib.request.Request(args.webhook, data=body, method="POST",
                                      headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=10) as response:  # scheme checked by require_http_url  # nosec B310
             response.read()
     except (urllib.error.URLError, OSError, ValueError) as exc:
         print(f"doctor: alert to the webhook was not delivered: {exc}", file=sys.stderr)

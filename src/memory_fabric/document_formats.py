@@ -178,7 +178,7 @@ deletions, embedded objects and layout interpretation are outside this adapter.
             raise ValueError("DOCX document XML must be UTF-8")
         if b"<!DOCTYPE" in xml.upper() or b"<!ENTITY" in xml.upper():
             raise ValueError("DOCX entity declarations are not supported")
-        root = ET.fromstring(xml)
+        root = ET.fromstring(xml)  # DOCTYPE/ENTITY rejected above, so no entity expansion  # nosec B314
     except (zipfile.BadZipFile, KeyError, ET.ParseError) as exc:
         raise ValueError(f"invalid DOCX: {exc}") from exc
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
