@@ -15,7 +15,7 @@ does not satisfy independent review, real pilot or index/account readiness.
 | Supported Python | Exact-candidate CI on 3.11, 3.12 and 3.13 passes |
 | Federation | New-to-new passes; mixed-version support is not claimed |
 | Name/accounts | Owner resolves existing software usage and confirms both index projects/publishers |
-| External qualification | Required independent review, real pilot and remaining release gates pass |
+| External qualification | Independent review ([brief](REVIEW_PACKET.md)), a real pilot meeting [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md), and remaining release gates pass |
 | Approval | Protected environment review plus exact approved SHA, manual dispatch only |
 
 Validation commands:

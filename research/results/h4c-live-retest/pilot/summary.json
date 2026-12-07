@@ -1,0 +1,99 @@
+{
+  "seeds": [
+    100
+  ],
+  "models": [
+    "llama3.1:8b",
+    "qwen2.5:3b",
+    "gemma2:2b"
+  ],
+  "commit": "3fa981b1",
+  "skipped": 0,
+  "usage": {
+    "calls": 108.0,
+    "prompt_tokens": 47706.0,
+    "completion_tokens": 4333.0,
+    "tokens": 52039.0,
+    "seconds": 1172.189667146983
+  },
+  "seconds": 1172.596452795,
+  "outcome": "SUPPORTED",
+  "correct": {
+    "no_memory": 0.3333333333333333,
+    "collapse": 0.0,
+    "oracle": 1.0,
+    "keep_unmarked": 0.5555555555555556,
+    "preserve": 0.5555555555555556
+  },
+  "headroom": 1.0,
+  "gain": 0.5555555555555556,
+  "gain_ci": [
+    0.2222222222222222,
+    0.8888888888888888
+  ],
+  "share_of_headroom": 0.5555555555555556,
+  "per_reader_gain": {
+    "llama3.1:8b": 1.0,
+    "qwen2.5:3b": 0.3333333333333333,
+    "gemma2:2b": 0.3333333333333333
+  },
+  "readers_improved": 3,
+  "arms_above_ceiling": {},
+  "preserve_minus_keep_unmarked": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "near_ceiling_baselines": [],
+  "tested_rate": {
+    "no_memory": 1.0,
+    "collapse": 1.0,
+    "oracle": 1.0,
+    "keep_unmarked": 1.0,
+    "preserve": 1.0
+  },
+  "tested_minority_rate": {
+    "no_memory": 0.0,
+    "collapse": 0.0,
+    "oracle": 1.0,
+    "keep_unmarked": 0.0,
+    "preserve": 0.0
+  },
+  "confidently_wrong": {
+    "no_memory": 0.3333333333333333,
+    "collapse": 0.6666666666666666,
+    "oracle": 0.0,
+    "keep_unmarked": 0.4444444444444444,
+    "preserve": 0.4444444444444444
+  },
+  "per_reader_correct": {
+    "llama3.1:8b": {
+      "no_memory": 0.3333333333333333,
+      "collapse": 0.0,
+      "oracle": 1.0,
+      "keep_unmarked": 1.0,
+      "preserve": 1.0
+    },
+    "qwen2.5:3b": {
+      "no_memory": 0.3333333333333333,
+      "collapse": 0.0,
+      "oracle": 1.0,
+      "keep_unmarked": 0.3333333333333333,
+      "preserve": 0.3333333333333333
+    },
+    "gemma2:2b": {
+      "no_memory": 0.3333333333333333,
+      "collapse": 0.0,
+      "oracle": 1.0,
+      "keep_unmarked": 0.3333333333333333,
+      "preserve": 0.3333333333333333
+    }
+  },
+  "n": {
+    "no_memory": 9,
+    "collapse": 9,
+    "oracle": 9,
+    "keep_unmarked": 9,
+    "preserve": 9
+  }
+}

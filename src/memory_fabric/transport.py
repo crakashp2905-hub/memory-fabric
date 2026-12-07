@@ -266,7 +266,7 @@ class HttpTransport:
                                          data=body, headers={"Content-Type": "application/json"},
                                          method="POST")
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:  # scheme checked by require_http_url  # nosec B310
                 return dict(json.load(response))
         except urllib.error.HTTPError as exc:
             raise TransportError(f"offer refused: {exc.code}", permanent=exc.code < 500) from exc
@@ -284,7 +284,7 @@ class HttpTransport:
                                          data=body, headers={"Content-Type": "application/json"},
                                          method="POST")
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:  # scheme checked by require_http_url  # nosec B310
                 return bool(json.load(response).get("accepted"))
         except urllib.error.HTTPError as exc:
             raise TransportError(f"notice refused: {exc.code}", permanent=exc.code < 500) from exc
@@ -313,7 +313,7 @@ class HttpTransport:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:  # scheme checked by require_http_url  # nosec B310
                 return Acknowledgement.from_json(json.load(response))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:400]
@@ -393,7 +393,10 @@ def build_federation_server(
             Found by a test-ordering change making the unknown-endpoint test
             fail with `ConnectionAbortedError`.
             """
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = 0
             remaining = min(max(length, 0), MAX_BODY_BYTES)
             while remaining > 0:
                 chunk = self.rfile.read(min(remaining, 65536))
@@ -402,15 +405,21 @@ def build_federation_server(
                 remaining -= len(chunk)
 
         def _read_body(self) -> dict[str, Any]:
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                raise ProtocolError(RejectionCode.MALFORMED, "bad Content-Length") from None
             if length <= 0:
                 raise ProtocolError(RejectionCode.MALFORMED, "empty body")
             if length > MAX_BODY_BYTES:
                 raise ProtocolError(RejectionCode.MALFORMED, "body too large")
             try:
-                return json.loads(self.rfile.read(length))
-            except json.JSONDecodeError as exc:
+                body = json.loads(self.rfile.read(length))
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
                 raise ProtocolError(RejectionCode.MALFORMED, f"bad JSON: {exc}") from exc
+            if not isinstance(body, dict):
+                raise ProtocolError(RejectionCode.MALFORMED, "body must be a JSON object")
+            return body
 
         def do_POST(self) -> None:  # noqa: N802
             if self.path == "/federation/retraction":

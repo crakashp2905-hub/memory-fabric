@@ -36,7 +36,7 @@ TOKEN_PARAM = "token"
 ENV_TOKEN = "MEMORY_FABRIC_TOKEN"
 
 LOOPBACK_NAMES = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
-WILDCARD_BINDS = frozenset({"0.0.0.0", "::", ""})
+WILDCARD_BINDS = frozenset({"0.0.0.0", "::", ""})  # compared against, never bound to  # nosec B104
 
 _TOKEN_IN_QUERY = re.compile(rf"([?&]{TOKEN_PARAM}=)[^&\s]*")
 
@@ -328,7 +328,12 @@ def _strip_token(parsed) -> str:
         if key != TOKEN_PARAM
     ]
     query = "&".join(f"{k}={v}" for k, v in pairs)
-    return f"{parsed.path or '/'}{'?' + query if query else ''}"
+    path = parsed.path or "/"
+    # A path such as `//host` or `/\\host` is a scheme-relative URL to a browser,
+    # so the post-bootstrap redirect would leave this server. Send those home.
+    if not path.startswith("/") or path.startswith(("//", "/\\")):
+        path = "/"
+    return f"{path}{'?' + query if query else ''}"
 
 
 def _ordered_pairs(query: str) -> list[tuple[str, str]]:

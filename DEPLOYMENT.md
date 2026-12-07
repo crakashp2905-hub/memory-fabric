@@ -149,6 +149,35 @@ copies something already held, and on a store of 5,000 near-identical notes
 ("The purge time for P1 is 40 s.") a write takes about 0.9 ms, against
 about 0.5 ms at 500.
 
+### Growth under sustained load
+
+Every exposure decision is logged with its probability, so reads grow the
+store as well as writes. Measured with `python -m experiments.soak_api` on 4
+CPUs, 10 agents with no pause between requests, one `agent-api` process
+(`--read-only` gives the control without writes):
+
+| | per agent-API recall | 10 minutes, mixed load | 5 minutes, reads only |
+|---|---|---|---|
+| events written | 20 (19 exposure decisions + 1 retrieval) | — | — |
+| store growth | about 7 KB | 20 → 152 MB | 21 → 89 MB |
+| server memory | about 300 bytes per event | 68 → 226 MiB | 58 → 124 MiB |
+| errors | — | 0 of 29,293 | 0 of 11,213 |
+
+Latency stayed flat over the run (p99 430–630 ms per minute window), so the
+growth is not a slowdown. It is a sizing input, and it means the in-memory
+projection grows with the log while the process runs:
+
+- **Disk:** budget about 7 KB per recall and more per write. At the store's
+  ceiling of about 100 operations a second that is roughly 1–2 GB an hour; real
+  agents, which wait on a model between calls, run one to two orders of
+  magnitude below it.
+- **Memory:** restart long-running servers on a schedule, or when resident
+  memory passes a limit you set, so the projection is rebuilt from the log.
+  A restart loses nothing: the log is the source of truth.
+- **Retention:** `sweep_retention` and session compaction retire memories, not
+  exposure history; there is no built-in way to archive old exposure events,
+  because value estimation reads them. Size the disk for the history you keep.
+
 ### Many agents on one store
 
 Measured on one machine (Windows, 8 CPUs) with agents issuing operations back

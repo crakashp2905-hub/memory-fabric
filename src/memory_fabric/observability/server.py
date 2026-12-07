@@ -57,6 +57,9 @@ __all__ = [
 ]
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+# A refused write is drained so keep-alive stays in sync, but only this much:
+# the refusal runs before authentication, so the client chooses Content-Length.
+MAX_DRAIN = 1024 * 1024
 
 # The only files this server will ever serve, by exact request path.
 STATIC_ROUTES: dict[str, tuple[str, str]] = {
@@ -634,8 +637,12 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             length = 0
-        if length > 0:
-            self.rfile.read(length)
+        remaining = min(length, MAX_DRAIN)
+        while remaining > 0:
+            chunk = self.rfile.read(min(remaining, 65536))
+            if not chunk:
+                break
+            remaining -= len(chunk)
         self.close_connection = True
         self._send_json(
             {"error": f"{self.command} is not supported; this server is read-only"},
