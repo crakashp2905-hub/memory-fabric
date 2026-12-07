@@ -101,7 +101,7 @@ accountable.
 ## Quick start
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memory_fabric.git
+git clone https://github.com/crakashp2905-hub/memory-fabric.git
 cd memory-fabric
 pip install .
 memory-fabric init ./memory        # a store, keys kept outside it, one agent, MCP config, doctor

@@ -34,7 +34,7 @@ Windows with Python 3.11 to 3.13.
 ## 1. Install (1 minute)
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memory_fabric.git
+git clone https://github.com/crakashp2905-hub/memory-fabric.git
 cd memory-fabric
 pip install .
 memory-fabric init ./memory --mode personal     # or team (default), or regulated
