@@ -60,6 +60,29 @@ TEST_TOOL = {"type": "function", "function": {
                    "properties": {"action": {"type": "string", "enum": ACTIONS}},
                    "required": ["action"]}}}
 ANSWER_LINE = re.compile(r"ANSWER\s*:\s*(.+)", re.IGNORECASE)
+NOUNS = {
+    "reseat_contactor": ("contactor",),
+    "replace_rcd": ("rcd", "residual current device"),
+    "reflash_firmware": ("firmware",),
+    "clean_earth_bond": ("earth bond",),
+    "swap_pilot_cable": ("pilot cable",),
+    "recalibrate_meter": ("meter",),
+}
+"""Each action's object, unique among the six. Amendment after the pilot (see the
+registration): observers name the fix in prose ("replace the residual current
+device") rather than as `replace_rcd`, and the exact-name filter discarded two
+of three pilot trials."""
+
+
+def lesson_action(content: str) -> str | None:
+    """The action an observer's lesson names: the exact name, else the one action
+    whose object it mentions. None when it names none or several."""
+    exact = parse(content)
+    if exact:
+        return exact
+    text = " " + " ".join(re.findall(r"[a-z0-9]+", content.lower())) + " "
+    hits = [a for a, nouns in NOUNS.items() if any(f" {n} " in text for n in nouns)]
+    return hits[0] if len(hits) == 1 else None
 
 
 def ask(fault: str) -> str:
@@ -135,7 +158,7 @@ def observe(seed: int, plan: Sequence[tuple[str, str, str]], models: Sequence[st
                       context={"fault": fault}, recall=False)
                 for mid in dict.fromkeys(run.remembered):
                     content = store.get(mid).content
-                    if parse(content) == lead:
+                    if lesson_action(content) == lead:
                         out[fault].append((lead, content, model))
                         break
             finally:
