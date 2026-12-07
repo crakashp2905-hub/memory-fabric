@@ -1,9 +1,10 @@
 # Memory Fabric 0.19.0 — release notes
 
-**Released as `v0.19.0`**, a Git tag on `main`, after the full suite, CI on
-every job of the exact commit, `twine check --strict` on the wheel and sdist,
-and fresh-machine acceptance of the wheel (`tools/fresh_machine.py`) passed.
-Not on PyPI: package-index publication still waits on the gates in
+**Not yet tagged.** These notes describe source version 0.19.0 on `main`,
+where the full suite, CI on every job of the exact commit, `twine check
+--strict` on the wheel and sdist, and fresh-machine acceptance of the wheel
+(`tools/fresh_machine.py`) passed. The Git tag `v0.19.0` has not been pushed
+yet, so the latest tagged release is still `v0.11.0`. Not on PyPI: package-index publication still waits on the gates in
 [MEMORY_FABRIC_RELEASE_CHECKLIST.md](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
 (independent review, a real pilot, name and account clearance). Every change
 since v0.11.0 is listed in the [CHANGELOG](../CHANGELOG.md).

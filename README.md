@@ -13,7 +13,7 @@ claim came from, withdraw incorrect knowledge, and verify evidence before acting
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
-> **Status: alpha. Latest release: [v0.19.0](docs/RELEASE_NOTES_0.19.0.md)** (source version 0.19.0), a Git tag; not on PyPI.
+> **Status: alpha (source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md).** The latest Git tag is v0.11.0; not on PyPI.
 > Package-index publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
 > independent review, a real pilot and name clearance.
 > What is stable and what is experimental: [STABILITY.md](STABILITY.md).

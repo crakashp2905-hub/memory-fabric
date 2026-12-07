@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [0.19.0] - 2026-12-07
 
-Tagged as `v0.19.0`; not published on PyPI. Upgrade notes: [docs/RELEASE_NOTES_0.19.0.md](docs/RELEASE_NOTES_0.19.0.md).
+Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade notes: [docs/RELEASE_NOTES_0.19.0.md](docs/RELEASE_NOTES_0.19.0.md).
 
 ### Added (memory-fabric-neural 0.1.0): Neural Memory Observatory (NMO), Phases 0-III and generic infrastructure
 
