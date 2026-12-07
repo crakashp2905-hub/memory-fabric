@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5:3b",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rounds": 12,
+  "commit": "ace97413",
+  "usage": {
+    "calls": 1177.0,
+    "prompt_tokens": 418520.0,
+    "completion_tokens": 6582.0,
+    "tokens": 425102.0,
+    "seconds": 3352.3322
+  },
+  "seconds": 3357.6023,
+  "outcome": "ABANDONED (no headroom)",
+  "success": {
+    "isolated": 0.55,
+    "share_all": 0.6333,
+    "oracle_share": 0.5833,
+    "share_all_reputation": 0.6208
+  },
+  "headroom": -0.05,
+  "gain": -0.0125,
+  "gain_ci": [
+    -0.0333,
+    0.0083
+  ],
+  "share_of_headroom": NaN,
+  "worst_agent": {
+    "isolated": 0.4833,
+    "share_all": 0.5167,
+    "oracle_share": 0.4667,
+    "share_all_reputation": 0.5167
+  },
+  "imports_per_pair": 10.5,
+  "arms_above_ceiling": {},
+  "negative_transfer": {
+    "isolated": 0.0,
+    "share_all": 0.1208,
+    "oracle_share": 0.0625,
+    "share_all_reputation": 0.1292
+  },
+  "gated": 30,
+  "gated_correct": 9,
+  "n": {
+    "isolated": 240,
+    "share_all": 240,
+    "oracle_share": 240,
+    "share_all_reputation": 240
+  }
+}
