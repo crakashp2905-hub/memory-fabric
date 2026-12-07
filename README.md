@@ -13,15 +13,12 @@ claim came from, withdraw incorrect knowledge, and verify evidence before acting
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
-> **Status: alpha, source version 0.19.0 in development; this source version is not tagged or published.**
-> The last released Git tag is [v0.11.0](docs/RELEASE_NOTES_0.11.0.md); that release is not on PyPI.
-> [0.13.0 release notes](docs/RELEASE_NOTES_0.13.0.md) describe an untagged qualification baseline.
+> **Status: alpha. Latest release: [v0.19.0](docs/RELEASE_NOTES_0.19.0.md)** (source version 0.19.0), a Git tag; not on PyPI.
+> Package-index publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
+> independent review, a real pilot and name clearance.
 > What is stable and what is experimental: [STABILITY.md](STABILITY.md).
-> The import, command and environment namespace changed. See
-> [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md) and
-> [release readiness](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md).
-> The repository rename is complete. Package-index publication remains pending
-> name/account readiness and the release gates above.
+> Upgrading from v0.11.0? The import, command and environment namespace changed:
+> [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
 
 **New here?** [docs/PIPELINE.md](docs/PIPELINE.md) walks one memory from the write that creates it to the erasure that destroys its content, and says plainly what is measured to work, what is measured not to, and what is still open.
 
@@ -267,7 +264,7 @@ know before you start:
 | **Reference** | [Python API](docs/API.md) · [CLI](docs/CLI.md) · [Integrations](docs/INTEGRATIONS.md) · [Federation protocol](docs/PROTOCOL.md) · [Schema](SPEC.md) |
 | **Operate** | [Deployment](DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Runbooks](docs/RUNBOOKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Migration](docs/MIGRATION.md) · [Scale](docs/SCALE.md) |
 | **Trust** | [Security and threat model](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Stability](STABILITY.md) |
-| **Project** | [Changelog](CHANGELOG.md) · [Release notes](docs/RELEASE_NOTES_0.13.0.md) · [Versioning](VERSIONING.md) · [Contributing](CONTRIBUTING.md) · [All docs](docs/README.md) |
+| **Project** | [Changelog](CHANGELOG.md) · [Release notes](docs/RELEASE_NOTES_0.19.0.md) · [Versioning](VERSIONING.md) · [Contributing](CONTRIBUTING.md) · [All docs](docs/README.md) |
 
 ## Development
 

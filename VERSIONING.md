@@ -62,12 +62,12 @@ live agents rather than only RuleWorld. Neither is true at source version 0.19.0
 
 | version | status | support statement |
 |---|---|---|
-| 0.19.0 source tree | development; not tagged or published | No release support promise is made for this source snapshot. |
-| v0.11.0 | last released Git tag; not published on PyPI | Historical tagged release; current support status is not inferred here. |
+| v0.19.0 | latest released Git tag; not published on PyPI | The current release; the support windows below apply to it. |
+| v0.11.0 | earlier Git tag; not published on PyPI | Historical tagged release; upgrade to v0.19.0 ([MIGRATION.md](docs/MIGRATION.md)). |
 | 0.12.0 and 0.13.0 notes | qualification snapshots; untagged | Not releases and not supported package versions. |
 
-The support windows below apply to future tagged releases; this table does not
-claim an untagged development version is supported.
+The support windows below apply to tagged releases; this table does not claim
+an untagged development version is supported.
 
 - **Python:** 3.11, 3.12 and 3.13, each tested in CI on Linux, macOS and
   Windows. A Python version is dropped only in a minor release, announced in
