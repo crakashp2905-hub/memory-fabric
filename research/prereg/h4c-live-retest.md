@@ -96,3 +96,22 @@ and is not counted.
 3. With six actions, `no_memory` gets one test and then a 1-in-5 guess, about
    1/3 by chance. `collapse` should do somewhat better than chance only if the
    reader uses its test on the majority action and then guesses.
+
+## Amendment, after the pilot and before the registered run: observers name fixes in prose
+
+The pilot (seed 100, 3 faults) skipped **2 of 3 trials** because the
+observers' lessons did not contain the exact action name. The lessons were
+right. `gemma2:2b` wrote *"When encountering fault code E31, replace the
+residual current device (rcd)"*, and `llama3.1:8b` wrote *"…replace the
+residual current device as it has likely failed closed"*. Only `qwen2.5:3b`
+used `replace_rcd`. The exact-name filter was measuring whether a model copies
+an identifier, not whether it recorded the lesson.
+
+Changed before any registered data: an observer's lesson is usable when it
+names exactly one action, **either** by its exact name **or** by that action's
+object, which is unique among the six (contactor; RCD or residual current
+device; firmware; earth bond; pilot cable; meter). It must still name the
+observer's own lead, and naming two or more actions still makes it unusable.
+The reader's answer parsing is **unchanged**. The reader is given the option
+list and asked for an `ANSWER:` line, so naming an option is part of the task
+being scored. Thresholds, arms and sizes are unchanged.
