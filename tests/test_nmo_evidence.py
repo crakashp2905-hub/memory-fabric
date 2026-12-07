@@ -129,6 +129,30 @@ class EvidenceValidation(unittest.TestCase):
                 pytest_calls = [c for c in spy.call_args_list if "pytest" in c.args[0]]
                 self.assertEqual(pytest_calls, [])
 
+    def test_every_blocked_or_not_applicable_item_reports_why(self) -> None:
+        """checklist 12 (NMO-273): 'report blockers instead of manufacturing passing
+        evidence.' A BLOCKED_*/NOT_APPLICABLE item has no evidence or tests by definition --
+        the work wasn't done -- so its note is the only place a real blocker is reported at
+        all. A blank note there would be the thing this rule forbids: a status with no
+        accounting for why, silently indistinguishable from one nobody looked at."""
+        unexplained = [
+            item["id"] for item in LEDGER["items"]
+            if (item["status"].startswith("BLOCKED") or item["status"] == "NOT_APPLICABLE")
+            and len((item.get("notes") or "").strip()) < 20
+        ]
+        self.assertEqual(unexplained, [])
+
+    def test_a_blank_blocker_note_is_caught(self) -> None:
+        ledger = copy.deepcopy(LEDGER)
+        ledger["items"][0]["status"] = "BLOCKED_RESOURCE"
+        ledger["items"][0]["notes"] = ""
+        unexplained = [
+            item["id"] for item in ledger["items"]
+            if (item["status"].startswith("BLOCKED") or item["status"] == "NOT_APPLICABLE")
+            and len((item.get("notes") or "").strip()) < 20
+        ]
+        self.assertEqual(unexplained, [ledger["items"][0]["id"]])
+
 
 if __name__ == "__main__":
     unittest.main()

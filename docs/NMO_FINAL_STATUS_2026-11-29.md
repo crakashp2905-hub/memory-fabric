@@ -9,8 +9,8 @@ below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
 ## Headline
 
-**276 checklist items. 121 DONE, 24 IN_PROGRESS (real, partial, honestly scoped), 8
-BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 119 NOT_STARTED.**
+**276 checklist items. 122 DONE, 25 IN_PROGRESS (real, partial, honestly scoped), 8
+BLOCKED_RESOURCE, 2 BLOCKED_EXTERNAL, 1 BLOCKED_HARDWARE, 1 NOT_APPLICABLE, 117 NOT_STARTED.**
 (First pass: 29 DONE / 220 NOT_STARTED. Second: 50 / 199. Third: 63 / 180. Fourth: 65 / 169.
 Fifth: 66 / 168. Sixth: 67 / 166. Seventh: 70 / 162. Eighth: 73 / 158. Ninth: 92 / 137.
 Tenth: 97 / 132. Eleventh: 99 / 130. Twelfth: 100 / 129. Thirteenth: 101 / 129. Fourteenth:
@@ -52,7 +52,14 @@ model and artifact hashes remain unaddressed). Thirty-seventh: 121 / 119, a fift
 closed (NMO-272: "run targeted tests, full regression gates and deliberately broken controls" --
 CI's `test` job and dedicated `mutation` job already do exactly this on every push; the only
 missing piece, confirmed rather than assumed, was a test that CI's mutation job actually invokes
-`tools/mutation_check.py` against a non-empty mutant set).)
+`tools/mutation_check.py` against a non-empty mutant set). Thirty-eighth: 122 / 117, a sixteenth
+item moved to `DONE` (NMO-273: "report blockers instead of manufacturing passing evidence" --
+every real `BLOCKED_*`/`NOT_APPLICABLE` item already carries a substantive note, now enforced by
+a test with a negative case proving it catches a blank one), plus a seventeenth stale note closed
+in part (NMO-274: "do not relax safety boundaries or registered thresholds" -- generic
+threshold-sealing infrastructure already enforces exactly this for VEGA/freeze-plan work and is
+ready to protect any NMO threshold the moment one is registered, but none has been yet, so
+`NOT_STARTED` -> `IN_PROGRESS`, not `DONE`).)
 Full item-by-item detail, evidence paths
 and test names: `research/checklist/nmo-ledger.json`.
 
@@ -1158,6 +1165,35 @@ job's own steps invoke `python tools/mutation_check.py`. NMO-272 moves `NOT_STAR
 
 **1 new test (6 total in `tests/test_suite_hygiene.py`, up from 5); 0 known failures.**
 
+### Thirty-eighth pass (2026-12-06): reporting blockers honestly, and reusing threshold-immutability (checklist 12, NMO-273 / NMO-274 partial)
+
+Two more of §12's completion rules for implementation agents, the same two kinds of closure as
+before:
+
+* **NMO-273** ("preserve failed experiments; report blockers instead of manufacturing passing
+  evidence") splits like NMO-265 did. The "report blockers" half is fully checkable and already
+  true: every `BLOCKED_RESOURCE`/`BLOCKED_EXTERNAL`/`BLOCKED_HARDWARE`/`NOT_APPLICABLE` item in
+  the real ledger carries a substantive note -- none is a bare status with nothing behind it.
+  `test_every_blocked_or_not_applicable_item_reports_why` (`tests/test_nmo_evidence.py`) makes
+  that a standing check, and a companion negative test
+  (`test_a_blank_blocker_note_is_caught`) proves it actually catches a blank one. "Preserve
+  failed experiments" has nothing NMO-specific to point at -- no NMO experiment has run yet
+  (Phase 10 is entirely `NOT_STARTED`, blocked on the same tensor-runtime gap as everything
+  else), so there is no failed NMO experiment to either preserve or hide. Unlike NMO-265, this
+  one moves all the way to `DONE`: the unaddressed half has nothing to manufacture evidence for,
+  rather than a real remaining gap.
+* **NMO-274** ("do not change safety boundaries or relax registered research thresholds to
+  obtain a pass") is a reuse case, like NMO-017. `benchmarks/freeze_ladder.py` already seals a
+  threshold ladder by content digest and `tests/test_freeze_release.py` already proves two things
+  this rule asks for: editing a threshold after sealing is detected, and safety bounds only ever
+  tighten while efficacy margins never loosen. That machinery was built for the VEGA/freeze-plan
+  work, not NMO, and is ready to protect any threshold NMO registers the moment one exists --
+  but none does yet, since Phase 10 (scientific validation) is entirely `NOT_STARTED`. Moves
+  `NOT_STARTED` -> `IN_PROGRESS`, not `DONE`: the mechanism is real and reusable, but has not
+  actually protected an NMO-specific threshold yet because there isn't one.
+
+**2 new tests (12 total in `tests/test_nmo_evidence.py`, up from 10); 0 known failures.**
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
@@ -1212,7 +1248,7 @@ multi-month program, not a finished subsystem.
 
 ## What remains, by phase, and why each is genuinely out of reach here
 
-Per-phase status after thirty-seven passes (`research/checklist/nmo-ledger.json`'s own counts):
+Per-phase status after thirty-eight passes (`research/checklist/nmo-ledger.json`'s own counts):
 
 | Phase | DONE | IN_PROGRESS | NOT_STARTED/BLOCKED | Why the rest doesn't move further in this environment |
 |---|---|---|---|---|
@@ -1226,15 +1262,15 @@ Per-phase status after thirty-seven passes (`research/checklist/nmo-ledger.json`
 | 9 Productization | 3 | 1 | 10 | A typed SDK, standalone CLI, and a framework-neutral black-box-agent example now exist (fifth and eleventh passes); the dashboard surface (9.1) and the rest of 9.2's product-side job/integration items still need either a real UI or deep integration work not yet built |
 | 10 Scientific validation | 0 | 0 | 37 | The full benchmark suite, 13 experimental arms and 12 preregistered hypotheses are the actual multi-month research program the checklist describes; running them against the reference backend instead of a real model would produce numbers about a toy network, not evidence about mechanistic interpretability, and AGENTS.md's own evidentiary rules (8, 8a-8d) forbid presenting that as a research result |
 | 11 Reliability/deployment | 6 | 8 | 4 | Install/upgrade-regression and operations documentation added (seventh pass); a frozen public-API snapshot test added (fourteenth pass); complexity/operations documentation completed with API and reproducibility sections (twenty-fifth pass); the rest need either a real model (Apple Silicon benchmark, model compatibility matrix) or a deployment that doesn't exist yet to qualify |
-| 12 Release gates | 7 | 1 | 4 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); dependency order and no-placeholder-completions are now enforced by tests (thirty-fifth pass, NMO-270); evidence is now bound to the exact commit that verified it, backfilled from git history (thirty-sixth pass, NMO-265 -- partial: configuration/model/artifact hashes remain unaddressed); regression gates and deliberately-broken-controls, already running in CI, are now cross-referenced (thirty-seventh pass, NMO-272); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
+| 12 Release gates | 8 | 2 | 2 (1 `BLOCKED_EXTERNAL`) | The machine-readable qualification matrix itself is now built (fifteenth pass); the final release report with per-gate GO/HOLD decisions it describes is this document itself (thirty-first pass closed the cross-reference); release separation and the no-weighted-score rule, both already true by construction, are now enforced by tests (thirty-second pass); a validator that blocks a claim if its evidence is absent, stale, dirty-tree-only or failing is now built and tested (thirty-third pass, NMO-266 -- a genuinely new capability, not a stale note); dependency order and no-placeholder-completions are now enforced by tests (thirty-fifth pass, NMO-270); evidence is now bound to the exact commit that verified it, backfilled from git history (thirty-sixth pass, NMO-265 -- partial: configuration/model/artifact hashes remain unaddressed); regression gates and deliberately-broken-controls, already running in CI, are now cross-referenced (thirty-seventh pass, NMO-272); every blocked item already reports why, now enforced (thirty-eighth pass, NMO-273), and threshold-immutability infrastructure built for VEGA/freeze-plan work is cross-referenced as reusable for NMO, though no NMO threshold is registered yet (thirty-eighth pass, NMO-274 -- partial); the rest is gated on every phase above plus human sign-off, and correctly cannot be ahead of its own dependencies |
 
-Thirty-seven passes found and built everything across every phase that was tractable without a
+Thirty-eight passes found and built everything across every phase that was tractable without a
 real model, real hardware, a real deployment or real multi-agent sessions — including, in later
 passes, several items an earlier pass had too hastily marked blocked, or an existing deliverable
-or already-true constraint never cross-referenced or enforced (seventeen such stale notes were
+or already-true constraint never cross-referenced or enforced (nineteen such stale notes were
 found and corrected: NMO-039, 069, 079, 088 (partially), 094 (partially), 139/150 re-confirmed
 genuinely blocked, 176, 182, 192, 246 (partially), 256, 018, 017, 276, 267, 269, 188
-(partially), 265 (partially), and 272), plus one item (NMO-040)
+(partially), 265 (partially), 272, 273, and 274 (partially)), plus one item (NMO-040)
 whose own note claimed component/intervention/analysis schemas were "not yet built" when the
 underlying data already existed everywhere but a schema_id. What's left is not unexamined — every
 remaining `IN_PROGRESS` and `NOT_STARTED` item's own note was re-checked individually, more than
