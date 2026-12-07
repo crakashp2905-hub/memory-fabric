@@ -143,14 +143,20 @@ def parse_tool_calls(text: str, tools: Sequence[Mapping[str, Any]] | None
         return []
     names = {t.get("function", t).get("name") for t in tools}
     stripped = re.sub(r"</?tool_call>|```(?:json)?", "", text).strip()
-    match = _JSON_OBJECT.search(stripped)
-    if not match:
-        return []
-    try:
-        obj = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return []
-    items = obj if isinstance(obj, list) else [obj]
+    # Decode objects one at a time: a model may emit several calls in one reply,
+    # and one regex from the first "{" to the last "}" spans them all, which is
+    # not JSON, so every call was lost.
+    decoder = json.JSONDecoder()
+    items: list[Any] = []
+    position = stripped.find("{")
+    while position != -1:
+        try:
+            obj, end = decoder.raw_decode(stripped, position)
+        except json.JSONDecodeError:
+            position = stripped.find("{", position + 1)
+            continue
+        items.extend(obj if isinstance(obj, list) else [obj])
+        position = stripped.find("{", end)
     calls = []
     for item in items:
         if not isinstance(item, dict):
