@@ -23,7 +23,6 @@ import os
 import platform
 import random
 import secrets
-import statistics
 import subprocess
 import tempfile
 import threading
@@ -45,8 +44,11 @@ def _pct(values: list[float], q: float) -> float:
 
 
 def worker(port: int, bearer: str, seed: int, stop: threading.Event,
-           out: list[tuple[float, str, float, int]]) -> None:
-    """The P12b mix, until told to stop. Each record: (t, op, ms, status)."""
+           out: list[tuple[float, str, float, int]], read_only: bool = False) -> None:
+    """The P12b mix, until told to stop. Each record: (t, op, ms, status).
+
+    `read_only` drops `remember`, so the store does not grow: the control that
+    separates memory held for new data from memory that leaks."""
     rng = random.Random(seed)
     seen: list[str] = []
     i = 0
@@ -54,7 +56,7 @@ def worker(port: int, bearer: str, seed: int, stop: threading.Event,
         roll = rng.random()
         topic = rng.choice(TOPICS)
         started = time.perf_counter()
-        if roll < 0.3:
+        if roll < 0.3 and not read_only:
             op = "remember"
             status, _ = post(port, "remember", {
                 "content": f"{topic} unit {rng.randrange(100)} at site {seed}: "
@@ -103,7 +105,8 @@ def summarise_windows(records: list[tuple[float, str, float, int]], started: flo
     return rows
 
 
-def run(minutes: float, agents: int, window_s: float) -> dict[str, Any]:
+def run(minutes: float, agents: int, window_s: float,
+        read_only: bool = False) -> dict[str, Any]:
     try:
         import psutil
     except ImportError:
@@ -153,7 +156,7 @@ def run(minutes: float, agents: int, window_s: float) -> dict[str, Any]:
                     samples.append((time.perf_counter(), rss, size))
 
             started = time.perf_counter()
-            threads = [threading.Thread(target=worker, args=(port, bearers[n], n, stop, records))
+            threads = [threading.Thread(target=worker, args=(port, bearers[n], n, stop, records, read_only))
                        for n in range(agents)]
             threads.append(threading.Thread(target=sample))
             for t in threads:
@@ -171,7 +174,7 @@ def run(minutes: float, agents: int, window_s: float) -> dict[str, Any]:
         windows = windows[:-1]
     ok_ms = [r[2] for r in records if r[3] == 200]
     return {
-        "minutes": minutes, "agents": agents, "window_s": window_s,
+        "minutes": minutes, "agents": agents, "window_s": window_s, "read_only": read_only,
         "ok": len(ok_ms), "errors": sum(1 for r in records if r[3] != 200),
         "p50_ms": round(_pct(ok_ms, 0.5), 1), "p99_ms": round(_pct(ok_ms, 0.99), 1),
         "windows": windows,
@@ -179,17 +182,23 @@ def run(minutes: float, agents: int, window_s: float) -> dict[str, Any]:
 
 
 def to_markdown(result: dict[str, Any], commit: str, machine: str) -> str:
+    stem = "soak-api-read-only" if result.get("read_only") else "soak-api"
     w = result["windows"]
     first, last = w[0], w[-1]
     rss_values = [x["rss_mib"] for x in w if x["rss_mib"] is not None]
     lines = [
         "# Soak — one agent-api process under steady load",
         "",
-        f"Produced by `python -m experiments.soak_api --minutes {result['minutes']:g}` at commit "
-        f"`{commit}`; raw numbers in [soak-api.json](soak-api.json). Machine: {machine}. "
+        f"Produced by `python -m experiments.soak_api --minutes {result['minutes']:g}"
+        + (" --read-only" if result.get("read_only") else "")
+        + f"` at commit `{commit}`; raw numbers in [{stem}.json]({stem}.json). Machine: {machine}. "
         f"{result['agents']} agents as client threads against one `agent-api` server on a "
-        "SQLite store seeded with 200 memories, rate limiting off, the P12b mix "
-        "(30% remember, 50% recall, 20% fetch then verify). An operational "
+        "SQLite store seeded with 200 memories, rate limiting off, "
+        + ("the P12b mix with `remember` removed so the store does not grow "
+           "(recall and fetch then verify only). "
+           if result.get("read_only") else
+           "the P12b mix (30% remember, 50% recall, 20% fetch then verify). ")
+        + "An operational "
         "measurement, not pre-registered.",
         "",
         f"Overall: {result['ok']} successful operations, {result['errors']} errors, "
@@ -220,10 +229,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--agents", type=int, default=10)
     p.add_argument("--window", type=float, default=60.0, help="window length in seconds")
     p.add_argument("--no-write", action="store_true", help="print only")
+    p.add_argument("--read-only", action="store_true",
+                   help="recall and fetch+verify only: the no-growth control")
     args = p.parse_args(argv)
     if args.minutes <= 0 or args.agents < 1 or args.window <= 0:
         p.error("minutes, agents and window must be positive")
-    result = run(args.minutes, args.agents, args.window)
+    result = run(args.minutes, args.agents, args.window, args.read_only)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                             text=True, cwd=ROOT).stdout.strip()
     machine = (f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs, "
@@ -232,10 +243,11 @@ def main(argv: list[str] | None = None) -> int:
     print(text)
     if not args.no_write:
         out = ROOT / "research" / "results"
-        (out / "soak-api.json").write_text(
+        stem = "soak-api-read-only" if args.read_only else "soak-api"
+        (out / f"{stem}.json").write_text(
             json.dumps({"commit": commit, "machine": machine, **result}, indent=2) + "\n",
             encoding="utf-8")
-        (out / "soak-api.md").write_text(text, encoding="utf-8")
+        (out / f"{stem}.md").write_text(text, encoding="utf-8")
     return 0
 
 
