@@ -171,7 +171,7 @@ class Outbox:
             self._conn.execute(f"DROP INDEX IF EXISTS {name}")
         self._conn.executescript(_SCHEMA)
         self._conn.execute(
-            f"INSERT INTO {table} ({carried}, target_key) "
+            f"INSERT INTO {table} ({carried}, target_key) "  # identifiers are constants; values are bound parameters  # nosec B608
             f"SELECT {carried}, '' FROM {old}"
         )
         self._conn.execute(f"DROP TABLE {old}")
@@ -255,7 +255,7 @@ class Outbox:
         """
         clause, params = _target_clause(target_key)
         rows = self._conn.execute(
-            f"SELECT state FROM outbox WHERE retraction_id = ? AND recipient = ?{clause}",
+            f"SELECT state FROM outbox WHERE retraction_id = ? AND recipient = ?{clause}",  # identifiers are constants; values are bound parameters  # nosec B608
             (retraction_id, recipient, *params),
         ).fetchall()
         if not rows:
@@ -289,7 +289,7 @@ class Outbox:
             return False
         clause, params = _target_clause(target_key)
         self._conn.execute(
-            "UPDATE outbox SET state = ?, last_error = ?, updated_ms = ? "
+            "UPDATE outbox SET state = ?, last_error = ?, updated_ms = ? "  # identifiers are constants; values are bound parameters  # nosec B608
             f"WHERE retraction_id = ? AND recipient = ?{clause}",
             (target.value, error, now_ms, retraction_id, recipient, *params),
         )
@@ -352,7 +352,7 @@ class Outbox:
             raise ValueError("repair reason is required")
         clause, params = _target_clause(target_key)
         rows = self._conn.execute(
-            "SELECT * FROM outbox WHERE retraction_id = ? AND recipient = ?"
+            "SELECT * FROM outbox WHERE retraction_id = ? AND recipient = ?"  # identifiers are constants; values are bound parameters  # nosec B608
             f"{clause} AND state = ? ORDER BY id",
             (retraction_id, recipient, *params, PropagationState.FAILED.value),
         ).fetchall()

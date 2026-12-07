@@ -1,0 +1,113 @@
+{
+  "commit": "808f5d96",
+  "machine": "Linux x86_64, 4 CPUs, Python 3.13.18",
+  "minutes": 10.0,
+  "agents": 10,
+  "window_s": 60.0,
+  "ok": 29293,
+  "errors": 0,
+  "p50_ms": 178.3,
+  "p99_ms": 467.3,
+  "windows": [
+    {
+      "window": 1,
+      "ok": 3251,
+      "errors": 0,
+      "ops_per_s": 54.2,
+      "p50_ms": 161.7,
+      "p99_ms": 630.9,
+      "rss_mib": 67.6,
+      "db_mib": 20.11
+    },
+    {
+      "window": 2,
+      "ok": 3268,
+      "errors": 0,
+      "ops_per_s": 54.5,
+      "p50_ms": 173.0,
+      "p99_ms": 406.6,
+      "rss_mib": 63.5,
+      "db_mib": 37.26
+    },
+    {
+      "window": 3,
+      "ok": 3036,
+      "errors": 0,
+      "ops_per_s": 50.6,
+      "p50_ms": 182.0,
+      "p99_ms": 466.3,
+      "rss_mib": 87.3,
+      "db_mib": 52.39
+    },
+    {
+      "window": 4,
+      "ok": 2656,
+      "errors": 0,
+      "ops_per_s": 44.3,
+      "p50_ms": 200.9,
+      "p99_ms": 497.7,
+      "rss_mib": 109.5,
+      "db_mib": 66.24
+    },
+    {
+      "window": 5,
+      "ok": 2925,
+      "errors": 0,
+      "ops_per_s": 48.8,
+      "p50_ms": 178.0,
+      "p99_ms": 532.1,
+      "rss_mib": 125.4,
+      "db_mib": 80.59
+    },
+    {
+      "window": 6,
+      "ok": 2988,
+      "errors": 0,
+      "ops_per_s": 49.8,
+      "p50_ms": 172.6,
+      "p99_ms": 430.6,
+      "rss_mib": 157.9,
+      "db_mib": 95.91
+    },
+    {
+      "window": 7,
+      "ok": 2907,
+      "errors": 0,
+      "ops_per_s": 48.5,
+      "p50_ms": 176.4,
+      "p99_ms": 450.6,
+      "rss_mib": 180.3,
+      "db_mib": 110.57
+    },
+    {
+      "window": 8,
+      "ok": 2841,
+      "errors": 0,
+      "ops_per_s": 47.4,
+      "p50_ms": 178.6,
+      "p99_ms": 439.7,
+      "rss_mib": 210.8,
+      "db_mib": 124.84
+    },
+    {
+      "window": 9,
+      "ok": 2630,
+      "errors": 0,
+      "ops_per_s": 43.8,
+      "p50_ms": 188.5,
+      "p99_ms": 485.5,
+      "rss_mib": 228.3,
+      "db_mib": 138.45
+    },
+    {
+      "window": 10,
+      "ok": 2781,
+      "errors": 0,
+      "ops_per_s": 46.4,
+      "p50_ms": 179.0,
+      "p99_ms": 443.6,
+      "rss_mib": 225.7,
+      "db_mib": 152.48
+    }
+  ]
+}

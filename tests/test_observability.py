@@ -609,6 +609,25 @@ class TestServer(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("total_memories", payload)
 
+    def test_refused_write_drain_is_bounded(self) -> None:
+        """The refusal runs before authentication, so the client picks
+        Content-Length; the server must not read past MAX_DRAIN."""
+        import socket
+        from memory_fabric.observability.server import MAX_DRAIN
+
+        with socket.create_connection(("127.0.0.1", self.port), timeout=10) as sock:
+            sock.sendall(
+                b"POST /api/overview HTTP/1.1\r\nHost: localhost\r\n"
+                + f"Content-Length: {MAX_DRAIN * 64}\r\n\r\n".encode()
+                + b"x" * (MAX_DRAIN + 4096)
+            )
+            # The server stops reading at MAX_DRAIN, answers, and closes,
+            # rather than waiting for the remaining 63 MiB it was promised.
+            reply = sock.recv(4096)
+        self.assertIn(b" 405 ", reply.split(b"\r\n", 1)[0])
+        status, _, _ = self.get("/api/overview")
+        self.assertEqual(status, 200)
+
     def test_security_headers_are_set(self) -> None:
         with urllib.request.urlopen(self.url("/"), timeout=10) as res:
             self.assertIn("default-src 'none'", res.headers["Content-Security-Policy"])

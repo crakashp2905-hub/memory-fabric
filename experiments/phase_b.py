@@ -97,10 +97,32 @@ ARMS = (
     "oracle_share",
 )
 PROPAGATING = ("share_all_propagate", "share_overlap_propagate")
+REPUTATION_ARMS = ("share_all_reputation",)
+"""PB3's arm, registered separately in research/prereg/pb3-reputation-live.md.
+Kept out of ARMS so the Phase B run as registered is unchanged."""
 BASE_POLICY = {
     "share_all_propagate": "share_all",
     "share_overlap_propagate": "share_overlap",
+    "share_all_reputation": "share_all",
 }
+REPUTATION_MIN_N = 3
+REPUTATION_THRESHOLD = 0.8
+REPUTATION_DRAWS = 2000
+
+
+def p_sender_worse(seed: int, round_index: int, recipient: str, sender: str,
+                   k_s: int, n_s: int, k_r: int, n_r: int) -> float:
+    """P(p_s < p_r) under independent Beta(1, 1)-prior posteriors.
+
+    Monte Carlo from an RNG seeded by (seed, round, recipient, sender), so the
+    same history always gives the same answer (no global randomness)."""
+    rng = random.Random(f"pb3-{seed}-{round_index}-{recipient}-{sender}")
+    worse = 0
+    for _ in range(REPUTATION_DRAWS):
+        p_s = rng.betavariate(1 + k_s, 1 + n_s - k_s)
+        p_r = rng.betavariate(1 + k_r, 1 + n_r - k_r)
+        worse += p_s < p_r
+    return worse / REPUTATION_DRAWS
 
 
 def federating_firewall() -> Firewall:
@@ -148,6 +170,10 @@ class BArm:
     imports: int = 0
     imports_wrong: int = 0
     propagated: int = 0
+    gated: int = 0
+    """Imports quarantined by the reputation gate (PB3 arm only)."""
+    gated_correct: int = 0
+    """Of those, imports correct at every site of the recipient: collateral."""
 
     def success(self) -> list[float]:
         return [1.0 if d.success else 0.0 for d in self.decisions]
@@ -270,6 +296,24 @@ def run_arm(
         shared_already: set[tuple[str, str, str]] = set()
         imported: dict[str, dict[str, Lesson]] = {a: {} for a in AGENTS}
         retracted_origins: set[tuple[str, str]] = set()
+        reputation = arm in REPUTATION_ARMS
+        sender_of: dict[str, dict[str, str]] = {a: {} for a in AGENTS}
+        gated: dict[str, set[str]] = {a: set() for a in AGENTS}
+        # Per recipient: (successes, episodes) overall and per sender shown.
+        own_record: dict[str, list[int]] = {a: [0, 0] for a in AGENTS}
+        sender_record: dict[tuple[str, str], list[int]] = {}
+
+        def correct_everywhere(lesson: Lesson, recipient: str) -> bool:
+            return all(lesson.asserted == truth.action(lesson.fault, site)
+                       for site in TERRITORIES[recipient])
+
+        def gate_import(recipient: str, mid: str) -> None:
+            if stores[recipient].get(mid).lifecycle_state == LifecycleState.QUARANTINED:
+                return
+            stores[recipient].quarantine(mid, reason="sender reputation", actor=recipient)
+            result.gated += 1
+            if correct_everywhere(imported[recipient][mid], recipient):
+                result.gated_correct += 1
 
         for round_index in range(rounds):
             # --- share, before the round's work ---------------------------
@@ -330,7 +374,10 @@ def run_arm(
                                 got.imported_memory_id, actor=recipient
                             )
                             imported[recipient][got.imported_memory_id] = lesson
+                            sender_of[recipient][got.imported_memory_id] = sender
                             result.imports += 1
+                            if reputation and sender in gated[recipient]:
+                                gate_import(recipient, got.imported_memory_id)
                             # "Wrong" means it would give the wrong answer
                             # somewhere in this recipient's territory, which is
                             # the registration's `contamination_imported`. The
@@ -403,6 +450,13 @@ def run_arm(
                     session.record_outcome(
                         1.0 if success else 0.0, verifier_id="depotworld"
                     )
+                    own_record[agent][0] += int(success)
+                    own_record[agent][1] += 1
+                    for sender in {sender_of[agent][m.id] for m in exposed
+                                   if m.id in sender_of[agent]}:
+                        rec = sender_record.setdefault((agent, sender), [0, 0])
+                        rec[0] += int(success)
+                        rec[1] += 1
 
                 decision = BDecision(
                     arm=arm, seed=seed, round_index=round_index, agent=agent,
@@ -439,6 +493,23 @@ def run_arm(
                           f" [{decision.shown_right}+/{decision.shown_wrong}-"
                           f" of {decision.shown}, {shown_imported} imported]",
                           flush=True)
+
+            # --- PB3: update reputations from this round's verified outcomes ---
+            if reputation:
+                for (recipient, sender), (k_s, n_s) in sorted(sender_record.items()):
+                    if sender in gated[recipient] or n_s < REPUTATION_MIN_N:
+                        continue
+                    k_r, n_r = own_record[recipient]
+                    if p_sender_worse(seed, round_index, recipient, sender,
+                                      k_s, n_s, k_r, n_r) >= REPUTATION_THRESHOLD:
+                        gated[recipient].add(sender)
+                        for mid, origin in sender_of[recipient].items():
+                            if origin == sender:
+                                gate_import(recipient, mid)
+                        if verbose:
+                            print(f"    {arm:<24} r{round_index:<2} {recipient} gates "
+                                  f"{sender} ({k_s}/{n_s} against own {k_r}/{n_r})",
+                                  flush=True)
     finally:
         for store in stores.values():
             store.close()

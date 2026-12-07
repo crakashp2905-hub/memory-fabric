@@ -35,7 +35,7 @@ Real models, real episodes, pre-registered thresholds, ≥5 seeds for A, A′ an
 | **PA′2** | Leave-one-out attribution recovers most of naive blame's damage | ✅ **supported** — closed 71% of a 42.5-point gap, withdrawing 23 memories against blame's 87, at 2.55 model calls per episode |
 | **PB1** | Selective sharing beats sharing all or none | ❌ **killed** — +0.008 [−0.042, +0.058], and the worst agent *fell* |
 | **PB2** | Retraction propagation helps, under both sharing policies | ✅ **supported** — acting on origin-retracted memory 17% → **0%** under both, with no measurable change in task success |
-| **PB3** | Reputation weighting beats uniform | ⚠️ **inconclusive** — not implemented; the data would have supported it |
+| **PB3** | Reputation weighting beats uniform | ⛔ **ABANDONED, live, on a ceiling defect** — built and run 2026-12-07 (qwen2.5:3b, 5 seeds, 240 decisions an arm). Reputation − uniform **−0.013** [−0.033, +0.008]; the gate quarantined 30 imports, 9 of them correct. The registered oracle scored **below** uniform sharing (0.583 against 0.633): it shares only lessons correct at *every* recipient site, so it withholds lessons right for the episode in hand. Headroom −0.050, so no verdict. An episode-conditioned ceiling is the PB3b design ([result](results/pb3-reputation-live.md)) |
 | **PC** | A population learns what to propagate | 🔬 **exploratory only** — the PB1 gate did not pass, so no verdict is reported. Descriptively: the learner did not beat the fixed policy, and the outcome channel the design requires made the population **worse** (−0.042 [−0.081, −0.005]) rather than merely inert |
 
 ## 2a. The contextual relevance track (R0–R6)

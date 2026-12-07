@@ -60,6 +60,8 @@ Every document in the repository, by what you are trying to do.
 | [MIGRATION.md](MIGRATION.md) | Moving between versions, and moving in from elsewhere |
 | [SCALE.md](SCALE.md) | How many agents, how far federated, what carries between sessions |
 | [PILOT_KIT.md](PILOT_KIT.md) | Try it with your own agents and send back only the numbers |
+| [LIVE_AGENTS.md](LIVE_AGENTS.md) | Run real open-weight model agents on a store for days, and what to check |
+| [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md) | What a pilot must show to pass the release gate, fixed in advance |
 | [PILOT_INVITE.md](PILOT_INVITE.md) | A one-page invitation to send a team you would like to pilot with |
 | [REFERENCE_DEPLOYMENT.md](REFERENCE_DEPLOYMENT.md) | Two federated stores in five minutes |
 | [CAUSAL_REPLAY_API.md](CAUSAL_REPLAY_API.md) | Experimental local replay contracts and examples |
@@ -96,6 +98,7 @@ Every document in the repository, by what you are trying to do.
 | [DEVELOPMENT_ROADMAP_2026Q4.md](DEVELOPMENT_ROADMAP_2026Q4.md) | Evidence ledger for the 2026-10-31 development and research roadmap |
 | [SECURITY_TEST_PLAN.md](SECURITY_TEST_PLAN.md) | How security properties are tested |
 | [INDEPENDENT_EVALUATION.md](INDEPENDENT_EVALUATION.md) | What an independent reviewer would need, and what has not happened |
+| [REVIEW_PACKET.md](REVIEW_PACKET.md) | The brief for an independent reviewer: scope, priorities, how to run it |
 | [INVARIANTS.md](INVARIANTS.md) | Each integrity invariant and the test that holds it |
 | [ENGINEERING_RESEARCH_CHECKLIST.md](ENGINEERING_RESEARCH_CHECKLIST.md) | Engineering and research acceptance ledger, including external gates |
 | [AUDIT.md](AUDIT.md) | Implementation against the spec |

@@ -261,7 +261,7 @@ def compile_docx(data: bytes, *, doc_id: str, version: str, uri: str = "") -> di
         raise ValueError("document.xml must be UTF-8")
     if b"<!DOCTYPE" in xml.upper() or b"<!ENTITY" in xml.upper():
         raise ValueError("DOCX entity declarations are not supported")
-    root = ET.fromstring(xml)
+    root = ET.fromstring(xml)  # DOCTYPE/ENTITY rejected above, so no entity expansion  # nosec B314
     body = root.find(f"{w}body")
     sections: list[dict[str, Any]] = []
     stack: list[tuple[int, str]] = []

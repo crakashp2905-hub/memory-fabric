@@ -477,6 +477,30 @@ class TestHttpTransport(FederationCase):
             json.load(ctx.exception)["rejection_code"], RejectionCode.MALFORMED.value
         )
 
+    def test_a_non_object_body_or_bad_length_is_a_coded_400(self) -> None:
+        """Regression: a JSON list body or a non-numeric Content-Length raised
+        out of the handler and dropped the connection instead of a 400."""
+        import http.client
+        from urllib.parse import urlparse
+
+        target = urlparse(self.served.endpoint)
+        for path in ("/federation/retraction", "/federation/notice",
+                     "/federation/offer", "/federation/reconcile"):
+            for body, length in ((b"[1, 2]", None), (b"{}", "abc")):
+                with self.subTest(path=path, body=body, length=length):
+                    conn = http.client.HTTPConnection(target.hostname, target.port, timeout=5)
+                    try:
+                        conn.putrequest("POST", path)
+                        conn.putheader("Content-Type", "application/json")
+                        conn.putheader("Content-Length", length or str(len(body)))
+                        conn.endheaders(body)
+                        response = conn.getresponse()
+                        self.assertEqual(response.status, 400)
+                        self.assertEqual(json.load(response)["rejection_code"],
+                                         RejectionCode.MALFORMED.value)
+                    finally:
+                        conn.close()
+
     def test_a_refusal_tells_an_unauthenticated_caller_nothing(self) -> None:
         """A rejection code and nothing else.
 

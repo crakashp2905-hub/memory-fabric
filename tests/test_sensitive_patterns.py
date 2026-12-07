@@ -56,6 +56,14 @@ CASES: dict[str, tuple[str, str]] = {
         "sk-" + "A1b2C3d4" * 4 + "Zz",
         "sk-tooshort",
     ),
+    "openai_project_key": (
+        "sk-proj-" + "A1b2_C3d4-" * 4,
+        "the sk-proj- prefix marks a project key",
+    ),
+    "github_fine_grained_token": (
+        "github_pat_11" + "A1B2C3D4E5" * 6,
+        "create a github_pat_ token in the developer settings",
+    ),
     "jwt": (
         "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27u",
         "eyJ is how a base64 JSON header begins",
@@ -202,6 +210,47 @@ class TestNearMissNegatives(unittest.TestCase):
                 self.assertNotIn(
                     kind, kinds_found(negative),
                     f"{kind} fired on: {negative!r}")
+
+
+class TestScanTimeIsLinear(unittest.TestCase):
+    """Regression: the email pattern backtracked over the rest of the text
+    from every start, so a 256 KiB server write with no `@` took minutes."""
+
+    def test_pathological_inputs_scan_quickly(self):
+        import time
+
+        size = 256 * 1024
+        detector = SensitiveDataDetector()
+        for name, blob in {"dashed digits": "1-" * (size // 2) + "x",
+                           "dotted letters": "a." * (size // 2),
+                           "word characters": "a" * size}.items():
+            with self.subTest(input=name):
+                started = time.perf_counter()
+                detector.scan(blob)
+                # Seconds, not minutes: generous for slow CI runners.
+                self.assertLess(time.perf_counter() - started, 15.0)
+
+
+class TestCurrentKeyFormatsAreQuarantinedOnWrite(unittest.TestCase):
+    """Regression: `sk-proj-` and `github_pat_` keys were caught only by the
+    medium-severity entropy fallback, and the ingest screen quarantines on high
+    only, so a memory holding one was stored as a candidate."""
+
+    def test_memory_with_a_current_format_key_is_quarantined(self):
+        import os
+        import tempfile
+
+        from memory_fabric import MemoryFabric
+        from memory_fabric.model import LifecycleState
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fabric = MemoryFabric(os.path.join(tmp, "store.db"))
+            for kind in ("openai_project_key", "github_fine_grained_token"):
+                with self.subTest(kind=kind):
+                    memory_id = fabric.remember("a1", f"the build uses {CASES[kind][0]} today")
+                    self.assertEqual(fabric.state.memories[memory_id].lifecycle_state,
+                                     LifecycleState.QUARANTINED)
+            fabric.close()
 
 
 class TestTheHighSeverityBoundary(unittest.TestCase):

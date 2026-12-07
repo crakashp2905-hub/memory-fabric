@@ -99,3 +99,36 @@ documented limit, not a false claim. The release gate G6 additionally requires
 a green CI run. CI ran again on 2026-10-24 and every job passed (PR #6), so the
 billing blocker (WORKPLAN X-CI) no longer holds. **This review clears G5. The
 independent review (O7) still blocks a 1.0 release.**
+
+## 5. Follow-up pass, 2026-12-07
+
+A second internal pass over source version 0.19.0, by the same developer and
+with the same limits as §1: it is not the independent review O7 asks for. It
+added two automated checks to CI and reviewed the surfaces reachable without
+credentials, plus the ingest screen.
+
+**Automated checks now in CI** (`security-scan` job, `codeql.yml`,
+`.github/dependabot.yml`):
+
+- `pip-audit` over every optional extra as resolved by pip: no known
+  vulnerabilities.
+- `bandit` at medium severity and confidence: 15 findings, all false
+  positives, each now annotated in place with the reason (URL schemes checked
+  by `require_http_url`; SQL built from constant identifiers with bound
+  values; DOCX XML parsed only after `DOCTYPE`/`ENTITY` are refused; a
+  wildcard-address set used for comparison). A new finding fails the job.
+- CodeQL `security-extended` for Python and the dashboard JavaScript.
+- Dependabot weekly for Python dependencies, the container base image and
+  GitHub Actions.
+
+| # | Finding | Severity | Status |
+|---|---|---|---|
+| F18 | **Current-format API keys reached the store unquarantined.** OpenAI project, service-account and admin keys (`sk-proj-…`, the default format) and GitHub fine-grained tokens (`github_pat_…`) matched no specific pattern. Only the entropy fallback caught them, at medium severity, and the ingest screen quarantines on high only, so a memory holding one was stored as a `candidate`. The share-time check (any finding) still stopped it leaving the store. | High | **Fixed**: both formats are high-severity patterns. `test_sensitive_patterns.py::TestCurrentKeyFormatsAreQuarantinedOnWrite` showed `candidate` before the fix and `quarantined` after it |
+| F19 | **The email pattern was quadratic.** `[\w.+-]+@` backtracked over the rest of the text from every start when no `@` followed, so 40 KB of `1-1-1-…` took 4.6 s to scan and a 256 KiB server write would take minutes, in the write path. | Medium (availability) | **Fixed**: bounded to RFC 5321 lengths, same matches on real addresses; the worst of eleven 256 KiB adversarial inputs now scans in 0.44 s. `TestScanTimeIsLinear` timed out on the old pattern |
+| F20 | **The dashboard drained a refused write's body without a bound.** The 405 for `POST`/`PUT`/… runs before authentication and read `Content-Length` bytes in one call, so any client that could reach the port chose how much the server buffered. | Medium (availability) | **Fixed**: drained in chunks up to `MAX_DRAIN` (1 MiB), as the agent API already did. `test_observability.py::test_refused_write_drain_is_bounded` |
+| F21 | **The bootstrap redirect could leave the server.** The post-token redirect reused the request path, and a path such as `/\host` is scheme-relative to a browser. Needs a valid token, so not exploitable without one. | Low | **Fixed**: such paths redirect to `/`. `test_auth.py::test_redirect_never_leaves_the_server` |
+| F22 | **Malformed federation requests dropped the connection.** A non-numeric `Content-Length` or a JSON body that is not an object raised out of the handler instead of returning the coded 400. | Low | **Fixed**: `MALFORMED` 400 on all four endpoints. `test_federation_transport.py::test_a_non_object_body_or_bad_length_is_a_coded_400` |
+
+By §4's criteria nothing open blocks an alpha release. **O7 is unchanged: no
+external audit, and it still blocks 1.0.** The scope a reviewer should start
+from is in [REVIEW_PACKET.md](REVIEW_PACKET.md).
