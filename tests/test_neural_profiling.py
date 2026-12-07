@@ -8,7 +8,13 @@ import random
 import unittest
 
 from memory_fabric_neural.capture.schema import SCHEMA_ID, ExecutionTrace
-from memory_fabric_neural.profiling.stats import bootstrap_ci, neuron_stats, random_control_stats
+from memory_fabric_neural.profiling.stats import (
+    bootstrap_ci,
+    frequency_matched_control,
+    magnitude_matched_control,
+    neuron_stats,
+    random_control_stats,
+)
 
 
 def _trace(values_per_token: list[list[float]]) -> ExecutionTrace:
@@ -75,6 +81,36 @@ class Bootstrap(unittest.TestCase):
 
     def test_empty_input_does_not_crash(self) -> None:
         self.assertEqual(bootstrap_ci([], random.Random(0)), (0.0, 0.0))
+
+
+class MatchedControls(unittest.TestCase):
+    """checklist 4.1/4.2 (NMO-053/NMO-074): frequency- and magnitude-matched controls, unlike
+    random_control_stats's shuffle-to-destroy approach, pick a real other neuron matched on the
+    relevant statistic -- an effect that reappears there was never specific to the target."""
+
+    def setUp(self) -> None:
+        # 4 neurons: 0 sparse+low (target), 1 sparse+low (its frequency+magnitude match),
+        # 2 dense+high, 3 dense+high (a worse match for neuron 0 on both statistics).
+        traces = [_trace([[0.0, 0.0, 9.0, 9.0] for _ in range(2)]
+                          + [[1.0, 1.0, 10.0, 10.0] for _ in range(8)])]
+        self.stats = {s.neuron: s for s in neuron_stats(traces, hook_point="mlp_post", layer=0)}
+        self.population = list(self.stats.values())
+
+    def test_frequency_matched_control_picks_the_closest_sparsity_not_the_target(self) -> None:
+        match = frequency_matched_control(self.stats[0], self.population)
+        self.assertNotEqual((match.neuron, match.layer, match.hook_point),
+                             (self.stats[0].neuron, self.stats[0].layer, self.stats[0].hook_point))
+        self.assertEqual(match.neuron, 1)
+
+    def test_magnitude_matched_control_picks_the_closest_mean_not_the_target(self) -> None:
+        match = magnitude_matched_control(self.stats[2], self.population)
+        self.assertEqual(match.neuron, 3)
+
+    def test_an_empty_population_raises_rather_than_returning_something_wrong(self) -> None:
+        with self.assertRaises(ValueError):
+            frequency_matched_control(self.stats[0], [self.stats[0]])
+        with self.assertRaises(ValueError):
+            magnitude_matched_control(self.stats[0], [self.stats[0]])
 
 
 if __name__ == "__main__":

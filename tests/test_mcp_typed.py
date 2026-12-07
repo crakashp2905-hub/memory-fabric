@@ -269,7 +269,7 @@ class TestVersion(unittest.TestCase):
         readme = (root / "README.md").read_text(encoding="utf-8")
         self.assertIn(f'appVersion: "{declared}"', chart)
         self.assertIn(f'tag: "{declared}"', values)
-        self.assertIn(f"source version {declared} in development", readme)
+        self.assertIn(f"source version {declared}", readme)
 
 
 if __name__ == "__main__":

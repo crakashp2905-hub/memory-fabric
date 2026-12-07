@@ -57,21 +57,29 @@ class Intervention:
     """One causal edit to apply during a forward pass (checklist 4.4): replace the activation
     at (hook_point, layer, token_pos) with `replacement`, or derive it from `kind` if no
     replacement is given. Applies only to that one forward call -- a backend must never let an
-    intervention touch its own stored weights (checklist: 'no permanent weight modification')."""
+    intervention touch its own stored weights (checklist: 'no permanent weight modification').
 
-    __slots__ = ("hook_point", "layer", "token_pos", "kind", "replacement")
+    `strength` (checklist 4.4, NMO-072: 'intervention strength and dose-response') blends the
+    original activation and the replacement: final = (1-strength)*original + strength*replacement.
+    1.0 (the default) is a full replacement, matching every intervention built before this field
+    existed; 0.0 is a no-op dose used as the dose-response curve's own zero point."""
+
+    __slots__ = ("hook_point", "layer", "token_pos", "kind", "replacement", "strength")
 
     KINDS = ("zero", "mean", "random", "resample", "matched_input")
 
     def __init__(self, hook_point: str, layer: int, token_pos: int, kind: str,
-                 replacement: list[float] | None = None) -> None:
+                 replacement: list[float] | None = None, strength: float = 1.0) -> None:
         if kind not in self.KINDS:
             raise ValueError(f"unknown intervention kind {kind!r}; known: {self.KINDS}")
+        if not 0.0 <= strength <= 1.0:
+            raise ValueError(f"strength must be in [0, 1], got {strength}")
         self.hook_point = hook_point
         self.layer = layer
         self.token_pos = token_pos
         self.kind = kind
         self.replacement = replacement
+        self.strength = strength
 
 
 class NeuralRuntime(abc.ABC):

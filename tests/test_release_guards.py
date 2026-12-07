@@ -190,6 +190,45 @@ class DependencyClosure(unittest.TestCase):
         self.assertIn("evaluator: COMPLETED", done.stdout)
 
 
+class ReleaseSeparation(unittest.TestCase):
+    """checklist 12 (NMO-267): 'separate core release, experimental observatory release and
+    scientifically qualified capabilities.' The three are separate distributions
+    (memory-fabric, memory-fabric-neural, memory-fabric-labs) with a one-way dependency: the
+    core never statically imports either of the other two. ``_labs_redirect.py`` is the one
+    deliberate exception -- a lazy, dynamic compatibility shim for pre-0.19.0 import paths, not
+    a static coupling, and its own docstring says so ("The core never imports them")."""
+
+    def test_the_core_package_never_statically_imports_the_observatory_or_labs(self) -> None:
+        import ast
+
+        for path in sorted((ROOT / "src" / "memory_fabric").rglob("*.py")):
+            if path.name == "_labs_redirect.py":
+                continue
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    names = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    names = [node.module]
+                else:
+                    continue
+                for name in names:
+                    top = name.split(".")[0]
+                    self.assertNotIn(
+                        top, ("memory_fabric_neural", "memory_fabric_labs"),
+                        f"{path.relative_to(ROOT)} statically imports {name}: the core release "
+                        "must not depend on the experimental observatory or labs release")
+
+    def test_the_three_releases_are_named_as_separate_distributions(self) -> None:
+        import tomllib
+
+        names = {
+            tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))["project"]["name"]
+            for rel in ("pyproject.toml", "neural/pyproject.toml", "labs/pyproject.toml")
+        }
+        self.assertEqual(names, {"memory-fabric", "memory-fabric-neural", "memory-fabric-labs"})
+
+
 class CiMatrix(unittest.TestCase):
     def test_core_tests_run_on_three_pythons_and_three_platforms(self) -> None:
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()

@@ -133,3 +133,26 @@ def random_control_stats(traces: list[ExecutionTrace], rng: random.Random, *, ho
             entropy=_entropy(values),
         ))
     return out
+
+
+def frequency_matched_control(target: NeuronStats, population: list[NeuronStats]) -> NeuronStats:
+    """checklist 4.1/4.2: 'frequency-matched ... control.' Unlike `random_control_stats()`
+    (which destroys structure by shuffling), this picks a *real* other neuron from `population`
+    whose activation frequency (sparsity) is closest to `target`'s. A finding attributed to
+    `target` that also appears in its frequency-matched control was never specific to that
+    neuron's identity -- only to how often any neuron like it fires."""
+    candidates = [c for c in population if (c.neuron, c.layer, c.hook_point)
+                  != (target.neuron, target.layer, target.hook_point)]
+    if not candidates:
+        raise ValueError("no candidate neurons in population to match against")
+    return min(candidates, key=lambda c: abs(c.sparsity - target.sparsity))
+
+
+def magnitude_matched_control(target: NeuronStats, population: list[NeuronStats]) -> NeuronStats:
+    """checklist 4.1/4.2: 'magnitude-matched ... control.' Same mechanism as
+    `frequency_matched_control()`, matched on mean activation magnitude instead of sparsity."""
+    candidates = [c for c in population if (c.neuron, c.layer, c.hook_point)
+                  != (target.neuron, target.layer, target.hook_point)]
+    if not candidates:
+        raise ValueError("no candidate neurons in population to match against")
+    return min(candidates, key=lambda c: abs(abs(c.mean) - abs(target.mean)))

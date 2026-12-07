@@ -17,7 +17,58 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Callable
 
+from ..capture.schema import ExecutionTrace
+
 ScoreFn = Callable[[frozenset], float]
+
+
+#: checklist 3.3: "version execution, trace, component, intervention and analysis schemas" --
+#: the versioned, serializable envelope for one attribution finding. None of RemovalEffect /
+#: SubstitutionEffect / RankedCandidate / BaselineComparison below carry a schema_id of their
+#: own; this wraps whichever one a caller persists or exports.
+ANALYSIS_SCHEMA_ID = "memory-fabric-neural.analysis-record.v1"
+
+ANALYSIS_KINDS = ("removal", "substitution", "ranked_candidate", "baseline_comparison")
+
+
+@dataclass
+class AnalysisRecord:
+    kind: str
+    payload: dict
+    schema_id: str = ANALYSIS_SCHEMA_ID
+
+    def __post_init__(self) -> None:
+        if self.kind not in ANALYSIS_KINDS:
+            raise ValueError(f"unknown analysis kind {self.kind!r}; known: {ANALYSIS_KINDS}")
+
+    @classmethod
+    def from_removal_effect(cls, e: "RemovalEffect") -> "AnalysisRecord":
+        return cls(kind="removal", payload={"memory_id": e.memory_id,
+                                             "score_with": e.score_with,
+                                             "score_without": e.score_without,
+                                             "effect": e.effect})
+
+    @classmethod
+    def from_substitution_effect(cls, e: "SubstitutionEffect") -> "AnalysisRecord":
+        return cls(kind="substitution",
+                    payload={"memory_id": e.memory_id, "substitute_id": e.substitute_id,
+                             "score_with_original": e.score_with_original,
+                             "score_with_substitute": e.score_with_substitute,
+                             "effect": e.effect})
+
+    @classmethod
+    def from_ranked_candidate(cls, c: "RankedCandidate") -> "AnalysisRecord":
+        return cls(kind="ranked_candidate",
+                    payload={"memory_id": c.memory_id, "effect": c.effect,
+                             "confidence_interval": list(c.confidence_interval),
+                             "abstain": c.abstain, "abstain_reason": c.abstain_reason})
+
+    @classmethod
+    def from_baseline_comparison(cls, b: "BaselineComparison") -> "AnalysisRecord":
+        return cls(kind="baseline_comparison",
+                    payload={"candidate_effects": dict(b.candidate_effects),
+                             "baseline_effects": dict(b.baseline_effects),
+                             "agreement": b.agreement()})
 
 
 @dataclass
@@ -50,6 +101,43 @@ def memory_removal_effects(score_fn: ScoreFn, memory_set: frozenset) -> list[Rem
     for m in memory_set:
         without = memory_set - {m}
         out.append(RemovalEffect(memory_id=m, score_with=baseline, score_without=score_fn(without)))
+    return out
+
+
+@dataclass
+class SubstitutionEffect:
+    """D_j^sub = S(f(x, M)) - S(f(x, M with m_j replaced by a matched substitute)) -- the
+    'matched substitution' variant checklist 5.1 asks for alongside removal. Unlike removal,
+    the memory slot stays occupied: a large substitution effect means *this memory's content*
+    mattered, not merely that *some* memory occupied that slot (which pure removal cannot
+    distinguish from a slot-presence effect)."""
+
+    memory_id: str
+    substitute_id: str
+    score_with_original: float
+    score_with_substitute: float
+
+    @property
+    def effect(self) -> float:
+        return self.score_with_original - self.score_with_substitute
+
+
+def memory_substitution_effects(score_fn: ScoreFn, memory_set: frozenset,
+                                 substitutes: dict[str, str]) -> list[SubstitutionEffect]:
+    """checklist 5.1: 'matched substitution experiments, controlling prompt length and position
+    where practical.' `substitutes` maps each memory_id to a caller-chosen matched replacement
+    (same length/position/type, etc.) -- the matching itself is the caller's responsibility,
+    since this module has no prompt-construction path to match against ('where practical' is
+    exactly this environment, where it currently is not)."""
+    baseline = score_fn(memory_set)
+    out = []
+    for memory_id, substitute_id in substitutes.items():
+        if memory_id not in memory_set:
+            raise ValueError(f"substitute given for {memory_id!r}, which is not in memory_set")
+        substituted = (memory_set - {memory_id}) | {substitute_id}
+        out.append(SubstitutionEffect(memory_id=memory_id, substitute_id=substitute_id,
+                                       score_with_original=baseline,
+                                       score_with_substitute=score_fn(substituted)))
     return out
 
 
@@ -130,3 +218,18 @@ def random_baseline(memory_set: frozenset, rng: random.Random) -> dict[str, floa
     """checklist 5.1: 'random ... baselines.' Assigns each memory an effect drawn independently
     of the real scoring function, so a candidate method must beat this to mean anything."""
     return {m: rng.uniform(-1.0, 1.0) for m in memory_set}
+
+
+def activation_frequency_baseline(traces: list[ExecutionTrace]) -> dict[str, float]:
+    """checklist 5.1: 'activation frequency ... baselines.' Assigns each memory an effect equal
+    to how many already-captured traces claim it among their memory_input_ids -- a naive
+    'memories used more often must matter more causally' baseline. A real attribution method
+    must beat this (per BaselineComparison.agreement()) to show it measures something beyond
+    simple usage counting. This counts real trace data; it does not run the real leave-one-out
+    CDM baseline this checklist item also names, which lives in memory_fabric_labs.causal_replay
+    and is reached only from memory_fabric_neural.integration (not yet built, per ADR 0005)."""
+    counts: dict[str, int] = {}
+    for trace in traces:
+        for memory_id in trace.memory_input_ids:
+            counts[memory_id] = counts.get(memory_id, 0) + 1
+    return {memory_id: float(count) for memory_id, count in counts.items()}

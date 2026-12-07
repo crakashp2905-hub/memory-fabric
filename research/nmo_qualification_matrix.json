@@ -1,0 +1,60 @@
+{
+  "schema": "memory-fabric-neural-qualification-matrix/1",
+  "generated_by": "neural/tools/gen_qualification_matrix.py",
+  "generated_from": "docs/NMO_FINAL_STATUS_2026-11-29.md#go-hold-per-release-gate",
+  "statuses": [
+    "PASS",
+    "FAIL",
+    "HOLD",
+    "NOT_RUN",
+    "BLOCKED_EXTERNAL",
+    "NOT_APPLICABLE"
+  ],
+  "gates": [
+    {
+      "gate": "G0 Architecture",
+      "status": "PASS",
+      "reason": "ADR 0005, baseline record, stability/dependency contracts, and the corrected-premise baseline are all in place and tested (dependency-closure test)."
+    },
+    {
+      "gate": "G1 Runtime",
+      "status": "HOLD",
+      "reason": "Interface, capability negotiation and trace validity are real and tested against the reference backend. \"Real-model parity\" is not met: no real model runs here (BLOCKED_RESOURCE)."
+    },
+    {
+      "gate": "G2 Attribution",
+      "status": "HOLD",
+      "reason": "Synthetic recovery, matched controls (random site/baseline), and uncertainty/abstention are implemented and tested. Real-model validation is not met (same blocker)."
+    },
+    {
+      "gate": "G3 Integration",
+      "status": "HOLD",
+      "reason": "Not started: no replay/CDM/retraction receipts exist yet."
+    },
+    {
+      "gate": "G4 Research",
+      "status": "HOLD",
+      "reason": "No preregistered held-out NMO study has run. Vega's own research status is independently GO-adjacent (SHADOW, QUALIFIED) but that is pre-existing work, not an NMO deliverable."
+    },
+    {
+      "gate": "G5 Security",
+      "status": "HOLD",
+      "reason": "A threat model, permission/audit model, receipt signing and checkpoint/tensor-shape validation are built and tested; worker containment, adversarial fuzzing and independent review are not \u2014 HOLD holds on those, not on an absence of any security work."
+    },
+    {
+      "gate": "G6 Performance",
+      "status": "HOLD",
+      "reason": "No measured hardware/workload envelope exists; nothing has run on real weights to measure."
+    },
+    {
+      "gate": "G7 Product",
+      "status": "HOLD",
+      "reason": "No SDK/CLI/dashboard surface for NMO exists; nothing to install, upgrade or roll back."
+    },
+    {
+      "gate": "G8 Release",
+      "status": "HOLD",
+      "reason": "Correctly: a HOLD gate cannot pass while G1-G7 are open. This is itself evidence the gate structure is being honored rather than bypassed."
+    }
+  ]
+}

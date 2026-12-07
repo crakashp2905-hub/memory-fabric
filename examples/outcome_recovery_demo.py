@@ -11,6 +11,10 @@ import memory_fabric
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(REPOSITORY_ROOT))
 
+try:
+    import memory_fabric_labs  # noqa: F401
+except ModuleNotFoundError:
+    sys.exit("This demo needs the research package: run `pip install ./labs` from the repository root.")
 from benchmarks.outcome_worlds import correction_after_plan_world  # noqa: E402
 from benchmarks.outcome_agents import (  # noqa: E402
     ActorRole, ExecutorActor, ObserverActor, PlannerActor, ToolDeclaration,

@@ -134,6 +134,29 @@ MUTANTS = [
     Mutant("a hostile source is not withheld", "src/memory_fabric/_fabric/retrieval.py",
            "        if not self.withhold_hostile_sources:\n            return eligible",
            "        return eligible", ("tests.test_source_notice.InProcess",)),
+    # checklist 8.2's own "security regression tests" (NMO-182), extended to memory_fabric_neural.
+    Mutant("a mechanistic receipt may carry authority other than 'none' (NMO ADR 0005)",
+           "neural/src/memory_fabric_neural/provenance/receipts.py",
+           "        if self.authority != \"none\":",
+           "        if False:", ("tests.test_neural_receipts",)),
+    Mutant("a neural graph edge may cross a tenant boundary (NMO-100)",
+           "neural/src/memory_fabric_neural/provenance/graph.py",
+           "        if self._nodes[edge.source].tenant != self._nodes[edge.target].tenant:",
+           "        if False:", ("tests.test_neural_graph",)),
+    Mutant("a pickle-format checkpoint is accepted under a renamed safe extension (NMO-025)",
+           "neural/src/memory_fabric_neural/runtime/checkpoint_security.py",
+           "    if _looks_like_pickle(header):",
+           "    if False:", ("tests.test_neural_checkpoint_security",)),
+    Mutant("a claim asserting weight unlearning is not rejected (NMO-142)",
+           "neural/src/memory_fabric_neural/provenance/retraction.py",
+           "    for term in FORBIDDEN_CLAIM_TERMS:\n        if term in lowered:\n"
+           "            raise WeightUnlearningClaimError(",
+           "    for term in FORBIDDEN_CLAIM_TERMS:\n        if False:\n"
+           "            raise WeightUnlearningClaimError(", ("tests.test_neural_retraction",)),
+    Mutant("raw content can be written into the append-only access audit log (NMO-176)",
+           "neural/src/memory_fabric_neural/runtime/audit.py",
+           "    if len(resource) > MAX_RESOURCE_IDENTIFIER_LENGTH:",
+           "    if False:", ("tests.test_neural_permissions",)),
 ]
 
 
