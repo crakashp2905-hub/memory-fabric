@@ -3594,11 +3594,17 @@
    "section": "12. Phase X \u2014 release gates and execution order",
    "subsection": "Completion rules for implementation agents",
    "text": "Run targeted tests, full regression gates and deliberately broken controls where applicable.",
-   "status": "NOT_STARTED",
-   "evidence": [],
-   "tests": [],
+   "status": "DONE",
+   "evidence": [
+    ".github/workflows/ci.yml",
+    "tools/mutation_check.py"
+   ],
+   "tests": [
+    "tests/test_suite_hygiene.py::TestCIRunner::test_ci_installs_pinned_pytest_and_collects_entire_tests_tree",
+    "tests/test_suite_hygiene.py::TestRegressionGatesAndDeliberatelyBrokenControls::test_ci_runs_mutation_check_against_a_nonempty_mutant_set"
+   ],
    "verified_sha": null,
-   "notes": ""
+   "notes": "Stale note: the practice this item describes already runs on every push, just never cross-referenced. Targeted tests = the exact pytest node ids every ledger item names, already checked passing by NMO-266's validator. Full regression gates = CI's test job, which installs pytest and runs the entire tests/ tree (test_ci_installs_pinned_pytest_and_collects_entire_tests_tree, pre-existing). Deliberately broken controls = tools/mutation_check.py's curated security-guard mutants, run by CI's dedicated mutation job -- confirmed, not just asserted, by a new test that the job actually invokes the script against a non-empty mutant set."
   },
   {
    "id": "NMO-273",
