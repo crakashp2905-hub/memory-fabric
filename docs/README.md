@@ -129,7 +129,7 @@ Every document in the repository, by what you are trying to do.
 | document | for |
 |---|---|
 | [../CHANGELOG.md](../CHANGELOG.md) | Every change |
-| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0, the latest release (`v0.19.0`) |
+| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0, the current source version (not yet tagged) |
 | [RELEASE_NOTES_0.13.0.md](RELEASE_NOTES_0.13.0.md) | 0.13.0 qualification baseline (untagged, unpublished) |
 | [RELEASE_NOTES_0.12.0.md](RELEASE_NOTES_0.12.0.md) | 0.12.0, in qualification |
 | [RELEASE_NOTES_0.11.0.md](RELEASE_NOTES_0.11.0.md) | 0.11.0 |

@@ -62,8 +62,8 @@ live agents rather than only RuleWorld. Neither is true at source version 0.19.0
 
 | version | status | support statement |
 |---|---|---|
-| v0.19.0 | latest released Git tag; not published on PyPI | The current release; the support windows below apply to it. |
-| v0.11.0 | earlier Git tag; not published on PyPI | Historical tagged release; upgrade to v0.19.0 ([MIGRATION.md](docs/MIGRATION.md)). |
+| 0.19.0 | current source version; not yet tagged; not published on PyPI | Release notes are ready; the support windows below apply once it is tagged. |
+| v0.11.0 | latest Git tag; not published on PyPI | The latest tagged release; upgrade to 0.19.0 from source ([MIGRATION.md](docs/MIGRATION.md)). |
 | 0.12.0 and 0.13.0 notes | qualification snapshots; untagged | Not releases and not supported package versions. |
 
 The support windows below apply to tagged releases; this table does not claim
