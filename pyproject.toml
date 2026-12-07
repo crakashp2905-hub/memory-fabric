@@ -52,7 +52,7 @@ oauth = ["PyJWT[crypto]>=2.10,<3"]
 # PDF import (knowledge_compiler.compile_pdf): the text layer, no OCR.
 pdf = ["pypdf>=4"]
 # Trained retrieval (memory_fabric.retrievers): ONNX models on CPU, no PyTorch.
-retrieval = ["fastembed>=0.5"]
+retrieval = ["fastembed>=0.9.1"]
 # The same with sentence-transformers, for teams already on PyTorch or a GPU.
 retrieval-torch = ["sentence-transformers>=3"]
 
