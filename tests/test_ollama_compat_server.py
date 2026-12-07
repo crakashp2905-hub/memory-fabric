@@ -90,6 +90,13 @@ def test_several_calls_in_one_reply_are_all_found():
         == ["a", "b"]
 
 
+def test_a_call_wrapped_in_the_schema_shape_is_unwrapped():
+    text = ('{"tool": "recall", "arguments": {"properties": {"query": "seals"}, '
+            '"required": ["query"]}}')
+    assert srv.parse_tool_calls(text, [TOOL]) == [
+        {"function": {"name": "recall", "arguments": {"query": "seals"}}}]
+
+
 def test_no_tools_offered_means_no_calls_even_if_the_text_looks_like_one():
     assert srv.parse_tool_calls('{"tool": "recall", "arguments": {}}', None) == []
 
