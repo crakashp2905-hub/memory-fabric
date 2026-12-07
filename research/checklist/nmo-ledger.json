@@ -335,7 +335,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": "Requires transformers + torch (CPU wheel alone ~900MB) and real model weights on a container with ~5.5GB free disk shared with unrelated in-flight work; judged too risky to attempt here. Needs an environment with headroom for the tensor runtime and weights, or network/disk limits raised."
+   "notes": "Attempted at this commit, given fresh disk headroom (df -h / showed 5.3GB free, up from the ~5.5GB-shared-with-in-flight-work assessment this note previously cited). Found two independent, concrete blockers, not a disk-margin judgment call: (1) the CPU-only wheel index (download.pytorch.org/whl/cpu) is denied by this environment's outbound network policy -- 403 from the agent proxy, no rule allows that host; (2) the reachable default PyPI index resolves torch to a CUDA-bundled build whose own dependency set (triton 285.7MB, nvidia-cublas/cudnn/cusolver/nccl/nvshmem, cuda-toolkit) runs well into multiple GB before any model weights -- not the ~1.5-2GB CPU-only footprint this note previously estimated. Neither condition is resolved by having more disk; it needs the environment's network allowlist widened to the CPU-only index (a deliberate, human-approved environment setting, not something to change unilaterally from inside a session), or a pre-built CPU-only runtime image. Still BLOCKED_RESOURCE."
   },
   {
    "id": "NMO-024",

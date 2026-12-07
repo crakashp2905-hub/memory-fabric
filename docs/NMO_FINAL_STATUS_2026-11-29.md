@@ -1231,18 +1231,39 @@ and their results in prose -- the same floor NMO-270 already enforces. NMO-271 m
 `NOT_STARTED` -> `DONE` on a pure cross-reference; no new test was needed because the two that
 already exist already prove it.
 
+### Forty-first pass (2026-12-06): actually attempting the tensor runtime, and finding the real blocker (NMO-023)
+
+With the container showing more disk headroom than the original assessment below (5.3GB free
+rather than "~5.5GB shared with unrelated in-flight work"), and an explicit go-ahead to attempt
+it, this pass tried the install rather than continuing to reason about it secondhand. Two
+concrete, independent blockers turned up, neither of which is a disk-margin judgment call:
+(1) the CPU-only wheel index (`download.pytorch.org/whl/cpu`) is denied by this environment's
+outbound network policy — a 403 from the agent proxy, "no rule or network setting allows this
+host"; (2) the only reachable index (default PyPI) resolves `torch` to a CUDA-bundled build whose
+dependency closure — `triton` alone at 285.7MB, plus `nvidia-cublas`/`cudnn`/`cusolver`/`nccl`/
+`nvshmem`, a full `cuda-toolkit` — runs to multiple gigabytes before any model weights, not the
+~1.5-2GB a CPU-only install was estimated at. Neither condition is fixed by more disk: the first
+needs the environment's network allowlist widened to the CPU-only index (a deliberate,
+human-approved environment setting — not something to change unilaterally from inside a session,
+and out of scope for this pass), the second needs a pre-built CPU-only image or a registry mirror
+that does not pull CUDA transitively. `NMO-023`'s note is corrected with these specifics in place
+of the earlier, now-superseded disk-budget framing; it stays `BLOCKED_RESOURCE`, for a sharper
+and more actionable reason than before. No new code, test or ledger status change beyond that one
+note — this is a correction to the record, not a new capability.
+
 ## What was not built, and exactly why (NOT_STARTED / BLOCKED)
 
 * **Every item that needs a real tensor runtime** (a real transformer backend, real Vega model
   instrumentation, real Qwen-family qualification, sparse autoencoders, attention/circuit
   discovery on real weights): `torch`/`transformers` are not installed in this execution
-  environment, and installing them was judged too risky to attempt — the CPU wheel for `torch`
-  alone is ~900MB against a container with ~5.5GB of writable disk shared with unrelated
-  in-flight git/CI work. This is recorded as `BLOCKED_RESOURCE` (6 items) rather than attempted
+  environment. Installing was attempted (see the forty-first pass above) and blocked on two
+  concrete grounds: the CPU-only wheel index is denied by this environment's network policy, and
+  the only reachable index (default PyPI) pulls a multi-gigabyte CUDA dependency closure rather
+  than a CPU-only build. This is recorded as `BLOCKED_RESOURCE` (6 items) rather than attempted
   and silently failed, or skipped without explanation. It is not a hardware limitation in the
   Apple-Silicon sense (that is a separate, also-honest `BLOCKED_HARDWARE` item) — it is a
-  disk/network budget judgment call in *this* container, reversible in an environment with more
-  headroom.
+  network-policy and package-selection blocker in *this* container, reversible with a widened
+  network allowlist or a CPU-only image, not simply more disk.
 * **This bullet described Phases V-IX as entirely `NOT_STARTED` as of the first pass; later
   passes (see above, and the per-phase table below) built the generic-infrastructure parts of
   Phases V, VI, VII and IX that need no real model.** What remains in those phases — building
