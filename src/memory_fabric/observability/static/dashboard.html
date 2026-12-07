@@ -826,6 +826,7 @@ async function loadOverview() {
       <div class="n">${n}</div><div class="k">${esc(k)}</div></button>`)
     .join("");
   for (const b of $("tiles").querySelectorAll("[data-goto]")) b.addEventListener("click", () => showTab(b.dataset.goto));
+  api("/api/review").then((rev) => setWaitingTile(rev.length)).catch(() => {});
 
   $("diagnostics").innerHTML = o.diagnostics.length
     ? `<h2>What this store can and cannot tell you</h2>` +
@@ -1946,8 +1947,14 @@ function renderHero(o, att, rev, acts) {
         <button class="link" data-goto="graph">knowledge map</button>.</p></div></div>`;
   requestAnimationFrame(() => { const a = $("hero-arc"); if (a) { a.style.transition = "stroke-dashoffset 1s ease"; a.setAttribute("stroke-dashoffset", off); } });
   for (const b of $("hero").querySelectorAll("[data-goto]")) b.addEventListener("click", () => showTab(b.dataset.goto));
-  const waiting = document.querySelector('#tiles [data-goto="review"]');   // one number for "waiting for review"
-  if (waiting) { waiting.querySelector(".n").textContent = rev.length; waiting.classList.toggle("warn", rev.length > 0); }
+  setWaitingTile(rev.length);
+}
+
+// The review queue, not the candidate state count, is the one number for "waiting for review":
+// it also holds quarantined memories that await a person.
+function setWaitingTile(n) {
+  const waiting = document.querySelector('#tiles [data-goto="review"]');
+  if (waiting) { waiting.querySelector(".n").textContent = n; waiting.classList.toggle("warn", n > 0); }
 }
 
 /* ---------- agents ---------- */
