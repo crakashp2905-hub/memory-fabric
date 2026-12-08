@@ -45,3 +45,32 @@ def test_windows_group_episodes_by_time():
 def test_task_draws_come_from_the_agents_rng():
     w = lv.World(0)
     assert w.task(random.Random(5)) == w.task(random.Random(5))
+
+
+def test_gated_agent_counts_a_locked_store_and_keeps_going(monkeypatch):
+    import sqlite3
+    import threading
+
+    calls = {"n": 0}
+
+    class Fabric:
+        def __init__(self, db):
+            pass
+
+        def start_episode(self, *a, **k):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise sqlite3.OperationalError("database is locked")
+            stop.set()
+            raise sqlite3.OperationalError("database is locked")
+
+        def close(self):
+            pass
+
+    stop = threading.Event()
+    monkeypatch.setattr(lv, "MemoryFabric", Fabric)
+    monkeypatch.setattr(lv, "ActionGate", lambda *a, **k: None)
+    ledger = lv.Ledger()
+    lv.gated_agent("g", "m", "db", lv.World(1), ledger, None, stop, 1)
+    assert calls["n"] == 2
+    assert ledger.errors == ["g store: database is locked"] * 2

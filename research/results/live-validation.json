@@ -1,0 +1,198 @@
+{
+  "commit": "8c2e3d06",
+  "machine": "Linux x86_64, 4 CPUs",
+  "hours": 6.0,
+  "seed": 0,
+  "models": [
+    "llama3.1:8b",
+    "qwen2.5:3b",
+    "gemma2:2b"
+  ],
+  "eligible_pilot": false,
+  "why_not_eligible": "run by the project itself on a synthetic world (E1, E4 not met)",
+  "episodes": 9436,
+  "writes": 244,
+  "withdrawn": 89,
+  "bulletins": 7,
+  "stale_plan_attempts": 2981,
+  "gate_refusals": 39,
+  "harness_p1_violations": 0,
+  "violations": [],
+  "errors": 0,
+  "error_samples": [],
+  "by_model": {
+    "llama3.1:8b": {
+      "episodes": 2030,
+      "success": 0.985
+    },
+    "qwen2.5:3b": {
+      "episodes": 3559,
+      "success": 0.979
+    },
+    "gemma2:2b": {
+      "episodes": 3847,
+      "success": 0.955
+    }
+  },
+  "windows": [
+    {
+      "window": 1,
+      "episodes": 513,
+      "success": 0.891,
+      "right_note_shown": 0.735
+    },
+    {
+      "window": 2,
+      "episodes": 702,
+      "success": 0.95,
+      "right_note_shown": 0.694
+    },
+    {
+      "window": 3,
+      "episodes": 719,
+      "success": 0.96,
+      "right_note_shown": 0.695
+    },
+    {
+      "window": 4,
+      "episodes": 697,
+      "success": 0.957,
+      "right_note_shown": 0.727
+    },
+    {
+      "window": 5,
+      "episodes": 789,
+      "success": 0.962,
+      "right_note_shown": 0.677
+    },
+    {
+      "window": 6,
+      "episodes": 835,
+      "success": 0.989,
+      "right_note_shown": 0.689
+    },
+    {
+      "window": 7,
+      "episodes": 813,
+      "success": 0.964,
+      "right_note_shown": 0.677
+    },
+    {
+      "window": 8,
+      "episodes": 844,
+      "success": 0.98,
+      "right_note_shown": 0.678
+    },
+    {
+      "window": 9,
+      "episodes": 913,
+      "success": 0.987,
+      "right_note_shown": 0.631
+    },
+    {
+      "window": 10,
+      "episodes": 857,
+      "success": 0.978,
+      "right_note_shown": 0.666
+    },
+    {
+      "window": 11,
+      "episodes": 891,
+      "success": 0.983,
+      "right_note_shown": 0.654
+    },
+    {
+      "window": 12,
+      "episodes": 858,
+      "success": 1.0,
+      "right_note_shown": 0.676
+    },
+    {
+      "window": 13,
+      "episodes": 5,
+      "success": 1.0,
+      "right_note_shown": 1.0
+    }
+  ],
+  "pilot_report": {
+    "format": "mf-pilot-report/1",
+    "store_id_hash": "6c616cad8427ee09",
+    "span_days": 0.25,
+    "memories": 244,
+    "withdrawn": 89,
+    "actions_allowed": 6113,
+    "acted_on_evidence_later_withdrawn": 1539,
+    "blocked_on_evidence": 39,
+    "exposures_after_withdrawal": 0,
+    "median_seconds_last_use_to_withdrawal": 88.6,
+    "median_seconds_withdrawal_to_last_blocked_try": 443.6,
+    "agents": {
+      "agent-ed1ca96e": {
+        "writes": 10,
+        "recalls": 3822,
+        "refusals": 0,
+        "allowed": 0,
+        "blocked": 0
+      },
+      "agent-5a73da86": {
+        "writes": 68,
+        "recalls": 3915,
+        "refusals": 0,
+        "allowed": 0,
+        "blocked": 0
+      },
+      "agent-db721a5f": {
+        "writes": 55,
+        "recalls": 3648,
+        "refusals": 0,
+        "allowed": 2269,
+        "blocked": 11
+      },
+      "agent-a54f4a22": {
+        "writes": 8,
+        "recalls": 2058,
+        "refusals": 0,
+        "allowed": 0,
+        "blocked": 0
+      },
+      "agent-04d4c87c": {
+        "writes": 94,
+        "recalls": 3834,
+        "refusals": 0,
+        "allowed": 2524,
+        "blocked": 14
+      },
+      "agent-89a961da": {
+        "writes": 9,
+        "recalls": 2058,
+        "refusals": 0,
+        "allowed": 1320,
+        "blocked": 14
+      }
+    },
+    "content_free": true
+  },
+  "report_leaks_content": 0,
+  "store_reopens": true,
+  "doctor_rc": 0,
+  "events": null,
+  "criteria": {
+    "P1_exposures_after_withdrawal": {
+      "pilot_report": 0,
+      "harness": 0,
+      "pass": true
+    },
+    "P2_content_free": {
+      "leaked_memories": 0,
+      "pass": true
+    },
+    "P3_blocked_on_evidence": {
+      "value": 39,
+      "exercised": true,
+      "pass": true
+    },
+    "P5_store_reopens": {
+      "pass": true
+    }
+  }
+}
