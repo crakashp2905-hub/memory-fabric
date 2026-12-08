@@ -44,6 +44,7 @@ import platform
 import random
 import re
 import secrets
+import sqlite3
 import subprocess
 import threading
 import time
@@ -286,6 +287,15 @@ def gated_agent(name: str, model: str, db: str, world: World, ledger: Ledger,
             except OllamaError as exc:
                 ledger.errors.append(f"{name} model: {exc}"[:200])
                 stop.wait(5)
+            except sqlite3.OperationalError as exc:
+                # A writer that outwaits the busy timeout gets a retriable error
+                # (docs/TROUBLESHOOTING.md). Count it and go on; the transaction
+                # rolled back, so nothing was half-written.
+                ledger.errors.append(f"{name} store: {exc}"[:200])
+                stop.wait(2)
+    except Exception as exc:  # noqa: BLE001 - the run reports an agent's death, not hides it
+        ledger.errors.append(f"{name} died: {type(exc).__name__}: {exc}"[:300])
+        raise
     finally:
         fabric.close()
 

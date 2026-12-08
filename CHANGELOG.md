@@ -41,6 +41,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   open-weight model agents on a store for days. HTTP agents and gated SDK
   agents, a world whose answers change on a schedule, an operator loop, and
   the pilot acceptance criteria checked at the end.
+- A 6-hour live validation with `llama3.1:8b`, `qwen2.5:3b` and `gemma2:2b`
+  ([research/results/live-validation.md](research/results/live-validation.md)).
+  P1, P2, P3 and P5 pass. P4 has one Medium finding: SQLite's 5 s busy timeout
+  was exceeded under seven concurrent writers. The harness now counts and
+  retries that error instead of losing the agent.
 
 ## [0.19.0] - 2026-12-07
 
