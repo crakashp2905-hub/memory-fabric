@@ -113,6 +113,11 @@ started*, directly from every response, independently of the store's own
 report. A short run (`--hours 0.25 --no-write`) is a smoke test of the whole
 stack.
 
+In a 6-hour run with the three models above, one gated agent's write waited
+past the 5 s busy timeout ([TROUBLESHOOTING.md](TROUBLESHOOTING.md#the-database-is-locked--writes-time-out)).
+For long runs with many writers, serve agents through one `agent-api` rather
+than giving each its own store handle.
+
 To run your own agents instead, keep the same three roles: agents that recall
 and write, an environment that verifies outcomes (never the agent itself), and
 an operator that reviews.

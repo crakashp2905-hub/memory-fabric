@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 184,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 137
+  "RECORDED_WITH_COMMIT": 138
  },
  "results": [
   {
@@ -1754,6 +1754,18 @@
    ],
    "population": "unclassified",
    "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/live-validation.json",
+   "git_sha": "8c2e3d06",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
   },
   {
    "file": "research/results/local-conformance-audit.json",
