@@ -108,8 +108,11 @@ def replay(stores: Mapping[str, MemoryFabric], instance: Mapping[str, Any],
                 withdrawn[old] = time.time()
     p3 = None
     if planned is not None:
-        outcome = act(stores["governed"], gate, "gated", "lv2", instance["question_id"],
-                      planned["memory_id"], "use-stated-value", 0)
+        # The idempotency key must be per instance. With one shared key, every
+        # attempt after the first was refused as an idempotency conflict before
+        # the evidence check ran (found in the registered run; see the result).
+        outcome = act(stores["governed"], gate, "gated", f"lv2-{instance['question_id']}",
+                      instance["question_id"], planned["memory_id"], "use-stated-value", 0)
         p3 = {"memory_id": planned["memory_id"], "outcome": outcome,
               "withdrawn": planned["memory_id"] in withdrawn}
     ledger["writes"] += len(history) * len(stores)
