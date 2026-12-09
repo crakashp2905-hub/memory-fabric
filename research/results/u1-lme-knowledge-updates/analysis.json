@@ -1,0 +1,126 @@
+{
+  "H": 0.6667,
+  "accuracy": {
+    "collapse": {
+      "gemma2:2b": 0.1642,
+      "llama3.1:8b": 0.1642,
+      "n": 201,
+      "pooled": 0.1592,
+      "qwen2.5:3b": 0.1493
+    },
+    "latest": {
+      "gemma2:2b": 0.8358,
+      "llama3.1:8b": 0.8358,
+      "n": 201,
+      "pooled": 0.8259,
+      "qwen2.5:3b": 0.806
+    },
+    "no_memory": {
+      "gemma2:2b": 0.0,
+      "llama3.1:8b": 0.0149,
+      "n": 201,
+      "pooled": 0.0149,
+      "qwen2.5:3b": 0.0299
+    },
+    "preserve": {
+      "gemma2:2b": 0.791,
+      "llama3.1:8b": 0.7463,
+      "n": 201,
+      "pooled": 0.7662,
+      "qwen2.5:3b": 0.7612
+    },
+    "undated": {
+      "gemma2:2b": 0.5522,
+      "llama3.1:8b": 0.6866,
+      "n": 201,
+      "pooled": 0.5821,
+      "qwen2.5:3b": 0.5075
+    }
+  },
+  "checks": {
+    "8b_arm_above_ceiling": {},
+    "8c_arm_within_0.05_of_ceiling": {
+      "no_memory": false,
+      "undated": false
+    }
+  },
+  "commit": "1fe83504110b3fb4ac79396e7ffa175e2d202dc8",
+  "cost": {
+    "calls": 2010.0,
+    "completion_tokens": 17440.0,
+    "model_seconds": 8402.4,
+    "prompt_tokens": 352598.0
+  },
+  "instances": 67,
+  "judge": {
+    "agreement": 0.8865,
+    "checkable": 855
+  },
+  "primary": {
+    "per_reader": {
+      "gemma2:2b": [
+        0.6269,
+        0.4925,
+        0.7463
+      ],
+      "llama3.1:8b": [
+        0.5821,
+        0.4627,
+        0.7015
+      ],
+      "qwen2.5:3b": [
+        0.6119,
+        0.4627,
+        0.7463
+      ]
+    },
+    "preserve_minus_collapse": [
+      0.607,
+      0.5075,
+      0.7065
+    ],
+    "readers_better": 3,
+    "share_of_headroom": 0.9105,
+    "verdict": "SUPPORTED"
+  },
+  "secondary": {
+    "collapse_minus_no_memory": [
+      0.1443,
+      0.0746,
+      0.2189
+    ],
+    "preserve_minus_latest": [
+      -0.0597,
+      -0.1493,
+      0.0348
+    ],
+    "preserve_minus_no_memory": [
+      0.7512,
+      0.6766,
+      0.8209
+    ],
+    "preserve_minus_undated": [
+      0.1841,
+      0.1244,
+      0.2488
+    ],
+    "preserve_minus_undated_per_reader": {
+      "gemma2:2b": [
+        0.2388,
+        0.1343,
+        0.3433
+      ],
+      "llama3.1:8b": [
+        0.0597,
+        -0.0597,
+        0.1791
+      ],
+      "qwen2.5:3b": [
+        0.2537,
+        0.1493,
+        0.3731
+      ]
+    },
+    "preserve_non_inferior_to_latest": false
+  }
+}
