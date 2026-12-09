@@ -128,6 +128,10 @@ def analyse(rows: Sequence[dict[str, Any]], notes: Sequence[dict[str, Any]],
         matrix(cells, [units[rng.randrange(len(units))] for _ in units]), models)
         for _ in range(draws))
     lo, hi = boot[int(0.025 * draws)], boot[int(0.975 * draws)]
+    # D is a rational number (sums of 0/1 cells over n units). Rounding to 9
+    # places keeps float noise from deciding a bound that is exactly 0.05:
+    # the registered margin is the closed interval [-0.05, +0.05].
+    lo, hi, d = round(lo, 9), round(hi, 9), round(d, 9)
     if lo > 0.0 and d >= 0.05:
         verdict = "NOT PORTABLE"
     elif lo >= -0.05 and hi <= 0.05:
