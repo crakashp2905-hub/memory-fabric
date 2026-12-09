@@ -1,0 +1,1 @@
+{"abstention": false, "arm": "no_memory", "calls": 2.0, "completion_tokens": 6.0, "correct": false, "fold": 0, "prompt_tokens": 229.0, "qid": "71315a70", "reader": "llama3.1:8b", "response": "I don't know.", "seconds": 7.38, "string_match": false, "t": 1796815499.9213727}
