@@ -1058,7 +1058,17 @@ class RetrievalMixin(FabricCore):
         return Eligible(state.memories, (admits,))
 
     def hostile_authors(self) -> frozenset[str]:
-        """Authors caught injecting, here or by a peer's authenticated notice. Cached per log head."""
+        """Authors caught injecting, here or by a peer's authenticated notice.
+
+        Names only, for display. Withholding uses the tenant-scoped set, so a
+        source caught in one tenant is not withheld from another.
+        """
+        from .. import hindsight
+
+        return frozenset(hindsight.unscoped(entry) for entry in self._hostile_scoped())
+
+    def _hostile_scoped(self) -> frozenset[str]:
+        """`hindsight.discredited_authors(HOSTILE)`, cached per log head."""
         from .. import hindsight
 
         head = self._seen_seq
@@ -1080,10 +1090,12 @@ class RetrievalMixin(FabricCore):
         """
         if not self.withhold_hostile_sources:
             return eligible
-        bad = self.hostile_authors() - {reader} if reader else self.hostile_authors()
+        from ..hindsight import discredited, unscoped
+
+        hostile = self._hostile_scoped()
+        bad = frozenset(b for b in hostile if unscoped(b) != reader) if reader else hostile
         if not bad:
             return eligible
-        from ..hindsight import discredited
 
         if isinstance(eligible, Eligible):
             return eligible.narrow(lambda m: not discredited(m, bad))
