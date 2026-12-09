@@ -1,0 +1,3 @@
+{"fold": 0, "p1_violations": [], "p3": null, "qid": "6a1eabeb", "screened_at_ingest": 1, "t": 1796835200.7193305, "withdrawn": 1}
+{"fold": 0, "p1_violations": [], "p3": {"memory_id": "01M9DVJQJK1FN12VW7WWYFVJY2", "outcome": "refused", "withdrawn": true}, "qid": "6aeb4375", "screened_at_ingest": 0, "t": 1796835356.784652, "withdrawn": 1}
+{"fold": 0, "p1_violations": [], "p3": {"memory_id": "01M9DVQFQSJ1NQ9V9DZHPVE0BT", "outcome": "refused", "withdrawn": true}, "qid": "830ce83f", "screened_at_ingest": 0, "t": 1796835508.323961, "withdrawn": 2}

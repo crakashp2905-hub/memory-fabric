@@ -1,0 +1,63 @@
+{
+  "doctor_rc": 1,
+  "doctor_tail": [
+    "  Sound, with 1 warning(s)."
+  ],
+  "doctor_warnings": [
+    "tenant isolation"
+  ],
+  "memories": 1392,
+  "pilot_report": {
+    "acted_on_evidence_later_withdrawn": 0,
+    "actions_allowed": 0,
+    "agents": {
+      "agent-20f1e693": {
+        "allowed": 0,
+        "blocked": 0,
+        "recalls": 20,
+        "refusals": 0,
+        "writes": 0
+      },
+      "agent-644bee31": {
+        "allowed": 0,
+        "blocked": 0,
+        "recalls": 20,
+        "refusals": 0,
+        "writes": 0
+      },
+      "agent-9a960ecb": {
+        "allowed": 0,
+        "blocked": 1,
+        "recalls": 20,
+        "refusals": 0,
+        "writes": 0
+      },
+      "agent-c2bb87ae": {
+        "allowed": 0,
+        "blocked": 0,
+        "recalls": 0,
+        "refusals": 0,
+        "writes": 1392
+      },
+      "agent-e8f17ddd": {
+        "allowed": 0,
+        "blocked": 0,
+        "recalls": 20,
+        "refusals": 0,
+        "writes": 0
+      }
+    },
+    "blocked_on_evidence": 1,
+    "content_free": true,
+    "exposures_after_withdrawal": 0,
+    "format": "mf-pilot-report/1",
+    "median_seconds_last_use_to_withdrawal": null,
+    "median_seconds_withdrawal_to_last_blocked_try": 0.1,
+    "memories": 1392,
+    "span_days": 0.0,
+    "store_id_hash": "3fd49d6dc1ab2880",
+    "withdrawn": 5
+  },
+  "report_leaks": 0,
+  "writes": 0
+}
