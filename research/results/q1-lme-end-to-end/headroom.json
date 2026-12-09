@@ -1,0 +1,11 @@
+{
+  "8c_no_memory_maxes_metric": false,
+  "8c_vector_maxes_metric": true,
+  "H": 0.04,
+  "commit": "d199f3e1a6f1ac778875f903bf61c31cfd2c3912",
+  "degenerate_headroom": true,
+  "no_memory": 0.05,
+  "oracle": 0.6233,
+  "proceed": false,
+  "vector": 0.5833
+}

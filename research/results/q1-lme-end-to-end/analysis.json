@@ -1,0 +1,103 @@
+{
+  "accuracy": {
+    "no_memory": {
+      "by_fold": {
+        "0": 0.0333,
+        "1": 0.0333,
+        "2": 0.0667,
+        "3": 0.1,
+        "4": 0.0167
+      },
+      "by_reader": {
+        "gemma2:2b": 0.02,
+        "llama3.1:8b": 0.06,
+        "qwen2.5:3b": 0.07
+      },
+      "by_type": {
+        "knowledge-update": 0.0,
+        "multi-session": 0.1373,
+        "single-session-assistant": 0.1373,
+        "single-session-preference": 0.0196,
+        "single-session-user": 0.0,
+        "temporal-reasoning": 0.0
+      },
+      "n": 300,
+      "pooled": 0.05,
+      "turn_recall": 0.0
+    },
+    "oracle": {
+      "by_fold": {
+        "0": 0.6333,
+        "1": 0.7,
+        "2": 0.6333,
+        "3": 0.5833,
+        "4": 0.5667
+      },
+      "by_reader": {
+        "gemma2:2b": 0.58,
+        "llama3.1:8b": 0.66,
+        "qwen2.5:3b": 0.63
+      },
+      "by_type": {
+        "knowledge-update": 0.8431,
+        "multi-session": 0.5882,
+        "single-session-assistant": 0.8627,
+        "single-session-preference": 0.0392,
+        "single-session-user": 0.9167,
+        "temporal-reasoning": 0.5
+      },
+      "n": 300,
+      "pooled": 0.6233,
+      "turn_recall": 1.0
+    },
+    "vector": {
+      "by_fold": {
+        "0": 0.7167,
+        "1": 0.6,
+        "2": 0.5,
+        "3": 0.5833,
+        "4": 0.5167
+      },
+      "by_reader": {
+        "gemma2:2b": 0.58,
+        "llama3.1:8b": 0.61,
+        "qwen2.5:3b": 0.56
+      },
+      "by_type": {
+        "knowledge-update": 0.8431,
+        "multi-session": 0.3922,
+        "single-session-assistant": 0.8627,
+        "single-session-preference": 0.0784,
+        "single-session-user": 0.8333,
+        "temporal-reasoning": 0.5
+      },
+      "n": 300,
+      "pooled": 0.5833,
+      "turn_recall": 0.8677
+    }
+  },
+  "commit": "d199f3e1a6f1ac778875f903bf61c31cfd2c3912",
+  "cost": {
+    "calls": 1800.0,
+    "completion_tokens": 29714.0,
+    "model_seconds": 18067.1,
+    "prompt_tokens": 783015.0,
+    "rows": 900
+  },
+  "headroom": {
+    "8c_no_memory_maxes_metric": false,
+    "8c_vector_maxes_metric": true,
+    "H": 0.04,
+    "degenerate_headroom": true,
+    "no_memory": 0.05,
+    "oracle": 0.6233,
+    "proceed": false,
+    "vector": 0.5833
+  },
+  "judge": {
+    "agreement": 0.8924,
+    "checkable": 567,
+    "judge_no_string_yes": 14,
+    "judge_yes_string_no": 47
+  }
+}
