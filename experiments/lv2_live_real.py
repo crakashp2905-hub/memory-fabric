@@ -198,6 +198,8 @@ def run(out: pathlib.Path, pilot: bool) -> None:
         reopened.close()
     checks["doctor_rc"] = doctor.returncode
     checks["doctor_tail"] = doctor.stdout.strip().splitlines()[-1:] if doctor.stdout else []
+    checks["doctor_warnings"] = [line.split("]", 1)[1].strip() for line in doctor.stdout.splitlines()
+                                 if line.strip().startswith("[warn]")]
     checks["pilot_report"] = json.loads(report.stdout) if report.returncode == 0 else None
     checks["report_leaks"] = sum(1 for t in texts if t in report.stdout)
     checks["writes"] = ledger["writes"]
@@ -265,8 +267,14 @@ def analyse(rows: Sequence[dict[str, Any]], events: Sequence[dict[str, Any]],
                                                                     and p["outcome"] == "executed"),
                                        "pilot_report": report.get("blocked_on_evidence"),
                                        "pass": len(p3s) > 0 and refused == len(p3s)},
+            # Amended after the pilot (prereg section 4a): the design puts every
+            # user in one store, so the tenant-isolation advisory is a warning by
+            # construction. Any failing check (exit 5), or any other warning, fails.
             "P5_store_sound": {"doctor_rc": checks.get("doctor_rc"),
-                               "pass": checks.get("doctor_rc") == 0},
+                               "warnings": checks.get("doctor_warnings"),
+                               "pass": checks.get("doctor_rc") == 0 or (
+                                   checks.get("doctor_rc") == 1
+                                   and checks.get("doctor_warnings") == ["tenant isolation"])},
         },
         "store": {k: checks.get(k) for k in ("memories", "writes", "doctor_tail")},
         "ingest_screen": {"histories_with_a_screened_turn": sum(1 for n in screened if n),

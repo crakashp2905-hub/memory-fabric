@@ -68,6 +68,25 @@ statements carry context the answer needs, and the governed store loses them.
 
 P4, open defects, is assessed by hand in the result, as before.
 
+### 4a. Amendment after the pilot, before the registered run (2026-12-09)
+
+The pilot showed P5 as written cannot pass under this design. `doctor` exits
+0 only when every check is clean, exits 1 when a check warns, and exits 5 when
+one fails. The pilot store passed every check but one, which warned:
+
+> tenant isolation: 3 tenants in one store … the boundary holds, but one file
+> is one blast radius
+
+§2 puts every user in one store as a separate tenant, so this advisory
+appears on every run by construction. It is about deployment topology, not
+store soundness.
+
+**Amended P5:** `doctor` exits 0, *or* exits 1 with `tenant isolation` as its
+only warning. Any failing check (exit 5) or any other warning fails P5.
+
+Nothing else changes. The pilot is not counted, and the amendment was
+committed before the registered run started.
+
 ## 5. Secondary
 
 - The **stale-exposure rate** (a superseded statement in the top 10) and the
