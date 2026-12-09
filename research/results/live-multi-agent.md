@@ -77,7 +77,7 @@ Interleaving three models cost a cold load on every switch — the first version
 
 1. **10 usable trials, one reader model.** Enough for an 80%-vs-0% contrast, not for fine distinctions.
 2. **The disagreement is planted**, not emergent. Observers are *given* conflicting evidence rather than reaching conflicting conclusions from the same data.
-3. **The reader cannot test anything.** H4b's simulated gain came from re-testing contested beliefs; here the reader answers once from fixed evidence. The live analogue of H4b's *full* mechanism — disagreement triggering an experiment — remains untested.
+3. **The reader cannot test anything.** H4b's simulated gain came from re-testing contested beliefs; here the reader answers once from fixed evidence. The live analogue of H4b's *full* mechanism — disagreement triggering an experiment — remains untested. *Update 2026-12-08:* tested by [H4c](h4c-live-retest.md), which gave the reader one truthful test. Preserving the dissent lifted correctness from 0.07 to 0.65. The mechanism was elimination of the majority's action, not re-testing the dissent.
 4. **Small local models** (3B–7B). A stronger reader might resolve conflicts rather than hedge.
 5. Both arms read identical memories, so this isolates consolidation policy — it says nothing about which agent should have been believed.
 

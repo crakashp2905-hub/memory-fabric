@@ -1,0 +1,81 @@
+{
+  "experiment": "x6-cross-model",
+  "models": [
+    "gemma2:2b",
+    "qwen2.5:3b",
+    "llama3.1:8b"
+  ],
+  "seeds": 5,
+  "episodes": 24,
+  "units": 120,
+  "matrix": {
+    "gemma2:2b<-gemma2:2b": 0.5667,
+    "gemma2:2b<-qwen2.5:3b": 0.425,
+    "gemma2:2b<-llama3.1:8b": 0.625,
+    "gemma2:2b<-oracle": 0.6833,
+    "qwen2.5:3b<-gemma2:2b": 0.5833,
+    "qwen2.5:3b<-qwen2.5:3b": 0.4583,
+    "qwen2.5:3b<-llama3.1:8b": 0.6083,
+    "qwen2.5:3b<-oracle": 0.6667,
+    "llama3.1:8b<-gemma2:2b": 0.6083,
+    "llama3.1:8b<-qwen2.5:3b": 0.5083,
+    "llama3.1:8b<-llama3.1:8b": 0.65,
+    "llama3.1:8b<-oracle": 0.675
+  },
+  "reader_effect": {
+    "gemma2:2b": -0.0204,
+    "qwen2.5:3b": -0.0093,
+    "llama3.1:8b": 0.0296
+  },
+  "writer_effect": {
+    "gemma2:2b": 0.0268,
+    "qwen2.5:3b": -0.0954,
+    "llama3.1:8b": 0.0685
+  },
+  "oracle_by_reader": {
+    "gemma2:2b": 0.6833,
+    "qwen2.5:3b": 0.6667,
+    "llama3.1:8b": 0.675
+  },
+  "diagonal_interaction": {
+    "point": -0.0009,
+    "ci95": [
+      -0.0176,
+      0.0157
+    ],
+    "half_width": 0.0167,
+    "portable_reachable": true,
+    "own_memory_bonus": -0.0014,
+    "own_memory_bonus_ci95": [
+      -0.0264,
+      0.0236
+    ]
+  },
+  "verdict": "PORTABLE",
+  "writer_lesson_correctness": {
+    "gemma2:2b": 0.8605,
+    "gemma2:2b_lessons": 86,
+    "qwen2.5:3b": 0.8444,
+    "qwen2.5:3b_lessons": 90,
+    "llama3.1:8b": 0.8444,
+    "llama3.1:8b_lessons": 90
+  },
+  "checks": {
+    "ok": true,
+    "failed": [],
+    "ceiling": {
+      "ok": true,
+      "arms_above_their_readers_oracle": {},
+      "note": ""
+    },
+    "power": {
+      "ok": true,
+      "half_width": 0.0167,
+      "note": ""
+    }
+  },
+  "cost": {
+    "calls": 1710,
+    "wall_s": 6349.3
+  }
+}

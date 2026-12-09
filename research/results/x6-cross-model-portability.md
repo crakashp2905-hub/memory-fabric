@@ -115,7 +115,7 @@ accountability, not for portability.
 
 **What it does not establish**, as the registration said in advance:
 
-- **Nothing about frontier or large models.** Three small local models only.
+- **Nothing about frontier or large models.** Three small local models only. *Update 2026-12-08:* [X6b](x6b-capacity-portability.md) extends portability across a 2B–8B size spread (D = −0.0009 [−0.018, +0.016]). Frontier models remain untested.
   The asymmetric case — a small model reading a large model's memories, or
   the reverse — is the one real systems have, and it is the obvious next
   experiment. It needs an API model, which this environment's local runs do

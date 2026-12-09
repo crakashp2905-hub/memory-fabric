@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 326,
+ "results": 327,
  "missing_field_counts": {
   "git_sha": 184,
-  "prereg": 116,
-  "dataset_digest": 321,
-  "model_id": 287,
-  "prompt_hash": 326,
+  "prereg": 117,
+  "dataset_digest": 322,
+  "model_id": 288,
+  "prompt_hash": 327,
   "seed": 234,
-  "cost": 300,
-  "verdict": 241
+  "cost": 301,
+  "verdict": 242
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 311
+  "unclassified": 312
  },
  "rows": [
   {
@@ -2864,6 +2864,24 @@
    "population": "unclassified",
    "prompt_hash": null,
    "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "live-validation",
+   "file": "research/results/live-validation.json",
+   "file_sha256": "0b1e795167007a84b2bfd4ae48e86d2ffda2bebb2dba05816263b9d4e5784eec",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "8c2e3d06",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 0,
    "config": null,
    "cost": null,
    "verdict": null,

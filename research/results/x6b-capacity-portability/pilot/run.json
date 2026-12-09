@@ -1,0 +1,88 @@
+{
+  "experiment": "x6-cross-model",
+  "models": [
+    "gemma2:2b",
+    "qwen2.5:3b",
+    "llama3.1:8b"
+  ],
+  "seeds": 1,
+  "episodes": 8,
+  "units": 8,
+  "matrix": {
+    "gemma2:2b<-gemma2:2b": 0.625,
+    "gemma2:2b<-qwen2.5:3b": 0.75,
+    "gemma2:2b<-llama3.1:8b": 0.75,
+    "gemma2:2b<-oracle": 0.625,
+    "qwen2.5:3b<-gemma2:2b": 0.625,
+    "qwen2.5:3b<-qwen2.5:3b": 0.75,
+    "qwen2.5:3b<-llama3.1:8b": 0.875,
+    "qwen2.5:3b<-oracle": 0.75,
+    "llama3.1:8b<-gemma2:2b": 0.625,
+    "llama3.1:8b<-qwen2.5:3b": 0.75,
+    "llama3.1:8b<-llama3.1:8b": 0.875,
+    "llama3.1:8b<-oracle": 0.75
+  },
+  "reader_effect": {
+    "gemma2:2b": -0.0278,
+    "qwen2.5:3b": 0.0139,
+    "llama3.1:8b": 0.0139
+  },
+  "writer_effect": {
+    "gemma2:2b": -0.1111,
+    "qwen2.5:3b": 0.0139,
+    "llama3.1:8b": 0.0972
+  },
+  "oracle_by_reader": {
+    "gemma2:2b": 0.625,
+    "qwen2.5:3b": 0.75,
+    "llama3.1:8b": 0.75
+  },
+  "diagonal_interaction": {
+    "point": 0.0139,
+    "ci95": [
+      0.0,
+      0.0417
+    ],
+    "half_width": 0.0208,
+    "portable_reachable": true,
+    "own_memory_bonus": 0.0208,
+    "own_memory_bonus_ci95": [
+      0.0,
+      0.0625
+    ]
+  },
+  "verdict": "PORTABLE",
+  "writer_lesson_correctness": {
+    "gemma2:2b": 0.8824,
+    "gemma2:2b_lessons": 17,
+    "qwen2.5:3b": 0.8889,
+    "qwen2.5:3b_lessons": 18,
+    "llama3.1:8b": 0.8889,
+    "llama3.1:8b_lessons": 18
+  },
+  "checks": {
+    "ok": false,
+    "failed": [
+      "ceiling"
+    ],
+    "ceiling": {
+      "ok": false,
+      "arms_above_their_readers_oracle": {
+        "gemma2:2b<-qwen2.5:3b": 0.75,
+        "gemma2:2b<-llama3.1:8b": 0.75,
+        "qwen2.5:3b<-llama3.1:8b": 0.875,
+        "llama3.1:8b<-llama3.1:8b": 0.875
+      },
+      "note": "a cell above its reader's oracle means the oracle corpus is not a bound"
+    },
+    "power": {
+      "ok": true,
+      "half_width": 0.0208,
+      "note": ""
+    }
+  },
+  "cost": {
+    "calls": 150,
+    "wall_s": 594.4
+  }
+}
