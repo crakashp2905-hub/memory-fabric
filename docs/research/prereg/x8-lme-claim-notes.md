@@ -95,3 +95,32 @@ over instances (10,000 replicates).
 
 60 × (6 notes + 3 readers × 19 cells × 2 calls) ≈ 7,200 calls, most of them
 short. About 6–8 model-hours on 4 CPU threads, at $0 marginal cost.
+
+## 10. Amendment 1: the ceiling (before any registered data)
+
+The pilot (3 instances outside the sample, not counted) put `free` notes at
+0.78 and the raw evidence at 0.56. **An arm above its ceiling shows that the
+ceiling is wrong (AGENTS.md 8b).** Two causes. The notes are written from the
+same evidence turns the oracle shows. A small reader does better on a condensed
+note than on the raw turns, so the raw evidence lacks a mechanism that the arms
+have. With C below B, the §4 gate would have abandoned for a reason unrelated
+to note format.
+
+**The ceiling is redefined to use the arms' mechanism, differing only in
+knowing the answer.** `oracle_note`: the same writer, the same evidence turns
+and the same 160-token cap, but the writer is also shown the question and asked
+to keep what answers it. Per (instance, reader, writer), the **ceiling cell** is
+correct if the reader answers correctly from either the raw evidence or that
+writer's `oracle_note`. C is the mean of the ceiling cells, computed per
+instance like B. §4's gate, §5's share and §6's check now use this C. The raw
+evidence is still reported as `raw_evidence`.
+
+Added to §6: the number of note cells that are correct where their own ceiling
+cell is not. A note can still beat both, because a note written without the
+question can include detail the question-aware note leaves out. That count is
+reported, not hidden.
+
+Cost: +60 × 3 `oracle_note` writes and 60 × 9 reads (judged), about 1,260
+calls; the total is now about 8,500. No sample, threshold, arm under test, or
+verdict rule changes. This amendment is committed before the `baselines` phase
+writes its first registered row.
