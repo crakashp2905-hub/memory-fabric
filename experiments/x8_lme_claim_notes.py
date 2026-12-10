@@ -26,7 +26,6 @@ Fresh instances: none of X7's registered sample or pilot.
 from __future__ import annotations
 
 import argparse
-import gc
 import json
 import pathlib
 import random
@@ -41,6 +40,7 @@ from typing import Any
 from memory_fabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
+from . import lme_sample_cache as SC
 from . import x7_lme_portability as X7
 from .x6_cross_model import diagonal_interaction
 
@@ -91,12 +91,9 @@ def sample(data: Sequence[Mapping[str, Any]], pilot: bool) -> list[list[Mapping[
 
 def run(formats: Sequence[str], with_oracle: bool, out: pathlib.Path, pilot: bool) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    data = L.load_s()
-    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
-    # model server, and the pair overran the container's memory limit.
-    folds = sample(data, pilot)
-    del data
-    gc.collect()
+    # Only the sample is loaded (see lme_sample_cache): the parsed file stays
+    # resident at ~2 GB and overran the container beside the model server.
+    folds = SC.folds("x8_lme_claim_notes", pilot, sample)
     client = OllamaClient(timeout=1800)
     notes_path, rows_path = out / "notes.jsonl", out / "rows.jsonl"
     notes = {(n["qid"], n["format"], n["writer"]): n["note"] for n in L.read_jsonl(notes_path)}
