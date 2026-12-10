@@ -7,7 +7,7 @@
     python tools/checklist_ledger.py --write            # regenerate the rendered ledger page
     python tools/checklist_ledger.py --init             # create a ledger with every task TODO
 
-The specification (``docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md``)
+The specification (``archive/docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md``)
 lists 240 tasks. The ledger (``research/checklist/agent-validation-ledger.json``)
 records one status per task and the evidence for it. Statuses are ordered and are
 not interchangeable::

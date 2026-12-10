@@ -1,7 +1,7 @@
 # Research roadmap
 
 Where each research direction in the
-[safety plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md) §5 stands, what
+[safety plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md) §5 stands, what
 was measured, and what would change the picture. **No direction here is claimed
 as novel.** The prior-art check below found close work for the two central
 mechanisms. The defensible position is a specific combination, measured

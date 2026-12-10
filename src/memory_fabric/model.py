@@ -1,4 +1,4 @@
-"""The memory object and its value types, per SPEC.md section 2.
+"""The memory object and its value types, per docs/SPEC.md section 2.
 
 A Memory is immutable per version. Changing content creates a new version.
 Counters and value estimates live in MemoryStats, which is a projection of the
@@ -239,7 +239,7 @@ class Memory:
     `_eligible_ids` and `Enforcer.check` refuse to cross it, so no ranking
     policy, index query or federation import can surface one tenant's knowledge
     to another. It does not isolate against a caller holding the file — see
-    `identity.py` and DEPLOYMENT.md. Independent of `scope`, which says how far
+    `identity.py` and docs/DEPLOYMENT.md. Independent of `scope`, which says how far
     a memory may travel *within* a tenant."""
     lifecycle_state: LifecycleState = LifecycleState.CANDIDATE
     hypothesis_set: str | None = None

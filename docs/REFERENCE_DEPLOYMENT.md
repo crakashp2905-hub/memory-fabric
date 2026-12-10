@@ -203,7 +203,7 @@ port with its own credentials; an observability tool that wrote exposure events
 while an operator browsed would feed its own browsing into the data every value
 estimate is computed from.
 
-See [DEPLOYMENT.md](../DEPLOYMENT.md) for backup, capacity, upgrades and the
+See [DEPLOYMENT.md](DEPLOYMENT.md) for backup, capacity, upgrades and the
 list of unsupported modes.
 
 ## 7. Troubleshooting

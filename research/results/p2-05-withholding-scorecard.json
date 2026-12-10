@@ -30,7 +30,7 @@
     "src/memory_fabric/observability/static/dashboard.html": "ccdcd0781db65429c6df6ac7443f2378bd297151dc78d1c6e72bef636d14558c",
     "src/memory_fabric/observability/static/withholding-benchmark.json": "a3b3b55adab8a790718867d7cfbda7c26acc8c8974d67735d6bd5300a85d39aa",
     "research/results/r2-false-withholding-ablation.json": "eb5719b78d133816b1bdd17b5afacaac594383e3844eb734decc9eee8d309572",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "cf4b9120f503c882f72d733ddcadb3f2f6c178827cd761b81c42a0f9d97c549a"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "cf4b9120f503c882f72d733ddcadb3f2f6c178827cd761b81c42a0f9d97c549a"
   },
   "result_text_sha256": "cbe371cbb50ed8f044516444bb8a4effc1a783646177d88022e3ef3b3680b6c6"
 }

@@ -24,7 +24,7 @@ What that buys is that a bug in a ranking policy, an index query or a
 federation import cannot surface one tenant's knowledge to another. What it
 does *not* buy is isolation against a caller with the file: one SQLite database
 holding several tenants is one blast radius, and the stronger arrangement
-remains one store per tenant. DEPLOYMENT.md says which to pick when.
+remains one store per tenant. docs/DEPLOYMENT.md says which to pick when.
 
 **A credential is bearer, bounded and verifiable.** HMAC-SHA256 over a canonical
 JSON body, with an expiry, keyed per agent. Not asymmetric: this is the same

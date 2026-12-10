@@ -9,7 +9,7 @@ A versioned record: content, a **type** (semantic, episodic, procedural…),
 and **provenance**: who wrote it, how (observed, derived, imported,
 consolidated), from which sessions, and from which earlier memories at which
 versions. Memories are never edited in place. `revise` writes a new version
-and keeps the old one in history ([SPEC.md §2](../SPEC.md)).
+and keeps the old one in history ([SPEC.md §2](SPEC.md)).
 
 ## The event log
 
@@ -17,7 +17,7 @@ Every write, retrieval, decision and correction is an event in an
 append-only, hash-chained log. Everything else is a **projection** rebuilt
 from the log: the current memories, lineage, values, authority. This is why
 a correction can follow a memory's history, and why an audit can be trusted
-([ARCHITECTURE.md](../ARCHITECTURE.md)).
+([ARCHITECTURE.md](ARCHITECTURE.md)).
 
 ## Lifecycle
 

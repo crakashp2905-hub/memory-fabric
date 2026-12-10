@@ -6,7 +6,7 @@ either has been merged into it or is kept deliberately as a record.
 | branch | role | state |
 |---|---|---|
 | `main` | The integrated line. Every merged result, the release candidate's fixes, and research that is registered and opt-in | current |
-| `claude/workplan` | Where the work in [WORKPLAN.md](WORKPLAN.md) happens. Merged into `main` as it lands | active; `main` contains it |
+| `claude/workplan` | Where the work in [WORKPLAN.md](../archive/docs/WORKPLAN.md) happens. Merged into `main` as it lands | active; `main` contains it |
 | `rc/0.11.0` | The frozen 0.11.0 release candidate, with its acceptance record ([RELEASE_EVALUATION.md](RELEASE_EVALUATION.md)). Gets fixes only. The tag waits on CI (WORKPLAN X-CI) | frozen; merged into `main` |
 | `claude/integrate-local-research` | PR #5, which integrated the local research line onto the remote one | fully contained in `main` |
 | `claude/wonderful-newton-t55gww` | PRs #1–#4: CI, MCP, the safety plan | fully contained in `main` |

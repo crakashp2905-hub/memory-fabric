@@ -1,6 +1,6 @@
 """The memory firewall: the boundary between local and collective learning.
 
-Implements SPEC.md section 7. Default-deny on scope promotion. Each rule returns
+Implements docs/SPEC.md section 7. Default-deny on scope promotion. Each rule returns
 a decision and a reason, and the strictest decision wins, so a ruling always
 carries the full list of reasons for the audit trail.
 """

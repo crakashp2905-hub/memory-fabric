@@ -196,7 +196,7 @@ class CurrentStateVersions(unittest.TestCase):
 
     def test_stale_current_state_statements_are_detected(self) -> None:
         stale = {"docs/AGENT_OUTCOME_EVALUATION.md":
-                 "package is version `0.19.0`; the event schema\nand `SPEC.md` remain at `0.14.0`.",
+                 "package is version `0.19.0`; the event schema\nand `docs/SPEC.md` remain at `0.14.0`.",
                  "deploy/helm/memory-fabric/Chart.yaml": 'appVersion: "0.14.0"',
                  "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md": "dist/memory-fabric-0.14.0-py3-none-any.whl"}
 

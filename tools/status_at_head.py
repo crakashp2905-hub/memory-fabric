@@ -10,7 +10,7 @@ by CI's release bundle, which runs this with `--sha` and keeps the output beside
 the test results for that exact commit.
 
 Every row is computed: versions from `pyproject.toml`, `model.SCHEMA_VERSION`
-and `SPEC.md`; tiers from each module's `__stability__`; which experimental
+and `docs/SPEC.md`; tiers from each module's `__stability__`; which experimental
 modules a preset turns on; the test count CI collects; the tests that skip when
 an optional dependency or service is absent; and which recorded results name
 the commit that produced them. Contradictions are listed, not smoothed over.
@@ -37,8 +37,8 @@ def _read(rel: str) -> str:
 def versions() -> dict[str, str]:
     package = re.search(r'(?m)^version = "([^"]+)"', _read("pyproject.toml"))
     schema = re.search(r'(?m)^SCHEMA_VERSION = "([^"]+)"', _read("src/memory_fabric/model.py"))
-    spec = re.search(r"Schema version:\*\* `([^`]+)`", _read("SPEC.md"))
-    spec_latest = re.search(r"(?m)^### (\d+\.\d+\.\d+) ", _read("SPEC.md"))
+    spec = re.search(r"Schema version:\*\* `([^`]+)`", _read("docs/SPEC.md"))
+    spec_latest = re.search(r"(?m)^### (\d+\.\d+\.\d+) ", _read("docs/SPEC.md"))
     notes = sorted((ROOT / "docs").glob("RELEASE_NOTES_*.md"),
                    key=lambda p: tuple(int(x) for x in p.stem.split("_")[-1].split(".")))
     latest_note_status = "not stated"
@@ -145,9 +145,9 @@ def current_state_mentions(v: dict[str, str], read: Any = None) -> list[str]:
 def contradictions(v: dict[str, str]) -> list[str]:
     out = current_state_mentions(v)
     if v["spec_header"] != v["schema"]:
-        out.append(f"SPEC.md header says schema `{v['spec_header']}`, code says `{v['schema']}`")
+        out.append(f"docs/SPEC.md header says schema `{v['spec_header']}`, code says `{v['schema']}`")
     if v["spec_latest_section"] != v["schema"]:
-        out.append(f"SPEC.md's newest section is `{v['spec_latest_section']}`, code says `{v['schema']}`")
+        out.append(f"docs/SPEC.md's newest section is `{v['spec_latest_section']}`, code says `{v['schema']}`")
     if tuple(map(int, v["package"].split("."))) < tuple(map(int, v["schema"].split("."))):
         out.append(f"package `{v['package']}` is behind schema `{v['schema']}`")
     return out
@@ -171,7 +171,7 @@ def render(sha: str | None = None) -> str:
         "",
         f"- **Commit:** {f'`{sha}`' if sha else 'stamped by CI (`--sha`)'}",
         f"- **Package version:** `{v['package']}`; **schema:** `{v['schema']}`; "
-        f"**SPEC.md header:** `{v['spec_header']}`",
+        f"**docs/SPEC.md header:** `{v['spec_header']}`",
         "- **Released tags:** " + (
             ', '.join(f'`{x}`' for x in released) if released else
             'none visible in this checkout (not proof of publication status)' if sha else

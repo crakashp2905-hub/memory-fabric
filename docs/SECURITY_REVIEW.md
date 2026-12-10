@@ -1,6 +1,6 @@
 # Security review, 2026-10-18 (release gate G5)
 
-The pre-release security review for [WORKPLAN.md](WORKPLAN.md) G5. It
+The pre-release security review for [WORKPLAN.md](../archive/docs/WORKPLAN.md) G5. It
 supplements the threat register in [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md),
 which stays the single list of threats; this records what was reviewed, what
 was found, and the state of every item at the end. It is an internal review by

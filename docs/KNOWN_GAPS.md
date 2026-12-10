@@ -24,4 +24,4 @@ the tracker row that says why. Product limitations for users are in [LIMITATIONS
 External security review, independent replication, onboarding study with outside developers,
 design partners, pricing and licence strategy (MF-022–MF-029, MF-050).
 
-See [MASTERPLAN_TRACKER.md](MASTERPLAN_TRACKER.md) for every item.
+See [MASTERPLAN_TRACKER.md](../archive/docs/MASTERPLAN_TRACKER.md) for every item.

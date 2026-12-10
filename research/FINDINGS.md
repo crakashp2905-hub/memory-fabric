@@ -209,4 +209,4 @@ points), **a relevance score never overrides authorisation or retraction**, and
 
 > Can we estimate the causal value of agent memories accurately and cheaply enough that retaining, retrieving and sharing memories by that value beats strong heuristic baselines?
 
-If not, everything downstream (federation, ecology, the learned controller) has no foundation — but the governance layer still stands on its own, which is why it was built first. See the kill criteria in [ROADMAP.md](../ROADMAP.md).
+If not, everything downstream (federation, ecology, the learned controller) has no foundation — but the governance layer still stands on its own, which is why it was built first. See the kill criteria in [ROADMAP.md](../docs/ROADMAP.md).

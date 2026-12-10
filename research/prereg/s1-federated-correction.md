@@ -1,7 +1,7 @@
 # Pre-registration — S1: correcting exact versions across independently operated stores
 
 **Registered 2026-10-18, before the mechanism's harness exists.** Research
-direction S1 in [WORKPLAN.md](../../docs/WORKPLAN.md). Prior work, checked in
+direction S1 in [WORKPLAN.md](../../archive/docs/WORKPLAN.md). Prior work, checked in
 [literature-2026-10-18.md](../literature-2026-10-18.md): distributed truth
 maintenance (Bridgeland & Huhns, 1990) and dependency-guided repair inside one
 store (Yu et al., 2026) exist; correcting exact versions across stores that

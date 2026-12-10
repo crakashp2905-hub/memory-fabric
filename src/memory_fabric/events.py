@@ -1,4 +1,4 @@
-"""Event types, per SPEC.md section 4.
+"""Event types, per docs/SPEC.md section 4.
 
 The event log is the source of truth (AGENTS.md principle 3). Every other piece
 of state in the system is a projection of these events and can be rebuilt from
@@ -170,7 +170,7 @@ def exposure_decided(
 
     `propensity` is the probability with which *this* decision was taken, so a
     withheld memory records P(withhold). Retrofitting this field is impossible,
-    which is why it exists from day one (ROADMAP.md, carried-over items).
+    which is why it exists from day one (docs/ROADMAP.md, carried-over items).
     """
     return Event(
         type=EventType.EXPOSURE_DECIDED,
@@ -234,7 +234,7 @@ def lifecycle_changed(
     basis: str | None = None,
 ) -> Event:
     """`basis` is additive and optional, so logs written by 0.2.0 replay
-    unchanged (VERSIONING.md). It is omitted from the payload when absent rather
+    unchanged (docs/VERSIONING.md). It is omitted from the payload when absent rather
     than written as a placeholder: an event that never carried a basis and one
     that carried "unstated" are different facts about what the caller knew.
     """

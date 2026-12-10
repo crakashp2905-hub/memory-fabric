@@ -2,7 +2,7 @@
 
 **Registered 2026-10-18, after a dev pilot (seeds 100–102) and before the test
 seeds (0–9).** This is research direction S4 in
-[WORKPLAN.md](../../docs/WORKPLAN.md), registered against Phase B's PB1. PB1
+[WORKPLAN.md](../../archive/docs/WORKPLAN.md), registered against Phase B's PB1. PB1
 was killed: selective sharing by the sender's estimated transferability did
 not beat sharing all or none, and the worst agent fell. Mechanism:
 `memory-fabric/trust.py` (and `exposure.TransferGatePolicy` as a secondary

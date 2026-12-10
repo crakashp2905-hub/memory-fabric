@@ -390,8 +390,8 @@
   ],
   "uncommitted_path_count": 59,
   "uncommitted_paths": [
-    "docs/CDM_EXECUTION_SCHEDULE.md",
-    "docs/CDM_TASK_LEDGER.md",
+    "archive/docs/CDM_EXECUTION_SCHEDULE.md",
+    "archive/docs/CDM_TASK_LEDGER.md",
     "docs/COUNTERFACTUAL_DECISION_MEMORY.md",
     "research/results/cdm/offline-qualification/architecture-superiority-r5v3-confirmatory/cases.csv",
     "research/results/cdm/offline-qualification/architecture-superiority-r5v3-confirmatory/manifest.json",

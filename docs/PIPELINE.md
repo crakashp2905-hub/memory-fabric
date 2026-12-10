@@ -209,7 +209,7 @@ gates are developer experience and release qualification.
 
 - [README.md](../README.md) — the guarantees, with evidence links
 - [AGENTS.md](../AGENTS.md) — the constitution; read principles 8a–8d before designing an experiment
-- [SPEC.md](../SPEC.md) — the memory record and schema versioning
+- [SPEC.md](SPEC.md) — the memory record and schema versioning
 - [docs/INVARIANTS.md](INVARIANTS.md) — the 14 integrity invariants and the fault matrix
-- [DEPLOYMENT.md](../DEPLOYMENT.md) — capacity, operations, and §6's plain list of what this is not ready for
+- [DEPLOYMENT.md](DEPLOYMENT.md) — capacity, operations, and §6's plain list of what this is not ready for
 - [research/SCORECARD.md](../research/SCORECARD.md) — every hypothesis and its verdict, including the killed ones

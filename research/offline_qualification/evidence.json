@@ -7,7 +7,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "SPEC.md",
+        "docs/SPEC.md",
         "pyproject.toml",
         "src/memory_fabric/model.py",
         "src/memory_fabric/decision_records.py",
@@ -81,7 +81,7 @@
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/events.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "research/results/n1-05-alternative-reassessment.xml"
@@ -96,7 +96,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "SPEC.md",
+        "docs/SPEC.md",
         "src/memory_fabric/events.py",
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/model.py",
@@ -116,7 +116,7 @@
       "evidence_paths": [
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "tests/test_protocol_schemas.py",
@@ -137,7 +137,7 @@
         "src/memory_fabric/_fabric/common.py",
         "src/memory_fabric/fabric.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tools/gen_reference.py",
         "docs/API.md",
@@ -197,7 +197,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_requirement_explanations.py",
         "tests/test_requirement_graph.py",
@@ -224,7 +224,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_authority.py",
@@ -252,7 +252,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_answerability.py",
@@ -282,7 +282,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_authority.py",
@@ -308,7 +308,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_requirement_graph.py",
         "tests/test_reference_docs.py",
@@ -571,7 +571,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "docs/NEXT_MASTER_CHECKLIST_EXECUTION.md",
+        "archive/docs/NEXT_MASTER_CHECKLIST_EXECUTION.md",
         "research/results/grand-50-agent-baseline-reproduction-v2.json"
       ],
       "limitations": [
@@ -655,7 +655,7 @@
       "evidence_paths": [
         "tools/local_check_report.py",
         "tests/test_local_check_report.py",
-        "docs/LOCAL_CHECK_REPORT.md",
+        "archive/docs/LOCAL_CHECK_REPORT.md",
         "research/results/e1-06-local-check-report.json",
         "research/results/e1-06-local-check-report.xml",
         "research/results/e1-06-local-check-evidence.json"
@@ -1233,7 +1233,7 @@
         "tools/gen_stability.py",
         "docs/API_INVENTORY.json",
         "docs/API.md",
-        "STABILITY.md",
+        "docs/STABILITY.md",
         "tests/test_reference_docs.py",
         "tests/test_fabric_structure.py",
         "tests/test_stability.py",
@@ -3118,7 +3118,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/NEXT_MASTER_CHECKLIST_EXECUTION.md"
+        "archive/docs/NEXT_MASTER_CHECKLIST_EXECUTION.md"
       ],
       "limitations": [
         "External validation is not complete"
@@ -3308,7 +3308,7 @@
         "research/results/r2-false-withholding-ablation.json",
         "benchmarks/pr30_case_extractor.py",
         "tests/test_pr30_withheld_cases.py",
-        "docs/PR30_WITHHELD_CASES.md",
+        "archive/docs/PR30_WITHHELD_CASES.md",
         "research/results/pr30-withheld-cases.json",
         "research/results/pr30-withheld-cases-tests.xml"
       ],
@@ -4269,7 +4269,7 @@
         "research/results/n5-05-disagreement-budget.md",
         "research/results/n5-05-disagreement-tests.xml",
         "research/results/n5-05-context-regression.xml",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/architecture/ADR-003-context-receipts.md"
       ],
       "limitations": [

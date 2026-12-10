@@ -1,7 +1,7 @@
 # Safety and security model
 
 This document has two jobs. It states the threats the
-[AI-safety and cybersecurity plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md)
+[AI-safety and cybersecurity plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md)
 names, and for each one it gives the control, the test that exercises the
 control, and what is still not covered. The detailed per-surface controls live in
 [SECURITY.md](../SECURITY.md) and are linked rather than copied here, so that

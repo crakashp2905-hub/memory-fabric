@@ -1,7 +1,7 @@
 # Agent-outcome baseline at `70e34c8`
 
 Starting point for the agent-validation checklist
-([specification](../../../../docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md),
+([specification](../../../../archive/docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md),
 [task ledger](../../../checklist/AGENT_VALIDATION_LEDGER.md)). Machine-readable form:
 [`baseline.json`](baseline.json). Everything below is pinned to commit
 `70e34c870d387cb5de8ba0bbdda0320cf3574d6c` (main on 2026-11-15), recorded on 2026-11-20.

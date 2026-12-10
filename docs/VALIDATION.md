@@ -12,7 +12,7 @@ and did not.
 Python 3.13.5. The README cites the numbers here, not its own. The test count
 is checked against the suite on every run; the other rows are as of this date.
 Linux and macOS are covered by CI, which has not run since 2026-10-16 (account
-billing; see [WORKPLAN.md](WORKPLAN.md), X-CI).
+billing; see [WORKPLAN.md](../archive/docs/WORKPLAN.md), X-CI).
 
 | Check | Command | Result |
 |---|---|---|

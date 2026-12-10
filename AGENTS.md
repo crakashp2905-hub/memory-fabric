@@ -7,7 +7,7 @@ This file applies to everyone who changes this repository: humans and AI coding 
 1. **Value is not relevance.** A memory is worth keeping, showing or sharing because evidence says it improves outcomes, not because it is similar to the query.
 2. **Every persistent memory has provenance.** No memory exists without a record of how it came to exist (source episode, creating agent, parent memories).
 3. **The event log is the source of truth.** Memory records, credit estimates and profiles are *projections* of an append-only event log and can be rebuilt from it.
-4. **Log propensities, always.** Every decision to expose or withhold a memory records the probability with which it was made. Without this, causal credit cannot be estimated later (see SPEC.md §4).
+4. **Log propensities, always.** Every decision to expose or withhold a memory records the probability with which it was made. Without this, causal credit cannot be estimated later (see docs/SPEC.md §4).
 5. **Credit is a distribution, not a number.** Every value estimate carries uncertainty and an effective sample size.
 6. **Contradictions stay representable.** Nothing silently overwrites a conflicting memory. Conflicts become competing hypotheses or context-specialized memories.
 7. **Unvalidated memories are never federated.** Sharing across agents requires passing the firewall policy.
@@ -18,12 +18,12 @@ This file applies to everyone who changes this repository: humans and AI coding 
 
 8d. **Measure the baseline on the metric and the budget the threshold is written in. A baseline quoted from another table is not a baseline.** 8c says run the baselines against the primary metric first, and X1 shows that it is possible to believe you have while quoting a number that was never that metric. Its registration set **sufficiency at k=5** as primary and took `B = 0.000` from `facet-v1-implied.md`, whose table is **nDCG and critical recall at k=3**. Both read "0.000 for every arm", so the substitution was invisible — and at k=5 the plain lexical baseline reaches **1.000** on that family, because the rule ranks 4th rather than unrankably. The true headroom was zero and the registration's own abandonment clause applied. Nothing in 8a, 8b or 8c catches this: the ceiling was right, the oracle was unhandicapped, and the 8c check was performed and answered confidently from the wrong row. So the baseline number in a registration carries the metric, the k and the split it was measured at, or it is re-measured before the threshold is written — and **run the baselines before the model**, which is the only reason this was found before a 2.6-hour arm reported a pass on a family a one-line baseline already solved.
 
-9. **Infrastructure follows measured need.** No distributed, P2P, or learned-controller component is added before its gate in ROADMAP.md is passed.
-10. **Schema changes are explicit and versioned.** A schema change comes with a migration and a version bump in SPEC.md.
+9. **Infrastructure follows measured need.** No distributed, P2P, or learned-controller component is added before its gate in docs/ROADMAP.md is passed.
+10. **Schema changes are explicit and versioned.** A schema change comes with a migration and a version bump in docs/SPEC.md.
 
 ## Engineering rules
 
-- **Language:** Python ≥ 3.11 *(open decision; see ROADMAP.md)*. Type hints are required on public APIs.
+- **Language:** Python ≥ 3.11 *(open decision; see docs/ROADMAP.md)*. Type hints are required on public APIs.
 - **Determinism:** every experiment takes a seed. Randomness goes through an injected RNG, never through global `random`.
 - **Separation:** `research/` and `experiments/` may import from core packages; core packages never import from `research/` or `experiments/`.
 - **Tests:** every module under `core/`, `intelligence/` and `governance/` has unit tests. Estimators additionally have *known-answer tests* against RuleWorld ground truth.

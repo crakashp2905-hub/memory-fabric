@@ -1,7 +1,7 @@
 # Vega next: frozen baseline, failure trace and risk register
 
 The starting point for the next Vega checklist
-([VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md](../../../../docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md)).
+([VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md](../../../../archive/docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md)).
 Nothing in `development/` or `research/prereg/vega-cdm-v1.json` is changed; new evidence lives here.
 
 ## Baselines (W01-01)
@@ -73,7 +73,7 @@ None of these is a learned-agent or confirmatory population.
 ## Next-study results (worlds v2)
 
 Produced by these commands after the contest fixes (vega-U server on 127.0.0.1:8011, planner server on
-127.0.0.1:11434); decisions and tables are in [docs/VEGA_NEXT_DECISION.md](../../../../docs/VEGA_NEXT_DECISION.md).
+127.0.0.1:11434); decisions and tables are in [docs/VEGA_NEXT_DECISION.md](../../../../archive/docs/VEGA_NEXT_DECISION.md).
 
 | Record | Command | Level |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Literature check for S1–S6, 2026-10-18
 
-Every work the research directions in [WORKPLAN.md](../docs/WORKPLAN.md) cite,
+Every work the research directions in [WORKPLAN.md](../archive/docs/WORKPLAN.md) cite,
 checked to exist and read at the abstract level before any question was
 registered. Not a systematic review: a citation check plus what each paper
 establishes, so a pre-registration can bound its novelty claim by it. The

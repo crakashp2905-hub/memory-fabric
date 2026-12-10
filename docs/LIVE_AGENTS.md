@@ -74,7 +74,7 @@ magnitude faster, and is what to use for many agents or long contexts.
 
 ## 2. The store
 
-Run the agent API on a persistent volume, as [DEPLOYMENT.md](../DEPLOYMENT.md)
+Run the agent API on a persistent volume, as [DEPLOYMENT.md](DEPLOYMENT.md)
 describes. Both the data volume and the key volume are required. One agent
 per line in the agents file (`agent_id:tenant:secret`); issue each agent a
 short-lived credential:

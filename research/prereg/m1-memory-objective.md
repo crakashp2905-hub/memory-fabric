@@ -2,7 +2,7 @@
 
 **Registered 2026-10-18, after a dev pilot (seeds 100–101, qwen2.5:3b) and
 before the test seeds (0–9).** This is task M1 in
-[WORKPLAN.md](../../docs/WORKPLAN.md), the user's proposal:
+[WORKPLAN.md](../../archive/docs/WORKPLAN.md), the user's proposal:
 
 > before we start a session, let's ask something called a memory objective on
 > what to be kept as relevant and what to be kept as irrelevant … provided to

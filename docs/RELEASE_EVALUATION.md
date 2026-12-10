@@ -16,7 +16,7 @@ releases.
 **Tagged as `v0.11.0` from `rc/0.11.0`.** The code under test is `7d3fc25`. The
 only commit after it is this document, and CI is required to pass on the
 tagged commit itself (the release workflow refuses otherwise). Release note:
-[RELEASE_NOTES_0.11.0.md](RELEASE_NOTES_0.11.0.md).
+[RELEASE_NOTES_0.11.0.md](../archive/docs/RELEASE_NOTES_0.11.0.md).
 
 ## Acceptance at `7d3fc25ea582`
 
@@ -61,7 +61,7 @@ intended direction.
 
 # Release evaluation: 0.9.0 (plan Task 13)
 
-Covers the work from the [safety plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md),
+Covers the work from the [safety plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md),
 Tasks 0–12, on branch `claude/wonderful-newton-t55gww`. **Not a release.**
 Nothing is tagged and nothing is published to PyPI. "0.9.0" is the schema and
 package version string only.

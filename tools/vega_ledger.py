@@ -4,7 +4,7 @@
     python tools/vega_ledger.py --check [--history] [--resolve-tests]
     python tools/vega_ledger.py --write          # regenerate the rendered matrix
 
-Spec: ``docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md`` (180 tasks).
+Spec: ``archive/docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md`` (180 tasks).
 Ledger: ``research/checklist/vega-cdm-ledger.json``. Statuses, in order::
 
     NOT_STARTED < IMPLEMENTED < VALIDATED < MODEL_VALIDATED

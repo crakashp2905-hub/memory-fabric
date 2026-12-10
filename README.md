@@ -16,7 +16,7 @@ claim came from, withdraw incorrect knowledge, and verify evidence before acting
 > **Status: alpha (source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md).** The latest Git tag is v0.11.0; not on PyPI.
 > Package-index publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
 > independent review, a real pilot and name clearance.
-> What is stable and what is experimental: [STABILITY.md](STABILITY.md).
+> What is stable and what is experimental: [docs/STABILITY.md](docs/STABILITY.md).
 > Upgrading from v0.11.0? The import, command and environment namespace changed:
 > [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
 
@@ -206,7 +206,7 @@ complete agent loop, from retrieval to a gated, verified action:
 - **Contradictions stay visible.** Nothing silently overwrites a disagreement.
 
 The ideas in one page: [docs/CONCEPTS.md](docs/CONCEPTS.md). The design in
-full: [ARCHITECTURE.md](ARCHITECTURE.md) and [SPEC.md](SPEC.md).
+full: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SPEC.md](docs/SPEC.md).
 
 ## How far it scales
 
@@ -236,7 +236,7 @@ docker run -p 8765:8765 -v mf-data:/data -v mf-keys:/keys \
   only with AES-256-GCM from the maintained `cryptography` library
   ([CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md)).
 
-Deployment, capacity and upgrades: [DEPLOYMENT.md](DEPLOYMENT.md). Day-two
+Deployment, capacity and upgrades: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Day-two
 operations and incidents: [docs/OPERATIONS.md](docs/OPERATIONS.md),
 [docs/RUNBOOKS.md](docs/RUNBOOKS.md).
 
@@ -261,10 +261,32 @@ know before you start:
 | | |
 |---|---|
 | **Start** | [Quickstart](docs/QUICKSTART.md) · [Agent prototype](docs/AGENT_PROTOTYPE.md) · [Concepts](docs/CONCEPTS.md) · [Cookbook](docs/COOKBOOK.md) · [FAQ](docs/FAQ.md) · [Examples](examples/README.md) |
-| **Reference** | [Python API](docs/API.md) · [CLI](docs/CLI.md) · [Integrations](docs/INTEGRATIONS.md) · [Federation protocol](docs/PROTOCOL.md) · [Schema](SPEC.md) |
-| **Operate** | [Deployment](DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Runbooks](docs/RUNBOOKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Migration](docs/MIGRATION.md) · [Scale](docs/SCALE.md) |
-| **Trust** | [Security and threat model](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Stability](STABILITY.md) |
-| **Project** | [Changelog](CHANGELOG.md) · [Release notes](docs/RELEASE_NOTES_0.19.0.md) · [Versioning](VERSIONING.md) · [Contributing](CONTRIBUTING.md) · [All docs](docs/README.md) |
+| **Reference** | [Python API](docs/API.md) · [CLI](docs/CLI.md) · [Integrations](docs/INTEGRATIONS.md) · [Federation protocol](docs/PROTOCOL.md) · [Schema](docs/SPEC.md) |
+| **Operate** | [Deployment](docs/DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Runbooks](docs/RUNBOOKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Migration](docs/MIGRATION.md) · [Scale](docs/SCALE.md) |
+| **Trust** | [Security and threat model](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Stability](docs/STABILITY.md) |
+| **Project** | [Changelog](CHANGELOG.md) · [Release notes](docs/RELEASE_NOTES_0.19.0.md) · [Versioning](docs/VERSIONING.md) · [Contributing](CONTRIBUTING.md) · [All docs](docs/README.md) |
+
+## Repository layout
+
+| folder | what it holds |
+|---|---|
+| [`src/memory_fabric/`](src/memory_fabric/) | The product: the library, CLI, servers and dashboard. This is all that ships in the `memory-fabric` wheel |
+| [`tests/`](tests/) | The test suite for the product, the tools and the research harnesses |
+| [`docs/`](docs/README.md) | Every current document: guides, reference, operations, architecture, the schema spec and the roadmap |
+| [`examples/`](examples/README.md) | Runnable integration examples |
+| [`deploy/`](deploy/), `Dockerfile` | Docker, Compose and Helm deployment |
+| [`labs/`](labs/README.md) | `memory-fabric-labs`, the separately released research package (causal replay, Vega) |
+| [`memeval/`](memeval/), [`benchmarks/`](benchmarks/) | The evaluation library and the benchmark harnesses |
+| [`experiments/`](experiments/) | Registered experiment harnesses. Each one writes to `research/results/` |
+| [`research/`](research/SCORECARD.md) | Pre-registrations, results with their raw rows, and the scorecard |
+| [`qualification/`](qualification/), [`product/`](product/) | Release qualification records and the product capability registry |
+| [`tools/`](tools/) | Developer and CI tooling: generators, checkers and the release gate |
+| [`archive/`](archive/README.md) | Retired code and superseded documents, kept for history. Not built or tested |
+
+At the root are only the files that tools look for there: this README,
+[AGENTS.md](AGENTS.md), [CHANGELOG.md](CHANGELOG.md),
+[CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
+[LICENSE](LICENSE) and the build files.
 
 ## Development
 

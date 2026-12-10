@@ -182,7 +182,7 @@ def build_inventory() -> dict[str, Any]:
     counts = {status: sum(item["status"] == status for item in entries)
               for status in ("complete", "partial", "open")}
     all_artifacts = {item["path"]: item for item in artifact_cache.values()}
-    return {"schema": "cdm-task-evidence-inventory-v1", "ledger": "docs/CDM_TASK_LEDGER.md",
+    return {"schema": "cdm-task-evidence-inventory-v1", "ledger": "archive/docs/CDM_TASK_LEDGER.md",
         "git_head": git_head, "source_tree_sha256": source_tree_sha256,
         "working_tree_dirty": bool(git_status),
         "task_count": len(entries), "status_counts": counts,
