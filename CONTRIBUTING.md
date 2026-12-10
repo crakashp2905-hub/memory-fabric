@@ -18,7 +18,7 @@ Some documents are **generated**, and CI fails if they are stale:
 
 | document | regenerate with |
 |---|---|
-| `STABILITY.md` tier lists | `python tools/gen_stability.py` |
+| `docs/STABILITY.md` tier lists | `python tools/gen_stability.py` |
 | `docs/API.md`, `docs/CLI.md` | `python tools/gen_reference.py` |
 | test counts in README.md and docs/VALIDATION.md | `python tools/count_tests.py --write` |
 
@@ -40,11 +40,11 @@ A change to behaviour updates every affected document in the same commit,
 including the CHANGELOG.
 
 ## Adding a feature
-1. Name the milestone in [ROADMAP.md](ROADMAP.md) it belongs to. If its gate hasn't passed, the feature waits.
-2. If it changes the memory schema or event types, update [SPEC.md](SPEC.md), bump `schema_version`, and add a migration.
+1. Name the milestone in [docs/ROADMAP.md](docs/ROADMAP.md) it belongs to. If its gate hasn't passed, the feature waits.
+2. If it changes the memory schema or event types, update [docs/SPEC.md](docs/SPEC.md), bump `schema_version`, and add a migration.
 3. Add unit tests. For estimators or policies, also add known-answer tests on RuleWorld.
 4. A change to the store's behaviour goes in the service that owns it
-   (`memory-fabric/_fabric/`, table in ARCHITECTURE.md §6), not in
+   (`memory-fabric/_fabric/`, table in docs/ARCHITECTURE.md §6), not in
    `fabric.py`. A new public `Memory Fabric` method is added to
    `tests/data/memory-fabric_api.json`, deliberately.
 5. A new security guard (a tenant, visibility, signature, grant or limit
@@ -58,7 +58,7 @@ including the CHANGELOG.
 ## Adding an experimental mechanism
 1. Write a pre-registration in `research/prereg/<id>.md`: hypothesis, primary metric, threshold, baselines, seeds, expected cost.
 2. Implement it behind the relevant protocol (estimator, exposure policy, conflict detector, firewall policy), not as a special case.
-3. Run the baselines and ablations from [EVALUATION.md](EVALUATION.md).
+3. Run the baselines and ablations from [docs/EVALUATION.md](docs/EVALUATION.md).
 4. Record the decision (proceed / kill / pivot) in `research/decisions/`.
 
 ## Graduating from research to product

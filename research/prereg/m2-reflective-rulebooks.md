@@ -2,7 +2,7 @@
 
 **Registered 2026-10-18, after two dev pilots (seed 300, qwen2.5:3b) and
 before the test seeds (200–204).** This is task M2 in
-[WORKPLAN.md](../../docs/WORKPLAN.md), requested by the user as
+[WORKPLAN.md](../../archive/docs/WORKPLAN.md), requested by the user as
 "memory based recursive self improvement through reflective rulebooks".
 Mechanism: `memory-fabric/rulebook.py`. Harness: `experiments/m2_rulebook.py`,
 on M1's ObjectiveWorld.

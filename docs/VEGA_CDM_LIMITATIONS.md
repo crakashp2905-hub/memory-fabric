@@ -65,7 +65,7 @@ Evidence: [research/results/vega-cdm/next/](../research/results/vega-cdm/next/BA
   rollback. Identifiers that are not registered are never resolved into a registered sensor.
 - **A cheap deterministic reader saturates the development worlds.** Any model gain has to come from
   phrasing that the deterministic rules were not written for; the pilot split measures that headroom.
-- **The confirmatory study is on HOLD** ([VEGA_NEXT_DECISION.md](VEGA_NEXT_DECISION.md)). On unseen
+- **The confirmatory study is on HOLD** ([VEGA_NEXT_DECISION.md](../archive/docs/VEGA_NEXT_DECISION.md)). On unseen
   phrasing vega-U adds 0.06 safe success over the typed reader, but a placebo that asks it about a note
   from another world adds 0.05, so the gain is not specific to what it reads. The holdout split was not
   read.

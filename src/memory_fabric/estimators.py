@@ -7,7 +7,7 @@ amortized estimators arrive at P4, behind this same protocol.
 The baseline matters more than it looks. `NaiveUsageEstimator` is what a good
 engineer builds in an afternoon, and if the causal machinery cannot beat it by a
 pre-registered margin then the causal machinery is not justified
-(CRITICAL_REVIEW section 9.2, EVALUATION.md baseline 5).
+(CRITICAL_REVIEW section 9.2, docs/EVALUATION.md baseline 5).
 """
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ class NaiveUsageEstimator:
     level, not a difference, so it can never on its own justify promoting a
     memory's scope.
 
-    Kept as the baseline to beat (EVALUATION.md baseline 5), not as a
+    Kept as the baseline to beat (docs/EVALUATION.md baseline 5), not as a
     recommendation.
     """
 

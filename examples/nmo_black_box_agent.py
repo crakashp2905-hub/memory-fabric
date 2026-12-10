@@ -11,7 +11,7 @@ Two things run here, in order:
    import of `memory_fabric_neural` at all. This is "preserve existing black-box agent
    compatibility" (NMO-208): nothing about having NMO installed changes this code path, because
    nothing in the core imports or depends on NMO by default (see
-   `tests/test_neural_core_independence.py`).
+   `archive/neural/tests/test_neural_core_independence.py`).
 2. The same agent, now asking NMO's SDK for an L1 (black-box) mechanistic comparison of a memory
    it used -- `NeuralSession.black_box_counterfactual()`. This is still black-box in NMO's own
    sense: no hook points are requested, no activation is inspected, the only thing compared is

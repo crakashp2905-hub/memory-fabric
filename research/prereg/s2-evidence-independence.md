@@ -1,7 +1,7 @@
 # Pre-registration — S2: is a second report a second source?
 
 **Registered 2026-10-18, after a dev run of every arm and before any test
-seed.** This is research direction S2 in [WORKPLAN.md](../../docs/WORKPLAN.md).
+seed.** This is research direction S2 in [WORKPLAN.md](../../archive/docs/WORKPLAN.md).
 The mechanism is `memory-fabric/independence.py` and the harness is
 `experiments/s2_launder_sim.py`, both committed with this file.
 

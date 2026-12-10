@@ -1,6 +1,6 @@
 """Memory Fabric — governed agent memory with provenance and value estimation.
 
-Product-first P1 (see ROADMAP.md). The governance path is complete; causal
+Product-first P1 (see docs/ROADMAP.md). The governance path is complete; causal
 credit ships two estimators, with the doubly-robust, paired-replay and amortized
 ones due at P4.
 

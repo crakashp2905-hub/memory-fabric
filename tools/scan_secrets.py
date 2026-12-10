@@ -103,7 +103,7 @@ ALLOWED_LINES = {
     # characters, never real credentials.
     # Deployment templates name where the token comes from (a generated value,
     # a Kubernetes Secret); they never hold one.
-    ("DEPLOYMENT.md", "password_assignment"),
+    ("docs/DEPLOYMENT.md", "password_assignment"),
     ("deploy/helm/memory-fabric/templates/deployment.yaml", "password_assignment"),
     ("tests/test_agent_api.py", "password_assignment"),
     ("tests/test_operator_access.py", "password_assignment"),

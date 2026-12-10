@@ -2,7 +2,7 @@
 
 The default embedder is hashed bag-of-words. It is deliberately not good: its
 job is to make P1 reproducible and installable with zero dependencies while the
-real model stays an open decision (ROADMAP.md, open item 8). Anything
+real model stays an open decision (docs/ROADMAP.md, open item 8). Anything
 implementing `Embedder` can replace it without touching the rest of the system.
 """
 
@@ -277,7 +277,7 @@ class VectorIndex:
     """Flat in-memory index. Exact search, linear scan.
 
     Fine to thousands of memories, which is the P1 target. The upgrade path
-    (pgvector, Qdrant) is behind this same interface (ARCHITECTURE.md section 4).
+    (pgvector, Qdrant) is behind this same interface (docs/ARCHITECTURE.md section 4).
 
     **The dimension matters more than the count, and the measurement that
     retired distribution was taken at the wrong dimension.** P9 declined a

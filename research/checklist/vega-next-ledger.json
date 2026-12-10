@@ -1,5 +1,5 @@
 {
- "spec": "docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
+ "spec": "archive/docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
  "spec_sha256": "98c9df145d5da1468e41f8bf7fb48bffecda723be70c04b7510df1ed30fb3f11",
  "tasks": {
   "W01-01": {
@@ -1311,7 +1311,7 @@
   "W12-10": {
    "evidence": [
     "benchmarks/vega_next_confirmatory.py",
-    "docs/VEGA_NEXT_DECISION.md"
+    "archive/docs/VEGA_NEXT_DECISION.md"
    ],
    "note": "The refused draft returns HOLD and prescribes a new prospective study (v3), not a rerun.",
    "status": "VALIDATED",
@@ -1736,7 +1736,7 @@
   },
   "W16-10": {
    "evidence": [
-    "docs/VEGA_NEXT_DECISION.md",
+    "archive/docs/VEGA_NEXT_DECISION.md",
     "research/prereg/vega-cdm-v2.json",
     "research/results/vega-cdm/next/gate/matrix.json"
    ],

@@ -24,7 +24,7 @@
     },
     {
       "change": "M",
-      "path": "ARCHITECTURE.md"
+      "path": "docs/ARCHITECTURE.md"
     },
     {
       "change": "M",
@@ -36,7 +36,7 @@
     },
     {
       "change": "M",
-      "path": "DEPLOYMENT.md"
+      "path": "docs/DEPLOYMENT.md"
     },
     {
       "change": "M",
@@ -52,7 +52,7 @@
     },
     {
       "change": "M",
-      "path": "ROADMAP.md"
+      "path": "docs/ROADMAP.md"
     },
     {
       "change": "M",
@@ -60,15 +60,15 @@
     },
     {
       "change": "M",
-      "path": "SPEC.md"
+      "path": "docs/SPEC.md"
     },
     {
       "change": "M",
-      "path": "STABILITY.md"
+      "path": "docs/STABILITY.md"
     },
     {
       "change": "M",
-      "path": "VERSIONING.md"
+      "path": "docs/VERSIONING.md"
     },
     {
       "change": "R095",
@@ -700,19 +700,19 @@
     },
     {
       "change": "M",
-      "path": "docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md"
+      "path": "archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md"
     },
     {
       "change": "R092",
-      "path": "docs/MEMORY_FABRIC_2_PRODUCT_RESEARCH_MASTERPLAN.md"
+      "path": "archive/docs/MEMORY_FABRIC_2_PRODUCT_RESEARCH_MASTERPLAN.md"
     },
     {
       "change": "A",
-      "path": "docs/MEMORY_FABRIC_MIGRATION_PLAN.md"
+      "path": "archive/docs/MEMORY_FABRIC_MIGRATION_PLAN.md"
     },
     {
       "change": "A",
-      "path": "docs/MEMORY_FABRIC_MIGRATION_REPORT.md"
+      "path": "archive/docs/MEMORY_FABRIC_MIGRATION_REPORT.md"
     },
     {
       "change": "A",
@@ -760,7 +760,7 @@
     },
     {
       "change": "M",
-      "path": "docs/HARDENING_STATUS.md"
+      "path": "archive/docs/HARDENING_STATUS.md"
     },
     {
       "change": "M",
@@ -768,7 +768,7 @@
     },
     {
       "change": "M",
-      "path": "docs/IMPLEMENTATION_STATUS.md"
+      "path": "archive/docs/IMPLEMENTATION_STATUS.md"
     },
     {
       "change": "M",
@@ -792,11 +792,11 @@
     },
     {
       "change": "M",
-      "path": "docs/MASTERPLAN_TRACKER.md"
+      "path": "archive/docs/MASTERPLAN_TRACKER.md"
     },
     {
       "change": "M",
-      "path": "docs/MF2_IMPLEMENTATION_STATUS.md"
+      "path": "archive/docs/MF2_IMPLEMENTATION_STATUS.md"
     },
     {
       "change": "A",
@@ -848,15 +848,15 @@
     },
     {
       "change": "M",
-      "path": "docs/RELEASE_NOTES_0.11.0.md"
+      "path": "archive/docs/RELEASE_NOTES_0.11.0.md"
     },
     {
       "change": "M",
-      "path": "docs/RELEASE_NOTES_0.12.0.md"
+      "path": "archive/docs/RELEASE_NOTES_0.12.0.md"
     },
     {
       "change": "M",
-      "path": "docs/RELEASE_NOTES_0.13.0.md"
+      "path": "archive/docs/RELEASE_NOTES_0.13.0.md"
     },
     {
       "change": "M",

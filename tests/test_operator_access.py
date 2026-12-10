@@ -1,6 +1,6 @@
 """Named dashboard operators and the audit of who looked.
 
-DEPLOYMENT.md recorded two limits of the dashboard: one shared token with no
+docs/DEPLOYMENT.md recorded two limits of the dashboard: one shared token with no
 identity, and "no audit of *who looked*". These tests are about closing both
 without weakening anything the shared-token server already guaranteed: tokens
 compared in constant time and never printed or logged, and browsing writing

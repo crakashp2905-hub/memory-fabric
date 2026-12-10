@@ -1,6 +1,6 @@
 {
  "schema_id": "memory-fabric.checklist-ledger.v1",
- "spec": "docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md",
+ "spec": "archive/docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md",
  "spec_sha256": "0f77cdd8ebf9e55613df9c82b8499407135877e0dfd626a764efaa4b5f84d268",
  "tasks": {
   "W01-01": {

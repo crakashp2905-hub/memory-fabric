@@ -2735,7 +2735,7 @@ def _check_tenant_isolation(fabric: MemoryFabric) -> Finding:
         f"{len(counts)} tenants in one store ({', '.join(f'{t}:{n}' for t, n in counts.items())}); "
         "the boundary holds, but one file is one blast radius",
         "Prefer one store per tenant where the isolation has to survive a "
-        "compromised process. See DEPLOYMENT.md.",
+        "compromised process. See docs/DEPLOYMENT.md.",
     )
 
 

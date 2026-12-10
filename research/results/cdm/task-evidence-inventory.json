@@ -1,7 +1,7 @@
 {
   "artifact_count": 94,
   "git_head": "c71c1935790f890c87f6e0722917b5f034d8f625",
-  "ledger": "docs/CDM_TASK_LEDGER.md",
+  "ledger": "archive/docs/CDM_TASK_LEDGER.md",
   "schema": "cdm-task-evidence-inventory-v1",
   "source_bundle_count": 9,
   "source_bundles": {
@@ -4627,7 +4627,7 @@
       "referenced_artifacts": [
         {
           "last_committed_revision": "645b7dbdcd1f014c99d9da4c9d6f78bce93a82ad",
-          "path": "docs/CDM_MISSING_REMOTE_EVIDENCE.md",
+          "path": "archive/docs/CDM_MISSING_REMOTE_EVIDENCE.md",
           "sha256": "a9a337f62d8e598f804f8f5aae08f87df748cdffecce3d0113426247e21b0c22"
         }
       ],
@@ -5653,7 +5653,7 @@
       "referenced_artifacts": [
         {
           "last_committed_revision": "3e377537b12c086511b6d8eb358aefec8ee0054c",
-          "path": "docs/CDM_INTERNAL_GO_NO_GO.md",
+          "path": "archive/docs/CDM_INTERNAL_GO_NO_GO.md",
           "sha256": "1694efd8a7583bed04cc949d894df6c158287b952a6785e05159f7cf91648d68"
         }
       ],

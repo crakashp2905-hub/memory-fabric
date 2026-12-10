@@ -1,4 +1,4 @@
-"""Every module declares a stability tier, and STABILITY.md says the same thing as the code."""
+"""Every module declares a stability tier, and docs/STABILITY.md says the same thing as the code."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ class Stability(unittest.TestCase):
         self.assertEqual(missing, [], "add __stability__ = 'stable' | 'beta' | 'experimental'")
 
     def test_the_document_matches_the_code(self) -> None:
-        doc = (ROOT / "STABILITY.md").read_text(encoding="utf-8")
+        doc = (ROOT / "docs/STABILITY.md").read_text(encoding="utf-8")
         listed = {}
         for tier in TIERS:
             section = re.search(rf"^## {tier.title()} \(\d+\)\n(.*?)(?=^## )", doc, re.M | re.S)

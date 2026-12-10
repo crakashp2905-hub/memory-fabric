@@ -59,7 +59,7 @@ CI (`experiments/rollback_drill.py`).
 A long fenced action or another writer holds the write lock. Writers wait up
 to the busy timeout (5 s). Under continuous fenced actions a writer can wait
 about 2 s. Run one `agent-api` process instead of a store handle per
-agent ([STABILITY.md](../STABILITY.md#capacity-as-measured)).
+agent ([STABILITY.md](STABILITY.md#capacity-as-measured)).
 [OPERATIONS.md](OPERATIONS.md#the-database-is-locked) has the details.
 
 ## "A store will not open: KeyUnavailable"

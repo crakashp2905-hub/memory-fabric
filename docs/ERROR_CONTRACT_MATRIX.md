@@ -17,5 +17,5 @@ decision reason code while wrapping it in each transport's native error
 envelope. The JSON-RPC numeric protocol errors are used for unknown tools,
 malformed requests and missing methods; refusals from an invoked tool use
 `isError` and structured text.
-See [API.md](API.md), [CLI.md](CLI.md), and [STABILITY.md](../STABILITY.md) for
+See [API.md](API.md), [CLI.md](CLI.md), and [STABILITY.md](STABILITY.md) for
 surface-specific compatibility commitments.

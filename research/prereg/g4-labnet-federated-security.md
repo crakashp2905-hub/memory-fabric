@@ -1,7 +1,7 @@
 # Pre-registration — G4 / S3: poisoning, injection and retraction across stores, with real models
 
 **Registered 2026-10-18, before the harness exists.** Release gate G4 and
-research direction S3 in [WORKPLAN.md](../../docs/WORKPLAN.md), merged because
+research direction S3 in [WORKPLAN.md](../../archive/docs/WORKPLAN.md), merged because
 one benchmark serves both. Prior work, checked in
 [literature-2026-10-18.md](../literature-2026-10-18.md): MemSecBench, MPBench
 and PMPA measure the poisoning lifecycle **inside one store**. The question

@@ -1,7 +1,7 @@
 # Changelog
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track the
-**memory schema**, not the Python API â€” see [VERSIONING.md](VERSIONING.md) for why.
+**memory schema**, not the Python API â€” see [docs/VERSIONING.md](docs/VERSIONING.md) for why.
 
 ## [Unreleased]
 
@@ -45,7 +45,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - CI `coverage` job: branch coverage over `src/memory_fabric`, failing under 80%
   (83% when added).
 - `experiments/soak_api.py --read-only`: the no-growth control for the soak.
-  `DEPLOYMENT.md` gains "Growth under sustained load", with sizing figures.
+  `docs/DEPLOYMENT.md` gains "Growth under sustained load", with sizing figures.
 - `OllamaClient` reads `OLLAMA_HOST` (Ollama's own variable) when no host is
   passed, so agents can use a model server on another machine.
 - `tools/ollama_compat_server.py`: serves GGUF models through llama.cpp behind
@@ -83,7 +83,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 - Keep every release gate but G0 at `HOLD`: no real transformer runtime is installed in CI or
   this environment (`BLOCKED_RESOURCE`, reversible with more disk/network headroom), so no
   claim of real-model parity, performance envelope, or completed scientific validation is
-  made. See [docs/NMO_FINAL_STATUS_2026-11-29.md](docs/NMO_FINAL_STATUS_2026-11-29.md) for the
+  made. See [docs/NMO_FINAL_STATUS_2026-11-29.md](archive/docs/NMO_FINAL_STATUS_2026-11-29.md) for the
   full per-item accounting (`research/checklist/nmo-ledger.json`) and
   [research/nmo_qualification_matrix.json](research/nmo_qualification_matrix.json) for the
   per-gate decisions.
@@ -167,7 +167,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 - **A withdrawal in one tenant could contest another tenant's memory.** Copy recognition matched identical text across tenants, so the second tenant's memory was recorded as a copy of the first's: they shared a source root, and withdrawing the first contested the second. Found by the new governance conformance suite (GOV-07). Writes now match copies only within their own tenant, and a cross-tenant link recorded by an older version is ignored when the log is replayed (SPEC.md 0.14.0). Memories already contested by such a link stay contested in the log; review and validate them again.
 
 ### Added: masterplan foundation â€” status, benchmarks, conformance
-- **`docs/STATUS_AT_HEAD.md`** (`tools/status_at_head.py`): versions, tags, tiers, experimental defaults, skipped tests and contradictions, generated from the tree and checked on every run; `SPEC.md`'s stale schema header was the first contradiction it found. **`research/results/MANIFEST.json`** (`tools/results_manifest.py`) lists every recorded result and which provenance fields it lacks.
+- **`docs/STATUS_AT_HEAD.md`** (`tools/status_at_head.py`): versions, tags, tiers, experimental defaults, skipped tests and contradictions, generated from the tree and checked on every run; `docs/SPEC.md`'s stale schema header was the first contradiction it found. **`research/results/MANIFEST.json`** (`tools/results_manifest.py`) lists every recorded result and which provenance fields it lacks.
 - **`benchmarks/`**: a registry of 25 suites with licence and run status (`python -m benchmarks.registry validate --offline`, which also recomputes vendor tables' token reductions), one run-manifest schema with PASS/FAIL/INCONCLUSIVE/INVALID/NOT_RUN/BLOCKED, paired statistics, the AGENTS.md 8a-8d checks as code, a cost ledger whose cost per safe success is undefined when there is none, and a generated scoreboard.
 - **Imported document sections carry exact spans** (`line_start`, `line_end`, `byte_start`, `byte_end`), the parser version, MIME type and source hash; the Markdown compiler has a size limit and a CRLF/fence/unicode test matrix.
 - **`typed_query`** (experimental): exhaustive filters over writers' typed fields with a completeness certificate. Its registered study (E1) failed: alone it answered fewer enumeration queries exactly than search plus a text filter.
@@ -810,22 +810,22 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 - **A float's digits could pass as a credit card** in the secret screen (Luhn on the fractional part).
 
 ## [0.8.0] â€” 2026-10-12 â€” copy recognition
-A re-ingested document is recognised as a copy and gets no independent source root; withdrawing a document withdraws its copies. One event type, additive. [SPEC.md Â§0.8.0](SPEC.md)
+A re-ingested document is recognised as a copy and gets no independent source root; withdrawing a document withdraws its copies. One event type, additive. [docs/SPEC.md Â§0.8.0](docs/SPEC.md)
 
 ## [0.7.0] â€” 2026-10-11 â€” bitemporal validity
-`valid_from` / `valid_to` on `Memory`, `applies_at()`, and `retrieve(as_of=â€¦)` filtering before the index is queried. Additive. [SPEC.md Â§0.7.0](SPEC.md)
+`valid_from` / `valid_to` on `Memory`, `applies_at()`, and `retrieve(as_of=â€¦)` filtering before the index is queried. Additive. [docs/SPEC.md Â§0.7.0](docs/SPEC.md)
 
 ## [0.6.0] â€” 2026-10-11 â€” authenticated content encryption
-`enc:v1` was unauthenticated and malleable. `enc:v2` (encrypt-then-MAC, zero-dependency) and `enc:v3` (AES-256-GCM when `cryptography` is installed) replace it for writes, with associated data binding store, memory and version; key custody can leave the database. Older code must not open a newer store. [SPEC.md Â§0.6.0](SPEC.md)
+`enc:v1` was unauthenticated and malleable. `enc:v2` (encrypt-then-MAC, zero-dependency) and `enc:v3` (AES-256-GCM when `cryptography` is installed) replace it for writes, with associated data binding store, memory and version; key custody can leave the database. Older code must not open a newer store. [docs/SPEC.md Â§0.6.0](docs/SPEC.md)
 
 ## [0.5.0] â€” 2026-10-11 â€” tenant identity
-`tenant_id` on `Memory`, enforced at the handle rather than per call. Additive. [SPEC.md Â§0.5.0](SPEC.md)
+`tenant_id` on `Memory`, enforced at the handle rather than per call. Additive. [docs/SPEC.md Â§0.5.0](docs/SPEC.md)
 
 ## [0.4.0] â€” 2026-10-11 â€” the share record, and a per-hop retraction target
-`MemoryShared` records what a recipient store called its copy, so a retraction can follow a memory past the first hop. Additive events plus one storage migration. [SPEC.md Â§0.4.0](SPEC.md)
+`MemoryShared` records what a recipient store called its copy, so a retraction can follow a memory past the first hop. Additive events plus one storage migration. [docs/SPEC.md Â§0.4.0](docs/SPEC.md)
 
 ## [0.3.0] â€” 2026-10-10 â€” withdrawal basis, store identity, retraction protocol
-A withdrawal records its `basis`; each store gets an opaque `store_id`; origin records carry the exact version imported; retraction-protocol, access-denied, support-recomputed and content-erased events; per-memory sealed content. Additive. [SPEC.md Â§0.3.0](SPEC.md)
+A withdrawal records its `basis`; each store gets an opaque `store_id`; origin records carry the exact version imported; retraction-protocol, access-denied, support-recomputed and content-erased events; per-memory sealed content. Additive. [docs/SPEC.md Â§0.3.0](docs/SPEC.md)
 
 ## [0.2.0] â€” 2026-10-07
 
@@ -841,9 +841,9 @@ A withdrawal records its `basis`; each store gets an opaque `store_id`; origin r
 - **Container image.** A wheel on `python:3.13-slim`, non-root, with the store on a volume because the event log is the source of truth. CI builds it and checks the server answers on the published port and refuses unauthenticated requests.
 - **`propagate_retraction`** â€” a retraction reaches the stores a memory travelled to. PRIOR_ART.md identifies this as the claim that survives the novelty downgrade: none of the four adjacent papers carries provenance across a federation boundary, so none can do it. It existed as hand-written experiment code, which meant the product did not actually have it. It quarantines rather than deletes, because an importer may have built on the memory and its descendants need to become *contested* rather than vanish; it leaves alone an import the recipient had already withdrawn, because the recipient having independently found the problem is the evidence that matters when deciding whether to trust that sender again; and it matches on provenance method as well as origin, because a memory derived locally from an import inherits the parent's origin record and looked like a second copy of it â€” a bug that quarantined the recipient's own conclusion directly instead of contesting it. The origin can say its observation was wrong; only the recipient can say what follows for the reasoning built on top.
 - **`memory-fabric backup`** â€” a consistent snapshot of the event log while the store is live, which then **replays the copy** and fails if its event count does not match the source. The log is the source of truth, so a project that says so should not outsource the one operation that protects it to the `sqlite3` CLI; and `cp` is wrong here, because WAL mode means a mid-write copy is a database plus an uncommitted write-ahead log whose restore depends on timing. The replay check matters because a truncated backup opens perfectly well.
-- **[DEPLOYMENT.md](DEPLOYMENT.md)** â€” backup and restore, serving behind something, measured capacity, upgrades, what to watch, and a plain list of what this is not ready for: one writer, one token with no identity, no encryption at rest, and value-ranked exposure not recommended on current evidence.
+- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** â€” backup and restore, serving behind something, measured capacity, upgrades, what to watch, and a plain list of what this is not ready for: one writer, one token with no identity, no encryption at rest, and value-ranked exposure not recommended on current evidence.
 - **Secret scanner** (`tools/scan_secrets.py`) pointing the project's own detector at its own repository, wired into CI.
-- [VERSIONING.md](VERSIONING.md) â€” the guarantee is on the event log, not the Python API, because a renamed argument costs a minute and an unreplayable log costs the data.
+- [docs/VERSIONING.md](docs/VERSIONING.md) â€” the guarantee is on the event log, not the Python API, because a renamed argument costs a minute and an unreplayable log costs the data.
 - CI across Python 3.11â€“3.13 on Linux and Windows, run with **no dependencies installed**, because the zero-dependency claim is only true if it is checked.
 
 ### Fixed

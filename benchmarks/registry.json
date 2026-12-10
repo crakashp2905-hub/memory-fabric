@@ -1,6 +1,6 @@
 {
  "schema": "mf-benchmark-registry/1",
- "note": "Every suite the masterplan names (docs/MASTERPLAN_TRACKER.md). run_status is NOT_RUN until a manifest under research/results/bench_runs/ records a run; vendor_reported numbers are theirs, never ours.",
+ "note": "Every suite the masterplan names (archive/docs/MASTERPLAN_TRACKER.md). run_status is NOT_RUN until a manifest under research/results/bench_runs/ records a run; vendor_reported numbers are theirs, never ours.",
  "suites": [
   {
    "id": "PUB-01",

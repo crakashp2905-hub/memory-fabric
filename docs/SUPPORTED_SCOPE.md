@@ -3,7 +3,7 @@
 What each part of Memory Fabric is supported to do in this release, how it is configured, what
 it does **not** do, and how to turn it back off. Nothing is removed: a component that has not
 qualified for a stronger use stays available in its safe mode. The per-component verdicts and
-their evidence are in [FREEZE_RELEASE_DECISION.md](FREEZE_RELEASE_DECISION.md).
+their evidence are in [FREEZE_RELEASE_DECISION.md](../archive/docs/FREEZE_RELEASE_DECISION.md).
 
 | Component | Supported use | Not supported | Rollback |
 |---|---|---|---|

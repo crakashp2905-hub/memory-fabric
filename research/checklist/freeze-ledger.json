@@ -1,5 +1,5 @@
 {
- "spec": "docs/checklists/FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
+ "spec": "archive/docs/checklists/FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
  "spec_sha256": "c4be531d2b02f545917380a743a3d20d560c8a802c06d754b19a90013df1cb6b",
  "tasks": {
   "F01-01": {
@@ -427,7 +427,7 @@
    "evidence": [
     "research/prereg/freeze-threshold-ladder.json",
     "qualification/ladder-results.json",
-    "docs/FREEZE_RELEASE_DECISION.md"
+    "archive/docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "v1-v3 failed S1; reader v4 (fresh wordings, two replicated development pilots, sealed ladder ee0e811add4c) passes S1, S2 and S3 over the parser and the shuffled placebo with 0 unsafe (qualification/vega-v4-S3.json).",
    "status": "VALIDATED",
@@ -465,7 +465,7 @@
   "F05-08": {
    "evidence": [
     "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
-    "docs/FREEZE_RELEASE_DECISION.md"
+    "archive/docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "Vega stays OFF/SHADOW; QUALIFIED refused by code.",
    "status": "VALIDATED",
@@ -970,7 +970,7 @@
   },
   "F11-07": {
    "evidence": [
-    "docs/FREEZE_RELEASE_DECISION.md",
+    "archive/docs/FREEZE_RELEASE_DECISION.md",
     "qualification/perf-verification.json"
    ],
    "note": "Envelope names only the measured 4-CPU Linux container.",
@@ -986,7 +986,7 @@
   "F12-01": {
    "evidence": [
     "qualification/gates/release.json",
-    "docs/FREEZE_RELEASE_DECISION.md"
+    "archive/docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "Per-component state and exact SHA in one record; no live dashboard.",
    "status": "IMPLEMENTED"
@@ -1113,7 +1113,7 @@
   "F13-06": {
    "evidence": [
     "docs/SUPPORTED_SCOPE.md",
-    "docs/FREEZE_RELEASE_DECISION.md",
+    "archive/docs/FREEZE_RELEASE_DECISION.md",
     "qualification/gates/release.json"
    ],
    "status": "VALIDATED",
@@ -1173,7 +1173,7 @@
   },
   "F14-06": {
    "evidence": [
-    "docs/FREEZE_RELEASE_DECISION.md",
+    "archive/docs/FREEZE_RELEASE_DECISION.md",
     "qualification/gates/release.json"
    ],
    "note": "Per-component GO/HOLD written from records; signatures need people.",
@@ -1186,7 +1186,7 @@
   },
   "F14-08": {
    "evidence": [
-    "docs/FREEZE_RELEASE_DECISION.md",
+    "archive/docs/FREEZE_RELEASE_DECISION.md",
     "docs/SUPPORTED_SCOPE.md",
     "docs/KNOWN_GAPS.md",
     "qualification/gates/release.json"

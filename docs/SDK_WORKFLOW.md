@@ -33,6 +33,6 @@ does not use a hosted model or perform an external effect. CI runs it through
 The agent and operator clients intentionally do not combine into one broad
 object: the agent client cannot inspect withdrawn memories, and the operator
 client cannot use its inspection reads as action evidence. See the generated
-[`API reference`](API.md), the [SDK contract](SDK_CONTRACTS_0.14.md), and the
+[`API reference`](API.md), the [SDK contract](../archive/docs/SDK_CONTRACTS_0.14.md), and the
 [action fence](ACTION_IDEMPOTENCY.md) for complete signatures and stability
 limits.

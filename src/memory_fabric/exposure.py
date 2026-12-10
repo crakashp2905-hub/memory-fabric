@@ -171,7 +171,7 @@ class EpsilonGreedyPolicy:
     exposed. Both directions are needed, and both carry a known propensity.
 
     The cost is real, and the exploration overhead it causes must be reported as
-    a cost in any result (EVALUATION.md section 2).
+    a cost in any result (docs/EVALUATION.md section 2).
     """
 
     id = "epsilon_greedy"

@@ -514,7 +514,7 @@ class Api:
 class AccessLog:
     """Who looked at what, one JSON line per request, in its own file.
 
-    DEPLOYMENT.md listed "no audit of *who looked*" as a limit of the dashboard.
+    docs/DEPLOYMENT.md listed "no audit of *who looked*" as a limit of the dashboard.
     This is that audit. It is deliberately **not** the event log: browsing
     must not write events, because the event log is the evidence every value
     estimate is computed from, and an operator's reading is not evidence about

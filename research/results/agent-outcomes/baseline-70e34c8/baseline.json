@@ -83,7 +83,7 @@
       "id": "stale-current-state-versions",
       "status": "FAILED",
       "failure_class": "DOCUMENTATION_DRIFT",
-      "summary": "docs/AGENT_OUTCOME_EVALUATION.md stated schema and SPEC.md at 0.14.0 (both are 0.19.0); the release checklist named a 0.14.0 wheel. Fixed and now checked by tools/status_at_head.py --check.",
+      "summary": "docs/AGENT_OUTCOME_EVALUATION.md stated schema and docs/SPEC.md at 0.14.0 (both are 0.19.0); the release checklist named a 0.14.0 wheel. Fixed and now checked by tools/status_at_head.py --check.",
       "path": "tools/status_at_head.py"
     },
     {

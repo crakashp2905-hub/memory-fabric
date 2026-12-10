@@ -72,7 +72,7 @@ class TestTopK(unittest.TestCase):
 
     def test_decides_every_candidate(self) -> None:
         """The exposure invariant: a withheld candidate is logged too, or the
-        withheld arm silently disappears from the data (SPEC.md section 4)."""
+        withheld arm silently disappears from the data (docs/SPEC.md section 4)."""
         decisions = TopKPolicy().decide(self.candidates, k=1, rng=self.rng)
         self.assertEqual(len(decisions), len(self.candidates))
         self.assertEqual(sum(1 for d in decisions if d.exposed), 1)

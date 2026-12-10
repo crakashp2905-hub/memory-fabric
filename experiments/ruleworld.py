@@ -3,7 +3,7 @@
 Why synthetic at all: validating a *value estimator* needs the value it is
 estimating. No real benchmark provides that, so the estimator would be judged by
 whether its numbers look plausible — which is how a confounded estimator passes
-review (EVALUATION.md §1).
+review (docs/EVALUATION.md §1).
 
 The world is built so the experiment can fail. Retrieval ranks by relevance, and
 a distractor memory attached to an easy symptom is therefore exposed mainly on
