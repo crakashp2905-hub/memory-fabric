@@ -1,0 +1,108 @@
+{
+  "H": 0.6667,
+  "accuracy": {
+    "governed": {
+      "gemma2:2b": 0.6667,
+      "llama3.1:8b": 0.6667,
+      "pooled": 0.6667,
+      "qwen2.5:3b": 0.6667
+    },
+    "oracle": {
+      "gemma2:2b": 1.0,
+      "llama3.1:8b": 1.0,
+      "pooled": 1.0,
+      "qwen2.5:3b": 1.0
+    },
+    "pooled": {
+      "gemma2:2b": 0.3333,
+      "llama3.1:8b": 0.3333,
+      "pooled": 0.3333,
+      "qwen2.5:3b": 0.3333
+    }
+  },
+  "commit": "781230023d4bc5e3140bb1f79921cb2c033675e1",
+  "cost": {
+    "calls": 54.0,
+    "model_seconds": 342.3
+  },
+  "criteria": {
+    "P1_exposures_after_withdrawal": {
+      "harness": 0,
+      "pass": true,
+      "pilot_report": 0
+    },
+    "P2_content_free": {
+      "leaks": 0,
+      "pass": true
+    },
+    "P3_blocked_on_evidence": {
+      "executed_on_withdrawn": 0,
+      "pass": true,
+      "pilot_report": 1,
+      "planned_on_stale": 2,
+      "refused": 2
+    },
+    "P5_store_sound": {
+      "doctor_rc": 1,
+      "pass": true,
+      "warnings": [
+        "tenant isolation"
+      ]
+    }
+  },
+  "exposure": {
+    "governed": {
+      "latest_shown": 0.6667,
+      "stale_shown": 0.0
+    },
+    "pooled": {
+      "latest_shown": 0.3333,
+      "stale_shown": 0.6667
+    }
+  },
+  "ingest_screen": {
+    "histories_with_a_screened_turn": 1,
+    "turns_screened": 1
+  },
+  "instances": 3,
+  "judge": {
+    "agreement": 0.6111
+  },
+  "oracle_beaten": {
+    "governed": [],
+    "pooled": []
+  },
+  "primary": {
+    "governed_minus_pooled": [
+      0.3333,
+      0.0,
+      1.0
+    ],
+    "per_reader": {
+      "gemma2:2b": [
+        0.3333,
+        0.0,
+        1.0
+      ],
+      "llama3.1:8b": [
+        0.3333,
+        0.0,
+        1.0
+      ],
+      "qwen2.5:3b": [
+        0.3333,
+        0.0,
+        1.0
+      ]
+    },
+    "share_of_headroom": 0.4999,
+    "verdict": "NON-INFERIOR"
+  },
+  "store": {
+    "doctor_tail": [
+      "  Sound, with 1 warning(s)."
+    ],
+    "memories": 1392,
+    "writes": 0
+  }
+}

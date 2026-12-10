@@ -163,7 +163,8 @@ def of(fabric: "MemoryFabric", memory_id: str) -> Authority:
         elif node.lifecycle_state is LifecycleState.CONTESTED:
             reasons.setdefault(CONTESTED, current)
         author = source if isinstance(fed, Mapping) else str(node.provenance.created_by)
-        if author in hostile or source in hostile:
+        if (hindsight.is_discredited_ref(author, node.tenant_id, hostile)
+                or hindsight.is_discredited_ref(source, node.tenant_id, hostile)):
             reasons.setdefault(HOSTILE_SOURCE, current)
         if isinstance(fed, Mapping):
             reasons.setdefault(IMPORTED, current)

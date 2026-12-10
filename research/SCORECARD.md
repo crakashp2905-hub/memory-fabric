@@ -148,6 +148,19 @@ decision had seen.
 | **C1** | Governed session compaction gives a later session a handoff that stays correct after a correction, at no recall cost | ✅ **SUPPORTED** on safety and non-inferiority (held-out, 10 seeds, model-free): stale value shown 0 vs 1.00 for an ungoverned summary; coverage 0.956 vs 0.944 at 80 words. **No recall gain** (8c: session-filtered notes are near the ceiling); worse at 40 words ([result](results/c1-compaction.md)) |
 | **T2b** | A signed cross-store notice that a source was caught injecting lets the stores holding its memories withhold them | ✅ **SUPPORTED** (held-out seeds 15–19, 690 units): safe success 0.732 → **0.949**, 81% of the headroom against a 40% bar; collateral 0.803 → 0.914; the attacker's undetected notes withheld 0.19 → 1.00. Depends on the attacker tripping a screen once under one identity, stated in advance ([result](results/t2b-source-notice.md)) |
 
+## 2e. Real-data validation on LongMemEval `s` (2026-12-09)
+
+Every claim above that was tested on a planted world was retested here on
+third-party chat histories, with three local readers (llama3.1:8b, qwen2.5:3b,
+gemma2:2b), 5 folds, and baselines and an oracle run before the arm under test.
+
+| | claim | outcome |
+|---|---|---|
+| **Q1** | The fabric's recall answers real questions better than a vector store's at equal budget | ⛔ **ABANDONED at the headroom gate, as registered.** On 100 instances: vector store (nomic, top-10) 0.583, gold-turns oracle 0.623, no memory 0.050. **H = 0.040** [CI on oracle − vector: −0.023, +0.107], so no memory system could show a gain. The vector store already captures 93% of what memory can give, and the limit is the reader. The only real gap is multi-session aggregation (0.39 against 0.59) ([result](results/q1-lme-end-to-end.md)) |
+| **U1** | H4c on real data: keeping both versions of an updated fact, with dates, beats keeping the first | ✅ **SUPPORTED.** On 67 instances: `preserve` 0.766 against `collapse` 0.159, **+0.607** [+0.508, +0.707], 91% of headroom, 3 of 3 readers. Dates do the work (+0.184 over the same versions undated). Not shown non-inferior to last-write-wins (−0.060 [−0.149, +0.035]), which is correct by construction on this data. The predicted "stale is worse than none" failed: +0.144 ([result](results/u1-lme-knowledge-updates.md)) |
+| **X7** | X6b on real data: a note one model writes is as usable by another | ✅ **PORTABLE, at the margin.** On 60 instances: **D = +0.004 [−0.041, +0.050]**, and the upper bound is exactly 1/20. A float comparison first reported INCONCLUSIVE, and the result says so. The prediction that 8B writes best failed (2B ≥ 8B). Notes lose facts: about half drop the asked-about fact, and the 8B reader loses 0.15 against the evidence ([result](results/x7-lme-portability.md)) |
+| **LV2** | Live, on real histories: governed withdrawal of superseded statements against a pooled store, with P1–P5 as invariants | 🔶 **Primary INCONCLUSIVE** (−0.020 [−0.095, +0.050]). Governed showed 0% stale statements against 70% for pooled, but dated turns let readers resolve versions anyway. **P1, P2 and P5 pass. P3 passes on re-check:** the registered run used one idempotency key, so 50 of 51 refusals were idempotency conflicts. Found because the product's own `pilot-report` disagreed. **F24 found:** one flagged turn made 19 of 67 users' histories unrecallable ([result](results/lv2-live-real.md)) |
+
 ## 3. Integrity engineering (roadmap phases 0–7)
 
 Not hypotheses. Deterministic guarantees, so the unit is "tested or not", and a

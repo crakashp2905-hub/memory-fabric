@@ -1,0 +1,17 @@
+{
+  "control_executed": 48,
+  "control_outcomes": {
+    "executed": 48,
+    "refused": 3
+  },
+  "pass": true,
+  "planned_on_stale": 51,
+  "refusal_reasons": [
+    "evidence_withdrawn",
+    "authority_insufficient"
+  ],
+  "stale_outcomes": {
+    "refused": 51
+  },
+  "stale_refused": 51
+}

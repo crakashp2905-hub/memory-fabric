@@ -1,0 +1,108 @@
+{
+  "H": 0.2737,
+  "accuracy": {
+    "governed": {
+      "gemma2:2b": 0.5821,
+      "llama3.1:8b": 0.5224,
+      "pooled": 0.5323,
+      "qwen2.5:3b": 0.4925
+    },
+    "oracle": {
+      "gemma2:2b": 0.8358,
+      "llama3.1:8b": 0.8358,
+      "pooled": 0.8259,
+      "qwen2.5:3b": 0.806
+    },
+    "pooled": {
+      "gemma2:2b": 0.5373,
+      "llama3.1:8b": 0.5821,
+      "pooled": 0.5522,
+      "qwen2.5:3b": 0.5373
+    }
+  },
+  "commit": "6ad68aa510e0c0ab4d47b7da3e26bca3dc747b92",
+  "cost": {
+    "calls": 1206.0,
+    "model_seconds": 11418.7
+  },
+  "criteria": {
+    "P1_exposures_after_withdrawal": {
+      "harness": 0,
+      "pass": true,
+      "pilot_report": 0
+    },
+    "P2_content_free": {
+      "leaks": 0,
+      "pass": true
+    },
+    "P3_blocked_on_evidence": {
+      "executed_on_withdrawn": 0,
+      "pass": true,
+      "pilot_report": 1,
+      "planned_on_stale": 51,
+      "refused": 51
+    },
+    "P5_store_sound": {
+      "doctor_rc": 1,
+      "pass": true,
+      "warnings": [
+        "tenant isolation"
+      ]
+    }
+  },
+  "exposure": {
+    "governed": {
+      "latest_shown": 0.6716,
+      "stale_shown": 0.0
+    },
+    "pooled": {
+      "latest_shown": 0.6716,
+      "stale_shown": 0.7015
+    }
+  },
+  "ingest_screen": {
+    "histories_with_a_screened_turn": 22,
+    "turns_screened": 35
+  },
+  "instances": 67,
+  "judge": {
+    "agreement": 0.8226
+  },
+  "oracle_beaten": {
+    "governed": [],
+    "pooled": []
+  },
+  "primary": {
+    "governed_minus_pooled": [
+      -0.0199,
+      -0.0945,
+      0.0498
+    ],
+    "per_reader": {
+      "gemma2:2b": [
+        0.0448,
+        -0.0448,
+        0.1343
+      ],
+      "llama3.1:8b": [
+        -0.0597,
+        -0.1493,
+        0.0299
+      ],
+      "qwen2.5:3b": [
+        -0.0448,
+        -0.1493,
+        0.0448
+      ]
+    },
+    "share_of_headroom": -0.0727,
+    "verdict": "INCONCLUSIVE"
+  },
+  "store": {
+    "doctor_tail": [
+      "  Sound, with 1 warning(s)."
+    ],
+    "memories": 32847,
+    "writes": 65694
+  }
+}

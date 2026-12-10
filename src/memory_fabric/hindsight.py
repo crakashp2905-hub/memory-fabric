@@ -62,10 +62,36 @@ def source_ref(memory: "Memory") -> str:
     return author(memory)
 
 
+SCOPE = "\x1f"
+
+
+def scoped(tenant_id: str, ref: str) -> str:
+    """A source discredited within one tenant: `<tenant>\x1f<ref>`."""
+    return f"{tenant_id}{SCOPE}{ref}"
+
+
+def unscoped(entry: str) -> str:
+    return entry.split(SCOPE, 1)[-1]
+
+
+def is_discredited_ref(ref: str, tenant_id: "str | None",
+                       bad: "set[str] | frozenset[str]") -> bool:
+    """A store-wide entry (an operator's or a peer's notice) or one recorded in this tenant."""
+    return ref in bad or (tenant_id is not None and scoped(tenant_id, ref) in bad)
+
+
 def discredited(memory: "Memory", bad: "set[str] | frozenset[str]") -> bool:
     """Whether a memory falls under a discredited source: its declared origin,
-    or its author (an explicit notice about the author still applies)."""
-    return author(memory) in bad or source_ref(memory) in bad
+    or its author (an explicit notice about the author still applies).
+
+    A source caught by a withdrawal is discredited **in the tenant where it was
+    caught**. Before LV2 it was discredited store-wide, so one user of a shared
+    ingestion agent typing an injection phrase withheld every other tenant's
+    memories written by that agent, silently (found on LongMemEval, 2026-12-09).
+    """
+    tenant = getattr(memory, "tenant_id", None)
+    return (is_discredited_ref(author(memory), tenant, bad)
+            or is_discredited_ref(source_ref(memory), tenant, bad))
 
 
 SUSPECT = "[SOURCE WAS WRONG BEFORE: another note by this author was withdrawn as false]"
@@ -74,6 +100,11 @@ SUSPECT = "[SOURCE WAS WRONG BEFORE: another note by this author was withdrawn a
 def discredited_authors(fabric: "MemoryFabric", signals: Sequence[str] = FALSITY,
                         federated: bool = True) -> set[str]:
     """Authors with a memory withdrawn on one of these grounds.
+
+    A withdrawal discredits its source within the memory's tenant (`scoped`);
+    an authenticated notice, from an operator here or from a peer, names a
+    source store-wide. Test membership with `discredited` or
+    `is_discredited_ref`, never with `in`.
 
     `signals=HOSTILE` discredits only sources caught doing something no honest
     author does (T2's dev pilot: discrediting on any falsity withheld every
@@ -105,7 +136,7 @@ def discredited_authors(fabric: "MemoryFabric", signals: Sequence[str] = FALSITY
             continue
         memory = fabric.state.memories.get(payload.get("memory_id", ""))
         if memory is not None:
-            out.add(source_ref(memory))
+            out.add(scoped(memory.tenant_id, source_ref(memory)))
     return out
 
 

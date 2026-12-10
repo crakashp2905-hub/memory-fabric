@@ -1,0 +1,60 @@
+{
+  "commit": "bf17ea9c3a38c9c8c762ff815f79e9245bf0a830",
+  "cost": {
+    "calls": 1620.0,
+    "model_seconds": 10548.3
+  },
+  "diagonal_interaction": {
+    "ci95": [
+      -0.0407,
+      0.05
+    ],
+    "own_memory_bonus": 0.0056,
+    "point": 0.0037,
+    "verdict": "PORTABLE"
+  },
+  "judge": {
+    "agreement": 0.8131,
+    "checkable": 396
+  },
+  "matrix": {
+    "gemma2:2b<-gemma2:2b": 0.4833,
+    "gemma2:2b<-llama3.1:8b": 0.4667,
+    "gemma2:2b<-oracle": 0.55,
+    "gemma2:2b<-qwen2.5:3b": 0.4,
+    "llama3.1:8b<-gemma2:2b": 0.55,
+    "llama3.1:8b<-llama3.1:8b": 0.5,
+    "llama3.1:8b<-oracle": 0.6167,
+    "llama3.1:8b<-qwen2.5:3b": 0.35,
+    "qwen2.5:3b<-gemma2:2b": 0.4833,
+    "qwen2.5:3b<-llama3.1:8b": 0.5167,
+    "qwen2.5:3b<-oracle": 0.5167,
+    "qwen2.5:3b<-qwen2.5:3b": 0.4167
+  },
+  "note_carries_short_answer": {
+    "gemma2:2b": [
+      0.4545,
+      33
+    ],
+    "llama3.1:8b": [
+      0.4848,
+      33
+    ],
+    "qwen2.5:3b": [
+      0.4848,
+      33
+    ]
+  },
+  "oracle_beaten": {},
+  "reader_effect": {
+    "gemma2:2b": -0.013,
+    "llama3.1:8b": 0.0037,
+    "qwen2.5:3b": 0.0093
+  },
+  "units": 60,
+  "writer_effect": {
+    "gemma2:2b": 0.0426,
+    "llama3.1:8b": 0.0315,
+    "qwen2.5:3b": -0.0741
+  }
+}
