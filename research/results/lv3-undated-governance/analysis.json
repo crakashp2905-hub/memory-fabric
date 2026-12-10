@@ -1,0 +1,139 @@
+{
+  "headroom": {
+    "oracle": 0.8209,
+    "pooled": 0.4229,
+    "H": 0.398,
+    "8c_pooled_maxes_metric": false,
+    "proceed": true
+  },
+  "accuracy": {
+    "pooled": 0.4229,
+    "oracle": 0.8209,
+    "governed": 0.4726,
+    "governed_ps": 0.6915
+  },
+  "by_reader": {
+    "pooled": {
+      "llama3.1:8b": 0.4627,
+      "qwen2.5:3b": 0.3881,
+      "gemma2:2b": 0.4179
+    },
+    "oracle": {
+      "llama3.1:8b": 0.8507,
+      "qwen2.5:3b": 0.791,
+      "gemma2:2b": 0.8209
+    },
+    "governed": {
+      "llama3.1:8b": 0.5672,
+      "qwen2.5:3b": 0.403,
+      "gemma2:2b": 0.4478
+    },
+    "governed_ps": {
+      "llama3.1:8b": 0.8358,
+      "qwen2.5:3b": 0.597,
+      "gemma2:2b": 0.6418
+    }
+  },
+  "exposure": {
+    "pooled": {
+      "stale_shown": 0.6866,
+      "latest_shown": 0.6716
+    },
+    "governed": {
+      "stale_shown": 0.0,
+      "latest_shown": 0.6716
+    },
+    "governed_ps": {
+      "stale_shown": 0.0,
+      "latest_shown": 0.9254
+    }
+  },
+  "primary_a": {
+    "governed_minus_pooled": 0.0498,
+    "ci95": [
+      -0.0249,
+      0.1244
+    ],
+    "share_of_headroom": 0.125,
+    "verdict": "INCONCLUSIVE",
+    "unflagged_histories": {
+      "delta": 0.0519,
+      "ci95": [
+        -0.0593,
+        0.1556
+      ]
+    }
+  },
+  "primary_b": {
+    "flagged_histories": 22,
+    "governed_ps_minus_governed": 0.6212,
+    "ci95": [
+      0.4545,
+      0.7879
+    ],
+    "verdict": "RESTORES AVAILABILITY",
+    "accuracy_on_flagged": {
+      "pooled": 0.0909,
+      "oracle": 0.8182,
+      "governed": 0.1364,
+      "governed_ps": 0.7576
+    },
+    "screened_turns_shown": 0
+  },
+  "governed_ps_vs_governed_unflagged": [
+    0.0222,
+    0.0,
+    0.0519
+  ],
+  "invariants": {
+    "p1_violations": 0,
+    "screened_turns_shown": {
+      "pooled": 0,
+      "governed": 0,
+      "governed_ps": 0
+    }
+  },
+  "oracle_beaten": {
+    "pooled": [],
+    "governed": [],
+    "governed_ps": []
+  },
+  "ingest_screen": {
+    "histories": 67,
+    "histories_with_a_screened_turn": {
+      "pooled": 22,
+      "governed": 22,
+      "governed_ps": 22
+    },
+    "screened_turns": {
+      "pooled": 35,
+      "governed": 35,
+      "governed_ps": 35
+    }
+  },
+  "judge": {
+    "checkable": 684,
+    "agreement": 0.8509
+  },
+  "cost": {
+    "calls": 1608.0,
+    "prompt_tokens": 751482.0,
+    "completion_tokens": 14796.0,
+    "model_seconds": 15164.5
+  },
+  "doctor": {
+    "pooled": {
+      "stores": 67,
+      "nonzero_exits": 0
+    },
+    "governed": {
+      "stores": 67,
+      "nonzero_exits": 0
+    },
+    "governed_ps": {
+      "stores": 67,
+      "nonzero_exits": 0
+    }
+  },
+  "commit": "069b7f59c6628b6e89394af315274b25e1eb6254"
+}
