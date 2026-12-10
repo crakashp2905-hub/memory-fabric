@@ -114,15 +114,21 @@ def run(arms: Sequence[str], out: pathlib.Path, pilot: bool) -> None:
     # Only the sample is loaded (see lme_sample_cache): the parsed file stays
     # resident at ~2 GB and overran the container beside the model server.
     folds = SC.folds("lv3_undated_governance", pilot, plan)
-    stores = open_stores(STORES / ("pilot" if pilot else "run"))
+    # One store set per history (amendment 1, registration): a MemoryFabric holds
+    # its whole log in memory, and one shared set reached 2.1 GB at 34 of 67
+    # histories beside the model server. Each history was its own tenant already.
+    root = STORES / ("pilot" if pilot else "run-per-history")
     client = OllamaClient(timeout=1800)
     state_path, rows_path = out / "state.jsonl", out / "rows.jsonl"
     states = {s["qid"]: s for s in L.read_jsonl(state_path)}
     done = {(r["qid"], r["arm"], r["reader"]) for r in L.read_jsonl(rows_path)}
-    try:
-        for fold, instances in enumerate(folds):
-            for instance in instances:
-                qid = instance["question_id"]
+    for fold, instances in enumerate(folds):
+        for instance in instances:
+            qid = instance["question_id"]
+            if qid in states and all((qid, a, rd) in done for a in arms for rd in L.READERS):
+                continue
+            stores = open_stores(root / qid)
+            try:
                 if qid not in states:
                     states[qid] = replay(stores, instance)
                     L.append_jsonl(state_path, states[qid])
@@ -173,9 +179,9 @@ def run(arms: Sequence[str], out: pathlib.Path, pilot: bool) -> None:
                             "completion_tokens": usage["completion_tokens"],
                             "seconds": round(usage["seconds"], 2), "t": time.time()})
                     print(f"{time.strftime('%H:%M:%S')} fold {fold} {qid} {arm}", flush=True)
-    finally:
-        for fabric in stores.values():
-            fabric.close()
+            finally:
+                for fabric in stores.values():
+                    fabric.close()
 
 
 def acc(rows: Sequence[dict[str, Any]], arm: str, where: Any = None) -> float | None:
@@ -277,13 +283,14 @@ def analyse(rows: Sequence[dict[str, Any]], states: Sequence[dict[str, Any]]) ->
 
 def doctor(pilot: bool) -> dict[str, Any]:
     from .p12b_api_load import CLI, subprocess_env
-    root = STORES / ("pilot" if pilot else "run")
+    root = STORES / ("pilot" if pilot else "run-per-history")
+    histories = sorted(d for d in root.iterdir() if d.is_dir()) if root.exists() else []
     out = {}
     for name in STORE_NAMES:
-        db = str(root / f"{name}.db")
-        res = subprocess.run(CLI + ["--db", db, "doctor"], capture_output=True, text=True,
-                             cwd=ROOT, env=subprocess_env())
-        out[name] = {"exit": res.returncode}
+        exits = [subprocess.run(CLI + ["--db", str(d / f"{name}.db"), "doctor"],
+                                capture_output=True, text=True, cwd=ROOT,
+                                env=subprocess_env()).returncode for d in histories]
+        out[name] = {"stores": len(exits), "nonzero_exits": sum(1 for e in exits if e)}
     return out
 
 

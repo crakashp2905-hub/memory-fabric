@@ -119,3 +119,23 @@ the unflagged histories.
 
 67 × 4 arms × 3 readers × 2 calls ≈ 1,600 calls, about 4 model-hours on 4 CPU
 threads, at $0 marginal cost.
+
+## 10. Amendment 1: one store set per history (operational, before any result)
+
+The first registered run was killed by the kernel three times for lack of
+memory (06:04, 06:15 and 06:21 on 2026-12-10). A `MemoryFabric` holds its whole
+event log in memory. One shared set of three stores reached 2.1 GB after 34 of
+67 histories, and the container also holds an ~11 GB local model server.
+
+Every history was already its own tenant (§3), so it now also gets its own
+store set (`pooled`, `governed`, `governed_ps`). The set is opened while that
+history is replayed, read and scored, then closed. Arms, readers, k, prompts,
+thresholds and verdict rules are unchanged. `doctor` runs on every
+per-history store and reports the number of non-zero exits per store kind.
+
+The partial rows written under the shared layout (34 histories of baselines)
+are **not mixed in**. Retrieval scoring can depend on what else a store holds,
+so every registered row comes from the per-history layout, from the first
+history on. The shared-layout rows are kept outside the repository and were
+never analysed. The headroom files those killed runs wrote from partial data
+were deleted unread, and they decide nothing.
