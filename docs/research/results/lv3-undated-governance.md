@@ -101,7 +101,7 @@ On the 45 unflagged histories, `governed_ps` − `governed` = +0.022 [0.000, +0.
 ## What this means for the product
 
 - **F24 fix option 1** (from the [LV2 result](lv2-live-real.md)) now has evidence: per-session ingest identities.
-  - It can be done today by integrations, with no product change: name the writer per session when importing transcripts.
+  - Integrations can already do it at this commit, with no product change: name the writer per session when importing transcripts.
   - Adopting it as the default in the importer is a product decision. It is deliberately left out of this research module.
 - **Withdrawal of superseded statements** has now failed to show an accuracy effect twice: with dates (LV2) and without (LV3). It remains justified by P1 and P3, which concern what an agent may act on. It is not justified by answer accuracy on this benchmark.
 
