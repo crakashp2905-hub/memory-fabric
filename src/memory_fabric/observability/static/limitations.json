@@ -32,7 +32,7 @@
  {
   "area": "Security",
   "limitation": "Tenancy within one store is an authorisation boundary. Someone holding the database file or the process can read every tenant.",
-  "what_to_do": "Pick an isolation pattern (docs/DEPLOYMENT.md, tenant isolation patterns): store, process or host per tenant."
+  "what_to_do": "Pick an isolation pattern (DEPLOYMENT.md, tenant isolation patterns): store, process or host per tenant."
  },
  {
   "area": "Security",

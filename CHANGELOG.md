@@ -83,7 +83,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 - Keep every release gate but G0 at `HOLD`: no real transformer runtime is installed in CI or
   this environment (`BLOCKED_RESOURCE`, reversible with more disk/network headroom), so no
   claim of real-model parity, performance envelope, or completed scientific validation is
-  made. See [docs/NMO_FINAL_STATUS_2026-11-29.md](archive/docs/NMO_FINAL_STATUS_2026-11-29.md) for the
+  made. See [archive/docs/NMO_FINAL_STATUS_2026-11-29.md](archive/docs/NMO_FINAL_STATUS_2026-11-29.md) for the
   full per-item accounting (`research/checklist/nmo-ledger.json`) and
   [research/nmo_qualification_matrix.json](research/nmo_qualification_matrix.json) for the
   per-gate decisions.
@@ -516,7 +516,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   scale, operations, limits and a documentation map.
 - **New docs:** `docs/CONCEPTS.md`, `docs/COOKBOOK.md` (ten recipes),
   `docs/FAQ.md`, `docs/README.md` (every document, by task),
-  `examples/README.md`, `docs/RELEASE_NOTES_0.12.0.md`, and **generated**
+  `examples/README.md`, `archive/docs/RELEASE_NOTES_0.12.0.md`, and **generated**
   `docs/API.md` and `docs/CLI.md` (`tools/gen_reference.py`).
 - **TROUBLESHOOTING** explains every action-gate, certificate and limit
   reason code (44), plus permission, hop-limit, compaction and restore errors.
@@ -592,7 +592,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   scheduled arrival, so queueing counts.
 - Docs: `docs/INTEGRATIONS.md`, a supported-version policy (VERSIONING.md),
   threats T9â€“T12 (SECURITY.md), RUNBOOKS Â§8 (restore), and
-  `docs/HARDENING_STATUS.md` mapping every item of the owner's three lists.
+  `archive/docs/HARDENING_STATUS.md` mapping every item of the owner's three lists.
 - T2b, the cross-store hostile-source notice: **supported** on held-out
   seeds (0.732 â†’ 0.949 safe success).
 
@@ -769,7 +769,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 - **`reconstruct(deadline_ms=...)`**: an optional wall-clock budget for chain search.
 - **`conceal_cross_tenant`**: opt-in, makes a cross-tenant refusal identical to a missing id.
 - **Benchmarks**: [P5](research/results/p5-poisonworld.md) (ten-agent poisoning, pre-registered), [P12](research/results/p12-load.md) (latency at 1/10/50/100 agents).
-- **Threat-mapped security regression suite** (`tests/test_security_regression.py`), **threat model** (`docs/SAFETY_AND_SECURITY.md`), **test plan** (`docs/SECURITY_TEST_PLAN.md`) and **implementation status** (`docs/IMPLEMENTATION_STATUS.md`).
+- **Threat-mapped security regression suite** (`tests/test_security_regression.py`), **threat model** (`docs/SAFETY_AND_SECURITY.md`), **test plan** (`docs/SECURITY_TEST_PLAN.md`) and **implementation status** (`archive/docs/IMPLEMENTATION_STATUS.md`).
 - **MCP server** â€” `memory-fabric --db store.db mcp --agent <id>` serves one store to one agent over stdio, so any MCP-capable client can use it. Standard library only. Built on `AgentClient`, so it exposes `recall`, `fetch`, `verify` and `remember` and nothing else: no unenforced read, no scope argument, and deliberately no `record_outcome`, because the model on the pipe is the agent being scored. Exposure tokens stay server-side; the model names memories by id and cannot forge one. Checked against the official MCP Python SDK client as well as its own tests.
 - **Release workflow** (`.github/workflows/release.yml`) on `v*` tags: version agreement check, full tests and fault matrix, GitHub release with wheel and sdist, container image to GHCR. PyPI publishing is wired but **off** until the repository variable `PYPI_PUBLISH` is set, because the former distribution name was occupied. This historical blocker does not establish the availability of the new target name.
 

@@ -1,5 +1,5 @@
 {
-  "compatibility_policy": "Stable signatures require deprecation and a CHANGELOG migration note before an incompatible minor-series change; beta and experimental rules are in docs/STABILITY.md.",
+  "compatibility_policy": "Stable signatures require deprecation and a CHANGELOG migration note before an incompatible minor-series change; beta and experimental rules are in STABILITY.md.",
   "generated_by": "tools/gen_reference.py",
   "schema": "memory-fabric-public-api/1",
   "symbols": [

@@ -15,7 +15,7 @@ from tools.cdm_offline_gate import source_manifest
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "archive" / "docs" / "CDM_TASK_LEDGER.md"
 OUTPUT = ROOT / "research" / "results" / "cdm" / "task-evidence-inventory.json"
-PATH_RE = re.compile(r"(?<![\w.-])((?:docs|research|src|tests|benchmarks|tools)/[A-Za-z0-9_./-]+)")
+PATH_RE = re.compile(r"(?<![\w.-])((?:archive|docs|research|src|tests|benchmarks|tools)/[A-Za-z0-9_./-]+)")
 MODULE_RE = re.compile(r"\b(tests|benchmarks)\.([a-zA-Z0-9_]+)\b")
 FILE_RE = re.compile(r"(?:^|[\s`'(])((?:\.\./)?[A-Za-z0-9_./-]+\.(?:py|md|json|csv|html|yaml|yml|toml|txt))(?:$|[\s`'):,])")
 SOURCE_BUNDLES = (

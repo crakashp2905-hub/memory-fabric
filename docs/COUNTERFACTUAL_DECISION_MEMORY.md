@@ -155,7 +155,7 @@ At the current checkpoint **240/240 tasks are complete; none are partial or
 are untouched**. The local task ledger and generated evidence inventory are the
 authoritative task status. The latest 22-stage offline qualification passes on
 the available Python 3.13.5 runtime; Python 3.11/3.12 are not installed here.
-The task-level evidence is in `docs/CDM_TASK_LEDGER.md`. The required phases are A baseline/contracts, B
+The task-level evidence is in `archive/docs/CDM_TASK_LEDGER.md`. The required phases are A baseline/contracts, B
 deterministic vertical slice, C privacy/fidelity, D attribution, E architecture
 comparisons, F multi-agent correction, G UI/API, and H offline qualification.
 The passing offline gate qualifies the included local stages and synthetic

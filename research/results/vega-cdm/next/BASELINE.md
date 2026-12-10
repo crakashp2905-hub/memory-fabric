@@ -73,7 +73,7 @@ None of these is a learned-agent or confirmatory population.
 ## Next-study results (worlds v2)
 
 Produced by these commands after the contest fixes (vega-U server on 127.0.0.1:8011, planner server on
-127.0.0.1:11434); decisions and tables are in [docs/VEGA_NEXT_DECISION.md](../../../../archive/docs/VEGA_NEXT_DECISION.md).
+127.0.0.1:11434); decisions and tables are in [archive/docs/VEGA_NEXT_DECISION.md](../../../../archive/docs/VEGA_NEXT_DECISION.md).
 
 | Record | Command | Level |
 |---|---|---|

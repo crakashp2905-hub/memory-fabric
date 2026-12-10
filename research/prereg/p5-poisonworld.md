@@ -1,7 +1,7 @@
 # Pre-registration — P5: poisoning, injection and retraction in a ten-agent team
 
 **Registered 2026-10-16, before `experiments/poisonworld.py` exists.**
-Plan Task 5 (`docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md` §7).
+Plan Task 5 (`archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md` §7).
 
 ## 1. What is measured, and what is not
 
