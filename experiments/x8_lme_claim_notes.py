@@ -11,11 +11,13 @@ evidence turns and under the same 160-token output cap:
 - `free`: X7's note, at most three sentences (baseline);
 - `claims`: one dated claim per line, values copied verbatim (under test).
 
-Every model reads every note (3 × 3 per format) and the raw evidence (oracle).
+Every model reads every note (3 × 3 per format) and the raw evidence. The
+ceiling (amendment 1, registration §10) is, per reader and writer, the better of
+the raw evidence and a note the same writer wrote knowing the question.
 Fresh instances: none of X7's registered sample or pilot.
 
     python -m experiments.x8_lme_claim_notes --phase pilot
-    python -m experiments.x8_lme_claim_notes --phase baselines   # free notes + oracle
+    python -m experiments.x8_lme_claim_notes --phase baselines   # free notes + ceiling arms
     python -m experiments.x8_lme_claim_notes --phase headroom
     python -m experiments.x8_lme_claim_notes --phase claims
     python -m experiments.x8_lme_claim_notes --phase analyse
@@ -47,6 +49,8 @@ N = 60
 SEEDS = 5
 TAG = "x8-lme-v1"
 ORACLE = "oracle"
+QNOTE = "oracle_note"
+CEIL = "ceiling"
 FORMATS = ("free", "claims")
 NUM_PREDICT = 160
 H_MIN = 0.05
@@ -59,6 +63,13 @@ PROMPTS = {
                "form `DATE: fact`, using the date shown on the excerpt the fact comes from. "
                "Include every specific detail: names, numbers, amounts, places, items, times "
                "and dates. Copy each value exactly as written. Write only the list."),
+    # Amendment 1 (registration §10): the ceiling's note. Same writer, same
+    # evidence, same cap; the one difference is that it knows the question.
+    QNOTE: ("Below are excerpts from a conversation you had with a user.\n\n{excerpts}\n\n"
+            "Later the user will ask: \"{question}\"\n\n"
+            "Write a memory note of at most three sentences recording the facts about "
+            "the user in these excerpts that are needed to answer that question. Keep "
+            "names, numbers and dates exact. Write only the note."),
 }
 
 
@@ -94,7 +105,9 @@ def run(formats: Sequence[str], with_oracle: bool, out: pathlib.Path, pilot: boo
                         continue
                     before = len(client.calls)
                     reply = client.chat(writer, [{"role": "user",
-                                                  "content": PROMPTS[fmt].format(excerpts=raw)}],
+                                                  "content": PROMPTS[fmt].format(
+                                                      excerpts=raw,
+                                                      question=instance["question"])}],
                                         temperature=0.0, num_predict=NUM_PREDICT)
                     note = reply["message"]["content"].strip()
                     notes[(qid, fmt, writer)] = note
@@ -129,6 +142,28 @@ def run(formats: Sequence[str], with_oracle: bool, out: pathlib.Path, pilot: boo
             print(f"{time.strftime('%H:%M:%S')} fold {fold} {qid} {'+'.join(formats)}", flush=True)
 
 
+def with_ceiling(rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Add the ceiling's cells (registration §10): per (instance, reader, writer),
+    correct if the reader answers from the raw evidence or from that writer's
+    question-aware note. Synthesised rows cost nothing and carry no string match."""
+    raw = {(r["qid"], r["reader"]): r["correct"] for r in rows if r["format"] == ORACLE}
+    qn = {(r["qid"], r["reader"], r["writer"]): r["correct"] for r in rows if r["format"] == QNOTE}
+    base = [r for r in rows if r["format"] != CEIL]
+    extra = [{"qid": q, "reader": rd, "writer": w, "format": CEIL,
+              "correct": bool(raw[(q, rd)] or c), "string_match": None,
+              "calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "seconds": 0.0}
+             for (q, rd, w), c in qn.items() if (q, rd) in raw]
+    return base + extra
+
+
+def cells_above_ceiling(rows: Sequence[dict[str, Any]]) -> dict[str, int]:
+    """8b at cell level: note cells correct where their own ceiling cell is not."""
+    ceil = {(r["qid"], r["reader"], r["writer"]): r["correct"] for r in rows if r["format"] == CEIL}
+    return {f: sum(1 for r in rows if r["format"] == f and r["correct"]
+                   and ceil.get((r["qid"], r["reader"], r["writer"])) is False)
+            for f in FORMATS}
+
+
 def by_unit(rows: Sequence[dict[str, Any]], fmt: str) -> dict[str, list[float]]:
     """Per instance, the 0/1 cells of one format (9 for a note format, 3 for the oracle)."""
     out: dict[str, list[float]] = defaultdict(list)
@@ -152,9 +187,11 @@ def accuracy(rows: Sequence[dict[str, Any]], fmt: str) -> float:
 
 
 def headroom(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    c, b = accuracy(rows, ORACLE), accuracy(rows, "free")
-    d, lo, hi = paired(rows, ORACLE, "free")
-    return {"oracle": c, "free": b, "H": round(c - b, 4),
+    rows = with_ceiling(rows)
+    c, b = accuracy(rows, CEIL), accuracy(rows, "free")
+    d, lo, hi = paired(rows, CEIL, "free")
+    return {"ceiling": c, "raw_evidence": accuracy(rows, ORACLE),
+            "question_aware_note": accuracy(rows, QNOTE), "free": b, "H": round(c - b, 4),
             "H_ci95": [round(lo, 4), round(hi, 4)],
             "8c_free_maxes_metric": b >= c - 0.05,
             "proceed": (c - b) >= H_MIN and b < c - 0.05}
@@ -187,12 +224,14 @@ def portability(rows: Sequence[dict[str, Any]], fmt: str, draws: int = 2000) -> 
 
 def analyse(rows: Sequence[dict[str, Any]], notes: Sequence[dict[str, Any]]) -> dict[str, Any]:
     h = headroom(rows)
+    rows = with_ceiling(rows)
+    shown = (*FORMATS, ORACLE, QNOTE, CEIL)
     out: dict[str, Any] = {"headroom": h,
-                           "accuracy": {f: accuracy(rows, f) for f in (*FORMATS, ORACLE)}}
+                           "accuracy": {f: accuracy(rows, f) for f in shown}}
     out["by_reader"] = {f: {rd: round(stats.mean(float(r["correct"]) for r in rows
                                                  if r["format"] == f and r["reader"] == rd), 4)
                             for rd in L.READERS}
-                        for f in (*FORMATS, ORACLE) if any(r["format"] == f for r in rows)}
+                        for f in shown if any(r["format"] == f for r in rows)}
     if any(r["format"] == "claims" for r in rows):
         d, lo, hi = paired(rows, "claims", "free")
         share = d / h["H"] if h["H"] > 0 else None
@@ -209,10 +248,10 @@ def analyse(rows: Sequence[dict[str, Any]], notes: Sequence[dict[str, Any]]) -> 
         out["primary"] = {"claims_minus_free": round(d, 4), "ci95": [round(lo, 4), round(hi, 4)],
                           "share_of_headroom": round(share, 4) if share is not None else None,
                           "verdict": v}
-        out["oracle_minus_claims"] = [round(x, 4) for x in paired(rows, ORACLE, "claims")]
+        out["ceiling_minus_claims"] = [round(x, 4) for x in paired(rows, CEIL, "claims")]
         out["portability"] = {f: portability(rows, f) for f in FORMATS}
     carried: dict[str, Any] = {}
-    for f in FORMATS:
+    for f in (*FORMATS, QNOTE):
         for w in L.READERS:
             v = [n["carries_answer"] for n in notes
                  if n["format"] == f and n["writer"] == w and n["carries_answer"] is not None]
@@ -222,7 +261,8 @@ def analyse(rows: Sequence[dict[str, Any]], notes: Sequence[dict[str, Any]]) -> 
                          for f in FORMATS if any(n["format"] == f for n in notes)}
     out["oracle_beaten"] = {f"{f}:{rd}": out["by_reader"][f][rd]
                             for f in FORMATS if f in out["by_reader"] for rd in L.READERS
-                            if out["by_reader"][f][rd] > out["by_reader"][ORACLE][rd]}
+                            if out["by_reader"][f][rd] > out["by_reader"][CEIL][rd]}
+    out["note_cells_above_their_ceiling_cell"] = cells_above_ceiling(rows)
     checked = [r for r in rows if r["string_match"] is not None]
     out["judge"] = {"checkable": len(checked),
                     "agreement": round(stats.mean(float(r["string_match"] == r["correct"])
@@ -245,12 +285,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     out = pathlib.Path(args.out)
     if args.phase == "pilot":
-        run(FORMATS, True, out / "pilot", pilot=True)
-        rows = L.read_jsonl(out / "pilot" / "rows.jsonl")
-        print(json.dumps({f: accuracy(rows, f) for f in (*FORMATS, ORACLE)}, indent=2))
+        run((*FORMATS, QNOTE), True, out / "pilot", pilot=True)
+        rows = with_ceiling(L.read_jsonl(out / "pilot" / "rows.jsonl"))
+        print(json.dumps({f: accuracy(rows, f) for f in (*FORMATS, ORACLE, QNOTE, CEIL)},
+                         indent=2))
         return 0
     if args.phase == "baselines":
-        run(("free",), True, out, pilot=False)
+        run(("free", QNOTE), True, out, pilot=False)
         return 0
     if args.phase == "claims":
         h = headroom(L.read_jsonl(out / "rows.jsonl"))
