@@ -111,7 +111,7 @@ def build_report() -> dict[str, Any]:
         "inputs": {**hashes,
                    "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                    "preregistration_sha256": hashlib.sha256(
-                       (ROOT / "docs/research/prereg/r4-05-adversarial-cases-v1.md").read_bytes()
+                       (ROOT / "research/prereg/r4-05-adversarial-cases-v1.md").read_bytes()
                    ).hexdigest()},
         "repo_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                        capture_output=True, text=True, check=True).stdout.strip(),

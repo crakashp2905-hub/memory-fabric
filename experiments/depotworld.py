@@ -21,7 +21,7 @@ memories a lifecycle is supposed to catch.
 No model is called from this module. The world is pure, seeded, and testable on
 its own, so that a bug here cannot hide inside a live run.
 
-See docs/research/prereg/phase-a-real-agent-benchmark.md §2.
+See research/prereg/phase-a-real-agent-benchmark.md §2.
 """
 
 from __future__ import annotations

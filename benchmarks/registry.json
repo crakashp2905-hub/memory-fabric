@@ -1,6 +1,6 @@
 {
  "schema": "mf-benchmark-registry/1",
- "note": "Every suite the masterplan names (archive/docs/MASTERPLAN_TRACKER.md). run_status is NOT_RUN until a manifest under research/results/bench_runs/ records a run; vendor_reported numbers are theirs, never ours.",
+ "note": "Every suite the masterplan names (docs/MASTERPLAN_TRACKER.md). run_status is NOT_RUN until a manifest under research/results/bench_runs/ records a run; vendor_reported numbers are theirs, never ours.",
  "suites": [
   {
    "id": "PUB-01",
@@ -215,8 +215,8 @@
    "run_status": "RUN",
    "reason": "retrieval arms run in CI (r3-eval, k1-eval); answer accuracy needs a model",
    "results": [
-    "docs/research/results/r3-best-retriever.md",
-    "docs/research/results/k1-topic-navigation.md",
+    "research/results/r3-best-retriever.md",
+    "research/results/k1-topic-navigation.md",
     "research/results/bench_runs/"
    ],
    "vendor_reported": null
@@ -255,7 +255,7 @@
    "run_status": "RUN",
    "reason": "retrieval arms run in CI (r3-eval)",
    "results": [
-    "docs/research/results/r3-best-retriever.md"
+    "research/results/r3-best-retriever.md"
    ],
    "vendor_reported": null
   },

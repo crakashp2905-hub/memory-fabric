@@ -16,7 +16,7 @@ from memory_fabric import MemoryFabric  # noqa: E402
 from memory_fabric.context_receipt import build_context  # noqa: E402
 
 RESULT_PATH = ROOT / "research" / "results" / "n5-05-disagreement-budget.json"
-MARKDOWN_PATH = ROOT / "docs" / "research" / "results" / "n5-05-disagreement-budget.md"
+MARKDOWN_PATH = ROOT / "research" / "results" / "n5-05-disagreement-budget.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-05-disagreement-tests.xml"
 
 

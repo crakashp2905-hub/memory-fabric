@@ -18,7 +18,7 @@ from experiments.banditworld import (  # noqa: E402
     BAD, GOOD, BanditConfig, Beliefs, TOPOLOGIES, _binomial,
 )
 
-PREREG = ROOT / "docs" / "research" / "prereg" / "n5-10-false-consensus-recovery-v1.md"
+PREREG = ROOT / "research" / "prereg" / "n5-10-false-consensus-recovery-v1.md"
 SEEDS = tuple(range(10_000, 11_000))
 CHECKPOINT = 20
 ARMS = (("complete", False), ("complete", True), ("ring", False), ("ring", True))
@@ -253,13 +253,13 @@ def write_result(report: dict[str, Any]) -> None:
         else:
             lines.append(f"- `{name}` (secondary): difference-in-differences {row['mean_difference_in_differences']:+.3f}; 95% CI [{row['ci95'][0]:+.3f}, {row['ci95'][1]:+.3f}].")
     lines += ["", "Both primary comparisons start from the same false-consensus posterior state per seed. The topology comparator changes only post-checkpoint sharing structure. See the JSON artifact for all paired outcomes, exact seeds, hashes and limitations.", ""]
-    (ROOT / "docs" / "research" / "results" / f"n5-10{suffix}-false-consensus-recovery.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "research" / "results" / f"n5-10{suffix}-false-consensus-recovery.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
     followup = "--followup" in sys.argv[1:]
     if followup:
-        preregistration = ROOT / "docs" / "research" / "prereg" / "n5-10-followup-false-consensus-recovery-v1.md"
+        preregistration = ROOT / "research" / "prereg" / "n5-10-followup-false-consensus-recovery-v1.md"
         seeds = tuple(range(20_000, 25_000))
         minimum = 400
     else:

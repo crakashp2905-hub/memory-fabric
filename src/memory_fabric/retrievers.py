@@ -11,7 +11,7 @@ there. This module makes the trained path one line:
     fabric = MemoryFabric("memory.db", **best_available())
 
 `best_available()` returns the configuration that won the registered
-comparison (`docs/research/prereg/r3-best-retriever.md`), when its dependency is
+comparison (`research/prereg/r3-best-retriever.md`), when its dependency is
 installed (`pip install "memory-fabric[retrieval]"`), and the measured best
 zero-dependency configuration (`lexical`) otherwise. It never downloads
 anything silently: the model is fetched the first time it is used, into
@@ -421,7 +421,7 @@ def best_available(cache_path: str | None = None, rerank: bool = True,
     """`MemoryFabric` keyword arguments for the best retriever this machine can run.
 
     With `fastembed` installed: the registered winner, `bge-base` fused with
-    lexical (`docs/research/results/r3-best-retriever.md`). No reranker passed the
+    lexical (`research/results/r3-best-retriever.md`). No reranker passed the
     comparison's cost bound, so `rerank` adds one only if `BEST` names one. Without it: `lexical`, the best
     zero-dependency arm on every external benchmark.
     """

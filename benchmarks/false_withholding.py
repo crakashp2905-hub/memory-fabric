@@ -18,7 +18,7 @@ from memory_fabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolR
 SEEDS = (101, 102, 103, 104, 105)
 AGENTS = 50
 ROOT = Path(__file__).resolve().parents[1]
-PREREG = "docs/research/prereg/r2-false-withholding-v1.md"
+PREREG = "research/prereg/r2-false-withholding-v1.md"
 TOOL = "publish"
 ABLATIONS = ("live", "single_source_floor_placebo", "allow_suspicious",
              "provisional_guard_placebo", "no_authority_floor")

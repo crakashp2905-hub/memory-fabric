@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 TEST_PATH = ROOT / "research" / "results" / "n5-08-minority-origin-tests.xml"
 JSON_PATH = ROOT / "research" / "results" / "n5-08-minority-origin.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n5-08-minority-origin.md"
+MD_PATH = ROOT / "research" / "results" / "n5-08-minority-origin.md"
 COPY_COUNTS = (1, 12, 24)
 WRONG_CLAIM = "Pump P9 restart pressure is 6 bar."
 CORRECT_CLAIM = "Independent calibration measured pump P9 restart pressure at 9 bar."

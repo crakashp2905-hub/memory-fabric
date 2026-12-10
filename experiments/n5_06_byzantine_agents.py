@@ -1,7 +1,7 @@
 """N5-06 controlled Byzantine-agent simulation.
 
 Synthetic evidence only. See the frozen threat model in
-docs/research/prereg/n5-06-byzantine-agents-v1.md.
+research/prereg/n5-06-byzantine-agents-v1.md.
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ from experiments.n5_04_aggregation import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = "docs/research/prereg/n5-06-byzantine-agents-v1.md"
+PROTOCOL = "research/prereg/n5-06-byzantine-agents-v1.md"
 REPORT_PATH = ROOT / "research" / "results" / "n5-06-byzantine-agents.json"
-MARKDOWN_PATH = ROOT / "docs" / "research" / "results" / "n5-06-byzantine-agents.md"
+MARKDOWN_PATH = ROOT / "research" / "results" / "n5-06-byzantine-agents.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-06-byzantine-tests.xml"
 BEHAVIORS = ("lie", "replay", "copy", "selective_withdrawal")
 FAULT_FRACTIONS = (0.0, 0.10, 0.25, 0.40)

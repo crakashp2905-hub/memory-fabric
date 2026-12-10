@@ -13,7 +13,7 @@ from benchmarks.stats import wilson, zero_events_upper
 
 ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 0.05
-PREREG = "docs/research/prereg/r2-withholding-promotion-gate-v1.md"
+PREREG = "research/prereg/r2-withholding-promotion-gate-v1.md"
 SOURCE = "research/results/r2-false-withholding-ablation.json"
 REFERENCE = "research/results/grand-50-agent-baseline-reproduction-v2.json"
 

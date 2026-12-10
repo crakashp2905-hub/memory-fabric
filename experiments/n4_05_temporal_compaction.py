@@ -20,7 +20,7 @@ from memory_fabric.compaction import (  # noqa: E402
 )
 
 JSON_PATH = ROOT / "research" / "results" / "n4-05-temporal-compaction.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n4-05-temporal-compaction.md"
+MD_PATH = ROOT / "research" / "results" / "n4-05-temporal-compaction.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-05-temporal-tests.xml"
 
 

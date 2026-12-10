@@ -18,7 +18,7 @@ from memory_fabric.model import LifecycleState  # noqa: E402
 from memory_fabric.consensus import support  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n5-02-hypothesis-preservation.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n5-02-hypothesis-preservation.md"
+MD_PATH = ROOT / "research" / "results" / "n5-02-hypothesis-preservation.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-02-hypothesis-tests.xml"
 
 

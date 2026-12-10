@@ -17,7 +17,7 @@ from memory_fabric.compaction import CompactionBudgetExceeded, compact_session  
 from memory_fabric.summary_dependencies import verify_stored_dependency_map  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-06-budgeted-compaction.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n4-06-budgeted-compaction.md"
+MD_PATH = ROOT / "research" / "results" / "n4-06-budgeted-compaction.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-06-budget-tests.xml"
 TOKENIZER = "test-whitespace-tokenizer/1"
 
