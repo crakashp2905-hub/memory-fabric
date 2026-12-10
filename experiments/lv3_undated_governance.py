@@ -31,6 +31,7 @@ rank order**, so position and date reveal nothing about recency.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import pathlib
 import subprocess
@@ -111,13 +112,18 @@ def open_stores(root: pathlib.Path) -> dict[str, MemoryFabric]:
 def run(arms: Sequence[str], out: pathlib.Path, pilot: bool) -> None:
     out.mkdir(parents=True, exist_ok=True)
     data = L.load_s()
+    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
+    # model server, and the pair overran the container's memory limit.
+    folds = plan(data, pilot)
+    del data
+    gc.collect()
     stores = open_stores(STORES / ("pilot" if pilot else "run"))
     client = OllamaClient(timeout=1800)
     state_path, rows_path = out / "state.jsonl", out / "rows.jsonl"
     states = {s["qid"]: s for s in L.read_jsonl(state_path)}
     done = {(r["qid"], r["arm"], r["reader"]) for r in L.read_jsonl(rows_path)}
     try:
-        for fold, instances in enumerate(plan(data, pilot)):
+        for fold, instances in enumerate(folds):
             for instance in instances:
                 qid = instance["question_id"]
                 if qid not in states:

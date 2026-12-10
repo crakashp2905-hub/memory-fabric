@@ -31,6 +31,7 @@ product change is a separate decision.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import pathlib
 import re
@@ -148,11 +149,16 @@ def select(arm: str, instance: Mapping[str, Any], rows: Sequence[dict[str, Any]]
 def run(arms: Sequence[str], out: pathlib.Path, pilot: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
     data = L.load_s()
+    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
+    # model server, and the pair overran the container's memory limit.
+    folds = plan(data, pilot)
+    del data
+    gc.collect()
     client = OllamaClient(timeout=1800)
     cache = L.EmbeddingCache(CACHE, client) if set(arms) - {"no_memory", "oracle"} else None
     rows_path = out / "rows.jsonl"
     done = {(r["qid"], r["arm"], r["reader"]) for r in L.read_jsonl(rows_path)}
-    for fold, instances in enumerate(plan(data, pilot)):
+    for fold, instances in enumerate(folds):
         for instance in instances:
             history = L.turns(instance)
             gold = [t for t in history if t["gold"]]

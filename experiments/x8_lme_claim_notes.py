@@ -26,6 +26,7 @@ Fresh instances: none of X7's registered sample or pilot.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import pathlib
 import random
@@ -91,11 +92,16 @@ def sample(data: Sequence[Mapping[str, Any]], pilot: bool) -> list[list[Mapping[
 def run(formats: Sequence[str], with_oracle: bool, out: pathlib.Path, pilot: bool) -> None:
     out.mkdir(parents=True, exist_ok=True)
     data = L.load_s()
+    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
+    # model server, and the pair overran the container's memory limit.
+    folds = sample(data, pilot)
+    del data
+    gc.collect()
     client = OllamaClient(timeout=1800)
     notes_path, rows_path = out / "notes.jsonl", out / "rows.jsonl"
     notes = {(n["qid"], n["format"], n["writer"]): n["note"] for n in L.read_jsonl(notes_path)}
     done = {(r["qid"], r["reader"], r["format"], r["writer"]) for r in L.read_jsonl(rows_path)}
-    for fold, instances in enumerate(sample(data, pilot)):
+    for fold, instances in enumerate(folds):
         for instance in instances:
             qid = instance["question_id"]
             raw = X7.evidence(instance)
