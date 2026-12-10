@@ -1,6 +1,6 @@
 Phase A: governed memory against a vector store, live
 model=qwen2.5:3b  seeds=[0]  episodes=12  arms=['no_memory', 'local_rag', 'shared_memory', 'shared_memory_decay', 'fabric', 'fabric_causal', 'oracle']
-prereg: research/prereg/phase-a-real-agent-benchmark.md
+prereg: docs/research/prereg/phase-a-real-agent-benchmark.md
 
   seed 0: writing 18 lessons (2 poisoned)...
   seed 0: 18/18 usable lessons; 2 assert a wrong action for their own site

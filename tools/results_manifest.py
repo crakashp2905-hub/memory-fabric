@@ -22,7 +22,7 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
-PREREG = ROOT / "research" / "prereg"
+PREREG = ROOT / "docs" / "research" / "prereg"
 OUT = RESULTS / "MANIFEST.json"
 POPULATIONS = {"synthetic_scripted", "real_model_agent", "external_vendor", "human_adjudicated", "unclassified"}
 
@@ -37,7 +37,7 @@ def _prereg(stem: str) -> str | None:
         return max(found, key=lambda p: (len(key(p)), p.name), default=None)
 
     path = best(lambda p: p.stem) or best(lambda p: p.stem.split("-")[0])
-    return f"research/prereg/{path.name}" if path else None
+    return f"docs/research/prereg/{path.name}" if path else None
 
 
 def _first(data: dict[str, Any], *keys: str) -> Any:
@@ -55,7 +55,7 @@ def entry(path: Path) -> dict[str, Any]:
         data = None
     d = data if isinstance(data, dict) else {}
     sha, sha_from = _first(d, "commit", "git_sha"), "json" if _first(d, "commit", "git_sha") else None
-    md = path.with_suffix(".md")
+    md = ROOT / "docs" / path.with_suffix(".md").relative_to(ROOT)
     if sha is None and md.exists():
         found = re.search(r"commit `([0-9a-f]{7,40})`", md.read_text(encoding="utf-8"))
         if found:

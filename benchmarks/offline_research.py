@@ -193,7 +193,7 @@ def main() -> int:
                                for case in all_cases],
               "input_sha256": {path: hashlib.sha256((repo_root / path).read_bytes()).hexdigest()
                                for path in ("benchmarks/offline_research.py",
-                                            "research/prereg/offline-10-families-v1.md")},
+                                            "docs/research/prereg/offline-10-families-v1.md")},
               "controls": control_report(worlds)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

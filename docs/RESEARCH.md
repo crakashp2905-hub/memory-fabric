@@ -4,7 +4,7 @@
 
 > Agent memory should be retained, exposed and shared according to its **estimated causal value**: the expected improvement in outcomes from exposing it in a given context. That value can be estimated online, correcting for the selection bias that retrieval introduces, and amortized across memories so that it scales.
 
-The broader vision (memory ecology, a learned lifecycle controller, distributed federation) stays the long-term program. Every later stage depends on this thesis holding. The reasoning is in [research/CRITICAL_REVIEW.md](../research/CRITICAL_REVIEW.md).
+The broader vision (memory ecology, a learned lifecycle controller, distributed federation) stays the long-term program. Every later stage depends on this thesis holding. The reasoning is in [docs/research/CRITICAL_REVIEW.md](research/CRITICAL_REVIEW.md).
 
 ## 2. Novelty boundary
 
@@ -29,12 +29,12 @@ Pre-register the thresholds before each milestone starts (`research/prereg/`).
 
 | id | Statement (short) | Milestone | Outcome |
 |---|---|---|---|
-| H1 | The propensity-corrected, amortized estimator reaches ρ ≥ 0.6 with true value at ≤ 10% exploration overhead, and beats naive usage by ≥ 0.15 | P4 | ✅ **supported** — [result](../research/results/h1-causal-credit.md) |
-| H2 | Credit-ranked retention and exposure beat relevance, relevance + recency + importance, and naive usage at equal budget, under drift and injected harm | P5 | ❌ **killed** — beats the heuristics, loses to naive ([result](../research/results/h2-credit-driven-retention.md)) |
-| H3 | Selective sharing ≥ max(none, full) for every overlap o, and strictly better for intermediate o | P6 | ⚠️ **inconclusive** — curve confirmed; threshold exceeded the ceiling ([result](../research/results/h3-selective-federation.md)) |
-| H4a | Sparse topologies are more often correct (but slower) under a misleading early signal | P7 | ⚠️ **inconclusive** — effect is an inverted U; registered test point was the extreme ([result](../research/results/h4-topology-and-diversity.md)) |
+| H1 | The propensity-corrected, amortized estimator reaches ρ ≥ 0.6 with true value at ≤ 10% exploration overhead, and beats naive usage by ≥ 0.15 | P4 | ✅ **supported** — [result](research/results/h1-causal-credit.md) |
+| H2 | Credit-ranked retention and exposure beat relevance, relevance + recency + importance, and naive usage at equal budget, under drift and injected harm | P5 | ❌ **killed** — beats the heuristics, loses to naive ([result](research/results/h2-credit-driven-retention.md)) |
+| H3 | Selective sharing ≥ max(none, full) for every overlap o, and strictly better for intermediate o | P6 | ⚠️ **inconclusive** — curve confirmed; threshold exceeded the ceiling ([result](research/results/h3-selective-federation.md)) |
+| H4a | Sparse topologies are more often correct (but slower) under a misleading early signal | P7 | ⚠️ **inconclusive** — effect is an inverted U; registered test point was the extreme ([result](research/results/h4-topology-and-diversity.md)) |
 | H4b | Preserving minority hypotheses raises P(correct) and shortens recovery | P7 | ✅ **supported** — 0.905→1.000, recovery 24%→100%, at lower regret |
-| H5 | A distilled small controller matches the LLM controller (≥ 90% agreement, ≤ 2 pp loss) while replacing ≥ 50% of memory-management LLM calls | P8 | ⛔ **unaskable** — the memory path makes zero LLM calls, so the denominator is zero ([decision](../research/decisions/2026-10-07-h5-premise-false.md)) |
+| H5 | A distilled small controller matches the LLM controller (≥ 90% agreement, ≤ 2 pp loss) while replacing ≥ 50% of memory-management LLM calls | P8 | ⛔ **unaskable** — the memory path makes zero LLM calls, so the denominator is zero ([decision](research/decisions/2026-10-07-h5-premise-false.md)) |
 
 The original H6 ("the full closed loop beats every mechanism alone") is not a hypothesis. It is answered by the ablation matrix in EVALUATION.md.
 

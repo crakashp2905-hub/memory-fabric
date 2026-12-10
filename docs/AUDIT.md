@@ -91,7 +91,7 @@ Both stores must exist in the same Python process, and the caller must already
 know every store that holds a copy. There is no transport, no serialisation, no
 durability across a crash, no acknowledgement, no retry, and no authentication.
 
-**This changes how [Phase B's PB2 result](../research/results/phase-b-federated-agents.md) must be described.** PB2
+**This changes how [Phase B's PB2 result](research/results/phase-b-federated-agents.md) must be described.** PB2
 measured that acting on origin-retracted memory fell from 17% to 0% under both
 sharing policies, and that measurement stands — but it is a result about
 **lifecycle and enforcement semantics**, not about distributed delivery. The
@@ -181,7 +181,7 @@ Stated so they can be refused rather than discovered.
 | Storing data requiring encryption at rest | **unsupported** | Plain SQLite file; quarantined memories still contain their content on disk. |
 | Application code holding the raw fabric | **not recommended** | `MemoryService` is the supported surface: it owns the fabric and hands out only credential-derived sessions that re-verify per call. The fabric itself trusts its caller completely and always will. |
 | Serving agents over a network | **unsupported for writes** | The HTTP surface is read-only by design and has one shared bearer token with no identity, roles, expiry, or revocation. |
-| Relying on value-ranked exposure | **not recommended** | Three live attempts lost to cheap baselines ([Phase A](../research/results/phase-a-real-agent-benchmark.md), [PA′](../research/results/phase-a-prime-attribution.md)), and the ranking has a [known defect](../research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md). |
+| Relying on value-ranked exposure | **not recommended** | Three live attempts lost to cheap baselines ([Phase A](research/results/phase-a-real-agent-benchmark.md), [PA′](research/results/phase-a-prime-attribution.md)), and the ranking has a [known defect](research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md). |
 
 **Supported at 0.14.0:** one process, one writer, loopback or trusted-network read-only observability, authenticated agents at a handle, per-tenant authorisation within one store, and transitive federation over authenticated HTTP.
 

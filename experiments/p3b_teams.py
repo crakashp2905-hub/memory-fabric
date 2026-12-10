@@ -1,6 +1,6 @@
 """P3b — four memory systems, one agent team, identical task sequences.
 
-Registered in `research/prereg/p3b-agent-teams.md`. The world and the backends
+Registered in `docs/research/prereg/p3b-agent-teams.md`. The world and the backends
 are in `teamworld.py`; this is the execution loop, the six metrics the question
 asked for, and the verdict.
 

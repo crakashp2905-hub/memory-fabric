@@ -1,6 +1,6 @@
 """X5 — does the governed context rendering cost accuracy?
 
-Registered in `research/prereg/x5-context-rendering.md`.
+Registered in `docs/research/prereg/x5-context-rendering.md`.
 
 [X4](../research/results/x4-governed-vs-pooled.md) found that the governed arm
 put the correct lesson in context **more** often than any pooled arm and

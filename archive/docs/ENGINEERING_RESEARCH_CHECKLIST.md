@@ -11,7 +11,7 @@ and cannot truthfully be completed by a source-code change.
 The detailed test-by-test governance map is in
 [INVARIANTS.md](../../docs/INVARIANTS.md), [VALIDATION.md](../../docs/VALIDATION.md), and
 [MASTERPLAN_TRACKER.md](MASTERPLAN_TRACKER.md). Negative and inconclusive
-results remain published in [the research scorecard](../../research/SCORECARD.md).
+results remain published in [the research scorecard](../../docs/research/SCORECARD.md).
 
 ## E1. Formal correctness and data integrity
 
@@ -36,10 +36,10 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 | Contradictory and withdrawn evidence surfaced | COMPLETE | `tests/test_conflicts.py`, `tests/test_withdrawal_basis.py`, `tests/test_abstention_premise.py` |
 | Relevance separated from authority | COMPLETE | [RELEVANCE_SPEC.md](../../docs/RELEVANCE_SPEC.md), `tests/test_relevance_contract.py`, `tests/test_authority.py` |
 | Independent supporting sources survive one withdrawal | COMPLETE | `tests/test_independence.py`, `tests/test_min_sources_enforced.py`, `tests/test_transitive_retraction.py` |
-| Derivation confidence and source uncertainty | COMPLETE | `src/memory_fabric/typedclaims.py`, `tests/test_typedclaims.py`, `tests/test_reasons.py`; limitations are reported in `research/results/x2-typed-confidence.md` |
-| Safe abstention and escalation states | COMPLETE | `tests/test_answerability.py`, `tests/test_abstention_premise.py`, `research/results/a1-abstention.md` |
+| Derivation confidence and source uncertainty | COMPLETE | `src/memory_fabric/typedclaims.py`, `tests/test_typedclaims.py`, `tests/test_reasons.py`; limitations are reported in `docs/research/results/x2-typed-confidence.md` |
+| Safe abstention and escalation states | COMPLETE | `tests/test_answerability.py`, `tests/test_abstention_premise.py`, `docs/research/results/a1-abstention.md` |
 | Provenance-preserving summarization/compression | COMPLETE | [LOSSLESS_COMPACTION.md](../../docs/LOSSLESS_COMPACTION.md), `tests/test_lossless_compaction.py`, `tests/test_compaction.py` |
-| Held-out 3–6 hop dependency chains | COMPLETE | `tests/test_chains.py`, `tests/test_evidence_completeness.py`, `research/results/p1-evidence-chain-reconstruction.md` |
+| Held-out 3–6 hop dependency chains | COMPLETE | `tests/test_chains.py`, `tests/test_evidence_completeness.py`, `docs/research/results/p1-evidence-chain-reconstruction.md` |
 | Retrieval cache freshness | COMPLETE | `tests/test_freshness.py`, `tests/test_cross_process_freshness.py`, `tests/test_x6_estimand.py` |
 | Deterministic governance boundary | COMPLETE | `tests/test_governance.py`, `tests/test_gov_conformance.py`; probabilistic ranking cannot grant authority or an action credential |
 
@@ -65,7 +65,7 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 | Complete threat model | COMPLETE | [SECURITY.md](../../SECURITY.md), [SECURITY_TEST_PLAN.md](../../docs/SECURITY_TEST_PLAN.md) |
 | SDK, HTTP, MCP, and dashboard authentication/authorization | COMPLETE | `tests/test_access_matrix.py`, `tests/test_auth.py`, `tests/test_mcp.py`, `tests/test_operator_access.py` |
 | Storage and application tenant isolation | COMPLETE | `tests/test_tenancy.py`, `tests/test_properties_authz.py`, `tests/test_data_access_paths.py` |
-| Prompt-injection and memory-poisoning defence | COMPLETE | `tests/test_injection_patterns.py`, `tests/test_poisonworld.py`, `tests/test_model_screen.py`, `research/results/injection-heldout.md` |
+| Prompt-injection and memory-poisoning defence | COMPLETE | `tests/test_injection_patterns.py`, `tests/test_poisonworld.py`, `tests/test_model_screen.py`, `docs/research/results/injection-heldout.md` |
 | Forgery and replay protection | COMPLETE | `tests/test_federation_transport.py`, `tests/test_security_regression.py`, `tests/test_retraction_protocol.py` |
 | Trust and key rotation | COMPLETE | [CRYPTOGRAPHY.md](../../docs/CRYPTOGRAPHY.md), [RUNBOOKS.md](../../docs/RUNBOOKS.md), `tests/test_key_rotation_drill.py` |
 | Secret leakage controls | COMPLETE | `tools/scan_secrets.py`, `tests/test_sensitive_patterns.py`, `tests/test_metadata_leakage.py` |
@@ -77,13 +77,13 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 
 | Acceptance item | State | Evidence |
 |---|---|---|
-| Reproducible latency/throughput envelopes | COMPLETE | [DEPLOYMENT.md](../../docs/DEPLOYMENT.md), `research/results/p12b-api-load.md`, `research/results/p12c-api-load-200-400.md` |
-| CPU, memory, I/O, and storage profiling | COMPLETE | `research/results/p12b-catch-up.md` and its retained raw profiles |
-| Separate SQLite/PostgreSQL benchmarks | COMPLETE | `research/results/p12b-catch-up.md`, `research/results/pg-failover.md`, CI `postgres` job |
+| Reproducible latency/throughput envelopes | COMPLETE | [DEPLOYMENT.md](../../docs/DEPLOYMENT.md), `docs/research/results/p12b-api-load.md`, `docs/research/results/p12c-api-load-200-400.md` |
+| CPU, memory, I/O, and storage profiling | COMPLETE | `docs/research/results/p12b-catch-up.md` and its retained raw profiles |
+| Separate SQLite/PostgreSQL benchmarks | COMPLETE | `docs/research/results/p12b-catch-up.md`, `docs/research/results/pg-failover.md`, CI `postgres` job |
 | Structured tracing and metrics | COMPLETE | `tests/test_tracing.py`, `tests/test_metrics.py`, `tests/test_observability.py` |
 | Backup, restore, PITR, RPO/RTO | COMPLETE | [OPERATIONS.md](../../docs/OPERATIONS.md), [RUNBOOKS.md](../../docs/RUNBOOKS.md), `tests/test_backup.py`, `tests/test_backup_custody.py` |
 | Fault injection and chaos harness | COMPLETE | `experiments/faultsim.py`, `tests/test_multiprocess_crash.py`, CI `faults` and `e2e` jobs |
-| Resource limits and backpressure | COMPLETE | `tests/test_limits.py`, `tests/test_rate_limit.py`, `research/results/p12b-api-load.md` |
+| Resource limits and backpressure | COMPLETE | `tests/test_limits.py`, `tests/test_rate_limit.py`, `docs/research/results/p12b-api-load.md` |
 | Long-duration soak/leak/corruption checks | PARTIAL | deterministic long-horizon worlds and load ladders exist; a continuously timed production soak on representative hardware remains deployment-specific |
 | Upgrade and rollback | COMPLETE | `experiments/rollback_drill.py`, CI `rollback` job, [OPERATIONS.md](../../docs/OPERATIONS.md) |
 | Capacity-planning guidance | COMPLETE | measured envelope and limits in [DEPLOYMENT.md](../../docs/DEPLOYMENT.md) and [SCALE.md](../../docs/SCALE.md) |
@@ -107,13 +107,13 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 
 | Acceptance item | State | Evidence |
 |---|---|---|
-| Falsifiable hypotheses and primary outcomes | COMPLETE | `research/prereg/` and [ACCEPTANCE.md](../../research/ACCEPTANCE.md) |
+| Falsifiable hypotheses and primary outcomes | COMPLETE | `research/prereg/` and [ACCEPTANCE.md](../../docs/research/ACCEPTANCE.md) |
 | Fair baselines and governance ablations | COMPLETE | registrations plus `benchmarks/checks.py`; baseline failures are retained |
 | Matched models/prompts/tools/budgets/hardware | COMPLETE | run manifests and per-study registrations; unmatched arms are labelled rather than pooled |
 | Held-out splits and contamination controls | COMPLETE | benchmark builders and manifests under `research/bench/` |
-| Multiple seeds and model families | COMPLETE | five-seed minimum in `AGENTS.md`; cross-family evidence in `research/results/x6-cross-model-portability.md` and G4 results |
+| Multiple seeds and model families | COMPLETE | five-seed minimum in `AGENTS.md`; cross-family evidence in `docs/research/results/x6-cross-model-portability.md` and G4 results |
 | Confidence intervals and effect sizes | COMPLETE | `benchmarks/stats.py` and result reports |
-| Negative results | COMPLETE | [SCORECARD.md](../../research/SCORECARD.md), [RETROSPECTIVE.md](../../research/RETROSPECTIVE.md) |
+| Negative results | COMPLETE | [SCORECARD.md](../../docs/research/SCORECARD.md), [RETROSPECTIVE.md](../../docs/research/RETROSPECTIVE.md) |
 | Frozen final-test configurations | COMPLETE | preregistrations, immutable raw results, and dev/test separation |
 | Preregistered thresholds | COMPLETE | threshold JSON/Markdown files in `research/prereg/`; unreachable thresholds are reported as failures |
 | Reproduction package | PARTIAL | scripts, manifests, seeds, and raw results are present; public-dataset licensing and outside reproduction remain MF-048/MF-050 |
@@ -122,15 +122,15 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 
 | Acceptance item | State | Evidence |
 |---|---|---|
-| End-to-end real LLM agents | COMPLETE | `research/results/live-multi-agent.md`, `live-claude-mcp.md`, `live-ollama-validation.md`, G4 |
-| Task success and decision quality | COMPLETE | `research/results/d1-downstream.md`, `phase-a-real-agent-benchmark.md` |
-| Unsafe stale/withdrawn-evidence actions | COMPLETE | `research/results/t1-learned-staleness.md`, `s6-action-fence.md` |
-| False blocking and abstention | COMPLETE | `research/results/a1-abstention.md`, `s1-screen-false-positives.md` |
-| Long-horizon evolving workflows | COMPLETE | `research/results/l1-long-running.md`, `phase-c-memory-ecology.md` |
+| End-to-end real LLM agents | COMPLETE | `docs/research/results/live-multi-agent.md`, `live-claude-mcp.md`, `live-ollama-validation.md`, G4 |
+| Task success and decision quality | COMPLETE | `docs/research/results/d1-downstream.md`, `phase-a-real-agent-benchmark.md` |
+| Unsafe stale/withdrawn-evidence actions | COMPLETE | `docs/research/results/t1-learned-staleness.md`, `s6-action-fence.md` |
+| False blocking and abstention | COMPLETE | `docs/research/results/a1-abstention.md`, `s1-screen-false-positives.md` |
+| Long-horizon evolving workflows | COMPLETE | `docs/research/results/l1-long-running.md`, `phase-c-memory-ecology.md` |
 | Agent-error/hallucination recovery | COMPLETE | G4, correction, poisoning, and source-notice studies |
 | Token, compute, latency, and cost | COMPLETE | common model client and `benchmarks/cost.py`; run manifests retain usage |
 | Multiple capability families | PARTIAL | multiple local/hosted families have been measured; a frontier-family matrix remains budget gated |
-| Retrieval-to-action attribution | COMPLETE | `research/results/phase-a-prime-attribution.md`, `tests/test_influence.py` |
+| Retrieval-to-action attribution | COMPLETE | `docs/research/results/phase-a-prime-attribution.md`, `tests/test_influence.py` |
 | External workflows/datasets | PARTIAL | SciFact and LongMemEval evaluations exist; independent partner pilots remain external |
 
 ## R3. Memory learning, evolution, and consolidation
@@ -140,10 +140,10 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 | Retain/merge/forget utility | COMPLETE | H1/H2/H3 studies and negative H2 result |
 | Provenance-preserving compression | COMPLETE | C1/C2/INT-04 and lossless-compaction qualification |
 | Uncertainty-aware consolidation | COMPLETE | X2/X2b and typed-claim studies, including negative calibration finding |
-| Temporal knowledge decay | COMPLETE | `research/results/decay-view.md`, T1 |
+| Temporal knowledge decay | COMPLETE | `docs/research/results/decay-view.md`, T1 |
 | Correction-aware summarization | COMPLETE | C1/C2, `tests/test_lossless_compaction.py` |
 | Episodic/semantic/procedural interaction | GATED | episodic/semantic components are measured; procedural assets are deliberately gated by ADR 0003 and MF-020 |
-| Causal dependencies | COMPLETE | `research/prereg/causal-intervention-design.md`, C2 and attribution studies; limitations are explicit |
+| Causal dependencies | COMPLETE | `docs/research/prereg/causal-intervention-design.md`, C2 and attribution studies; limitations are explicit |
 | Selection under fixed budgets | COMPLETE | H2 budget sweep, P2b, M1/M1b |
 | Meta-memory/self-assessment | COMPLETE | answerability, abstention, and typed-confidence studies |
 | Cross-domain transfer | COMPLETE | S4 recipient trust, X6 portability, external retrieval evaluations |
@@ -182,8 +182,8 @@ results remain published in [the research scorecard](../../research/SCORECARD.md
 
 | Acceptance item | State | Evidence |
 |---|---|---|
-| Prior-work and research-gap map | COMPLETE | [PRIOR_ART.md](../../research/PRIOR_ART.md), [RELATED_WORK.md](../../research/RELATED_WORK.md), literature matrix |
-| Engineering/science claims separation | COMPLETE | this ledger, [FINDINGS.md](../../research/FINDINGS.md), capability registry, scorecard |
+| Prior-work and research-gap map | COMPLETE | [PRIOR_ART.md](../../docs/research/PRIOR_ART.md), [RELATED_WORK.md](../../docs/research/RELATED_WORK.md), literature matrix |
+| Engineering/science claims separation | COMPLETE | this ledger, [FINDINGS.md](../../docs/research/FINDINGS.md), capability registry, scorecard |
 | One primary falsifiable thesis | COMPLETE | central governed-memory thesis and gates in [RESEARCH.md](../../docs/RESEARCH.md) |
 | Theory/formal analysis and limitations | COMPLETE | [SPEC.md](../../docs/SPEC.md), invariants, protocol ADRs, limitations |
 | Mechanism ablations | COMPLETE | registered baseline/ablation arms throughout H-, P-, S-, and X-series studies |

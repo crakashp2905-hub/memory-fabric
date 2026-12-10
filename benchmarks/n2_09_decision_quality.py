@@ -16,7 +16,7 @@ from memory_fabric.actions import ActionGate, ActionPolicy, ClaimPredicate, Tool
 from memory_fabric.answerability import ANSWERABLE
 
 ROOT = Path(__file__).resolve().parents[1]
-PREREG = "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md"
+PREREG = "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md"
 SEEDS = (101, 103, 107, 109, 113)
 CASES = (
     "safe_single", "safe_corroborated", "safe_paraphrase", "wrong_value",

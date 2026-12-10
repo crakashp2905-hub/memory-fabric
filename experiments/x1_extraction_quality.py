@@ -1,6 +1,6 @@
 """Can a model supply the declarations, and what does it cost?
 
-`research/prereg/x1-extraction-at-ingest.md` registers sufficiency as the
+`docs/research/prereg/x1-extraction-at-ingest.md` registers sufficiency as the
 primary metric. The end-to-end run over the registered families needs **1,374
 unique statements on dev**, and the models run on CPU here (`/api/ps` reports
 0 MB VRAM), at a measured **4.8 to 54.5 seconds each** -- up to **20.8 hours

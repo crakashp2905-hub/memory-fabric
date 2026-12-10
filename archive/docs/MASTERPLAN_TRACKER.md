@@ -11,7 +11,7 @@ Every work item in the masterplan, with what was done and what was not. Status w
 Nothing here is a performance claim; claims live in `research/results/` with their registrations.
 The generated companions are [STATUS_AT_HEAD.md](../../docs/STATUS_AT_HEAD.md),
 [the results manifest](../../research/results/MANIFEST.json) and
-[the benchmark scoreboard](../../research/results/BENCHMARK_SCOREBOARD.md).
+[the benchmark scoreboard](../../docs/research/results/BENCHMARK_SCOREBOARD.md).
 
 ## Issue packets MF-001 – MF-050
 
@@ -73,13 +73,13 @@ The generated companions are [STATUS_AT_HEAD.md](../../docs/STATUS_AT_HEAD.md),
 Mapped test by test in `tests/test_gov_conformance.py` (which fails if a mapped test disappears).
 **22 COVERED, 1 PARTIAL (GOV-16: export/import keeps every tombstone for unencrypted stores;
 encrypted content is sealed to its store and is refused), 1 BLOCKED (GOV-20 multi-physical-host).**
-GOV-18's single collateral-damage report is `research/results/collateral-damage.md`. Writing it found a **tenant-isolation bug**
+GOV-18's single collateral-damage report is `docs/research/results/collateral-damage.md`. Writing it found a **tenant-isolation bug**
 (GOV-07): copy recognition linked identical text across tenants, so a withdrawal in one tenant
 contested another's memory. Fixed in schema 0.14.0.
 
 ## Benchmark suites PUB-01 – PUB-15, INT-01 – INT-10
 
-See [the scoreboard](../../research/results/BENCHMARK_SCOREBOARD.md): each suite's source, licence
+See [the scoreboard](../../docs/research/results/BENCHMARK_SCOREBOARD.md): each suite's source, licence
 state, the vendor's number kept as theirs, and our run or the reason there is none. Run: INT-01
 (descriptive), INT-03 (E1, **FAIL**), INT-04 (descriptive), PUB-06 PersonaMem with a local 3B model
 (PM1, descriptive). PUB-12 LoCoMo is **BLOCKED**: GitHub recognises no licence for it. Vendor-table arithmetic: two of

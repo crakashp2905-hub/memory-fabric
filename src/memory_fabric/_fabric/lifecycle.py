@@ -91,7 +91,7 @@ class LifecycleMixin(FabricCore):
         evidence of having caused it. Quarantine on evidence about the memory —
         a sensitive-data finding, a contradiction with a verified fact, a
         contrastive estimate showing harm — not on co-occurrence with a failure.
-        See research/results/phase-a-real-agent-benchmark.md.
+        See docs/research/results/phase-a-real-agent-benchmark.md.
 
         `basis` says *what kind of evidence* this rests on
         (`WithdrawalBasis`). It is optional so that existing callers keep

@@ -110,7 +110,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
     adjusted_primary_p = holm_adjust({arm: comparisons[arm]["directional_sign_test_p"]
                                       for arm in comparisons})
 
-    prereg = ROOT / "research/prereg/matched-agent-arms-v1.md"
+    prereg = ROOT / "docs/research/prereg/matched-agent-arms-v1.md"
     return {
         "schema": "mf-paired-agent-bootstrap/1",
         "decision": "DESCRIPTIVE",
@@ -119,7 +119,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
         "source_result": "research/results/r3-02-matched-agent-arms.json",
         "source_result_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "source_commit": source.get("repo_commit"),
-        "source_preregistration": "research/prereg/matched-agent-arms-v1.md",
+        "source_preregistration": "docs/research/prereg/matched-agent-arms-v1.md",
         "preregistration_sha256": hashlib.sha256(prereg.read_bytes()).hexdigest(),
         "split_identity": {"name": "registered matched-agent v1 seeds",
                             "seeds": list(SEEDS), "agent_count": AGENT_COUNT,

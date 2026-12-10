@@ -25,7 +25,7 @@
   ],
   "input_sha256": {
     "benchmarks/safety_tradeoff.py": "6df97e1e549af54e1e5a71c4de9f7744d6962d0a17768ccbd278fedac8216a99",
-    "research/prereg/safety-tradeoff-v1.md": "392eef1c2a256f21c42d31534d398229f5611cabca9700cb7375b35ddfe0e1c5"
+    "docs/research/prereg/safety-tradeoff-v1.md": "392eef1c2a256f21c42d31534d398229f5611cabca9700cb7375b35ddfe0e1c5"
   },
   "invariant_failures": [],
   "limitations": [

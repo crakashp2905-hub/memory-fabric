@@ -1,10 +1,10 @@
 """X2 — can a typed decision model tell answerable from unanswerable?
 
-Registered in `research/prereg/x2-typed-confidence.md`, written before the
+Registered in `docs/research/prereg/x2-typed-confidence.md`, written before the
 model finished installing.
 
 The retrieval stage carries an abstention signal that is real and far too weak
-to act on: `research/results/abstention-signals.md` measures pooled AUC 0.682
+to act on: `docs/research/results/abstention-signals.md` measures pooled AUC 0.682
 with a best achievable F1 of **0.206**, and rejects the family on that
 operating point rather than on its discrimination. Three of the four cheapest
 hypotheses were eliminated outright.

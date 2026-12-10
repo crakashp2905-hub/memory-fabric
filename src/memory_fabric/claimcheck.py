@@ -17,7 +17,7 @@ few most related established memories (`k`), so its cost is one short model
 call per free-text write. A failed or unparseable model call never blocks a
 write: the write goes through and the failure is counted (`errors`).
 
-Measured before it shipped (`research/prereg/c3-free-text-claims.md`).
+Measured before it shipped (`docs/research/prereg/c3-free-text-claims.md`).
 """
 
 from __future__ import annotations

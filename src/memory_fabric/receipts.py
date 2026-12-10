@@ -1,6 +1,6 @@
 """Correction receipts that prove enforcement without describing the recipient.
 
-Research direction S5 (`research/prereg/s5-correction-receipts.md`).
+Research direction S5 (`docs/research/prereg/s5-correction-receipts.md`).
 
 ## What an acknowledgement gives away
 

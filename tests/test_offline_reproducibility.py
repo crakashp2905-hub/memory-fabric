@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "research/OFFLINE_REPRODUCIBILITY.md"
+DOC = ROOT / "docs/research/OFFLINE_REPRODUCIBILITY.md"
 
 
 class OfflineReproducibility(unittest.TestCase):

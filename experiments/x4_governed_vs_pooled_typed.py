@@ -1,6 +1,6 @@
 """X4 — the governed store against a pooled one, when memory gets corrected.
 
-Registered in `research/prereg/x4-governed-vs-pooled.md`.
+Registered in `docs/research/prereg/x4-governed-vs-pooled.md`.
 
 [Phase A](../research/results/phase-a-real-agent-benchmark.md) killed the
 headline claim at 0.283 against a pooled store's 0.583, and

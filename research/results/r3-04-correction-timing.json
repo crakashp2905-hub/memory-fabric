@@ -19,7 +19,7 @@
   },
   "input_sha256": {
     "benchmarks/correction_timing.py": "cdbc2013c118f37facfda7ffdff07c2fdfc44966812ee3bde1ad1e2cb83342f0",
-    "research/prereg/correction-timing-v1.md": "877b01e5a3336bf519a1a2b68fb106e7a796cf7897ac5251ed76d52b8dc0f5d9"
+    "docs/research/prereg/correction-timing-v1.md": "877b01e5a3336bf519a1a2b68fb106e7a796cf7897ac5251ed76d52b8dc0f5d9"
   },
   "invariant_failures": [],
   "limitations": [

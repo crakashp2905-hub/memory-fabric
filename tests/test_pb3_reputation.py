@@ -1,6 +1,6 @@
 """PB3's reputation estimator and its verdict, without a model.
 
-The verdict is a transcription of research/prereg/pb3-reputation-live.md §5;
+The verdict is a transcription of docs/research/prereg/pb3-reputation-live.md §5;
 these tests pin each outcome to the condition that registration states.
 """
 

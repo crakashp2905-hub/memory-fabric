@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "research/FAILURE_TAXONOMY.md"
+DOC = ROOT / "docs/research/FAILURE_TAXONOMY.md"
 
 
 class FailureTaxonomy(unittest.TestCase):
@@ -17,14 +17,14 @@ class FailureTaxonomy(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_all_source_records_exist(self) -> None:
-        for path in ("research/results/h2-credit-driven-retention.md",
-                     "research/prereg/h2-credit-driven-retention.md",
-                     "research/results/phase-a-real-agent-benchmark.md",
-                     "research/prereg/phase-a-real-agent-benchmark.md",
-                     "research/results/phase-a-prime-attribution.md",
-                     "research/prereg/phase-a-prime-attribution.md",
-                     "research/results/phase-b-federated-agents.md",
-                     "research/prereg/phase-b-federated-agents.md"):
+        for path in ("docs/research/results/h2-credit-driven-retention.md",
+                     "docs/research/prereg/h2-credit-driven-retention.md",
+                     "docs/research/results/phase-a-real-agent-benchmark.md",
+                     "docs/research/prereg/phase-a-real-agent-benchmark.md",
+                     "docs/research/results/phase-a-prime-attribution.md",
+                     "docs/research/prereg/phase-a-prime-attribution.md",
+                     "docs/research/results/phase-b-federated-agents.md",
+                     "docs/research/prereg/phase-b-federated-agents.md"):
             self.assertTrue((ROOT / path).is_file(), path)
 
 

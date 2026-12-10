@@ -236,7 +236,7 @@
   "preregistration_sha256": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
   "schema": "mf-paired-agent-bootstrap/1",
   "source_commit": "3c8242eb2050f9a04ca75b36906587766bad23d1",
-  "source_preregistration": "research/prereg/matched-agent-arms-v1.md",
+  "source_preregistration": "docs/research/prereg/matched-agent-arms-v1.md",
   "source_result": "research/results/r3-02-matched-agent-arms.json",
   "source_result_sha256": "99d72984e1c82a031c45aa6e777cdd55da221688835639065a0ff21042c239cd",
   "split_identity": {

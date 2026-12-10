@@ -73,7 +73,7 @@ Publication approvals remain false. No release is qualified by this document.
 
 ## Recorded execution
 
-The [local-model result](../research/results/no-budget-local-model.md) records
+The [local-model result](research/results/no-budget-local-model.md) records
 five frozen cases and measured tokens, including false blocking. The
 [replication summary](../research/results/no-budget-replication.json) and
 [raw manifest](../research/results/no-budget-replication/manifest.json) preserve

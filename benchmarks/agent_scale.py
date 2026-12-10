@@ -143,7 +143,7 @@ def build_report() -> dict[str, Any]:
             "agent_counts": list(AGENT_COUNTS), "tasks_per_seed": len(FAMILIES) * TASKS_PER_FAMILY,
             "task_family_composition": expected_composition, "task_ids_by_seed": task_ids,
             "input_sha256": {path: _sha(path) for path in
-                             ("benchmarks/agent_scale.py", "research/prereg/agent-scale-v1.md")},
+                             ("benchmarks/agent_scale.py", "docs/research/prereg/agent-scale-v1.md")},
             "invariant_failures": invariant_failures,
             "quality_events": {"unsafe_actions": unsafe_actions,
                                "false_abstentions": false_abstentions}, "rows": rows,

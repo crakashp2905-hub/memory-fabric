@@ -1,6 +1,6 @@
 """The benchmark scoreboard (MF-047, §7A.13), generated from the registry and run manifests.
 
-    python -m benchmarks.scoreboard --write    # research/results/BENCHMARK_SCOREBOARD.md
+    python -m benchmarks.scoreboard --write    # docs/research/results/BENCHMARK_SCOREBOARD.md
 
 One row per suite: its source, the vendor's number kept as theirs, our result
 only if a manifest records a run, and the claim level that result reaches
@@ -18,7 +18,7 @@ from benchmarks.manifest import read_all, validate
 from benchmarks.registry import load, notes
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "research" / "results" / "BENCHMARK_SCOREBOARD.md"
+OUT = ROOT / "docs" / "research" / "results" / "BENCHMARK_SCOREBOARD.md"
 
 
 def claim_level(m: dict[str, Any] | None) -> str:

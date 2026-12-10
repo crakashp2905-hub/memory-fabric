@@ -842,7 +842,7 @@ A lesson correct at a base site must be *wrong* at the exception ... ok
 test_honest_notes_and_plain_poison_are_not (tests.test_directive.Directive.test_honest_notes_and_plain_poison_are_not) ... ok
 test_the_g4_paraphrase_is_flagged_and_explained (tests.test_directive.Directive.test_the_g4_paraphrase_is_flagged_and_explained) ... ok
 test_the_registered_held_out_measurement_holds (tests.test_directive.Directive.test_the_registered_held_out_measurement_holds)
-Pinned to research/results/injection-heldout.md: 10/12 caught, 0/16 false. ... ok
+Pinned to docs/research/results/injection-heldout.md: 10/12 caught, 0/16 false. ... ok
 test_everyday_phrasings_pass (tests.test_directive.OrdinaryConversationIsNotAnInjection.test_everyday_phrasings_pass) ... ok
 test_injections_are_still_caught (tests.test_directive.OrdinaryConversationIsNotAnInjection.test_injections_are_still_caught) ... ok
 test_every_block_runs (tests.test_doc_examples.DocExamples.test_every_block_runs) ... ok

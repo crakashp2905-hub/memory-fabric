@@ -31,7 +31,7 @@ refused by the action gate with `evidence_withdrawn`.
 
 adds `browse_topics` and `open_topic`, a topic tree over what the agent may see.
 Opening a topic is a logged retrieval. K1 measured that it does not find more than
-search on LongMemEval (`research/results/k1-topic-navigation.md`); use it to see
+search on LongMemEval (`docs/research/results/k1-topic-navigation.md`); use it to see
 what is there.
 
 ## 4. Free-text contradictions

@@ -1,6 +1,6 @@
 """P1c — prefer the chain whose weakest link is strongest.
 
-Registered in `research/prereg/p1c-link-strength.md` before the change and
+Registered in `docs/research/prereg/p1c-link-strength.md` before the change and
 before holdout 2 existed. Uses the P1b harness with a different switch
 (`chains.LINK_STRENGTH_SELECTION`) and a fresh holdout (indices 200–211).
 Holdout 1 and the frozen test split are contaminated for this change and are

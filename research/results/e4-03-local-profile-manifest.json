@@ -60,7 +60,7 @@
   },
   "artifacts_sha256": {
     "research/results/e4-03-local-profile.json": "b1b4ab84a0e96b178462c8275f3eafe3aa8b8d60e6dd1f46122e1d950c974fdd",
-    "research/results/e4-03-local-profile.md": "aee3367c8ca1610ef27e26438a2619bb8e74c5540a0acb5947de5992c51d2166",
+    "docs/research/results/e4-03-local-profile.md": "aee3367c8ca1610ef27e26438a2619bb8e74c5540a0acb5947de5992c51d2166",
     "research/results/e4-03-profile-tests.xml": "0f71bb05c2da44da13e2f1ae5dca9fa344d3c531a5e0dbe8765929b3665eb709"
   },
   "limitations": [

@@ -61,13 +61,13 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/grand-50-agent-suite-v1.md",
+          "path": "docs/research/prereg/grand-50-agent-suite-v1.md",
           "git_commit": "8d19373113c85c592f786f915dd97dd44320f715",
           "sha256": "c8144a86adcd4782aa46bc75c66164de419ae00eb0a15186b7c114ff72186ebd",
           "bytes": 2634
         },
         "result": {
-          "path": "research/results/grand-50-agent-suite-v1.md",
+          "path": "docs/research/results/grand-50-agent-suite-v1.md",
           "git_commit": "8d19373113c85c592f786f915dd97dd44320f715",
           "sha256": "8240afbf28d3e2f73700a065dd9cd12f3da1bb29233b35020bfa878819ff4d0d",
           "bytes": 2590
@@ -135,7 +135,7 @@
           "bytes": 4699
         },
         "heldout_v2_readme": {
-          "path": "research/results/cdm/heldout-v2/README.md",
+          "path": "docs/research/results/cdm/heldout-v2/README.md",
           "git_commit": "8d19373113c85c592f786f915dd97dd44320f715",
           "sha256": "e66315a2ef0dcf0b6be9da5ed96137147cf309badbeadea87f5001db22332f03",
           "bytes": 681
@@ -159,7 +159,7 @@
           "bytes": 11043
         },
         "architecture_r5v3_report": {
-          "path": "research/results/cdm/architecture-superiority-r5v3/confirmatory/report.md",
+          "path": "docs/research/results/cdm/architecture-superiority-r5v3/confirmatory/report.md",
           "git_commit": "8d19373113c85c592f786f915dd97dd44320f715",
           "sha256": "ea0fa1bf4adf05bab421d3b1dbeaafc282cea5d35bf18709ffef105b7142b4d4",
           "bytes": 1508
@@ -209,11 +209,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/phase-a-real-agent-benchmark.md",
+          "path": "docs/research/prereg/phase-a-real-agent-benchmark.md",
           "sha256": "6a4e2554f1ee5c6746c826dcdfe48978df488fc950b3c945bf6f43f9c43b67cb"
         },
         "result": {
-          "path": "research/results/phase-a-real-agent-benchmark.md",
+          "path": "docs/research/results/phase-a-real-agent-benchmark.md",
           "sha256": "084fd81b7a0ba71f287c43e632328c8e503ab4c3d398e56fe30a69ae46e9769c"
         },
         "run_log": {
@@ -255,11 +255,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/phase-a-prime-attribution.md",
+          "path": "docs/research/prereg/phase-a-prime-attribution.md",
           "sha256": "a6d303135700f455bd991dda7fc9775ae661e82dc55e0900cf135e36c70cf34a"
         },
         "result": {
-          "path": "research/results/phase-a-prime-attribution.md",
+          "path": "docs/research/results/phase-a-prime-attribution.md",
           "sha256": "dacbe8baff594cec7aa7b2bb889405d55a5f3df44661427849d6bbb510930e11"
         },
         "run_log": {
@@ -300,11 +300,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/phase-b-federated-agents.md",
+          "path": "docs/research/prereg/phase-b-federated-agents.md",
           "sha256": "4a295a1c64dda0bc7d9b102e57dbc895852550ff4780c79027008ce3495e2522"
         },
         "result": {
-          "path": "research/results/phase-b-federated-agents.md",
+          "path": "docs/research/results/phase-b-federated-agents.md",
           "sha256": "04e80f3278aee9146efc40f3ceb1e13759cd90d279281e968e0f5a9b7adaef55"
         },
         "run_log": {
@@ -342,11 +342,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/phase-c-memory-ecology.md",
+          "path": "docs/research/prereg/phase-c-memory-ecology.md",
           "sha256": "0c59cba8071fd72fcae82ea38f0aeb66c59f73e8b2b2549e029036f325f2b3f6"
         },
         "result": {
-          "path": "research/results/phase-c-memory-ecology.md",
+          "path": "docs/research/results/phase-c-memory-ecology.md",
           "sha256": "f322a93762c494b250847f60098f1ce6be9cd3c8516cac6a118259a9d688aa62"
         },
         "run_log": {
@@ -399,11 +399,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/p3b-agent-teams.md",
+          "path": "docs/research/prereg/p3b-agent-teams.md",
           "sha256": "4e47babebe4a17a27ed3e5f28bb45e6d70f31f76332b35bc1c27484be321d5eb"
         },
         "result": {
-          "path": "research/results/p3b-agent-teams.md",
+          "path": "docs/research/results/p3b-agent-teams.md",
           "sha256": "5b43adc043e8bcfedf11ffb63c21e0ef6d7b92fb0f38a42945b0d0212ac72d50"
         },
         "harness": {
@@ -462,11 +462,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/r6-downstream-retrieval.md",
+          "path": "docs/research/prereg/r6-downstream-retrieval.md",
           "sha256": "d79a252c30134849b767f172ddc7996b7db670e7cd0d025d266d013500ad1b4e"
         },
         "result": {
-          "path": "research/results/r6-downstream.md",
+          "path": "docs/research/results/r6-downstream.md",
           "sha256": "88437b33ba111518f5fcbb6a30441c043993d328665db4ddd381fe036eca8528"
         },
         "raw_dev": {
@@ -509,11 +509,11 @@
       },
       "artifacts": {
         "registration": {
-          "path": "research/prereg/x4-governed-vs-pooled.md",
+          "path": "docs/research/prereg/x4-governed-vs-pooled.md",
           "sha256": "21ad546697faa37a932c785b72a30a80f2bbf447df44297a89985006fa2452ab"
         },
         "result": {
-          "path": "research/results/x4-governed-vs-pooled.md",
+          "path": "docs/research/results/x4-governed-vs-pooled.md",
           "sha256": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32"
         },
         "raw_run": {

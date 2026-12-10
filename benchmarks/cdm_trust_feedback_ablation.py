@@ -265,7 +265,7 @@ def main() -> int:
     manifest = {key: value for key, value in result.items() if key != "rows"}
     manifest.update({"status": "PASS" if not result["oracle_exceeded"] else "FAIL",
         "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "protocol_sha256": hashlib.sha256(Path("research/prereg/cdm-r12-trust-feedback-ablation.md").read_bytes()).hexdigest(),
+        "protocol_sha256": hashlib.sha256(Path("docs/research/prereg/cdm-r12-trust-feedback-ablation.md").read_bytes()).hexdigest(),
         "report_sha256": hashlib.sha256(json_path.read_bytes()).hexdigest(),
         "summary_sha256": hashlib.sha256(markdown_path.read_bytes()).hexdigest(),
         "rows_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest()})

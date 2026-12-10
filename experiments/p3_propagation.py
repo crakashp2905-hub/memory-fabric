@@ -1,6 +1,6 @@
 """P3 — correction propagation: five rules over one ranking.
 
-Registered in `research/prereg/p3-correction-propagation.md` before this file
+Registered in `docs/research/prereg/p3-correction-propagation.md` before this file
 existed. The question: a conclusion has four apparent supports, all four derive
 from one survey, and the survey is retracted. What should reach the context?
 

@@ -20,7 +20,7 @@ from typing import Literal
 Topology = Literal["star", "chain", "clustered"]
 ROOT = Path(__file__).resolve().parents[1]
 RESULT_PATH = ROOT / "research" / "results" / "n5-03-echo-chamber.json"
-MARKDOWN_PATH = ROOT / "research" / "results" / "n5-03-echo-chamber.md"
+MARKDOWN_PATH = ROOT / "docs" / "research" / "results" / "n5-03-echo-chamber.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-03-echo-chamber-tests.xml"
 
 

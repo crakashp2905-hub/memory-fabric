@@ -22,9 +22,9 @@ FACTS_PER_SESSION = 8
 CORRECTIONS = 3
 ARMS = ("affected_refresh", "complete_rebuild")
 JSON_PATH = ROOT / "research" / "results" / "n4-09-summary-refresh.json"
-MD_PATH = ROOT / "research" / "results" / "n4-09-summary-refresh.md"
+MD_PATH = ROOT / "docs" / "research" / "results" / "n4-09-summary-refresh.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-09-summary-refresh-tests.xml"
-PREREG_PATH = ROOT / "research" / "prereg" / "n4-09-summary-refresh-v1.md"
+PREREG_PATH = ROOT / "docs" / "research" / "prereg" / "n4-09-summary-refresh-v1.md"
 
 
 def _git(*args: str) -> str:

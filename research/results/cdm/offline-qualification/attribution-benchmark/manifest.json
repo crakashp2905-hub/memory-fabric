@@ -72,7 +72,7 @@
     "exact subset and CAR arms share the exhaustive candidate selector",
     "not evidence of deployment efficacy"
   ],
-  "preregistration": "research/prereg/cdm-r7-attribution-architecture.md",
+  "preregistration": "docs/research/prereg/cdm-r7-attribution-architecture.md",
   "preregistration_sha256": "7048b516819646462a7f6caa0d28ede6a01baae5393c0d6b6f9970ab384d3c3e",
   "report_sha256": "8dad57f2576c4f45a99107b417bf1d13cb363e1a6bc4f586bd9cb1ad113478da",
   "schema": "cdm-attribution-benchmark-v1",

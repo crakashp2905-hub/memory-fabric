@@ -58,7 +58,7 @@ jobs:
       - name: Report
         run: |
           python experiments/s1_screen_fp.py report base.json head.json || echo "S1 NOT PASSED"
-          cat research/results/s1-screen-false-positives.md
+          cat docs/research/results/s1-screen-false-positives.md
       - uses: actions/upload-artifact@v4
         with:
           name: s1

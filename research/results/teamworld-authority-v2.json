@@ -4,7 +4,7 @@
   "commit": "3a50dbf74852b4b38e8777deda2a20d4f2074f7b",
   "worktree_clean": false,
   "worktree_note": "Source files were committed; unrelated user changes remained in the shared worktree.",
-  "prereg": "research/prereg/teamworld-authority-v2.md",
+  "prereg": "docs/research/prereg/teamworld-authority-v2.md",
   "experiment": "p3b-agent-teams",
   "seeds": [201, 202, 203, 204, 205],
   "config": {"agents": 50, "rounds": 60, "tasks_per_seed": 100, "k": 5},

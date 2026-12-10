@@ -153,7 +153,7 @@ class TestKnownDefects(unittest.TestCase):
             self.assertNotIn(
                 "h2", assembly.selected,
                 "the selector now selects the connector hop -- see "
-                "research/results/p2-context-sufficiency.md section 4",
+                "docs/research/results/p2-context-sufficiency.md section 4",
             )
         finally:
             ctx.fabric.close()

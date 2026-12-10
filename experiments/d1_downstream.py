@@ -1,6 +1,6 @@
 """D1 — does governance change what a real model answers?
 
-Registered in `research/prereg/d1-downstream-governed.md` before this file
+Registered in `docs/research/prereg/d1-downstream-governed.md` before this file
 existed. One seeded world a seed, 24 single-fact questions, five arms with the
 same k, the same ranking and the same rendering; a real model answers through
 Claude Code headless (`claude -p`, no tools).

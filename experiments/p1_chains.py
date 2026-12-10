@@ -1,7 +1,7 @@
 """P1 — evidence-chain reconstruction: the registered verdict and the
 explanation's correctness.
 
-Registered in `research/prereg/p1-evidence-chain-reconstruction.md` before the
+Registered in `docs/research/prereg/p1-evidence-chain-reconstruction.md` before the
 mechanism existed. Ranking metrics come from `relevance_bench` so the `chain`
 arm is scored by the same code as every other arm; this module measures the
 three things that are specific to chains and computes the verdict.

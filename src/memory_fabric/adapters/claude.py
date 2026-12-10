@@ -18,7 +18,7 @@ for a direct call. The loop is covered by a stub client
 **real** `anthropic` SDK with only HTTP stubbed (`tests/test_claude_contract.py`,
 its own CI job). That test checks the arguments are accepted, the response
 types are read, and history is replayed append-only. Real model behaviour
-through Claude Code over MCP is measured in research/results/live-claude-mcp.md.
+through Claude Code over MCP is measured in docs/research/results/live-claude-mcp.md.
 """
 
 from __future__ import annotations

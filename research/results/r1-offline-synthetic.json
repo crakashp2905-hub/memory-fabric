@@ -1047,7 +1047,7 @@
   "generator": "benchmarks/offline_research.py",
   "input_sha256": {
     "benchmarks/offline_research.py": "35e891661b786d284ce7ac903aa979c39da603b681501180ead9eb83b5c4661d",
-    "research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4"
+    "docs/research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4"
   },
   "leakage_issues": [],
   "observed_case_count": 40,

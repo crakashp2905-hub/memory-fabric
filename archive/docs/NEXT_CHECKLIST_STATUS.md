@@ -27,9 +27,9 @@ tests exist; exact-head CI and review remain merge gates. PRs are not releases.
 | N28 | DRAFT COMPLETE | [Procedural asset contract](../../docs/adr/0003-procedural-asset-draft.md); schema review and implementation remain gated on pilot demand. |
 | N29–N30 | GATED / OPEN | Verified asset flow, execution/publication and comparisons wait for the stated pilot-demand gate. |
 | N31 | PARTIAL in PR #17 | INT-02 five-store chain/star correction world exists; role-specific conflicts, source laundering, contradictory timestamps and longitudinal decisions remain open. |
-| N32 | PROTOCOL DRAFTED | `research/prereg/int05-continuous-design.md`: frozen seed allocation and 50-task protocol; generator/baseline pilot and improvement-threshold registration remain open. |
+| N32 | PROTOCOL DRAFTED | `docs/research/prereg/int05-continuous-design.md`: frozen seed allocation and 50-task protocol; generator/baseline pilot and improvement-threshold registration remain open. |
 | N33–N34 | OPEN | Full role/task metrics and minority studies remain required. |
-| N35 | DESIGN COMPLETE | `research/prereg/causal-intervention-design.md` separates intervention identification from lineage, includes randomized assignments and negative controls; no study run or product claim. |
+| N35 | DESIGN COMPLETE | `docs/research/prereg/causal-intervention-design.md` separates intervention identification from lineage, includes randomized assignments and negative controls; no study run or product claim. |
 | N36 | GATED / OPEN | H2b needs independently registered binding-budget evidence; H2 remains negative. |
 | N37 | ON HOLD | Hosted model arms require explicit budget authorization; scripted tests do not count as model evaluations. |
 | N38–N42 | OPEN / resource-gated | Dataset-specific rights, pinned revisions, adapters, local model resources and paid-evaluation approvals; vendor scores remain vendor scores. |

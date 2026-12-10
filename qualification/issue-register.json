@@ -266,7 +266,7 @@
   {
    "class": "measurement",
    "closure": "the measurement in the freeze plan's performance and agent workstreams (F11, F08-05), or a stated limit in the operating envelope",
-   "detail": "Memory x recovery factorial with main effects and interaction per family (tested); correction propagation, source independence and retrieval method are not separable factors here and are listed as not run. Rows: research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md.",
+   "detail": "Memory x recovery factorial with main effects and interaction per family (tested); correction propagation, source independence and retrieval method are not separable factors here and are listed as not run. Rows: docs/research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md.",
    "disposition": "VERIFY",
    "evidence": [
     "benchmarks/outcome_ablation.py"

@@ -20,7 +20,7 @@ from memory_fabric.compaction import (  # noqa: E402
 )
 
 JSON_PATH = ROOT / "research" / "results" / "n4-08-lossy-compaction.json"
-MD_PATH = ROOT / "research" / "results" / "n4-08-lossy-compaction.md"
+MD_PATH = ROOT / "docs" / "research" / "results" / "n4-08-lossy-compaction.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-08-lossy-compaction-tests.xml"
 
 

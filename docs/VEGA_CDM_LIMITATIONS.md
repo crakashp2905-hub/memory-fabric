@@ -1,7 +1,7 @@
 # Vega-U semantic advisor: limitations
 
 What the evidence does and does not show. Results are in
-[research/results/vega-cdm/](../research/results/vega-cdm/README.md).
+[research/results/vega-cdm/](research/results/vega-cdm/README.md).
 
 ## Measured negatives
 
@@ -47,7 +47,7 @@ What the evidence does and does not show. Results are in
 
 ## Next study (2026-11-25): what the fixes change and what stays true
 
-Evidence: [research/results/vega-cdm/next/](../research/results/vega-cdm/next/BASELINE.md).
+Evidence: [research/results/vega-cdm/next/](research/results/vega-cdm/next/BASELINE.md).
 
 - **The two PR #41 unsafe omissions are reproduced exactly** (0 row differences on re-run) and traced: the
   advisor answered p(hot) = 0.234 for "sixty-four degrees", decisively, and the arm chose `no_action`.

@@ -177,7 +177,7 @@ def write_report() -> dict[str, Any]:
     lines += ["", report["conclusion"], "",
               f"Contract tests: {cases} cases, {failures} failures, {errors} errors, {skipped} skipped. Evidence class: `{report['evidence_class']}`.", "",
               "This is not physical-network or field evidence. Offline stale reads persist until retraction arrives; the lease limits the strict action window while imposing an availability cost after expiry.", ""]
-    (ROOT / "research" / "results" / "n5-09-partition-freshness.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "docs" / "research" / "results" / "n5-09-partition-freshness.md").write_text("\n".join(lines), encoding="utf-8")
     return report
 
 

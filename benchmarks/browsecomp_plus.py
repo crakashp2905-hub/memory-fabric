@@ -24,7 +24,7 @@ from typing import Any
 from benchmarks.bright_pro import BM25, MAX_CHARS, ndcg, recall
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "pub07-browsecomp-plus.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "pub07-browsecomp-plus.md"
 OUT_JSON = ROOT / "research" / "results" / "pub07-browsecomp-plus.json"
 
 

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "int04-compaction-drilldown.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "int04-compaction-drilldown.md"
 OUT_JSON = ROOT / "research" / "results" / "int04-compaction-drilldown.json"
 SEEDS = (1, 2, 3, 4, 5)
 TASKS, STEPS, BUDGETS = 8, 30, (40, 80, 160)

@@ -166,7 +166,7 @@ class FabricCore:
         # Bounded candidate lookup for the subset test. The exhaustive scan it
         # replaces cost 32.4 ms a write at 10,000 memories against 0.19 ms
         # with the check off -- a 168x write cost growing linearly, which made
-        # the default indefensible (see research/results/p4-envelope.md).
+        # the default indefensible (see docs/research/results/p4-envelope.md).
         self.copy_index = duplicates.CopyIndex()
         # memory id -> content terms, and the same minus bare numerals. The
         # second is what an edge in a chain may be built from, and splitting
@@ -176,7 +176,7 @@ class FabricCore:
         # Structure extracted from a memory's content, when a caller supplies
         # it. An index like any other, and not populated on the write path:
         # extraction costs a model call per memory, and
-        # `research/prereg/x1-extraction-at-ingest.md` predicts the measurement
+        # `docs/research/prereg/x1-extraction-at-ingest.md` predicts the measurement
         # will make it a batch job rather than an ingest-path step.
         self.extracted: dict[str, "extracting.Extracted"] = {}
         self.log = EventLog(path, busy_timeout_ms=busy_timeout_ms)

@@ -1364,235 +1364,235 @@
     },
     {
       "change": "M",
-      "path": "research/CRITICAL_REVIEW.md"
+      "path": "docs/research/CRITICAL_REVIEW.md"
     },
     {
       "change": "M",
-      "path": "research/HINDSIGHT.md"
+      "path": "docs/research/HINDSIGHT.md"
     },
     {
       "change": "M",
-      "path": "research/SCORECARD.md"
+      "path": "docs/research/SCORECARD.md"
     },
     {
       "change": "M",
-      "path": "research/bench/longmemeval/README.md"
+      "path": "docs/research/bench/longmemeval/README.md"
     },
     {
       "change": "M",
-      "path": "research/bench/relevance_v1/README.md"
+      "path": "docs/research/bench/relevance_v1/README.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/a1-answerability-abstention.md"
+      "path": "docs/research/prereg/a1-answerability-abstention.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/c2-decision-dependence.md"
+      "path": "docs/research/prereg/c2-decision-dependence.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/d1-downstream-governed.md"
+      "path": "docs/research/prereg/d1-downstream-governed.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/decay-view.md"
+      "path": "docs/research/prereg/decay-view.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/e1-exhaustive-enumeration.md"
+      "path": "docs/research/prereg/e1-exhaustive-enumeration.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/g4-labnet-federated-security.md"
+      "path": "docs/research/prereg/g4-labnet-federated-security.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/g4b-contradiction-surfacing.md"
+      "path": "docs/research/prereg/g4b-contradiction-surfacing.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/int05-continuous-design.md"
+      "path": "docs/research/prereg/int05-continuous-design.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/k1-topic-navigation.md"
+      "path": "docs/research/prereg/k1-topic-navigation.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/l1-long-running-task.md"
+      "path": "docs/research/prereg/l1-long-running-task.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/m1-memory-objective.md"
+      "path": "docs/research/prereg/m1-memory-objective.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/m2-reflective-rulebooks.md"
+      "path": "docs/research/prereg/m2-reflective-rulebooks.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/p2b-sufficiency-at-budget.md"
+      "path": "docs/research/prereg/p2b-sufficiency-at-budget.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/p3b-agent-teams.md"
+      "path": "docs/research/prereg/p3b-agent-teams.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/p5-poisonworld.md"
+      "path": "docs/research/prereg/p5-poisonworld.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/phase-b-federated-agents.md"
+      "path": "docs/research/prereg/phase-b-federated-agents.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/r2a-feature-reranker.md"
+      "path": "docs/research/prereg/r2a-feature-reranker.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/r3-best-retriever.md"
+      "path": "docs/research/prereg/r3-best-retriever.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/s1-federated-correction.md"
+      "path": "docs/research/prereg/s1-federated-correction.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/s2-evidence-independence.md"
+      "path": "docs/research/prereg/s2-evidence-independence.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/s4-recipient-trust.md"
+      "path": "docs/research/prereg/s4-recipient-trust.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/s5-correction-receipts.md"
+      "path": "docs/research/prereg/s5-correction-receipts.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/s6-action-fence.md"
+      "path": "docs/research/prereg/s6-action-fence.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/t1-learned-staleness.md"
+      "path": "docs/research/prereg/t1-learned-staleness.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/t2-hindsight.md"
+      "path": "docs/research/prereg/t2-hindsight.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/t2b-source-notice.md"
+      "path": "docs/research/prereg/t2b-source-notice.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/v1-claim-validation.md"
+      "path": "docs/research/prereg/v1-claim-validation.md"
     },
     {
       "change": "M",
-      "path": "research/prereg/x1-extraction-at-ingest.md"
+      "path": "docs/research/prereg/x1-extraction-at-ingest.md"
     },
     {
       "change": "M",
-      "path": "research/results/BENCHMARK_SCOREBOARD.md"
+      "path": "docs/research/results/BENCHMARK_SCOREBOARD.md"
     },
     {
       "change": "M",
-      "path": "research/results/decay-view.md"
+      "path": "docs/research/results/decay-view.md"
     },
     {
       "change": "M",
-      "path": "research/results/injection-heldout.md"
+      "path": "docs/research/results/injection-heldout.md"
     },
     {
       "change": "M",
-      "path": "research/results/l1-long-running.md"
+      "path": "docs/research/results/l1-long-running.md"
     },
     {
       "change": "M",
-      "path": "research/results/l1p-long-running.md"
+      "path": "docs/research/results/l1p-long-running.md"
     },
     {
       "change": "M",
-      "path": "research/results/live-multi-agent.md"
+      "path": "docs/research/results/live-multi-agent.md"
     },
     {
       "change": "M",
-      "path": "research/results/longmemeval.md"
+      "path": "docs/research/results/longmemeval.md"
     },
     {
       "change": "M",
-      "path": "research/results/m1-memory-objective.md"
+      "path": "docs/research/results/m1-memory-objective.md"
     },
     {
       "change": "M",
-      "path": "research/results/p1-evidence-chain-reconstruction.md"
+      "path": "docs/research/results/p1-evidence-chain-reconstruction.md"
     },
     {
       "change": "M",
-      "path": "research/results/p12b-catch-up.md"
+      "path": "docs/research/results/p12b-catch-up.md"
     },
     {
       "change": "M",
-      "path": "research/results/p2b-copy-recognition.md"
+      "path": "docs/research/results/p2b-copy-recognition.md"
     },
     {
       "change": "M",
-      "path": "research/results/p3b-agent-teams.md"
+      "path": "docs/research/results/p3b-agent-teams.md"
     },
     {
       "change": "M",
-      "path": "research/results/p4-envelope.md"
+      "path": "docs/research/results/p4-envelope.md"
     },
     {
       "change": "M",
-      "path": "research/results/pilot-multi-agent.md"
+      "path": "docs/research/results/pilot-multi-agent.md"
     },
     {
       "change": "M",
-      "path": "research/results/r2a-feature-reranker.md"
+      "path": "docs/research/results/r2a-feature-reranker.md"
     },
     {
       "change": "M",
-      "path": "research/results/relations-ceiling.md"
+      "path": "docs/research/results/relations-ceiling.md"
     },
     {
       "change": "M",
-      "path": "research/results/relevance-v1-ceiling.md"
+      "path": "docs/research/results/relevance-v1-ceiling.md"
     },
     {
       "change": "M",
-      "path": "research/results/relevance-v1-real-embedder.md"
+      "path": "docs/research/results/relevance-v1-real-embedder.md"
     },
     {
       "change": "M",
-      "path": "research/results/s2-launder-sim.md"
+      "path": "docs/research/results/s2-launder-sim.md"
     },
     {
       "change": "M",
-      "path": "research/results/s4-recipient-trust.md"
+      "path": "docs/research/results/s4-recipient-trust.md"
     },
     {
       "change": "M",
-      "path": "research/results/s5-correction-receipts.md"
+      "path": "docs/research/results/s5-correction-receipts.md"
     },
     {
       "change": "M",
-      "path": "research/results/v1-claim-validation.md"
+      "path": "docs/research/results/v1-claim-validation.md"
     },
     {
       "change": "M",
-      "path": "research/results/x1-extraction.md"
+      "path": "docs/research/results/x1-extraction.md"
     },
     {
       "change": "M",
-      "path": "research/results/x2-typed-confidence.md"
+      "path": "docs/research/results/x2-typed-confidence.md"
     },
     {
       "change": "M",
-      "path": "research/results/x3-scoped-adjustments.md"
+      "path": "docs/research/results/x3-scoped-adjustments.md"
     },
     {
       "change": "M",

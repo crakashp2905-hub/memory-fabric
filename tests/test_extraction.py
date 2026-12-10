@@ -178,7 +178,7 @@ class TestApplicability(unittest.TestCase):
 class TestTheMatcherIsFittedToMyPhrasing(unittest.TestCase):
     """The circularity the registration thought it had escaped.
 
-    `research/prereg/x1-extraction-at-ingest.md` declined a *pattern*
+    `docs/research/prereg/x1-extraction-at-ingest.md` declined a *pattern*
     extractor because the target text is this project's own generated phrasing,
     so a regex would pass by construction; a general-purpose model is not
     fitted to my phrasing, so the objection did not transfer. True of the
@@ -197,7 +197,7 @@ class TestTheMatcherIsFittedToMyPhrasing(unittest.TestCase):
     matches on exactly one of the four combinations of
     {fixture, measured} x {target, predicate} — the one where I chose both.
     Not one of seven models produced the edge
-    (`research/results/x1-extraction.md` section 11).
+    (`docs/research/results/x1-extraction.md` section 11).
 
     These tests pin the gap so the next change to the matcher has to confront
     it rather than rediscover it.

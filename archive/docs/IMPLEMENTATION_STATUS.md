@@ -96,9 +96,9 @@ projection rebuilt from it (AGENTS.md principle 3).
 |---|---|---|
 | R1 proof-carrying memory / Task 3 | **partial** — `ExposureToken` binds one memory, version, revision, agent, store, tenant and policy id; no multi-evidence certificate, no dependency check, no versioned schema | `enforcement.py`; `test_enforcement.py` |
 | Task 4 action-time verification | **partial** — `verify_before_action` re-checks one token; nothing re-checks a *set* of evidence or a derived conclusion's premises, and tool permission is not modelled | `fabric.verify_before_action`, `sdk.py`, `adapters/mcp.py` |
-| Task 5 ten-agent benchmark | **partial** — P3b runs 10–100 deterministic agents with five arms incl. oracle for *correction propagation*; poisoning, injection, permission change and copied evidence are not scenarios | `experiments/teamworld.py`, `research/results/p3b-agent-teams.md` |
-| Task 6 / R3 independent support | **implemented** for exact copies — source roots, `COPIED` justification, conservative copy recognition (containment and Jaccard thresholds); similar-but-independent reports are kept | `justification.py`, `duplicates.py`; `test_justification.py`, `test_duplicates.py`, `research/results/p2b-copy-recognition.md` |
-| Task 7 / R7 bounded multi-hop | **implemented** — bounded chain search with step and node budgets, reports `budget_exhausted` | `chains.py`; `test_chains.py`, `research/results/p1-evidence-chain-reconstruction.md` |
+| Task 5 ten-agent benchmark | **partial** — P3b runs 10–100 deterministic agents with five arms incl. oracle for *correction propagation*; poisoning, injection, permission change and copied evidence are not scenarios | `experiments/teamworld.py`, `docs/research/results/p3b-agent-teams.md` |
+| Task 6 / R3 independent support | **implemented** for exact copies — source roots, `COPIED` justification, conservative copy recognition (containment and Jaccard thresholds); similar-but-independent reports are kept | `justification.py`, `duplicates.py`; `test_justification.py`, `test_duplicates.py`, `docs/research/results/p2b-copy-recognition.md` |
+| Task 7 / R7 bounded multi-hop | **implemented** — bounded chain search with step and node budgets, reports `budget_exhausted` | `chains.py`; `test_chains.py`, `docs/research/results/p1-evidence-chain-reconstruction.md` |
 | Task 8 / R9 mental models | **missing at baseline**; now implemented (§6) | — |
 | Task 9 / R2 incident reconstruction | **partial** — `explain()` and `audit_trail()` give write → derivation → exposure; no link from an exposure to a plan or tool action, no counterfactual harness | `explain.py`; `test_fabric.py` |
 | Task 10 / R6 active auditing | **missing** — `health()` and `doctor` are on-demand checks; no triggers, no audit policy comparison | — |
@@ -160,14 +160,14 @@ As the plan orders it, inspecting before building and reusing what exists:
 | 2 Security regressions | done. **Found and fixed:** metadata not screened; `revise` unscreened | `tests/test_security_regression.py`, [SECURITY_TEST_PLAN.md](../../docs/SECURITY_TEST_PLAN.md) |
 | 3 Certificates | done | `certificates.py`, `tests/test_certificates.py` |
 | 4 Action-time verification | done | `actions.py`, `examples/action_gate.py` |
-| 5 Ten-agent benchmark | done. H5b–d supported, **H5a not supported** as registered | [p5-poisonworld.md](../../research/results/p5-poisonworld.md) |
+| 5 Ten-agent benchmark | done. H5b–d supported, **H5a not supported** as registered | [p5-poisonworld.md](../../docs/research/results/p5-poisonworld.md) |
 | 6 Independent support | done. Copies collapse; near-copies reported, opt-in strict check; defaults unchanged | `tests/test_independence.py` |
 | 7 Bounded multi-hop | done. Time budget added; withdrawn and cross-tenant nodes tested; P1 stays NOT SUPPORTED, so `retrieve` remains the default | `chains.py`, `tests/test_chains.py` |
 | 8 Mental models | done | `mental_models.py`, `tests/test_mental_models.py` |
-| 9 Incident reconstruction | done. First evaluator had 20% false attribution, fixed | `incident.py`, [p9-incidents.md](../../research/results/p9-incidents.md) |
-| 10 Active auditing | done, observation only | `auditor.py`, [p10-audit.md](../../research/results/p10-audit.md) |
+| 9 Incident reconstruction | done. First evaluator had 20% false attribution, fixed | `incident.py`, [p9-incidents.md](../../docs/research/results/p9-incidents.md) |
+| 10 Active auditing | done, observation only | `auditor.py`, [p10-audit.md](../../docs/research/results/p10-audit.md) |
 | 11 Privacy-aware federation | done. **Found and fixed:** a summary of restricted content was downgraded to internal | `tests/test_privacy_federation.py` |
-| 12 Operational hardening | measured. **Write contention collapses throughput** | [p12-load.md](../../research/results/p12-load.md) |
+| 12 Operational hardening | measured. **Write contention collapses throughput** | [p12-load.md](../../docs/research/results/p12-load.md) |
 | 13 Release evaluation | done | [RELEASE_EVALUATION.md](../../docs/RELEASE_EVALUATION.md) |
 
 ### 2026-10-18: release track and research directions (docs/WORKPLAN.md)
@@ -177,7 +177,7 @@ As the plan orders it, inspecting before building and reusing what exists:
   - faultsim 17/17; lint and types clean;
   - the wheel installs and `doctor` reports sound;
   - not tagged, because of CI billing.
-- **Research results** (each linked from [SCORECARD](../../research/SCORECARD.md)):
+- **Research results** (each linked from [SCORECARD](../../docs/research/SCORECARD.md)):
 
   | direction | outcome |
   |---|---|

@@ -26,7 +26,7 @@ reports in identical or contained wording count as **one** source: under-
 counting, never over-counting. Independently written reports, which word
 things differently, count separately. Independence is source roots, so a paraphrase written
 from memory with no recorded parent counts as independent. That is S2's
-laundering case (`research/results/s2-launder-sim.md`), and `independence.py`
+laundering case (`docs/research/results/s2-launder-sim.md`), and `independence.py`
 narrows it with exposure records (an author shown the original first is not
 independent of it). Pass `exposure_aware=True` to apply that here as well.
 """

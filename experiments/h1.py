@@ -1,6 +1,6 @@
 """H1: does a propensity-corrected, amortized estimator recover true memory value?
 
-Implements the pre-registration in `research/prereg/h1-causal-credit.md`. The
+Implements the pre-registration in `docs/research/prereg/h1-causal-credit.md`. The
 decision rules there are applied verbatim by `verdict()`; nothing in this file
 chooses a threshold.
 
@@ -210,7 +210,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     epsilons = (0.1, 0.2) if args.quick else EPSILONS
 
     print("H1 — causal memory value estimation")
-    print("Pre-registration: research/prereg/h1-causal-credit.md")
+    print("Pre-registration: docs/research/prereg/h1-causal-credit.md")
     print(f"seeds={len(seeds)}  episodes={episodes}  eps={list(epsilons)}")
 
     cells = [run_cell(eps, episodes, seeds, with_overhead=True) for eps in epsilons]

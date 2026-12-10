@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class TestSeedReporting(unittest.TestCase):
     def test_grand_baseline_reports_every_seed_and_worst_outcomes(self):
         data = json.loads((ROOT / "research/results/grand-50-agent-baseline-reproduction-v2.json").read_text(encoding="utf-8"))
-        report = (ROOT / "research/results/grand-50-agent-baseline-reproduction-v2.md").read_text(encoding="utf-8")
+        report = (ROOT / "docs/research/results/grand-50-agent-baseline-reproduction-v2.md").read_text(encoding="utf-8")
         rows = data["fabric_per_seed"]
         self.assertEqual({row["seed"] for row in rows}, {101, 102, 103, 104, 105})
         for row in rows:

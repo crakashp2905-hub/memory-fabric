@@ -27,7 +27,7 @@ It plugs into the same hook as `ModelClaimChecker`, runs only on writes the
 built-in rules do not read, compares only against established memories by
 other authors, and a hit holds the write for review: it is never deleted.
 Measured on a held-out world before any default changed
-(`research/prereg/o1-typed-claims.md`).
+(`docs/research/prereg/o1-typed-claims.md`).
 """
 
 from __future__ import annotations
