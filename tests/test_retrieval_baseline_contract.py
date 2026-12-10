@@ -7,7 +7,7 @@ from pathlib import Path
 from experiments import longmemeval_bench
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "docs" / "research" / "results" / "longmemeval.md"
+REPORT = ROOT / "research" / "results" / "longmemeval.md"
 
 
 class RetrievalBaselineContract(unittest.TestCase):

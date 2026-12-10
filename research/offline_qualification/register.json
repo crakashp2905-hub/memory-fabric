@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "f2753d906883fd4f78b0b1a8c94c2f687a2243a0",
+    "commit": "c03f5a76a4554a2472c8976374eeba1233cd8611",
     "dirty": true
   },
   "summary": {
@@ -603,7 +603,7 @@
         "research/results/longmemeval.md": "4236c1d7d2ec269a6ce824a279af945dfc61ab42f23ac6dc77bb21f838fd103f",
         "experiments/longmemeval_bench.py": "a6f967fc0330769eb28107c300b085f9959fbda6ee22f32998f185b9b8f5e567",
         "docs/RETRIEVAL_BASELINE_QUALIFICATION.md": "1ab9fc03e457b5387167b22ecf644e7a383b82bdf166dac071c88cc8043f5d51",
-        "tests/test_retrieval_baseline_contract.py": "17485ac92e35bbe4087c5fd627c60606969ecd7ed90593da69a251ac7a64dbd5"
+        "tests/test_retrieval_baseline_contract.py": "57c014b8ea3566f95d3a7d1d264ee772aece304fa383434de1f0e185df249478"
       },
       "evidence_issues": {},
       "limitations": [
