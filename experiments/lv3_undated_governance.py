@@ -31,7 +31,6 @@ rank order**, so position and date reveal nothing about recency.
 from __future__ import annotations
 
 import argparse
-import gc
 import json
 import pathlib
 import subprocess
@@ -45,6 +44,7 @@ from memory_fabric import MemoryFabric
 from memory_fabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
+from . import lme_sample_cache as SC
 from .longmemeval_bench import parse_date
 from .lv2_live_real import plan, tenant
 
@@ -111,12 +111,9 @@ def open_stores(root: pathlib.Path) -> dict[str, MemoryFabric]:
 
 def run(arms: Sequence[str], out: pathlib.Path, pilot: bool) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    data = L.load_s()
-    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
-    # model server, and the pair overran the container's memory limit.
-    folds = plan(data, pilot)
-    del data
-    gc.collect()
+    # Only the sample is loaded (see lme_sample_cache): the parsed file stays
+    # resident at ~2 GB and overran the container beside the model server.
+    folds = SC.folds("lv3_undated_governance", pilot, plan)
     stores = open_stores(STORES / ("pilot" if pilot else "run"))
     client = OllamaClient(timeout=1800)
     state_path, rows_path = out / "state.jsonl", out / "rows.jsonl"

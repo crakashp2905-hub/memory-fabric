@@ -31,7 +31,6 @@ product change is a separate decision.
 from __future__ import annotations
 
 import argparse
-import gc
 import json
 import pathlib
 import re
@@ -45,6 +44,7 @@ from typing import Any
 from memory_fabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
+from . import lme_sample_cache as SC
 from . import q1_lme_qa as Q1
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -148,12 +148,9 @@ def select(arm: str, instance: Mapping[str, Any], rows: Sequence[dict[str, Any]]
 
 def run(arms: Sequence[str], out: pathlib.Path, pilot: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    data = L.load_s()
-    # Keep only the sample: the whole file is ~2 GB in memory beside an ~11 GB
-    # model server, and the pair overran the container's memory limit.
-    folds = plan(data, pilot)
-    del data
-    gc.collect()
+    # Only the sample is loaded (see lme_sample_cache): the parsed file stays
+    # resident at ~2 GB and overran the container beside the model server.
+    folds = SC.folds("q2_lme_aggregation", pilot, plan)
     client = OllamaClient(timeout=1800)
     cache = L.EmbeddingCache(CACHE, client) if set(arms) - {"no_memory", "oracle"} else None
     rows_path = out / "rows.jsonl"
