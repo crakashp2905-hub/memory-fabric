@@ -1,6 +1,6 @@
 """N5-04 synthetic comparison of evidence aggregation policies.
 
-The frozen protocol is docs/research/prereg/n5-04-aggregation-policies-v1.md.
+The frozen protocol is research/prereg/n5-04-aggregation-policies-v1.md.
 This benchmark is synthetic and intentionally separates source-root votes,
 reporter reputation, and source evidence-quality metadata.
 """
@@ -17,7 +17,7 @@ from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "research" / "results" / "n5-04-aggregation-policies.json"
-MARKDOWN_PATH = ROOT / "docs" / "research" / "results" / "n5-04-aggregation-policies.md"
+MARKDOWN_PATH = ROOT / "research" / "results" / "n5-04-aggregation-policies.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-04-aggregation-tests.xml"
 ROOT_MULTIPLICITIES = (1, 1, 2, 2, 4, 4, 8, 8)
 QUALITY_RATES = {"high": 0.85, "medium": 0.65, "low": 0.55}
@@ -363,7 +363,7 @@ def run() -> dict[str, object]:
             "dirty_before_result_write": dirty,
             "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         },
-        "protocol": "docs/research/prereg/n5-04-aggregation-policies-v1.md",
+        "protocol": "research/prereg/n5-04-aggregation-policies-v1.md",
         "pilot": {
             "seed": 200,
             "report_sha256": pilot.report_sha256,
@@ -424,7 +424,7 @@ def run() -> dict[str, object]:
         datasets.extend(generate(seed, TASKS_PER_EVAL_SEED) for seed in EVAL_SEEDS)
     manifest = {
         "schema": "memory-fabric-n5-04-aggregation-manifest/1",
-        "protocol": "docs/research/prereg/n5-04-aggregation-policies-v1.md",
+        "protocol": "research/prereg/n5-04-aggregation-policies-v1.md",
         "seeds": [dataset.to_json() for dataset in datasets],
     }
     manifest_bytes = (json.dumps(manifest, indent=2) + "\n").encode()
@@ -462,7 +462,7 @@ def run() -> dict[str, object]:
         conclusion = "The seed-200 pilot saturated the registered baseline metric; held-out evaluation was stopped."
     markdown = (
         "# N5-04 aggregation policy benchmark\n\n"
-        "Protocol: `docs/research/prereg/n5-04-aggregation-policies-v1.md`. The pilot used "
+        "Protocol: `research/prereg/n5-04-aggregation-policies-v1.md`. The pilot used "
         f"100 tasks; held-out evaluation used {sum(int(row['task_count']) for row in held_out)} "
         f"tasks across seeds {', '.join(str(seed) for seed in EVAL_SEEDS) if held_out else 'none'}. "
         f"Pilot degeneracy stop: **{stopped}**.\n\n"

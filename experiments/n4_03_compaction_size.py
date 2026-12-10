@@ -23,7 +23,7 @@ from memory_fabric import MemoryFabric  # noqa: E402
 from memory_fabric.compaction import compact_session  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-03-compaction-size.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n4-03-compaction-size.md"
+MD_PATH = ROOT / "research" / "results" / "n4-03-compaction-size.md"
 TEST_XML_PATH = ROOT / "research" / "results" / "n4-03-compaction-tests.xml"
 TEST_LOG_PATH = ROOT / "research" / "results" / "n4-03-compaction-tests.txt"
 

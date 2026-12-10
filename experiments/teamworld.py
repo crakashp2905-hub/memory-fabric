@@ -1,6 +1,6 @@
 """TeamWorld — a multi-agent world for comparing memory systems.
 
-Registered in `docs/research/prereg/p3b-agent-teams.md`. This module is the runtime
+Registered in `research/prereg/p3b-agent-teams.md`. This module is the runtime
 priority 5 lists: agents with an execution loop, a shared task protocol, four
 interchangeable memory backends, a fixed coordination policy and the counters
 that make the comparison measurable.

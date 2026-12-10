@@ -10,7 +10,7 @@ poisoned. The demo shows the trace that explains every downstream memory, and th
 retraction that reaches all of them.
 
 None of this needs an outcome signal, which is the point of leading with
-governance (docs/ROADMAP.md).
+governance (ROADMAP.md).
 """
 
 from __future__ import annotations

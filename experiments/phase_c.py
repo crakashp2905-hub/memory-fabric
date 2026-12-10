@@ -1,6 +1,6 @@
 """Phase C: can a population learn what should propagate?
 
-Pre-registration: docs/research/prereg/phase-c-memory-ecology.md, with a dated
+Pre-registration: research/prereg/phase-c-memory-ecology.md, with a dated
 amendment moving the PB1 gate from "do not build" to "do not call it a
 registered test".
 
@@ -658,7 +658,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"model={model}  seeds={seeds}  rounds={rounds}  agents={len(AGENTS)}")
     print(f"best_fixed={args.best_fixed}  "
           f"{'REGISTERED' if args.registered else 'EXPLORATORY (PB1 gate not passed)'}")
-    print("prereg: docs/research/prereg/phase-c-memory-ecology.md\n")
+    print("prereg: research/prereg/phase-c-memory-ecology.md\n")
 
     embedder = OllamaEmbedder(client)
     pooled: dict[str, CArm] = {arm: CArm(arm) for arm in arms}

@@ -106,7 +106,7 @@ def build_report() -> dict[str, Any]:
             "agent_count": 50, "minority_agent": MINORITY,
             "input_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
                              for path in ("benchmarks/minority_source.py",
-                                          "docs/research/prereg/minority-source-v1.md")},
+                                          "research/prereg/minority-source-v1.md")},
             "invariant_failures": invariant_failures, "rows": rows,
             "limitations": ["Three fixed synthetic scenarios with scripted decisions.",
                             "No model-based majority reasoning or real-world consensus claim."]}

@@ -16,7 +16,7 @@ from memory_fabric import MemoryFabric  # noqa: E402
 from memory_fabric.consensus import support  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n5-01-origin-clusters.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n5-01-origin-clusters.md"
+MD_PATH = ROOT / "research" / "results" / "n5-01-origin-clusters.md"
 TEST_PATH = ROOT / "research" / "results" / "n5-01-origin-cluster-tests.xml"
 
 

@@ -18,7 +18,7 @@ THRESHOLDS = REGISTRY["heldout_agent_qualification_v1"]
 TARGET = THRESHOLDS["primary"]["task_success_target"]
 MATERIAL_REGRESSION = THRESHOLDS["fairness"]["least_agent_success_max_regression"]
 ROOT = Path(__file__).resolve().parents[1]
-PREREG = "docs/research/prereg/heldout-agent-qualification-v1.md"
+PREREG = "research/prereg/heldout-agent-qualification-v1.md"
 
 
 def promotion_decision(candidate: Mapping[str, Any], baseline: Mapping[str, Any],

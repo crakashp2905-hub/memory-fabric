@@ -128,7 +128,7 @@
   },
   "input_sha256": {
     "benchmarks/withholding_promotion_gate.py": "b5d003c7f637457c6c1e42b0e5a78349ca2fafce064905384d566848d83c9169",
-    "docs/research/prereg/r2-withholding-promotion-gate-v1.md": "e140069a954b968688b466494bbe20d29acbaf13ca809b748ccdac6247eecca1",
+    "research/prereg/r2-withholding-promotion-gate-v1.md": "e140069a954b968688b466494bbe20d29acbaf13ca809b748ccdac6247eecca1",
     "research/results/grand-50-agent-baseline-reproduction-v2.json": "2f65adfe12c2980c7d0b2ccf5d4f172591c64a8c866058d1213defa472fc5254",
     "research/results/r2-false-withholding-ablation.json": "eb5719b78d133816b1bdd17b5afacaac594383e3844eb734decc9eee8d309572"
   },

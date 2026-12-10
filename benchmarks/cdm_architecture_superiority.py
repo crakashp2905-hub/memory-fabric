@@ -19,7 +19,7 @@ from memory_fabric_labs.causal_replay.state import Observation, update
 ROOT = Path(__file__).resolve().parents[1]
 DEVELOPMENT_SEEDS = tuple(range(20261901, 20261906))
 CONFIRMATORY_SEEDS = tuple(range(20261911, 20261931))
-PROTOCOL_PATH = Path("docs/research/prereg/cdm-r5-evaluator-executor-ablations.md")
+PROTOCOL_PATH = Path("research/prereg/cdm-r5-evaluator-executor-ablations.md")
 PROTOCOL_VERSION = "CDM-R5-v3"
 MARGIN_SHARE = 0.20
 

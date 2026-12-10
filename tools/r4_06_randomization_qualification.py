@@ -49,8 +49,8 @@ def build_report() -> dict:
                                  "control": control["counts"]})
     source_paths = ("benchmarks/matched_agent_arms.py", "benchmarks/agent_scale.py",
                     "tools/r4_06_randomization_qualification.py",
-                    "docs/research/prereg/matched-agent-arms-v1.md",
-                    "docs/research/prereg/r4-06-order-randomization-v1.md")
+                    "research/prereg/matched-agent-arms-v1.md",
+                    "research/prereg/r4-06-order-randomization-v1.md")
     source_hashes = {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
                      for path in source_paths}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,

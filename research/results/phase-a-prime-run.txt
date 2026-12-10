@@ -1,6 +1,6 @@
 PA': if not blame, then what?
 model=qwen2.5:3b  seeds=[0, 1, 2, 3, 4]  episodes=24  arms=['no_memory', 'shared_memory', 'fabric_blame', 'fabric_loo', 'fabric_contrastive', 'oracle']
-prereg: docs/research/prereg/phase-a-prime-attribution.md
+prereg: research/prereg/phase-a-prime-attribution.md
 
   seed 0: writing 18 lessons (2 poisoned)...
   seed 0: 18/18 usable lessons; 2 assert a wrong action for their own site

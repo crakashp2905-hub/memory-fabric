@@ -37,9 +37,9 @@ ARMS = (
     "provenance_preserving_summary",
 )
 JSON_PATH = ROOT / "research" / "results" / "n4-07-compaction-comparison.json"
-MD_PATH = ROOT / "docs" / "research" / "results" / "n4-07-compaction-comparison.md"
+MD_PATH = ROOT / "research" / "results" / "n4-07-compaction-comparison.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-07-compaction-tests.xml"
-PREREG_PATH = ROOT / "docs" / "research" / "prereg" / "n4-07-compaction-comparison-v1.md"
+PREREG_PATH = ROOT / "research" / "prereg" / "n4-07-compaction-comparison-v1.md"
 
 
 def _git(*args: str) -> str:
