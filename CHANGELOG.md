@@ -20,8 +20,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - The federation server answers a non-numeric `Content-Length` or a non-object
   JSON body with a coded 400 instead of dropping the connection.
 - Details and severities: docs/SECURITY_REVIEW.md §5.
+- A source caught injecting is discredited only in the tenant where it was
+  caught (F23, High). Before, one screened turn in one tenant withheld every
+  memory a shared ingestion agent had written in every tenant.
+- Open (F24, Medium availability): one flagged turn in a transcript makes the
+  rest of that user's history unrecallable when one agent ingests the whole
+  transcript. docs/SECURITY_REVIEW.md §6.
 
 ### Added
+- Real-data validation on LongMemEval `s` (research/SCORECARD.md §2e):
+  Q1 (end-to-end QA against a vector store and an oracle; abandoned at the
+  registered headroom gate, H = 0.040), U1 (H4c on real knowledge updates;
+  supported, +0.607), X7 (cross-model note portability; portable at the margin)
+  and LV2 (live governed against pooled on real histories; P1/P2/P5 pass, P3
+  passes on re-check). Harnesses in `experiments/lme_live.py`, `q1_lme_qa.py`,
+  `u1_lme_updates.py`, `x7_lme_portability.py`, `lv2_live_real.py` and
+  `lv2_p3_recheck.py`.
 - CI `security-scan` job (`pip-audit` over the extras, `bandit` at medium and
   above), a CodeQL workflow, and Dependabot for pip, Docker and Actions.
 - `experiments/soak_api.py`: a timed soak of one `agent-api` process,
