@@ -55,7 +55,9 @@ def entry(path: Path) -> dict[str, Any]:
         data = None
     d = data if isinstance(data, dict) else {}
     sha, sha_from = _first(d, "commit", "git_sha"), "json" if _first(d, "commit", "git_sha") else None
-    md = ROOT / "docs" / path.with_suffix(".md").relative_to(ROOT)
+    md = path.with_suffix(".md")
+    if not md.exists() and md.is_relative_to(ROOT):
+        md = ROOT / "docs" / md.relative_to(ROOT)   # write-ups live under docs/, rows do not
     if sha is None and md.exists():
         found = re.search(r"commit `([0-9a-f]{7,40})`", md.read_text(encoding="utf-8"))
         if found:
