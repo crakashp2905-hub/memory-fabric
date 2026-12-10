@@ -26,6 +26,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - Open (F24, Medium availability): one flagged turn in a transcript makes the
   rest of that user's history unrecallable when one agent ingests the whole
   transcript. docs/SECURITY_REVIEW.md §6.
+  LV3 measured the per-session fix in a research harness: +0.621 [+0.455, +0.788]
+  on the affected histories, with nothing screened shown
+  (docs/research/results/lv3-undated-governance.md).
 
 ### Added
 - Real-data validation on LongMemEval `s` (research/SCORECARD.md §2e):
