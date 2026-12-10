@@ -39,6 +39,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   passes on re-check). Harnesses in `experiments/lme_live.py`, `q1_lme_qa.py`,
   `u1_lme_updates.py`, `x7_lme_portability.py`, `lv2_live_real.py` and
   `lv2_p3_recheck.py`.
+- X8 on LongMemEval `s` (research harness `experiments/x8_lme_claim_notes.py`):
+  a dated claim-list note format against X7's free-text note. INCONCLUSIVE and
+  near zero, +0.004 [−0.063, +0.069]; free-text notes stay portable
+  (docs/research/results/x8-lme-claim-notes.md).
 - CI `security-scan` job (`pip-audit` over the extras, `bandit` at medium and
   above), a CodeQL workflow, and Dependabot for pip, Docker and Actions.
 - `experiments/soak_api.py`: a timed soak of one `agent-api` process,
