@@ -215,7 +215,7 @@ def _reranked(dataset: Dataset, k: int, base, mode: str):
     """Any arm, with the feature reranker applied to its pool.
 
     Part of the no-regression set for
-    `docs/research/prereg/r2a-feature-reranker.md`: a reranker that fixes one
+    `research/prereg/r2a-feature-reranker.md`: a reranker that fixes one
     benchmark and breaks SciFact has moved the problem rather than solved it.
     """
     from memory_fabric.rerank import rerank as _rerank

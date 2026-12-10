@@ -251,7 +251,7 @@ if __name__ == "__main__":  # pragma: no cover
 
 
 class FoundByTheMatrix(unittest.TestCase):
-    """Regressions for F1-F3 in docs/research/results/gme-matrix.md."""
+    """Regressions for F1-F3 in research/results/gme-matrix.md."""
 
     def setUp(self) -> None:
         self.f = fabric()

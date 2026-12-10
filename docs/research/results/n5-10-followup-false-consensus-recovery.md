@@ -1,6 +1,6 @@
 # N5-10 false-consensus recovery experiment
 
-Preregistration: [`docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md`](../prereg/n5-10-followup-false-consensus-recovery-v1.md).
+Preregistration: [`research/prereg/n5-10-followup-false-consensus-recovery-v1.md`](../../../research/prereg/n5-10-followup-false-consensus-recovery-v1.md).
 Verdict: **SUPPORTED**. Eligible paired false-consensus states: **533** of 5000 attempted seeds (preregistered minimum 400 met: `True`).
 
 | post-checkpoint arm | recovery rate | mean recovery round among recovered | bad-pull fraction |

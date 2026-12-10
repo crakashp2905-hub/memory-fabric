@@ -59,7 +59,7 @@
   },
   "input_sha256": {
     "benchmarks/n2_09_decision_quality.py": "d73aa333d88c8b2dd36a57681b395923ea35b7a1f6d524d0f8f559c2921498c0",
-    "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md": "9724040f31ead6b780bdc12c228eb5244a85f557b5f1a0e20817aa7d0a316e71"
+    "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md": "9724040f31ead6b780bdc12c228eb5244a85f557b5f1a0e20817aa7d0a316e71"
   },
   "invariant_failures": [],
   "limitations": [
@@ -397,7 +397,7 @@
   },
   "population": "synthetic_scripted",
   "preregistration_sha256": "9724040f31ead6b780bdc12c228eb5244a85f557b5f1a0e20817aa7d0a316e71",
-  "protocol": "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
+  "protocol": "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
   "repo_commit": "d3096b835f81fc0c949b096e73c272d387e25ec0",
   "rows": [
     {

@@ -22,7 +22,7 @@ Two things are built in P1 even though they only pay off at P4, because **they c
 | **P2** | Observability | ✅ Shared read model, triage list, CLI, read-only HTTP API, web dashboard, demo seeder. **Postgres deferred** — see below | ✅ Someone outside the project can answer "why did this agent remember this?" unaided, from either surface |
 | **P3** | Adapters | ✅ `AgentSession` (capability-scoped writes), prompt-context builder with injection defences, Claude API adapter, transcript ingestion | ✅ **Met for a live Claude model over MCP** (2026-10-16): Sonnet 5.5 and Opus 5.5, 20 trials, every run recalled and verified, and a retraction from another process mid-session was refused 10/10 ([result](research/results/live-claude-mcp.md)). Open: `adapters/claude.py`'s request shape against the Messages API, which needs a key. See below. |
 | **P4** | Causal credit (H1) | ✅ RuleWorld with analytic ground truth, DR + amortized estimators, power sweeps, pre-registered experiment | ✅ **H1 supported**: ρ=0.604 at 1.8% overhead, +0.366 over naive (ρ=0.761 at ε=0.20). [Result](research/results/h1-causal-credit.md) · [decision](research/decisions/2026-09-28-h1-proceed.md) |
-| **P5** | Credit-driven lifecycle (H2) | ✅ v2 world (harm bites, drift, rare events), retention arms, pre-registered experiment | ❌ **H2 killed**: amortized beats the heuristics but loses to naive usage-success (−0.012). Naive captures 93% of the oracle's gain. [Result](research/results/h2-credit-driven-retention.md) · [decision](research/decisions/2026-10-01-h2-killed.md) |
+| **P5** | Credit-driven lifecycle (H2) | ✅ v2 world (harm bites, drift, rare events), retention arms, pre-registered experiment | ❌ **H2 killed**: amortized beats the heuristics but loses to naive usage-success (−0.012). Naive captures 93% of the oracle's gain. [Result](../research/results/h2-credit-driven-retention.md) · [decision](research/decisions/2026-10-01-h2-killed.md) |
 | **P6** | Selective federation (H3) | ✅ `federation.py` (recipient decides, imports unvalidated, provenance crosses), two-context world, overlap sweep | ⚠️ **H3 inconclusive**: crossover curve confirmed, but the registered +0.030 margin exceeded the +0.027 ceiling, so no method could pass. [Result](research/results/h3-selective-federation.md) · [decision](research/decisions/2026-10-05-h3-inconclusive.md) |
 | **P7** | Conflicts, diversity, topology (H4) | ✅ Bandit world, 5 topologies, minority-preservation mechanism | ⚠️ **H4a inconclusive** (effect is an inverted U; registered test point was the extreme) · ✅ **H4b supported**: preserving contested hypotheses takes P(correct) 0.905→1.000, recovery 24%→100%, at *lower* regret. [Result](research/results/h4-topology-and-diversity.md) |
 | **P8** | Learned controller (H5) | ❌ **Not built, by measurement.** The memory path makes **zero** LLM calls at 0.26 ms/episode, so H5's denominator is zero and the hypothesis is unaskable. [Decision](research/decisions/2026-10-07-h5-premise-false.md) | Re-registerable once an LLM-dependent memory operation exists |
@@ -37,10 +37,10 @@ review said so directly, and it was right.
 
 | Phase | Question | Registration | Gate |
 |---|---|---|---|
-| **A** | Does governed memory beat an ungoverned vector store for a real agent? | [prereg](research/prereg/phase-a-real-agent-benchmark.md) | ❌ **Killed.** Governed memory lost by 34 points, because withdrawal-on-failure withdrew the *correct* memories. [Result](research/results/phase-a-real-agent-benchmark.md) |
-| **A′** | If not blame, then what? Leave-one-out and contrastive attribution | [prereg](research/prereg/phase-a-prime-attribution.md) | ❌ **PA′1 killed**, ✅ **PA′2 supported.** Real attribution recovers 71% of blame's damage and still loses to withdrawing nothing. [Result](research/results/phase-a-prime-attribution.md) |
-| **B** | What should cross a federation boundary, and does retraction need to follow it? | [prereg](research/prereg/phase-b-federated-agents.md) | ❌ **PB1 killed** · ✅ **PB2 supported.** Filtering what crosses does not help; a retraction that follows a memory drove acting-on-withdrawn-knowledge from 17% to **0%**. [Result](research/results/phase-b-federated-agents.md) |
-| **C** | Can a population learn what should propagate? | [prereg](research/prereg/phase-c-memory-ecology.md) | 🔬 **Exploratory** — gate not passed, so no verdict. The outcome channel the design requires made the population **worse**, −0.042 [−0.081, −0.005]. [Result](research/results/phase-c-memory-ecology.md) |
+| **A** | Does governed memory beat an ungoverned vector store for a real agent? | [prereg](../research/prereg/phase-a-real-agent-benchmark.md) | ❌ **Killed.** Governed memory lost by 34 points, because withdrawal-on-failure withdrew the *correct* memories. [Result](research/results/phase-a-real-agent-benchmark.md) |
+| **A′** | If not blame, then what? Leave-one-out and contrastive attribution | [prereg](../research/prereg/phase-a-prime-attribution.md) | ❌ **PA′1 killed**, ✅ **PA′2 supported.** Real attribution recovers 71% of blame's damage and still loses to withdrawing nothing. [Result](research/results/phase-a-prime-attribution.md) |
+| **B** | What should cross a federation boundary, and does retraction need to follow it? | [prereg](../research/prereg/phase-b-federated-agents.md) | ❌ **PB1 killed** · ✅ **PB2 supported.** Filtering what crosses does not help; a retraction that follows a memory drove acting-on-withdrawn-knowledge from 17% to **0%**. [Result](research/results/phase-b-federated-agents.md) |
+| **C** | Can a population learn what should propagate? | [prereg](../research/prereg/phase-c-memory-ecology.md) | 🔬 **Exploratory** — gate not passed, so no verdict. The outcome channel the design requires made the population **worse**, −0.042 [−0.081, −0.005]. [Result](research/results/phase-c-memory-ecology.md) |
 
 Three things about this set are deliberate.
 
@@ -216,7 +216,7 @@ mechanisms, after R6's downstream gain and their stale-citation advantage.
 ### What LongMemEval changed
 
 **A second external benchmark, and the first that tests what this project is
-for.** [LongMemEval](research/results/longmemeval.md) (Wu et al., ICLR 2025) is
+for.** [LongMemEval](../research/results/longmemeval.md) (Wu et al., ICLR 2025) is
 500 questions over long chat histories with turn-level gold evidence, covering
 knowledge updates (78), temporal reasoning (133), multi-session reasoning (133)
 and abstention (30) — four things SciFact cannot test and that had only ever
@@ -285,7 +285,7 @@ Three things worth carrying:
 arrives and not whether a model uses it. R6 measured the other half and did not
 replicate; mixing them would hide which half moved.
 
-**[P4](research/results/p4-envelope.md) passes every condition and earned its
+**[P4](../research/results/p4-envelope.md) passes every condition and earned its
 place by finding a defect the correctness tests could not.** 500 appends from 50
 processes with nothing lost and no sequence gaps, per-write cost up only **22%
 for 5× the writers**, zero cross-tenant leaks across 1,600 exposures, and a log

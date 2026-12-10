@@ -1,6 +1,6 @@
 """Phase A: governed memory against a vector store, with a real model.
 
-Pre-registration: docs/research/prereg/phase-a-real-agent-benchmark.md.
+Pre-registration: research/prereg/phase-a-real-agent-benchmark.md.
 Thresholds there are fixed; nothing in this file may change them.
 
 Seven arms over one shared corpus of model-written lessons, so the arms differ
@@ -828,7 +828,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print("Phase A: governed memory against a vector store, live")
     print(f"model={model}  seeds={seeds}  episodes={episodes}  arms={arms}")
-    print("prereg: docs/research/prereg/phase-a-real-agent-benchmark.md\n")
+    print("prereg: research/prereg/phase-a-real-agent-benchmark.md\n")
 
     embedder = OllamaEmbedder(client)
     pooled: dict[str, ArmResult] = {arm: ArmResult(arm) for arm in arms}

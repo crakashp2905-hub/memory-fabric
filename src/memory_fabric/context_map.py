@@ -174,7 +174,7 @@ def build_l1(memories: Sequence["Memory"], key: str, tenant_id: str,
     time, so a correction comes before an older note that restated the
     value it replaced. Creation order put the stale restatement first, and
     a reader taking the first value took the wrong one (GME matrix, F2 in
-    docs/research/results/gme-matrix.md).
+    research/results/gme-matrix.md).
     """
     memories = sorted(memories, key=lambda m: (-m.created_at, m.id))
     disputes = find_conflicts(memories)

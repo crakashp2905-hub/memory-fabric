@@ -1,6 +1,6 @@
 """Is "nothing asserts anything about the subject" even the right question?
 
-`docs/research/prereg/x1-extraction-at-ingest.md` prediction 3 says the abstention
+`research/prereg/x1-extraction-at-ingest.md` prediction 3 says the abstention
 candidate will not work, and gives a reason rather than a hunch:
 
 > *the LongMemEval abstention cases are **partially** answerable -- "you

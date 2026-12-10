@@ -7,7 +7,7 @@ from typing import Any
 # outcomes deliberately have no promotion threshold.
 REGISTRY: dict[str, dict[str, Any]] = {
     "heldout_agent_qualification_v1": {
-        "preregistration": "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "preregistration": "research/prereg/heldout-agent-qualification-v1.md",
         "split": "development_and_heldout_synthetic_scripted",
         "primary": {"task_success_target": 0.80,
                     "minimum_aggregate_gain": 0.0,
@@ -28,7 +28,7 @@ REGISTRY: dict[str, dict[str, Any]] = {
         "exploratory": [],
     },
     "r4-02_paired_agent_bootstrap_v1": {
-        "preregistration": "docs/research/prereg/matched-agent-arms-v1.md",
+        "preregistration": "research/prereg/matched-agent-arms-v1.md",
         "primary": {"estimand": "task_clustered_success_difference",
                     "interval_level": 0.95},
         "primary_family": "all four registered task families with Holm adjustment across three non-oracle baseline contrasts",

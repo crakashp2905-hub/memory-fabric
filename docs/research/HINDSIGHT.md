@@ -36,7 +36,7 @@ turns out to test four of them directly:
 
 500 questions, turn-level gold evidence, MIT-licensed code. Integrated as
 `experiments/longmemeval_bench.py`; results in
-[longmemeval.md](results/longmemeval.md).
+[longmemeval.md](../../research/results/longmemeval.md).
 
 It paid for itself immediately, and §2 is what it found.
 
@@ -192,7 +192,7 @@ Hindsight's **mental models** are standing answers to recurring questions,
 rewritten in the background, and reading one is "a database read — no
 retrieval, no LLM call".
 
-This lands directly on a measured wall. [p4-envelope.md](results/p4-envelope.md)
+This lands directly on a measured wall. [p4-envelope.md](../../research/results/p4-envelope.md)
 found retrieval **flat to 1,000 memories and linear beyond** — 19 ms at
 10,000, so ~190 ms at 100,000. A materialised answer sidesteps the knee
 entirely for repeated questions.
@@ -236,7 +236,7 @@ README is not absence from a product**.
 - **Retraction.** The README documents no retraction, deletion or invalidation path. This is Memory Fabric's core, and [P3](results/p3-correction-propagation.md) and [P2b](results/p2b-copy-recognition.md) measure it against an oracle: withdrawing a memory contests its descendants, spares independently-supported conclusions, and reaches re-ingested copies in either storage order. Hindsight's "refined rather than overwritten" is about *strengthening* a belief; nothing described handles a source being **withdrawn as wrong**.
 - **The event log as the source of truth**, with every projection rebuildable from it, append-only triggers and a hash chain with external checkpoints.
 - **Propensity logging.** Every exposure decision records the probability it was made with, so causal credit can be estimated later. Nothing in the README suggests an equivalent.
-- **Authorisation as a boundary**, with tenant filtering applied *before* the index is consulted, signed expiring credentials and per-credential revocation. Hindsight's banks are isolated stores; isolation by partition is a different guarantee from authorisation within a shared store, and [P4](results/p4-envelope.md) measures zero cross-tenant leaks across 1,600 exposures.
+- **Authorisation as a boundary**, with tenant filtering applied *before* the index is consulted, signed expiring credentials and per-credential revocation. Hindsight's banks are isolated stores; isolation by partition is a different guarantee from authorisation within a shared store, and [P4](../../research/results/p4-envelope.md) measures zero cross-tenant leaks across 1,600 exposures.
 - **Crypto-erasure** with a key-provider seam, so destroying a key is real erasure.
 - **Pre-registered experiments** with oracle ceilings, thresholds as a share of measured headroom, and abandonment clauses that have fired four times. Hindsight publishes a leaderboard; this project publishes the runs that failed.
 

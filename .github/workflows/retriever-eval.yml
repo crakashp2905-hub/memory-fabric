@@ -106,7 +106,7 @@ jobs:
         run: |
           ls parts
           python -m experiments.retriever_eval --combine parts/*.json --run "${{ github.run_id }}"
-          cat docs/research/results/r3-best-retriever.md
+          cat research/results/r3-best-retriever.md
       - uses: actions/upload-artifact@v4
         with:
           name: r3-best-retriever

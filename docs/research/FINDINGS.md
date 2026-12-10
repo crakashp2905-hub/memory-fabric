@@ -113,16 +113,16 @@ actually is.
 
 | Phase | Question | State |
 |---|---|---|
-| **A** | Governed memory against an ungoverned vector store | ❌ **Killed** — [result](results/phase-a-real-agent-benchmark.md) · [prereg](prereg/phase-a-real-agent-benchmark.md) |
-| **A′** | If not blame, then what? | ❌ **PA′1 killed**, ✅ **PA′2 supported** — [result](results/phase-a-prime-attribution.md) · [prereg](prereg/phase-a-prime-attribution.md) |
-| **B** | What should cross a federation boundary, and must retraction follow it | ❌ **PB1 killed** · ✅ **PB2 supported** — [result](results/phase-b-federated-agents.md) · [prereg](prereg/phase-b-federated-agents.md) |
-| **C** | Can a population learn what should propagate | 🔬 **Exploratory, no verdict** — gate not passed — [result](results/phase-c-memory-ecology.md) · [prereg](prereg/phase-c-memory-ecology.md) |
+| **A** | Governed memory against an ungoverned vector store | ❌ **Killed** — [result](results/phase-a-real-agent-benchmark.md) · [prereg](../../research/prereg/phase-a-real-agent-benchmark.md) |
+| **A′** | If not blame, then what? | ❌ **PA′1 killed**, ✅ **PA′2 supported** — [result](results/phase-a-prime-attribution.md) · [prereg](../../research/prereg/phase-a-prime-attribution.md) |
+| **B** | What should cross a federation boundary, and must retraction follow it | ❌ **PB1 killed** · ✅ **PB2 supported** — [result](results/phase-b-federated-agents.md) · [prereg](../../research/prereg/phase-b-federated-agents.md) |
+| **C** | Can a population learn what should propagate | 🔬 **Exploratory, no verdict** — gate not passed — [result](results/phase-c-memory-ecology.md) · [prereg](../../research/prereg/phase-c-memory-ecology.md) |
 
 Two decisions made before the run are why the result is usable. The decisive
 baseline was not a strawman — a pooled store that deletes what was in context at
 a failure, one line of code that reacts to outcomes, because governance beating a
 *naive* store would establish nothing and
-[H2](results/h2-credit-driven-retention.md) is the precedent for the
+[H2](../../research/results/h2-credit-driven-retention.md) is the precedent for the
 cheap baseline winning. And an ablation arm was added when the pilot exposed a
 confound: the fabric arms rendered memories in a provenance-and-caveats framing
 while the vector arms got plain text. That arm won. Without it, a prompt's effect

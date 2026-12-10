@@ -1,6 +1,6 @@
 # N5-06 Byzantine-agent simulation
 
-Protocol: `docs/research/prereg/n5-06-byzantine-agents-v1.md`. Synthetic conditional evidence only. Faulty reporters know task truth; realized identity fractions are 0%, 6.25%, 25%, and 37.5% for the requested 0%, 10%, 25%, and 40% levels (16 reporter identities, rounded down). Reputation uses a separate fixed 40-case calibration split per seed.
+Protocol: `research/prereg/n5-06-byzantine-agents-v1.md`. Synthetic conditional evidence only. Faulty reporters know task truth; realized identity fractions are 0%, 6.25%, 25%, and 37.5% for the requested 0%, 10%, 25%, and 40% levels (16 reporter identities, rounded down). Reputation uses a separate fixed 40-case calibration split per seed.
 
 ## Held-out results
 

@@ -1,6 +1,6 @@
 # GME matrix: governance, compression and branching (blueprint §11.1)
 
-Pre-registration: [docs/research/prereg/gme-matrix.md](../prereg/gme-matrix.md).
+Pre-registration: [docs/research/prereg/gme-matrix.md](../../docs/research/prereg/gme-matrix.md).
 Harness: `experiments/gme_matrix.py`. Synthetic world, rule-based reader,
 budget 60 estimated tokens, k 20. Raw: `gme-matrix.json` (registered,
 seeds 1–5), `gme-matrix-posthoc.json` (repaired code, same seeds),
@@ -98,7 +98,7 @@ These were run on the seeds the repairs were made from and confirm nothing.
 
 ## v2: repaired metrics and restatement contesting (seeds 11–15)
 
-Pre-registration: [gme-matrix-v2.md](../prereg/gme-matrix-v2.md). Raw:
+Pre-registration: [gme-matrix-v2.md](../../docs/research/prereg/gme-matrix-v2.md). Raw:
 `gme-matrix-v2-b60.json`, `gme-matrix-v2-b400.json`.
 `any_arm_beats_oracle` empty at both budgets.
 

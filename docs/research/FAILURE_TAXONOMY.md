@@ -38,7 +38,7 @@ means the claim remains untested, not that it is false or supported.
 
 ## Source records
 
-- [H2 result](results/h2-credit-driven-retention.md) and [H2 preregistration](prereg/h2-credit-driven-retention.md)
-- [PA result](results/phase-a-real-agent-benchmark.md) and [PA preregistration](prereg/phase-a-real-agent-benchmark.md)
-- [PA′ result](results/phase-a-prime-attribution.md) and [PA′ preregistration](prereg/phase-a-prime-attribution.md)
-- [Phase B result](results/phase-b-federated-agents.md) and [PB preregistration](prereg/phase-b-federated-agents.md)
+- [H2 result](../../research/results/h2-credit-driven-retention.md) and [H2 preregistration](prereg/h2-credit-driven-retention.md)
+- [PA result](results/phase-a-real-agent-benchmark.md) and [PA preregistration](../../research/prereg/phase-a-real-agent-benchmark.md)
+- [PA′ result](results/phase-a-prime-attribution.md) and [PA′ preregistration](../../research/prereg/phase-a-prime-attribution.md)
+- [Phase B result](results/phase-b-federated-agents.md) and [PB preregistration](../../research/prereg/phase-b-federated-agents.md)

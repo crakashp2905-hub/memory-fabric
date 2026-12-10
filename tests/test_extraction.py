@@ -178,7 +178,7 @@ class TestApplicability(unittest.TestCase):
 class TestTheMatcherIsFittedToMyPhrasing(unittest.TestCase):
     """The circularity the registration thought it had escaped.
 
-    `docs/research/prereg/x1-extraction-at-ingest.md` declined a *pattern*
+    `research/prereg/x1-extraction-at-ingest.md` declined a *pattern*
     extractor because the target text is this project's own generated phrasing,
     so a regex would pass by construction; a general-purpose model is not
     fitted to my phrasing, so the objection did not transfer. True of the

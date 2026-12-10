@@ -5,7 +5,7 @@ thresholds in §5 are fixed now and are not revised after seeing results.
 
 ## 1. Why this is being run now
 
-[Phase B](phase-b-federated-agents.md) registered three hypotheses. PB1 was
+[Phase B](../../../research/prereg/phase-b-federated-agents.md) registered three hypotheses. PB1 was
 killed, PB2 supported, and **PB3 was declared inconclusive because the arm was
 never built**, while the run had 52 imports per sender pair, five times the
 registered minimum of 10 ([result](../results/phase-b-federated-agents.md)

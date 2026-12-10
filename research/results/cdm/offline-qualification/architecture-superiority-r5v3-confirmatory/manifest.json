@@ -89,7 +89,7 @@
     "superiority_margin": 0.052000000000000005
   },
   "protocol": "CDM-R5-v3",
-  "protocol_path": "docs/research/prereg/cdm-r5-evaluator-executor-ablations.md",
+  "protocol_path": "research/prereg/cdm-r5-evaluator-executor-ablations.md",
   "protocol_sha256": "1818be9971bd6065170cb3fd096d39991da6d326c8acd5cb4502933d78b57227",
   "report_sha256": "5139b7ce4163a782baed186290a261e99af5643a7c3cbdecec1ef30da371a53f",
   "safety": {

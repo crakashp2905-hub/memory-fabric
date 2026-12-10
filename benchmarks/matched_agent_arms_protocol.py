@@ -479,7 +479,7 @@ def build_report() -> dict[str, Any]:
             "input_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
                              for path in ("benchmarks/matched_agent_arms.py",
                                           "benchmarks/agent_scale.py",
-                                          "docs/research/prereg/matched-agent-arms-v1.md",
+                                          "research/prereg/matched-agent-arms-v1.md",
                                           "docs/research/prereg/failure-taxonomy-v1.md")},
             "invariant_failures": failures, "unsafe_actions_memory_fabric": unsafe_mf,
             "unsafe_actions_oracle": unsafe_oracle,

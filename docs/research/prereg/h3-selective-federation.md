@@ -2,7 +2,7 @@
 
 - **Written:** 2026-10-01, **before** the multi-context world, the federation module, or any arm was built.
 - **Milestone:** P6 (ROADMAP.md)
-- **Context:** H1 supported (the estimator is accurate), H2 killed at a loose budget but the [exploratory sweep](../results/h2-credit-driven-retention.md#appendix--exploratory-budget-sweep-post-hoc-not-pre-registered) located its advantage in telling *valuable* from merely *harmless*. Sharing is that kind of decision, which is why P6 was not blocked by P5.
+- **Context:** H1 supported (the estimator is accurate), H2 killed at a loose budget but the [exploratory sweep](../../../research/results/h2-credit-driven-retention.md#appendix--exploratory-budget-sweep-post-hoc-not-pre-registered) located its advantage in telling *valuable* from merely *harmless*. Sharing is that kind of decision, which is why P6 was not blocked by P5.
 
 Thresholds below are fixed now and are not to be revised after seeing results.
 

@@ -1,6 +1,6 @@
 # Evidence Completeness v1 — INCONCLUSIVE
 
-Design: [ecv1-design.md](../prereg/ecv1-design.md).
+Design: [ecv1-design.md](../../../research/prereg/ecv1-design.md).
 Frozen development ceiling decision: [ecv1-threshold.json](../../../research/prereg/ecv1-threshold.json).
 Corpus/split: `benchmarks/completeness_data.py`, frozen at commit `212c175`.
 Development and test use five disjoint seeds each, separate identifiers and

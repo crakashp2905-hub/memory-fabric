@@ -2,7 +2,7 @@
 
 **Run:** `d3096b835f81fc0c949b096e73c272d387e25ec0`
 
-**Protocol:** [`n2-09-answerability-vs-evidence-gate-v1.md`](../prereg/n2-09-answerability-vs-evidence-gate-v1.md)
+**Protocol:** [`n2-09-answerability-vs-evidence-gate-v1.md`](../../../research/prereg/n2-09-answerability-vs-evidence-gate-v1.md)
 
 **Machine-readable result:** [`n2-09-decision-quality.json`](../../../research/results/n2-09-decision-quality.json)
 

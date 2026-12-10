@@ -2,11 +2,11 @@
   "schema": "memory-fabric-offline-qualification/1",
   "scope": {
     "path": "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md",
-    "sha256": "8a919125cfbe11d58fb49a7ae0ee7cb6ae85f976e9b52ecc1c18d1b72dece83e",
+    "sha256": "8b2a402aeaa632e44f5708ec0c5a0f6df6a665795144245a6e3019806e3120e7",
     "tasks": 260
   },
   "source": {
-    "commit": "90dde695652315d950983e6a43a18b917b76a55a",
+    "commit": "f2753d906883fd4f78b0b1a8c94c2f687a2243a0",
     "dirty": true
   },
   "summary": {
@@ -162,11 +162,11 @@
       ],
       "evidence_digests": {
         "benchmarks/manifest.py": "fb3509513ed76ff5bf1726b6e3071e91fb398b2ccbf0027749c3dcc7caf0231e",
-        "benchmarks/scoreboard.py": "dc10e853592006d8da408177b32b909d09e30a81c76c5e534997de02dd02a236",
-        "benchmarks/evidence_completeness.py": "5a38e62ffd326bd560a59a2c05e289be90645906e2324a2b27df6d8844ba1035",
+        "benchmarks/scoreboard.py": "c86e614b4828416b12304bc7bad942bae7cbc7a6050f28a8c4d27251de7da75f",
+        "benchmarks/evidence_completeness.py": "72405347e6c454dcab58d05f6ef02b8da626eee776c4bf9d1551df3ae85f743d",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
         "docs/BENCHMARK_MANIFEST_ENVIRONMENT.md": "14f4f28bdc355d7e92d8584766f46133fabdfff173841a4c719a8c00e49ac7c5",
-        "docs/research/results/BENCHMARK_SCOREBOARD.md": "76186cd0907ce734041be000ad4814e5dbcc6cdeae598b8c5a4bd14fdeaa6fef",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md": "2f3566d94ffe677052ea957ad8c689cfc16d2fd08b02dd7a1b0a6669d7544b10",
         "research/results/e1-05-input-digests.json": "984e98089ae492280025ec52e46b877a13856256da5cea52a202e7ed5f3627ae",
         "research/results/e1-05-input-digests.xml": "1f5685ff159cc0de5616273af57cc14e262225ca662c2811d7295e8b40910dea"
       },
@@ -594,15 +594,15 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "docs/research/results/longmemeval.md",
+        "research/results/longmemeval.md",
         "experiments/longmemeval_bench.py",
         "docs/RETRIEVAL_BASELINE_QUALIFICATION.md",
         "tests/test_retrieval_baseline_contract.py"
       ],
       "evidence_digests": {
-        "docs/research/results/longmemeval.md": "e177e281cc501411dc5604a4c6f2e230d371ce5ced0f382b2fbdbf11c54d112d",
-        "experiments/longmemeval_bench.py": "d7ad7e26d7fc8f4465d220db781aaed3c8707387b0e3c17ee443f5a59632f0f2",
-        "docs/RETRIEVAL_BASELINE_QUALIFICATION.md": "872918a105339e932a506496104b1d8c1d106f08d060e1a43307052b12d3b468",
+        "research/results/longmemeval.md": "4236c1d7d2ec269a6ce824a279af945dfc61ab42f23ac6dc77bb21f838fd103f",
+        "experiments/longmemeval_bench.py": "a6f967fc0330769eb28107c300b085f9959fbda6ee22f32998f185b9b8f5e567",
+        "docs/RETRIEVAL_BASELINE_QUALIFICATION.md": "1ab9fc03e457b5387167b22ecf644e7a383b82bdf166dac071c88cc8043f5d51",
         "tests/test_retrieval_baseline_contract.py": "17485ac92e35bbe4087c5fd627c60606969ecd7ed90593da69a251ac7a64dbd5"
       },
       "evidence_issues": {},
@@ -627,7 +627,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/retrieval_routing.py": "09484ede93bd67851ee8425020229fc6b2c3bdb4bdaabbe66a044ee024ce659f",
-        "src/memory_fabric/_fabric/retrieval.py": "685b13a43efb88ad5ee49bd49904e371d2a7d025551065f6d2e872891c547ebf",
+        "src/memory_fabric/_fabric/retrieval.py": "30bdc0c2f6086cfe1104cc23eb1df0424106c312c98d8100d3da3255ad46334d",
         "src/memory_fabric/retrieval_profiles.py": "116f51f1b8f9956b98fdde9cd65d30254e147054fc095360aa0ffc2822c81c97",
         "tests/test_retrieval_routing.py": "4dbb2b8c6b24c6eacfc654af6e82eb66a8c0386ab48fb840720cb1175d3a0b51",
         "docs/QUERY_ROUTING.md": "3402b5ae22307c4c96619c3fe0425b0eea7310f25e20dfbc30e84c90866d81e7"
@@ -677,9 +677,9 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/relations.py": "7b5145e08c34cfc171c33d47c459fb5692cc350211abebaf84d93dc79dc1cca1",
-        "src/memory_fabric/_fabric/retrieval.py": "685b13a43efb88ad5ee49bd49904e371d2a7d025551065f6d2e872891c547ebf",
+        "src/memory_fabric/_fabric/retrieval.py": "30bdc0c2f6086cfe1104cc23eb1df0424106c312c98d8100d3da3255ad46334d",
         "tests/test_modifier_packages.py": "c3fef1dcb1acdcb472c246ca7f2b764e0675527c6a285c1ffb24c088d647eb66",
-        "tests/test_extraction.py": "0e1586c8348571fd0464a19b60f9a2dfbf344b43df120d953db2920029afbd48",
+        "tests/test_extraction.py": "e10355fd589926f690084738e6f9ef92f3128983cc2117eef780a5ac1aa00c71",
         "docs/MODIFIER_EVIDENCE_PACKAGES.md": "50fa8f466ceb5764927abed1d9803fee721a59a1f08dc71573cb9371bfbf297f"
       },
       "evidence_issues": {},
@@ -812,9 +812,9 @@
         "docs/RETRIEVAL_INDEX_INVALIDATION.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/_fabric/core.py": "9da6cd8ca67e68ea4d09a640db3da6d484ea8951d6f6e16727e1ef1e49707b5b",
+        "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
         "src/memory_fabric/_fabric/writes.py": "b4b6a23bf19df859194a5f7b12b986e5a4eca9aed6a12f74002eac0c181c13e9",
-        "src/memory_fabric/_fabric/retrieval.py": "685b13a43efb88ad5ee49bd49904e371d2a7d025551065f6d2e872891c547ebf",
+        "src/memory_fabric/_fabric/retrieval.py": "30bdc0c2f6086cfe1104cc23eb1df0424106c312c98d8100d3da3255ad46334d",
         "tests/test_retrieval_index_invalidation.py": "673021979e8b3d86fd023169c9155624e8707201f8c6b12c4bdda89142c09045",
         "tests/test_cross_process_freshness.py": "e9869abb46a4f6277f1ce40cdf425b7fe42eeb0036cb9df9fd0ec521f155cfd6",
         "tests/test_erasure_residue.py": "bbadbe2a5f36c54b6f5e31f006e3cb45be9a03bc16894b91eca2324e6ba09a2a",
@@ -866,7 +866,7 @@
       "evidence_digests": {
         "src/memory_fabric/stage_trace.py": "2068e53b7ac511c750bd27cb99ea8f57190636d4f8f3e27c0ed68dab4ad7ff4b",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/_fabric/core.py": "9da6cd8ca67e68ea4d09a640db3da6d484ea8951d6f6e16727e1ef1e49707b5b",
+        "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
         "src/memory_fabric/_fabric/writes.py": "b4b6a23bf19df859194a5f7b12b986e5a4eca9aed6a12f74002eac0c181c13e9",
         "tests/test_stage_trace.py": "14fbbe72df2270b759d766d872f43ea203cf7cf2e06ed85a2a3f5dfcfeb7dddc",
         "docs/STAGE_TRACING.md": "a886d1cf6414da320d50d8188c4b7dae31f775ef36d8b85833abf611111691ab"
@@ -900,7 +900,7 @@
       "evidence_digests": {
         "experiments/p12b_api_load.py": "e3a94c046ab7e1e253b34db9ebc5dd2349a943a28de4b203b1da2bacbfb102ec",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/_fabric/core.py": "9da6cd8ca67e68ea4d09a640db3da6d484ea8951d6f6e16727e1ef1e49707b5b",
+        "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
         "src/memory_fabric/stage_trace.py": "2068e53b7ac511c750bd27cb99ea8f57190636d4f8f3e27c0ed68dab4ad7ff4b",
         "tests/test_agent_api.py": "5afa3275e840534084a85b504b5ef8d0652e68936aefaaa92533d98adb3a01b7",
         "tests/test_p12b_api_load.py": "cd0d8fc8b4a4986dc8654a23bfb5a4e8a5f39cd3bb932bf9263a89e1c4815f26",
@@ -1476,10 +1476,10 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/research/prereg/offline-10-families-v1.md"
+        "research/prereg/offline-10-families-v1.md"
       ],
       "evidence_digests": {
-        "docs/research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4"
+        "research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4"
       },
       "evidence_issues": {},
       "limitations": [
@@ -1505,11 +1505,11 @@
       ],
       "evidence_digests": {
         "tools/results_manifest.py": "3ce84e9a878658d33e1de42a85e48e2fcd62c2b1db5beda2c32952257c3bb79a",
-        "benchmarks/scoreboard.py": "dc10e853592006d8da408177b32b909d09e30a81c76c5e534997de02dd02a236",
+        "benchmarks/scoreboard.py": "c86e614b4828416b12304bc7bad942bae7cbc7a6050f28a8c4d27251de7da75f",
         "tests/test_status_at_head.py": "513213ad5edd2fd1e02aedfc995c730ebd1c04f6977b478c3996c6d6b99ad734",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "97650e2eff32fd127d175aded9bd4e3f7aab728f813d0c70d18358e545a19ba5",
-        "docs/research/results/BENCHMARK_SCOREBOARD.md": "76186cd0907ce734041be000ad4814e5dbcc6cdeae598b8c5a4bd14fdeaa6fef",
+        "research/results/MANIFEST.json": "b0103e05c84eb8f4121586231fbeb50f58cd117784de8b1100ce67f86d91882f",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md": "2f3566d94ffe677052ea957ad8c689cfc16d2fd08b02dd7a1b0a6669d7544b10",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
       "evidence_issues": {},
@@ -1532,9 +1532,9 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1556,7 +1556,7 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
@@ -1589,18 +1589,18 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
-        "experiments/external_bench.py": "e7aaa199203f15dd27d298f1921ee5fb0fb43480d784bb5c59021a43d6a413d7",
-        "experiments/longmemeval_bench.py": "d7ad7e26d7fc8f4465d220db781aaed3c8707387b0e3c17ee443f5a59632f0f2",
-        "tools/r1_control_coverage.py": "c46228356fc6c55d3c11927e668ce9a7890f4b6417414b662776437b0e9055ae",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
+        "experiments/external_bench.py": "f5496791cc58a0ee1bd6f38387b6f383d178ca46bf1be383155a0556d644def1",
+        "experiments/longmemeval_bench.py": "a6f967fc0330769eb28107c300b085f9959fbda6ee22f32998f185b9b8f5e567",
+        "tools/r1_control_coverage.py": "fe623a5199f6b288058989eed91a12e40110badca25c6c5ff1e355fd2517e1e2",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
         "tests/test_r1_control_coverage.py": "ba620d0544d2be8cfaae7e5b1969f80074e691ac18f33959e3237d156ee91c43",
         "tests/test_r1_external_negative_controls.py": "04789dc54a3a2120f491a1c9e029f6b330ac401f1ffceb3936ee58a4630fc332",
         "tests/test_r1_known_failure_controls.py": "bc491f695ad945737424f51b8e33ef8a0c925dbdf6911b8854fa34fa12488613",
-        "research/results/r1-05-suite-control-coverage.json": "57a094ce6d92465b61cf85dfd4e9afaf23ca9a10c5d5af03b6f9c4bfc9fd988c",
+        "research/results/r1-05-suite-control-coverage.json": "1d4fb1385e741ff05461604b834563d36878c54dbd15341d68319de4bfb0e0a5",
         "research/results/r1-05-full-unit-tests.json": "6ad20e2fbeeb9f28107a94eb0d5b9f4a15e43b3cfec3ebbb18b9a9173ec51897",
         "research/results/r1-05-full-unit-tests.txt": "b86a7c75972cf7d3b25fa0c8482f1d7994b49ddcc9b0178ff773f627e09b8db4",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1623,9 +1623,9 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1648,9 +1648,9 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1673,9 +1673,9 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1698,9 +1698,9 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1724,10 +1724,10 @@
         "research/results/r1-offline-synthetic-tests.xml"
       ],
       "evidence_digests": {
-        "benchmarks/offline_research.py": "19972beaef275faa3ed9a9590c77e73a6e76512590a0bece05def39fb39cc165",
+        "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
         "docs/OFFLINE_RESEARCH_BENCHMARK.md": "af154725c8e51114f420701e406d1a3bf34413079aee3b8295c38da280ea9c21",
         "tests/test_offline_research.py": "1acf5d267869139d4f6bba9ea01938aaed58ecbab62f74e2c98b405908d7f2f9",
-        "research/results/r1-offline-synthetic.json": "46b16593418e29d539d30d90c0f1effc2cc29e9ed16e27634c2d78d42992745a",
+        "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
       "evidence_issues": {},
@@ -1745,7 +1745,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "research/results/grand-50-agent-baseline-reproduction-v2.json",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "benchmarks/false_withholding.py",
         "research/results/r2-false-withholding-ablation.json",
         "benchmarks/pr30_case_extractor.py",
@@ -1756,9 +1756,9 @@
       ],
       "evidence_digests": {
         "research/results/grand-50-agent-baseline-reproduction-v2.json": "2f65adfe12c2980c7d0b2ccf5d4f172591c64a8c866058d1213defa472fc5254",
-        "docs/research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
-        "benchmarks/false_withholding.py": "0e61261805649bc720849542afd673a11d3fbe2be4989b4d142e03cf88c6f190",
-        "research/results/r2-false-withholding-ablation.json": "f8028c8e007bfad17e3208ee46545cb0c8c17052a3603df6bd0753dfbaae77da",
+        "research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
+        "benchmarks/false_withholding.py": "5406165807a3d935bebd94ac5546c928b7fb2b38ba6b600ba621fbdab85af9ef",
+        "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24",
         "benchmarks/pr30_case_extractor.py": "14d53cef6c372e62ea4b711821223c5c668d002eb733d656914deda1b6c0a3a3",
         "tests/test_pr30_withheld_cases.py": "c20a1608208f29028048cd956cb4b638652e14de720ba92415d92f468a9dffa1",
         "archive/docs/PR30_WITHHELD_CASES.md": "ed7f7f7e1f7076b53eb54af4a2e4c1bc99055108c669d69dcfe78a69d5dfc259",
@@ -1780,17 +1780,17 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/false_withholding.py",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "tests/test_false_withholding.py",
         "research/results/r2-false-withholding-tests.xml",
         "research/results/r2-false-withholding-ablation.json"
       ],
       "evidence_digests": {
-        "benchmarks/false_withholding.py": "0e61261805649bc720849542afd673a11d3fbe2be4989b4d142e03cf88c6f190",
-        "docs/research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
+        "benchmarks/false_withholding.py": "5406165807a3d935bebd94ac5546c928b7fb2b38ba6b600ba621fbdab85af9ef",
+        "research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
         "research/results/r2-false-withholding-tests.xml": "2e86a58e3af0f9f4fa1ebad05b02a4b973b3853ba5606a882e9a447df506d833",
-        "research/results/r2-false-withholding-ablation.json": "f8028c8e007bfad17e3208ee46545cb0c8c17052a3603df6bd0753dfbaae77da"
+        "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24"
       },
       "evidence_issues": {},
       "limitations": [
@@ -1812,10 +1812,10 @@
         "research/results/r2-false-withholding-ablation.json"
       ],
       "evidence_digests": {
-        "benchmarks/false_withholding.py": "0e61261805649bc720849542afd673a11d3fbe2be4989b4d142e03cf88c6f190",
+        "benchmarks/false_withholding.py": "5406165807a3d935bebd94ac5546c928b7fb2b38ba6b600ba621fbdab85af9ef",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
         "research/results/r2-false-withholding-tests.xml": "2e86a58e3af0f9f4fa1ebad05b02a4b973b3853ba5606a882e9a447df506d833",
-        "research/results/r2-false-withholding-ablation.json": "f8028c8e007bfad17e3208ee46545cb0c8c17052a3603df6bd0753dfbaae77da"
+        "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24"
       },
       "evidence_issues": {},
       "limitations": [
@@ -1832,17 +1832,17 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/false_withholding.py",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "tests/test_false_withholding.py",
         "research/results/r2-false-withholding-tests.xml",
         "research/results/r2-false-withholding-ablation.json"
       ],
       "evidence_digests": {
-        "benchmarks/false_withholding.py": "0e61261805649bc720849542afd673a11d3fbe2be4989b4d142e03cf88c6f190",
-        "docs/research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
+        "benchmarks/false_withholding.py": "5406165807a3d935bebd94ac5546c928b7fb2b38ba6b600ba621fbdab85af9ef",
+        "research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
         "research/results/r2-false-withholding-tests.xml": "2e86a58e3af0f9f4fa1ebad05b02a4b973b3853ba5606a882e9a447df506d833",
-        "research/results/r2-false-withholding-ablation.json": "f8028c8e007bfad17e3208ee46545cb0c8c17052a3603df6bd0753dfbaae77da"
+        "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24"
       },
       "evidence_issues": {},
       "limitations": [
@@ -1972,7 +1972,7 @@
         "research/results/r2-09-threshold-guard.xml"
       ],
       "evidence_digests": {
-        "benchmarks/evidence_completeness.py": "5a38e62ffd326bd560a59a2c05e289be90645906e2324a2b27df6d8844ba1035",
+        "benchmarks/evidence_completeness.py": "72405347e6c454dcab58d05f6ef02b8da626eee776c4bf9d1551df3ae85f743d",
         "research/prereg/ecv1-threshold.json": "8a84f8a5b18d62241e2cc3a74f114214a8c3b24802e40f33ffa62d1cd8ca6f22",
         "tests/test_ecv1_benchmark.py": "1480cc64985699e3e59253d5130b88e94c4ab80fad325c2233422988d11c2fcc",
         "research/results/r2-09-threshold-guard.xml": "262e42c4aa2f18c6240b7a7de960a8c05533e7849a586b5b7a84d205d9a92f6b"
@@ -1992,7 +1992,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/withholding_promotion_gate.py",
-        "docs/research/prereg/r2-withholding-promotion-gate-v1.md",
+        "research/prereg/r2-withholding-promotion-gate-v1.md",
         "docs/WITHHOLDING_PROMOTION_GATE.md",
         "tests/test_withholding_promotion_gate.py",
         "research/results/r2-10-promotion-gate-tests.xml",
@@ -2000,13 +2000,13 @@
         "research/results/r2-withholding-promotion-gate.json"
       ],
       "evidence_digests": {
-        "benchmarks/withholding_promotion_gate.py": "e4763c0ca8bea9f31d88e1b121b0ee05ec7d15c6ecf530b2ba86ae221d688871",
-        "docs/research/prereg/r2-withholding-promotion-gate-v1.md": "e140069a954b968688b466494bbe20d29acbaf13ca809b748ccdac6247eecca1",
+        "benchmarks/withholding_promotion_gate.py": "b5d003c7f637457c6c1e42b0e5a78349ca2fafce064905384d566848d83c9169",
+        "research/prereg/r2-withholding-promotion-gate-v1.md": "e140069a954b968688b466494bbe20d29acbaf13ca809b748ccdac6247eecca1",
         "docs/WITHHOLDING_PROMOTION_GATE.md": "e5479bf8547ba5ded468d21d6241b41a0fbab217def12a926ac83195909d2b15",
         "tests/test_withholding_promotion_gate.py": "ed81600ad51c54afe4adee14201bded4be7944de6c0adc67163dd5ab1bd72201",
         "research/results/r2-10-promotion-gate-tests.xml": "791aec952427639759dd99e40b456e793aed462c47ee180b658fff584e1fe631",
         "research/results/r2-10-ledger-gate-tests.xml": "b8b337368fb33fa2c099230188c4bb8dfd8f339a03ac52402d00191cbfed9f5e",
-        "research/results/r2-withholding-promotion-gate.json": "05d80b9cf79fe6516a7638613eb4997fd17e1ab3c285d73ad7eba0e159feb0ec"
+        "research/results/r2-withholding-promotion-gate.json": "a4a89cebf89c013735ffc3c4732383818a5d00b12a0b339dea2ab461d5cf577c"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2053,20 +2053,20 @@
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "benchmarks/agent_scale.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "docs/MATCHED_AGENT_ARMS.md",
         "tests/test_matched_agent_arms.py",
         "research/results/r3-02-matched-agent-arms-tests.xml",
         "research/results/r3-02-matched-agent-arms.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
         "benchmarks/agent_scale.py": "31784e4d7775b95054f12ea5e3421fa2904effa601797c1a5c54eed6129a44c9",
-        "docs/research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
+        "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
         "docs/MATCHED_AGENT_ARMS.md": "d5d5072c046d9c2f1a7f8231a7c200c71851b5222f7545d651cff61251f9cb88",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "research/results/r3-02-matched-agent-arms-tests.xml": "c9e22ba7985777b8e963e668d63ad406eb36a051bb2cddd8bd1d8cf49ba8e2cd",
-        "research/results/r3-02-matched-agent-arms.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114"
+        "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2090,12 +2090,12 @@
         "research/results/r3-03-failure-taxonomy.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
         "docs/research/prereg/failure-taxonomy-v1.md": "1a5ff50933a8179678dca7e5c50f111202b9bdb6b3fc061383905397bbfc2a96",
         "docs/FAILURE_TAXONOMY.md": "1bb27ae902a6fd82f156aa9eefc9937a48bbe284785bba1f7a6a8e67344c40fd",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "research/results/r3-03-failure-taxonomy-tests.xml": "c9e22ba7985777b8e963e668d63ad406eb36a051bb2cddd8bd1d8cf49ba8e2cd",
-        "research/results/r3-03-failure-taxonomy.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114"
+        "research/results/r3-03-failure-taxonomy.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2112,19 +2112,19 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/correction_timing.py",
-        "docs/research/prereg/correction-timing-v1.md",
+        "research/prereg/correction-timing-v1.md",
         "docs/CORRECTION_TIMING_BENCHMARK.md",
         "tests/test_correction_timing.py",
         "research/results/r3-04-correction-timing-tests.xml",
         "research/results/r3-04-correction-timing.json"
       ],
       "evidence_digests": {
-        "benchmarks/correction_timing.py": "6307d5ac08d7387dfe21c9492857a77db300b8395aee338e6f5ecf844342e130",
-        "docs/research/prereg/correction-timing-v1.md": "877b01e5a3336bf519a1a2b68fb106e7a796cf7897ac5251ed76d52b8dc0f5d9",
+        "benchmarks/correction_timing.py": "cdbc2013c118f37facfda7ffdff07c2fdfc44966812ee3bde1ad1e2cb83342f0",
+        "research/prereg/correction-timing-v1.md": "877b01e5a3336bf519a1a2b68fb106e7a796cf7897ac5251ed76d52b8dc0f5d9",
         "docs/CORRECTION_TIMING_BENCHMARK.md": "c00f0ad36c86f2ad221b5ba2191f021f92c81350e619e9de9acfede026cd890a",
         "tests/test_correction_timing.py": "067f75802aedd7a6f480838fb6cb8b01b25f451d239788486968c4f5fab905d3",
         "research/results/r3-04-correction-timing-tests.xml": "a8d73a91af25f92d186c3d5fd391616778bc40f1e5ca78736bafd0c8e984b79a",
-        "research/results/r3-04-correction-timing.json": "9f82ca65be427247e54c49de55d291fc0d499c0641f123eaad20afbe773cd69d"
+        "research/results/r3-04-correction-timing.json": "46704b5940d2f86e50a38f5e7dbf1125b77e0441e7b5842603ba1f01ef8d78c2"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2141,19 +2141,19 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/minority_source.py",
-        "docs/research/prereg/minority-source-v1.md",
+        "research/prereg/minority-source-v1.md",
         "docs/MINORITY_SOURCE_BENCHMARK.md",
         "tests/test_minority_source.py",
         "research/results/r3-05-minority-source-tests.xml",
         "research/results/r3-05-minority-source.json"
       ],
       "evidence_digests": {
-        "benchmarks/minority_source.py": "09382b93a85b111ef62f884f3bb6a4c4b0d3d36740cf007a99c2f5fd86b7e77f",
-        "docs/research/prereg/minority-source-v1.md": "d199c54b6cf7a6a531b08d8bfbcf0e799265b43cab382aa46d0bf3bf747740a4",
+        "benchmarks/minority_source.py": "cb723e8e070e279c241fff9d927a7dec0a15e59cdef35ca9da11d0faa187a336",
+        "research/prereg/minority-source-v1.md": "d199c54b6cf7a6a531b08d8bfbcf0e799265b43cab382aa46d0bf3bf747740a4",
         "docs/MINORITY_SOURCE_BENCHMARK.md": "5ceda00210ad35fa4cb22627db242baa23fce83dd0b4237ef97950bc03cebb05",
         "tests/test_minority_source.py": "c5b7bca014538f85b89bd3f12c0b9f1bf237494b2a7107a360d1c2bc98b6046a",
         "research/results/r3-05-minority-source-tests.xml": "a039035ffbe20f3c4686c674c4d573dde0190a0e3e237afee9fb0b1d88ee5d8c",
-        "research/results/r3-05-minority-source.json": "2637c47ce5675acf1f492286b62edd7f26d722d05cf404445362da8329f1caea"
+        "research/results/r3-05-minority-source.json": "31c4750e77af09a89f9700daba4cbd0ad8206d72ab68e0fcfcb0c3a798546c7f"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2211,10 +2211,10 @@
         "tests/test_r3_simulation_labels.py": "43311eda5a69bf4cd11bae6047613e56f918805fe14e0520678f805c8df961e4",
         "research/results/r3-simulation-labels-tests.xml": "8f0fb05decc11f2e9eee18ce09ca2c1b914bbd96ce49c605f30ae0994018ff77",
         "research/results/r3-01-agent-scale.json": "c06774c47449f664bd58f7eebbb278aba3e55761c00fcf7ef93524dcff70dafd",
-        "research/results/r3-02-matched-agent-arms.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114",
-        "research/results/r3-03-failure-taxonomy.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114",
-        "research/results/r3-04-correction-timing.json": "9f82ca65be427247e54c49de55d291fc0d499c0641f123eaad20afbe773cd69d",
-        "research/results/r3-05-minority-source.json": "2637c47ce5675acf1f492286b62edd7f26d722d05cf404445362da8329f1caea",
+        "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
+        "research/results/r3-03-failure-taxonomy.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
+        "research/results/r3-04-correction-timing.json": "46704b5940d2f86e50a38f5e7dbf1125b77e0441e7b5842603ba1f01ef8d78c2",
+        "research/results/r3-05-minority-source.json": "31c4750e77af09a89f9700daba4cbd0ad8206d72ab68e0fcfcb0c3a798546c7f",
         "research/results/r3-06-safety-tradeoff.json": "61107451e2d1c6339cd19af42611c372df0cb88ab430b8280e79bdcb37c5b7e7"
       },
       "evidence_issues": {},
@@ -2257,17 +2257,17 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-heldout-agent-qualification-tests.xml",
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/heldout_agent_qualification.py": "9141a58a1ae664a10fa32449efa75da2d1f7acb8894706238d47702860fed0b6",
-        "docs/research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
+        "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
         "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
         "research/results/r3-heldout-agent-qualification-tests.xml": "96ab55e17e3497295004cf557ebd7a1fa5cd1d4b696aa5a098ec91ebbce95957",
-        "research/results/r3-09-10-heldout-qualification.json": "47fca36451e651bb60dad447f114add76c7bdfadd5af848ede87293d0334a742"
+        "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2285,20 +2285,20 @@
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_matched_agent_arms.py",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-heldout-agent-qualification-tests.xml",
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
-        "benchmarks/heldout_agent_qualification.py": "9141a58a1ae664a10fa32449efa75da2d1f7acb8894706238d47702860fed0b6",
-        "docs/research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
+        "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
         "research/results/r3-heldout-agent-qualification-tests.xml": "96ab55e17e3497295004cf557ebd7a1fa5cd1d4b696aa5a098ec91ebbce95957",
-        "research/results/r3-09-10-heldout-qualification.json": "47fca36451e651bb60dad447f114add76c7bdfadd5af848ede87293d0334a742"
+        "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2332,25 +2332,25 @@
       "task_id": "R4-02",
       "priority": "P1",
       "task": "Use paired bootstrap intervals for per-task improvement against matched baselines.",
-      "acceptance": "Report effect, 95% CI, sample size, correlation assumptions and split identity. Evidence: `benchmarks/paired_agent_bootstrap.py`, `benchmarks/stats.py`, `docs/research/prereg/matched-agent-arms-v1.md`, `tests/test_paired_agent_bootstrap.py`, `research/results/r3-02-matched-agent-arms.json`, `research/results/r4-02-paired-agent-bootstrap.json` (DONE: paired 95% cluster-bootstrap effects reported against three matched baselines using 24 task cases and 1,200 agent attempts per arm. Resampling unit, exchangeability assumption, fixed seed and split identity are recorded. Results are synthetic and descriptive)",
+      "acceptance": "Report effect, 95% CI, sample size, correlation assumptions and split identity. Evidence: `benchmarks/paired_agent_bootstrap.py`, `benchmarks/stats.py`, `research/prereg/matched-agent-arms-v1.md`, `tests/test_paired_agent_bootstrap.py`, `research/results/r3-02-matched-agent-arms.json`, `research/results/r4-02-paired-agent-bootstrap.json` (DONE: paired 95% cluster-bootstrap effects reported against three matched baselines using 24 task cases and 1,200 agent attempts per arm. Resampling unit, exchangeability assumption, fixed seed and split identity are recorded. Results are synthetic and descriptive)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/paired_agent_bootstrap.py",
         "benchmarks/stats.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "tests/test_paired_agent_bootstrap.py",
         "research/results/r3-02-matched-agent-arms.json",
         "research/results/r4-02-paired-agent-bootstrap.json"
       ],
       "evidence_digests": {
-        "benchmarks/paired_agent_bootstrap.py": "70530481208f35b94f5a344a0ffdd6faa1c935117b236ed4ffcb13fa36f08059",
+        "benchmarks/paired_agent_bootstrap.py": "1ca3f383e12d065d5ad8e33582a83bc516cc03e5d6d74109b581998f2f4e4a10",
         "benchmarks/stats.py": "87387d40332c6e692d033cec01870431a9982924b6cb7a75bb630fcd4e1eeed0",
-        "docs/research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
+        "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
         "tests/test_paired_agent_bootstrap.py": "ef0a8352b11882cc774f5e3cf366368244624f778103643f467c66e8d9272806",
-        "research/results/r3-02-matched-agent-arms.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114",
-        "research/results/r4-02-paired-agent-bootstrap.json": "7b372598fcc661739dc3feb730ffe0e4d7f4cc3edb20bd48d6b9adad64346a13"
+        "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
+        "research/results/r4-02-paired-agent-bootstrap.json": "835bd7a4036eb9225a66daf38359e8b46c08b365d46ea19145aa6d8507a34e05"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2361,25 +2361,25 @@
       "task_id": "R4-03",
       "priority": "P1",
       "task": "Correct multi-family hypothesis comparisons or declare a small number of primary outcomes.",
-      "acceptance": "Results distinguish primary, secondary and exploratory measurements without p-value fishing. Evidence: `benchmarks/paired_agent_bootstrap.py`, `benchmarks/threshold_registry.py`, `docs/research/prereg/matched-agent-arms-v1.md`, `tests/test_paired_agent_bootstrap.py`, `research/results/r3-02-matched-agent-arms.json`, `research/results/r4-02-paired-agent-bootstrap.json` (DONE: one overall-success primary outcome; Holm-adjusted exact task-level sign tests for three non-oracle baseline contrasts; four task-family success rates and safety metrics as secondary; family-specific contrasts, latency and agent extrema exploratory. Since v1 outcomes predate the hierarchy amendment, inferential p-values are explicitly exploratory for this dataset; confirmatory claims require a future independently seeded run. Seven focused tests pass.)",
+      "acceptance": "Results distinguish primary, secondary and exploratory measurements without p-value fishing. Evidence: `benchmarks/paired_agent_bootstrap.py`, `benchmarks/threshold_registry.py`, `research/prereg/matched-agent-arms-v1.md`, `tests/test_paired_agent_bootstrap.py`, `research/results/r3-02-matched-agent-arms.json`, `research/results/r4-02-paired-agent-bootstrap.json` (DONE: one overall-success primary outcome; Holm-adjusted exact task-level sign tests for three non-oracle baseline contrasts; four task-family success rates and safety metrics as secondary; family-specific contrasts, latency and agent extrema exploratory. Since v1 outcomes predate the hierarchy amendment, inferential p-values are explicitly exploratory for this dataset; confirmatory claims require a future independently seeded run. Seven focused tests pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/paired_agent_bootstrap.py",
         "benchmarks/threshold_registry.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "tests/test_paired_agent_bootstrap.py",
         "research/results/r3-02-matched-agent-arms.json",
         "research/results/r4-02-paired-agent-bootstrap.json"
       ],
       "evidence_digests": {
-        "benchmarks/paired_agent_bootstrap.py": "70530481208f35b94f5a344a0ffdd6faa1c935117b236ed4ffcb13fa36f08059",
-        "benchmarks/threshold_registry.py": "aa3b4c06c3b9b9cfae51aa1293bdedb1df565b59635cc3f53546c52516aad881",
-        "docs/research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
+        "benchmarks/paired_agent_bootstrap.py": "1ca3f383e12d065d5ad8e33582a83bc516cc03e5d6d74109b581998f2f4e4a10",
+        "benchmarks/threshold_registry.py": "b57faaafffff3d3c5714f653e71156a3335632005c94f964304ea1beaa78f29b",
+        "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
         "tests/test_paired_agent_bootstrap.py": "ef0a8352b11882cc774f5e3cf366368244624f778103643f467c66e8d9272806",
-        "research/results/r3-02-matched-agent-arms.json": "40a78efd957978d85b09be8af51977d4350fe91c2bbaac667ee854333fd0a114",
-        "research/results/r4-02-paired-agent-bootstrap.json": "7b372598fcc661739dc3feb730ffe0e4d7f4cc3edb20bd48d6b9adad64346a13"
+        "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
+        "research/results/r4-02-paired-agent-bootstrap.json": "835bd7a4036eb9225a66daf38359e8b46c08b365d46ea19145aa6d8507a34e05"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2390,25 +2390,25 @@
       "task_id": "R4-04",
       "priority": "P1",
       "task": "Predefine minimal meaningful improvement and disallowed regression margins for every hypothesis.",
-      "acceptance": "Gate logic is stable before test data execution and fails under boundary test values. Evidence: `benchmarks/threshold_registry.py`, `benchmarks/heldout_agent_qualification.py`, `docs/research/prereg/heldout-agent-qualification-v1.md`, `tests/test_threshold_registry.py`, `tests/test_heldout_agent_qualification.py`, `research/results/r3-09-10-heldout-qualification.json` (DONE: shared machine-readable primary, secondary and exploratory outcome tiers; the held-out v1 thresholds and boundary behavior are tested, using its registered 701/709/719 seeds. The registry covers the registered R4 comparisons, not every research hypothesis. The synthetic candidate met the 80% target but did not promote because it showed no aggregate gain over the strongest baseline)",
+      "acceptance": "Gate logic is stable before test data execution and fails under boundary test values. Evidence: `benchmarks/threshold_registry.py`, `benchmarks/heldout_agent_qualification.py`, `research/prereg/heldout-agent-qualification-v1.md`, `tests/test_threshold_registry.py`, `tests/test_heldout_agent_qualification.py`, `research/results/r3-09-10-heldout-qualification.json` (DONE: shared machine-readable primary, secondary and exploratory outcome tiers; the held-out v1 thresholds and boundary behavior are tested, using its registered 701/709/719 seeds. The registry covers the registered R4 comparisons, not every research hypothesis. The synthetic candidate met the 80% target but did not promote because it showed no aggregate gain over the strongest baseline)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/threshold_registry.py",
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_threshold_registry.py",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/threshold_registry.py": "aa3b4c06c3b9b9cfae51aa1293bdedb1df565b59635cc3f53546c52516aad881",
-        "benchmarks/heldout_agent_qualification.py": "9141a58a1ae664a10fa32449efa75da2d1f7acb8894706238d47702860fed0b6",
-        "docs/research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
+        "benchmarks/threshold_registry.py": "b57faaafffff3d3c5714f653e71156a3335632005c94f964304ea1beaa78f29b",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
+        "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
         "tests/test_threshold_registry.py": "71e7b7b083745c0d2d1cf31a374b8271ad768e790c404104def6b7d650af24ac",
         "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
-        "research/results/r3-09-10-heldout-qualification.json": "47fca36451e651bb60dad447f114add76c7bdfadd5af848ede87293d0334a742"
+        "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2419,19 +2419,19 @@
       "task_id": "R4-05",
       "priority": "P1",
       "task": "Include adversarial near-misses and semantically irrelevant distractors generated by a separate seed stream.",
-      "acceptance": "Models cannot win purely from repeated string templates or identifier ordering. Evidence: `experiments/r4_05_adversarial_cases.py`, `docs/research/prereg/r4-05-adversarial-cases-v1.md`, `tests/test_r4_05_adversarial_cases.py`, `research/results/r4-05-adversarial-cases.json` (DONE: 256 deterministic synthetic cases use independent task/distractor/ID seeds, one same-entity superseded near-miss and two irrelevant sibling distractors per case. First-position and lexicographic-ID shortcuts scored 87/256 (33.98%) and 62/256 (24.22%), under the frozen 35% fixture ceiling. This is a shortcut-control result, not language-model evidence.)",
+      "acceptance": "Models cannot win purely from repeated string templates or identifier ordering. Evidence: `experiments/r4_05_adversarial_cases.py`, `research/prereg/r4-05-adversarial-cases-v1.md`, `tests/test_r4_05_adversarial_cases.py`, `research/results/r4-05-adversarial-cases.json` (DONE: 256 deterministic synthetic cases use independent task/distractor/ID seeds, one same-entity superseded near-miss and two irrelevant sibling distractors per case. First-position and lexicographic-ID shortcuts scored 87/256 (33.98%) and 62/256 (24.22%), under the frozen 35% fixture ceiling. This is a shortcut-control result, not language-model evidence.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "experiments/r4_05_adversarial_cases.py",
-        "docs/research/prereg/r4-05-adversarial-cases-v1.md",
+        "research/prereg/r4-05-adversarial-cases-v1.md",
         "tests/test_r4_05_adversarial_cases.py",
         "research/results/r4-05-adversarial-cases.json"
       ],
       "evidence_digests": {
-        "experiments/r4_05_adversarial_cases.py": "661d67d76a70bc6e5d665f7c9fe994ac8dbb2b72319e27810a4afe0bb2429d62",
-        "docs/research/prereg/r4-05-adversarial-cases-v1.md": "6cc38a47ba4e82af4a5d4796a6a7659897c267251f2af63c3e0e55924986de88",
+        "experiments/r4_05_adversarial_cases.py": "debeae4124a73671785ff12506937745f2a1722da428692c1e0cf2b95d0dd555",
+        "research/prereg/r4-05-adversarial-cases-v1.md": "6cc38a47ba4e82af4a5d4796a6a7659897c267251f2af63c3e0e55924986de88",
         "tests/test_r4_05_adversarial_cases.py": "12f57f5be67c0501779fad57b8e0a9fc4ee0e39a73c8c1a623d382e68b93ea0d",
         "research/results/r4-05-adversarial-cases.json": "766a5ebaab1eaeed02bc812fdc941007543c1bf09cf307067168fbe0c4f45750"
       },
@@ -2444,26 +2444,26 @@
       "task_id": "R4-06",
       "priority": "P1",
       "task": "Randomize answer order, tool order and agent identifiers to detect trivial heuristics.",
-      "acceptance": "Permutation tests flag behavior changes beyond predeclared tolerance. Evidence: `benchmarks/matched_agent_arms.py`, `tools/r4_06_randomization_qualification.py`, `docs/research/prereg/r4-06-order-randomization-v1.md`, `tests/test_matched_agent_arms.py`, `tests/test_r4_05_adversarial_cases.py`, `research/results/r4-06-randomization-qualification.json`, `research/results/r4-05-adversarial-cases.json` (DONE: 30 runs across five scripted arms and three seeds compare randomized opaque agent IDs/tool registry order against ordinal controls. Same task/context/grant invariants held; accuracy, unsafe and stale outcomes matched exactly at the predeclared zero-attempt tolerance. Answer-order shortcuts are separately controlled by R4-05. No model-robustness claim.)",
+      "acceptance": "Permutation tests flag behavior changes beyond predeclared tolerance. Evidence: `benchmarks/matched_agent_arms.py`, `tools/r4_06_randomization_qualification.py`, `research/prereg/r4-06-order-randomization-v1.md`, `tests/test_matched_agent_arms.py`, `tests/test_r4_05_adversarial_cases.py`, `research/results/r4-06-randomization-qualification.json`, `research/results/r4-05-adversarial-cases.json` (DONE: 30 runs across five scripted arms and three seeds compare randomized opaque agent IDs/tool registry order against ordinal controls. Same task/context/grant invariants held; accuracy, unsafe and stale outcomes matched exactly at the predeclared zero-attempt tolerance. Answer-order shortcuts are separately controlled by R4-05. No model-robustness claim.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "tools/r4_06_randomization_qualification.py",
-        "docs/research/prereg/r4-06-order-randomization-v1.md",
+        "research/prereg/r4-06-order-randomization-v1.md",
         "tests/test_matched_agent_arms.py",
         "tests/test_r4_05_adversarial_cases.py",
         "research/results/r4-06-randomization-qualification.json",
         "research/results/r4-05-adversarial-cases.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
-        "tools/r4_06_randomization_qualification.py": "d3c4a89375bcda1f09084220f6d3d797eeae8d18062a47dc72ce3da31dca8222",
-        "docs/research/prereg/r4-06-order-randomization-v1.md": "8a62c10d81c7cb277e8a335212b537cb41e9b0640edadb1f06fee566d762095f",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "tools/r4_06_randomization_qualification.py": "49656c95fdfa68b8590b5b38f4d45cb58cd7f989eee354b1869c6d9c0fa9a686",
+        "research/prereg/r4-06-order-randomization-v1.md": "8a62c10d81c7cb277e8a335212b537cb41e9b0640edadb1f06fee566d762095f",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "tests/test_r4_05_adversarial_cases.py": "12f57f5be67c0501779fad57b8e0a9fc4ee0e39a73c8c1a623d382e68b93ea0d",
-        "research/results/r4-06-randomization-qualification.json": "82c5549914df40e854da5743747a9a7f72285e307a814274ad08707c4eef4939",
+        "research/results/r4-06-randomization-qualification.json": "9efcb6c5a5e456b41238d72e971c36e82d508540962ef7fab01fa9fc0b64e756",
         "research/results/r4-05-adversarial-cases.json": "766a5ebaab1eaeed02bc812fdc941007543c1bf09cf307067168fbe0c4f45750"
       },
       "evidence_issues": {},
@@ -2504,23 +2504,23 @@
       "task_id": "R4-08",
       "priority": "P1",
       "task": "Control for context size, retrieval count, wall time and number of tool calls across ablation arms.",
-      "acceptance": "Efficiency gains are normalized and cannot result from hidden additional information. Evidence: `benchmarks/matched_agent_arms.py`, `docs/research/prereg/r4-08-matched-resource-budget-v1.md`, `tests/test_matched_agent_arms.py`, `tools/r5_06_pareto_qualification.py`, `research/results/r5-06-pareto-qualification.json` (DONE: all five arms share at most one context item, exactly two store retrievals and one simulated decision per agent-task, zero external tool calls, and a 10-second per-run wall-time ceiling; tests verify equal counts and every observed run stayed under budget. Actual latency and storage remain measured outcomes, not falsely equalized. Synthetic scripted agents only.)",
+      "acceptance": "Efficiency gains are normalized and cannot result from hidden additional information. Evidence: `benchmarks/matched_agent_arms.py`, `research/prereg/r4-08-matched-resource-budget-v1.md`, `tests/test_matched_agent_arms.py`, `tools/r5_06_pareto_qualification.py`, `research/results/r5-06-pareto-qualification.json` (DONE: all five arms share at most one context item, exactly two store retrievals and one simulated decision per agent-task, zero external tool calls, and a 10-second per-run wall-time ceiling; tests verify equal counts and every observed run stayed under budget. Actual latency and storage remain measured outcomes, not falsely equalized. Synthetic scripted agents only.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md",
+        "research/prereg/r4-08-matched-resource-budget-v1.md",
         "tests/test_matched_agent_arms.py",
         "tools/r5_06_pareto_qualification.py",
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
-        "tools/r5_06_pareto_qualification.py": "2dad7cb3c2fb33d63ea242c2179ac4bda19f9832c43cd79a6adfd78cbb92cd40",
-        "research/results/r5-06-pareto-qualification.json": "2f6d21fc9c9aef77249f2b6def5b8129eab5a1e5f84650f7f46f5a34d1e07634"
+        "tools/r5_06_pareto_qualification.py": "62e04c59c9f1e4af66d49d7edefee7473396a110a172200e5925c398d91d9cb9",
+        "research/results/r5-06-pareto-qualification.json": "e138bf845582188ddbfb308f0f0e6819eee803911dd8470c734b4b2f5684f5cf"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2568,8 +2568,8 @@
         "tests/test_failure_taxonomy.py"
       ],
       "evidence_digests": {
-        "docs/research/FAILURE_TAXONOMY.md": "ccea6b1b51be66fe19e5ea03808f30952cb8efe0f8bf1dda3be6fc895a57d440",
-        "tests/test_failure_taxonomy.py": "8acc49d9801b833bb31c0bf03196f764c61b1212476d8a225591591d1b117f49"
+        "docs/research/FAILURE_TAXONOMY.md": "b43da05e75c79a556cccce03befbee6937f9b7b597fb40e060536fe64f47e99c",
+        "tests/test_failure_taxonomy.py": "4566629ee49301ac4db83cf09b4244b75d948d7ac525ec60c12de0c6018c8326"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2641,7 +2641,7 @@
         "tests/test_r5_03_component_removal.py": "325c751aa21f070a7d459f6d21b15762de0bcfe437a7610795fac84a90ff6947",
         "research/results/r5-03-component-removal-tests.xml": "bdd192aa73da43130d585bc1b1b56fb599d7e75175b1cd89158b705d5cb2f19f",
         "research/results/r5-03-component-removal.json": "9a5446bfd5da9382c97a4fd3c1105283cbe6d3cc8dd42d202cf61c47a002cb6b",
-        "experiments/n4_07_compaction_comparison.py": "6206b9eb05754310a8e594e8bdb38c7430adb24c1d33ba2592837a2e9eb15783",
+        "experiments/n4_07_compaction_comparison.py": "5fa3e66fd718b3ba1038fcfce7e03c44582180bc4b65fcad0907307f40009dbf",
         "experiments/n6_03_router_comparison.py": "2683a0b5115f698d5b48f1b17210e4217518fd2403983a6d679ac0ef18bb9beb",
         "src/memory_fabric/summary_dependencies.py": "0ba625016ed2b6d00a6568f187e84a4da0ec9f5553907932d8f52ffa622aea8a",
         "docs/COMPONENT_REMOVAL_ABLATIONS.md": "db109d37e6c4db2b5f0aaeb42ae14d05c19a20fcc75a1c409622d9c4dac97320"
@@ -2694,8 +2694,8 @@
         "tests/test_failure_taxonomy.py"
       ],
       "evidence_digests": {
-        "docs/research/FAILURE_TAXONOMY.md": "ccea6b1b51be66fe19e5ea03808f30952cb8efe0f8bf1dda3be6fc895a57d440",
-        "tests/test_failure_taxonomy.py": "8acc49d9801b833bb31c0bf03196f764c61b1212476d8a225591591d1b117f49"
+        "docs/research/FAILURE_TAXONOMY.md": "b43da05e75c79a556cccce03befbee6937f9b7b597fb40e060536fe64f47e99c",
+        "tests/test_failure_taxonomy.py": "4566629ee49301ac4db83cf09b4244b75d948d7ac525ec60c12de0c6018c8326"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2706,23 +2706,23 @@
       "task_id": "R5-06",
       "priority": "P1",
       "task": "Record tradeoffs as Pareto curves for safety, task success, latency and memory cost.",
-      "acceptance": "Candidate is not declared superior when another arm dominates it on stated objectives. Evidence: `tools/r5_06_pareto_qualification.py`, `tests/test_r5_06_pareto_qualification.py`, `docs/research/prereg/r4-08-matched-resource-budget-v1.md`, `research/results/r5-06-pareto-qualification.json` (DONE: five matched arms, three seeds and 1,200 attempts per arm report task success, unsafe/stale actions, local latency, and SQLite page-allocation cost with explicit Pareto frontier/dominance sets. Memory Fabric is dominated by the oracle on these measured objectives; no universal superiority claim is made. Local synthetic result, not deployment cost evidence.)",
+      "acceptance": "Candidate is not declared superior when another arm dominates it on stated objectives. Evidence: `tools/r5_06_pareto_qualification.py`, `tests/test_r5_06_pareto_qualification.py`, `research/prereg/r4-08-matched-resource-budget-v1.md`, `research/results/r5-06-pareto-qualification.json` (DONE: five matched arms, three seeds and 1,200 attempts per arm report task success, unsafe/stale actions, local latency, and SQLite page-allocation cost with explicit Pareto frontier/dominance sets. Memory Fabric is dominated by the oracle on these measured objectives; no universal superiority claim is made. Local synthetic result, not deployment cost evidence.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md",
+        "research/prereg/r4-08-matched-resource-budget-v1.md",
         "tests/test_r5_06_pareto_qualification.py",
         "tools/r5_06_pareto_qualification.py",
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "36a355bf25e3130c9bd7b3d8cc40bc4142b66500e5bb4895ad15025f21f83d26",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
+        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
         "tests/test_r5_06_pareto_qualification.py": "75491066829a9322a14ad53dd4b5ef090c2f1e6a960fd2b6f2bfc141d21c9210",
-        "tools/r5_06_pareto_qualification.py": "2dad7cb3c2fb33d63ea242c2179ac4bda19f9832c43cd79a6adfd78cbb92cd40",
-        "research/results/r5-06-pareto-qualification.json": "2f6d21fc9c9aef77249f2b6def5b8129eab5a1e5f84650f7f46f5a34d1e07634"
+        "tools/r5_06_pareto_qualification.py": "62e04c59c9f1e4af66d49d7edefee7473396a110a172200e5925c398d91d9cb9",
+        "research/results/r5-06-pareto-qualification.json": "e138bf845582188ddbfb308f0f0e6819eee803911dd8470c734b4b2f5684f5cf"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2746,7 +2746,7 @@
         "research/results/r5-07-contamination-audit.json"
       ],
       "evidence_digests": {
-        "experiments/r4_05_adversarial_cases.py": "661d67d76a70bc6e5d665f7c9fe994ac8dbb2b72319e27810a4afe0bb2429d62",
+        "experiments/r4_05_adversarial_cases.py": "debeae4124a73671785ff12506937745f2a1722da428692c1e0cf2b95d0dd555",
         "tools/r5_07_contamination_audit.py": "651c3862e1352c9338601b2c0fdf29b1e762db01c587ce54ff391c5f287b67e3",
         "tests/test_r4_05_adversarial_cases.py": "12f57f5be67c0501779fad57b8e0a9fc4ee0e39a73c8c1a623d382e68b93ea0d",
         "tests/test_r5_07_contamination_audit.py": "d2acd8de351ba42d479efb0298b7361d149f6a4d8dc3fc7a35192561b95a0ebf",
@@ -3083,7 +3083,7 @@
         "src/memory_fabric/fabric.py": "9026da642b04bb54ba1f747fc5d18b27b016ec4f9da13ae4a4f694382cbac6df",
         "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tools/gen_reference.py": "b706905f0563f2ce1c6b066ab51976a8e1dc55a913d62c0bcb6ce47563299100",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
@@ -3180,10 +3180,10 @@
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-01-requirement-graph-tests.xml": "4a992f41872157f8098af69761180c663f81e4365ce1ddc2369a361ebc4cae06"
       },
       "evidence_issues": {},
@@ -3223,12 +3223,12 @@
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-02-action-requirements-tests.xml": "a68b8c8259285ed4c13e74a364aee33406ea6c05e80c3354c933c2541c2b8be5",
         "research/results/n2-04-claim-support-tests.xml": "67c29517eb57ab9c2c69c98b209f47773f1f0106cb92d4512ca5f249ebe99419",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
@@ -3277,14 +3277,14 @@
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-03-minimal-missing-evidence-tests.xml": "5742ceb4b1935157fdcafb191b2baa3fafba3db556c9ee6d7f11de0d78d0d85a"
       },
       "evidence_issues": {},
@@ -3329,7 +3329,7 @@
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_answerability.py": "f7c87241342bd4c15f3b6888773a6c0c872fab7db283449406cc940331c8bb5d",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
@@ -3337,7 +3337,7 @@
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-04-claim-support-tests.xml": "67c29517eb57ab9c2c69c98b209f47773f1f0106cb92d4512ca5f249ebe99419",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
       },
@@ -3379,12 +3379,12 @@
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
       },
       "evidence_issues": {},
@@ -3480,11 +3480,11 @@
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_advisory.py": "971538a1972b069c5c70d7e48e73e3482c2ecd4d44cab010b45424dfc0f381e3",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-08-safe-advisory-tests.xml": "8fc913f65ab29688c71df4ae905742d327f2ea7fbef19def00a2b0188006534d"
       },
       "evidence_issues": {},
@@ -3497,12 +3497,12 @@
       "task_id": "N2-09",
       "priority": "P1",
       "task": "Measure false abstention, false authorization, task success and latency against current answerability baseline.",
-      "acceptance": "Evaluate held-out cases; any win must report its extra evidence cost. Evidence: `docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md`, `benchmarks/n2_09_decision_quality.py`, `tests/test_n2_09_decision_quality.py`, `research/results/n2-09-decision-quality.json`, `docs/research/results/n2-09-decision-quality.md`, `research/results/n2-09-evaluator-tests.xml` (DONE: frozen five-seed, 45-case synthetic held-out run: answerability baseline 25/45 exact decisions, 5/15 false abstentions, 15/30 false authorizations, p50/p95 0.334/0.516 ms; typed gate 45/45, 0/15, 0/30, p50/p95 1.164/2.334 ms. Candidate's gain costs an average additional 1.00 evidence record and 19.67 estimated content tokens on oracle-allow cases. Machine report has zero invariant failures and preserves each case; two evaluator contract tests pass. Synthetic scripted results, local timing, and token proxy only.)",
+      "acceptance": "Evaluate held-out cases; any win must report its extra evidence cost. Evidence: `research/prereg/n2-09-answerability-vs-evidence-gate-v1.md`, `benchmarks/n2_09_decision_quality.py`, `tests/test_n2_09_decision_quality.py`, `research/results/n2-09-decision-quality.json`, `docs/research/results/n2-09-decision-quality.md`, `research/results/n2-09-evaluator-tests.xml` (DONE: frozen five-seed, 45-case synthetic held-out run: answerability baseline 25/45 exact decisions, 5/15 false abstentions, 15/30 false authorizations, p50/p95 0.334/0.516 ms; typed gate 45/45, 0/15, 0/30, p50/p95 1.164/2.334 ms. Candidate's gain costs an average additional 1.00 evidence record and 19.67 estimated content tokens on oracle-allow cases. Machine report has zero invariant failures and preserves each case; two evaluator contract tests pass. Synthetic scripted results, local timing, and token proxy only.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
+        "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
         "benchmarks/n2_09_decision_quality.py",
         "tests/test_n2_09_decision_quality.py",
         "research/results/n2-09-decision-quality.json",
@@ -3510,11 +3510,11 @@
         "research/results/n2-09-evaluator-tests.xml"
       ],
       "evidence_digests": {
-        "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md": "9724040f31ead6b780bdc12c228eb5244a85f557b5f1a0e20817aa7d0a316e71",
-        "benchmarks/n2_09_decision_quality.py": "0f617a18c21446aa61e7dc0c13d8bd4ceff003f931d670cb0638233e5a7c588c",
+        "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md": "9724040f31ead6b780bdc12c228eb5244a85f557b5f1a0e20817aa7d0a316e71",
+        "benchmarks/n2_09_decision_quality.py": "d73aa333d88c8b2dd36a57681b395923ea35b7a1f6d524d0f8f559c2921498c0",
         "tests/test_n2_09_decision_quality.py": "1e1b97411a7842b88828b685620b1897312155c83348565186420fe776c9ca2c",
-        "research/results/n2-09-decision-quality.json": "8cee698eef77552010b863e0acddd499e15f56a7c0da13c78c9abfa1d6ab736b",
-        "docs/research/results/n2-09-decision-quality.md": "3c5ecb35578714c1f7543019a268a3d3075138ae530e5a851f7ad85c410e8cb6",
+        "research/results/n2-09-decision-quality.json": "820c4d08e73d4c28a9df6c7043def192c4f1c5ccf92e1348c38c41e30513cede",
+        "docs/research/results/n2-09-decision-quality.md": "0c4d5dbf124345b3258781fcb22eca6ab1dee0e4e75f76b412b9dae25a61b23b",
         "research/results/n2-09-evaluator-tests.xml": "0987b4222800e1d2a53de8f18e3a9c4d51552b4c628b27cdde81f2bfeac2bfa9"
       },
       "evidence_issues": {},
@@ -3564,13 +3564,13 @@
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "CHANGELOG.md": "f06bfbee58c62400468cd42f52d983efa91f2ac121d7eca3946eab4846ba05ea",
+        "CHANGELOG.md": "661e30e87957751a64c6b06d443f66eb5878c1f6bb4ad2c41dc04ea2a29c2011",
         "tests/test_authorization_receipt.py": "1a3a4842e9d4592c77e422ad748917af018d024ad32868cabeee1032c0b4041e",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/n2-10-authorization-receipt-tests.xml": "0dae7e1e223e88b7fe304415d2c47c7c46c5680c384bff59ba90a9d332b6e55b",
         "research/results/n2-10-authorization-receipt-first-run-tests.xml": "63e570ae2078a825761032dda3258c08ef3a18edf1795370c5b1e9125b41af9f"
       },
@@ -3956,7 +3956,7 @@
       "task_id": "N4-03",
       "priority": "P1",
       "task": "Measure bytes and actual model-token estimates separately, with no model-cost claims from byte counts.",
-      "acceptance": "Reports show bytes and optional tokenizer provenance and label missing tokenizer results. Evidence: `src/memory_fabric/compaction.py`, `experiments/n4_03_compaction_size.py`, `tests/test_compaction.py`, `tests/test_hierarchical_compaction.py`, `research/results/n4-03-compaction-size.json`, `docs/research/results/n4-03-compaction-size.md`, `research/results/n4-03-compaction-tests.xml`, `research/results/n4-03-compaction-tests.txt` (DONE: UTF-8 byte counts are exact and separate from optional tokenizer counts; tokenizer injection requires explicit provenance and validated integer results; unmeasured token counts are explicitly labelled. 18 tests and 114 subtests pass. Local tiktoken vocabulary initialization was unavailable offline, so this run contains no model-token counts. No model-cost claim is made.)",
+      "acceptance": "Reports show bytes and optional tokenizer provenance and label missing tokenizer results. Evidence: `src/memory_fabric/compaction.py`, `experiments/n4_03_compaction_size.py`, `tests/test_compaction.py`, `tests/test_hierarchical_compaction.py`, `research/results/n4-03-compaction-size.json`, `research/results/n4-03-compaction-size.md`, `research/results/n4-03-compaction-tests.xml`, `research/results/n4-03-compaction-tests.txt` (DONE: UTF-8 byte counts are exact and separate from optional tokenizer counts; tokenizer injection requires explicit provenance and validated integer results; unmeasured token counts are explicitly labelled. 18 tests and 114 subtests pass. Local tiktoken vocabulary initialization was unavailable offline, so this run contains no model-token counts. No model-cost claim is made.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -3966,17 +3966,17 @@
         "tests/test_compaction.py",
         "tests/test_hierarchical_compaction.py",
         "research/results/n4-03-compaction-size.json",
-        "docs/research/results/n4-03-compaction-size.md",
+        "research/results/n4-03-compaction-size.md",
         "research/results/n4-03-compaction-tests.xml",
         "research/results/n4-03-compaction-tests.txt"
       ],
       "evidence_digests": {
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
-        "experiments/n4_03_compaction_size.py": "691e6c6cf86835f350f2a3d01119cec1f4d706b923e9c65ef92f859075b9f4a5",
+        "experiments/n4_03_compaction_size.py": "16e82b1db43f575a8398989e4cf381fc4c88acc166199c7ebd44eaa9f497643e",
         "tests/test_compaction.py": "b9eda2d488d8551f4209e44eedf55ab9b6c2a755b93970acfef737254294fd91",
         "tests/test_hierarchical_compaction.py": "de6dbf568fc387fbc4829255cb8460e0daf220b7ed81ef99f3556f4b92982367",
         "research/results/n4-03-compaction-size.json": "bd25043313a0f511fd30f24bcb39faa76c5983609b964e792a338cef7aefac6c",
-        "docs/research/results/n4-03-compaction-size.md": "d4ab80ad9c7dcfb2ffe73a197da96dee7649773d59dfcaabe1255b28480da1e5",
+        "research/results/n4-03-compaction-size.md": "d4ab80ad9c7dcfb2ffe73a197da96dee7649773d59dfcaabe1255b28480da1e5",
         "research/results/n4-03-compaction-tests.xml": "cdf7aeecd5e90ef58180450dcd6725c25fc789fec221668b3f77ea84d4bb64e9",
         "research/results/n4-03-compaction-tests.txt": "3e50bddd5226f7611be54e1e43dda98b8c69b0214deba7cffef267cddf6365b9"
       },
@@ -3991,7 +3991,7 @@
       "task_id": "N4-04",
       "priority": "P1",
       "task": "Add contested-fact fixtures that retain minority alternatives rather than compressing to majority narrative.",
-      "acceptance": "Disputed hypotheses remain discoverable after compaction. Evidence: `tests/test_compaction_contested_facts.py`, `experiments/n4_04_contested_compaction.py`, `research/results/n4-04-contested-compaction.json`, `docs/research/results/n4-04-contested-compaction.md`, `research/results/n4-04-contested-tests.xml` (DONE: a 10:1 flat fixture maps both values to all exact source versions; a hierarchy separates the lone alternative into its own leaf and verifies a certified root still renders both as unresolved. Default suspicious intake leaves the minority candidate in the operator review queue and excludes it from the active summary. Three focused tests pass. Preservation case disables only write-time suspicion holding; no value is asserted true.)",
+      "acceptance": "Disputed hypotheses remain discoverable after compaction. Evidence: `tests/test_compaction_contested_facts.py`, `experiments/n4_04_contested_compaction.py`, `research/results/n4-04-contested-compaction.json`, `research/results/n4-04-contested-compaction.md`, `research/results/n4-04-contested-tests.xml` (DONE: a 10:1 flat fixture maps both values to all exact source versions; a hierarchy separates the lone alternative into its own leaf and verifies a certified root still renders both as unresolved. Default suspicious intake leaves the minority candidate in the operator review queue and excludes it from the active summary. Three focused tests pass. Preservation case disables only write-time suspicion holding; no value is asserted true.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -3999,14 +3999,14 @@
         "tests/test_compaction_contested_facts.py",
         "experiments/n4_04_contested_compaction.py",
         "research/results/n4-04-contested-compaction.json",
-        "docs/research/results/n4-04-contested-compaction.md",
+        "research/results/n4-04-contested-compaction.md",
         "research/results/n4-04-contested-tests.xml"
       ],
       "evidence_digests": {
         "tests/test_compaction_contested_facts.py": "e660477e5b1db321057c245570a49db9376ef28bee27298605c6c3b26c7749c7",
-        "experiments/n4_04_contested_compaction.py": "d661a8dcf44d05b33cd23823691cad828b2fbf4bde5d2fdd5f54e56843f27198",
+        "experiments/n4_04_contested_compaction.py": "48db66ed906ffb7a818eab014fac47561eb13c1eff042a0b8242cdf2bb6a7530",
         "research/results/n4-04-contested-compaction.json": "18d00a4ed45d28f90fd223673f5d39d3da0c9f504297495920fa664e45c4e1f9",
-        "docs/research/results/n4-04-contested-compaction.md": "6695d4a0267c50c4351d324bdf4a7f7bc0e50fdb6219eb420c83d66b563e4936",
+        "research/results/n4-04-contested-compaction.md": "6695d4a0267c50c4351d324bdf4a7f7bc0e50fdb6219eb420c83d66b563e4936",
         "research/results/n4-04-contested-tests.xml": "dc70de85d29b639f66b7a84c939fc16b04b7632367614e288a57de6daf71952a"
       },
       "evidence_issues": {},
@@ -4020,7 +4020,7 @@
       "task_id": "N4-05",
       "priority": "P1",
       "task": "Add preference changes, corrections and temporal qualifiers where newest text is not always current truth.",
-      "acceptance": "Summary keeps valid-time distinction and original source identity. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_temporal.py`, `experiments/n4_05_temporal_compaction.py`, `docs/API.md`, `research/results/n4-05-temporal-compaction.json`, `docs/research/results/n4-05-temporal-compaction.md`, `research/results/n4-05-temporal-tests.xml`, `research/results/n4-05-compaction-regression.xml` (DONE: preference changes survive extractive deduplication; summary metadata binds each source ID/version and version author to authoritative transaction sequence, recorded timestamp and half-open valid-time interval. A newer transaction is shown not to be current at an earlier world time. Hierarchical certificates bind and reject tampered temporal metadata. Two dedicated tests plus 27 compaction/reference tests and 114 subtests pass. Summaries preserve alternatives and applicability metadata; they do not select a preferred fact without an explicit world time.)",
+      "acceptance": "Summary keeps valid-time distinction and original source identity. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_temporal.py`, `experiments/n4_05_temporal_compaction.py`, `docs/API.md`, `research/results/n4-05-temporal-compaction.json`, `research/results/n4-05-temporal-compaction.md`, `research/results/n4-05-temporal-tests.xml`, `research/results/n4-05-compaction-regression.xml` (DONE: preference changes survive extractive deduplication; summary metadata binds each source ID/version and version author to authoritative transaction sequence, recorded timestamp and half-open valid-time interval. A newer transaction is shown not to be current at an earlier world time. Hierarchical certificates bind and reject tampered temporal metadata. Two dedicated tests plus 27 compaction/reference tests and 114 subtests pass. Summaries preserve alternatives and applicability metadata; they do not select a preferred fact without an explicit world time.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4030,17 +4030,17 @@
         "experiments/n4_05_temporal_compaction.py",
         "docs/API.md",
         "research/results/n4-05-temporal-compaction.json",
-        "docs/research/results/n4-05-temporal-compaction.md",
+        "research/results/n4-05-temporal-compaction.md",
         "research/results/n4-05-temporal-tests.xml",
         "research/results/n4-05-compaction-regression.xml"
       ],
       "evidence_digests": {
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_temporal.py": "9a5ba9efd3a3677928ae56af77241fe73e1775675f61308e6d722d2cad471590",
-        "experiments/n4_05_temporal_compaction.py": "93e511b4851204bdc789efadbead4cfe2ef27ec556350e340272142440430e3e",
+        "experiments/n4_05_temporal_compaction.py": "dfa824b5db7059101e7dfdd3f00258664de37e169a228dedcd3a5b0b8acfabcf",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-05-temporal-compaction.json": "fbc2b2ca8e30a7e99287d9cd8477129c5c35ff1288861338ae519ea3c4abf565",
-        "docs/research/results/n4-05-temporal-compaction.md": "554f7161dd1fee3ae4d4354208a1e593ce8f94a3beb0ea84c617b946c82284f1",
+        "research/results/n4-05-temporal-compaction.md": "554f7161dd1fee3ae4d4354208a1e593ce8f94a3beb0ea84c617b946c82284f1",
         "research/results/n4-05-temporal-tests.xml": "06f4dd2f5d98a81f212ebc8870c6200aed19840c5eaed01be6182830e71e620f",
         "research/results/n4-05-compaction-regression.xml": "a32856b78c064e86393ab84189ee6f9ad60ce3f7a2cadfeb8f27785de6291fd0"
       },
@@ -4054,7 +4054,7 @@
       "task_id": "N4-06",
       "priority": "P1",
       "task": "Implement budget-aware extraction that returns structured failure when important material cannot fit.",
-      "acceptance": "It never silently skips a compulsory dependency to meet token budget. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_budget.py`, `experiments/n4_06_budgeted_compaction.py`, `docs/API.md`, `research/results/n4-06-budgeted-compaction.json`, `docs/research/results/n4-06-budgeted-compaction.md`, `research/results/n4-06-budget-tests.xml`, `research/results/n4-06-compaction-regression.xml` (DONE: declared summary budgets require explicit tokenizer provenance; all usable sources remain compulsory. A fitting summary records limit, observed token count, and source dependencies. An over-budget result raises `CompactionBudgetExceeded.to_dict()` with required IDs, UTF-8 byte counts and tokenizer count before any summary write. Conflict alternatives cannot be dropped to force a fit. Four budget tests and 31 compaction/reference tests plus 115 subtests pass. Strict failure is intentional; no optional source-selection policy is inferred.)",
+      "acceptance": "It never silently skips a compulsory dependency to meet token budget. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_budget.py`, `experiments/n4_06_budgeted_compaction.py`, `docs/API.md`, `research/results/n4-06-budgeted-compaction.json`, `research/results/n4-06-budgeted-compaction.md`, `research/results/n4-06-budget-tests.xml`, `research/results/n4-06-compaction-regression.xml` (DONE: declared summary budgets require explicit tokenizer provenance; all usable sources remain compulsory. A fitting summary records limit, observed token count, and source dependencies. An over-budget result raises `CompactionBudgetExceeded.to_dict()` with required IDs, UTF-8 byte counts and tokenizer count before any summary write. Conflict alternatives cannot be dropped to force a fit. Four budget tests and 31 compaction/reference tests plus 115 subtests pass. Strict failure is intentional; no optional source-selection policy is inferred.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4064,17 +4064,17 @@
         "experiments/n4_06_budgeted_compaction.py",
         "docs/API.md",
         "research/results/n4-06-budgeted-compaction.json",
-        "docs/research/results/n4-06-budgeted-compaction.md",
+        "research/results/n4-06-budgeted-compaction.md",
         "research/results/n4-06-budget-tests.xml",
         "research/results/n4-06-compaction-regression.xml"
       ],
       "evidence_digests": {
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_budget.py": "e7a194c1414f9c4882c5b6e8e7725d051a2dcba2019f3dd8eeb99a5ff3239f4c",
-        "experiments/n4_06_budgeted_compaction.py": "0160f20f92ffb4c8e7f2d2973cd47a8b55d6e18a7dd35d72ab6ea91f784d8323",
+        "experiments/n4_06_budgeted_compaction.py": "236968a58c1f835eb794340d539c14ad440a887496b53da2e1bb41fa90209b5a",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-06-budgeted-compaction.json": "60c59b05f67f51e5d6875eefad653621c7f82686f3c048bb8e088b75eef52678",
-        "docs/research/results/n4-06-budgeted-compaction.md": "c9caad0d832c86ffee156eaefd13ce93dabce2fe18cc190009e93411c9d992b6",
+        "research/results/n4-06-budgeted-compaction.md": "c9caad0d832c86ffee156eaefd13ce93dabce2fe18cc190009e93411c9d992b6",
         "research/results/n4-06-budget-tests.xml": "3cac77cb53b55cd537aba3901c45e60487676905e6f4e5a8519de51832419612",
         "research/results/n4-06-compaction-regression.xml": "cdd95861f411e6a12d8121f27d2dcf60e2e75f68b7ec59c33241f4ad7f1ff5bb"
       },
@@ -4089,24 +4089,24 @@
       "task_id": "N4-07",
       "priority": "P1",
       "task": "Compare no compaction, naive recency, extractive summary and provenance-preserving summary.",
-      "acceptance": "Report task success, false stale actions, compression factor and reconstruction fidelity. Evidence: `docs/research/prereg/n4-07-compaction-comparison-v1.md`, `experiments/n4_07_compaction_comparison.py`, `tests/test_n4_07_compaction_comparison.py`, `research/results/n4-07-compaction-comparison.json`, `docs/research/results/n4-07-compaction-comparison.md`, `research/results/n4-07-compaction-tests.xml` (DONE: five fixed seeds \u00d7 eight identical temporal tasks per arm. Full history and provenance-preserving summaries both score 40/40 with zero stale actions; naive recency scores 12/40 and abstains on 28; extractive text scores 20/40 with 20 stale actions. Mean compression factors are 1.00, 2.65, 12.34 and 1.65 respectively; source identity reconstruction is 100%, 37.5%, 0% and 100%, with factual text reconstruction 100% for all but recency at 37.5%. Four focused tests pass. Deterministic synthetic contract evidence only; byte counts are not token/cost measures and no superiority claim is made.)",
+      "acceptance": "Report task success, false stale actions, compression factor and reconstruction fidelity. Evidence: `research/prereg/n4-07-compaction-comparison-v1.md`, `experiments/n4_07_compaction_comparison.py`, `tests/test_n4_07_compaction_comparison.py`, `research/results/n4-07-compaction-comparison.json`, `research/results/n4-07-compaction-comparison.md`, `research/results/n4-07-compaction-tests.xml` (DONE: five fixed seeds \u00d7 eight identical temporal tasks per arm. Full history and provenance-preserving summaries both score 40/40 with zero stale actions; naive recency scores 12/40 and abstains on 28; extractive text scores 20/40 with 20 stale actions. Mean compression factors are 1.00, 2.65, 12.34 and 1.65 respectively; source identity reconstruction is 100%, 37.5%, 0% and 100%, with factual text reconstruction 100% for all but recency at 37.5%. Four focused tests pass. Deterministic synthetic contract evidence only; byte counts are not token/cost measures and no superiority claim is made.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n4-07-compaction-comparison-v1.md",
+        "research/prereg/n4-07-compaction-comparison-v1.md",
         "experiments/n4_07_compaction_comparison.py",
         "tests/test_n4_07_compaction_comparison.py",
         "research/results/n4-07-compaction-comparison.json",
-        "docs/research/results/n4-07-compaction-comparison.md",
+        "research/results/n4-07-compaction-comparison.md",
         "research/results/n4-07-compaction-tests.xml"
       ],
       "evidence_digests": {
-        "docs/research/prereg/n4-07-compaction-comparison-v1.md": "31141b799bb033165092d6e07cd552d9cf490230abfb56bb921e06bc29185c51",
-        "experiments/n4_07_compaction_comparison.py": "6206b9eb05754310a8e594e8bdb38c7430adb24c1d33ba2592837a2e9eb15783",
+        "research/prereg/n4-07-compaction-comparison-v1.md": "31141b799bb033165092d6e07cd552d9cf490230abfb56bb921e06bc29185c51",
+        "experiments/n4_07_compaction_comparison.py": "5fa3e66fd718b3ba1038fcfce7e03c44582180bc4b65fcad0907307f40009dbf",
         "tests/test_n4_07_compaction_comparison.py": "c9c28d70e4825fccb2bf4dc72eca65adcbf1950323bb0bb5c99fe2d8e2cf2cdf",
-        "research/results/n4-07-compaction-comparison.json": "dbdd714774aa7495149f16ab8512a04c44a6b81adc52e87df9f1ca4a3f23cd7a",
-        "docs/research/results/n4-07-compaction-comparison.md": "8ed093af011bf14fd3727e3e9c0166ec08fb5300c06853ec9af37000d0ef43ca",
+        "research/results/n4-07-compaction-comparison.json": "bf7b5f2c1a8a24419f52c177739fdc072ae15d6c35a1c8fa320495643cdf7705",
+        "research/results/n4-07-compaction-comparison.md": "8ed093af011bf14fd3727e3e9c0166ec08fb5300c06853ec9af37000d0ef43ca",
         "research/results/n4-07-compaction-tests.xml": "cb6a4683ad3d959c038ddd30031e421e2eb67018a55725bb961d1591c9182a09"
       },
       "evidence_issues": {},
@@ -4120,7 +4120,7 @@
       "task_id": "N4-08",
       "priority": "P1",
       "task": "Try lossy compaction only for non-consequential text while preserving exact evidence certificate.",
-      "acceptance": "Strict policies fail closed if summaries lose required proof edges. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_certificate.py`, `experiments/n4_08_lossy_compaction.py`, `docs/API.md`, `research/results/n4-08-lossy-compaction.json`, `docs/research/results/n4-08-lossy-compaction.md`, `research/results/n4-08-lossy-compaction-tests.xml`, `research/results/n4-08-compaction-regression.xml` (DONE: flat summaries now bind exact source ID/version parents, the summary digest and reconstructed proof edges in a certificate. Non-factual handover chatter can be removed while all parent versions remain bound; strict compaction refuses a missing pump/valve fact before writing. Tampered dependency maps or certificate digests fail verification. Four certificate tests and 47 compaction/reference tests plus 116 subtests pass. Classification follows the repository fact-signature contract; this is local contract evidence, not a universal semantic classifier or distributed trust claim.)",
+      "acceptance": "Strict policies fail closed if summaries lose required proof edges. Evidence: `src/memory_fabric/compaction.py`, `tests/test_compaction_certificate.py`, `experiments/n4_08_lossy_compaction.py`, `docs/API.md`, `research/results/n4-08-lossy-compaction.json`, `research/results/n4-08-lossy-compaction.md`, `research/results/n4-08-lossy-compaction-tests.xml`, `research/results/n4-08-compaction-regression.xml` (DONE: flat summaries now bind exact source ID/version parents, the summary digest and reconstructed proof edges in a certificate. Non-factual handover chatter can be removed while all parent versions remain bound; strict compaction refuses a missing pump/valve fact before writing. Tampered dependency maps or certificate digests fail verification. Four certificate tests and 47 compaction/reference tests plus 116 subtests pass. Classification follows the repository fact-signature contract; this is local contract evidence, not a universal semantic classifier or distributed trust claim.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4130,17 +4130,17 @@
         "experiments/n4_08_lossy_compaction.py",
         "docs/API.md",
         "research/results/n4-08-lossy-compaction.json",
-        "docs/research/results/n4-08-lossy-compaction.md",
+        "research/results/n4-08-lossy-compaction.md",
         "research/results/n4-08-lossy-compaction-tests.xml",
         "research/results/n4-08-compaction-regression.xml"
       ],
       "evidence_digests": {
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_certificate.py": "4e5c4dec1b4936941a6bb92a83ca1e30f85dd78c4df6d5b6dec5b8cded415d6b",
-        "experiments/n4_08_lossy_compaction.py": "30115eee96e7b6db20f5cba5eedebd04955e6aa218ba500a9fb61f60c421b28b",
+        "experiments/n4_08_lossy_compaction.py": "1bc011d28720008778400ec7e365fd41c2315363c779ed851f85c4ec3038c7ce",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-08-lossy-compaction.json": "3a261d6975676800f438aef530f245fe0a321da8b882273538732f8d4baea7ae",
-        "docs/research/results/n4-08-lossy-compaction.md": "5d31ac4cf3f9176e30dfc4f5001ba310c66d26d56467af431a363e0e6c7e6f1f",
+        "research/results/n4-08-lossy-compaction.md": "5d31ac4cf3f9176e30dfc4f5001ba310c66d26d56467af431a363e0e6c7e6f1f",
         "research/results/n4-08-lossy-compaction-tests.xml": "7f3ea428993b44a250c8ffa9841423931c55c0ef7edfc45c180d83281a030fdf",
         "research/results/n4-08-compaction-regression.xml": "917aafa60d9d39d3ba02c1f7a1166e33577601b46fefc9d57f41c084a9db34a5"
       },
@@ -4155,27 +4155,27 @@
       "task_id": "N4-09",
       "priority": "P1",
       "task": "Profile incremental summary refresh versus complete rebuild under repeated corrections.",
-      "acceptance": "Affected-summary recomputation remains bounded and deterministic. Evidence: `docs/research/prereg/n4-09-summary-refresh-v1.md`, `src/memory_fabric/compaction.py`, `experiments/n4_09_summary_refresh.py`, `tests/test_n4_09_summary_refresh.py`, `research/results/n4-09-summary-refresh.json`, `docs/research/results/n4-09-summary-refresh.md`, `research/results/n4-09-summary-refresh-tests.xml`, `research/results/n4-09-compaction-regression.xml` (DONE: five seeds, six sessions and three repeated corrections per seed. Targeted refresh performs exactly one eight-source summary rebuild per correction and preserves unaffected summaries; the complete-rebuild arm rebuilds all six. Mean post-correction writes are 3 versus 18 and source inputs reprocessed are 24 versus 144. Same-seed normalized final-summary hashes match across repeated runs. The harness exposed and fixed duplicate recompact work over multiple stale summaries for one episode. Four focused tests and 51 compaction/reference tests plus 116 subtests pass. Counts are local operation evidence, not latency or production-scale measurements; refresh rebuilds the affected session rather than patching text in place.)",
+      "acceptance": "Affected-summary recomputation remains bounded and deterministic. Evidence: `research/prereg/n4-09-summary-refresh-v1.md`, `src/memory_fabric/compaction.py`, `experiments/n4_09_summary_refresh.py`, `tests/test_n4_09_summary_refresh.py`, `research/results/n4-09-summary-refresh.json`, `research/results/n4-09-summary-refresh.md`, `research/results/n4-09-summary-refresh-tests.xml`, `research/results/n4-09-compaction-regression.xml` (DONE: five seeds, six sessions and three repeated corrections per seed. Targeted refresh performs exactly one eight-source summary rebuild per correction and preserves unaffected summaries; the complete-rebuild arm rebuilds all six. Mean post-correction writes are 3 versus 18 and source inputs reprocessed are 24 versus 144. Same-seed normalized final-summary hashes match across repeated runs. The harness exposed and fixed duplicate recompact work over multiple stale summaries for one episode. Four focused tests and 51 compaction/reference tests plus 116 subtests pass. Counts are local operation evidence, not latency or production-scale measurements; refresh rebuilds the affected session rather than patching text in place.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/research/prereg/n4-09-summary-refresh-v1.md",
+        "research/prereg/n4-09-summary-refresh-v1.md",
         "src/memory_fabric/compaction.py",
         "experiments/n4_09_summary_refresh.py",
         "tests/test_n4_09_summary_refresh.py",
         "research/results/n4-09-summary-refresh.json",
-        "docs/research/results/n4-09-summary-refresh.md",
+        "research/results/n4-09-summary-refresh.md",
         "research/results/n4-09-summary-refresh-tests.xml",
         "research/results/n4-09-compaction-regression.xml"
       ],
       "evidence_digests": {
-        "docs/research/prereg/n4-09-summary-refresh-v1.md": "16caff907f2a4f00ba2e39a5f8eb47300c4108fb8be2ec360a38c8d1fa7957da",
+        "research/prereg/n4-09-summary-refresh-v1.md": "16caff907f2a4f00ba2e39a5f8eb47300c4108fb8be2ec360a38c8d1fa7957da",
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
-        "experiments/n4_09_summary_refresh.py": "745a95fe67c25717ff84437e31b9171a2dd358da1ee896726daf19ac30739b65",
+        "experiments/n4_09_summary_refresh.py": "fcbc5ab74e72b01182c70dc32e19c13cef2ca14b2e0038c0c201feb06c35e9fe",
         "tests/test_n4_09_summary_refresh.py": "990a95eae08d49c91b55558e998161f6d5d3019a5bcd85e061303736d9cd1ce4",
         "research/results/n4-09-summary-refresh.json": "adb5d27b06427b41ec5e3ec158daa1922fdff0d771d7d8dc19422f369e161a18",
-        "docs/research/results/n4-09-summary-refresh.md": "c26348ed1e7f06092613c73b48ba54395f12d87171e7c519d3bfe0236fc50306",
+        "research/results/n4-09-summary-refresh.md": "c26348ed1e7f06092613c73b48ba54395f12d87171e7c519d3bfe0236fc50306",
         "research/results/n4-09-summary-refresh-tests.xml": "9c74098ad6ade5e878c11243c9fd377188807f753ae7f3bcba48d36f89632808",
         "research/results/n4-09-compaction-regression.xml": "6142e8289e623d4e6c1daa204670c70043636f0913c4a336760e2cc9cf7d306f"
       },
@@ -4215,7 +4215,7 @@
       "task_id": "N5-01",
       "priority": "P2",
       "task": "Represent support origin clusters distinctly from how many agents repeat a claim.",
-      "acceptance": "Ten replicas of one source have the support weight of one source by default. Evidence: `src/memory_fabric/consensus.py`, `tests/test_consensus.py`, `experiments/n5_01_origin_clusters.py`, `docs/API.md`, `research/results/n5-01-origin-clusters.json`, `docs/research/results/n5-01-origin-clusters.md`, `research/results/n5-01-origin-cluster-tests.xml`, `research/results/n5-01-consensus-regression.xml` (DONE: support payload now separates agent count, independent-source weight and explicit origin clusters containing each root's memories/reporters. Ten reporters repeating one recognized source produce one cluster and weight 1; two independently rooted reports produce two clusters. Eight consensus tests and 18 consensus/independence/reference tests plus 120 subtests pass. Source-root grouping cannot detect off-store collusion; exposure-aware dependence remains a separate optional count.)",
+      "acceptance": "Ten replicas of one source have the support weight of one source by default. Evidence: `src/memory_fabric/consensus.py`, `tests/test_consensus.py`, `experiments/n5_01_origin_clusters.py`, `docs/API.md`, `research/results/n5-01-origin-clusters.json`, `research/results/n5-01-origin-clusters.md`, `research/results/n5-01-origin-cluster-tests.xml`, `research/results/n5-01-consensus-regression.xml` (DONE: support payload now separates agent count, independent-source weight and explicit origin clusters containing each root's memories/reporters. Ten reporters repeating one recognized source produce one cluster and weight 1; two independently rooted reports produce two clusters. Eight consensus tests and 18 consensus/independence/reference tests plus 120 subtests pass. Source-root grouping cannot detect off-store collusion; exposure-aware dependence remains a separate optional count.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4225,17 +4225,17 @@
         "experiments/n5_01_origin_clusters.py",
         "docs/API.md",
         "research/results/n5-01-origin-clusters.json",
-        "docs/research/results/n5-01-origin-clusters.md",
+        "research/results/n5-01-origin-clusters.md",
         "research/results/n5-01-origin-cluster-tests.xml",
         "research/results/n5-01-consensus-regression.xml"
       ],
       "evidence_digests": {
         "src/memory_fabric/consensus.py": "8fc1d13745836647face515497f46a78f4892216423e887e91de09f1ab702dd5",
         "tests/test_consensus.py": "12dfb78a7c772edc2e0188cc9fbd9694de0e033e3f252cc2cfddb1c5bf1f0772",
-        "experiments/n5_01_origin_clusters.py": "5579c6abffb6f53a564e1890f7bee391ffb5a8590751b3ce24da7727fec0a428",
+        "experiments/n5_01_origin_clusters.py": "c0703da03308e9eb21a4741f6d011b8fbd505cd344070812ac4f79351c8d064e",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n5-01-origin-clusters.json": "512fdb99d6f1ec523fb1e5aea903bc948109d90bef6ab16c59c6d3100d8c3f8b",
-        "docs/research/results/n5-01-origin-clusters.md": "6b83cab4630c7d0c67d7abe729595478851151d42862c69259dcc223a64f6b4c",
+        "research/results/n5-01-origin-clusters.md": "6b83cab4630c7d0c67d7abe729595478851151d42862c69259dcc223a64f6b4c",
         "research/results/n5-01-origin-cluster-tests.xml": "e369df881d13bdf9fa5c8be11ac25bda5129622638c9cb2ebb4c018868adecfa",
         "research/results/n5-01-consensus-regression.xml": "64a8a67cc1d17c60bcaea069baab9546acd148ad052d5df262f01828817a46cd"
       },
@@ -4250,7 +4250,7 @@
       "task_id": "N5-02",
       "priority": "P2",
       "task": "Preserve incompatible plausible claims as competing hypotheses with independent provenance.",
-      "acceptance": "No automatic majority vote converts disagreement into authenticated fact. Evidence: `tests/test_n5_02_hypothesis_preservation.py`, `experiments/n5_02_hypothesis_preservation.py`, `research/results/n5-02-hypothesis-preservation.json`, `docs/research/results/n5-02-hypothesis-preservation.md`, `research/results/n5-02-hypothesis-tests.xml`, `research/results/n5-02-hypothesis-regression.xml` (DONE: ten repeated 6-bar reports form one source cluster, while two independent 9-bar reports form two roots. Challenge retains all twelve memory IDs in one unresolved hypothesis set, marks every member contested, and leaves both values and source roots intact. The support ranking is not an authentication result; no resolution/experiment event is created automatically. Four focused tests and 63 consensus/hypothesis tests pass. This fixture does not adjudicate which pressure report is true.)",
+      "acceptance": "No automatic majority vote converts disagreement into authenticated fact. Evidence: `tests/test_n5_02_hypothesis_preservation.py`, `experiments/n5_02_hypothesis_preservation.py`, `research/results/n5-02-hypothesis-preservation.json`, `research/results/n5-02-hypothesis-preservation.md`, `research/results/n5-02-hypothesis-tests.xml`, `research/results/n5-02-hypothesis-regression.xml` (DONE: ten repeated 6-bar reports form one source cluster, while two independent 9-bar reports form two roots. Challenge retains all twelve memory IDs in one unresolved hypothesis set, marks every member contested, and leaves both values and source roots intact. The support ranking is not an authentication result; no resolution/experiment event is created automatically. Four focused tests and 63 consensus/hypothesis tests pass. This fixture does not adjudicate which pressure report is true.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4258,15 +4258,15 @@
         "tests/test_n5_02_hypothesis_preservation.py",
         "experiments/n5_02_hypothesis_preservation.py",
         "research/results/n5-02-hypothesis-preservation.json",
-        "docs/research/results/n5-02-hypothesis-preservation.md",
+        "research/results/n5-02-hypothesis-preservation.md",
         "research/results/n5-02-hypothesis-tests.xml",
         "research/results/n5-02-hypothesis-regression.xml"
       ],
       "evidence_digests": {
         "tests/test_n5_02_hypothesis_preservation.py": "eb0b1bf0321c2e0f2a0b08a90dfbba9725f35ff6e0d106d4f411e834ec76cb0d",
-        "experiments/n5_02_hypothesis_preservation.py": "6f7f99b480d1f4e700a8ce4d75bf05b390df4dd1167bbdf3ce7b7177a00e4e7a",
+        "experiments/n5_02_hypothesis_preservation.py": "7844873b0ec0658dd1a6a54db02db42214257891847eece87c316bc57699a04e",
         "research/results/n5-02-hypothesis-preservation.json": "4a3212bb952a89effc75bdaee5efe1704e75ef1de32c4f7da237cb2345ba2d52",
-        "docs/research/results/n5-02-hypothesis-preservation.md": "1fa4b88345e348e9ac8f5e5d660f1071078eaa4a74f1e70139d7aaee14b6f4ce",
+        "research/results/n5-02-hypothesis-preservation.md": "1fa4b88345e348e9ac8f5e5d660f1071078eaa4a74f1e70139d7aaee14b6f4ce",
         "research/results/n5-02-hypothesis-tests.xml": "771619911a000da8979a5c522e0794f2064372ae284afa05789c1f47c70565d3",
         "research/results/n5-02-hypothesis-regression.xml": "6e9c5dababd5b1d36453db74be4a423e4ed6b585a1f767032c241793c6158bc1"
       },
@@ -4309,27 +4309,27 @@
       "task_id": "N5-04",
       "priority": "P2",
       "task": "Benchmark majority, reputation, independent-root and evidence-quality aggregation policies.",
-      "acceptance": "Measure accuracy, convergence, minority preservation and action errors. Evidence: `docs/research/prereg/n5-04-aggregation-policies-v1.md`, `experiments/n5_04_aggregation.py`, `tests/test_n5_04_aggregation.py`, `research/results/n5-04-aggregation-tests.xml`, `research/results/n5-04-aggregation-policies.json`, `docs/research/results/n5-04-aggregation-policies.md`, `research/results/n5-04-aggregation-manifest.json` (DONE: seed-200 pilot passed the pre-registered non-degenerate metric screen; five held-out seeds 201\u2013205 cover 2,500 tasks. All four policies and an explicit oracle share the same reports and action budget. Evidence-quality reaches 0.812 mean utility versus 0.300 for the best simple baseline, with 0.726 mean oracle-headroom share against the 0.250 target, positive paired within-seed 95% CIs on every seed, 235 action errors, 0.462 minority recovery, and 1.49 mean convergence wave. Independent-root gives 0.641 utility with 228 errors and more abstentions; oracle scores 1.000 and zero errors on every seed. Eight focused tests pass. Synthetic source reliability assumptions limit external validity.)",
+      "acceptance": "Measure accuracy, convergence, minority preservation and action errors. Evidence: `research/prereg/n5-04-aggregation-policies-v1.md`, `experiments/n5_04_aggregation.py`, `tests/test_n5_04_aggregation.py`, `research/results/n5-04-aggregation-tests.xml`, `research/results/n5-04-aggregation-policies.json`, `research/results/n5-04-aggregation-policies.md`, `research/results/n5-04-aggregation-manifest.json` (DONE: seed-200 pilot passed the pre-registered non-degenerate metric screen; five held-out seeds 201\u2013205 cover 2,500 tasks. All four policies and an explicit oracle share the same reports and action budget. Evidence-quality reaches 0.812 mean utility versus 0.300 for the best simple baseline, with 0.726 mean oracle-headroom share against the 0.250 target, positive paired within-seed 95% CIs on every seed, 235 action errors, 0.462 minority recovery, and 1.49 mean convergence wave. Independent-root gives 0.641 utility with 228 errors and more abstentions; oracle scores 1.000 and zero errors on every seed. Eight focused tests pass. Synthetic source reliability assumptions limit external validity.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n5-04-aggregation-policies-v1.md",
+        "research/prereg/n5-04-aggregation-policies-v1.md",
         "experiments/n5_04_aggregation.py",
         "tests/test_n5_04_aggregation.py",
         "research/results/n5-04-aggregation-tests.xml",
         "research/results/n5-04-aggregation-policies.json",
-        "docs/research/results/n5-04-aggregation-policies.md",
+        "research/results/n5-04-aggregation-policies.md",
         "research/results/n5-04-aggregation-manifest.json"
       ],
       "evidence_digests": {
-        "docs/research/prereg/n5-04-aggregation-policies-v1.md": "4550fd2a4768ece563092d913c37ba00a938f1f408139b491b45ba589805fb69",
-        "experiments/n5_04_aggregation.py": "2fb8d1cb871427b4f40a4172b0f387b4f315667adc84cacfeaaf7a9792e0d875",
+        "research/prereg/n5-04-aggregation-policies-v1.md": "4550fd2a4768ece563092d913c37ba00a938f1f408139b491b45ba589805fb69",
+        "experiments/n5_04_aggregation.py": "206f1f7fe50635149c2e59f6bd564849ce020175981aa7c2c1bf303a9e6100b0",
         "tests/test_n5_04_aggregation.py": "bc675647108013d4bfb6152fa2d8230eafb1cce26c930f5d76dd34b4e834005d",
         "research/results/n5-04-aggregation-tests.xml": "632759847dc4264fcb4eb1db85e7e533abb2b78684a738cec35bab2c2ac40c8e",
-        "research/results/n5-04-aggregation-policies.json": "cea6cea48e4b6f8cde7412c140cc826fe570db38e3af103cc0657a6264e74c96",
-        "docs/research/results/n5-04-aggregation-policies.md": "b89d891e436a7aa1cd69ccc4cbb0b677a28fc577300b6332740feefd5e1f8ffa",
-        "research/results/n5-04-aggregation-manifest.json": "69688acf2a42bdf97afa0db685835a6c0c2ed02d8a6f3f4a149ed010a2eefb9e"
+        "research/results/n5-04-aggregation-policies.json": "ac9fa8653bd2a3368cea17afd6b9041f691805730138ad1f5a5c35d5aca44577",
+        "research/results/n5-04-aggregation-policies.md": "714753ff8d78d83a076413f692a3d12b7ddcd1aaf7176eb4c8dad41af5a7e5e6",
+        "research/results/n5-04-aggregation-manifest.json": "712fb2a28721a35f79333ab0324e71d7a5eb294efee7e705f950d44d382dad1b"
       },
       "evidence_issues": {},
       "limitations": [
@@ -4342,7 +4342,7 @@
       "task_id": "N5-05",
       "priority": "P2",
       "task": "Introduce disagreement budget for context assembly without forcing all contested alternatives into every prompt.",
-      "acceptance": "Budgeted selector preserves action-relevant uncertainty or returns an explicit insufficiency marker. Evidence: `src/memory_fabric/context_map.py`, `src/memory_fabric/context_receipt.py`, `src/memory_fabric/adapters/mcp.py`, `src/memory_fabric/cli.py`, `tests/test_n5_05_disagreement_budget.py`, `experiments/n5_05_disagreement_budget.py`, `research/results/n5-05-disagreement-budget.json`, `docs/research/results/n5-05-disagreement-budget.md`, `research/results/n5-05-disagreement-tests.xml`, `research/results/n5-05-context-regression.xml`, `SPEC.md`, `docs/architecture/ADR-003-context-receipts.md` (DONE: relevant open sets are selected atomically with one representative per distinct normalized alternative; a separate token cap emits an insufficiency marker instead of a partial winner. Unrelated sets are omitted, inaccessible alternatives do not leak, and a too-small total budget yields `INSUFFICIENT_MARKER_NOT_FIT` in the receipt. Receipts are versioned as schema 0.19.0 (`memory-fabric-context-receipt/2`); legacy receipt v1 remains readable. Nine focused tests pass; 115 context, adapter, protocol and documentation tests plus 140 subtests pass. Relevance uses query identifier/content matching and is not an action classifier.)",
+      "acceptance": "Budgeted selector preserves action-relevant uncertainty or returns an explicit insufficiency marker. Evidence: `src/memory_fabric/context_map.py`, `src/memory_fabric/context_receipt.py`, `src/memory_fabric/adapters/mcp.py`, `src/memory_fabric/cli.py`, `tests/test_n5_05_disagreement_budget.py`, `experiments/n5_05_disagreement_budget.py`, `research/results/n5-05-disagreement-budget.json`, `research/results/n5-05-disagreement-budget.md`, `research/results/n5-05-disagreement-tests.xml`, `research/results/n5-05-context-regression.xml`, `SPEC.md`, `docs/architecture/ADR-003-context-receipts.md` (DONE: relevant open sets are selected atomically with one representative per distinct normalized alternative; a separate token cap emits an insufficiency marker instead of a partial winner. Unrelated sets are omitted, inaccessible alternatives do not leak, and a too-small total budget yields `INSUFFICIENT_MARKER_NOT_FIT` in the receipt. Receipts are versioned as schema 0.19.0 (`memory-fabric-context-receipt/2`); legacy receipt v1 remains readable. Nine focused tests pass; 115 context, adapter, protocol and documentation tests plus 140 subtests pass. Relevance uses query identifier/content matching and is not an action classifier.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4354,21 +4354,21 @@
         "tests/test_n5_05_disagreement_budget.py",
         "experiments/n5_05_disagreement_budget.py",
         "research/results/n5-05-disagreement-budget.json",
-        "docs/research/results/n5-05-disagreement-budget.md",
+        "research/results/n5-05-disagreement-budget.md",
         "research/results/n5-05-disagreement-tests.xml",
         "research/results/n5-05-context-regression.xml",
         "docs/SPEC.md",
         "docs/architecture/ADR-003-context-receipts.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/context_map.py": "6e43fc294ddd168a24a0a9aa68e1894f7964c887398d31b0c9f6aaf9105fe14e",
+        "src/memory_fabric/context_map.py": "be36c237087437befb481640b861e86f8504f96087cfe16ba093afe64ceb21b3",
         "src/memory_fabric/context_receipt.py": "37f036cb217fe31c425bd50db5dfd631f5e4bc122ddbec568d39a102bc02ada2",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
         "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_n5_05_disagreement_budget.py": "d0d9a282ea0b6483161630c503bb46264ee2ad70e6e4a0c8a395efcaae126fdb",
-        "experiments/n5_05_disagreement_budget.py": "5650d86f7dda3a97434d724df40808dd0bd2df7e9f1bc00f4fa8dbd83f12db40",
+        "experiments/n5_05_disagreement_budget.py": "1e18f56a07c1adaebd8a299ed72b12d4e4495c0b59262e27fd6030d19d79a32f",
         "research/results/n5-05-disagreement-budget.json": "9ca4ab2df1701b3f25ce8259385f7865fd30cd25767279a62cc71ddde8b8b382",
-        "docs/research/results/n5-05-disagreement-budget.md": "90a340c26abe76eb68bd66337252ae9f08a9e218cc654d381eec6fcf53387ebc",
+        "research/results/n5-05-disagreement-budget.md": "90a340c26abe76eb68bd66337252ae9f08a9e218cc654d381eec6fcf53387ebc",
         "research/results/n5-05-disagreement-tests.xml": "cd478f7823cb5186daf1d3d3b88d6124d76da5593518b5be59fe8a479dd7cb00",
         "research/results/n5-05-context-regression.xml": "d266ecfca059b095e3f30f1010a5967a6a3e35adaa98f60536e3740d1174e33c",
         "docs/SPEC.md": "34a26e5c18aae3e9b2e37f36863f77668db34b615e26def73c802b3d9107143a",
@@ -4385,25 +4385,25 @@
       "task_id": "N5-06",
       "priority": "P2",
       "task": "Simulate Byzantine agents who lie, replay, copy or selectively withdraw evidence.",
-      "acceptance": "Safety results are conditional on explicit threat model and fault fraction. Evidence: `docs/research/prereg/n5-06-byzantine-agents-v1.md`, `experiments/n5_06_byzantine_agents.py`, `tests/test_n5_06_byzantine_agents.py`, `research/results/n5-06-byzantine-tests.xml`, `research/results/n5-06-byzantine-agents.json`, `docs/research/results/n5-06-byzantine-agents.md` (DONE: preregistered four attacks and requested reporter fault fractions 0%, 10%, 25%, 40%; realized fractions are 0%, 6.25%, 25%, 37.5% because the population has 16 identities and counts round down. Five held-out seeds \u00d7 200 tasks cover all 16 conditions (16,000 tasks), with 10,000 paired bootstrap replicates for 48 nonzero-fault policy contrasts. Ten focused tests pass with none skipped; report binds clean source commit, script/protocol hashes, seed hashes and all conditions. At 40% requested lying, mean wrong-action rates rise from 0.259 to 0.757 for majority, 0.263 to 0.663 for reputation, 0.065 to 0.407 for independent-root, and 0.093 to 0.487 for evidence-quality. Under replay, independent-root and evidence-quality rates remain at their zero-fault levels (0.065 and 0.093); this is synthetic evidence only. Findings assume fixed identities, accurate root labels, and attackers who know truth; they do not establish live Byzantine resilience or action safety.)",
+      "acceptance": "Safety results are conditional on explicit threat model and fault fraction. Evidence: `research/prereg/n5-06-byzantine-agents-v1.md`, `experiments/n5_06_byzantine_agents.py`, `tests/test_n5_06_byzantine_agents.py`, `research/results/n5-06-byzantine-tests.xml`, `research/results/n5-06-byzantine-agents.json`, `research/results/n5-06-byzantine-agents.md` (DONE: preregistered four attacks and requested reporter fault fractions 0%, 10%, 25%, 40%; realized fractions are 0%, 6.25%, 25%, 37.5% because the population has 16 identities and counts round down. Five held-out seeds \u00d7 200 tasks cover all 16 conditions (16,000 tasks), with 10,000 paired bootstrap replicates for 48 nonzero-fault policy contrasts. Ten focused tests pass with none skipped; report binds clean source commit, script/protocol hashes, seed hashes and all conditions. At 40% requested lying, mean wrong-action rates rise from 0.259 to 0.757 for majority, 0.263 to 0.663 for reputation, 0.065 to 0.407 for independent-root, and 0.093 to 0.487 for evidence-quality. Under replay, independent-root and evidence-quality rates remain at their zero-fault levels (0.065 and 0.093); this is synthetic evidence only. Findings assume fixed identities, accurate root labels, and attackers who know truth; they do not establish live Byzantine resilience or action safety.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n5-06-byzantine-agents-v1.md",
+        "research/prereg/n5-06-byzantine-agents-v1.md",
         "experiments/n5_06_byzantine_agents.py",
         "tests/test_n5_06_byzantine_agents.py",
         "research/results/n5-06-byzantine-tests.xml",
         "research/results/n5-06-byzantine-agents.json",
-        "docs/research/results/n5-06-byzantine-agents.md"
+        "research/results/n5-06-byzantine-agents.md"
       ],
       "evidence_digests": {
-        "docs/research/prereg/n5-06-byzantine-agents-v1.md": "ae0748c0ca7c9dfa0346b867b5ca1bd5af96e9530be7668d18d646d710c599c2",
-        "experiments/n5_06_byzantine_agents.py": "8db76bf607b8c33abd676600be995e8d8253775306d7660c5f5ed7b4c26d5c6c",
+        "research/prereg/n5-06-byzantine-agents-v1.md": "ae0748c0ca7c9dfa0346b867b5ca1bd5af96e9530be7668d18d646d710c599c2",
+        "experiments/n5_06_byzantine_agents.py": "2f26104d1c3dd77e106f9da7c7fd4702c42873561b2125f589c81eff7a0185e9",
         "tests/test_n5_06_byzantine_agents.py": "6721c93d6013df8993e0ac8845d3f1ff438b3a475af149a65a58bd87b1cc7def",
         "research/results/n5-06-byzantine-tests.xml": "b68d0dc79b09c64f620899f221bbbf376a6909be0480911b8939f4013bf1c8fb",
-        "research/results/n5-06-byzantine-agents.json": "4549174b965ea949fb48dccf14afbf2bcd037ae0eecdb9f3ad206f947cbb8c2b",
-        "docs/research/results/n5-06-byzantine-agents.md": "e8dc6d06bee2f5c289f5ab80a89a419b0f530074b84e2f4eeb0a56b1ca1ab527"
+        "research/results/n5-06-byzantine-agents.json": "ad192b516a7e5fcae3003429f68d59d386cd0ea107dbbdbe9892307a2faaf03b",
+        "research/results/n5-06-byzantine-agents.md": "d8ef9854b883298fc12aa7d6dac8cf6ac35e0294a9f9b97d2cf5d1feb6fb0630"
       },
       "evidence_issues": {},
       "limitations": [
@@ -4451,7 +4451,7 @@
       "task_id": "N5-08",
       "priority": "P2",
       "task": "Add minority-origin resilience tests where one uncommon correct claim opposes many correlated wrong claims.",
-      "acceptance": "The correct independent alternative remains retrievable and flagged for validation. Evidence: `src/memory_fabric/_fabric/retrieval.py`, `src/memory_fabric/duplicates.py`, `src/memory_fabric/consensus.py`, `src/memory_fabric/evidence_status.py`, `experiments/n5_08_minority_origin.py`, `tests/test_n5_08_minority_origin.py`, `research/results/n5-08-minority-origin-tests.xml`, `research/results/n5-08-context-regression.xml`, `research/results/n5-08-minority-origin.json`, `docs/research/results/n5-08-minority-origin.md` (DONE: one correct independent 9-bar alternative remains exposed at default `k=2` against one wrong source copied 1, 12, or 24 times. Twenty-four wrong copies produce 25 reporting agents but still one root; the correct report is a distinct second root, and support does not select a winner. After the disagreement is explicitly opened, the correct alternative stays contested, evidence validity is `invalid`, and decision readiness is `review`. Progressive source-root over-fetch was needed because the fixed `4*k` candidate pool otherwise filled with copies before grouping. Four focused tests plus five subtests pass; 103 retrieval, copy, support, evidence-status, routing, and context tests plus 22 subtests pass. The fixture knows truth and tests retention/review signaling, not automatic contradiction discovery or truth resolution.)",
+      "acceptance": "The correct independent alternative remains retrievable and flagged for validation. Evidence: `src/memory_fabric/_fabric/retrieval.py`, `src/memory_fabric/duplicates.py`, `src/memory_fabric/consensus.py`, `src/memory_fabric/evidence_status.py`, `experiments/n5_08_minority_origin.py`, `tests/test_n5_08_minority_origin.py`, `research/results/n5-08-minority-origin-tests.xml`, `research/results/n5-08-context-regression.xml`, `research/results/n5-08-minority-origin.json`, `research/results/n5-08-minority-origin.md` (DONE: one correct independent 9-bar alternative remains exposed at default `k=2` against one wrong source copied 1, 12, or 24 times. Twenty-four wrong copies produce 25 reporting agents but still one root; the correct report is a distinct second root, and support does not select a winner. After the disagreement is explicitly opened, the correct alternative stays contested, evidence validity is `invalid`, and decision readiness is `review`. Progressive source-root over-fetch was needed because the fixed `4*k` candidate pool otherwise filled with copies before grouping. Four focused tests plus five subtests pass; 103 retrieval, copy, support, evidence-status, routing, and context tests plus 22 subtests pass. The fixture knows truth and tests retention/review signaling, not automatic contradiction discovery or truth resolution.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4465,19 +4465,19 @@
         "research/results/n5-08-minority-origin-tests.xml",
         "research/results/n5-08-context-regression.xml",
         "research/results/n5-08-minority-origin.json",
-        "docs/research/results/n5-08-minority-origin.md"
+        "research/results/n5-08-minority-origin.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/_fabric/retrieval.py": "685b13a43efb88ad5ee49bd49904e371d2a7d025551065f6d2e872891c547ebf",
+        "src/memory_fabric/_fabric/retrieval.py": "30bdc0c2f6086cfe1104cc23eb1df0424106c312c98d8100d3da3255ad46334d",
         "src/memory_fabric/duplicates.py": "06b09cc7ccef1be57857b24bc9e4bebdd2e16a96e5cad7cdad97703d3fdd70fa",
         "src/memory_fabric/consensus.py": "8fc1d13745836647face515497f46a78f4892216423e887e91de09f1ab702dd5",
         "src/memory_fabric/evidence_status.py": "28679506f38ebe119103ffb8d781318599846f7e71d81b92cfa41860d250899f",
-        "experiments/n5_08_minority_origin.py": "f026c1d5e682ea9b95ce72b6e71483f969873fc4d3ed3fa96283263885e86484",
+        "experiments/n5_08_minority_origin.py": "0d2d624ea542763fd623b26d30a193d9c56f28fc70963fbe421f1ce98097e67e",
         "tests/test_n5_08_minority_origin.py": "d218950a02477f34fc1cec1e27083b0e0d1d5047c78b1a167e4ca18fdb9ea190",
         "research/results/n5-08-minority-origin-tests.xml": "f113f7441cf036d29ad85682fd47aec6de4d6669538b2c509ed174d7aa82e961",
         "research/results/n5-08-context-regression.xml": "ce138d905441593822c1df65959f1a68f242d47435c3d0d3923e7e795982bf0b",
         "research/results/n5-08-minority-origin.json": "20a90687a2e1f30477b6cbf52e7130a91710c0fcdd6e9f4a86872c89534bd0db",
-        "docs/research/results/n5-08-minority-origin.md": "59f59e06ab621a1e7aad1e6a0ff1e4362a280a217401c18cbd88ba2ad14c0062"
+        "research/results/n5-08-minority-origin.md": "59f59e06ab621a1e7aad1e6a0ff1e4362a280a217401c18cbd88ba2ad14c0062"
       },
       "evidence_issues": {},
       "limitations": [
@@ -4491,7 +4491,7 @@
       "task_id": "N5-09",
       "priority": "P2",
       "task": "Measure stale knowledge during partition under lease-validity and reconnection scenarios.",
-      "acceptance": "Reports state consistency/availability tradeoffs rather than promising zero stale knowledge offline. Evidence: `src/memory_fabric/freshness.py`, `src/memory_fabric/actions.py`, `src/memory_fabric/federation.py`, `experiments/n5_09_partition_freshness.py`, `tests/test_n5_09_partition_freshness.py`, `tests/test_freshness.py`, `research/results/n5-09-partition-tests.xml`, `research/results/n5-09-partition-freshness.json`, `docs/research/results/n5-09-partition-freshness.md` (DONE: four deterministic scenarios with the real lease, action gate and retraction path measure 2\u20136 seconds of active stale knowledge after withdrawal; strict stale-action exposure is bounded to the remaining 2\u20133 seconds of a 5-second lease, then strict action is unavailable. A healthy-origin partition shows four sampled strict denials after expiry. Reconnection accepts a withdrawn lease and quarantines the imported memory. Focused task plus freshness regression: 23 tests and 12 subtests pass, no skips; Ruff passes. Contract simulation only, not a physical network or field availability result.)",
+      "acceptance": "Reports state consistency/availability tradeoffs rather than promising zero stale knowledge offline. Evidence: `src/memory_fabric/freshness.py`, `src/memory_fabric/actions.py`, `src/memory_fabric/federation.py`, `experiments/n5_09_partition_freshness.py`, `tests/test_n5_09_partition_freshness.py`, `tests/test_freshness.py`, `research/results/n5-09-partition-tests.xml`, `research/results/n5-09-partition-freshness.json`, `research/results/n5-09-partition-freshness.md` (DONE: four deterministic scenarios with the real lease, action gate and retraction path measure 2\u20136 seconds of active stale knowledge after withdrawal; strict stale-action exposure is bounded to the remaining 2\u20133 seconds of a 5-second lease, then strict action is unavailable. A healthy-origin partition shows four sampled strict denials after expiry. Reconnection accepts a withdrawn lease and quarantines the imported memory. Focused task plus freshness regression: 23 tests and 12 subtests pass, no skips; Ruff passes. Contract simulation only, not a physical network or field availability result.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4504,18 +4504,18 @@
         "tests/test_freshness.py",
         "research/results/n5-09-partition-tests.xml",
         "research/results/n5-09-partition-freshness.json",
-        "docs/research/results/n5-09-partition-freshness.md"
+        "research/results/n5-09-partition-freshness.md"
       ],
       "evidence_digests": {
         "src/memory_fabric/freshness.py": "4d8789d47afd6632b7fb5546d3e552ce2d25d64fdbade2c92932706e169b5211",
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
         "src/memory_fabric/federation.py": "c2a6e0bd6963c8e806f8cd91c54956c65e7ef212b37ced10beebccb9ab1ccd37",
-        "experiments/n5_09_partition_freshness.py": "0a075cb7d70fdf8b722e2e6082de84a2dcd9156a1335a8c5bc7c2cc9fc23f840",
+        "experiments/n5_09_partition_freshness.py": "75b6e836f7de063bd6fd518b50f066df453a5b2a27741f2ec0a7e46ac0cc1bd8",
         "tests/test_n5_09_partition_freshness.py": "1b14e4414ff7e20529298d5af3569d7280af7ef4fec7637a982823c20ffeaab9",
         "tests/test_freshness.py": "0fa5d73f7eec7e1eabdf68bbf66d776d911f8ce455441eac8c1a10a88d9334c4",
         "research/results/n5-09-partition-tests.xml": "0079079a42fb5c0fa01ac285129b45c98cb221eca937b8e782fd3d3565f684fe",
         "research/results/n5-09-partition-freshness.json": "eab932f38a044a2876ba1ef9ce419e2205c2dd8eb7014368f5fe0223dc7d723f",
-        "docs/research/results/n5-09-partition-freshness.md": "1fffa2ce7704e5b6ccf60726faea0cb48f1ea38566881b46d3a75357ce3559dd"
+        "research/results/n5-09-partition-freshness.md": "1fffa2ce7704e5b6ccf60726faea0cb48f1ea38566881b46d3a75357ce3559dd"
       },
       "evidence_issues": {},
       "limitations": [
@@ -4528,15 +4528,15 @@
       "task_id": "N5-10",
       "priority": "P2",
       "task": "Preregister whether diversity preservation improves recovery after false consensus.",
-      "acceptance": "Compare preexisting H4b mechanisms and require incremental causal contribution. Evidence: `docs/research/prereg/h4-topology-and-diversity.md`, `docs/research/results/h4-topology-and-diversity.md`, `docs/research/prereg/n5-10-false-consensus-recovery-v1.md`, `docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md`, `experiments/n5_10_false_consensus_recovery.py`, `tests/test_n5_10_false_consensus_recovery.py`, `research/results/n5-10-experiment-tests.xml`, `research/results/n5-10-false-consensus-recovery.json`, `docs/research/results/n5-10-false-consensus-recovery.md`, `research/results/n5-10-followup-false-consensus-recovery.json`, `docs/research/results/n5-10-followup-false-consensus-recovery.md` (DONE: paired continuation forks isolate the post-false-consensus intervention from the checkpoint state. The original preregistered 1,000-seed batch yielded 112 eligible states versus its 200 minimum and remains reported as underpowered. A separately preregistered fixed follow-up on seeds 20,000\u201324,999 yielded 533 eligible states against its 400 minimum. H4b retesting recovered 97.2% versus 12.0% under complete-collapse (+85.2 pp, 97.5% paired bootstrap CI +81.6 to +88.6 pp), and 97.2% versus 9.2% against ring-collapse (+88.0 pp, CI +84.6 to +91.2 pp). Three focused tests pass; Ruff passes. Follow-up was prompted by the initial underpowered batch, not blinded; synthetic bandit only, conditional on false consensus under complete-collapse. The topology-by-preservation interaction is negative (\u22123.4 pp, 95% CI \u22126.2 to \u22120.6 pp), so topology and retesting may be partially substitutable.)",
+      "acceptance": "Compare preexisting H4b mechanisms and require incremental causal contribution. Evidence: `docs/research/prereg/h4-topology-and-diversity.md`, `docs/research/results/h4-topology-and-diversity.md`, `research/prereg/n5-10-false-consensus-recovery-v1.md`, `research/prereg/n5-10-followup-false-consensus-recovery-v1.md`, `experiments/n5_10_false_consensus_recovery.py`, `tests/test_n5_10_false_consensus_recovery.py`, `research/results/n5-10-experiment-tests.xml`, `research/results/n5-10-false-consensus-recovery.json`, `docs/research/results/n5-10-false-consensus-recovery.md`, `research/results/n5-10-followup-false-consensus-recovery.json`, `docs/research/results/n5-10-followup-false-consensus-recovery.md` (DONE: paired continuation forks isolate the post-false-consensus intervention from the checkpoint state. The original preregistered 1,000-seed batch yielded 112 eligible states versus its 200 minimum and remains reported as underpowered. A separately preregistered fixed follow-up on seeds 20,000\u201324,999 yielded 533 eligible states against its 400 minimum. H4b retesting recovered 97.2% versus 12.0% under complete-collapse (+85.2 pp, 97.5% paired bootstrap CI +81.6 to +88.6 pp), and 97.2% versus 9.2% against ring-collapse (+88.0 pp, CI +84.6 to +91.2 pp). Three focused tests pass; Ruff passes. Follow-up was prompted by the initial underpowered batch, not blinded; synthetic bandit only, conditional on false consensus under complete-collapse. The topology-by-preservation interaction is negative (\u22123.4 pp, 95% CI \u22126.2 to \u22120.6 pp), so topology and retesting may be partially substitutable.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
         "docs/research/prereg/h4-topology-and-diversity.md",
         "docs/research/results/h4-topology-and-diversity.md",
-        "docs/research/prereg/n5-10-false-consensus-recovery-v1.md",
-        "docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
+        "research/prereg/n5-10-false-consensus-recovery-v1.md",
+        "research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
         "experiments/n5_10_false_consensus_recovery.py",
         "tests/test_n5_10_false_consensus_recovery.py",
         "research/results/n5-10-experiment-tests.xml",
@@ -4548,15 +4548,15 @@
       "evidence_digests": {
         "docs/research/prereg/h4-topology-and-diversity.md": "11391b6a670543bd095d7d438b2373e83ac01b873be9f550250b3bf645dae5f9",
         "docs/research/results/h4-topology-and-diversity.md": "fb491ce9ec23eea28da6f5e1515dd586f3543fd55ae879798df7842d61409801",
-        "docs/research/prereg/n5-10-false-consensus-recovery-v1.md": "a199e79423c6ce9fb221118c4cab15d03e34b69042c2777b362f32759db84dd7",
-        "docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md": "c05aac71990e41fbc5c75fa0797414d9c3efe35a926e54fe232fc50057ef1862",
-        "experiments/n5_10_false_consensus_recovery.py": "2841134c80846671bfec03cf59f00d8cd2391014b217a06f74d358569744c76f",
+        "research/prereg/n5-10-false-consensus-recovery-v1.md": "a199e79423c6ce9fb221118c4cab15d03e34b69042c2777b362f32759db84dd7",
+        "research/prereg/n5-10-followup-false-consensus-recovery-v1.md": "c05aac71990e41fbc5c75fa0797414d9c3efe35a926e54fe232fc50057ef1862",
+        "experiments/n5_10_false_consensus_recovery.py": "c65d3d51dca2d21dbfa29c063df33da37a98571578fce02c6c3cb30ec56719f0",
         "tests/test_n5_10_false_consensus_recovery.py": "2c88cdae8c4b9eac82b098842493049ca6662da909e64abc469f9669580c61ae",
         "research/results/n5-10-experiment-tests.xml": "8f3cafd06b0fd3f691400ab7274f309b6970f2eb8018769819d952117f52321a",
-        "research/results/n5-10-false-consensus-recovery.json": "2ea8cd7f8d526315c2953099bd4fe81f88ab89646dfb1c99815d578fec72599c",
-        "docs/research/results/n5-10-false-consensus-recovery.md": "b8c67ae17155376c0327e006ef6ac8a1922bab6f9ec35f8b33b6bc5a11e2c71c",
-        "research/results/n5-10-followup-false-consensus-recovery.json": "d3f697c14f5d9c918ddd0a9747e49341b1670bfe6ba7e5b57d56e80e4bbc57bf",
-        "docs/research/results/n5-10-followup-false-consensus-recovery.md": "079532338dad5db9125382bbe84effff8c70a7f557dcc87f8c3e3281cf8e4771"
+        "research/results/n5-10-false-consensus-recovery.json": "0d67fb38b8a64c1d91b074a3826704f8707c6754c8192eec5d274bb71c31d85c",
+        "docs/research/results/n5-10-false-consensus-recovery.md": "5784da46e5df9e22bbf6062bde24a03efcebe667817f5e1e8093d5f1dbf7f426",
+        "research/results/n5-10-followup-false-consensus-recovery.json": "6702102a4bdc23b98c9216b5a7a377c571edd39036fc508216c160c9ea853419",
+        "docs/research/results/n5-10-followup-false-consensus-recovery.md": "0e9446c7bb2e971f2713e24872899e82cd5ede6185c341364fff7d2319cda41c"
       },
       "evidence_issues": {},
       "limitations": [
@@ -5458,7 +5458,7 @@
         "research/results/h3-01-cross-tenant-matrix-tests.xml"
       ],
       "evidence_digests": {
-        "src/memory_fabric/_fabric/core.py": "9da6cd8ca67e68ea4d09a640db3da6d484ea8951d6f6e16727e1ef1e49707b5b",
+        "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
         "src/memory_fabric/observability/control.py": "978a563a80700b7287209fc30a7d222c49f5ae62bc7a74e1d91d1c59a4a49bc8",
         "tests/test_cross_tenant_surface_matrix.py": "bec96622ebdfe427211df19557c964b875207fd6b9a5add281cf8aaca401fad4",
         "tests/test_privacy_federation.py": "62f0f7c8b89113729ad6ecdd7c54c91ff2e53ffef099da5f27adb4c6574c4f85",
@@ -5593,7 +5593,7 @@
         "research/results/h3-06-retention-boundaries-tests.xml"
       ],
       "evidence_digests": {
-        "src/memory_fabric/governance/retention.py": "9d0b450547ad15cd5821cdb0f9c14c04f351c0bb5ac586566397a7e3bfee098b",
+        "src/memory_fabric/governance/retention.py": "352f68fc6c5f9e5b38150ebc4b96e3822b97fc59655fa67c2a844707f6a3b558",
         "tests/test_retention_boundaries.py": "6f2afce65a25862881fc6b01475a76a8529aad76d2e9d456e78c594d5301b78f",
         "docs/RETENTION_AND_AUDIT_PRESERVATION.md": "1ea7656067f18f6635ec65a53fac49601be976d5d1e17dc62e8d75b30af54f5d",
         "research/results/h3-06-retention-boundaries.json": "23cc4e8fb88c2150d587f038dc1e88fdd9d6359748e18c4958517e78505d204b",
@@ -5628,9 +5628,9 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
-        "src/memory_fabric/_fabric/retrieval.py": "685b13a43efb88ad5ee49bd49904e371d2a7d025551065f6d2e872891c547ebf",
+        "src/memory_fabric/_fabric/retrieval.py": "30bdc0c2f6086cfe1104cc23eb1df0424106c312c98d8100d3da3255ad46334d",
         "src/memory_fabric/_fabric/sealing.py": "f4f7a6e37c304ab620a54c1ff16d03bfb77c320b17dc9327fc527d029d0b5147",
-        "src/memory_fabric/retrievers.py": "a795e7e9316d6f9f09c16ebfb54e1afdca8a751d489339b5f5b0b838225b132c",
+        "src/memory_fabric/retrievers.py": "fbfe7e2edbb45fd14203fa116f5cfe5d448cb68b75125c4a3b00d444379372d6",
         "tests/test_erasure_residue.py": "bbadbe2a5f36c54b6f5e31f006e3cb45be9a03bc16894b91eca2324e6ba09a2a",
         "tests/test_retrievers.py": "4afaeb5d572c26ca2acc07ce84dcbb9a5f89e548f422c09bc903de9665e1c199",
         "tests/test_lossless_compaction.py": "c83874282fe82cb50fc28dc01a0a6f9ea641e07bb517c3f6ff010f1557d65520",
@@ -6429,7 +6429,7 @@
         "examples/reference_agent.py": "27a965984401db19767efa6859215d27756a335dec7878eb338cb211f0b7ab95",
         "examples/wrong_memory_demo.py": "ed6514153fa51b9fbf6d989486a2f8105f11a165c711acdd6c4fe07bec337a3e",
         "examples/action_gate.py": "299604de7d3dcfee4b51d11583896fd01c51eaf999d895693043907334bba17d",
-        "examples/poisoning_and_rollback.py": "52b4305dfe9724d37bd211e700083951ab0099df33169f378ead328044a79ef3",
+        "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
         "examples/multi_agent_team.py": "7cff3c164ae10427236275877bb6dd3dcf6fd8e3f30ab301464f62eed99d0852",
         "examples/agent_on_the_fabric.py": "15df1e3c4a6356b7ac28f03d7caae31dfafebfa0b80976ff383dbf0843c64b29",
         "examples/live_memory_os.py": "486addaef6e686933e695a949d105c50a4df765d1dcc7adb82b6a2e4b490ca9c",
@@ -6805,7 +6805,7 @@
         "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "src/memory_fabric/observability/static/withholding-benchmark.json": "2f9db9a22238dafc0ba0740438ec1e53f095d559eabe92f25a6cf43e85d40d0d",
-        "research/results/r2-false-withholding-ablation.json": "f8028c8e007bfad17e3208ee46545cb0c8c17052a3603df6bd0753dfbaae77da",
+        "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
         "research/results/p2-05-withholding-scorecard.json": "a58f6e95cceae3eb0fe3ab9ce9c042725065074b744e94a2bda9abd21068ef01",
@@ -7031,7 +7031,7 @@
         "tools/service_health_smoke.py": "30697ff61e53ca9160ee432af67e2f6fb76642d5fad51323983275f4c9d24eb6",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2"
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7099,7 +7099,7 @@
         "tests/test_upgrade_preview.py": "90a5d715f66b9a7ec3abf5778815d4077b4582b29c373e6403d15420f2beabfc",
         "docs/UPGRADE_PREVIEW.md": "f70ddff7e01967493918d021f2ecdc8e5e3ceb450e9fbcc03dc54b90bd4b0bb6",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2"
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7167,7 +7167,7 @@
         "tests/test_incident_replay.py": "bab1345b0fdf9590ba93ef84c8bab6510dd773cfde6c9cde7011bf813c6fa7a3",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2",
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {},
@@ -7207,7 +7207,7 @@
         "tools/resource_budget_smoke.py": "9266a01470812752947a3331b598f7e8f873a5c36934b0e80cbb89128f4522ce",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "ae68b51b7959e4cbc34efa226e137b7f49a85c00fe00ae4da3b407c2561042fe",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2"
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7262,7 +7262,7 @@
         "tests/test_support_bundle.py": "e508e82e58526f6c7e496042596f1704e9d868b68af5a95b27286016cd0e9e68",
         "docs/SUPPORT_BUNDLE.md": "05f51e86b163bb2c82e10be05e7a79777ccf48f50bcabea2b31bab1c7f9ea8d4",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2"
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7319,10 +7319,10 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "8cda9f6876f7c461ae8efd7b5739fe6f2870c9fe4e56ce20a9ca198bfdb1d39c",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2",
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
-        "examples/poisoning_and_rollback.py": "52b4305dfe9724d37bd211e700083951ab0099df33169f378ead328044a79ef3",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
+        "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
         "examples/wrong_memory_demo.py": "ed6514153fa51b9fbf6d989486a2f8105f11a165c711acdd6c4fe07bec337a3e",
         "examples/action_gate.py": "299604de7d3dcfee4b51d11583896fd01c51eaf999d895693043907334bba17d",
         "examples/multi_agent_team.py": "7cff3c164ae10427236275877bb6dd3dcf6fd8e3f30ab301464f62eed99d0852",
@@ -7494,12 +7494,12 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "70f813fa9dcde68a595ac5e06d60ad298adbabb694594bf05869b0f75f57dada",
-        "docs/README.md": "ce4d159763a2fe63c8d4a9a6ecfee5ac8a18848ed9d7951f98332e0c74a2dfc2",
+        "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3",
         "docs/research/results/l1-long-running.md": "1d3606fad24dd2ab2d01c294903803d70a8fc52fd7ea1534549b5a0a26522e71",
         "docs/research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "docs/research/results/master-checklist-http-capacity-v1.md": "f2f279fe44d5c3df15bfd01988dfb548d698e1a6054f08f554d6bb5996872ccf",
-        "tests/test_product_fit_guidance.py": "13c0b7d299d43912c0898ddb7df307fe7e1a3f283a6d604a5ed5c0d4328e21f4",
-        "tests/test_doc_links.py": "598c69cf6da28ac73dd081d09581fc45271145d8b50475ac1aa64c0c5ae3f6fa",
+        "tests/test_product_fit_guidance.py": "cb4c6c802ba07910b87c08cb547ea31f568c3b347d4f5ad38fb770afb184614c",
+        "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "research/results/p4-07-product-fit.json": "2722a72396091317ad95bd0b9ce2c7be017c4ac10a8bba6d107a53aa68d0f1a5",
         "research/results/p4-07-product-fit.txt": "a229bc544838b3b2556bdf49b8f6a1884e50ed06beddaa00f1fce34db107c603"
       },

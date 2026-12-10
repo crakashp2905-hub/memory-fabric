@@ -1,6 +1,6 @@
 # R3 — the best retriever this product can ship
 
-Registered in [r3-best-retriever.md](../prereg/r3-best-retriever.md). Produced by `python -m experiments.retriever_eval` at commit `b279848` in CI (run 40401777737 (amendments 3 and 4; other parts from 40235543450)); raw numbers in [r3-best-retriever.json](../../../research/results/r3-best-retriever.json).
+Registered in [r3-best-retriever.md](../prereg/r3-best-retriever.md). Produced by `python -m experiments.retriever_eval` at commit `b279848` in CI (run 40401777737 (amendments 3 and 4; other parts from 40235543450)); raw numbers in [r3-best-retriever.json](r3-best-retriever.json).
 
 **Shipped configuration: `bge-base_hybrid`.** Baseline B = 0.621 (drift from registration 0.000); R3a bar 0.716. Arms above the oracle: none.
 

@@ -23,7 +23,7 @@ measured on LongMemEval's 500 instances, 30 of them deliberately unanswerable:
 Best achievable with a global threshold: **F1 0.206** — abstain on 23% of
 answerable questions to catch 53% of unanswerable ones. Not shippable.
 
-- **Benchmark:** [LongMemEval](longmemeval.md) oracle split, 470 answerable / 30 unanswerable
+- **Benchmark:** [LongMemEval](../../../research/results/longmemeval.md) oracle split, 470 answerable / 30 unanswerable
 - **Run:** 2026-10-12. Deterministic; no model calls
 - **Context:** abstention is this project's most-replicated failure — 0.000 on `relevance_v2`'s nine designed cases, 1/9 for the chain arm in [P1](p1-evidence-chain-reconstruction.md), 0–7% externally on LongMemEval
 
@@ -182,7 +182,7 @@ wrong is §7.
 ## 7. Correction: the AUC was reported upside down
 
 **Added 2026-10-13, found while checking prediction 3 of
-[X1's registration](../prereg/x1-extraction-at-ingest.md).** Harness:
+[X1's registration](../../../research/prereg/x1-extraction-at-ingest.md).** Harness:
 `experiments/x1_abstention_premise.py`.
 
 ### The contradiction that gave it away

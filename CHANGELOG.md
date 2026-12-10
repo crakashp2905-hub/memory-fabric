@@ -333,7 +333,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
   (F1-F4 below). A pre-registered replication of the repaired code on fresh
   seeds supported H3 (governed merge over naive, no resurrection, no lost
   update) and failed H1's leak criterion and H2, as predicted.
-  `docs/research/results/gme-matrix.md`.
+  `research/results/gme-matrix.md`.
 
 ### Fixed (found by the GME matrix)
 
@@ -385,7 +385,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   MRR on planted facts whose tags other notes also name), `remember` and
   `retrieve` latency percentiles, throughput, disk and heap per memory, and
   false blocks on 200 benign writes built to look suspicious, at 1k, 5k and
-  20k memories. Results: `docs/research/results/product-bench.md`.
+  20k memories. Results: `research/results/product-bench.md`.
 - `tools/release_report.py`: renders a release evidence bundle as one page,
   `RELEASE_REPORT.md`, from the bundle's own files. `release_bundle.py
   --bench quick|full` adds the benchmark; CI's `release-evidence` job runs it

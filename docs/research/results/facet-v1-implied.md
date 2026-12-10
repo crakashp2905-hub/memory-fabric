@@ -187,7 +187,7 @@ cases that similarity solves one position later.
 
 ### What it cost
 
-`docs/research/prereg/x1-extraction-at-ingest.md` registered **sufficiency on
+`research/prereg/x1-extraction-at-ingest.md` registered **sufficiency on
 `implied_by_default` and `multi_hop_4` pooled** as its primary metric, with
 `B = max(sufficient) over the baselines = 0.000`, and ran principle 8c's check
 — *is the primary trivially maximised by a registered baseline?* — answering

@@ -260,7 +260,7 @@ def run_arm(arm: str, instances: Sequence[Mapping[str, Any]], k: int,
             retrieval=retrieval,
             # Off: it is a per-write content scan and this benchmark writes
             # tens of thousands of turns. Its own cost is measured in
-            # docs/research/results/p4-envelope.md and its correctness in
+            # research/results/p4-envelope.md and its correctness in
             # tests/test_duplicates.py; paying for it here would measure the
             # scan rather than retrieval.
             recognise_copies=False,
