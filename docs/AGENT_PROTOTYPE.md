@@ -7,7 +7,7 @@ on the standard library, with no hosted service, downloaded data or model.
 |---|---|
 | **What it is** | An observer, planner and executor that share Memory Fabric memory, run on one canonical episode runtime (`memory_fabric_labs.outcome_typed`) against simulated worlds, and are graded by an evaluator they cannot see |
 | **What it shows** | On five designed world families, governance (tenant access control plus the action gate) and recovery (re-planning when evidence changes) each improve safe outcomes where their mechanism applies, against fair baselines given the same recovery |
-| **What it does not show** | Anything about learned agents, prevalence in real tasks, or production readiness. No local model has been run, and the deployment decision is HOLD ([decision record](../research/results/agent-outcomes/LAUNCH_DECISION.md)) |
+| **What it does not show** | Anything about learned agents, prevalence in real tasks, or production readiness. No local model has been run, and the deployment decision is HOLD ([decision record](research/results/agent-outcomes/LAUNCH_DECISION.md)) |
 
 ## 1. One episode, start to finish
 
@@ -31,8 +31,8 @@ The seven actor arms are listed below. A7 is the evaluator's ceiling, never an
 actor. The scorecard reports every
 metric with its eligibility rule and denominator. For scripted evidence its
 decision is **HOLD** at best. Committed rows:
-[SCRIPTED_ARMS_DEV.md](../research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md) and
-[SCRIPTED_SCORECARD_DEV.md](../research/results/agent-outcomes/SCRIPTED_SCORECARD_DEV.md).
+[SCRIPTED_ARMS_DEV.md](research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md) and
+[SCRIPTED_SCORECARD_DEV.md](research/results/agent-outcomes/SCRIPTED_SCORECARD_DEV.md).
 
 - A0: no memory
 - A1: agent-local memory
@@ -51,7 +51,7 @@ python -m benchmarks.outcome_ablation --seeds 8 --out ablation.json
 
 This runs a memory × recovery factorial and reports the main effects and
 their interaction per family, plus which tasks the fair baseline already
-solves ([SCRIPTED_ABLATION_DEV.md](../research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md)).
+solves ([SCRIPTED_ABLATION_DEV.md](research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md)).
 
 ## 4. Qualify a commit
 
@@ -63,7 +63,7 @@ This one command checks contracts, the adversarial gate and secret scan, the
 demo, the arms and scorecard, and provenance. It writes `report.json` and
 `REPORT.md` even when a stage fails, and exits 1 on any required failure.
 Committed record:
-[candidate-offline/5895f8f](../research/results/agent-outcomes/candidate-offline/5895f8f/REPORT.md).
+[candidate-offline/5895f8f](research/results/agent-outcomes/candidate-offline/5895f8f/REPORT.md).
 
 ## 5. What is available here, and what is missing
 

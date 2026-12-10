@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREREG = ROOT / "research" / "prereg" / "n4-10-provenance-compression-hypothesis-v1.md"
+PREREG = ROOT / "docs" / "research" / "prereg" / "n4-10-provenance-compression-hypothesis-v1.md"
 
 
 class CompactionNoveltyPreregistration(unittest.TestCase):

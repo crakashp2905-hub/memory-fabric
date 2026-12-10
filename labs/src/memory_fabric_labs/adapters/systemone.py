@@ -10,8 +10,8 @@ serves locally under Apache-2.0, so the same client reaches either.
 Three measured gaps are all closed option sets, and none of them is a
 generation task:
 
-* **Abstention.** *"Can this question be answered from this context?"* is one yes/no question. Four signal families are eliminated and the fifth is rejected on its operating point (`research/results/abstention-signals.md`), and the one that works is plain retrieval score at AUC 0.682.
-* **Choosing between sibling rules.** `multi_hop_4`'s test split fails because the chain picks the wrong axle rule out of several differing only by axle type (`research/results/x1-extraction.md` section 11). *"Which of these three rules applies to a vehicle with the standard axle set?"* is a `choice` question over three options.
+* **Abstention.** *"Can this question be answered from this context?"* is one yes/no question. Four signal families are eliminated and the fifth is rejected on its operating point (`docs/research/results/abstention-signals.md`), and the one that works is plain retrieval score at AUC 0.682.
+* **Choosing between sibling rules.** `multi_hop_4`'s test split fails because the chain picks the wrong axle rule out of several differing only by axle type (`docs/research/results/x1-extraction.md` section 11). *"Which of these three rules applies to a vehicle with the standard axle set?"* is a `choice` question over three options.
 * **Propensities.** AGENTS.md principle 4 requires every exposure decision to record the probability it was made with, and principle 5 requires value to be a distribution rather than a number. A model that returns a distribution is the natural source for both.
 
 ## What this client does not assume
@@ -35,7 +35,7 @@ requires of model calls. Nothing in this module decides anything; it reports.
 Whether a number from it is worth acting on is a question for an experiment
 with a registered threshold, and this project has five results saying that
 acting on an inferred signal loses even when the inference is good
-(`research/results/phase-a-prime-attribution.md`).
+(`docs/research/results/phase-a-prime-attribution.md`).
 
 ## Zero dependencies
 

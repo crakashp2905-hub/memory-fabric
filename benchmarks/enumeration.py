@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "e1-exhaustive-enumeration.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "e1-exhaustive-enumeration.md"
 OUT_JSON = ROOT / "research" / "results" / "e1-exhaustive-enumeration.json"
 
 KINDS = ["valve", "pump", "sensor", "door", "server"]
@@ -237,7 +237,7 @@ def write(table: dict[str, Any], v: dict[str, Any]) -> None:
     commit = head()[:12]
     write_manifest(Manifest(
         run_id="e1-exhaustive-enumeration", suite="INT-03", arm="all", decision=v["decision"],
-        repo_commit=commit, prereg="research/prereg/e1-exhaustive-enumeration.md",
+        repo_commit=commit, prereg="docs/research/prereg/e1-exhaustive-enumeration.md",
         dataset={"name": "generated", "generator": "benchmarks/enumeration.py", "seeds": list(SEEDS)},
         model={"provider": None, "id": None}, seeds=list(SEEDS),
         counts={"attempted": 60 * len(SEEDS), "completed": 60 * len(SEEDS),

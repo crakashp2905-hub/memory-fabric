@@ -25,11 +25,11 @@ the distribution name is not decided yet.
 | Governance | Collections with read / write / approve / retract grants. A review queue. Safe correction with preview. Lifecycle centre. Posture page and content-free audit export. Incident response workflow. Status labels. `init` | P1–P10 in WORKPLAN, all tested |
 | Integrations | Function tools (OpenAI / Anthropic formats), a LangChain retriever, import from Mem0 / LangChain exports as reviewable candidates | `test_integrations.py`, CI `langchain-contract` |
 | Concurrency | Incremental catch-up instead of full replays | 23× (SQLite) / 32× (Postgres) at 100 agents; capacity table in DEPLOYMENT §3 |
-| **Action fence** | `ActionGate.execute`: verification and side effect in one write transaction. Lease, idempotency key, re-verifying retry, `unfenced_changes()` | [S6](../../research/results/s6-action-fence.md): 0 / 1,229 violations, against 28.4% for authorize-then-act |
-| Correction | `supersede_copies`: a revision withdraws exactly the older versions' copies elsewhere | [S1](../../research/results/s1-correction-sim.md): converges 20/20 |
-| Receipts | `receipts.py`: an opt-in correction receipt that reveals nothing and binds at audit | [S5](../../research/results/s5-correction-receipts.md): soundness 150/150 |
-| Independence | `independence.py`, opt-in: a report is not a second source if its author was shown the first | [S2](../../research/results/s2-launder-sim.md) |
-| Trust | `trust.py`, opt-in: recipient-side trust per (origin, context) from its own outcomes | [S4](../../research/results/s4-recipient-trust.md) |
+| **Action fence** | `ActionGate.execute`: verification and side effect in one write transaction. Lease, idempotency key, re-verifying retry, `unfenced_changes()` | [S6](../../docs/research/results/s6-action-fence.md): 0 / 1,229 violations, against 28.4% for authorize-then-act |
+| Correction | `supersede_copies`: a revision withdraws exactly the older versions' copies elsewhere | [S1](../../docs/research/results/s1-correction-sim.md): converges 20/20 |
+| Receipts | `receipts.py`: an opt-in correction receipt that reveals nothing and binds at audit | [S5](../../docs/research/results/s5-correction-receipts.md): soundness 150/150 |
+| Independence | `independence.py`, opt-in: a report is not a second source if its author was shown the first | [S2](../../docs/research/results/s2-launder-sim.md) |
+| Trust | `trust.py`, opt-in: recipient-side trust per (origin, context) from its own outcomes | [S4](../../docs/research/results/s4-recipient-trust.md) |
 
 ## Security fixes in this release
 

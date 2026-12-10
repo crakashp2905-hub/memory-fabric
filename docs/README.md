@@ -143,7 +143,7 @@ use the product.
 | [REPRODUCIBLE_CORE_BUILD.md](REPRODUCIBLE_CORE_BUILD.md) | Reproducing the local core package artifacts |
 | [SYSTEM1_ROUTING.md](SYSTEM1_ROUTING.md) | Calibrated fast-path decision routing |
 | [UTCP_MANUAL_POLICY.md](UTCP_MANUAL_POLICY.md) | UTCP discovery under the existing authorization policy |
-| [../research/SCORECARD.md](../research/SCORECARD.md) | Every research claim and its outcome |
+| [research/SCORECARD.md](research/SCORECARD.md) | Every research claim and its outcome |
 | [RESEARCH.md](RESEARCH.md), [EVALUATION.md](EVALUATION.md) | Research design and evaluation method |
 | [BRANCHES.md](BRANCHES.md) | Branches and how they are protected |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md), [../AGENTS.md](../AGENTS.md) | How to change this repository |

@@ -58,7 +58,7 @@ class Candidate:
         The earlier version checked only `n_eff > 0`, which was too weak to be
         useful: a candidate with one observation outranked an unevaluated
         candidate nineteen times more relevant. Recorded at the time in
-        research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md and
+        docs/research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md and
         deliberately left unfixed until the registered runs that depended on
         the old behaviour had finished.
         """

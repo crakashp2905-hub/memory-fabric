@@ -119,7 +119,7 @@ def expected_value(probability: float, impact: float) -> float:
 #
 # If you add value-ranked retention, rank on `naive_usage`, not on the
 # propensity-corrected `amortized` estimator. That is counter-intuitive and is
-# measured, not assumed: research/results/h2-credit-driven-retention.md.
+# measured, not assumed: docs/research/results/h2-credit-driven-retention.md.
 #
 # Amortized wins decisively on *rank correlation* with true value (H1: 0.76 vs
 # 0.47) and still loses on retention (-0.012, interval through zero). Two

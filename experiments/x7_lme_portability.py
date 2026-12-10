@@ -1,6 +1,6 @@
 """X7 — X6b on real data: is a memory note written by one model usable by another?
 
-Registration: research/prereg/x7-lme-portability.md.
+Registration: docs/research/prereg/x7-lme-portability.md.
 
 X6 and X6b found memory portable across family and size on DepotWorld, a
 planted world. X7 repeats the design on LongMemEval: each model **writes** a

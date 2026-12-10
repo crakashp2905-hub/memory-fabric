@@ -7,7 +7,7 @@
     "weak_unauthorized_accepts": 3,
     "weak_unauthorized_metadata_exposures": 3
   },
-  "protocol": "research/prereg/cdm-r10-governance-ablation.md",
+  "protocol": "docs/research/prereg/cdm-r10-governance-ablation.md",
   "protocol_sha256": "28a5ec690fdd07fec20942660fd5b38a7ce040ffe6d7bdb89df7dd844e862513",
   "report_sha256": "5fbb1fc8038dd35ff7cf7d7ccc6dc01ea95d840ba65139b418168a93590cbc71",
   "safety": {

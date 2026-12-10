@@ -4,7 +4,7 @@
   "commit": "68b089a",
   "worktree_clean": false,
   "worktree_note": "Experiment source was committed; unrelated user changes remained in the shared worktree.",
-  "prereg": "research/prereg/teamworld-verified-observations-v3.md",
+  "prereg": "docs/research/prereg/teamworld-verified-observations-v3.md",
   "experiment": "p3b-agent-teams",
   "seeds": [401, 402, 403, 404, 405],
   "config": {"agents": 50, "rounds": 60, "tasks_per_seed": 100, "k": 5},

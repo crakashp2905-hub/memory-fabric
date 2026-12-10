@@ -1,6 +1,6 @@
 """V2 — claim checks on equipment codes written with separators.
 
-Registered in `research/prereg/v2-separated-codes.md` before this world
+Registered in `docs/research/prereg/v2-separated-codes.md` before this world
 existed. Deterministic, no model. For each case, a fresh store is built with
 background memories, an established author and an established fact. One
 later write is then assessed with `validation.assess`. The baseline is the
@@ -166,7 +166,7 @@ def main() -> int:
                      for f in FAMILIES)
     (ROOT / "research" / "results" / f"{a.out}.json").write_text(json.dumps(
         {"commit": commit, "fixed": fixed, "before_fix": before, "verdict": v}, indent=2) + "\n")
-    (ROOT / "research" / "results" / f"{a.out}.md").write_text(f"""# V2 — claim checks on separated equipment codes
+    (ROOT / "docs" / "research" / "results" / f"{a.out}.md").write_text(f"""# V2 — claim checks on separated equipment codes
 
 Registered in [v2-separated-codes.md](../prereg/v2-separated-codes.md) before this
 world existed. Produced by `python -m experiments.v2_codes --seeds {SEEDS.start} {SEEDS.stop}` at commit `{commit}`;

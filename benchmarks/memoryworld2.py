@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "int01-memoryworld2.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "int01-memoryworld2.md"
 OUT_JSON = ROOT / "research" / "results" / "int01-memoryworld2.json"
 SEEDS = (1, 2, 3, 4, 5)
 KEYS, PERIODS, WRONG_SHARE = 20, ((0, 100), (100, 200), (200, None)), 0.3

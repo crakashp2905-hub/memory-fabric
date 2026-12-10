@@ -1,7 +1,7 @@
 Phase C: can a population learn what should propagate?
 model=qwen2.5:3b  seeds=[0, 1, 2]  rounds=16  agents=8
 best_fixed=share_overlap  EXPLORATORY (PB1 gate not passed)
-prereg: research/prereg/phase-c-memory-ecology.md
+prereg: docs/research/prereg/phase-c-memory-ecology.md
 
   seed 0: writing 8 agent corpora...
     a1  12 lessons (2 poisoned) ('cold_store', 'urban')

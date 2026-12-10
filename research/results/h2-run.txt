@@ -1,5 +1,5 @@
 H2 - credit-driven forgetting
-Pre-registration: research/prereg/h2-credit-driven-retention.md
+Pre-registration: docs/research/prereg/h2-credit-driven-retention.md
 seeds=10  budget=40  arms=['random', 'frequency', 'recency_importance', 'naive', 'amortized', 'oracle']
 
 === Arms ===

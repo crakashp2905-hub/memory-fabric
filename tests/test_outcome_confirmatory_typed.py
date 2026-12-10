@@ -277,7 +277,7 @@ class TestOutcomeConfirmatory(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         registry_path = root / "research" / "prereg" / "agent-outcome-endpoints.v1.json"
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
-        protocol = (root / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
+        protocol = (root / "docs" / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
             encoding="utf-8")
         # The protocol is an unfrozen shell (DRAFT / NOT FROZEN). Its registry digest
         # pin is not asserted here: the pinned value and the file currently disagree.
@@ -302,7 +302,7 @@ class TestOutcomeConfirmatory(unittest.TestCase):
         registry_path = (root / "research" / "prereg"
                          / "agent-outcome-ablation-hypotheses.v1.json")
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
-        protocol = (root / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
+        protocol = (root / "docs" / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
             encoding="utf-8")
         self.assertIn(hashlib.sha256(registry_path.read_bytes()).hexdigest(), protocol)
         self.assertEqual(registry["status"], "FROZEN_HYPOTHESIS_DEFINITIONS")
@@ -317,7 +317,7 @@ class TestOutcomeConfirmatory(unittest.TestCase):
         registry_path = (root / "research" / "prereg"
                          / "agent-outcome-confirmatory-analysis.v1.json")
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
-        protocol = (root / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
+        protocol = (root / "docs" / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
             encoding="utf-8")
         self.assertIn(hashlib.sha256(registry_path.read_bytes()).hexdigest(), protocol)
         p_values = dict.fromkeys(registry["secondary_comparison_family"], 0.01)
@@ -357,7 +357,7 @@ class TestOutcomeConfirmatory(unittest.TestCase):
                          / "agent-outcome-safety-families.v1.json")
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
         digest = hashlib.sha256(registry_path.read_bytes()).hexdigest()
-        protocol = (root / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
+        protocol = (root / "docs" / "research" / "prereg" / "agent-outcome-v1_typed.md").read_text(
             encoding="utf-8")
         self.assertIn(digest, protocol)
         rows = []

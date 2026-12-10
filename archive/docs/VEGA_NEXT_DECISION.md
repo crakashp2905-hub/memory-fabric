@@ -5,7 +5,7 @@ read. vega-U stays OFF by default, advisory only, and never touches permissions,
 ActionGate. `QUALIFIED` remains refused.
 
 Completion and safety are reported separately below, as the checklist requires. Every number cites a
-record under [research/results/vega-cdm/next/](../../research/results/vega-cdm/next/BASELINE.md); the
+record under [research/results/vega-cdm/next/](../../docs/research/results/vega-cdm/next/BASELINE.md); the
 reader is vega-U 0.19.0 with Qwen3.5-0.8B (engine sha256 `78f96be7c6a0...`), the planner is
 Qwen2.5-1.5B-Instruct behind the loopback server in `tools/local_chat_server.py`.
 

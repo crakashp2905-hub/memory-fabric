@@ -290,7 +290,7 @@ def _rerank_arm(retrieval: str, mode: str
                 ) -> Callable[[Mapping[str, Any], int], list[str]]:
     """The product with reranking on, developed on dev and nowhere else.
 
-    `research/prereg/r2a-feature-reranker.md` names LongMemEval's `s` split as
+    `docs/research/prereg/r2a-feature-reranker.md` names LongMemEval's `s` split as
     the primary. A 60-instance sample of it showed the first design hurting --
     lexical 0.768 -> 0.679 -- and iterating there would be tuning on the
     registered metric, so the mechanism is developed here instead and

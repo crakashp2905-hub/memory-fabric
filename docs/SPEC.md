@@ -466,7 +466,7 @@ Projection state gains `copy_of: dict[str, str]` and its reverse index
 `copies: dict[str, set[str]]`.
 
 Three behaviours follow, and all three are measured in
-[p2b-copy-recognition.md](../research/results/p2b-copy-recognition.md):
+[p2b-copy-recognition.md](research/results/p2b-copy-recognition.md):
 
 * `source_root()` resolves through copy edges, alternating with the lineage walk, so a conclusion derived from a copy also resolves to the original's root.
 * `remember()` admits a re-ingestion of a **withdrawn** document as `contested` rather than `active`. Not `quarantined`: nobody has made a finding about this write, and the original's withdrawal may itself have been wrong.

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "research/CONTRIBUTION_MAP.md"
+DOC = ROOT / "docs/research/CONTRIBUTION_MAP.md"
 
 
 class ContributionMap(unittest.TestCase):
@@ -24,7 +24,7 @@ class ContributionMap(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_decision_repair_claim_is_preregistered_and_remains_not_proven(self) -> None:
-        prereg = ROOT / "research/prereg/n1-10-decision-repair-novelty.md"
+        prereg = ROOT / "docs/research/prereg/n1-10-decision-repair-novelty.md"
         text = prereg.read_text(encoding="utf-8")
         for phrase in (
             "PRE-REGISTERED / NOT RUN",

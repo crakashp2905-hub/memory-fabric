@@ -1,6 +1,6 @@
 """Phase B: what should cross a federation boundary?
 
-Pre-registration: research/prereg/phase-b-federated-agents.md.
+Pre-registration: docs/research/prereg/phase-b-federated-agents.md.
 
 Four agents with partially overlapping territories, each holding only what it
 learned at its own sites, so every agent holds lessons that are true for it and
@@ -98,7 +98,7 @@ ARMS = (
 )
 PROPAGATING = ("share_all_propagate", "share_overlap_propagate")
 REPUTATION_ARMS = ("share_all_reputation",)
-"""PB3's arm, registered separately in research/prereg/pb3-reputation-live.md.
+"""PB3's arm, registered separately in docs/research/prereg/pb3-reputation-live.md.
 Kept out of ARMS so the Phase B run as registered is unchanged."""
 BASE_POLICY = {
     "share_all_propagate": "share_all",
@@ -693,7 +693,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("Phase B: what should cross a federation boundary?")
     print(f"model={model}  seeds={seeds}  rounds={rounds}  arms={arms}")
     print(f"territories={TERRITORIES}")
-    print("prereg: research/prereg/phase-b-federated-agents.md\n")
+    print("prereg: docs/research/prereg/phase-b-federated-agents.md\n")
 
     embedder = OllamaEmbedder(client)
     pooled: dict[str, BArm] = {arm: BArm(arm) for arm in arms}

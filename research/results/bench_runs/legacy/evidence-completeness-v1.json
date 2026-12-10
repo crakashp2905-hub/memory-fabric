@@ -26,7 +26,7 @@
   "id": null,
   "provider": null
  },
- "prereg": "research/prereg/ecv1-design.md",
+ "prereg": "docs/research/prereg/ecv1-design.md",
  "reason": "development lexical baseline saturates oracle; no attainable threshold registered",
  "repo_commit": "f5a3b8b822cf903245503ca773b7bdb00c841c45",
  "results": {

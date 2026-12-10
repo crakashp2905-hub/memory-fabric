@@ -8209,7 +8209,7 @@
   "live_policy_sha256": "50d020d14a77ee73c54c6425ab8e15eeda62360bd9300b41ae0d41e2349ae4b6",
   "input_sha256": {
     "benchmarks/false_withholding.py": "5406165807a3d935bebd94ac5546c928b7fb2b38ba6b600ba621fbdab85af9ef",
-    "research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
+    "docs/research/prereg/r2-false-withholding-v1.md": "b537137c253f5fcd5c365771cf04dc655f42acbf3e4a2f86f835de64e7e39ff9",
     "experiments/p3b_teams.py": "3f4f3e65b3210f042b05990bac67e6c9a91279554405fae1fae4f9e6a3c893e2",
     "experiments/teamworld.py": "9c1576fe455b4388a7a637ea74d0f51652f13a9bc82d728500544528435e85da",
     "research/results/grand-50-agent-baseline-reproduction-v2.json": "2f65adfe12c2980c7d0b2ccf5d4f172591c64a8c866058d1213defa472fc5254"

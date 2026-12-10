@@ -1,7 +1,7 @@
 """The federation protocol: identities, retraction events, acknowledgements.
 
 Specified in docs/PROTOCOL.md, decided in
-research/decisions/2026-10-10-phase0-protocol-architecture.md, and schema'd in
+docs/research/decisions/2026-10-10-phase0-protocol-architecture.md, and schema'd in
 docs/protocol/*.json. This module is the Python side of those documents and is
 validated against them by tests/test_protocol_schemas.py.
 

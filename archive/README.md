@@ -31,9 +31,9 @@ the evidence it cites stay readable. Nothing here is built, tested, linted or sh
 | [RELEASE_NOTES_0.13.0.md](docs/RELEASE_NOTES_0.13.0.md) | 0.13.0 qualification baseline (untagged, unpublished) |
 | [RELEASE_NOTES_0.12.0.md](docs/RELEASE_NOTES_0.12.0.md) | 0.12.0, in qualification |
 | [RELEASE_NOTES_0.11.0.md](docs/RELEASE_NOTES_0.11.0.md) | 0.11.0 |
-| [checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md](docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md) | The agent-validation checklist (240 tasks); status of each task is in the [task ledger](../research/checklist/AGENT_VALIDATION_LEDGER.md), and the starting point in the [baseline](../research/results/agent-outcomes/baseline-70e34c8/BASELINE.md) |
-| [checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md](docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md) | The Vega-U semantic causal memory plan (180 tasks); status per task is in the [evidence matrix](../research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md) |
-| [checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md](docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md) | The next Vega correctness and agent-validation plan (160 tasks); status per task in the [evidence matrix](../research/checklist/VEGA_NEXT_EVIDENCE_MATRIX.md) |
+| [checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md](docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md) | The agent-validation checklist (240 tasks); status of each task is in the [task ledger](../docs/research/checklist/AGENT_VALIDATION_LEDGER.md), and the starting point in the [baseline](../docs/research/results/agent-outcomes/baseline-70e34c8/BASELINE.md) |
+| [checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md](docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md) | The Vega-U semantic causal memory plan (180 tasks); status per task is in the [evidence matrix](../docs/research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md) |
+| [checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md](docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md) | The next Vega correctness and agent-validation plan (160 tasks); status per task in the [evidence matrix](../docs/research/checklist/VEGA_NEXT_EVIDENCE_MATRIX.md) |
 | [MASTERPLAN_TRACKER.md](docs/MASTERPLAN_TRACKER.md) | Every masterplan item and its status |
 | [WORKPLAN.md](docs/WORKPLAN.md) | Work in progress, with every result and failure |
 | [IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) | What is implemented, task by task |

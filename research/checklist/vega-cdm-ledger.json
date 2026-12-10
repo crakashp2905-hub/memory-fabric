@@ -806,7 +806,7 @@
   },
   "VEGA-CDM-080": {
    "evidence": [
-    "research/results/vega-cdm/README.md",
+    "docs/research/results/vega-cdm/README.md",
     "research/results/vega-cdm/development/vega-0.8b.json"
    ],
    "status": "VALIDATED",

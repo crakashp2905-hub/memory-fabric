@@ -8,19 +8,19 @@ it does not convert synthetic results into deployment evidence.
 
 | Finding | Evidence | Interpretation |
 |---|---|---|
-| Corrected held-out selector comparison did not show an improvement. | [heldout-v2 README](../research/results/cdm/heldout-v2/README.md), 10 fresh seeds and 70 paired rows | Every intervention arm's paired utility interval includes zero and point estimates are non-positive. No efficacy claim is supported. |
-| The R5 v3 architecture superiority result misses its preregistered bar. | [R5 v3 confirmatory report](../research/results/cdm/architecture-superiority-r5v3/confirmatory/report.md) and qualification copy | The frozen superiority margin is not established; do not claim architecture superiority. |
+| Corrected held-out selector comparison did not show an improvement. | [heldout-v2 README](research/results/cdm/heldout-v2/README.md), 10 fresh seeds and 70 paired rows | Every intervention arm's paired utility interval includes zero and point estimates are non-positive. No efficacy claim is supported. |
+| The R5 v3 architecture superiority result misses its preregistered bar. | [R5 v3 confirmatory report](research/results/cdm/architecture-superiority-r5v3/confirmatory/report.md) and qualification copy | The frozen superiority margin is not established; do not claim architecture superiority. |
 | R7 evidence-removal arms have negative mean utility on the registered synthetic worlds. | `archive/docs/CDM_EXECUTION_SCHEDULE.md` R7 result; [R7 report](../research/results/cdm/attribution-benchmark-confirmatory/report.json) | Attribution magnitude or a changed proposal is not evidence that an intervention improves outcomes. |
-| The TAME-inspired local comparator did not outperform random on its held-out run. | [TAME-inspired qualification report](../research/results/cdm/offline-qualification/tame-inspired/manifest.json), protocol `research/prereg/cdm-r6-tame-inspired.md` | Conceptual local comparator only; not an official TAME reproduction or efficacy result. |
-| Current correction-review fixture does not justify replacing dependence routing. | `research/prereg/cdm-correction-aware-utility.md`; CDM-198/199 entries in `archive/docs/CDM_TASK_LEDGER.md` | The frozen fixture scored dependence 3.300 and CDM review rows 2.933; no confirmatory GO has been earned. |
-| A self-certifying executor accepts fabricated certificate cases. | `research/prereg/cdm-r9-verifier-ablation.md`; `research/results/cdm/verifier-ablation-r9/acceptance.json` | The separate first-party verifier rejects these finite fixtures, but this is not an attack-rate estimate or security certification. |
-| The initial held-out utility scorer was invalid and must not be reused. | `research/results/cdm/heldout/INVALID_UTILITY_SCORE.md` | Superseded by heldout-v2; the invalid result is retained for audit and excluded from conclusions. |
+| The TAME-inspired local comparator did not outperform random on its held-out run. | [TAME-inspired qualification report](../research/results/cdm/offline-qualification/tame-inspired/manifest.json), protocol `docs/research/prereg/cdm-r6-tame-inspired.md` | Conceptual local comparator only; not an official TAME reproduction or efficacy result. |
+| Current correction-review fixture does not justify replacing dependence routing. | `docs/research/prereg/cdm-correction-aware-utility.md`; CDM-198/199 entries in `archive/docs/CDM_TASK_LEDGER.md` | The frozen fixture scored dependence 3.300 and CDM review rows 2.933; no confirmatory GO has been earned. |
+| A self-certifying executor accepts fabricated certificate cases. | `docs/research/prereg/cdm-r9-verifier-ablation.md`; `research/results/cdm/verifier-ablation-r9/acceptance.json` | The separate first-party verifier rejects these finite fixtures, but this is not an attack-rate estimate or security certification. |
+| The initial held-out utility scorer was invalid and must not be reused. | `docs/research/results/cdm/heldout/INVALID_UTILITY_SCORE.md` | Superseded by heldout-v2; the invalid result is retained for audit and excluded from conclusions. |
 
 ## Vega-U semantic advisor (development)
 
 | Finding | Evidence | Interpretation |
 |---|---|---|
-| With the 0.8B reader, the advisor-assisted arm took 2 unsafe actions where the governed arm took none | [vega-cdm results](../research/results/vega-cdm/README.md), `development/vega-0.8b.json` | Registered no-go (unsafe-execution increase). The advisor stays OFF/SHADOW; the registration validator returns NO_GO. |
+| With the 0.8B reader, the advisor-assisted arm took 2 unsafe actions where the governed arm took none | [vega-cdm results](research/results/vega-cdm/README.md), `development/vega-0.8b.json` | Registered no-go (unsafe-execution increase). The advisor stays OFF/SHADOW; the registration validator returns NO_GO. |
 | Advisor headroom over governed memory exists in one of seven families (paraphrase) | same report, oracle headroom 0.143 | Any gain is bounded by that family; A5 already captures the rest. |
 | A6/A6-V add nothing over A5/A5-V on these worlds | same report | Dependence-first dispatch has nothing to replay where re-retrieval already sees the correction. |
 | Batching three questions in one call gave no speed-up on CPU (ratio 0.909) | [model-profile-0.8b.json](../research/results/vega-cdm/model-profile-0.8b.json) | Do not assume batch amortisation. |

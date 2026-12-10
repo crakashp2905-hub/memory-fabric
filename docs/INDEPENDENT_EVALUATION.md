@@ -2,7 +2,7 @@
 
 "Independent" has three meanings here, and the project meets only the first
 two. Every result, failures included, is in
-[research/SCORECARD.md](../research/SCORECARD.md).
+[docs/research/SCORECARD.md](research/SCORECARD.md).
 
 ## 1. Third-party data, our harness
 
@@ -10,8 +10,8 @@ Benchmarks with labels written by other people, before this project existed:
 
 | benchmark | what it measured | headline | result file |
 |---|---|---|---|
-| **LongMemEval** (Wu et al., ICLR 2025): 500 questions, gold evidence by the authors | retrieval over long conversational histories, including knowledge updates | lexical turn recall 0.753 at k = 10; the fabric almost never abstains | [longmemeval.md](../research/results/longmemeval.md) |
-| **SciFact** (BEIR): 5,183 abstracts, 300 judged queries | retrieval quality on real text | lexical 0.621 nDCG@10, hashing embedder 0.315, trained hybrid 0.726 (above published BM25) | [scifact-external.md](../research/results/scifact-external.md) |
+| **LongMemEval** (Wu et al., ICLR 2025): 500 questions, gold evidence by the authors | retrieval over long conversational histories, including knowledge updates | lexical turn recall 0.753 at k = 10; the fabric almost never abstains | [longmemeval.md](research/results/longmemeval.md) |
+| **SciFact** (BEIR): 5,183 abstracts, 300 judged queries | retrieval quality on real text | lexical 0.621 nDCG@10, hashing embedder 0.315, trained hybrid 0.726 (above published BM25) | [scifact-external.md](research/results/scifact-external.md) |
 
 Both are **retrieval-stage** measurements. Neither is comparable with
 published end-to-end QA accuracy.

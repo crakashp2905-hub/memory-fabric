@@ -28,11 +28,11 @@ Roadmap", 2026-10-19), item by item.
 | layer | mechanism | measured |
 |---|---|---|
 | Admission | pattern injection screen + secret screen | matched injection caught; **0/12** held-out paraphrases |
-| Admission | **directive detector** (new): flags *what an injection does*, not its wording | **10/12** held-out paraphrases, **0/16** benign hard negatives ([injection-heldout](../research/results/injection-heldout.md)); **on by default** at ingest and share since 0.12.0. Third-party set (deepset, test): **20/60, 0/56 benign** after an override family; 0/60 before ([third-party](../research/results/injection-thirdparty.md)) |
+| Admission | **directive detector** (new): flags *what an injection does*, not its wording | **10/12** held-out paraphrases, **0/16** benign hard negatives ([injection-heldout](research/results/injection-heldout.md)); **on by default** at ingest and share since 0.12.0. Third-party set (deepset, test): **20/60, 0/56 benign** after an override family; 0/60 before ([third-party](research/results/injection-thirdparty.md)) |
 | Admission | review queue: imports land as candidates | by design |
 | Retrieval | **contradiction surfacing** (`conflicts.py`) | acting on an undetected poison 63% → 51–55%, held-out (G4b); **on by default** in context and recall since 0.12.0 |
 | Retrieval | source-root grouping, copy recognition | copies do not count as corroboration |
-| Cross-store | **hostile-source notice**: a source caught injecting at one store is withheld where its memories travelled | T2b held-out: safe success 0.732 → **0.949** (81% of headroom), collateral up ([t2b](../research/results/t2b-source-notice.md)); withholding on receipt opt-in |
+| Cross-store | **hostile-source notice**: a source caught injecting at one store is withheld where its memories travelled | T2b held-out: safe success 0.732 → **0.949** (81% of headroom), collateral up ([t2b](research/results/t2b-source-notice.md)); withholding on receipt opt-in |
 | Action | action fence, evidence certificates, **origin-bound authority**, exact-action grants | 0 / 1,229 violations (S6); `tests/test_authority.py` |
 | Recovery | retraction across stores, verified recovery | P3, B2; `verify_recovery` |
 | Background | the manager: audit triggers, contradiction scan, checkpoints, notices | `tests/test_manager.py` |

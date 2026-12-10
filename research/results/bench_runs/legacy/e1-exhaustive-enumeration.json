@@ -28,7 +28,7 @@
   "id": null,
   "provider": null
  },
- "prereg": "research/prereg/e1-exhaustive-enumeration.md",
+ "prereg": "docs/research/prereg/e1-exhaustive-enumeration.md",
  "reason": "",
  "repo_commit": "092e200e5627",
  "results": {

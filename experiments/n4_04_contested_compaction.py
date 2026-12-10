@@ -22,7 +22,7 @@ from memory_fabric.model import LifecycleState  # noqa: E402
 from memory_fabric.validation import review_queue  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-04-contested-compaction.json"
-MD_PATH = ROOT / "research" / "results" / "n4-04-contested-compaction.md"
+MD_PATH = ROOT / "docs" / "research" / "results" / "n4-04-contested-compaction.md"
 TEST_PATH = ROOT / "research" / "results" / "n4-04-contested-tests.xml"
 
 

@@ -215,8 +215,8 @@
    "run_status": "RUN",
    "reason": "retrieval arms run in CI (r3-eval, k1-eval); answer accuracy needs a model",
    "results": [
-    "research/results/r3-best-retriever.md",
-    "research/results/k1-topic-navigation.md",
+    "docs/research/results/r3-best-retriever.md",
+    "docs/research/results/k1-topic-navigation.md",
     "research/results/bench_runs/"
    ],
    "vendor_reported": null
@@ -255,7 +255,7 @@
    "run_status": "RUN",
    "reason": "retrieval arms run in CI (r3-eval)",
    "results": [
-    "research/results/r3-best-retriever.md"
+    "docs/research/results/r3-best-retriever.md"
    ],
    "vendor_reported": null
   },

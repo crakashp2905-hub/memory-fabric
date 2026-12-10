@@ -8,7 +8,7 @@
     "dirty_before_result_write": false,
     "script_sha256": "2f26104d1c3dd77e106f9da7c7fd4702c42873561b2125f589c81eff7a0185e9"
   },
-  "protocol": "research/prereg/n5-06-byzantine-agents-v1.md",
+  "protocol": "docs/research/prereg/n5-06-byzantine-agents-v1.md",
   "protocol_sha256": "ae0748c0ca7c9dfa0346b867b5ca1bd5af96e9530be7668d18d646d710c599c2",
   "threat_model": {
     "faulty_identity_fractions_requested": [

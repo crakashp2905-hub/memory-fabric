@@ -30,7 +30,7 @@
   "W01-03": {
    "evidence": [
     "research/results/vega-cdm/development/vega-0.8b.json",
-    "research/results/vega-cdm/next/BASELINE.md"
+    "docs/research/results/vega-cdm/next/BASELINE.md"
    ],
    "note": "Original rows untouched; new results only under next/.",
    "status": "VALIDATED",
@@ -74,7 +74,7 @@
   },
   "W01-07": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "src/memory_fabric/conflicts.py",
     "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
@@ -87,7 +87,7 @@
   },
   "W01-08": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/baseline-manifest.json"
    ],
    "note": "Population table with tasks, seeds, learning status, source SHA, budget and inference level.",
@@ -111,7 +111,7 @@
   },
   "W01-10": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/reproduction/failure-trace.json"
    ],
    "note": "R1-R3 blocking with reproduction, owner test and stop rule.",
@@ -1627,7 +1627,7 @@
   },
   "W15-09": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/baseline-manifest.json"
    ],
    "note": "Every producer command is listed with the source and asset hashes it binds.",

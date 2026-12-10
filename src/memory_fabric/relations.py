@@ -35,7 +35,7 @@ construction and measure the pattern's fit to my own phrasing.
 So the first measurement is deliberately a **ceiling**: what declared
 relations would be worth, given perfect declarations, which is what principle
 8a asks for before the expensive part is built. See
-`research/results/relations-ceiling.md`.
+`docs/research/results/relations-ceiling.md`.
 """
 
 from __future__ import annotations

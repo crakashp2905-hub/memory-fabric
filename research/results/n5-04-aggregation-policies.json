@@ -8,7 +8,7 @@
     "dirty_before_result_write": false,
     "script_sha256": "206f1f7fe50635149c2e59f6bd564849ce020175981aa7c2c1bf303a9e6100b0"
   },
-  "protocol": "research/prereg/n5-04-aggregation-policies-v1.md",
+  "protocol": "docs/research/prereg/n5-04-aggregation-policies-v1.md",
   "pilot": {
     "seed": 200,
     "report_sha256": "7d327d63f1d7604b7052c54fc1a81d3fb78ef51613d2560c6d79dd0e2474fa42",

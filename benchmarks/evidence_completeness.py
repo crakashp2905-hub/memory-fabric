@@ -155,7 +155,7 @@ def main() -> int:
                 "hardware_usd": None, "note": "reads and latency measured; local hardware cost unpriced"}}
     if args.split == "test":
         write(Manifest(run_id="evidence-completeness-v1", suite="INT-03", arm="all", decision=decision,
-                       repo_commit=head(), prereg="research/prereg/ecv1-design.md",
+                       repo_commit=head(), prereg="docs/research/prereg/ecv1-design.md",
                        reason="development lexical baseline saturates oracle; no attainable threshold registered",
                        budget={"content_reads_per_query": CONFIG["budget"], "model_calls": 0},
                        counts={"attempted": len(runs) * 2, "completed": len(runs) * 2,

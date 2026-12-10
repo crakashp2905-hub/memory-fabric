@@ -26,7 +26,7 @@ infrastructure).
 
 | Item | State | Evidence / next gate |
 |---|---|---|
-| Decision-aware retrieval benchmark | COMPLETE | D1, Phase A, and `research/results/d1-downstream.md` measure downstream action success |
+| Decision-aware retrieval benchmark | COMPLETE | D1, Phase A, and `docs/research/results/d1-downstream.md` measure downstream action success |
 | Separate evidence sufficiency | COMPLETE | `src/memory_fabric/answerability.py`, `tests/test_answerability.py`, P2/P2b |
 | Abstention calibration | COMPLETE | A1/A1-h registrations and risk/false-abstention results |
 | Query-type routing | PARTIAL | lexical/vector/hybrid and chain arms exist; a single held-out router comparison remains research work |
@@ -53,7 +53,7 @@ infrastructure).
 | Item | State | Evidence / next gate |
 |---|---|---|
 | Unified manifests/results | COMPLETE | `research/results/manifest.json`, `tools/results_manifest.py`, benchmark schemas |
-| Synthetic vs real-agent scorecards | COMPLETE | `research/SCORECARD.md` and the acceptance ledger separate them |
+| Synthetic vs real-agent scorecards | COMPLETE | `docs/research/SCORECARD.md` and the acceptance ledger separate them |
 | Blinded/multi-family evaluation | PARTIAL | held-out and multi-family runs exist; expanded frontier matrix is budget-gated |
 | Adversarial generator | COMPLETE | PoisonWorld, mutation tests, held-out injection corpus |
 | Ordinary-memory comparison suite | COMPLETE | Phase A and D1 matched baseline arms |

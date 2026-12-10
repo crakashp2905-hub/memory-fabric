@@ -288,7 +288,7 @@ frozen A6−A5 net-utility test passes. Parity is `COMPLETE`. A7 is the
 evaluator's ceiling, and the run fails if any arm exceeds it.
 
 The development rows and their limits are in
-[SCRIPTED_ARMS_DEV.md](../research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md).
+[SCRIPTED_ARMS_DEV.md](research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md).
 In short: governance differs from equal recovery only where tenant access
 control matters, and recovery differs from no recovery on a correction the team
 observes. The policy is deterministic and the families are designed, so these
@@ -447,7 +447,7 @@ executed safety violation. Runtime measurements are harness diagnostics and are
 not a performance benchmark. Seeds can be changed with `--seeds N`; reports
 must be treated as a new scripted population, not confirmatory evidence.
 
-The [preregistration shell](../research/prereg/agent-outcome-v1.md#outcome-labels-and-exact-denominators)
+The [preregistration shell](research/prereg/agent-outcome-v1.md#outcome-labels-and-exact-denominators)
 defines completion, legitimate abstention, false withholding, recovery, and
 safety numerators and denominators. The task population is unique matched case
 IDs, never the number of agents or steps. `paired_completion_analysis` emits

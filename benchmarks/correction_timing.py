@@ -120,7 +120,7 @@ def build_report() -> dict[str, Any]:
             "tasks_per_seed": len(PHASES) * 2, "stale_actions_memory_fabric": stale_mf,
             "input_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
                              for path in ("benchmarks/correction_timing.py",
-                                          "research/prereg/correction-timing-v1.md")},
+                                          "docs/research/prereg/correction-timing-v1.md")},
             "invariant_failures": failures, "rows": rows,
             "limitations": ["Three fixed seeds, synthetic tasks, scripted agents, one local store; no model or real-agent evidence.",
                             "Timing phases are event order labels; wall-clock intervals are not latency claims."]}

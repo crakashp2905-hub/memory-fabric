@@ -6,7 +6,7 @@ project has been caught by that gap before: Phase A measured governed memory
 success tracked one thing — whether a correct memory reached the prompt — at
 93–98% conversion in every arm.
 
-Registered in `research/prereg/r6-downstream-retrieval.md` **before this ran**,
+Registered in `docs/research/prereg/r6-downstream-retrieval.md` **before this ran**,
 including the arms, the thresholds as a share of measured headroom, the seeds,
 and three predictions recorded in order to be wrong.
 

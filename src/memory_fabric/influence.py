@@ -113,7 +113,7 @@ def paraphrases(fabric: "MemoryFabric", memory_id: str) -> list[str]:
     `conflicts.claim`. A memory that disagrees (same identifiers, another
     value) is a contradiction, not a paraphrase, and is never linked. Already
     linked memories (lineage, copies) are excluded. Measured in
-    `research/results/paraphrase-links.md`; these are leads for review, not
+    `docs/research/results/paraphrase-links.md`; these are leads for review, not
     proof of descent.
     """
     from .conflicts import claim

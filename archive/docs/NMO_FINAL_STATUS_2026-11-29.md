@@ -1002,7 +1002,7 @@ NMO-276: the thing they ask for already held, just not as a checkable fact.
   `memory_fabric_neural` or `memory_fabric_labs`, plus a check that all three `pyproject.toml`
   files declare distinct names. "Scientifically qualified capabilities" (Vega's SHADOW/QUALIFIED
   status) already lives in its own separate evidence matrix
-  (`research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md`), independent of either release.
+  (`docs/research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md`), independent of either release.
 * **No weighted progress score (NMO-269)** — "keep release approval separate from a weighted
   progress score." This document's own GO/HOLD table already makes this true by construction
   (every gate's decision is a named status, never a number derived from the ledger's DONE

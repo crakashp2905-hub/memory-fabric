@@ -1,6 +1,6 @@
 """LV2 — the live validation again, on real chat histories, with a comparison arm.
 
-Registration: research/prereg/lv2-live-real.md.
+Registration: docs/research/prereg/lv2-live-real.md.
 
 The 2026-12-08 live validation checked docs/PILOT_ACCEPTANCE.md on a synthetic
 world and had no comparison arm. LV2 replays real LongMemEval knowledge-update

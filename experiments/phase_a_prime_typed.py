@@ -1,6 +1,6 @@
 """PA′: if not blame, then what?
 
-Pre-registration: research/prereg/phase-a-prime-attribution.md.
+Pre-registration: docs/research/prereg/phase-a-prime-attribution.md.
 
 Phase A established that withdrawing the memory which asserted the action the
 agent wrongly took makes an agent much worse — it cut the rate at which a correct
@@ -520,7 +520,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print("PA': if not blame, then what?")
     print(f"model={model}  seeds={seeds}  episodes={episodes}  arms={arms}")
-    print("prereg: research/prereg/phase-a-prime-attribution.md\n")
+    print("prereg: docs/research/prereg/phase-a-prime-attribution.md\n")
 
     embedder = OllamaEmbedder(client)
     pooled: dict[str, ArmRun] = {arm: ArmRun(result=ArmResult(arm)) for arm in arms}

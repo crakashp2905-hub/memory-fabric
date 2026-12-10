@@ -46,4 +46,4 @@ shared benchmark would be needed before claiming any advantage over them.
   repository.
 - **No external comparison.** Hindsight, MemLineage and PCAA were not run.
 - **Paraphrased injections pass the screen**: 65% of fabric's residual P5 harm.
-- **Write contention.** See [P12](../research/results/p12-load.md).
+- **Write contention.** See [P12](research/results/p12-load.md).

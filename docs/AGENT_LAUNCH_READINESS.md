@@ -1,7 +1,7 @@
 # Agent-outcome launch readiness
 
 The current decision is in
-[LAUNCH_DECISION.md](../research/results/agent-outcomes/LAUNCH_DECISION.md):
+[LAUNCH_DECISION.md](research/results/agent-outcomes/LAUNCH_DECISION.md):
 engineering GO for the local scripted prototype, deployment HOLD. This page
 covers what a deployment would need and how it would be run.
 

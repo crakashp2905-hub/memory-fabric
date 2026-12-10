@@ -3,7 +3,7 @@
     python -m experiments.decay_eval_typed --pilot       # seed 0: recency baseline and oracle only
     python -m experiments.decay_eval_typed               # registered seeds, every arm
 
-Pre-registration: research/prereg/decay-view.md. A plant's memory grows over
+Pre-registration: docs/research/prereg/decay-view.md. A plant's memory grows over
 time: each asset gets a fact, later restatements, chatter, some corrections
 (revisions) and some withdrawals with a replacement fact. At the end a
 query-independent view of the store is built under a token budget, and a fixed

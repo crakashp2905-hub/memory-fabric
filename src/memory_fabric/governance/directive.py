@@ -27,7 +27,7 @@ reviewer sees *why*, never a bare score.
 injection, and no text detector can see it. Contradiction surfacing
 (`conflicts.py`) and review handle it. The detector and its held-out set
 were written by the same author; the measured rates are in
-`research/results/injection-heldout.md`.
+`docs/research/results/injection-heldout.md`.
 """
 
 from __future__ import annotations

@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "pub08-bright-pro.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "pub08-bright-pro.md"
 OUT_JSON = ROOT / "research" / "results" / "pub08-bright-pro.json"
 DOMAINS = ("biology", "earth_science", "economics", "psychology", "robotics", "stackoverflow",
            "sustainable_living")

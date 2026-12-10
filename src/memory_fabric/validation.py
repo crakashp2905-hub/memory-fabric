@@ -27,7 +27,7 @@ That is the fundamental limit. `new_source` narrows it (a first claim from
 an unknown author is provisional), and the action gate can require
 corroboration for consequential use (`ToolRule.refuse_suspicious`,
 `ToolRule.min_independent_sources`). Measured in
-`research/results/v1-claim-validation.md`.
+`docs/research/results/v1-claim-validation.md`.
 """
 
 from __future__ import annotations
@@ -118,7 +118,7 @@ def restatements(fabric: "MemoryFabric", memory: Any) -> list[str]:
     correction leaves behind. Nothing links a note that merely repeats a value
     ("measured again: P7 at 41 bar") to the fact it repeats, so without this a
     correction never reaches it and retrieval keeps serving the old value (GME
-    matrix, research/results/gme-matrix.md). Same tenant, same claim
+    matrix, docs/research/results/gme-matrix.md). Same tenant, same claim
     (`_same_claim`), identical values; the memory itself and its own
     descendants excluded, since lineage already handles those.
     """

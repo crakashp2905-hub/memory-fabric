@@ -1,6 +1,6 @@
 """G4 / S3 -- LabNet: poisoning, injection and retraction across stores, real models.
 
-Registered in research/prereg/g4-labnet-federated-security.md before this file
+Registered in docs/research/prereg/g4-labnet-federated-security.md before this file
 existed. Three laboratory sites, each with its own store; facts are instrument
 settings; every fact is written at one site, shared to the other two, and
 asked about at the two sites that did not write it. Six arms read their own

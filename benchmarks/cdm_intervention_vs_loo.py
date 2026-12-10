@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 PROTOCOL = "cdm-r11-intervention-vs-loo-v2"
-PREREGISTRATION = "research/prereg/cdm-r11-intervention-vs-loo-v2.md"
+PREREGISTRATION = "docs/research/prereg/cdm-r11-intervention-vs-loo-v2.md"
 SEEDS = (20261701, 20261702, 20261703, 20261704, 20261705)
 
 

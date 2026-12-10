@@ -143,7 +143,7 @@ def compiled(client: Any, model: str, cache: Any, plant: str) -> Any:
     # Keyed on the compiler's own source as well as the statement. Keyed on the
     # statement alone, the registered test run reused the dev pilot's
     # compilations from *before* the compiler was fixed, for every plant the
-    # pilot had seen (disclosed in research/results/m1-memory-objective.md).
+    # pilot had seen (disclosed in docs/research/results/m1-memory-objective.md).
     import inspect
 
     from memory_fabric import objective as objective_module

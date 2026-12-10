@@ -301,7 +301,7 @@ class VectorIndex:
     independent of corpus size and swamps the scan at any size this project
     has measured. Against the **4.39 ms** P9 declined distribution on, that is
     89x before a single document is compared
-    (`research/results/longmemeval.md` section 5a).
+    (`docs/research/results/longmemeval.md` section 5a).
 
     And the same run removed the premise: on short conversational turns the
     trained embedder is the **weaker** arm, 0.811 against the hashed 0.820,

@@ -6,7 +6,7 @@
   "rows": [
     {
       "name": "PB2 \u2014 retraction propagation",
-      "source": "research/results/phase-b-federated-agents.md",
+      "source": "docs/research/results/phase-b-federated-agents.md",
       "kind": "difference",
       "n": 240,
       "seeds": 5,
@@ -22,7 +22,7 @@
     },
     {
       "name": "H4b \u2014 contested hypotheses preserved",
-      "source": "research/results/h4-topology-and-diversity.md",
+      "source": "docs/research/results/h4-topology-and-diversity.md",
       "kind": "difference",
       "n": 200,
       "seeds": 200,
@@ -40,7 +40,7 @@
     },
     {
       "name": "H1 \u2014 causal value is estimable",
-      "source": "research/results/h1-causal-credit.md",
+      "source": "docs/research/results/h1-causal-credit.md",
       "kind": "difference",
       "n": 2000,
       "seeds": 10,
@@ -56,7 +56,7 @@
     },
     {
       "name": "P3b \u2014 agent teams",
-      "source": "research/results/p3b-agent-teams.md",
+      "source": "docs/research/results/p3b-agent-teams.md",
       "kind": "difference",
       "n": 300,
       "seeds": 5,
@@ -72,7 +72,7 @@
     },
     {
       "name": "Copy recognition \u2014 no double-counted support",
-      "source": "research/results/p2b-copy-recognition.md",
+      "source": "docs/research/results/p2b-copy-recognition.md",
       "kind": "absence",
       "n": 30,
       "seeds": 5,
@@ -89,7 +89,7 @@
     },
     {
       "name": "Live multi-agent \u2014 disagreement preserved",
-      "source": "research/results/live-multi-agent.md",
+      "source": "docs/research/results/live-multi-agent.md",
       "kind": "difference",
       "n": 10,
       "seeds": 1,
@@ -109,7 +109,7 @@
     },
     {
       "name": "X3 \u2014 scoped adjustments",
-      "source": "research/results/x3-scoped-adjustments.md",
+      "source": "docs/research/results/x3-scoped-adjustments.md",
       "kind": "difference",
       "n": 3,
       "seeds": 1,

@@ -148,7 +148,7 @@ def build_report(*, write: bool = True) -> dict[str, Any]:
     input_paths = sorted({
         "benchmarks/registry.json",
         "benchmarks/offline_research.py",
-        "research/prereg/offline-10-families-v1.md",
+        "docs/research/prereg/offline-10-families-v1.md",
         "tools/r1_control_coverage.py",
         "tests/test_r1_external_negative_controls.py",
         "tests/test_r1_known_failure_controls.py",

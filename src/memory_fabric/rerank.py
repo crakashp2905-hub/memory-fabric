@@ -18,12 +18,12 @@ before it knows how its corpus will behave.
 A reranker scores candidates against the query directly and does not care which
 arm proposed them. The registered claim is therefore not "this retrieves
 better" but **"this makes fusion safe"**: see
-`research/prereg/r2a-feature-reranker.md`.
+`docs/research/prereg/r2a-feature-reranker.md`.
 
 ## No model, and no weight
 
 **No model.** A cross-encoder is a call per candidate, and
-`research/results/p4-envelope.md` already has retrieval linear beyond a
+`docs/research/results/p4-envelope.md` already has retrieval linear beyond a
 thousand memories. The cheap version is tested first so that a win can be
 attributed to reranking rather than to a bigger model.
 
