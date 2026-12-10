@@ -41,16 +41,16 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [RETRIEVAL.md](RETRIEVAL.md) | Getting the best retrieval: trained embedders, rerankers, one line |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | MCP, HTTP, SDK, LangChain, Claude, Ollama, PostgreSQL |
 | [PROTOCOL.md](PROTOCOL.md) | The federation protocol, v1 ([schemas](protocol/)) |
-| [../SPEC.md](SPEC.md) | The memory schema and event types, by version |
+| [SPEC.md](SPEC.md) | The memory schema and event types, by version |
 | [RELEVANCE_SPEC.md](RELEVANCE_SPEC.md) | The relevance contract |
 | [DATA_ACCESS.md](DATA_ACCESS.md) | Every public way to reach a memory, and what each enforces |
-| [../ARCHITECTURE.md](ARCHITECTURE.md) | The design |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | The design |
 
 ## Operating
 
 | document | for |
 |---|---|
-| [../DEPLOYMENT.md](DEPLOYMENT.md) | Serving, capacity as measured, upgrades |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Serving, capacity as measured, upgrades |
 | [OPERATIONS.md](OPERATIONS.md) | Day-two operations, incidents, background maintenance |
 | [HEALTH_LEVELS.md](HEALTH_LEVELS.md) | Operator health levels and fail-closed meanings |
 | [INCIDENT_REPLAY.md](INCIDENT_REPLAY.md) | Verify and replay redacted incident explanations offline |
@@ -86,7 +86,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | The safety model |
 | [LIMITATIONS.md](LIMITATIONS.md) | What it does not do |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Every cryptographic and key-management decision, written for review |
-| [../STABILITY.md](STABILITY.md) | What is stable, beta and experimental; what is tested |
+| [STABILITY.md](STABILITY.md) | What is stable, beta and experimental; what is tested |
 | [SAFETY_ROADMAP_COVERAGE.md](SAFETY_ROADMAP_COVERAGE.md) | The AI-safety roadmap, item by item |
 | [SECURITY_REVIEW.md](SECURITY_REVIEW.md) | The internal security review and its findings |
 | [DECISION_MODELS_AND_UTCP.md](DECISION_MODELS_AND_UTCP.md) | Typed decisions, System 1 escalation, UTCP, and governed Code Mode |
@@ -122,7 +122,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [RELEASE_EVALUATION.md](RELEASE_EVALUATION.md) | The release gate's evidence, per release |
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
 | [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
-| [../VERSIONING.md](VERSIONING.md) | What a version number promises; supported versions |
+| [VERSIONING.md](VERSIONING.md) | What a version number promises; supported versions |
 
 ## For maintainers
 
@@ -131,7 +131,7 @@ use the product.
 
 | document | for |
 |---|---|
-| [../ROADMAP.md](ROADMAP.md) | Milestones, gates and open decisions |
+| [ROADMAP.md](ROADMAP.md) | Milestones, gates and open decisions |
 | [adr/0001-version-semantics.md](adr/0001-version-semantics.md) | What version numbers mean and what is released |
 | [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md) | The research agenda |
 | [AUTHORIZATION_PROOF_RECEIPTS.md](AUTHORIZATION_PROOF_RECEIPTS.md) | Receipts that bind authorization decisions to evidence |
@@ -144,7 +144,7 @@ use the product.
 | [SYSTEM1_ROUTING.md](SYSTEM1_ROUTING.md) | Calibrated fast-path decision routing |
 | [UTCP_MANUAL_POLICY.md](UTCP_MANUAL_POLICY.md) | UTCP discovery under the existing authorization policy |
 | [../research/SCORECARD.md](../research/SCORECARD.md) | Every research claim and its outcome |
-| [../RESEARCH.md](RESEARCH.md), [../EVALUATION.md](EVALUATION.md) | Research design and evaluation method |
+| [RESEARCH.md](RESEARCH.md), [EVALUATION.md](EVALUATION.md) | Research design and evaluation method |
 | [BRANCHES.md](BRANCHES.md) | Branches and how they are protected |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md), [../AGENTS.md](../AGENTS.md) | How to change this repository |
 

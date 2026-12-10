@@ -19,7 +19,7 @@
   {
    "experiment_id": "CLAIMS_LEDGER",
    "file": "research/results/CLAIMS_LEDGER.json",
-   "file_sha256": "e5290f07876e997e75eac1587697573570c20f0c0c3f52c10ea196864ea14205",
+   "file_sha256": "2567d8593aee3a168188b691b79fc3edc203d0db469f58f41028e813a2820235",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,
@@ -843,7 +843,7 @@
   {
    "experiment_id": "e1-10-generated-status",
    "file": "research/results/e1-10-generated-status.json",
-   "file_sha256": "f7e21d2c319d8796da101dc21291dc69ee749f2b83fefa663f9b94fda3201434",
+   "file_sha256": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/e1-exhaustive-enumeration.md",
    "git_sha": "07815be520500783ca188e58ec99af36d957b439",
@@ -644837,7 +644837,7 @@
   {
    "experiment_id": "p1-05-setup-doctor",
    "file": "research/results/p1-05-setup-doctor.json",
-   "file_sha256": "a585c8ec4a750bb7abb72f35fd4971c9ae002db6ecdf4fcf6c864804fa023779",
+   "file_sha256": "2b018235a267aca04597226e30722a1066ece8a182a4ff8ae3788526af7224ed",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p1-evidence-chain-reconstruction.md",
    "git_sha": "c9c98f765c5527b95a5bd627c3258830dede9514",
@@ -644873,7 +644873,7 @@
   {
    "experiment_id": "p1-07-why-blocked",
    "file": "research/results/p1-07-why-blocked.json",
-   "file_sha256": "6c2f54cf6938b625d35fef763a832b56d1431b9c1d683c4fe000871c99033088",
+   "file_sha256": "327b62ca2de336112c76b6ff6203eb61619be4c462bb6b05addb5b28e8ae316a",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p1-evidence-chain-reconstruction.md",
    "git_sha": "7052d297862186d752b80018352f0479b637c223",
@@ -644909,7 +644909,7 @@
   {
    "experiment_id": "p1-09-memory-vs-json",
    "file": "research/results/p1-09-memory-vs-json.json",
-   "file_sha256": "ddef35f4fa64e3c51f5ddc205082f7c07bb4503a6a1d21bb4282765cd8ca08ee",
+   "file_sha256": "6bfee300ce4f91d789ad77381caa7140cff3709492686acfd45c7c642c5139f5",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p1-evidence-chain-reconstruction.md",
    "git_sha": "8818b2e71a7158e7f723beaa3c3f1d2bce959562",
@@ -645142,7 +645142,7 @@
   {
    "experiment_id": "p2-01-decision-detail",
    "file": "research/results/p2-01-decision-detail.json",
-   "file_sha256": "d1e488cf6d3341c130adbe35568c3111b6295ade61e160f2c5ba9a2a8cacc8e8",
+   "file_sha256": "727109deeed8465395dba4a5b89bd175422f5a1a6c890c8b39a3ee247c929c25",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "dfa886eb35cbd6101c24710c0587a94b8de588db",
@@ -645160,7 +645160,7 @@
   {
    "experiment_id": "p2-02-event-links",
    "file": "research/results/p2-02-event-links.json",
-   "file_sha256": "2c1ab98c4f5c0f5ba19ea497adb47a156717c8b9fe56338cf75d0a35308a7697",
+   "file_sha256": "d4ccd7aa2f280e4b21293322cdd70b78cc15caa3c1c19f324beb565460ca8c55",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "6776203b67c551f695e8533b3e5a140da2c52bb2",
@@ -645178,7 +645178,7 @@
   {
    "experiment_id": "p2-03-block-reasons",
    "file": "research/results/p2-03-block-reasons.json",
-   "file_sha256": "64f1f02bf32d6e90c2a48896eafe6f13ef6ca02bace9f487ef8b8842d35044a6",
+   "file_sha256": "aa442a1f03ba92e8f01411e0b29e7361efa7534a588821f4cf43db90f527192b",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "b70573cc637519d85dc6bcb20fcf6b52f2e306be",
@@ -645196,7 +645196,7 @@
   {
    "experiment_id": "p2-04-correction-preview",
    "file": "research/results/p2-04-correction-preview.json",
-   "file_sha256": "99f0a714ff50d5d01ed9530502474ac86f298a79a38be67a383e5aa3294ece96",
+   "file_sha256": "583fd5a8e3309d0430f4f6e8a82f14e6253da7b3dd9eb0e40b235dcfa8f1af8c",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "db7d101e67a4128ced3b6b34b46c33b37bd0919d",
@@ -645214,7 +645214,7 @@
   {
    "experiment_id": "p2-05-withholding-scorecard",
    "file": "research/results/p2-05-withholding-scorecard.json",
-   "file_sha256": "083ab836d81f215552a4e456befbeb2e339fbe637c044dee467e34482b0ec602",
+   "file_sha256": "a58f6e95cceae3eb0fe3ab9ce9c042725065074b744e94a2bda9abd21068ef01",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "76f4d1bd64ef27e84147b2ba0d5a6c5b17fdb166",
@@ -645232,7 +645232,7 @@
   {
    "experiment_id": "p2-06-action-timeline",
    "file": "research/results/p2-06-action-timeline.json",
-   "file_sha256": "89b6c813e06c2c307a88d9adf05c4bd9c927bb0aac43ba1ed8728b90a2d94d4b",
+   "file_sha256": "8fb8ff0d03f53cba34f9fb373b9239475114d58b43233bf345c2e317d4f9d72c",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "718ad9ac8c9a14478903ed3e21ecc983b11eb5b8",
@@ -645250,7 +645250,7 @@
   {
    "experiment_id": "p2-07-accessibility",
    "file": "research/results/p2-07-accessibility.json",
-   "file_sha256": "567264ebd66a14c1076eec905abe43c83e64df9e009d90a747b1a30a89afde0f",
+   "file_sha256": "ae5d9c5d80ce660329ece6368d6a5aa33f2f101772eb1ba56a7e2f05cc3268dd",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "ed9c3d6",
@@ -645268,7 +645268,7 @@
   {
    "experiment_id": "p2-08-history-boundaries",
    "file": "research/results/p2-08-history-boundaries.json",
-   "file_sha256": "6cdeb81ad58419b6f3e7e8c467c5a46d8ec8a63ab5089c0ef5a4f083773cc38c",
+   "file_sha256": "8d2150109a45fb532d26c09d629a56808b264048fec7d92cba167390a9b49a86",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "ff575ce56fa0bd998ddf4de14611081bad694f0c",
@@ -645286,7 +645286,7 @@
   {
    "experiment_id": "p2-09-read-only-dashboard",
    "file": "research/results/p2-09-read-only-dashboard.json",
-   "file_sha256": "b5eccc2659ccc53255d4d885300077a0b18700eafa4f39f9e18ee2072d7e4277",
+   "file_sha256": "a3b332a1e726d73651186d16ff7a21d50eb267cc3510daa2da5af968c8c1f688",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "0a92cf548b122b1168460812b3e2f30253021850",
@@ -645304,7 +645304,7 @@
   {
    "experiment_id": "p2-10-incident-export",
    "file": "research/results/p2-10-incident-export.json",
-   "file_sha256": "d4d9a68a8d9fbfa59eead4a5f60557cadf8016a044a706e408cf6676c5fc11a0",
+   "file_sha256": "a014dcd5655c8aca1c7389df459b890fb455962aea7128b167e6d3770a564dcc",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p2-context-sufficiency.md",
    "git_sha": "0265ea261dc0cc803ceb89251c54b427a42802a6",
@@ -645388,7 +645388,7 @@
   {
    "experiment_id": "p3-03-refusal-explainer",
    "file": "research/results/p3-03-refusal-explainer.json",
-   "file_sha256": "4cdfbc19ce1bc7c9eb040cb0b9ef8d27c242f4fa293ee4b6940447bab9814fb5",
+   "file_sha256": "d9917a0dfe835b66e52b8ff1ad202e634b7fe8db797ffbc8df3de6cffe198125",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p3-correction-propagation.md",
    "git_sha": "f57e662eb5bf83924a8e5a79d8bd19f31e472874",
@@ -645406,7 +645406,7 @@
   {
    "experiment_id": "p3-05-backup-restore-runbook",
    "file": "research/results/p3-05-backup-restore-runbook.json",
-   "file_sha256": "3c8273104d0879a8002f31597d6922913806f112a292b4d24dbeeae85be8bfb7",
+   "file_sha256": "457e781f3a7d08e4c5c39c4d5c7c466ceba64e161e8c6c34fe08692d53e0676a",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/p3-correction-propagation.md",
    "git_sha": "984894ce5c6b25f6d6352af82c59269cdbfd7438",
@@ -645505,7 +645505,7 @@
   {
    "experiment_id": "p4-01-jobs-to-be-done",
    "file": "research/results/p4-01-jobs-to-be-done.json",
-   "file_sha256": "89be739ca7877056e314e4e133bbdbe6cef62b788457e64eb2214d29dea6d172",
+   "file_sha256": "8b8aab410316abb6597926044d09a4104e72e99d38ab2f2658bf07d994ff592b",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": "0d68f679bd5a6d705a4ff12cf27f20a604e5395e",
@@ -645523,7 +645523,7 @@
   {
    "experiment_id": "p4-02-ordinary-memory-adapter",
    "file": "research/results/p4-02-ordinary-memory-adapter.json",
-   "file_sha256": "2b85f6d54f7fd5efc88506e93861a95b3482ac9c22df7fbaae177237ef173cf3",
+   "file_sha256": "5a98d66b20470e9568dec383505cff4fc4597aebf6c1bcf810f6f7d04b7c60d0",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": "126cb2a71b9d0fb64d973933af5d185b0d6e74dc",
@@ -645559,7 +645559,7 @@
   {
    "experiment_id": "p4-04-correction-strategy-comparison",
    "file": "research/results/p4-04-correction-strategy-comparison.json",
-   "file_sha256": "43e291502faf0c2fe5d42694279f26e1196a89b3e8ebb087297a613f3ae1dbb6",
+   "file_sha256": "0485318b922d82d2653883b82a91ba1d3a127a1a7576857f92e6de9dde4d9b2b",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,
@@ -645577,7 +645577,7 @@
   {
    "experiment_id": "p4-05-selective-correction-demo",
    "file": "research/results/p4-05-selective-correction-demo.json",
-   "file_sha256": "87fd81bd31d2d1908f1165b20910f0be50cb20f50bb1ef5678383b9ad7323df2",
+   "file_sha256": "8b888c352d12ab9c67c630caa65f2a1ce386316863d130746357b8273c55293e",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": "2fbfb4f94608631eec6ad9d20224d0cc3a3a859e",
@@ -645595,7 +645595,7 @@
   {
    "experiment_id": "p4-06-provenance-dispute-demo",
    "file": "research/results/p4-06-provenance-dispute-demo.json",
-   "file_sha256": "07a29e9fe8a218f8230caf4b2eced2ec73083803471ae4b9eadfcbff2b444cf0",
+   "file_sha256": "3764de85ee17d926cba46d1736d68a6249d022e8fd3cfeabcce9dc370e744274",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": "cfd52a1b959e8b37b5571b54df6b265801ef7f08",
@@ -645613,7 +645613,7 @@
   {
    "experiment_id": "p4-07-product-fit",
    "file": "research/results/p4-07-product-fit.json",
-   "file_sha256": "73bf4b43cf320904443eb858fe2e37e70d43df6b8e2db2e23faa2b2f40d9abd3",
+   "file_sha256": "5061b92ba0b724d4ef9a3bc586c61cbc3379cb1dccbaa5855ac542bdd05a275e",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": "14e2d14b11f77ae79ee2debfdda4156218a005f9",
@@ -645631,7 +645631,7 @@
   {
    "experiment_id": "p4-08-local-footprint",
    "file": "research/results/p4-08-local-footprint.json",
-   "file_sha256": "747bd79ba9a2f4540fc671c39e9eb4ecbf3911160fc75f04827d12b52420af03",
+   "file_sha256": "e55882103a14ac27f524c8d1796b8af7636070205a9d130ebf6e5a342e66425d",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,
@@ -646717,7 +646717,7 @@
   {
    "experiment_id": "r4-09-worst-seed-reporting",
    "file": "research/results/r4-09-worst-seed-reporting.json",
-   "file_sha256": "0844b6eacdcfd1c634daa5d70ee00acf0b8e576b058404dc6c28e322f79747cf",
+   "file_sha256": "381234628ef5305584142643b08821e2dffcf53fc05f0f2d6debc8834e3cabca",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": "research/prereg/r4-08-matched-resource-budget-v1.md",
    "git_sha": "47a233f2107e8d7c54bf03c33884834b2dbc583e",

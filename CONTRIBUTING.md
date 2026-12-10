@@ -6,6 +6,29 @@ The implementation uses `src/memory_fabric`. Use `python -m pip install -e .` fo
 interactive development. Source test packages add that source root explicitly;
 clean-wheel acceptance clears source-path overrides and runs outside the checkout.
 
+## Repository layout
+
+| folder | what it holds |
+|---|---|
+| [`src/memory_fabric/`](src/memory_fabric/) | The product: library, CLI, servers and dashboard. The only code in the `memory-fabric` wheel |
+| [`tests/`](tests/) | The test suite for the product, the tools and the research harnesses |
+| [`docs/`](docs/README.md) | Every current document: guides, reference, operations, architecture, the schema spec and the roadmap |
+| [`examples/`](examples/README.md) | Runnable integration examples |
+| [`deploy/`](deploy/), `Dockerfile` | Docker, Compose and Helm |
+| [`labs/`](labs/README.md) | `memory-fabric-labs`, the separately released research package (causal replay, Vega) |
+| [`memeval/`](memeval/), [`benchmarks/`](benchmarks/) | The evaluation library and the benchmark harnesses |
+| [`experiments/`](experiments/) | Registered experiment harnesses. Each writes to `research/results/` |
+| [`research/`](research/SCORECARD.md) | Pre-registrations, results with their raw rows, and the scorecard |
+| [`qualification/`](qualification/), [`product/`](product/) | Release qualification records and the capability registry |
+| [`tools/`](tools/) | Generators, checkers and the release gate used by CI |
+| [`archive/`](archive/README.md) | Retired code and superseded documents, kept for history. Not built, linted or tested |
+
+Only files that tools look for at the root stay there: README, AGENTS.md,
+CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, LICENSE and the build files.
+Everything else that is prose goes in `docs/`. Retire material by moving it to
+`archive/` and listing it in [archive/README.md](archive/README.md), not by
+deleting it.
+
 ## Before you push
 
 ```bash
