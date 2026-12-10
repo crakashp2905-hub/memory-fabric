@@ -7,7 +7,7 @@ pilot on three instances outside the sample checks the wiring and is not counted
 
 Every LongMemEval number in this project is **retrieval recall**, and every one
 of those results says it is not comparable with answer accuracy
-([longmemeval.md](../results/longmemeval.md)). R6, "better retrieval produces
+([longmemeval.md](../../../research/results/longmemeval.md)). R6, "better retrieval produces
 better answers", was inconclusive on dev and abandoned on test, and its
 benchmark was written here. The live validation of 2026-12-08 checked the
 product's invariants on a synthetic world and had no comparison arm.

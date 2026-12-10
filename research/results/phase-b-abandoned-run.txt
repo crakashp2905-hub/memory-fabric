@@ -1,7 +1,7 @@
 Phase B: what should cross a federation boundary?
 model=qwen2.5:3b  seeds=[0, 1, 2, 3, 4]  rounds=12  arms=['isolated', 'share_all', 'share_all_propagate', 'share_overlap', 'share_overlap_propagate', 'share_valued', 'share_valued_overlap', 'oracle_share']
 territories={'north': ('cold_store', 'urban'), 'south': ('coastal', 'urban'), 'east': ('cold_store', 'coastal'), 'west': ('urban',)}
-prereg: docs/research/prereg/phase-b-federated-agents.md
+prereg: research/prereg/phase-b-federated-agents.md
 
   seed 0: writing each agent's own corpus...
     north  12 lessons (2 poisoned), sites ('cold_store', 'urban')

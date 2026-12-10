@@ -1,7 +1,7 @@
 # Result — H2: credit-driven forgetting does not beat a smoothed success rate
 
-- **Pre-registration:** [../prereg/h2-credit-driven-retention.md](../prereg/h2-credit-driven-retention.md), with a dated amendment made before any run.
-- **Run:** 2026-10-01, 10 seeds, 2000 warm-up + 2000 evaluation episodes per arm. Raw output: [h2-run.txt](../../../research/results/h2-run.txt).
+- **Pre-registration:** [../prereg/h2-credit-driven-retention.md](../../docs/research/prereg/h2-credit-driven-retention.md), with a dated amendment made before any run.
+- **Run:** 2026-10-01, 10 seeds, 2000 warm-up + 2000 evaluation episodes per arm. Raw output: [h2-run.txt](h2-run.txt).
 - **Reproduce:** `python -m experiments.h2`
 
 ## Verdict: **KILLED**
@@ -73,7 +73,7 @@ The five from the pre-registration stand. Two are now material rather than theor
 
 ## Appendix — exploratory budget sweep (post-hoc, **not** pre-registered)
 
-Raw output: [h2-budget-sweep.txt](../../../research/results/h2-budget-sweep.txt) · `python -m experiments.h2 --budget-sweep --seeds 5`
+Raw output: [h2-budget-sweep.txt](h2-budget-sweep.txt) · `python -m experiments.h2 --budget-sweep --seeds 5`
 
 Limitation 1 above says the registered budget was a single point. This sweeps it. **It cannot overturn the verdict** — the registered test ran at budget 40 and failed — and choosing a budget after seeing which one wins is precisely the move pre-registration exists to prevent. It is reported to decide whether a *differently registered* test is worth running.
 

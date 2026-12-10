@@ -18,6 +18,11 @@ from benchmarks.manifest import read_all, validate
 from benchmarks.registry import load, notes
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _located(rel: str) -> str:
+    """Where a registry path is now: research write-ups moved under docs/, data did not."""
+    return rel if (ROOT / rel).exists() or not (ROOT / "docs" / rel).exists() else f"docs/{rel}"
 OUT = ROOT / "docs" / "research" / "results" / "BENCHMARK_SCOREBOARD.md"
 
 
@@ -87,7 +92,8 @@ def render() -> str:
             ours = f"run `{m['run_id']}` at `{m['repo_commit']}`"
             decision = m["decision"]
         elif s["run_status"] == "RUN":
-            ours = ", ".join(f"[{Path(r).name or r}]({'../../' + r})" for r in s.get("results", [])) or "see registry"
+            ours = ", ".join(f"[{Path(r).name or r}]({'../../../' + _located(r)})"
+                             for r in s.get("results", [])) or "see registry"
             decision = "recorded elsewhere"
         else:
             ours = f"not run: {s['reason']}"

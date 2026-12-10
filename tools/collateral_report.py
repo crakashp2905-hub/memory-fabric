@@ -19,7 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 RESULTS = ROOT / "research" / "results"
-OUT = RESULTS / "collateral-damage.md"
+OUT = ROOT / "docs" / "research" / "results" / "collateral-damage.md"
 
 
 def _load(name: str) -> Any:

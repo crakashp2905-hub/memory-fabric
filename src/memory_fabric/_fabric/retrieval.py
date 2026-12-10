@@ -491,7 +491,7 @@ class RetrievalMixin(FabricCore):
         **20% of the turns and 19 points of turn recall**, because the evidence
         for an ordering question is spread across the whole history and some of
         it postdates the moment the question is asked
-        (`docs/research/results/longmemeval.md`). An earlier version of this
+        (`research/results/longmemeval.md`). An earlier version of this
         docstring recommended passing the event time without qualification,
         and every internal benchmark agreed with it because none of them put
         evidence after the task's event time. It took an external benchmark to

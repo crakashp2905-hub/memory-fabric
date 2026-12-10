@@ -209,7 +209,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/phase-a-real-agent-benchmark.md",
+          "path": "research/prereg/phase-a-real-agent-benchmark.md",
           "sha256": "6a4e2554f1ee5c6746c826dcdfe48978df488fc950b3c945bf6f43f9c43b67cb"
         },
         "result": {
@@ -255,7 +255,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/phase-a-prime-attribution.md",
+          "path": "research/prereg/phase-a-prime-attribution.md",
           "sha256": "a6d303135700f455bd991dda7fc9775ae661e82dc55e0900cf135e36c70cf34a"
         },
         "result": {
@@ -300,7 +300,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/phase-b-federated-agents.md",
+          "path": "research/prereg/phase-b-federated-agents.md",
           "sha256": "4a295a1c64dda0bc7d9b102e57dbc895852550ff4780c79027008ce3495e2522"
         },
         "result": {
@@ -342,7 +342,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/phase-c-memory-ecology.md",
+          "path": "research/prereg/phase-c-memory-ecology.md",
           "sha256": "0c59cba8071fd72fcae82ea38f0aeb66c59f73e8b2b2549e029036f325f2b3f6"
         },
         "result": {
@@ -399,7 +399,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/p3b-agent-teams.md",
+          "path": "research/prereg/p3b-agent-teams.md",
           "sha256": "4e47babebe4a17a27ed3e5f28bb45e6d70f31f76332b35bc1c27484be321d5eb"
         },
         "result": {
@@ -462,7 +462,7 @@
       },
       "artifacts": {
         "registration": {
-          "path": "docs/research/prereg/r6-downstream-retrieval.md",
+          "path": "research/prereg/r6-downstream-retrieval.md",
           "sha256": "d79a252c30134849b767f172ddc7996b7db670e7cd0d025d266d013500ad1b4e"
         },
         "result": {

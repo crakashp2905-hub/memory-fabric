@@ -77,7 +77,7 @@ This is an artifact of toy-sized content, not a finding against the protocol: me
 **Two arms were added after the registered design, both disclosed and neither entering the §6 decision rule:**
 
 - `random_probe`, a control that can only make the hypothesis *harder* to support. Added when a smoke run showed selective keeps about half the imports, raising the possibility that its advantage came from carrying fewer memories rather than choosing better ones.
-- `fed_oracle`, added because without a ceiling the magnitude of any margin is unreadable — the lesson from [H2](h2-credit-driven-retention.md), where the oracle revealed the naive baseline was already capturing 93% of what was available. It is what showed the registered threshold to be unpassable.
+- `fed_oracle`, added because without a ceiling the magnitude of any margin is unreadable — the lesson from [H2](../../../research/results/h2-credit-driven-retention.md), where the oracle revealed the naive baseline was already capturing 93% of what was available. It is what showed the registered threshold to be unpassable.
 
 **A smoke run on 3 seeds suggested selective sat on the oracle at o≥0.5. The 10-seed run does not support that** — selective captures 15–41%. The smoke figure was noise, and it is recorded here because it was briefly believed.
 

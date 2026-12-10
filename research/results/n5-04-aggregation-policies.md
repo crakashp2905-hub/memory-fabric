@@ -1,6 +1,6 @@
 # N5-04 aggregation policy benchmark
 
-Protocol: `docs/research/prereg/n5-04-aggregation-policies-v1.md`. The pilot used 100 tasks; held-out evaluation used 2500 tasks across seeds 201, 202, 203, 204, 205. Pilot degeneracy stop: **False**.
+Protocol: `research/prereg/n5-04-aggregation-policies-v1.md`. The pilot used 100 tasks; held-out evaluation used 2500 tasks across seeds 201, 202, 203, 204, 205. Pilot degeneracy stop: **False**.
 
 Evidence-quality mean headroom share: **0.726** (registered target 0.250; target met: **True**).
 

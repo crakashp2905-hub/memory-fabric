@@ -23,7 +23,7 @@
     "benchmarks/agent_scale.py": "d27b8fa010335b6e8ca8dc0a0d5f84a6c8ee4ca3e23a70b74857409f779700d7",
     "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
     "benchmarks/matched_agent_arms.py": "fd745985ef48690afc9b5c46bf1ff4b85d0d1c71a9bc112495031ed6a0c1506e",
-    "docs/research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342"
+    "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342"
   },
   "invariant_failures": [],
   "least_agent_fairness_passed": true,
@@ -314,7 +314,7 @@
       "least_agent_success_max_regression": 0.1,
       "least_high_risk_agent_success_max_regression": 0.1
     },
-    "preregistration": "docs/research/prereg/heldout-agent-qualification-v1.md",
+    "preregistration": "research/prereg/heldout-agent-qualification-v1.md",
     "primary": {
       "gain_comparison": "strictly_greater_than_strongest_non_oracle_baseline",
       "minimum_aggregate_gain": 0.0,

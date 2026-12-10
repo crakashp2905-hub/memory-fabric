@@ -3,7 +3,7 @@
 Produced by `python -m benchmarks.memoryworld2` at commit `9260e482e058`; seeds 1, 2, 3, 4, 5;
 20 facts × 3 validity periods, 30% recorded wrong and corrected later, recordings
 in shuffled order. 60 questions of each kind per seed. No model; no claim registered.
-Raw numbers: [int01-memoryworld2.json](../../../research/results/int01-memoryworld2.json).
+Raw numbers: [int01-memoryworld2.json](int01-memoryworld2.json).
 
 | question | overwrite | valid time (`retrieve(as_of=t)`) | bitemporal (replay to τ, then at t) | oracle |
 |---|---|---|---|---|

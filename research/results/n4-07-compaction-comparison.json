@@ -10,7 +10,7 @@
     "script_sha256": "5fa3e66fd718b3ba1038fcfce7e03c44582180bc4b65fcad0907307f40009dbf",
     "preregistration_sha256": "31141b799bb033165092d6e07cd552d9cf490230abfb56bb921e06bc29185c51"
   },
-  "preregistration": "docs/research/prereg/n4-07-compaction-comparison-v1.md",
+  "preregistration": "research/prereg/n4-07-compaction-comparison-v1.md",
   "dataset": {
     "seeds": [
       11,

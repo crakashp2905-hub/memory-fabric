@@ -1400,7 +1400,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/e1-exhaustive-enumeration.md"
+      "path": "research/prereg/e1-exhaustive-enumeration.md"
     },
     {
       "change": "M",
@@ -1436,7 +1436,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/p3b-agent-teams.md"
+      "path": "research/prereg/p3b-agent-teams.md"
     },
     {
       "change": "M",
@@ -1444,15 +1444,15 @@
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/phase-b-federated-agents.md"
+      "path": "research/prereg/phase-b-federated-agents.md"
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/r2a-feature-reranker.md"
+      "path": "research/prereg/r2a-feature-reranker.md"
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/r3-best-retriever.md"
+      "path": "research/prereg/r3-best-retriever.md"
     },
     {
       "change": "M",
@@ -1492,7 +1492,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/prereg/x1-extraction-at-ingest.md"
+      "path": "research/prereg/x1-extraction-at-ingest.md"
     },
     {
       "change": "M",
@@ -1520,7 +1520,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/results/longmemeval.md"
+      "path": "research/results/longmemeval.md"
     },
     {
       "change": "M",
@@ -1544,7 +1544,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/results/p4-envelope.md"
+      "path": "research/results/p4-envelope.md"
     },
     {
       "change": "M",
@@ -1580,7 +1580,7 @@
     },
     {
       "change": "M",
-      "path": "docs/research/results/v1-claim-validation.md"
+      "path": "research/results/v1-claim-validation.md"
     },
     {
       "change": "M",

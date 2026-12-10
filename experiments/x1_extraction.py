@@ -1,6 +1,6 @@
 """X1 — extraction at ingest, on the two families nothing else reaches.
 
-Registered in `docs/research/prereg/x1-extraction-at-ingest.md`.
+Registered in `research/prereg/x1-extraction-at-ingest.md`.
 
 `multi_hop_4` scores **0.000 sufficiency for every arm measured** at k=3, 5 and
 10 on both splits: similarity cannot express what one memory *modifies*.

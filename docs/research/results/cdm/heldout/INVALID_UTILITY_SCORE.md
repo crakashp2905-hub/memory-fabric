@@ -7,5 +7,5 @@ an upper bound. Preserve the raw files for audit, but do not use their utility
 summaries as evidence. Posterior parity remains a separate valid code-path
 check. The corrected v2 protocol and fresh held-out seeds are in
 `docs/research/prereg/cdm-r4-decision-outcome-impact.md`,
-`docs/research/prereg/cdm-r5-evaluator-executor-ablations.md`, and
+`research/prereg/cdm-r5-evaluator-executor-ablations.md`, and
 `research/results/cdm/heldout-v2/`.

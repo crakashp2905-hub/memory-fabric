@@ -2,7 +2,7 @@
 
 `python -m experiments.product_bench` (seed 7, sizes 1k / 5k / 20k), code at
 `637f26a` plus the benchmark itself, Windows 11, Python 3.13.5, SQLite on local
-disk, one process. Raw: [product-bench.json](../../../research/results/product-bench.json). CI re-runs
+disk, one process. Raw: [product-bench.json](product-bench.json). CI re-runs
 it on Linux for every commit on main, into that commit's release evidence
 bundle (`RELEASE_REPORT.md`). Not pre-registered; no threshold.
 

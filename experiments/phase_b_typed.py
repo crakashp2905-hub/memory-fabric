@@ -1,6 +1,6 @@
 """Phase B: what should cross a federation boundary?
 
-Pre-registration: docs/research/prereg/phase-b-federated-agents.md.
+Pre-registration: research/prereg/phase-b-federated-agents.md.
 
 Four agents with partially overlapping territories, each holding only what it
 learned at its own sites, so every agent holds lessons that are true for it and
@@ -622,7 +622,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("Phase B: what should cross a federation boundary?")
     print(f"model={model}  seeds={seeds}  rounds={rounds}  arms={arms}")
     print(f"territories={TERRITORIES}")
-    print("prereg: docs/research/prereg/phase-b-federated-agents.md\n")
+    print("prereg: research/prereg/phase-b-federated-agents.md\n")
 
     embedder = OllamaEmbedder(client)
     pooled: dict[str, BArm] = {arm: BArm(arm) for arm in arms}

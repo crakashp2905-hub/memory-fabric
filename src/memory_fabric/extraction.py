@@ -1,6 +1,6 @@
 """Structure extracted from a memory at write time.
 
-Registered in `docs/research/prereg/x1-extraction-at-ingest.md`.
+Registered in `research/prereg/x1-extraction-at-ingest.md`.
 
 ## The gap, in one line
 

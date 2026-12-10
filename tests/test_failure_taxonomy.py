@@ -17,14 +17,14 @@ class FailureTaxonomy(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_all_source_records_exist(self) -> None:
-        for path in ("docs/research/results/h2-credit-driven-retention.md",
+        for path in ("research/results/h2-credit-driven-retention.md",
                      "docs/research/prereg/h2-credit-driven-retention.md",
                      "docs/research/results/phase-a-real-agent-benchmark.md",
-                     "docs/research/prereg/phase-a-real-agent-benchmark.md",
+                     "research/prereg/phase-a-real-agent-benchmark.md",
                      "docs/research/results/phase-a-prime-attribution.md",
-                     "docs/research/prereg/phase-a-prime-attribution.md",
+                     "research/prereg/phase-a-prime-attribution.md",
                      "docs/research/results/phase-b-federated-agents.md",
-                     "docs/research/prereg/phase-b-federated-agents.md"):
+                     "research/prereg/phase-b-federated-agents.md"):
             self.assertTrue((ROOT / path).is_file(), path)
 
 

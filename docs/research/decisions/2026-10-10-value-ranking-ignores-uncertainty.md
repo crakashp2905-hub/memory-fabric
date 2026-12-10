@@ -45,14 +45,14 @@ that the behaviour was known and characterised before their numbers were seen.
 ## What it means for the results
 
 **PA′'s `fabric_contrastive`.** Its deficit against the pooled baseline cannot
-be attributed to its withdrawal rule. [PA′'s registration](../prereg/phase-a-prime-attribution.md)
+be attributed to its withdrawal rule. [PA′'s registration](../../../research/prereg/phase-a-prime-attribution.md)
 §3 already stated that confound in advance — "a loss by this arm cannot be
 cleanly attributed between the withdrawal rule and the exploration it requires"
 — and this is the specific mechanism behind it. The arm's number stands as a
 measurement of *that whole configuration*, not of contrastive withdrawal.
 
 **Phase B.** The exposure policy is held constant across every arm by
-[amendment](../prereg/phase-b-federated-agents.md), so the defect applies
+[amendment](../../../research/prereg/phase-b-federated-agents.md), so the defect applies
 uniformly and cannot bias one sharing policy against another. It does lower
 every arm including `oracle_share`, and PB1's threshold is a share of that
 ceiling's headroom, so the comparison remains well-posed while the absolute

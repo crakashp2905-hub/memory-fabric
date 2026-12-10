@@ -76,7 +76,7 @@ independent evaluator (docs/INDEPENDENT_EVALUATION.md).
 **Registered after the post-hoc run on seeds 1–5 and before seeds 6–10 were
 run.** The registered run (seeds 1–5) found three product defects (F1–F3)
 and the first repair a fourth (F4, a budget overrun); see
-`docs/research/results/gme-matrix.md`. The repaired code was then run post hoc on
+`research/results/gme-matrix.md`. The repaired code was then run post hoc on
 the same seeds, which cannot confirm anything: the repairs were made by
 looking at those seeds.
 

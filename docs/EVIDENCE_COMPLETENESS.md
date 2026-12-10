@@ -36,7 +36,7 @@ Corpus changes during evaluation invalidate completeness and withdrawn matches
 are removed. Certificates are historical diagnostics, not reusable access grants.
 
 The registered study design and frozen corpus are in
-`docs/research/prereg/ecv1-design.md` and `benchmarks/completeness_data.py`.
+`research/prereg/ecv1-design.md` and `benchmarks/completeness_data.py`.
 Development lexical retrieval saturated the measured oracle, so no attainable
 improvement threshold was registered. See the raw development/held-out data
 and the INCONCLUSIVE decision in `research/results/ecv1-test.json` and

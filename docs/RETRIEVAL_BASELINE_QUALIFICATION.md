@@ -1,7 +1,7 @@
 # Retrieval baseline qualification
 
 E3-02 is qualified by the held-out LongMemEval `s` split reported in
-`docs/research/results/longmemeval.md`:
+`research/results/longmemeval.md`:
 
 - 500 third-party questions with author-provided turn evidence;
 - six reported question families;

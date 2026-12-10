@@ -31,7 +31,7 @@ The closest work to ours. Combines Leave-One-Out screening with sampled Shapley 
 
 **Effect here:** **causal attribution for memory clearance is not novel.** This is the strongest single correction to our positioning.
 
-**But our killed H2 is a direct observation about it.** MeClear's baseline is LOO. [H2](results/h2-credit-driven-retention.md) found that a smoothed usage-success rate *matches* a propensity-corrected amortized estimator for the retention decision, and captures 93% of what a perfect oracle achieves — because harm is directly visible in raw outcomes, so debiasing buys little at the single threshold a budget decision asks about. **An attribution method that beats LOO has not yet been shown to beat the cheap baseline.** That is a testable criticism, and it costs nothing to run.
+**But our killed H2 is a direct observation about it.** MeClear's baseline is LOO. [H2](../../research/results/h2-credit-driven-retention.md) found that a smoothed usage-success rate *matches* a propensity-corrected amortized estimator for the retention decision, and captures 93% of what a perfect oracle achieves — because harm is directly visible in raw outcomes, so debiasing buys little at the single threshold a budget decision asks about. **An attribution method that beats LOO has not yet been shown to beat the cheap baseline.** That is a testable criticism, and it costs nothing to run.
 
 ### MemBuilder (ACL 2026, long paper 1284)
 Shen, Wu, Lai, Lian & Rao. *Reinforcing LLMs for Long-Term Memory Construction via Attributed Dense Rewards.*

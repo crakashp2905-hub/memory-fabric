@@ -387,7 +387,7 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
+        "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md",
         "benchmarks/n2_09_decision_quality.py",
         "tests/test_n2_09_decision_quality.py",
         "research/results/n2-09-decision-quality.json",
@@ -896,7 +896,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "docs/research/results/longmemeval.md",
+        "research/results/longmemeval.md",
         "experiments/longmemeval_bench.py",
         "docs/RETRIEVAL_BASELINE_QUALIFICATION.md",
         "tests/test_retrieval_baseline_contract.py"
@@ -3143,7 +3143,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/research/prereg/offline-10-families-v1.md"
+        "research/prereg/offline-10-families-v1.md"
       ],
       "limitations": [
         "This is a frozen preregistration contract. It does not claim the benchmark families have been executed or that model-agent performance has been measured."
@@ -3303,7 +3303,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "research/results/grand-50-agent-baseline-reproduction-v2.json",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "benchmarks/false_withholding.py",
         "research/results/r2-false-withholding-ablation.json",
         "benchmarks/pr30_case_extractor.py",
@@ -3323,7 +3323,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/false_withholding.py",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "tests/test_false_withholding.py",
         "research/results/r2-false-withholding-tests.xml",
         "research/results/r2-false-withholding-ablation.json"
@@ -3354,7 +3354,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/false_withholding.py",
-        "docs/research/prereg/r2-false-withholding-v1.md",
+        "research/prereg/r2-false-withholding-v1.md",
         "tests/test_false_withholding.py",
         "research/results/r2-false-withholding-tests.xml",
         "research/results/r2-false-withholding-ablation.json"
@@ -3449,7 +3449,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/withholding_promotion_gate.py",
-        "docs/research/prereg/r2-withholding-promotion-gate-v1.md",
+        "research/prereg/r2-withholding-promotion-gate-v1.md",
         "docs/WITHHOLDING_PROMOTION_GATE.md",
         "tests/test_withholding_promotion_gate.py",
         "research/results/r2-10-promotion-gate-tests.xml",
@@ -3485,7 +3485,7 @@
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "benchmarks/agent_scale.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "docs/MATCHED_AGENT_ARMS.md",
         "tests/test_matched_agent_arms.py",
         "research/results/r3-02-matched-agent-arms-tests.xml",
@@ -3519,7 +3519,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/correction_timing.py",
-        "docs/research/prereg/correction-timing-v1.md",
+        "research/prereg/correction-timing-v1.md",
         "docs/CORRECTION_TIMING_BENCHMARK.md",
         "tests/test_correction_timing.py",
         "research/results/r3-04-correction-timing-tests.xml",
@@ -3536,7 +3536,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/minority_source.py",
-        "docs/research/prereg/minority-source-v1.md",
+        "research/prereg/minority-source-v1.md",
         "docs/MINORITY_SOURCE_BENCHMARK.md",
         "tests/test_minority_source.py",
         "research/results/r3-05-minority-source-tests.xml",
@@ -3604,7 +3604,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-heldout-agent-qualification-tests.xml",
         "research/results/r3-09-10-heldout-qualification.json"
@@ -3621,7 +3621,7 @@
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_matched_agent_arms.py",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-heldout-agent-qualification-tests.xml",
@@ -3653,7 +3653,7 @@
       "evidence_paths": [
         "benchmarks/paired_agent_bootstrap.py",
         "benchmarks/stats.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "tests/test_paired_agent_bootstrap.py",
         "research/results/r3-02-matched-agent-arms.json",
         "research/results/r4-02-paired-agent-bootstrap.json"
@@ -3670,7 +3670,7 @@
       "evidence_paths": [
         "benchmarks/paired_agent_bootstrap.py",
         "benchmarks/threshold_registry.py",
-        "docs/research/prereg/matched-agent-arms-v1.md",
+        "research/prereg/matched-agent-arms-v1.md",
         "tests/test_paired_agent_bootstrap.py",
         "research/results/r3-02-matched-agent-arms.json",
         "research/results/r4-02-paired-agent-bootstrap.json"
@@ -3703,7 +3703,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md",
+        "research/prereg/r4-08-matched-resource-budget-v1.md",
         "tests/test_matched_agent_arms.py",
         "tools/r5_06_pareto_qualification.py",
         "research/results/r5-06-pareto-qualification.json"
@@ -3719,7 +3719,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
-        "docs/research/prereg/r4-08-matched-resource-budget-v1.md",
+        "research/prereg/r4-08-matched-resource-budget-v1.md",
         "tests/test_r5_06_pareto_qualification.py",
         "tools/r5_06_pareto_qualification.py",
         "research/results/r5-06-pareto-qualification.json"
@@ -3735,7 +3735,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "experiments/r4_05_adversarial_cases.py",
-        "docs/research/prereg/r4-05-adversarial-cases-v1.md",
+        "research/prereg/r4-05-adversarial-cases-v1.md",
         "tests/test_r4_05_adversarial_cases.py",
         "research/results/r4-05-adversarial-cases.json"
       ],
@@ -3751,7 +3751,7 @@
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
         "tools/r4_06_randomization_qualification.py",
-        "docs/research/prereg/r4-06-order-randomization-v1.md",
+        "research/prereg/r4-06-order-randomization-v1.md",
         "tests/test_matched_agent_arms.py",
         "tests/test_r4_05_adversarial_cases.py",
         "research/results/r4-06-randomization-qualification.json",
@@ -3769,7 +3769,7 @@
       "evidence_paths": [
         "benchmarks/threshold_registry.py",
         "benchmarks/heldout_agent_qualification.py",
-        "docs/research/prereg/heldout-agent-qualification-v1.md",
+        "research/prereg/heldout-agent-qualification-v1.md",
         "tests/test_threshold_registry.py",
         "tests/test_heldout_agent_qualification.py",
         "research/results/r3-09-10-heldout-qualification.json"
@@ -4030,7 +4030,7 @@
         "tests/test_compaction.py",
         "tests/test_hierarchical_compaction.py",
         "research/results/n4-03-compaction-size.json",
-        "docs/research/results/n4-03-compaction-size.md",
+        "research/results/n4-03-compaction-size.md",
         "research/results/n4-03-compaction-tests.xml",
         "research/results/n4-03-compaction-tests.txt"
       ],
@@ -4049,7 +4049,7 @@
         "tests/test_compaction_contested_facts.py",
         "experiments/n4_04_contested_compaction.py",
         "research/results/n4-04-contested-compaction.json",
-        "docs/research/results/n4-04-contested-compaction.md",
+        "research/results/n4-04-contested-compaction.md",
         "research/results/n4-04-contested-tests.xml"
       ],
       "limitations": [
@@ -4069,7 +4069,7 @@
         "experiments/n4_05_temporal_compaction.py",
         "docs/API.md",
         "research/results/n4-05-temporal-compaction.json",
-        "docs/research/results/n4-05-temporal-compaction.md",
+        "research/results/n4-05-temporal-compaction.md",
         "research/results/n4-05-temporal-tests.xml",
         "research/results/n4-05-compaction-regression.xml"
       ],
@@ -4089,7 +4089,7 @@
         "experiments/n4_06_budgeted_compaction.py",
         "docs/API.md",
         "research/results/n4-06-budgeted-compaction.json",
-        "docs/research/results/n4-06-budgeted-compaction.md",
+        "research/results/n4-06-budgeted-compaction.md",
         "research/results/n4-06-budget-tests.xml",
         "research/results/n4-06-compaction-regression.xml"
       ],
@@ -4105,11 +4105,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n4-07-compaction-comparison-v1.md",
+        "research/prereg/n4-07-compaction-comparison-v1.md",
         "experiments/n4_07_compaction_comparison.py",
         "tests/test_n4_07_compaction_comparison.py",
         "research/results/n4-07-compaction-comparison.json",
-        "docs/research/results/n4-07-compaction-comparison.md",
+        "research/results/n4-07-compaction-comparison.md",
         "research/results/n4-07-compaction-tests.xml"
       ],
       "limitations": [
@@ -4129,7 +4129,7 @@
         "experiments/n4_08_lossy_compaction.py",
         "docs/API.md",
         "research/results/n4-08-lossy-compaction.json",
-        "docs/research/results/n4-08-lossy-compaction.md",
+        "research/results/n4-08-lossy-compaction.md",
         "research/results/n4-08-lossy-compaction-tests.xml",
         "research/results/n4-08-compaction-regression.xml"
       ],
@@ -4145,12 +4145,12 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/research/prereg/n4-09-summary-refresh-v1.md",
+        "research/prereg/n4-09-summary-refresh-v1.md",
         "src/memory_fabric/compaction.py",
         "experiments/n4_09_summary_refresh.py",
         "tests/test_n4_09_summary_refresh.py",
         "research/results/n4-09-summary-refresh.json",
-        "docs/research/results/n4-09-summary-refresh.md",
+        "research/results/n4-09-summary-refresh.md",
         "research/results/n4-09-summary-refresh-tests.xml",
         "research/results/n4-09-compaction-regression.xml"
       ],
@@ -4187,7 +4187,7 @@
         "experiments/n5_01_origin_clusters.py",
         "docs/API.md",
         "research/results/n5-01-origin-clusters.json",
-        "docs/research/results/n5-01-origin-clusters.md",
+        "research/results/n5-01-origin-clusters.md",
         "research/results/n5-01-origin-cluster-tests.xml",
         "research/results/n5-01-consensus-regression.xml"
       ],
@@ -4206,7 +4206,7 @@
         "tests/test_n5_02_hypothesis_preservation.py",
         "experiments/n5_02_hypothesis_preservation.py",
         "research/results/n5-02-hypothesis-preservation.json",
-        "docs/research/results/n5-02-hypothesis-preservation.md",
+        "research/results/n5-02-hypothesis-preservation.md",
         "research/results/n5-02-hypothesis-tests.xml",
         "research/results/n5-02-hypothesis-regression.xml"
       ],
@@ -4239,12 +4239,12 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n5-04-aggregation-policies-v1.md",
+        "research/prereg/n5-04-aggregation-policies-v1.md",
         "experiments/n5_04_aggregation.py",
         "tests/test_n5_04_aggregation.py",
         "research/results/n5-04-aggregation-tests.xml",
         "research/results/n5-04-aggregation-policies.json",
-        "docs/research/results/n5-04-aggregation-policies.md",
+        "research/results/n5-04-aggregation-policies.md",
         "research/results/n5-04-aggregation-manifest.json"
       ],
       "limitations": [
@@ -4266,7 +4266,7 @@
         "tests/test_n5_05_disagreement_budget.py",
         "experiments/n5_05_disagreement_budget.py",
         "research/results/n5-05-disagreement-budget.json",
-        "docs/research/results/n5-05-disagreement-budget.md",
+        "research/results/n5-05-disagreement-budget.md",
         "research/results/n5-05-disagreement-tests.xml",
         "research/results/n5-05-context-regression.xml",
         "docs/SPEC.md",
@@ -4284,12 +4284,12 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "docs/research/prereg/n5-06-byzantine-agents-v1.md",
+        "research/prereg/n5-06-byzantine-agents-v1.md",
         "experiments/n5_06_byzantine_agents.py",
         "tests/test_n5_06_byzantine_agents.py",
         "research/results/n5-06-byzantine-tests.xml",
         "research/results/n5-06-byzantine-agents.json",
-        "docs/research/results/n5-06-byzantine-agents.md"
+        "research/results/n5-06-byzantine-agents.md"
       ],
       "limitations": [
         "The benchmark uses synthetic binary tasks and fixed source reliability rates; it does not estimate field behavior.",
@@ -4334,7 +4334,7 @@
         "research/results/n5-08-minority-origin-tests.xml",
         "research/results/n5-08-context-regression.xml",
         "research/results/n5-08-minority-origin.json",
-        "docs/research/results/n5-08-minority-origin.md"
+        "research/results/n5-08-minority-origin.md"
       ],
       "limitations": [
         "This deterministic contract fixture knows which value is correct; the store does not and keeps both alternatives in review.",
@@ -4357,7 +4357,7 @@
         "tests/test_freshness.py",
         "research/results/n5-09-partition-tests.xml",
         "research/results/n5-09-partition-freshness.json",
-        "docs/research/results/n5-09-partition-freshness.md"
+        "research/results/n5-09-partition-freshness.md"
       ],
       "limitations": [
         "The experiment uses real in-process lease, action-gate and retraction code with a deterministic clock; it is not a physical network partition or production availability measurement.",
@@ -4373,8 +4373,8 @@
       "evidence_paths": [
         "docs/research/prereg/h4-topology-and-diversity.md",
         "docs/research/results/h4-topology-and-diversity.md",
-        "docs/research/prereg/n5-10-false-consensus-recovery-v1.md",
-        "docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
+        "research/prereg/n5-10-false-consensus-recovery-v1.md",
+        "research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
         "experiments/n5_10_false_consensus_recovery.py",
         "tests/test_n5_10_false_consensus_recovery.py",
         "research/results/n5-10-experiment-tests.xml",

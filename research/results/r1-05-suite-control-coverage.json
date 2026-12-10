@@ -9,7 +9,7 @@
   "input_sha256": {
     "benchmarks/offline_research.py": "2597e98d82c096bccf2d3624ce1ff1125d4d43cb456fdd6557583b4945c3da64",
     "benchmarks/registry.json": "bbdaa2c42bc85d982ed66e00b4e86293c98957d180157ef55ded047c44063c72",
-    "docs/research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4",
+    "research/prereg/offline-10-families-v1.md": "6044be7f169c89f1e3eafe37672f05a66e69560867bf53e3f3ff7e837a794dd4",
     "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
     "tests/test_compaction.py": "b9eda2d488d8551f4209e44eedf55ab9b6c2a755b93970acfef737254294fd91",
     "tests/test_examples_run.py": "8fc869f565e4a1df286a86d23a69b2d0626613d54f0085263fbb93ad8bfebff8",

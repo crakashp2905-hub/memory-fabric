@@ -19,7 +19,7 @@
   },
   "input_sha256": {
     "benchmarks/minority_source.py": "cb723e8e070e279c241fff9d927a7dec0a15e59cdef35ca9da11d0faa187a336",
-    "docs/research/prereg/minority-source-v1.md": "d199c54b6cf7a6a531b08d8bfbcf0e799265b43cab382aa46d0bf3bf747740a4"
+    "research/prereg/minority-source-v1.md": "d199c54b6cf7a6a531b08d8bfbcf0e799265b43cab382aa46d0bf3bf747740a4"
   },
   "invariant_failures": [],
   "limitations": [

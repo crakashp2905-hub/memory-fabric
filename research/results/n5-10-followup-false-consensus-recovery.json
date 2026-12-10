@@ -597,7 +597,7 @@
   "acceptance_passed": true,
   "evidence_level": "SIMULATED",
   "preregistration": {
-    "path": "docs/research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
+    "path": "research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
     "sha256": "c05aac71990e41fbc5c75fa0797414d9c3efe35a926e54fe232fc50057ef1862",
     "git_commit": "80dae572db54032916adc52a3c540ae05d353f7d"
   },

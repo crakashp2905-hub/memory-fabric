@@ -31,7 +31,9 @@ package READMEs (`examples/`, `labs/`, `memeval/`, `archive/`). Data stays besid
 code that produces it, so a research report is in `docs/research/results/` and its raw
 rows are in `research/results/`. Some experiment scripts still write their report next
 to their rows when given an output directory; move the `.md` under `docs/` when you
-commit it. Retire material by moving it to
+commit it. The exception is a document that hash-pinned code or a run record reads by
+path (56 preregistrations and reports): it stays in `research/` where that record expects
+it, because moving it would break the evidence. Retire material by moving it to
 `archive/` and listing it in [archive/README.md](archive/README.md), not by
 deleting it.
 

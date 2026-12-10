@@ -4,7 +4,7 @@
 method arm ran under metric v2.** Harness: `experiments/gme_matrix.py`
 (`metric_version: 2`). Evaluation seeds **11–15** (never run before).
 Follows [gme-matrix.md](gme-matrix.md) and its result
-([../results/gme-matrix.md](../results/gme-matrix.md)).
+([../results/gme-matrix.md](../../../research/results/gme-matrix.md)).
 
 ## What changed since v1
 
