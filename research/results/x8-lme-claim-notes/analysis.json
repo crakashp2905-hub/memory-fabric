@@ -1,0 +1,161 @@
+{
+  "headroom": {
+    "ceiling": 0.7278,
+    "raw_evidence": 0.6111,
+    "question_aware_note": 0.5389,
+    "free": 0.4611,
+    "H": 0.2667,
+    "H_ci95": [
+      0.2037,
+      0.3333
+    ],
+    "8c_free_maxes_metric": false,
+    "proceed": true
+  },
+  "accuracy": {
+    "free": 0.4611,
+    "claims": 0.4648,
+    "oracle": 0.6111,
+    "oracle_note": 0.5389,
+    "ceiling": 0.7278
+  },
+  "by_reader": {
+    "free": {
+      "llama3.1:8b": 0.4722,
+      "qwen2.5:3b": 0.4722,
+      "gemma2:2b": 0.4389
+    },
+    "claims": {
+      "llama3.1:8b": 0.5,
+      "qwen2.5:3b": 0.4333,
+      "gemma2:2b": 0.4611
+    },
+    "oracle": {
+      "llama3.1:8b": 0.7,
+      "qwen2.5:3b": 0.5333,
+      "gemma2:2b": 0.6
+    },
+    "oracle_note": {
+      "llama3.1:8b": 0.4556,
+      "qwen2.5:3b": 0.6222,
+      "gemma2:2b": 0.5389
+    },
+    "ceiling": {
+      "llama3.1:8b": 0.7611,
+      "qwen2.5:3b": 0.7167,
+      "gemma2:2b": 0.7056
+    }
+  },
+  "primary": {
+    "claims_minus_free": 0.0037,
+    "ci95": [
+      -0.063,
+      0.0685
+    ],
+    "share_of_headroom": 0.0139,
+    "verdict": "INCONCLUSIVE"
+  },
+  "ceiling_minus_claims": [
+    0.263,
+    0.1907,
+    0.337
+  ],
+  "portability": {
+    "free": {
+      "D": 0.0056,
+      "ci95": [
+        -0.0333,
+        0.0463
+      ],
+      "verdict": "PORTABLE",
+      "matrix": {
+        "llama3.1:8b<-llama3.1:8b": 0.5167,
+        "llama3.1:8b<-qwen2.5:3b": 0.3667,
+        "llama3.1:8b<-gemma2:2b": 0.5333,
+        "qwen2.5:3b<-llama3.1:8b": 0.5167,
+        "qwen2.5:3b<-qwen2.5:3b": 0.4167,
+        "qwen2.5:3b<-gemma2:2b": 0.4833,
+        "gemma2:2b<-llama3.1:8b": 0.5,
+        "gemma2:2b<-qwen2.5:3b": 0.35,
+        "gemma2:2b<-gemma2:2b": 0.4667
+      }
+    },
+    "claims": {
+      "D": 0.0296,
+      "ci95": [
+        -0.0148,
+        0.0741
+      ],
+      "verdict": "INCONCLUSIVE",
+      "matrix": {
+        "llama3.1:8b<-llama3.1:8b": 0.6333,
+        "llama3.1:8b<-qwen2.5:3b": 0.45,
+        "llama3.1:8b<-gemma2:2b": 0.4167,
+        "qwen2.5:3b<-llama3.1:8b": 0.5,
+        "qwen2.5:3b<-qwen2.5:3b": 0.3833,
+        "qwen2.5:3b<-gemma2:2b": 0.4167,
+        "gemma2:2b<-llama3.1:8b": 0.5167,
+        "gemma2:2b<-qwen2.5:3b": 0.4,
+        "gemma2:2b<-gemma2:2b": 0.4667
+      }
+    }
+  },
+  "note_carries_short_answer": {
+    "free/llama3.1:8b": [
+      0.5429,
+      35
+    ],
+    "free/qwen2.5:3b": [
+      0.4286,
+      35
+    ],
+    "free/gemma2:2b": [
+      0.4286,
+      35
+    ],
+    "claims/llama3.1:8b": [
+      0.4857,
+      35
+    ],
+    "claims/qwen2.5:3b": [
+      0.4,
+      35
+    ],
+    "claims/gemma2:2b": [
+      0.4286,
+      35
+    ],
+    "oracle_note/llama3.1:8b": [
+      0.6,
+      35
+    ],
+    "oracle_note/qwen2.5:3b": [
+      0.6286,
+      35
+    ],
+    "oracle_note/gemma2:2b": [
+      0.5143,
+      35
+    ]
+  },
+  "note_chars": {
+    "free": 243.3,
+    "claims": 332.6
+  },
+  "oracle_beaten": {},
+  "note_cells_above_their_ceiling_cell": {
+    "free": 15,
+    "claims": 23
+  },
+  "judge": {
+    "checkable": 1050,
+    "agreement": 0.8257
+  },
+  "cost": {
+    "calls": 4140.0,
+    "prompt_tokens": 838782.0,
+    "completion_tokens": 91932.0,
+    "model_seconds": 37536.9
+  },
+  "commit": "62ce612ce25f53017354308226d1f0e4e489a1f9"
+}
