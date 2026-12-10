@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "2703fa1e3e9c1c2b8b76983a4b39527ae0da57d3",
+    "commit": "a66bbd5aaa2be2704860b6f68a41c7e58f3309a6",
     "dirty": true
   },
   "summary": {
@@ -72,9 +72,9 @@
         "research/results/e5-10-portable-paths.xml"
       ],
       "evidence_digests": {
-        "tools/offline_baseline.py": "b6224ffaa13199a2142607128ab57ba7ea244429e824ea3ecc285218f14483dd",
+        "tools/offline_baseline.py": "bd19382182ca21aa6f453d03efdd65e2b5586546eca10d3b5796517976bf864f",
         "tests/test_offline_baseline.py": "485240f6d8d697572eaca669dd86ea044f6a2e8fdb6c56019c16ac61bbb66075",
-        "research/offline_qualification/baseline.json": "419644d785cf372c2172ec9084c05a9ae33dfd907e1ed159af3140f8a9ce273c",
+        "research/offline_qualification/baseline.json": "1d20d2cf62b2bb7241a7e772bd1631dd23ae4cd7770b099f4b4b6fccdaca8355",
         "research/results/e5-10-portable-paths.xml": "c9903e4a9d079afd55da5ef27b51c1c563907b07baa868f724d43fd470feb7e9"
       },
       "evidence_issues": {},
@@ -219,7 +219,7 @@
         "research/results/e1-07-ledger-verification.xml"
       ],
       "evidence_digests": {
-        "tools/offline_qualification.py": "105b0875d91b14076e90c56c2f17816f99802878757b23ca05270d3ff8391a6c",
+        "tools/offline_qualification.py": "4325bab7aa18f36783adc3183139f95132a4e369e24663c159f366087a8a4aa4",
         "tests/test_offline_qualification.py": "3d563cf5e311fe6d1f1947c4ed2d971416490ccb02a714783520a924c5315068",
         "research/results/e1-07-ledger-verification.json": "0b8e1a8479d347dc3feaf463c41b94ba6771eb7763c99a605eeb7002ce8178ea",
         "research/results/e1-07-ledger-verification.xml": "72bfeda66dfc336756acbb7c974d6d58aaeda766eabadc065665a0d1ec8f3002"
@@ -242,7 +242,7 @@
         "research/results/e1-08-negative-control.xml"
       ],
       "evidence_digests": {
-        "tools/offline_qualification.py": "105b0875d91b14076e90c56c2f17816f99802878757b23ca05270d3ff8391a6c",
+        "tools/offline_qualification.py": "4325bab7aa18f36783adc3183139f95132a4e369e24663c159f366087a8a4aa4",
         "tests/test_offline_qualification.py": "3d563cf5e311fe6d1f1947c4ed2d971416490ccb02a714783520a924c5315068",
         "research/results/e1-08-negative-control.json": "7167fe5e2913365c36baad744ab200fd42e4ad9978dd37de6449b792a2e8fba8",
         "research/results/e1-08-negative-control.xml": "8b2aa25ab5af069fe85fc86e9572ef71f062aa59f3368cffc63acd6c84bc0baa"
@@ -266,7 +266,7 @@
         "research/results/e1-09-seed-manifest.xml"
       ],
       "evidence_digests": {
-        "tools/offline_qualification.py": "105b0875d91b14076e90c56c2f17816f99802878757b23ca05270d3ff8391a6c",
+        "tools/offline_qualification.py": "4325bab7aa18f36783adc3183139f95132a4e369e24663c159f366087a8a4aa4",
         "tests/test_offline_qualification.py": "3d563cf5e311fe6d1f1947c4ed2d971416490ccb02a714783520a924c5315068",
         "docs/SEED_MANIFESTS.md": "8db3318b93dcd38f7e5c313bb7c4f19b970ad197c9bb3fd862e528c76678c1eb",
         "research/results/e1-09-seed-manifest.json": "d8abffed3e4f62b7168f5e8d0abc8ffc230e680ebd1bc8d3ebab5e9e4821d450",
@@ -298,13 +298,13 @@
       ],
       "evidence_digests": {
         "tools/count_tests.py": "d35a88dd0f087584868fbf8e0dd7dc48bbfd52270f2838bcaf837bb0f8a7fe58",
-        "tools/status_at_head.py": "da1f6c55f2378caf1fccca282734ac750e94d7aa912e723a337ec1c0095173b7",
+        "tools/status_at_head.py": "3b355d667925111b72f11527ea723a0b9c7404205961154f8d18a88656d9dd4e",
         "tools/gen_capabilities.py": "848c3441f130bbe983f8fbb6c32d9032adb0481ffe8e8790bb6fcc614be4e3c4",
-        "tests/test_status_at_head.py": "dcd662f6356c0b4f6ec87b9e1807460014b451d7d40aaa5fac7092e756e7f472",
+        "tests/test_status_at_head.py": "513213ad5edd2fd1e02aedfc995c730ebd1c04f6977b478c3996c6d6b99ad734",
         "tests/test_suite_hygiene.py": "b6756360900b96247eeb06b7b71b82cb0e425fa67545b4920400baa3cb31556d",
         "tests/test_capability_registry.py": "671b0bdd08621ed38850a223c9fe9403b433b8e2f6338d39139be114f92cd46d",
         ".github/workflows/ci.yml": "8a95152034ff3e936736fa4664cc2e7bfad2f8df899c7c3ed5740efda7832169",
-        "research/results/e1-10-generated-status.json": "f7e21d2c319d8796da101dc21291dc69ee749f2b83fefa663f9b94fda3201434",
+        "research/results/e1-10-generated-status.json": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
         "research/results/e1-10-generated-status.txt": "0d9fc0283dfbfdf975853265e25bbb615a9cc8b170fb717a4bb978a2c1dcd83b"
       },
       "evidence_issues": {},
@@ -761,7 +761,7 @@
         "src/memory_fabric/sdk.py": "fad8025d813c97dc71b4de31b7a34fa578ad2baf8030bea7e6ec3f21b5e164a3",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_read_surface_semantics.py": "ea2ce641997152fe06f0616b3142e5254bd15cbd3383e2dff77dc1686f7d4d30",
         "docs/READ_SURFACE_SEMANTICS.md": "1fbdcd94c0e092722b4931077fb07fabf95761380ebf39df3f439390042496ae"
       },
@@ -978,7 +978,7 @@
       ],
       "evidence_digests": {
         "experiments/e4_sqlite_stress.py": "3ee2d1967ca3674209ea27353f27568affdb7b273a043d48845811dc0a69b51e",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc",
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
         "tests/test_concurrency.py": "b3d3bf1da8117b531559de24b0c1c0160d9080312d97f760a710069754ba0085",
         "tests/test_eventlog.py": "f366f35071b8607b128a9ad1bee62f9ffc43200b255efff90286ad615d76c2b0",
         "research/results/e4-05-sqlite-qualification.json": "da991405ac28dd6e05aec8e51e6ff9eb06560c7bc4a685ed0d5de494d888fd0f",
@@ -1079,7 +1079,7 @@
         "src/memory_fabric/outbox.py": "e95839f67c8f587c9d9767001fb1f924affe346da6812ef67ac2136d843c7bbb",
         "tests/test_federation_transport.py": "e33f6f01a952e41b8921727bf1a6128468be0e7b0d7750327ac21839d0646cb5",
         "tests/test_retraction_protocol.py": "5e92c3967b1bd7197666bbd85adfb447a5320dcebf5222d3bfc68669b32f5f6b",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc",
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
         "research/results/e4-08-federation-faults.json": "c63ff6e82facc1d7d1e8bc7ba2eaa63764020d87e21f51e0eda0a292d4d726c7",
         "research/results/e4-08-federation-faults.xml": "8f1018300a3bffe91e1c89ad583c160edf4edfd316f4f72fb21eaade970196a1"
       },
@@ -1169,14 +1169,14 @@
         "research/results/e5-01-api-inventory.xml"
       ],
       "evidence_digests": {
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
-        "tools/gen_stability.py": "694b639547fa3be937b7cbbabe9b5a04022ef9f349572d297f93cb84816590a3",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/STABILITY.md": "ef17ad1a30d2cd09666167a12c53679ee50d05ca264e2afc9a7a6bae2c962200",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
+        "tools/gen_stability.py": "c76da7b8f9bc10f1d2f51c9c276941b505e3b6e5cf86932ef2960084e97e89bc",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/STABILITY.md": "0672b835b907726fa676ac2a77df2dc98361364379843e9f43522a6b3231b10c",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
         "tests/test_fabric_structure.py": "174b51ad406344d4427c232f5dcd3547841cc128555c288b54ce00d120757c10",
-        "tests/test_stability.py": "8884289a717f9dd4ea8feaeef2cd3a8a4039b5e55728371307a0a945fad7c2b1",
+        "tests/test_stability.py": "7596f7f7d8d5e1613546b7a42cee3d68cf4d6a61747012d38197e219430ea6b4",
         "research/results/e5-01-api-inventory.json": "64bd2b8263def93c2e3369fcedc097d824203e61f6e2f2fb0fc77781aab7adb0",
         "research/results/e5-01-api-inventory.xml": "4d51cfe0fc3d8ce533b84141ff98bf1e4c08279863e031f7c710a3b0275522c4"
       },
@@ -1200,7 +1200,7 @@
         "research/results/e5-02-typed-wheel.json"
       ],
       "evidence_digests": {
-        "pyproject.toml": "ec916b8fbbd8f5dd4cac0771a6920fe2e0079823ff385eee77758909760514a1",
+        "pyproject.toml": "b36f3783ddac69fd87dde59447fe7b1eb46027d6cdbc8f4a677d0db8dca421b4",
         "src/memory_fabric/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tools/check_typed_consumer.py": "66776d0b1770eb44f3ac620672ebb008c46ae4bc6f9b359e6503466a86941873",
         "research/results/e5-02-typed-wheel.json": "3febfdbc6836f95ffabe218180755ca618f787ba012dfd89153d34925b15da8c"
@@ -1232,11 +1232,11 @@
         "research/results/e5-03-error-contracts.xml"
       ],
       "evidence_digests": {
-        "docs/ERROR_CONTRACT_MATRIX.md": "56f4bda5f90fb7132d8ccca9acf96f978ea4101737d92aad95926b725c732270",
+        "docs/ERROR_CONTRACT_MATRIX.md": "d825208fd1c022b431f7e3dffcc55e0e49e2405597f25ecd1907e9fef3f0c2f6",
         "src/memory_fabric/sdk.py": "fad8025d813c97dc71b4de31b7a34fa578ad2baf8030bea7e6ec3f21b5e164a3",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_sdk.py": "e7bac98b9485a04943030ea6e5019e845ba8f1010635864fa0b939e70a2cd4f5",
         "tests/test_mcp.py": "b339fee340d18f787c2eef205b0643663975fb1ca9ef88553f507f699e80337d",
         "tests/test_agent_api.py": "5afa3275e840534084a85b504b5ef8d0652e68936aefaaa92533d98adb3a01b7",
@@ -1269,7 +1269,7 @@
         "docs/EXPERIMENTAL_DEFAULTS.md": "4c0ae759ff9963a322476e30ed3c743d45c12ac08f743067d243b44b822d99f8",
         "tests/data/default_features.json": "b058343380ee63bef9729e4cef58f578923f708c9178a94d9d76d1f363bf7705",
         "tests/test_presets.py": "5e6bdae2d9a000aeb70a262300129b68aebdf34eabab32e69687b26425029ed5",
-        "tests/test_stability.py": "8884289a717f9dd4ea8feaeef2cd3a8a4039b5e55728371307a0a945fad7c2b1",
+        "tests/test_stability.py": "7596f7f7d8d5e1613546b7a42cee3d68cf4d6a61747012d38197e219430ea6b4",
         "research/results/e5-04-default-flags.json": "2beb0311e3aaca6a0b505162fb8be94f1df3572395e0abaa892271c53adc3b4a",
         "research/results/e5-04-default-flags.xml": "a073a8d5e07d4ea0b57fefa14ff9d444140dca0fcc228b3f36730395669ee70c"
       },
@@ -1506,9 +1506,9 @@
       "evidence_digests": {
         "tools/results_manifest.py": "703fbebb388b6dfb8ebb39b90b6032e6ccc7653137bb39578931127395cb3a5e",
         "benchmarks/scoreboard.py": "cead8e03576f8b914ce827b6dfab904e6ce1c008b5662b5c23418672497595d6",
-        "tests/test_status_at_head.py": "dcd662f6356c0b4f6ec87b9e1807460014b451d7d40aaa5fac7092e756e7f472",
+        "tests/test_status_at_head.py": "513213ad5edd2fd1e02aedfc995c730ebd1c04f6977b478c3996c6d6b99ad734",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "b37166f3ed4c95b4a14c9eaa0c2c17605c8792db44f3924eaac7a48bb6f4ad0e",
+        "research/results/MANIFEST.json": "c125204f4b6f648bacb9cdd12f19f932110d503d1d99e35377122000197befd5",
         "research/results/BENCHMARK_SCOREBOARD.md": "6d556513299cb50e083af04549e054e7418c91d9e81a348a17c177d3b06d1fbd",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
@@ -1599,7 +1599,7 @@
         "tests/test_r1_known_failure_controls.py": "bc491f695ad945737424f51b8e33ef8a0c925dbdf6911b8854fa34fa12488613",
         "research/results/r1-05-suite-control-coverage.json": "1d4fb1385e741ff05461604b834563d36878c54dbd15341d68319de4bfb0e0a5",
         "research/results/r1-05-full-unit-tests.json": "6ad20e2fbeeb9f28107a94eb0d5b9f4a15e43b3cfec3ebbb18b9a9173ec51897",
-        "research/results/r1-05-full-unit-tests.txt": "60f3b01052701d249d87f8e2c23af065c28b577dced6397b18b992881a7b9d7b",
+        "research/results/r1-05-full-unit-tests.txt": "d5262c4013c92ac906cf530d5a11129c2335d9f85596a095c9dd8f460e8e1d7b",
         "research/results/r1-offline-synthetic.json": "c2eace2d965ca96c1299fa4fccfa1385723be74223276fedbbb7bc30c206975a",
         "research/results/r1-offline-synthetic-tests.xml": "912f634a883be0c3426366c1baea4a0637ac250809c95fcad148db6a8fdc261a"
       },
@@ -2546,7 +2546,7 @@
         "research/results/grand-50-agent-baseline-reproduction-v2.json": "2f65adfe12c2980c7d0b2ccf5d4f172591c64a8c866058d1213defa472fc5254",
         "research/results/grand-50-agent-baseline-reproduction-v2.md": "1e4ef02cc8272ffa071fc1ec1c927236a6ea57b8b1d6fd3af27bc80d88b8a4d0",
         "tests/test_r4_seed_reporting.py": "06574222dc0b190f4996c6df9c9ea50c54f26a511e310722a22fc7b6729c1806",
-        "research/results/r4-09-worst-seed-reporting.json": "0844b6eacdcfd1c634daa5d70ee00acf0b8e576b058404dc6c28e322f79747cf",
+        "research/results/r4-09-worst-seed-reporting.json": "381234628ef5305584142643b08821e2dffcf53fc05f0f2d6debc8834e3cabca",
         "research/results/r4-09-worst-seed-reporting.txt": "88b7947806fcaf715a664206f35dc33fc16ae856faa8e1e8a4a96a588ad4795c"
       },
       "evidence_issues": {},
@@ -2671,9 +2671,9 @@
       "evidence_digests": {
         "research/REPRODUCIBILITY_APPENDIX.md": "62b4edcd84fbd3331d6b8dc911adbbbf4cdebfb94a0e4197c7e8f5d551186068",
         "tests/test_reproducibility_appendix.py": "06842a37282f758f82764ea3b3380f0d5da58ae8ffb31d881352641bbefeaf2e",
-        "research/results/p4-04-correction-strategy-comparison.json": "43e291502faf0c2fe5d42694279f26e1196a89b3e8ebb087297a613f3ae1dbb6",
-        "research/results/p4-05-selective-correction-demo.json": "87fd81bd31d2d1908f1165b20910f0be50cb20f50bb1ef5678383b9ad7323df2",
-        "research/results/p4-06-provenance-dispute-demo.json": "07a29e9fe8a218f8230caf4b2eced2ec73083803471ae4b9eadfcbff2b444cf0"
+        "research/results/p4-04-correction-strategy-comparison.json": "0485318b922d82d2653883b82a91ba1d3a127a1a7576857f92e6de9dde4d9b2b",
+        "research/results/p4-05-selective-correction-demo.json": "8b888c352d12ab9c67c630caa65f2a1ce386316863d130746357b8273c55293e",
+        "research/results/p4-06-provenance-dispute-demo.json": "3764de85ee17d926cba46d1736d68a6249d022e8fd3cfeabcce9dc370e744274"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2775,11 +2775,11 @@
         "research/results/CLAIMS_LEDGER.md"
       ],
       "evidence_digests": {
-        "research/claims.json": "ed0a917705e5de9919da85f63d9bc594be12cd4cde3cf0e68fd617c5f554a694",
+        "research/claims.json": "18e866e36e353655f56c0fa1e6ce04f6ceaa2cd21888204e3171c2542a0dc222",
         "tools/claims_ledger.py": "07c66c3932df2985e64dbe8b914fc0bc766b6739a2036c09cda0cc1c49202757",
         "tests/test_claims_ledger.py": "9741ae9c8bacab3860ead56ef1accfcb3b2325eb402b6b0f344b8c72156061e1",
         "tests/test_claim_checker_contract.py": "f17f223573d945fd6df8aee30baf1ad0e6894770f97ca17e46a3bfdce2120ef3",
-        "research/results/CLAIMS_LEDGER.json": "e5290f07876e997e75eac1587697573570c20f0c0c3f52c10ea196864ea14205",
+        "research/results/CLAIMS_LEDGER.json": "2567d8593aee3a168188b691b79fc3edc203d0db469f58f41028e813a2820235",
         "research/results/CLAIMS_LEDGER.md": "ac84fae2146b88766d4bb2abd617fa7e22b110ae4f6e2c215f03474b0d7a394f"
       },
       "evidence_issues": {},
@@ -2827,8 +2827,8 @@
       "evidence_digests": {
         "research/OFFLINE_REPRODUCIBILITY.md": "444ea7235995b3bade64a2b42ce49de2b473e3751b8320336083502e0297246f",
         "tests/test_offline_reproducibility.py": "ae6584254d5812fa20e28c6e89077967b981f854928ce45cb83ebaba4016bd6e",
-        "research/claims.json": "ed0a917705e5de9919da85f63d9bc594be12cd4cde3cf0e68fd617c5f554a694",
-        "research/results/CLAIMS_LEDGER.json": "e5290f07876e997e75eac1587697573570c20f0c0c3f52c10ea196864ea14205"
+        "research/claims.json": "18e866e36e353655f56c0fa1e6ce04f6ceaa2cd21888204e3171c2542a0dc222",
+        "research/results/CLAIMS_LEDGER.json": "2567d8593aee3a168188b691b79fc3edc203d0db469f58f41028e813a2820235"
       },
       "evidence_issues": {},
       "limitations": [
@@ -2857,14 +2857,14 @@
         "research/results/n1-01-decision-record-tests.xml"
       ],
       "evidence_digests": {
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "pyproject.toml": "ec916b8fbbd8f5dd4cac0771a6920fe2e0079823ff385eee77758909760514a1",
-        "src/memory_fabric/model.py": "926c0413821d5a50b281add679c94bf1e922898a36a33e8bb095f8342535175d",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "pyproject.toml": "b36f3783ddac69fd87dde59447fe7b1eb46027d6cdbc8f4a677d0db8dca421b4",
+        "src/memory_fabric/model.py": "bf93a646cd01ab676a7b70280f438b08a421a2b6ff2b57a9e697306c50b7f43b",
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
         "docs/DECISION_RECORD_SCHEMA.md": "6d4c5a831647f0eeea5dd489a91e5331c612f10a75d2aae2b901ecf3257993cc",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "research/results/n1-01-decision-record-tests.xml": "6bb514482e60402ba471e44311223330755789b2474eee2bc28d23d28d78b51f"
       },
@@ -2877,7 +2877,7 @@
       "task_id": "N1-02",
       "priority": "P1",
       "task": "Record decision-to-claim and decision-to-tool-effect edges separately from observed exposure.",
-      "acceptance": "Graph distinguishes 'seen', 'relied upon', 'authorized' and 'executed' with typed edge tests. Evidence: `docs/SPEC.md`, `pyproject.toml`, `src/memory_fabric/model.py`, `src/memory_fabric/decision_records.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `docs/DECISION_RECORD_SCHEMA.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `research/results/n1-02-decision-ledger-tests.xml` (DONE: schema 0.15.0 adds append-only replayable decision events; typed graph separates seen, relied_on, authorized and executed, enforcing exact evidence linkage and exposed-only observations. Decision-ledger, event-log, tamper-evident chain, schema, stability and reference checks: 74 tests and 123 subtests passed. Effect target IDs are integrator-supplied receipt references; automatic linking to action gate/execution events is not claimed.)",
+      "acceptance": "Graph distinguishes 'seen', 'relied upon', 'authorized' and 'executed' with typed edge tests. Evidence: `SPEC.md`, `pyproject.toml`, `src/memory_fabric/model.py`, `src/memory_fabric/decision_records.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `docs/DECISION_RECORD_SCHEMA.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `research/results/n1-02-decision-ledger-tests.xml` (DONE: schema 0.15.0 adds append-only replayable decision events; typed graph separates seen, relied_on, authorized and executed, enforcing exact evidence linkage and exposed-only observations. Decision-ledger, event-log, tamper-evident chain, schema, stability and reference checks: 74 tests and 123 subtests passed. Effect target IDs are integrator-supplied receipt references; automatic linking to action gate/execution events is not claimed.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -2893,9 +2893,9 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
         "docs/DECISION_RECORD_SCHEMA.md": "6d4c5a831647f0eeea5dd489a91e5331c612f10a75d2aae2b901ecf3257993cc",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "tests/test_protocol_schemas.py": "ec466d74fb9d5835ca0e65e2c7945e8cda889c5f5a8c312723a0b4bedf82f768",
@@ -2923,7 +2923,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
         "docs/DECISION_RECORD_SCHEMA.md": "6d4c5a831647f0eeea5dd489a91e5331c612f10a75d2aae2b901ecf3257993cc",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "research/results/n1-03-decision-impact-tests.xml": "8b81fcc9b23791f8a0bb35e970305ec5b4a78a21b007aaf235e6e1851c26aabf"
@@ -2962,7 +2962,7 @@
       "task_id": "N1-05",
       "priority": "P1",
       "task": "Treat alternatives as evidence-dependent hypotheses, not silently deleted discarded branches.",
-      "acceptance": "Query shows why alternatives lost and which might become viable after correction. Evidence: `src/memory_fabric/decision_records.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `docs/SPEC.md`, `docs/DECISION_RECORD_SCHEMA.md`, `tests/test_decision_records.py`, `research/results/n1-05-alternative-reassessment.xml` (DONE: append-only option assessments retain a loss reason and exact rejection evidence; replay shows selected, still-rejected, reconsider and unassessed options distinctly. Reconsideration is advisory and does not mutate or authorize a choice. Focused decision ledger tests pass.)",
+      "acceptance": "Query shows why alternatives lost and which might become viable after correction. Evidence: `src/memory_fabric/decision_records.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `SPEC.md`, `docs/DECISION_RECORD_SCHEMA.md`, `tests/test_decision_records.py`, `research/results/n1-05-alternative-reassessment.xml` (DONE: append-only option assessments retain a loss reason and exact rejection evidence; replay shows selected, still-rejected, reconsider and unassessed options distinctly. Reconsideration is advisory and does not mutate or authorize a choice. Focused decision ledger tests pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -2977,9 +2977,9 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
         "docs/DECISION_RECORD_SCHEMA.md": "6d4c5a831647f0eeea5dd489a91e5331c612f10a75d2aae2b901ecf3257993cc",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "research/results/n1-05-alternative-reassessment.xml": "bc65ccdac2b162d7f90a3164f1c5f3a347a270e71395279bd7a163b0e7854d65"
@@ -2993,7 +2993,7 @@
       "task_id": "N1-06",
       "priority": "P1",
       "task": "Define statuses proposed, approved, executed, superseded and requires-reconsideration.",
-      "acceptance": "Illegal status transitions fail with typed reason and preserve append-only history. Evidence: `docs/SPEC.md`, `src/memory_fabric/events.py`, `src/memory_fabric/decision_records.py`, `src/memory_fabric/model.py`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `research/results/n1-06-status-transition-tests.xml` (DONE: schema 0.17.0 stores each legal transition in a hash-chained event and replays immutable status history; SQLite concurrency tests prove serialization. The PostgreSQL adapter shares the EventLog transaction boundary but was not live-tested because no PostgreSQL service is available. Tests prove typed rejection, idempotent retry and replay.)",
+      "acceptance": "Illegal status transitions fail with typed reason and preserve append-only history. Evidence: `SPEC.md`, `src/memory_fabric/events.py`, `src/memory_fabric/decision_records.py`, `src/memory_fabric/model.py`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `research/results/n1-06-status-transition-tests.xml` (DONE: schema 0.17.0 stores each legal transition in a hash-chained event and replays immutable status history; SQLite concurrency tests prove serialization. The PostgreSQL adapter shares the EventLog transaction boundary but was not live-tested because no PostgreSQL service is available. Tests prove typed rejection, idempotent retry and replay.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -3007,10 +3007,10 @@
         "research/results/n1-06-status-transition-tests.xml"
       ],
       "evidence_digests": {
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/model.py": "926c0413821d5a50b281add679c94bf1e922898a36a33e8bb095f8342535175d",
+        "src/memory_fabric/model.py": "bf93a646cd01ab676a7b70280f438b08a421a2b6ff2b57a9e697306c50b7f43b",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "tests/test_protocol_schemas.py": "ec466d74fb9d5835ca0e65e2c7945e8cda889c5f5a8c312723a0b4bedf82f768",
         "research/results/n1-06-status-transition-tests.xml": "51b5db6d92e4d9060eb4141f39ced4e36c5d7b92940a823ff4925c1918fab806"
@@ -3024,7 +3024,7 @@
       "task_id": "N1-07",
       "priority": "P1",
       "task": "Expose machine-readable re-evaluation receipt with exact changed premise and current decision status.",
-      "acceptance": "Receipt deterministically reproduces after event-log replay, without granting authority. Evidence: `src/memory_fabric/decision_records.py`, `src/memory_fabric/__init__.py`, `docs/SPEC.md`, `docs/DECISION_RECORD_SCHEMA.md`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `tests/test_support_bundle.py`, `research/results/n1-07-reevaluation-receipt-tests.xml` (DONE: schema 0.18.0 receipts include the exact premise, current status, reliance proof and affected effects; canonical IDs and JSON reproduce after replay. Tests confirm receipt generation appends no event and authority remains false.)",
+      "acceptance": "Receipt deterministically reproduces after event-log replay, without granting authority. Evidence: `src/memory_fabric/decision_records.py`, `src/memory_fabric/__init__.py`, `SPEC.md`, `docs/DECISION_RECORD_SCHEMA.md`, `tests/test_decision_records.py`, `tests/test_protocol_schemas.py`, `tests/test_support_bundle.py`, `research/results/n1-07-reevaluation-receipt-tests.xml` (DONE: schema 0.18.0 receipts include the exact premise, current status, reliance proof and affected effects; canonical IDs and JSON reproduce after replay. Tests confirm receipt generation appends no event and authority remains false.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -3040,8 +3040,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/decision_records.py": "6318b5ce2e5632fcd4167118a912ad5a63e52e38c34eb7ff9277daf1bd906fe2",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
         "docs/DECISION_RECORD_SCHEMA.md": "6d4c5a831647f0eeea5dd489a91e5331c612f10a75d2aae2b901ecf3257993cc",
         "tests/test_decision_records.py": "44e36515e4376afa0c19d26d35ead790e4c823e7c7503c38e3194276ac0ebb17",
         "tests/test_protocol_schemas.py": "ec466d74fb9d5835ca0e65e2c7945e8cda889c5f5a8c312723a0b4bedf82f768",
@@ -3057,7 +3057,7 @@
       "task_id": "N1-08",
       "priority": "P1",
       "task": "Add partial-order consistency tests for simultaneous conflicting corrections.",
-      "acceptance": "Independent orderings produce a defensible conflict or equivalent result, not silent last-writer wins. Evidence: `src/memory_fabric/_fabric/writes.py`, `src/memory_fabric/_fabric/common.py`, `src/memory_fabric/fabric.py`, `src/memory_fabric/__init__.py`, `docs/SPEC.md`, `CHANGELOG.md`, `tools/gen_reference.py`, `docs/API.md`, `docs/API_INVENTORY.json`, `tests/test_revision_conflicts.py`, `tests/test_concurrency.py`, `tests/test_fabric.py`, `tests/test_reference_docs.py`, `research/results/n1-08-revision-conflict-tests.xml` (DONE: revisions may bind to an expected source version. The version read and append run in one durable transaction; stale writes receive a typed conflict and append nothing. Tests cover both write orders and simultaneous separate SQLite handles.)",
+      "acceptance": "Independent orderings produce a defensible conflict or equivalent result, not silent last-writer wins. Evidence: `src/memory_fabric/_fabric/writes.py`, `src/memory_fabric/_fabric/common.py`, `src/memory_fabric/fabric.py`, `src/memory_fabric/__init__.py`, `SPEC.md`, `CHANGELOG.md`, `tools/gen_reference.py`, `docs/API.md`, `docs/API_INVENTORY.json`, `tests/test_revision_conflicts.py`, `tests/test_concurrency.py`, `tests/test_fabric.py`, `tests/test_reference_docs.py`, `research/results/n1-08-revision-conflict-tests.xml` (DONE: revisions may bind to an expected source version. The version read and append run in one durable transaction; stale writes receive a typed conflict and append nothing. Tests cover both write orders and simultaneous separate SQLite handles.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
@@ -3080,13 +3080,13 @@
       "evidence_digests": {
         "src/memory_fabric/_fabric/writes.py": "b4b6a23bf19df859194a5f7b12b986e5a4eca9aed6a12f74002eac0c181c13e9",
         "src/memory_fabric/_fabric/common.py": "84914cc775c7367dfc86310cd789f8af2007adcabefb57a0eb385e178e65aab7",
-        "src/memory_fabric/fabric.py": "1f0596153c6b0fc9efc78592357e41999208de8c26657680f8774023895ee658",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
+        "src/memory_fabric/fabric.py": "9026da642b04bb54ba1f747fc5d18b27b016ec4f9da13ae4a4f694382cbac6df",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
         "tests/test_revision_conflicts.py": "42bdce5761f54e0964018ce7c9541e3937b3b21806d138e38a216abc48c20ec8",
         "tests/test_concurrency.py": "b3d3bf1da8117b531559de24b0c1c0160d9080312d97f760a710069754ba0085",
         "tests/test_fabric.py": "811679fd2c23d38662ec1022879bbab8d334247503a20eecf28db49a0155d73e",
@@ -3154,7 +3154,7 @@
       "task_id": "N2-01",
       "priority": "P1",
       "task": "Define minimal RequirementGraph grammar for AND, OR, independent-source and temporal constraints.",
-      "acceptance": "Parser checks acyclic rules, bounded size and descriptive error handling. Evidence: `src/memory_fabric/requirement_graph.py`, `src/memory_fabric/__init__.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/test_requirement_graph.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-01-requirement-graph-tests.xml` (DONE: typed v1 parser validates strict AND/OR/claim/independent-source/temporal/rule-reference forms; undefined and cyclic rules, Python container cycles, excessive nodes/depth, duplicate JSON keys and malformed fields return path-aware stable errors. Nine focused tests and 98 reference subtests pass; parser output is immutable and canonical. It declares policy only and does not evaluate evidence or authorize actions.)",
+      "acceptance": "Parser checks acyclic rules, bounded size and descriptive error handling. Evidence: `src/memory_fabric/requirement_graph.py`, `src/memory_fabric/__init__.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `SPEC.md`, `CHANGELOG.md`, `tests/test_requirement_graph.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-01-requirement-graph-tests.xml` (DONE: typed v1 parser validates strict AND/OR/claim/independent-source/temporal/rule-reference forms; undefined and cyclic rules, Python container cycles, excessive nodes/depth, duplicate JSON keys and malformed fields return path-aware stable errors. Nine focused tests and 98 reference subtests pass; parser output is immutable and canonical. It declares policy only and does not evaluate evidence or authorize actions.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -3174,16 +3174,16 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/requirement_graph.py": "e2e1c090b18657042fd373c17b0c0cae1c0e9824979f51d29f8d64c5c6970cdc",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md": "c1d5b1982c9013be0df408b9da28ff52b17e09195dfb6d31501b26786be6f79f",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-01-requirement-graph-tests.xml": "4a992f41872157f8098af69761180c663f81e4365ce1ddc2369a361ebc4cae06"
       },
       "evidence_issues": {},
@@ -3195,7 +3195,7 @@
       "task_id": "N2-02",
       "priority": "P1",
       "task": "Map each consequential action to required claims and provenance strength through static local policies.",
-      "acceptance": "Evidence missing one mandatory leaf never accidentally grants a protected action. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-02-action-requirements-tests.xml`, `research/results/n2-04-claim-support-tests.xml`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: host-owned `ToolRule.requirement_graph` evaluates claim, AND, OR, named-rule, independent-source, and action-time freshness constraints against separate current certificates; an exact typed `ClaimPredicate` is mandatory for each leaf; provenance and validation thresholds strengthen each claim; missing or semantically unsupported evidence fails closed at authorize and fenced execute; certificate-set digests bind approval, grants and idempotency. The audit records claim digests and evidence IDs/versions without content. Latest regression qualification: 84 tests and 719 subtests pass; Ruff and mypy pass.)",
+      "acceptance": "Evidence missing one mandatory leaf never accidentally grants a protected action. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-02-action-requirements-tests.xml`, `research/results/n2-04-claim-support-tests.xml`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: host-owned `ToolRule.requirement_graph` evaluates claim, AND, OR, named-rule, independent-source, and action-time freshness constraints against separate current certificates; an exact typed `ClaimPredicate` is mandatory for each leaf; provenance and validation thresholds strengthen each claim; missing or semantically unsupported evidence fails closed at authorize and fenced execute; certificate-set digests bind approval, grants and idempotency. The audit records claim digests and evidence IDs/versions without content. Latest regression qualification: 84 tests and 719 subtests pass; Ruff and mypy pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
@@ -3218,17 +3218,17 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md": "c1d5b1982c9013be0df408b9da28ff52b17e09195dfb6d31501b26786be6f79f",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-02-action-requirements-tests.xml": "a68b8c8259285ed4c13e74a364aee33406ea6c05e80c3354c933c2541c2b8be5",
         "research/results/n2-04-claim-support-tests.xml": "67c29517eb57ab9c2c69c98b209f47773f1f0106cb92d4512ca5f249ebe99419",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
@@ -3243,7 +3243,7 @@
       "task_id": "N2-03",
       "priority": "P1",
       "task": "Generate minimal missing-evidence sets explaining why an action remains blocked.",
-      "acceptance": "For small graphs compare output against exhaustive oracle enumeration. Evidence: `src/memory_fabric/requirement_graph.py`, `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/test_requirement_explanations.py`, `tests/test_requirement_graph.py`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-03-minimal-missing-evidence-tests.xml` (DONE: added stable atomic obligation IDs and deterministic minimal alternatives with AND cartesian product, OR antichain union, named-rule expansion, independent-source and temporal qualifiers; both output count and intermediate candidate expansion are bounded and never silently truncated. Blocked ActionDecision and ActionGated audit now carry identical missing sets, with action authorization remaining refused if explanation expansion reaches its bound. Exhaustive independent oracle covers every satisfied-state combination across five small graphs. 91 tests and 748 subtests pass; Ruff and mypy pass.)",
+      "acceptance": "For small graphs compare output against exhaustive oracle enumeration. Evidence: `src/memory_fabric/requirement_graph.py`, `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `src/memory_fabric/__init__.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `SPEC.md`, `CHANGELOG.md`, `tests/test_requirement_explanations.py`, `tests/test_requirement_graph.py`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-03-minimal-missing-evidence-tests.xml` (DONE: added stable atomic obligation IDs and deterministic minimal alternatives with AND cartesian product, OR antichain union, named-rule expansion, independent-source and temporal qualifiers; both output count and intermediate candidate expansion are bounded and never silently truncated. Blocked ActionDecision and ActionGated audit now carry identical missing sets, with action authorization remaining refused if explanation expansion reaches its bound. Exhaustive independent oracle covers every satisfied-state combination across five small graphs. 91 tests and 748 subtests pass; Ruff and mypy pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
@@ -3270,21 +3270,21 @@
       "evidence_digests": {
         "src/memory_fabric/requirement_graph.py": "e2e1c090b18657042fd373c17b0c0cae1c0e9824979f51d29f8d64c5c6970cdc",
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md": "c1d5b1982c9013be0df408b9da28ff52b17e09195dfb6d31501b26786be6f79f",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-03-minimal-missing-evidence-tests.xml": "5742ceb4b1935157fdcafb191b2baa3fafba3db556c9ee6d7f11de0d78d0d85a"
       },
       "evidence_issues": {},
@@ -3297,7 +3297,7 @@
       "task_id": "N2-04",
       "priority": "P1",
       "task": "Add counterexamples where retrieved facts are relevant but do not support the requested action.",
-      "acceptance": "Gate abstains or reports missing evidence rather than treating similarity as support. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_answerability.py`, `tests/test_requirement_explanations.py`, `tests/test_requirement_graph.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-04-claim-support-tests.xml`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: static action graphs now require typed structured claim predicates that match subject, predicate, unit and value operator. Regression supplies a relevant 70 psi P-7 reading under a `pressure <= 40 psi` certificate and proves the gate refuses it with `claim:pressure_safe` missing; an unstructured natural-language claim also cannot satisfy the leaf. Predicate support counts distinct source roots and graph provenance checks still apply. Latest regression qualification: 84 tests and 719 subtests pass; Ruff and mypy pass.)",
+      "acceptance": "Gate abstains or reports missing evidence rather than treating similarity as support. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_answerability.py`, `tests/test_requirement_explanations.py`, `tests/test_requirement_graph.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-04-claim-support-tests.xml`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: static action graphs now require typed structured claim predicates that match subject, predicate, unit and value operator. Regression supplies a relevant 70 psi P-7 reading under a `pressure <= 40 psi` certificate and proves the gate refuses it with `claim:pressure_safe` missing; an unstructured natural-language claim also cannot satisfy the leaf. Predicate support counts distinct source roots and graph provenance checks still apply. Latest regression qualification: 84 tests and 719 subtests pass; Ruff and mypy pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
@@ -3323,13 +3323,13 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md": "c1d5b1982c9013be0df408b9da28ff52b17e09195dfb6d31501b26786be6f79f",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_answerability.py": "f7c87241342bd4c15f3b6888773a6c0c872fab7db283449406cc940331c8bb5d",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
@@ -3337,7 +3337,7 @@
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-04-claim-support-tests.xml": "67c29517eb57ab9c2c69c98b209f47773f1f0106cb92d4512ca5f249ebe99419",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
       },
@@ -3351,7 +3351,7 @@
       "task_id": "N2-05",
       "priority": "P1",
       "task": "Handle conflicting independent claims with explicit disputed status and operator-facing reasons.",
-      "acceptance": "No arbitrary alphabetical source ordering resolves factual conflict. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: separately rooted structured values on opposite sides of a typed action predicate now return `claim_evidence_disputed` plus missing-evidence reasons; `ActionDecision.disputed_claims` reports every value, evidence ID, source root and predicate side; action execution refuses. The audit receipt preserves references and support sides without values, and no source is selected by sort order. The regression verifies 30 psi and 70 psi alternatives against `pressure <= 40 psi`, with zero tool side effects. 84 tests and 719 subtests pass; Ruff and mypy pass.)",
+      "acceptance": "No arbitrary alphabetical source ordering resolves factual conflict. Evidence: `src/memory_fabric/actions.py`, `src/memory_fabric/events.py`, `tools/gen_reference.py`, `docs/EVIDENCE_REQUIREMENT_GRAPHS.md`, `docs/API.md`, `docs/API_INVENTORY.json`, `SPEC.md`, `CHANGELOG.md`, `tests/test_action_requirements.py`, `tests/test_authority.py`, `tests/test_certificates.py`, `tests/test_reference_docs.py`, `tests/test_doc_links.py`, `research/results/n2-05-disputed-claims-tests.xml` (DONE: separately rooted structured values on opposite sides of a typed action predicate now return `claim_evidence_disputed` plus missing-evidence reasons; `ActionDecision.disputed_claims` reports every value, evidence ID, source root and predicate side; action execution refuses. The audit receipt preserves references and support sides without values, and no source is selected by sort order. The regression verifies 30 psi and 70 psi alternatives against `pressure <= 40 psi`, with zero tool side effects. 84 tests and 719 subtests pass; Ruff and mypy pass.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
@@ -3373,18 +3373,18 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md": "c1d5b1982c9013be0df408b9da28ff52b17e09195dfb6d31501b26786be6f79f",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-05-disputed-claims-tests.xml": "d9d817fbbf6152469978d37d7ea58a250300a5486e521b789ecf15a5278038fc"
       },
       "evidence_issues": {},
@@ -3476,15 +3476,15 @@
         "src/memory_fabric/advisory.py": "2f5641627a919588144856bea8ba7dc24914cb5cc4c77a6724beafc3c2667a55",
         "src/memory_fabric/evidence_status.py": "28679506f38ebe119103ffb8d781318599846f7e71d81b92cfa41860d250899f",
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_advisory.py": "971538a1972b069c5c70d7e48e73e3482c2ecd4d44cab010b45424dfc0f381e3",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-08-safe-advisory-tests.xml": "8fc913f65ab29688c71df4ae905742d327f2ea7fbef19def00a2b0188006534d"
       },
       "evidence_issues": {},
@@ -3559,18 +3559,18 @@
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
         "src/memory_fabric/certificates.py": "ee14b60a9019e8d354b2805950172159715bb8d1f8ae98216d3c1f3e8ea54946",
         "src/memory_fabric/requirement_graph.py": "e2e1c090b18657042fd373c17b0c0cae1c0e9824979f51d29f8d64c5c6970cdc",
-        "src/memory_fabric/__init__.py": "ee8a2197a4f5c008ba5afd9493b46ff8b6e5ab489c81530cfbf9f043999b340c",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "src/memory_fabric/__init__.py": "3a85af20dfe60a9e4c5fd66c7ba165e9f6c77b65d04898976383980e79b0c12d",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
-        "CHANGELOG.md": "e91f33aa9a227c132afa70a8a8ad04ef1be9953a0d95062041e2b91f8418f843",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
+        "CHANGELOG.md": "0c28c810c4ab2be8b36f793e500d9c3a1990fb6260e361cb5dca502ffbf00602",
         "tests/test_authorization_receipt.py": "1a3a4842e9d4592c77e422ad748917af018d024ad32868cabeee1032c0b4041e",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
         "research/results/n2-10-authorization-receipt-tests.xml": "0dae7e1e223e88b7fe304415d2c47c7c46c5680c384bff59ba90a9d332b6e55b",
         "research/results/n2-10-authorization-receipt-first-run-tests.xml": "63e570ae2078a825761032dda3258c08ef3a18edf1795370c5b1e9125b41af9f"
       },
@@ -3821,8 +3821,8 @@
       ],
       "evidence_digests": {
         "research/prereg/n3-09-off-policy-support-v1.md": "c280f09b08616e7f15d55664f9b091f62fa7a8990fb6fe16b5f33f58a6a1c54d",
-        "src/memory_fabric/model.py": "926c0413821d5a50b281add679c94bf1e922898a36a33e8bb095f8342535175d",
-        "src/memory_fabric/estimators.py": "a061f63b54c485bf4680a90e720e06ca60c485c4b45d1ba8ebb6b6ae40d97e86",
+        "src/memory_fabric/model.py": "bf93a646cd01ab676a7b70280f438b08a421a2b6ff2b57a9e697306c50b7f43b",
+        "src/memory_fabric/estimators.py": "671c957c3d8440aa37352a21966d803afb1314406883486eb5b2a26a6c6e18d1",
         "tests/test_estimators.py": "4ecf818b7f4f195b5367e722c2cea33846b4c712028c9a4398306ec2be20a6ff",
         "research/results/n3-09-off-policy-support.json": "8ed377ca0958ea4d6018b1c21ca27df61d1f30585df8d81e2538eca77f2aa06f",
         "research/results/n3-09-off-policy-support.md": "8b7688700dc6f65ac95415c86bca1ed751d71b9f63e79c42156dab019946f714",
@@ -4038,7 +4038,7 @@
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_temporal.py": "9a5ba9efd3a3677928ae56af77241fe73e1775675f61308e6d722d2cad471590",
         "experiments/n4_05_temporal_compaction.py": "dfa824b5db7059101e7dfdd3f00258664de37e169a228dedcd3a5b0b8acfabcf",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-05-temporal-compaction.json": "fbc2b2ca8e30a7e99287d9cd8477129c5c35ff1288861338ae519ea3c4abf565",
         "research/results/n4-05-temporal-compaction.md": "554f7161dd1fee3ae4d4354208a1e593ce8f94a3beb0ea84c617b946c82284f1",
         "research/results/n4-05-temporal-tests.xml": "06f4dd2f5d98a81f212ebc8870c6200aed19840c5eaed01be6182830e71e620f",
@@ -4072,7 +4072,7 @@
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_budget.py": "e7a194c1414f9c4882c5b6e8e7725d051a2dcba2019f3dd8eeb99a5ff3239f4c",
         "experiments/n4_06_budgeted_compaction.py": "236968a58c1f835eb794340d539c14ad440a887496b53da2e1bb41fa90209b5a",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-06-budgeted-compaction.json": "60c59b05f67f51e5d6875eefad653621c7f82686f3c048bb8e088b75eef52678",
         "research/results/n4-06-budgeted-compaction.md": "c9caad0d832c86ffee156eaefd13ce93dabce2fe18cc190009e93411c9d992b6",
         "research/results/n4-06-budget-tests.xml": "3cac77cb53b55cd537aba3901c45e60487676905e6f4e5a8519de51832419612",
@@ -4138,7 +4138,7 @@
         "src/memory_fabric/compaction.py": "301f2cec267f8258208081b731e99b2748991cc86bf69711df6da0359084f52e",
         "tests/test_compaction_certificate.py": "4e5c4dec1b4936941a6bb92a83ca1e30f85dd78c4df6d5b6dec5b8cded415d6b",
         "experiments/n4_08_lossy_compaction.py": "1bc011d28720008778400ec7e365fd41c2315363c779ed851f85c4ec3038c7ce",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n4-08-lossy-compaction.json": "3a261d6975676800f438aef530f245fe0a321da8b882273538732f8d4baea7ae",
         "research/results/n4-08-lossy-compaction.md": "5d31ac4cf3f9176e30dfc4f5001ba310c66d26d56467af431a363e0e6c7e6f1f",
         "research/results/n4-08-lossy-compaction-tests.xml": "7f3ea428993b44a250c8ffa9841423931c55c0ef7edfc45c180d83281a030fdf",
@@ -4233,7 +4233,7 @@
         "src/memory_fabric/consensus.py": "df1f95dfd8bec8521a90f85491a4b44a295195db8ae461a6ae5fdaacbf9607a9",
         "tests/test_consensus.py": "12dfb78a7c772edc2e0188cc9fbd9694de0e033e3f252cc2cfddb1c5bf1f0772",
         "experiments/n5_01_origin_clusters.py": "c0703da03308e9eb21a4741f6d011b8fbd505cd344070812ac4f79351c8d064e",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
         "research/results/n5-01-origin-clusters.json": "512fdb99d6f1ec523fb1e5aea903bc948109d90bef6ab16c59c6d3100d8c3f8b",
         "research/results/n5-01-origin-clusters.md": "6b83cab4630c7d0c67d7abe729595478851151d42862c69259dcc223a64f6b4c",
         "research/results/n5-01-origin-cluster-tests.xml": "e369df881d13bdf9fa5c8be11ac25bda5129622638c9cb2ebb4c018868adecfa",
@@ -4342,7 +4342,7 @@
       "task_id": "N5-05",
       "priority": "P2",
       "task": "Introduce disagreement budget for context assembly without forcing all contested alternatives into every prompt.",
-      "acceptance": "Budgeted selector preserves action-relevant uncertainty or returns an explicit insufficiency marker. Evidence: `src/memory_fabric/context_map.py`, `src/memory_fabric/context_receipt.py`, `src/memory_fabric/adapters/mcp.py`, `src/memory_fabric/cli.py`, `tests/test_n5_05_disagreement_budget.py`, `experiments/n5_05_disagreement_budget.py`, `research/results/n5-05-disagreement-budget.json`, `research/results/n5-05-disagreement-budget.md`, `research/results/n5-05-disagreement-tests.xml`, `research/results/n5-05-context-regression.xml`, `docs/SPEC.md`, `docs/architecture/ADR-003-context-receipts.md` (DONE: relevant open sets are selected atomically with one representative per distinct normalized alternative; a separate token cap emits an insufficiency marker instead of a partial winner. Unrelated sets are omitted, inaccessible alternatives do not leak, and a too-small total budget yields `INSUFFICIENT_MARKER_NOT_FIT` in the receipt. Receipts are versioned as schema 0.19.0 (`memory-fabric-context-receipt/2`); legacy receipt v1 remains readable. Nine focused tests pass; 115 context, adapter, protocol and documentation tests plus 140 subtests pass. Relevance uses query identifier/content matching and is not an action classifier.)",
+      "acceptance": "Budgeted selector preserves action-relevant uncertainty or returns an explicit insufficiency marker. Evidence: `src/memory_fabric/context_map.py`, `src/memory_fabric/context_receipt.py`, `src/memory_fabric/adapters/mcp.py`, `src/memory_fabric/cli.py`, `tests/test_n5_05_disagreement_budget.py`, `experiments/n5_05_disagreement_budget.py`, `research/results/n5-05-disagreement-budget.json`, `research/results/n5-05-disagreement-budget.md`, `research/results/n5-05-disagreement-tests.xml`, `research/results/n5-05-context-regression.xml`, `SPEC.md`, `docs/architecture/ADR-003-context-receipts.md` (DONE: relevant open sets are selected atomically with one representative per distinct normalized alternative; a separate token cap emits an insufficiency marker instead of a partial winner. Unrelated sets are omitted, inaccessible alternatives do not leak, and a too-small total budget yields `INSUFFICIENT_MARKER_NOT_FIT` in the receipt. Receipts are versioned as schema 0.19.0 (`memory-fabric-context-receipt/2`); legacy receipt v1 remains readable. Nine focused tests pass; 115 context, adapter, protocol and documentation tests plus 140 subtests pass. Relevance uses query identifier/content matching and is not an action classifier.)",
       "status": "DONE",
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
@@ -4364,14 +4364,14 @@
         "src/memory_fabric/context_map.py": "be36c237087437befb481640b861e86f8504f96087cfe16ba093afe64ceb21b3",
         "src/memory_fabric/context_receipt.py": "37f036cb217fe31c425bd50db5dfd631f5e4bc122ddbec568d39a102bc02ada2",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_n5_05_disagreement_budget.py": "d0d9a282ea0b6483161630c503bb46264ee2ad70e6e4a0c8a395efcaae126fdb",
         "experiments/n5_05_disagreement_budget.py": "1e18f56a07c1adaebd8a299ed72b12d4e4495c0b59262e27fd6030d19d79a32f",
         "research/results/n5-05-disagreement-budget.json": "9ca4ab2df1701b3f25ce8259385f7865fd30cd25767279a62cc71ddde8b8b382",
         "research/results/n5-05-disagreement-budget.md": "90a340c26abe76eb68bd66337252ae9f08a9e218cc654d381eec6fcf53387ebc",
         "research/results/n5-05-disagreement-tests.xml": "cd478f7823cb5186daf1d3d3b88d6124d76da5593518b5be59fe8a479dd7cb00",
         "research/results/n5-05-context-regression.xml": "d266ecfca059b095e3f30f1010a5967a6a3e35adaa98f60536e3740d1174e33c",
-        "docs/SPEC.md": "e6edbb2a1a15035300f187a8080adec01965c5f0c759fa95f5b4967a125bbdaa",
+        "docs/SPEC.md": "38468eef3c38409dce6745526a8d22b5a78eee5574e19256f6d904e8a2f6c2e7",
         "docs/architecture/ADR-003-context-receipts.md": "5de46f133e94eba4f7f61e8f2e0e095d7dd3cd5ebe1b7af8d7eb77fd40bcb44d"
       },
       "evidence_issues": {},
@@ -4923,7 +4923,7 @@
         "research/results/h1-01-trust-boundaries.xml"
       ],
       "evidence_digests": {
-        "docs/SAFETY_AND_SECURITY.md": "e8cce74fa9eeeed8d27f3ebc93e39b4444d24c6f495518a8ad8f74e538afbcec",
+        "docs/SAFETY_AND_SECURITY.md": "9d5302d7d02a0f79bf6fe2a9dcf3c80e3e90f256341dd1ff7dd8b64691d4f7bd",
         "tests/test_security_regression.py": "20ee714c00ddc4b56ede8ee306e2c1d033b5f5b9cc02b46e52294a6089a73b61",
         "tests/test_retraction_protocol.py": "5e92c3967b1bd7197666bbd85adfb447a5320dcebf5222d3bfc68669b32f5f6b",
         "tests/test_adapters.py": "95c35f8d43f937c56ddfca861426974be1d13d6653b2a09d2bd9e176672b3832",
@@ -5112,7 +5112,7 @@
         "research/results/h1-09-authority-mutation.json"
       ],
       "evidence_digests": {
-        "tools/mutation_check.py": "adda43def175689d3e463a581a4063dbdcb881e539a0d3144eb3050021f4baac",
+        "tools/mutation_check.py": "cbc3889acf6b192f04973e501d2ce0170f7b4ba3264ee02c0a357e900b4197c2",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "research/results/h1-09-authority-mutation.json": "41b5004641edb1af68ed5df9909ffffe4976786cb7d4b701b4824fd7054fbb8c"
       },
@@ -5219,7 +5219,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
         "tests/test_action_fence.py": "28aa96ee5336cce9cf822fdbebd10058c5f0a490b6229974face264989ed2c6b",
         "tests/test_action_crash.py": "187a41e567f11fa4f49f0628bb1df6df30a3d71ce13b877dd1a0ea91c5b5cca1",
         "docs/ACTION_IDEMPOTENCY.md": "3e4d1fbdf4f4031bafcbb58faa52baecd24145af907fde92278883efa05342be",
@@ -5400,7 +5400,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "docs/ACTION_RECONCILIATION.md": "1d960eebaed97edfaf8c184ba1532943007dd85a5b6bc019e318dd12fac30b8e",
         "research/results/h2-09-execution-receipt.json": "9b27a127c9a76aab37dad25f9ac3ef633a77bdcb1be783c5ac75e72ec750a432",
@@ -5462,7 +5462,7 @@
         "src/memory_fabric/observability/control.py": "978a563a80700b7287209fc30a7d222c49f5ae62bc7a74e1d91d1c59a4a49bc8",
         "tests/test_cross_tenant_surface_matrix.py": "bec96622ebdfe427211df19557c964b875207fd6b9a5add281cf8aaca401fad4",
         "tests/test_privacy_federation.py": "62f0f7c8b89113729ad6ecdd7c54c91ff2e53ffef099da5f27adb4c6574c4f85",
-        "docs/SAFETY_AND_SECURITY.md": "e8cce74fa9eeeed8d27f3ebc93e39b4444d24c6f495518a8ad8f74e538afbcec",
+        "docs/SAFETY_AND_SECURITY.md": "9d5302d7d02a0f79bf6fe2a9dcf3c80e3e90f256341dd1ff7dd8b64691d4f7bd",
         "research/results/h3-01-cross-tenant-matrix.json": "bb6e381da9807ef127b77d7ef4c93d448e48a8e39bea6e798c0da4aea13f0631",
         "research/results/h3-01-cross-tenant-matrix-tests.xml": "150b0a7156a5514bd9b9b98eb050eb544da80c58e8aef0a50a55926ac20d29ee"
       },
@@ -5489,7 +5489,7 @@
       "evidence_digests": {
         "tests/test_metadata_sidechannels.py": "4845ca1a997013f8bd16baebdf936a21bd5264c7086da6d9b81661dcbbe67e55",
         "tests/test_metadata_leakage.py": "155138676f04ea2609fec7541c018c5c29f95550fa34efe6c032cfbd8772eebb",
-        "docs/SAFETY_AND_SECURITY.md": "e8cce74fa9eeeed8d27f3ebc93e39b4444d24c6f495518a8ad8f74e538afbcec",
+        "docs/SAFETY_AND_SECURITY.md": "9d5302d7d02a0f79bf6fe2a9dcf3c80e3e90f256341dd1ff7dd8b64691d4f7bd",
         "research/results/h3-02-metadata-sidechannels.json": "9d44b79dd0a9457fe99383eee09823f0a8298303891632c937eaccb1919073df",
         "research/results/h3-02-metadata-sidechannels-tests.xml": "a72b14e41abe79ac905725e9dbb9efc68914780ce4d4885515b74a4ec72d51df"
       },
@@ -5568,7 +5568,7 @@
       ],
       "evidence_digests": {
         "tests/test_personal_data_redaction.py": "c3e3bb7f6b5a1693d6825b34ab2a7c92879f792895f45a4b8b12f6b3fbc90560",
-        "tools/scan_secrets.py": "b6d6d366974d63339fe687a810ffcb4d87cbc0c179f291349b193f6821c8c78a",
+        "tools/scan_secrets.py": "aaca96164b432afbc26ea25121136cacd575b885a9f000303614f3cbd3758291",
         "research/results/h3-05-personal-data-redaction.json": "56f307ea684ac08ef56414b32e6b08d6785fc2e1292c0147aa6b3013659d5f8c",
         "research/results/h3-05-personal-data-redaction-tests.xml": "55945996c93d0c540dd450fa2e5b6a93a87d3ddbc2083541820865b377967e49"
       },
@@ -5627,7 +5627,7 @@
         "research/results/h3-07-erasure-residue-tests.xml"
       ],
       "evidence_digests": {
-        "src/memory_fabric/events.py": "cff268dda07c27f47dc1c2f3375a29f16841f1a45f4caf741b82d39c9e2c6e96",
+        "src/memory_fabric/events.py": "58dbe9bc2101eed4e2a41c6527d617adf2a9dbf854099b1fea56d0dc1ddaeaaf",
         "src/memory_fabric/_fabric/retrieval.py": "1ae4fa87763fadc1960c7844eed1b8377a79ab6d63b11f8f9b1a240efc90221b",
         "src/memory_fabric/_fabric/sealing.py": "f4f7a6e37c304ab620a54c1ff16d03bfb77c320b17dc9327fc527d029d0b5147",
         "src/memory_fabric/retrievers.py": "fbfe7e2edbb45fd14203fa116f5cfe5d448cb68b75125c4a3b00d444379372d6",
@@ -5667,14 +5667,14 @@
         "research/results/h3-08-backup-erasure-limits-tests.xml"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "src/memory_fabric/tombstones.py": "3269433f5a13103bb38292f3f093821a80433dce91576a1754adfac58ace09ea",
         "tests/test_tombstone_exchange.py": "7d196dd78ef2be365bf27d6e7b60bece46de6c46ca6764ff5ea91783f1a52434",
         "tests/test_restore_erasure_reconciliation.py": "57b4a281012bf57110afe58d060cd958b9e47f2d974e2f52bcdd7fc93da42de7",
         "tests/test_backup_custody.py": "8f7d767d22f411c104d32ed51236c7c45eb501952627f6d23497cca0dea73df5",
         "tests/test_backup_restore_qualification.py": "c1b6f056153dce31b7e70a893edf65f32cc29b9914f71d2c400be28ba3da376c",
         "docs/RETENTION_AND_AUDIT_PRESERVATION.md": "1ea7656067f18f6635ec65a53fac49601be976d5d1e17dc62e8d75b30af54f5d",
-        "docs/RUNBOOKS.md": "63d615d85029f3b5139e6dc8b1ea08e0e21bf6ec998bdd365edd8146162f7066",
+        "docs/RUNBOOKS.md": "c52cdc119c789d291b26e4cf01cf9325868f5bcbc1a2196a82967368435d991e",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
         "research/results/h3-08-backup-erasure-limits.json": "8e4474aaab37cb86d67d5f79d0e04d98dba734f449f44e49251cf4d02e12bb19",
         "research/results/h3-08-backup-erasure-limits-tests.xml": "e8cff9c8cd6766db6b68cbcaafd9f2f88ea7e63ff7f559e2440547e5564377ee"
@@ -5704,7 +5704,7 @@
         "src/memory_fabric/observability/metrics.py": "cb6f619732e3c60ee054abed3cf508ab3cfcc0fdd0445eb45213624a19022aef",
         "tests/test_metrics.py": "16901281bdbbf636015cf633c3b71abd5ed9579ab3d32d16db91deeead27cae9",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc",
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
         "research/results/h3-09-sparse-metrics.json": "294d68d258b1b5ec53f0c709d917fbd53812c0c4f3fc1d7e974387ca3d4defbc",
         "research/results/h3-09-sparse-metrics-tests.xml": "aff94fbefe988212d14ae4116b389fe434a7e448f7b4f08c7457494b33c9aba6"
       },
@@ -5734,8 +5734,8 @@
         "tests/test_cipher.py": "856d7683f87352b257e7423dc8cb73d51f3e72e0442d1754e7bb5089c46a1200",
         "tests/test_event_schema_hardening.py": "8fd05676d99e4776b88a248057b671fcca8838e164313f2641025b9475deb7c6",
         "tests/test_doctor.py": "ef7b1d40a9ca0e64ae9d499239b2cd93bc609801a83597f54b5650ea1012d815",
-        "docs/TROUBLESHOOTING.md": "4086ba54ebfae61e23eb5d83c9ac37a0af04e4f9595baf3ac97e62fdd5343cfc",
-        "docs/RUNBOOKS.md": "63d615d85029f3b5139e6dc8b1ea08e0e21bf6ec998bdd365edd8146162f7066",
+        "docs/TROUBLESHOOTING.md": "293e6d304c7425a809c9b8fe0352d3165559a3265f25052d317704f422d14f1f",
+        "docs/RUNBOOKS.md": "c52cdc119c789d291b26e4cf01cf9325868f5bcbc1a2196a82967368435d991e",
         "research/results/h3-10-key-loss.json": "875450bf314a94e68baefcc4b0f4d3ca5484d66fe39d9098cf5b741d4d20ba04",
         "research/results/h3-10-key-loss-tests.xml": "aba8769c6e0f5cb73215b8ba468b9b58b95cf30c50876e4f3d9eca2af795ee2a"
       },
@@ -6011,7 +6011,7 @@
       "evidence_digests": {
         "src/memory_fabric/incident.py": "85b89f19e84cc7474c1afd4b500dec846f149ad97435628fb4778084e9d40fab",
         "src/memory_fabric/response.py": "0c7f0dd6f3096db0a3fb7775f579ab12dd993e33374eaf977053574f40094b29",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_incident.py": "5fbd8c27ad17c4e1373e09c86b8b1b325c1dda37fd6669d792dfa7675dd6a93e",
         "tests/test_response.py": "a95ddd6b815ba5a101d95ed7adc2e6e28387c0a26ca8baa410e1dc5a1dd210bb",
         "research/results/h4-10-incident-replay.json": "3752702cb0ecb1473f385123e321960836547acdac2cffd992f9710ca892068d",
@@ -6042,7 +6042,7 @@
         "research/results/h5-01-normalize-sdist-tests.xml"
       ],
       "evidence_digests": {
-        "pyproject.toml": "ec916b8fbbd8f5dd4cac0771a6920fe2e0079823ff385eee77758909760514a1",
+        "pyproject.toml": "b36f3783ddac69fd87dde59447fe7b1eb46027d6cdbc8f4a677d0db8dca421b4",
         "uv.lock": "665add492ca497ac1a97134f499c61892cf75e18f75c31f4745b92aa7fd1852a",
         "tools/dependency_provenance.py": "a143477498db38cc084b783a8804d3cbf08bc499169af1e1a2f47c1a6f7a0780",
         "tools/normalize_sdist.py": "ff228e405c35dc192fc2e06fe263dda738b676fe4d6abc0d34b65e4ec882033f",
@@ -6076,7 +6076,7 @@
         "research/results/adversarial-gate-windows-v3.json"
       ],
       "evidence_digests": {
-        "tools/check.py": "ad14e33d866007176dea7ba689dacb5932b8376db7c62c322c809ecfd4335182",
+        "tools/check.py": "82cb5dfb183f2c6b70a0ea4f22738d8eef9361b13bbf5b728345da4bb44cd531",
         "tools/adversarial_gate.py": "5cca401a1c35659c541379e2738ad16f0ad32cf3c2897c9195e48a453e28fe53",
         "tests/test_secure_sdlc_inventory.py": "2a11c4858561b128ef18b749e7fa3630de42654d9139bd2b402f14e0309acc26",
         "research/results/h5-02-adversarial-gate.json": "163c64e83e724b227aaeca517aca01eea65605430a040d6ccf244b910619bd9a",
@@ -6166,7 +6166,7 @@
         "research/results/h5-05-mutation-contract-tests.xml"
       ],
       "evidence_digests": {
-        "tools/mutation_check.py": "adda43def175689d3e463a581a4063dbdcb881e539a0d3144eb3050021f4baac",
+        "tools/mutation_check.py": "cbc3889acf6b192f04973e501d2ce0170f7b4ba3264ee02c0a357e900b4197c2",
         "tests/test_enforcement_tenant.py": "1e57c7a0ac17168a4715fdf6a18a7a131e875ea8973b87b5e75d31639ff057b7",
         "tests/test_erasure_key_destroy.py": "d67afce019b0655942247c8419e18f3760b7fb6b495b767e0da65031d9d5976f",
         "tests/test_transport_auth.py": "b521e619c39fa952e2ccbce71fd79c921831fcf13838a93ed471d33f7d6c4379",
@@ -6314,7 +6314,7 @@
         "research/security/internal_findings.json": "025205417d94b8b3b3dc50af50ee576a3ce0a2ad0ea93ae380f96948e6b20290",
         "tools/security_findings.py": "aa00e43612ecdb511ebf74205f331c2b7421eb66366245e3d21e0f8cca454220",
         "tests/test_security_findings.py": "d250b484c62fc621c05c2cb84efa798cd1c74349b41bc5db25de5a167f3d9f63",
-        "tools/check.py": "ad14e33d866007176dea7ba689dacb5932b8376db7c62c322c809ecfd4335182",
+        "tools/check.py": "82cb5dfb183f2c6b70a0ea4f22738d8eef9361b13bbf5b728345da4bb44cd531",
         "research/results/h5-10-internal-security-findings.json": "6087493ca0fc08279e363bbabf9f197e4424540c718177380cf99e436dd61af6",
         "research/results/h5-10-finding-verification.xml": "dfdb6515232f6754388f69b46a7d5d6d3bcd2fe920f1a091335f29c9cf545a52"
       },
@@ -6429,7 +6429,7 @@
         "examples/reference_agent.py": "27a965984401db19767efa6859215d27756a335dec7878eb338cb211f0b7ab95",
         "examples/wrong_memory_demo.py": "ed6514153fa51b9fbf6d989486a2f8105f11a165c711acdd6c4fe07bec337a3e",
         "examples/action_gate.py": "299604de7d3dcfee4b51d11583896fd01c51eaf999d895693043907334bba17d",
-        "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
+        "examples/poisoning_and_rollback.py": "52b4305dfe9724d37bd211e700083951ab0099df33169f378ead328044a79ef3",
         "examples/multi_agent_team.py": "7cff3c164ae10427236275877bb6dd3dcf6fd8e3f30ab301464f62eed99d0852",
         "examples/agent_on_the_fabric.py": "15df1e3c4a6356b7ac28f03d7caae31dfafebfa0b80976ff383dbf0843c64b29",
         "examples/live_memory_os.py": "486addaef6e686933e695a949d105c50a4df765d1dcc7adb82b6a2e4b490ca9c",
@@ -6471,7 +6471,7 @@
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
         "src/memory_fabric/correction.py": "dfdfef0d108e209b8617aa9a3425281f964c7b04c95eb99862d761b8a236bb2e",
         "examples/sdk_workflow.py": "e1852e5f96d18fbb9162008da21bd5b7fc5dedfcd341bd76fff4e97ba21d7627",
-        "docs/SDK_WORKFLOW.md": "878acf586f0d21161bee3fc00d04e94192012efb7be5c5e22b62d646d3f2a182",
+        "docs/SDK_WORKFLOW.md": "cbf4facba2c5bd787d9cc19d78f04f57b996b2c37e697dc85a428eaa7d3789f6",
         "tests/test_sdk.py": "e7bac98b9485a04943030ea6e5019e845ba8f1010635864fa0b939e70a2cd4f5",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
         "research/results/p1-04-sdk-workflow.json": "53570e3f72089f060e98b4c72372c428633098ea14adec98c8893c0a0fce6340",
@@ -6500,12 +6500,12 @@
         "research/results/p1-05-setup-doctor.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_doctor.py": "ef7b1d40a9ca0e64ae9d499239b2cd93bc609801a83597f54b5650ea1012d815",
         "tests/test_first_run.py": "192f499741d2590891598dae3f10cfe37f796dae8f8630ccb9555b7f7f0d8c26",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc",
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "research/results/p1-05-setup-doctor.json": "a585c8ec4a750bb7abb72f35fd4971c9ae002db6ecdf4fcf6c864804fa023779",
+        "research/results/p1-05-setup-doctor.json": "2b018235a267aca04597226e30722a1066ece8a182a4ff8ae3788526af7224ed",
         "research/results/p1-05-setup-doctor.txt": "d5ca65d4f2ca5e97bd83dfdce8ddaba98e2d0ee9b3de050a6beca5a9607553ca"
       },
       "evidence_issues": {},
@@ -6566,8 +6566,8 @@
         "examples/README.md": "af65e87c30d6e56447357ff245ca51adc23abcc2e1381e1b9fea471b17dc5879",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
         "tests/test_reasons.py": "c340aebd79ff175175ff340b5c1226529a236163e386fa67cbff22ac8c86d77a",
-        "docs/TROUBLESHOOTING.md": "4086ba54ebfae61e23eb5d83c9ac37a0af04e4f9595baf3ac97e62fdd5343cfc",
-        "research/results/p1-07-why-blocked.json": "6c2f54cf6938b625d35fef763a832b56d1431b9c1d683c4fe000871c99033088",
+        "docs/TROUBLESHOOTING.md": "293e6d304c7425a809c9b8fe0352d3165559a3265f25052d317704f422d14f1f",
+        "research/results/p1-07-why-blocked.json": "327b62ca2de336112c76b6ff6203eb61619be4c462bb6b05addb5b28e8ae316a",
         "research/results/p1-07-why-blocked.txt": "a63583ab3f1d9077c8482a92ba18da69fe30344e18a14ba77239789b37b0ae31"
       },
       "evidence_issues": {},
@@ -6598,8 +6598,8 @@
         "examples/quickstart.py": "6d688d2894d839aaa92e93926e7affcee6dfa57ffb4e07f260fbec292176a702",
         "tests/test_quickstart.py": "2025bc9c33f1289910e26b7391fca57caf7c219d7b4fca4c9c955562754f7770",
         "docs/QUICKSTART.md": "65086f9ebae3d7b430761e38ac963f929b2f819d26caf1ba65220d023b2946c8",
-        "docs/API.md": "a648103ab27a4d4af5daaeba878f7aa9e8573395bbef22f2ba4d9fcca4ea8ad0",
-        "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
+        "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
+        "docs/API_INVENTORY.json": "a67873dede8c07c5273040775abb5d6326043f0f1c1cbe0b3095d2def64b43ff",
         "research/results/p1-08-offline-mode.json": "38e09bfff04575eb39bcc32c678766f53dde4037318d4a28ebd1e2cc26ce68b1",
         "research/results/p1-08-offline-mode.txt": "65d8ae0b0cef05f37560b3710d7e81e5420354750106ae75ae2f438a24600621"
       },
@@ -6628,7 +6628,7 @@
         "examples/memory_vs_json.py": "753ccd6d7d0f0f90447927120c216811c365118adb9bd2a3f981d460eb744605",
         "examples/README.md": "af65e87c30d6e56447357ff245ca51adc23abcc2e1381e1b9fea471b17dc5879",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
-        "research/results/p1-09-memory-vs-json.json": "ddef35f4fa64e3c51f5ddc205082f7c07bb4503a6a1d21bb4282765cd8ca08ee",
+        "research/results/p1-09-memory-vs-json.json": "6bfee300ce4f91d789ad77381caa7140cff3709492686acfd45c7c642c5139f5",
         "research/results/p1-09-memory-vs-json.txt": "4924a79fabb5be212c6fb01fa4e19a75771189d2b5ed58ea47a484d637357ae8"
       },
       "evidence_issues": {},
@@ -6655,7 +6655,7 @@
       ],
       "evidence_digests": {
         "docs/guides/migrate-from-json-vector.md": "f0792bff3ff1b53206d3eba0e7aeb6c836728184e59dd049e0a8b317d5aa3c62",
-        "docs/MIGRATION.md": "776c29adbd8345b195ec731fd19ed6a3c569081f5161e7c347673651968f9cd1",
+        "docs/MIGRATION.md": "abb6324b236dfc67afabe4da14e76904d509f45728fa27b06be28c48d9c18d92",
         "examples/fixtures/basic-memory-export.jsonl": "e51db8cca5f9d0b8a59f18ead3bd841d1f98cae2b88653cfdd9224e5f91f449c",
         "tests/test_migration_guide.py": "357021fb716da57bfeea38bd503a5d461c0317a31f4714957e116c6b1797ed6b",
         "src/memory_fabric/migrate.py": "68c6bf6ddf75f69011b6817aec7e3a3e13d28fa0e5e8fed1fcc0426ccf519d1c",
@@ -6688,7 +6688,7 @@
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
-        "research/results/p2-01-decision-detail.json": "d1e488cf6d3341c130adbe35568c3111b6295ade61e160f2c5ba9a2a8cacc8e8",
+        "research/results/p2-01-decision-detail.json": "727109deeed8465395dba4a5b89bd175422f5a1a6c890c8b39a3ee247c929c25",
         "research/results/p2-01-decision-detail.txt": "9814dc5c1d3a044e2e10ebdd6af91337940990b0538f7ddbbb9ca016f65ce8f9"
       },
       "evidence_issues": {},
@@ -6714,10 +6714,10 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "978a563a80700b7287209fc30a7d222c49f5ae62bc7a74e1d91d1c59a4a49bc8",
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
-        "research/results/p2-02-event-links.json": "2c1ab98c4f5c0f5ba19ea497adb47a156717c8b9fe56338cf75d0a35308a7697",
+        "research/results/p2-02-event-links.json": "d4ccd7aa2f280e4b21293322cdd70b78cc15caa3c1c19f324beb565460ca8c55",
         "research/results/p2-02-event-links.txt": "170972a208a43c381d559f564db810aead99788fd8f9955fb9c2993bb037819c"
       },
       "evidence_issues": {},
@@ -6746,7 +6746,7 @@
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
-        "research/results/p2-03-block-reasons.json": "64f1f02bf32d6e90c2a48896eafe6f13ef6ca02bace9f487ef8b8842d35044a6",
+        "research/results/p2-03-block-reasons.json": "aa442a1f03ba92e8f01411e0b29e7361efa7534a588821f4cf43db90f527192b",
         "research/results/p2-03-block-reasons.txt": "9237c1ae18573eb9d6501a398ea426e46f7b633841e46040d8ba1ebceb07e133"
       },
       "evidence_issues": {},
@@ -6775,7 +6775,7 @@
         "src/memory_fabric/correction.py": "dfdfef0d108e209b8617aa9a3425281f964c7b04c95eb99862d761b8a236bb2e",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_correction.py": "5dbd32c5d2ea46e1ed300a37a3353ce6b632bb8b973167b9337085a2e4e111c8",
-        "research/results/p2-04-correction-preview.json": "99f0a714ff50d5d01ed9530502474ac86f298a79a38be67a383e5aa3294ece96",
+        "research/results/p2-04-correction-preview.json": "583fd5a8e3309d0430f4f6e8a82f14e6253da7b3dd9eb0e40b235dcfa8f1af8c",
         "research/results/p2-04-correction-preview.txt": "5caec3d9bfaad2d07cdc82fe53d68356d536a9a043097f544898f0b0a9668221"
       },
       "evidence_issues": {},
@@ -6802,13 +6802,13 @@
         "research/results/p2-05-withholding-scorecard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "src/memory_fabric/observability/static/withholding-benchmark.json": "2f9db9a22238dafc0ba0740438ec1e53f095d559eabe92f25a6cf43e85d40d0d",
         "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
-        "research/results/p2-05-withholding-scorecard.json": "083ab836d81f215552a4e456befbeb2e339fbe637c044dee467e34482b0ec602",
+        "research/results/p2-05-withholding-scorecard.json": "a58f6e95cceae3eb0fe3ab9ce9c042725065074b744e94a2bda9abd21068ef01",
         "research/results/p2-05-withholding-scorecard.txt": "cbe371cbb50ed8f044516444bb8a4effc1a783646177d88022e3ef3b3680b6c6"
       },
       "evidence_issues": {},
@@ -6838,14 +6838,14 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "978a563a80700b7287209fc30a7d222c49f5ae62bc7a74e1d91d1c59a4a49bc8",
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "src/memory_fabric/actions.py": "ffd239c695c6cc7f780f10e9dfc14ee3a58c323fabc5932fd8bcab4d7522aad2",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_action_reconciliation.py": "bf181279af3a889f91351adeda6d1aa7d67985e2d063e163b5cfec4f058af1ca",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "tests/test_action_fence.py": "28aa96ee5336cce9cf822fdbebd10058c5f0a490b6229974face264989ed2c6b",
-        "research/results/p2-06-action-timeline.json": "89b6c813e06c2c307a88d9adf05c4bd9c927bb0aac43ba1ed8728b90a2d94d4b",
+        "research/results/p2-06-action-timeline.json": "8fb8ff0d03f53cba34f9fb373b9239475114d58b43233bf345c2e317d4f9d72c",
         "research/results/p2-06-action-timeline.txt": "231069fa069d9f167fb8f04a19667462af9d8352724fc1f5ca7e4bfc919f7794"
       },
       "evidence_issues": {},
@@ -6870,7 +6870,7 @@
       "evidence_digests": {
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
-        "research/results/p2-07-accessibility.json": "567264ebd66a14c1076eec905abe43c83e64df9e009d90a747b1a30a89afde0f",
+        "research/results/p2-07-accessibility.json": "ae5d9c5d80ce660329ece6368d6a5aa33f2f101772eb1ba56a7e2f05cc3268dd",
         "research/results/p2-07-accessibility.txt": "cfdf0723104afa75e07710005db5d63d56e076826da3d3981fc8fa55f29765af"
       },
       "evidence_issues": {},
@@ -6899,12 +6899,12 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/report.py": "f0585716b0defa41910c3e03ce9ef5988365e5fb2efe86197f2535d0a7e3d31d",
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
-        "tests/test_observability.py": "d55204e229fe1d8247636943619146457ba2f4c9db1958ee6ca2d1138bff2226",
-        "research/results/p2-08-history-boundaries.json": "6cdeb81ad58419b6f3e7e8c467c5a46d8ec8a63ab5089c0ef5a4f083773cc38c",
+        "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
+        "research/results/p2-08-history-boundaries.json": "8d2150109a45fb532d26c09d629a56808b264048fec7d92cba167390a9b49a86",
         "research/results/p2-08-history-boundaries.txt": "ee9a27db98ea057784e38934d001610989e5fdd4a01e4f0d2f97cb5de44f673c"
       },
       "evidence_issues": {},
@@ -6930,11 +6930,11 @@
         "research/results/p2-09-read-only-dashboard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
-        "tests/test_observability.py": "d55204e229fe1d8247636943619146457ba2f4c9db1958ee6ca2d1138bff2226",
+        "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
-        "research/results/p2-09-read-only-dashboard.json": "b5eccc2659ccc53255d4d885300077a0b18700eafa4f39f9e18ee2072d7e4277",
+        "research/results/p2-09-read-only-dashboard.json": "a3b332a1e726d73651186d16ff7a21d50eb267cc3510daa2da5af968c8c1f688",
         "research/results/p2-09-read-only-dashboard.txt": "c48093567e07f4f88d38be9b085739299065d2bdc079d3c327603c50897c274c"
       },
       "evidence_issues": {},
@@ -6961,11 +6961,11 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/incident_export.py": "19791ab64e57fd77fbeeefa659d59ac8f1ebc133fd5f3b5a590a1e4d2bf3ee3c",
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "tests/test_incident.py": "5fbd8c27ad17c4e1373e09c86b8b1b325c1dda37fd6669d792dfa7675dd6a93e",
-        "research/results/p2-10-incident-export.json": "d4d9a68a8d9fbfa59eead4a5f60557cadf8016a044a706e408cf6676c5fc11a0",
+        "research/results/p2-10-incident-export.json": "a014dcd5655c8aca1c7389df459b890fb455962aea7128b167e6d3770a564dcc",
         "research/results/p2-10-incident-export.txt": "d91ca575c576098758ca29c58a05fe017d0bca01ffcab9bbc8016ed8a512383d"
       },
       "evidence_issues": {},
@@ -6991,12 +6991,12 @@
         "docs/OPERATIONS.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_slo_dashboard.py": "10093fb7b50145f8dd87b7452b776e2ecad130d33c52633062e7228fc6b10323",
         "tools/slo_dashboard_smoke.py": "b47b623feee314ebe3d7992af5dfcc9a029745c4a5061f03419339bbd9c2ffcb",
         "research/results/p3-01-slo-dashboard.json": "5ec0a4506cbaae429879b0d35b8d74608c1cfe45c2675580312cb55d5d7cfd1f",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc"
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7025,13 +7025,13 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/health.py": "22b3f40f9128c32e0135da3b21f9543539a6ee2f03de55a1a1d16855311b665c",
-        "src/memory_fabric/observability/server.py": "7928f358517a48a4d3e12cf2d0e851b6c2dd29292f8be0adf9ad50f46b67c6d9",
+        "src/memory_fabric/observability/server.py": "ad86019d68180e01a524be9044dbd5c2035868bb69e23c891210baa33388a68e",
         "src/memory_fabric/observability/static/dashboard.html": "af98d4a733239ae450c7f3a22594e1d8fbffd3540567045a62e6080de9664e25",
         "tests/test_service_health.py": "c64bbad379b2989ac05f20557850ef3a7b4b4d100b7254f3966c5d5e930e1d28",
         "tools/service_health_smoke.py": "30697ff61e53ca9160ee432af67e2f6fb76642d5fad51323983275f4c9d24eb6",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239"
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7061,15 +7061,15 @@
         "research/results/p3-03-refusal-explainer.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "src/memory_fabric/reasons.py": "bd43d040742ca55b32930780a872d36aee5a7c2477f344a424fd2a883fef4fac",
         "tests/test_cli_explain.py": "9f6a941e8cb1138d7043df75f2bf25d7124d7c075ac387bf11248f4db0f953a6",
         "tests/test_reasons.py": "c340aebd79ff175175ff340b5c1226529a236163e386fa67cbff22ac8c86d77a",
         "tests/test_troubleshooting.py": "8a77dafba572475d9c6024b570528f1ed730249321156c5aece6c4a3b3e220f2",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "docs/TROUBLESHOOTING.md": "4086ba54ebfae61e23eb5d83c9ac37a0af04e4f9595baf3ac97e62fdd5343cfc",
-        "research/results/p3-03-refusal-explainer.json": "4cdfbc19ce1bc7c9eb040cb0b9ef8d27c242f4fa293ee4b6940447bab9814fb5",
+        "docs/TROUBLESHOOTING.md": "293e6d304c7425a809c9b8fe0352d3165559a3265f25052d317704f422d14f1f",
+        "research/results/p3-03-refusal-explainer.json": "d9917a0dfe835b66e52b8ff1ad202e634b7fe8db797ffbc8df3de6cffe198125",
         "research/results/p3-03-refusal-explainer.txt": "5ac70956cbf6f466f328dcbe47273603ca37d5686235f7005450c8594ad8bbcd"
       },
       "evidence_issues": {},
@@ -7095,11 +7095,11 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/upgrade_preview.py": "b8b3d4263ebdf349a8b2656c7d496c55ae2798b85dff98789ceb99f89f933b65",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_upgrade_preview.py": "90a5d715f66b9a7ec3abf5778815d4077b4582b29c373e6403d15420f2beabfc",
         "docs/UPGRADE_PREVIEW.md": "f70ddff7e01967493918d021f2ecdc8e5e3ceb450e9fbcc03dc54b90bd4b0bb6",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239"
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7127,14 +7127,14 @@
         "research/results/p3-05-backup-restore-runbook.txt"
       ],
       "evidence_digests": {
-        "docs/RUNBOOKS.md": "63d615d85029f3b5139e6dc8b1ea08e0e21bf6ec998bdd365edd8146162f7066",
-        "docs/OPERATIONS.md": "5d632cb027b1c8f3dc4fb0e877dd25ec055e3ee1c6ca2fc7f4aef9e73061e3bc",
+        "docs/RUNBOOKS.md": "c52cdc119c789d291b26e4cf01cf9325868f5bcbc1a2196a82967368435d991e",
+        "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_backup_runbook.py": "9a1646c9d645cd9e534795a7c8a5c20ad0f15891e166bab3ab9e7182cd6f0a40",
         "tests/test_backup_custody.py": "8f7d767d22f411c104d32ed51236c7c45eb501952627f6d23497cca0dea73df5",
         "tests/test_backup.py": "f540e7935d211c9c49c5ccf0909ea91c36a5f41fbb1cf0561a1ced2f252c491b",
-        "research/results/p3-05-backup-restore-runbook.json": "3c8273104d0879a8002f31597d6922913806f112a292b4d24dbeeae85be8bfb7",
+        "research/results/p3-05-backup-restore-runbook.json": "457e781f3a7d08e4c5c39c4d5c7c466ceba64e161e8c6c34fe08692d53e0676a",
         "research/results/p3-05-backup-restore-runbook.txt": "bdaaf3aceeb4906be3caf6ca7439b269894f09cff002e5e5159716c73322e4f7"
       },
       "evidence_issues": {},
@@ -7167,7 +7167,7 @@
         "tests/test_incident_replay.py": "bab1345b0fdf9590ba93ef84c8bab6510dd773cfde6c9cde7011bf813c6fa7a3",
         "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239",
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {},
@@ -7202,12 +7202,12 @@
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
         "src/memory_fabric/_fabric/writes.py": "b4b6a23bf19df859194a5f7b12b986e5a4eca9aed6a12f74002eac0c181c13e9",
         "src/memory_fabric/_fabric/lifecycle.py": "df81a87f643b660b29213b3cb37a3d9087dcbb9079964deebc90af016df1317b",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_operational_budgets.py": "7c684f51186ff98019b1e6cbaaa751e3912a6075bd78dbb204e4f25fac6b71f4",
         "tools/resource_budget_smoke.py": "9266a01470812752947a3331b598f7e8f873a5c36934b0e80cbb89128f4522ce",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "ae68b51b7959e4cbc34efa226e137b7f49a85c00fe00ae4da3b407c2561042fe",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239"
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7258,11 +7258,11 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/support_bundle.py": "71de51bce5344fb735ed93c92a75688a2f48e6cfe142b63c4e2be68a38ef813b",
-        "src/memory_fabric/cli.py": "06a4c5db15ce2889a923051d8f6cb7a7263ed5ab5dfe01c5107fa7af235b1e39",
+        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
         "tests/test_support_bundle.py": "e508e82e58526f6c7e496042596f1704e9d868b68af5a95b27286016cd0e9e68",
         "docs/SUPPORT_BUNDLE.md": "05f51e86b163bb2c82e10be05e7a79777ccf48f50bcabea2b31bab1c7f9ea8d4",
         "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239"
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7319,14 +7319,14 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "8cda9f6876f7c461ae8efd7b5739fe6f2870c9fe4e56ce20a9ca198bfdb1d39c",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239",
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
-        "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
+        "examples/poisoning_and_rollback.py": "52b4305dfe9724d37bd211e700083951ab0099df33169f378ead328044a79ef3",
         "examples/wrong_memory_demo.py": "ed6514153fa51b9fbf6d989486a2f8105f11a165c711acdd6c4fe07bec337a3e",
         "examples/action_gate.py": "299604de7d3dcfee4b51d11583896fd01c51eaf999d895693043907334bba17d",
         "examples/multi_agent_team.py": "7cff3c164ae10427236275877bb6dd3dcf6fd8e3f30ab301464f62eed99d0852",
-        "research/results/p4-01-jobs-to-be-done.json": "89be739ca7877056e314e4e133bbdbe6cef62b788457e64eb2214d29dea6d172",
+        "research/results/p4-01-jobs-to-be-done.json": "8b8aab410316abb6597926044d09a4104e72e99d38ab2f2658bf07d994ff592b",
         "research/results/p4-01-jobs-to-be-done.txt": "5cb2d8a6fc692b480af6e3cdaf4e046e68aaae998ec847649702bf1e7e3d06f9"
       },
       "evidence_issues": {},
@@ -7351,7 +7351,7 @@
       "evidence_digests": {
         "examples/memory_vs_json.py": "753ccd6d7d0f0f90447927120c216811c365118adb9bd2a3f981d460eb744605",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
-        "research/results/p4-02-ordinary-memory-adapter.json": "2b85f6d54f7fd5efc88506e93861a95b3482ac9c22df7fbaae177237ef173cf3",
+        "research/results/p4-02-ordinary-memory-adapter.json": "5a98d66b20470e9568dec383505cff4fc4597aebf6c1bcf810f6f7d04b7c60d0",
         "research/results/p4-02-ordinary-memory-adapter.txt": "241ef5fcaaaa95a2a62f7f40d8588672c93ec6ddcf890c3f648fb00f2455c906"
       },
       "evidence_issues": {},
@@ -7406,7 +7406,7 @@
         "examples/correction_strategy_comparison.py": "b4dfadeab0365c2e2fe2dd1a3a27eb65a9273054ae860cf757c04009491e640f",
         "examples/README.md": "af65e87c30d6e56447357ff245ca51adc23abcc2e1381e1b9fea471b17dc5879",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
-        "research/results/p4-04-correction-strategy-comparison.json": "43e291502faf0c2fe5d42694279f26e1196a89b3e8ebb087297a613f3ae1dbb6",
+        "research/results/p4-04-correction-strategy-comparison.json": "0485318b922d82d2653883b82a91ba1d3a127a1a7576857f92e6de9dde4d9b2b",
         "research/results/p4-04-correction-strategy-comparison.txt": "8492a61f2d2430a05a621715a334211f6551a6b7e1c8d348bbce693440ab9df4"
       },
       "evidence_issues": {},
@@ -7435,7 +7435,7 @@
         "examples/correction_spares_unrelated_action.py": "73f0cd6f843d8e534b4f22b6b53f36e543d49d3e66ec7c60ffa978305afc6e87",
         "examples/README.md": "af65e87c30d6e56447357ff245ca51adc23abcc2e1381e1b9fea471b17dc5879",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
-        "research/results/p4-05-selective-correction-demo.json": "87fd81bd31d2d1908f1165b20910f0be50cb20f50bb1ef5678383b9ad7323df2",
+        "research/results/p4-05-selective-correction-demo.json": "8b888c352d12ab9c67c630caa65f2a1ce386316863d130746357b8273c55293e",
         "research/results/p4-05-selective-correction-demo.txt": "a4185a87b1780838f71502ba20aff31492a5463ac149590a4f8fc9122747dba2"
       },
       "evidence_issues": {},
@@ -7465,7 +7465,7 @@
         "examples/README.md": "af65e87c30d6e56447357ff245ca51adc23abcc2e1381e1b9fea471b17dc5879",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
         "tests/test_consensus.py": "12dfb78a7c772edc2e0188cc9fbd9694de0e033e3f252cc2cfddb1c5bf1f0772",
-        "research/results/p4-06-provenance-dispute-demo.json": "07a29e9fe8a218f8230caf4b2eced2ec73083803471ae4b9eadfcbff2b444cf0",
+        "research/results/p4-06-provenance-dispute-demo.json": "3764de85ee17d926cba46d1736d68a6249d022e8fd3cfeabcce9dc370e744274",
         "research/results/p4-06-provenance-dispute-demo.txt": "60b8f6bb9a0b19fee26b512d17f4579691c37aad4a4f9c0ac3ce16c448f60c55"
       },
       "evidence_issues": {},
@@ -7494,13 +7494,13 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "52b40bf3f7f5ce1212f5aef8087f16eb01600d4417e0a560b6aa6aa707975de7",
-        "docs/README.md": "54d2bbd73b92a3e0edac70f427d6b47f0cb099c696ea0726b6823cb0a8ab5239",
+        "docs/README.md": "aebf2b6fcc4ea99dca10dc5d088c5900deca7e4ccf7399ad41faf432bdc77036",
         "research/results/l1-long-running.md": "1d3606fad24dd2ab2d01c294903803d70a8fc52fd7ea1534549b5a0a26522e71",
         "research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "research/results/master-checklist-http-capacity-v1.md": "a768a0b8b78b105af40639201dc9f716d6f7d8f3ba17f4880df53dce13f845d7",
         "tests/test_product_fit_guidance.py": "13c0b7d299d43912c0898ddb7df307fe7e1a3f283a6d604a5ed5c0d4328e21f4",
-        "tests/test_doc_links.py": "05de28a914e3b634f164e2556da232a027754bf97a6e73d43b282fa0ca37d614",
-        "research/results/p4-07-product-fit.json": "73bf4b43cf320904443eb858fe2e37e70d43df6b8e2db2e23faa2b2f40d9abd3",
+        "tests/test_doc_links.py": "479c980204aa9bd45153d947ca22eb93f16556228079be0b14ebe985730c8bcf",
+        "research/results/p4-07-product-fit.json": "5061b92ba0b724d4ef9a3bc586c61cbc3379cb1dccbaa5855ac542bdd05a275e",
         "research/results/p4-07-product-fit.txt": "a229bc544838b3b2556bdf49b8f6a1884e50ed06beddaa00f1fce34db107c603"
       },
       "evidence_issues": {},
@@ -7527,8 +7527,8 @@
         "tools/measure_local_footprint.py": "36e2bcf8a042e6ee3718cb8a9c401fad00df7d5fc68a62d49da531af4da96100",
         "tests/test_local_footprint.py": "ac5a5c052ca5bb7e3e3e40e3ee5342dbae43274cb5c52d84a97e71451ee99027",
         "docs/LOCAL_FOOTPRINT.md": "b61101ff60fc53d4aacfada4278a06d29bc7cb4fae75be3a001f4fcf41c6c7d0",
-        "research/results/p4-08-local-footprint.json": "747bd79ba9a2f4540fc671c39e9eb4ecbf3911160fc75f04827d12b52420af03",
-        "research/results/p4-08-local-footprint.txt": "7140d0bea4002e0b095684c98b8a32277be9c7a603dcb30c91ddfcd910244ed6"
+        "research/results/p4-08-local-footprint.json": "e55882103a14ac27f524c8d1796b8af7636070205a9d130ebf6e5a342e66425d",
+        "research/results/p4-08-local-footprint.txt": "8bdb363939b5a63ab5d958893805e6e7292a14c95c2d199384afa61becc2c283"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7639,9 +7639,9 @@
         "research/results/h5-02-static-security-gates.json"
       ],
       "evidence_digests": {
-        "tools/check.py": "ad14e33d866007176dea7ba689dacb5932b8376db7c62c322c809ecfd4335182",
+        "tools/check.py": "82cb5dfb183f2c6b70a0ea4f22738d8eef9361b13bbf5b728345da4bb44cd531",
         "research/results/p5-02-local-checks.txt": "e7d0a3b647009be2a543008898ffa07605cf5b6320dc47ca55443fe8e2f83e45",
-        "research/results/p5-02-full-unit-tests.txt": "538047e52e4d3603d4bfd09da3968e6187c4db91471d7570e656060e189d3cb0",
+        "research/results/p5-02-full-unit-tests.txt": "87fadc326d3764380d6fa4a645c358e43690b60ee209d4257169f67eb2ce96a0",
         "research/results/p5-02-adversarial-gate.json": "69aded149561b05ead51d6dcc760fdaf56a9609bc2f2c61b3363ac258aba9a71",
         "research/results/p5-02-local-qualification.json": "e732acff1b4f839e587a6b45f282234adaf2c2dbc342c0d5c81732a2f8397440",
         "research/results/h5-09-production-defaults.json": "111d68367caa19615ea163dc4948d936e578daeb1aacba419453b751f9aab4ff",
@@ -7731,12 +7731,12 @@
         "research/results/p5-05-documentation-examples.xml"
       ],
       "evidence_digests": {
-        "tools/gen_stability.py": "694b639547fa3be937b7cbbabe9b5a04022ef9f349572d297f93cb84816590a3",
-        "tools/gen_reference.py": "ec532bbe6323da81ce051738aec900df58c81e9cf1d8d0b01699be561bfc0e5e",
+        "tools/gen_stability.py": "c76da7b8f9bc10f1d2f51c9c276941b505e3b6e5cf86932ef2960084e97e89bc",
+        "tools/gen_reference.py": "899cad634ec0dc13cb7c8d4796629eaef7ae40c7bfee9694db328a429bb8d06d",
         "tests/test_examples_run.py": "436d987219c80b8cebe13ba7f56f317e3bde8ad26cacfb676e9c2ce565ceb779",
         "tests/test_doc_examples.py": "7f4a9fa84eaad22000d2f3f72a87feac1bcbbe967942d3d6df4b401092b38c7b",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "tests/test_user_docs_no_research.py": "1eb0a4cd048f130f45a64d75a83c1c2d40903484dfba9c35a279f05883b83756",
+        "tests/test_user_docs_no_research.py": "06e72df31ce4702970f3eee5dd0cd485df59eb23e8a3820106623dc6c10418ef",
         "research/results/p5-05-documentation-examples.xml": "0b13d3cbe9773046574881b3b6a9e6f820d7cf0a1f89a00de67d97d3a32d8553"
       },
       "evidence_issues": {},
@@ -7756,7 +7756,7 @@
       ],
       "evidence_digests": {
         "docs/LIMITATIONS.md": "fef90f9608f107263836161bdea1d9be94a1659dad691f68488e236843fd226f",
-        "docs/KNOWN_GAPS.md": "3d8aa395ce3e815890299c6851bf431e3094ce64db250d33ca2d9f45aef3a484"
+        "docs/KNOWN_GAPS.md": "fe6a0cfec4fa19b7339ff9cf12fdcfa17da2b1eeaa169197cde8a5cd0678e0c7"
       },
       "evidence_issues": {},
       "limitations": []
@@ -7829,7 +7829,7 @@
         "tests/test_offline_qualification.py"
       ],
       "evidence_digests": {
-        "tools/offline_qualification.py": "105b0875d91b14076e90c56c2f17816f99802878757b23ca05270d3ff8391a6c",
+        "tools/offline_qualification.py": "4325bab7aa18f36783adc3183139f95132a4e369e24663c159f366087a8a4aa4",
         "tests/test_offline_qualification.py": "3d563cf5e311fe6d1f1947c4ed2d971416490ccb02a714783520a924c5315068"
       },
       "evidence_issues": {},

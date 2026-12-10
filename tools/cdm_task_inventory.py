@@ -13,7 +13,7 @@ from typing import Any
 from tools.cdm_offline_gate import source_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "docs" / "CDM_TASK_LEDGER.md"
+LEDGER = ROOT / "archive" / "docs" / "CDM_TASK_LEDGER.md"
 OUTPUT = ROOT / "research" / "results" / "cdm" / "task-evidence-inventory.json"
 PATH_RE = re.compile(r"(?<![\w.-])((?:docs|research|src|tests|benchmarks|tools)/[A-Za-z0-9_./-]+)")
 MODULE_RE = re.compile(r"\b(tests|benchmarks)\.([a-zA-Z0-9_]+)\b")

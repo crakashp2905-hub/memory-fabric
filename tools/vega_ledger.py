@@ -30,17 +30,17 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PLANS = {
-    "s00": {"spec": ROOT / "docs" / "checklists" / "VEGA_CAUSAL_MEMORY_CHECKLIST.md",
+    "s00": {"spec": ROOT / "archive" / "docs" / "checklists" / "VEGA_CAUSAL_MEMORY_CHECKLIST.md",
             "ledger": ROOT / "research" / "checklist" / "vega-cdm-ledger.json",
             "page": ROOT / "research" / "checklist" / "VEGA_CDM_EVIDENCE_MATRIX.md",
             "task": r"^- \[ \] \*\*(VEGA-CDM-(\d{3})) — (.+?)\*\*\s*$", "done": r"^\s*\*\*Done when:\*\* (.+?)\s*$",
             "section": r"^### (S\d{2})\. (.+?)\s*$", "title": "Vega-CDM evidence matrix"},
-    "next": {"spec": ROOT / "docs" / "checklists" / "VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
+    "next": {"spec": ROOT / "archive" / "docs" / "checklists" / "VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
              "ledger": ROOT / "research" / "checklist" / "vega-next-ledger.json",
              "page": ROOT / "research" / "checklist" / "VEGA_NEXT_EVIDENCE_MATRIX.md",
              "task": r"^- \[ \] \*\*(W(\d{2})-\d{2}) — (.+?)\*\*\s*$", "done": r"^\s*\*\*Acceptance:\*\* (.+?)\s*$",
              "section": r"^### (W\d{2}) — (.+?)\s*$", "title": "Vega next evidence matrix"},
-    "freeze": {"spec": ROOT / "docs" / "checklists" / "FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
+    "freeze": {"spec": ROOT / "archive" / "docs" / "checklists" / "FEATURE_FREEZE_RELEASE_CLOSURE_2026-11-25.md",
                "ledger": ROOT / "research" / "checklist" / "freeze-ledger.json",
                "page": ROOT / "research" / "checklist" / "FREEZE_EVIDENCE_MATRIX.md",
                "task": r"^- \[ \] \*\*(F(\d{2})-\d{2}) \(P\d\)\*\* (.+?)\s*$",
