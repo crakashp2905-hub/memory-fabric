@@ -51,8 +51,6 @@ jobs:
       - name: Install memory-fabric-labs (causal replay, Vega, outcome_typed)
         run: python -m pip install -e labs
 
-      - name: Install memory-fabric-neural (NMO reference runtime, no tensor backend)
-        run: python -m pip install -e neural
 
       - name: Run all unittest and pytest tests
         run: python -m pytest tests -q
@@ -199,8 +197,6 @@ jobs:
       - run: python -m pip install -e ".[test]" "psycopg>=3.1"
       - name: Install memory-fabric-labs
         run: python -m pip install -e labs
-      - name: Install memory-fabric-neural
-        run: python -m pip install -e neural
       - name: Postgres-specific properties
         run: python -m unittest tests.test_postgres -v
       - name: Every storage-touching test module on Postgres
@@ -251,7 +247,6 @@ jobs:
           python-version: "3.13"
       - run: pip install -e .
       - run: pip install -e labs
-      - run: pip install -e neural --no-deps
       - run: python tools/mutation_check.py
       - run: python tools/fuzz_security_boundaries.py
       - run: python tools/rate_limit_qualification.py
@@ -289,7 +284,6 @@ jobs:
       # The test extra provides pytest, which the status page uses to count tests.
       - run: python -m pip install -e ".[test]" "mcp==1.26.0"
       - run: python -m pip install -e labs
-      - run: python -m pip install -e neural
       - run: python -m pip install --upgrade build
       - run: python -m build --wheel --outdir dist
       - run: python tools/release_bundle.py --out release-evidence --wheel dist/*.whl --bench full
@@ -433,7 +427,6 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -e ".[test]" "coverage==7.18.0"
       - run: python -m pip install -e labs
-      - run: python -m pip install -e neural
       - run: python -m coverage run --source=src/memory_fabric --branch -m pytest tests -q
       - run: python -m coverage report --fail-under=80 --skip-covered --sort=cover
 

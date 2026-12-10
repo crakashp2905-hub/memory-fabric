@@ -4,7 +4,7 @@ Status: accepted for experimental implementation. Date: 2026-11-29.
 
 ## Context
 
-`docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` (uploaded by the user) proposes a
+`archive/docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` (uploaded by the user) proposes a
 mechanistic-interpretability subsystem: activation capture, neuron/feature/circuit analysis,
 causal interventions, and a mechanistic attribution graph connecting external memory to model
 internals to decisions to outcomes. It is a multi-month research program (ten phases, twelve
@@ -17,7 +17,7 @@ required 5" with "confirmatory study refused and holdout unread." That is **stal
 the current HEAD (3e20ee0c): Vega reader v4 passed its full sealed ladder (S1/S2/S3, margins
 +0.125/+0.1275/+0.13 against bars of 0.10/0.05/0.03, 0 unsafe) on fresh holdout wordings, and is
 efficacy-qualified pending a signed production switch (F05-08) — see
-`docs/FREEZE_RELEASE_DECISION.md`. A **different** holdout (the original one, seeds 200-263) was
+`archive/docs/FREEZE_RELEASE_DECISION.md`. A **different** holdout (the original one, seeds 200-263) was
 exposed by an earlier v3 run's policy breach and is spent for any future claim. Item 6.3's premise
 ("Vega mechanistic debugging ... first real research case") still has a legitimate question —
 *why* did the simpler readers (v1-v3) under-perform, and does mechanistic evidence explain that
@@ -60,7 +60,7 @@ package's experimental state gating a second package's). It does not get its own
 ### Package layout
 
 ```
-neural/
+archive/neural/
   pyproject.toml            # name = "memory-fabric-neural"; depends on memory-fabric
   src/memory_fabric_neural/
     __init__.py              # __stability__ = "experimental"
@@ -75,7 +75,7 @@ neural/
 ```
 
 Tests live in the root `tests/` directory (`tests/test_neural_*.py`), matching how
-`memory_fabric_labs` is tested, not under `neural/`: this repo's CI and tooling (`count_tests.py`,
+`memory_fabric_labs` is tested, not under `archive/neural/`: this repo's CI and tooling (`count_tests.py`,
 `status_at_head.py`) already assume one `tests/` tree.
 
 ### Trust boundary (§1, §8.2, §8.3 enforced structurally, not by convention)
@@ -111,7 +111,7 @@ already-promoted module, a passed research gate (G1-G6 below) — not test cover
 
 Gates G0-G8 from the checklist's §12 map onto this repo's existing qualification vocabulary
 (PASS / FAIL / HOLD / NOT_RUN / BLOCKED_EXTERNAL / NOT_APPLICABLE, as used throughout
-`research/checklist/*.json` and `docs/FREEZE_RELEASE_DECISION.md`) rather than a new one.
+`research/checklist/*.json` and `archive/docs/FREEZE_RELEASE_DECISION.md`) rather than a new one.
 
 ### Schema evolution
 

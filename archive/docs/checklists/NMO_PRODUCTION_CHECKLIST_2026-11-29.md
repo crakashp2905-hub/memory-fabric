@@ -214,7 +214,7 @@ I_ji is an interaction estimate, not sufficient proof of causal mediation. Defin
 
 Prior documented pilot: deterministic reader 50%, Vega 56%, shuffled-evidence placebo 55%, oracle 100%; specificity margin 1 percentage point versus required 5. Engineering smoke and governance parity passed; confirmatory study was refused and holdout unread. Reverify at implementation HEAD.
 
-Sources: `docs/VEGA_NEXT_DECISION.md`, `qualification/gates/vega.json`, `research/results/vega-cdm/next/gate/matrix.json`.
+Sources: `archive/docs/VEGA_NEXT_DECISION.md`, `qualification/gates/vega.json`, `research/results/vega-cdm/next/gate/matrix.json`.
 
 - [ ] Freeze and reproduce prior pilot; preserve historical failed results and existing sealed holdout.
 - [ ] Verify Vega's underlying local model and instrumentation compatibility.

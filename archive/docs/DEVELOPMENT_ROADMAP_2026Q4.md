@@ -58,7 +58,7 @@ infrastructure).
 | Adversarial generator | COMPLETE | PoisonWorld, mutation tests, held-out injection corpus |
 | Ordinary-memory comparison suite | COMPLETE | Phase A and D1 matched baseline arms |
 | Reproducibility container | COMPLETE | Docker image, pinned workflows, fresh-machine tests |
-| Claims-to-evidence registry | COMPLETE | `docs/ENGINEERING_RESEARCH_CHECKLIST.md`, results manifest, status-at-head report |
+| Claims-to-evidence registry | COMPLETE | `archive/docs/ENGINEERING_RESEARCH_CHECKLIST.md`, results manifest, status-at-head report |
 | Independent reproduction | EXTERNAL | Reproduction materials exist; a separate team must perform and sign the run |
 
 ## Decision models and System 1

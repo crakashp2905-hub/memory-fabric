@@ -46,7 +46,7 @@ conventions rather than duplicating equivalent files:
 -   `docs/SAFETY_AND_SECURITY.md`
 -   `docs/SECURITY_TEST_PLAN.md`
 -   `docs/RESEARCH_ROADMAP.md`
--   `docs/IMPLEMENTATION_STATUS.md`
+-   `archive/docs/IMPLEMENTATION_STATUS.md`
 
 For every task: inspect → plan → test → implement → run focused tests →
 run required broader tests → review diff/security/compatibility → update

@@ -162,7 +162,7 @@ The remaining workstreams are ordered for coverage, **not** as a request to exec
 
 #### E5 — SDK, protocol contracts, packaging and maintainability [P1]
 
-**Existing reference points:** `src/memory_fabric/sdk.py`, `agent_api.py`, `adapters/mcp.py`, `tool_protocol.py`, `docs/SDK_CONTRACTS_0.14.md`, `pyproject.toml`.
+**Existing reference points:** `src/memory_fabric/sdk.py`, `agent_api.py`, `adapters/mcp.py`, `tool_protocol.py`, `archive/docs/SDK_CONTRACTS_0.14.md`, `pyproject.toml`.
 
 - [x] **E5-01** · **P1** · Create canonical public API inventory and tag each symbol stable, beta or experimental. **Acceptance:** Generated SDK reference and tests reject accidental public signature change without migration note..
 - [x] **E5-02** · **P1** · Ensure typed Python wheel includes py.typed and passes type-check smoke use outside checkout. **Acceptance:** Build wheel locally; isolated temporary install can import and type-check published public interfaces..

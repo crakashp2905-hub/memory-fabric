@@ -21,7 +21,7 @@ The goal is one supported product with four independently qualified contracts:
 ## Evidence at planning baseline
 
 - `docs/STATUS_AT_HEAD.md`: 3,988 collected tests, version 0.19.0; these are not equivalent to 3,988 test passes at the current SHA.
-- `docs/VEGA_NEXT_DECISION.md`: **HOLD**, v2 confirmatory not run; A5-P 50%, A5-PV 56%, shuffled placebo 55% safe-success in a 100-task scripted/model-assisted pilot. This does **not** establish useful model-specific semantics.
+- `archive/docs/VEGA_NEXT_DECISION.md`: **HOLD**, v2 confirmatory not run; A5-P 50%, A5-PV 56%, shuffled placebo 55% safe-success in a 100-task scripted/model-assisted pilot. This does **not** establish useful model-specific semantics.
 - The 100-task-per-arm learned planner pilot: M-A5=31%, M-A5-P=32%, M-A5-PV=33% safe-success; completed tasks 21%/22%/23%; corrected guard produced zero observed unsafe omissions in those recorded cases.
 - `research/results/vega-cdm/next/cdm/cdm-value.json`: positive **scripted** dependence-first utility, not learned-agent or real-world causal proof.
 - `research/results/vega-cdm/next/gate/matrix.json`: core/identity safeguards PASS; CDM net utility INCONCLUSIVE; confirmatory NOT_RUN; security review BLOCKED_EXTERNAL; exact-head CI status stale.

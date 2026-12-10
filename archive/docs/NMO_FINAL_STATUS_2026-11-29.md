@@ -3,7 +3,7 @@
 Date: 2026-11-29, updated 2026-11-30 across further passes over the same checklist (the
 first pass merged as PR #44; these updates continue on `main` per the branch-reuse convention).
 Baseline commit: `3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f`. This report follows
-`docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` §12's own "Completion rules for
+`archive/docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md` §12's own "Completion rules for
 implementation agents": completed, deferred, failed and externally blocked work are distinguished
 below, with an explicit GO/HOLD per gate, not a weighted progress score.
 
@@ -86,45 +86,45 @@ named, with the specific reason it was not attempted.
   factual error in the checklist's own §0/§6.3: it describes Vega as failing specificity by 1
   point with "confirmatory study refused." At this HEAD, Vega reader v4 has already passed its
   full sealed S1/S2/S3 ladder and is efficacy-QUALIFIED, SHADOW pending a signed switch
-  (`docs/FREEZE_RELEASE_DECISION.md`). Finding this and correcting it before building anything on
+  (`archive/docs/FREEZE_RELEASE_DECISION.md`). Finding this and correcting it before building anything on
   the wrong premise is itself deliverable work, not preamble.
-* **`neural/src/memory_fabric_neural/runtime/`** — `NeuralRuntime` ABC, capability negotiation
+* **`archive/neural/src/memory_fabric_neural/runtime/`** — `NeuralRuntime` ABC, capability negotiation
   (`CapabilitySet`/`Capability`, answerable before `load()`), `ModelIdentity` (weight/tokenizer/
   arch hashes, seed, sampling), idempotent load/unload lifecycle, and a `Intervention`-aware
   forward pass. 25 tests (`tests/test_neural_runtime.py`).
-* **`neural/src/memory_fabric_neural/runtime/reference_backend.py`** — a pure-stdlib, deterministic
+* **`archive/neural/src/memory_fabric_neural/runtime/reference_backend.py`** — a pure-stdlib, deterministic
   toy model implementing that interface, built specifically because no tensor runtime is installed
   in this environment (see "What was not built" below). It is not a transformer and makes no claim
   to be one; it exists to prove the interface, hook contract, and trace schema are correct before
   any real backend is plugged in.
-* **`neural/src/memory_fabric_neural/capture/`** — a versioned `ExecutionTrace` schema
+* **`archive/neural/src/memory_fabric_neural/capture/`** — a versioned `ExecutionTrace` schema
   (`memory-fabric-neural.execution-trace.v1`) with shape/finiteness/coverage/token-span
   validation, and `ActivationRecorder.check_parity()`, the checklist's own required
   instrumented-vs-uninstrumented parity test. 18 tests (`tests/test_neural_capture.py`).
-* **`neural/src/memory_fabric_neural/causality/interventions.py`** — zero/random ablation,
+* **`archive/neural/src/memory_fabric_neural/causality/interventions.py`** — zero/random ablation,
   activation patching between token-aligned clean/corrupted contexts, a random-site control, and a
   necessity test with its assumption stated in the docstring (not asserted from the untrained toy
   network's unproven dynamics — see the test file's own note on this). Verified: **no
   intervention ever touches a runtime's stored weights** (`NoPermanentWeightModification` test),
   and baseline output is restored after every single intervention, including at the last layer and
   last token. 12 tests (`tests/test_neural_causality.py`).
-* **`neural/src/memory_fabric_neural/profiling/stats.py`** — per-neuron frequency, magnitude,
+* **`archive/neural/src/memory_fabric_neural/profiling/stats.py`** — per-neuron frequency, magnitude,
   mean/median/variance/quantiles/sparsity/entropy, a resample bootstrap confidence interval, and a
   shuffled-sample random control, all validated against synthetic traces with a planted ground
   truth (an always-zero neuron, an always-high neuron, a noisy neuron) before any claim about a
   real model. 11 tests (`tests/test_neural_profiling.py`).
-* **`neural/src/memory_fabric_neural/provenance/`** — `MechanisticReceipt`, which cannot be
+* **`archive/neural/src/memory_fabric_neural/provenance/`** — `MechanisticReceipt`, which cannot be
   constructed with any `authority` other than `"none"` (checklist §8.3, ADR 0005); and
   `attribution.py`, implementing the checklist's own `D_j` removal-effect notation, ranking with
   confidence intervals, abstention on weak/ambiguous effects, and a rank-agreement baseline
   comparator, validated on synthetic additive ground truth. 9 tests
   (`tests/test_neural_attribution.py`).
-* **`docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md`** — item 6.3 reframed on the corrected
+* **`archive/docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md`** — item 6.3 reframed on the corrected
   premise: the open diagnostic question (why v1-v3 underperformed) was already answered by
   cheaper, pre-existing means (`research/results/vega-cdm/freeze/specificity/diagnosis.json`
   showed an acceptance-rule bug, not a representational one); v4's later ladder pass is consistent
   with that diagnosis having been right. No new experiment ran; neither holdout was touched.
-* **CI**: `neural/` is installed (`pip install -e neural`) in the `test` and `release-evidence`
+* **CI**: `archive/neural/` is installed (`pip install -e neural`) in the `test` and `release-evidence`
   jobs, the same pattern used for the `labs/` split; mypy and ruff are clean over the whole
   package; the full local suite (4,098 collected tests after this work, up from 4,052) passes, with
   `tools/count_tests.py --write` / `tools/status_at_head.py --write` kept current.
@@ -204,7 +204,7 @@ up from 118); 0 known failures.**
 
 ### Third pass (2026-11-30): Phase VI security and evidence-receipt items (checklist 8.2-8.4)
 
-* **Threat model (NMO-171)** — `docs/NMO_THREAT_MODEL.md`, 15 threats each with a control, a
+* **Threat model (NMO-171)** — `archive/docs/NMO_THREAT_MODEL.md`, 15 threats each with a control, a
   test, and a stated residual risk — including the ones with **no** control yet (sidecar
   storage, worker sandboxing), named honestly rather than assumed covered.
 * **Sensitivity classification (NMO-172)** — `provenance/sensitivity.py` assigns one of four
@@ -314,7 +314,7 @@ failures.**
 
 ### Seventh pass (2026-11-30): complexity/operations documentation and install regression (checklist 8.1, 11.3)
 
-* **Complexity documentation (NMO-168/170)** — `docs/NMO_COMPLEXITY_AND_OPERATIONS.md` gives
+* **Complexity documentation (NMO-168/170)** — `archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md` gives
   time/space complexity for every capture, intervention, profiling and attribution operation,
   read directly from the implementation (e.g. the reference backend's forward pass is
   `O(L*T*D^2)`, matching its actual per-token matrix-vector product) rather than estimated, and
@@ -424,8 +424,8 @@ boundary (`DependencyClosure`) and global state (`NoImplicitGlobalModelState`) �
 * **In-house development and no paid APIs (NMO-001/NMO-002, checklist 1)** —
   `test_neural_software_quality.py::NoExternalApiDependency` AST-scans every module under
   `memory_fabric_neural` for a network-client import (`requests`, `httpx`, `openai`,
-  `anthropic`, `boto3`, etc.) and checks `neural/pyproject.toml`'s dependency list for the same,
-  failing the build if either is found. `neural/pyproject.toml` declares exactly one required
+  `anthropic`, `boto3`, etc.) and checks `archive/neural/pyproject.toml`'s dependency list for the same,
+  failing the build if either is found. `archive/neural/pyproject.toml` declares exactly one required
   dependency (`memory-fabric==0.19.0`, this same repository); the optional `backends` extra is
   `torch`/`transformers` — local tensor runtimes compatible with open-weight models, never a
   paid-API client.
@@ -436,7 +436,7 @@ boundary (`DependencyClosure`) and global state (`NoImplicitGlobalModelState`) �
   convention" — the core is structurally incapable of depending on NMO analysis on its default
   path. Cross-referenced and marked `DONE` with this existing evidence rather than left
   `NOT_STARTED` for want of a fresh look.
-* **Licenses and pinned artifacts (NMO-004, checklist 1)** — `docs/NMO_LICENSES_AND_PINS.md`
+* **Licenses and pinned artifacts (NMO-004, checklist 1)** — `archive/docs/NMO_LICENSES_AND_PINS.md`
   records the one pinned runtime dependency, the optional backends extra's licenses (`torch`
   BSD-3-Clause, `transformers` Apache-2.0), the test-only `pytest` pin, and an explicit
   not-yet-filled template for the first real model artifact — honestly recorded as absent (no
@@ -493,7 +493,7 @@ security items, Phase VII's dashboard, Phase VIII's scientific validation, Phase
 reliability items, Phase X's release gates) and none of the rest are generic infrastructure
 mistakenly left unbuilt — compound items like NMO-259 ("secure defaults, SBOM, reproducible
 builds, signed artifacts and license compliance") have some already-covered sub-parts (license
-compliance: `docs/NMO_LICENSES_AND_PINS.md`) but marking the whole item `DONE` for a partial
+compliance: `archive/docs/NMO_LICENSES_AND_PINS.md`) but marking the whole item `DONE` for a partial
 match would be exactly the overclaiming AGENTS.md forbids, so it stays `NOT_STARTED` rather than
 be split into a fiction of sub-items the checklist itself does not enumerate. This is a genuine
 stop, not a paused search: twelve consecutive passes have now exhausted what is buildable
@@ -530,7 +530,7 @@ This repository already has exactly this pattern for the core package
 `tests/test_reference_docs.py`); building the same thing for the neural package needed no real
 model.
 
-* **Frozen public-surface snapshot (NMO-253)** — `neural/tools/gen_api_inventory.py` walks
+* **Frozen public-surface snapshot (NMO-253)** — `archive/neural/tools/gen_api_inventory.py` walks
   every module under `memory_fabric_neural`, introspects its public functions and classes
   (and each class's public methods) via `inspect`, and writes `docs/NMO_API_INVENTORY.json`
   (205 unique symbols). `--check` mode exits non-zero if the committed snapshot is stale, and
@@ -556,11 +556,11 @@ asked for one more concrete artifact on top of that methodology: "a machine-read
 qualification matrix with PASS, FAIL, HOLD, NOT_RUN, BLOCKED_EXTERNAL and NOT_APPLICABLE
 statuses."
 
-* **Qualification matrix (NMO-264)** — `neural/tools/gen_qualification_matrix.py` parses this
+* **Qualification matrix (NMO-264)** — `archive/neural/tools/gen_qualification_matrix.py` parses this
   status doc's own "GO/HOLD per release gate" table and emits
   `research/nmo_qualification_matrix.json`, so the two can never silently disagree — the same
   "generated, cannot drift" pattern as `tools/gen_reference.py` and
-  `neural/tools/gen_api_inventory.py`, applied to a status rollup rather than a code signature.
+  `archive/neural/tools/gen_api_inventory.py`, applied to a status rollup rather than a code signature.
   The status doc's own GO/HOLD vocabulary maps onto the checklist's separately-named
   PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE vocabulary as GO→PASS, HOLD→HOLD — the
   only two values actually in use at this commit; the schema validates all six but is not padded with
@@ -645,7 +645,7 @@ poisoned cache).
   extensions (never allowed through, regardless of the extension lying about the content),
   and 300 trials of random/adversarial tensor shapes (`validate_tensor_shape()` never
   allocates past its cap; rejecting is the only acceptable non-crash outcome). Incident
-  runbooks were already documented (`docs/NMO_COMPLEXITY_AND_OPERATIONS.md`); the remaining
+  runbooks were already documented (`archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md`); the remaining
   gap — fuzzing and security regression against an actual deployment surface beyond this one
   module — needs that deployment, which does not exist yet.
 
@@ -655,7 +655,7 @@ commit's own +1); 0 known failures.**
 ### Nineteenth pass (2026-11-30): extending mutation testing to the neural package (checklist 8.4)
 
 NMO-246's own note named a specific gap: "this repository's own `tools/mutation_check.py`
-targets specific core/labs modules, not yet extended to `neural/`." That tool is dependency-free
+targets specific core/labs modules, not yet extended to `archive/neural/`." That tool is dependency-free
 and curated by design (a mutant that only teaches "a comment changed" is worthless; every
 mutant here is a security check whose removal is a real bug), so extending it needed no real
 model — only identifying the neural package's own most security-critical guards and proving
@@ -820,7 +820,7 @@ With that confirmed fixed, two documentation items were closed out:
 * **NMO-194 ("update API inventory")** — `docs/NMO_API_INVENTORY.json`, built in an earlier
   pass but not yet cross-referenced against this item, is exactly the API inventory it asks
   for, kept current by its own generator's CI check.
-* **NMO-262 (document API and reproducibility)** — `docs/NMO_COMPLEXITY_AND_OPERATIONS.md`
+* **NMO-262 (document API and reproducibility)** — `archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md`
   gained the two sections this item still needed: **API** (pointing at the frozen snapshot
   above) and **Reproducibility** (every randomized operation takes an explicit seeded
   `random.Random`; `ReferenceRuntime` is fixed-seed and deterministic; the exact commands to
@@ -956,7 +956,7 @@ root. `TenantCredential` had no such check at all — any string was accepted.
 * **Tenant-id format reuse (NMO-017)** — `TenantCredential.__post_init__` now validates
   `tenant` against `memory_fabric.tenancy.TENANT_ID`, the identical regex, so a tenant id this
   package accepts is always one the core would also accept later. `neural`'s existing
-  dependency on `memory-fabric` (already pinned in `neural/pyproject.toml`) made this an
+  dependency on `memory-fabric` (already pinned in `archive/neural/pyproject.toml`) made this an
   import, not a new coupling.
 
 Not promoted to `DONE`: three of the six named contracts (event log, storage, dashboard) still
@@ -1081,7 +1081,7 @@ NMO-188 ("integrate audit exports; distinguish integrity attestation from scient
 correctness") was already split in its own note: audit-export integration is genuinely not
 built (`AccessAuditLog`, NMO-182, is in-process only, with nothing wiring it to an external
 export path), but the second half was already true by construction and simply never checked.
-`neural/src/memory_fabric_neural/provenance/receipts.py`'s `verify()` checks only that a
+`archive/neural/src/memory_fabric_neural/provenance/receipts.py`'s `verify()` checks only that a
 receipt's signed body matches its stored HMAC tag; it has no notion of whether `claim` is
 scientifically true. A receipt signed honestly at capture time, carrying a claim that later
 turns out to be flatly wrong, was never tampered with -- so it must still verify, and it does.

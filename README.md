@@ -30,7 +30,7 @@ when that memory is **shared**, kept for **months**, and **acted on**:
   web page looks exactly like a fact. So does a prompt injection that was
   rewritten twice.
 - **Agents act on stale knowledge.** The valve setting changed this morning.
-  The agent still has last week's value, and the tool call goes through.
+  The agent still has the old value, and the tool call goes through.
 
 Most memory systems are built to *find* things, not to answer for what they
 found.

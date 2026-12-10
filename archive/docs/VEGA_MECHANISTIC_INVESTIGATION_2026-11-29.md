@@ -14,8 +14,8 @@ failing.
 
 ## What is actually true at commit 3e20ee0c (this baseline)
 
-That description is `docs/VEGA_NEXT_DECISION.md` dated 2026-11-25 — the **v2/v3 reader era**.
-Work completed later in this same repository (`docs/FREEZE_RELEASE_DECISION.md`, §Vega)
+That description is `archive/docs/VEGA_NEXT_DECISION.md` dated 2026-11-25 — the **v2/v3 reader era**.
+Work completed later in this same repository (`archive/docs/FREEZE_RELEASE_DECISION.md`, §Vega)
 superseded it:
 
 * Reader **v4** passed its full sealed S1/S2/S3 ladder on fresh holdout wordings: S1 margin
@@ -60,11 +60,11 @@ to explain.
 §6.3's remaining action items ("verify Vega's underlying local model and instrumentation
 compatibility," "test candidate pathways with matched activation patching and ablation") require
 loading Vega's actual models — vega-U 0.19.0 (Qwen3.5-0.8B) and the Qwen2.5-1.5B-Instruct planner,
-per `docs/VEGA_NEXT_DECISION.md` — through a real tensor runtime. This environment has no
+per `archive/docs/VEGA_NEXT_DECISION.md` — through a real tensor runtime. This environment has no
 `torch`/`transformers` installed, and installing them (torch's CPU wheel alone is ~900MB) was
 judged too risky against this container's remaining disk budget (~5.5GB, shared with unrelated
 in-flight git/CI work) — see `qualification/neural-memory-baseline-2026-11-29.json` and
-`neural/src/memory_fabric_neural/runtime/reference_backend.py`'s module docstring for the same
+`archive/neural/src/memory_fabric_neural/runtime/reference_backend.py`'s module docstring for the same
 reasoning applied to Phase I. `research/checklist/nmo-ledger.json` records the §6.3 action items
 needing a real model as `BLOCKED_RESOURCE`, for that one reason, not as "not worth doing."
 
@@ -77,7 +77,7 @@ needing a real model as `BLOCKED_RESOURCE`, for that one reason, not as "not wor
   there is no live anomaly for a mechanistic study to explain until a *new* question is posed
   (e.g., about F05-08's production behavior once signed, which is a different, future question).
 * Does not change Vega's status. It is still SHADOW pending F05-08, exactly as
-  `docs/FREEZE_RELEASE_DECISION.md` already states — this document does not and cannot authorize
+  `archive/docs/FREEZE_RELEASE_DECISION.md` already states — this document does not and cannot authorize
   that switch.
 * If a genuinely new question about Vega's real model arises later (e.g., does the v4 reader's
   output probability still separate content the way the pre-v4 diagnosis showed), that is a fresh

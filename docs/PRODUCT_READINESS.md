@@ -19,7 +19,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 
 | ID | Acceptance item | State | Evidence / remaining work |
 |---|---|---|---|
-| R01.01 | Define stable public SDK contracts and supported behaviors | PARTIAL | `tests/test_data_access_paths.py`, `docs/SDK_CONTRACTS_0.14.md`. Existing signature snapshot and read-surface classification; installed-wheel typing gate added. Wider behavioral versioning remains bounded by alpha/module tiers. |
+| R01.01 | Define stable public SDK contracts and supported behaviors | PARTIAL | `tests/test_data_access_paths.py`, `archive/docs/SDK_CONTRACTS_0.14.md`. Existing signature snapshot and read-surface classification; installed-wheel typing gate added. Wider behavioral versioning remains bounded by alpha/module tiers. |
 | R01.02 | Verify event sourcing, replay and hash-chain integrity | PARTIAL | `tests/test_properties.py`, `tests/test_integrity_chain.py`. Replay and chain properties exist; a fixture corpus covering every released schema version is still required. |
 | R01.03 | Guarantee atomic memory lifecycle transitions | IMPLEMENTED | `tests/test_transactions.py`, `tests/test_concurrency.py`, `tests/test_multiprocess_crash.py`. Existing focused evidence; run outputs and limits remain separate from a universal correctness guarantee. |
 | R01.04 | Validate provenance and derivation graphs | IMPLEMENTED | `tests/test_properties_state_machines.py`. Existing focused evidence; run outputs and limits remain separate from a universal correctness guarantee. |
@@ -40,7 +40,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 | R02.06 | Protect secrets in logs, exports, telemetry and exceptions | PARTIAL | `tests/test_access_log_chain.py`, `tools/scan_secrets.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
 | R02.07 | Define deletion, retention and backup-erasure guarantees | PARTIAL | `docs/OPERATIONS.md`, `tests/test_backup_custody.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
 | R02.08 | Protect API endpoints against replay, flooding and resource exhaustion | PARTIAL | `tests/test_rate_limit.py`, `tests/test_federation_transport.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
-| R02.09 | Run independent security assessment and remediate findings | EXTERNAL | `docs/LOCAL_AGENT_AUDIT.md`. Requires an independent signed assessment; internal tests cannot substitute. |
+| R02.09 | Run independent security assessment and remediate findings | EXTERNAL | `archive/docs/LOCAL_AGENT_AUDIT.md`. Requires an independent signed assessment; internal tests cannot substitute. |
 | R02.10 | Create vulnerability disclosure and incident response procedures | PARTIAL | `SECURITY.md`, `docs/OPERATIONS.md`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
 ## 3. Federation and distributed reliability (P0)
 
@@ -53,7 +53,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 | R03.05 | Prevent unauthorized or cross-tenant federation | PARTIAL | `tests/test_privacy_federation.py`, `tests/test_federation_transport.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
 | R03.06 | Measure recovery after prolonged outages | PARTIAL | `benchmarks/federation_world.py`. Scheduled in-process reconnect evidence exists; prolonged realistic outage/load qualification remains open. |
 | R03.07 | Detect and surface dead-letter or permanently failed deliveries | PARTIAL | `docs/OPERATIONS.md`, `tests/test_retraction_protocol.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
-| R03.08 | Test independent physical hosts and realistic networks | EXTERNAL | `docs/LOCAL_AGENT_AUDIT.md`. Requires another physical host and recorded real-network conditions. |
+| R03.08 | Test independent physical hosts and realistic networks | EXTERNAL | `archive/docs/LOCAL_AGENT_AUDIT.md`. Requires another physical host and recorded real-network conditions. |
 ## 4. Performance and scalability (P1)
 
 | ID | Acceptance item | State | Evidence / remaining work |
@@ -70,10 +70,10 @@ and execution. This is a proposed buyer/use case, not validated demand.
 
 | ID | Acceptance item | State | Evidence / remaining work |
 |---|---|---|---|
-| R05.01 | Publish installable memory-fabric wheel and source distribution | PARTIAL | `docs/MEMORY_FABRIC_MIGRATION_REPORT.md`, `tools/fresh_machine.py`. Wheel/sdist can be built and installed locally; index publication is not complete. |
+| R05.01 | Publish installable memory-fabric wheel and source distribution | PARTIAL | `archive/docs/MEMORY_FABRIC_MIGRATION_REPORT.md`, `tools/fresh_machine.py`. Wheel/sdist can be built and installed locally; index publication is not complete. |
 | R05.02 | Verify PyPI package name and release ownership | EXTERNAL | `docs/PYPI_PUBLISHING.md`. No visible exact-name index project was found; account-side ownership and name rights are not verified. |
 | R05.03 | Implement secure GitHub OIDC Trusted Publishing | PARTIAL | `.github/workflows/publish-pypi.yml`, `docs/PYPI_PUBLISHING.md`. GitHub environments/reviewers/tag policies verified on 30 October; index-side publishers unverified and approval flags false. |
-| R05.04 | Provide first-class Python SDK with type hints | IMPLEMENTED | `tools/check_typed_consumer.py`, `docs/SDK_CONTRACTS_0.14.md`. Positive/negative typed consumer and clean import-origin checks added; qualification results recorded separately. |
+| R05.04 | Provide first-class Python SDK with type hints | IMPLEMENTED | `tools/check_typed_consumer.py`, `archive/docs/SDK_CONTRACTS_0.14.md`. Positive/negative typed consumer and clean import-origin checks added; qualification results recorded separately. |
 | R05.05 | Test MCP interoperability using an official client | IMPLEMENTED | `tests/test_mcp_official.py`. Official SDK 1.26.0 negotiates and checks isolation/late withdrawal locally. This is not a model-backed workflow. |
 | R05.06 | Validate LangGraph and OpenAI Agents SDK integration | IMPLEMENTED | `tests/test_framework_contracts.py`, `docs/guides/openai-agents.md`, `docs/guides/langgraph.md`. Real graph and SDK Runner contracts pass locally with positive/refusal/correction controls and deterministic local model output; no live-model or pilot claim. Dedicated CI added. |
 | R05.07 | Provide consistent CLI, HTTP and SDK semantics | PARTIAL | `tests/test_lifecycle_through_mcp.py`, `tests/test_agent_api.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
@@ -111,7 +111,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 | ID | Acceptance item | State | Evidence / remaining work |
 |---|---|---|---|
 | R08.01 | Compare against ordinary shared memory and vector retrieval | PARTIAL | `research/results/local-three-agent.json`. Strong shared metadata recheck matches oracle in the scripted study; external vector/model comparisons remain separate. |
-| R08.02 | Run real multi-agent workflows with changing evidence | EXTERNAL | `docs/LOCAL_AGENT_AUDIT.md`. Needs a real held-out workflow and changing evidence, not scripted-role substitution. |
+| R08.02 | Run real multi-agent workflows with changing evidence | EXTERNAL | `archive/docs/LOCAL_AGENT_AUDIT.md`. Needs a real held-out workflow and changing evidence, not scripted-role substitution. |
 | R08.03 | Measure unsafe actions and false blocking together | IMPLEMENTED | `research/results/local-three-agent.json`. Existing focused evidence; run outputs and limits remain separate from a universal correctness guarantee. |
 | R08.04 | Evaluate abstention and incomplete evidence chains | PARTIAL | `src/memory_fabric/chains.py`, `tests/test_abstention_premise.py`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
 | R08.05 | Benchmark LongMemEval and external retrieval datasets | PARTIAL | `benchmarks/registry.json`, `research/results/BENCHMARK_SCOREBOARD.md`. Existing repository evidence is narrower than the full acceptance condition; qualification and remaining scope must stay explicit. |
@@ -119,7 +119,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 | R08.07 | Test adversarial retractions, copies and contradictory sources | IMPLEMENTED | `tests/test_properties.py`, `tests/test_properties_state_machines.py`. Existing focused evidence; run outputs and limits remain separate from a universal correctness guarantee. |
 | R08.08 | Repeat experiments across models, seeds and configurations | PARTIAL | `research/SCORECARD.md`. Prior seeded results exist; new hosted-model studies remain on hold with no budget. |
 | R08.09 | Publish negative results and limitations | IMPLEMENTED | `research/SCORECARD.md`, `docs/LIMITATIONS.md`. Existing focused evidence; run outputs and limits remain separate from a universal correctness guarantee. |
-| R08.10 | Obtain at least one independent reproduction | EXTERNAL | `docs/LOCAL_AGENT_AUDIT.md`. Requires a genuinely independent reproducing party. |
+| R08.10 | Obtain at least one independent reproduction | EXTERNAL | `archive/docs/LOCAL_AGENT_AUDIT.md`. Requires a genuinely independent reproducing party. |
 ## 9. Enterprise deployment and operations (P1)
 
 | ID | Acceptance item | State | Evidence / remaining work |
@@ -145,7 +145,7 @@ and execution. This is a proposed buyer/use case, not validated demand.
 | R10.06 | Create three reference workflows with measurable value | PARTIAL | `examples/reference_agent.py`, `examples/action_gate.py`, `examples/poisoning_and_rollback.py`. Reference demonstrations exist; they are not customer value measurements. |
 | R10.07 | Define licensing and commercial usage rights | EXTERNAL | `LICENSE`, `docs/product/LEGAL_PRIVACY_REVIEW_BRIEF.md`. Existing proprietary rights are documented, not independently legally reviewed. |
 | R10.08 | Create design-partner pilot agreement and success metrics | PARTIAL | `docs/product/decisions/2026-10-28-packaging-options.md`. Draft planning exists; no signed partner agreement or participant consent is invented. |
-| R10.09 | Complete at least two external pilots | EXTERNAL | `docs/LOCAL_AGENT_AUDIT.md`. Two external pilots require real partners and documented outcomes. |
+| R10.09 | Complete at least two external pilots | EXTERNAL | `archive/docs/LOCAL_AGENT_AUDIT.md`. Two external pilots require real partners and documented outcomes. |
 | R10.10 | Define pricing hypotheses and support model | PARTIAL | `docs/product/decisions/2026-10-28-packaging-options.md`. Hypotheses exist, but pricing/support conclusions require customer evidence. |
 
 ## Current external setup

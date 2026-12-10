@@ -6,8 +6,8 @@ the evidence it cites stay readable. Nothing here is built, tested, linted or sh
 | folder | what it holds |
 |---|---|
 | [docs/](docs/) | Superseded plans, checklists, task ledgers, status snapshots and old release notes |
-| [docs/ci-evidence/](docs/ci-evidence/) | A one-off CI evidence bundle from commit 58bfbdee9460 |
-| [neural/](neural/) | The Neural Memory Observatory (`memory-fabric-neural`), a research package the product never imported, with its tests |
+| [archive/docs/ci-evidence/](docs/ci-evidence/) | A one-off CI evidence bundle from commit 58bfbdee9460 |
+| [archive/neural/](neural/) | The Neural Memory Observatory (`memory-fabric-neural`), a research package the product never imported, with its tests |
 
 ## Archived documents
 

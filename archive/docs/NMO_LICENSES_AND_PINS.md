@@ -3,7 +3,7 @@
 Checklist 1 (NMO-004): "Support offline operation after model and dependency installation;
 document licenses and pinned artifacts." This document is that record for the P0 reference
 backend. It will need an entry added for whatever real model and tensor runtime are qualified
-once a tensor runtime is available (see `docs/NMO_FINAL_STATUS_2026-11-29.md`'s
+once a tensor runtime is available (see `archive/docs/NMO_FINAL_STATUS_2026-11-29.md`'s
 `BLOCKED_RESOURCE` items) — this is not yet possible to do honestly, since no such artifact has
 been chosen, downloaded or run here.
 
@@ -14,7 +14,7 @@ Proprietary, under the repository's own `LICENSE` (same terms as `memory-fabric`
 
 ## Runtime dependencies (installed by default)
 
-| Package | Pinned version (`neural/pyproject.toml`) | License | Notes |
+| Package | Pinned version (`archive/neural/pyproject.toml`) | License | Notes |
 |---|---|---|---|
 | `memory-fabric` | `==0.19.0` | Same repository, proprietary | The only required runtime dependency. Exact-pinned, not a range, so NMO's behavior cannot drift under a core upgrade without an explicit version bump here. |
 
