@@ -1,6 +1,6 @@
 """H4c, live: when a reader can test once, does preserving disagreement make it right?
 
-Pre-registration: research/prereg/h4c-live-retest.md. The verdict below is a
+Pre-registration: docs/research/prereg/h4c-live-retest.md. The verdict below is a
 transcription of its §5.
 
 The world, observer prompt, leads and answer parser are the live multi-agent

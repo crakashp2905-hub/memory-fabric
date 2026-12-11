@@ -1,6 +1,6 @@
 {
   "experiment": "gme-matrix",
-  "prereg": "research/prereg/gme-matrix.md",
+  "prereg": "docs/research/prereg/gme-matrix.md",
   "budget_tokens": 60,
   "k": 20,
   "seeds": [

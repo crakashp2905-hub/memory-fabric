@@ -1,4 +1,4 @@
-"""Regenerate STABILITY.md from each module's `__stability__` (tests/test_stability.py checks it).
+"""Regenerate docs/STABILITY.md from each module's `__stability__` (tests/test_stability.py checks it).
 
     python tools/gen_stability.py
 """
@@ -29,7 +29,7 @@ the code disagree.
 
 | tier | promise | may change |
 |---|---|---|
-| **stable** | Public functions, classes, CLI commands, signatures and meanings stay compatible within a minor series. Incompatible changes require deprecation plus a CHANGELOG migration note. **Events written by any released version replay on every later version** ([VERSIONING.md](VERSIONING.md)). The canonical symbols and signatures are in [API_INVENTORY.json](docs/API_INVENTORY.json). | Internals, private names (`_x`), wording of messages |
+| **stable** | Public functions, classes, CLI commands, signatures and meanings stay compatible within a minor series. Incompatible changes require deprecation plus a CHANGELOG migration note. **Events written by any released version replay on every later version** ([VERSIONING.md](VERSIONING.md)). The canonical symbols and signatures are in [API_INVENTORY.json](API_INVENTORY.json). | Internals, private names (`_x`), wording of messages |
 | **beta** | Used in production paths and tested, but new. Names may change in a minor version, always with a CHANGELOG entry. Events they write are covered by the replay guarantee like any other. | Signatures, defaults, output shapes |
 | **experimental** | New mechanisms. **All opt-in**: nothing in the default path calls them unless you turn it on. | Anything, or removal |
 
@@ -51,7 +51,7 @@ and the owner's decision (AGENTS.md principle 9).
 ## Compatibility, as tested
 
 These are what CI runs on every commit to `main`, and what the 0.11.0
-release acceptance ran ([RELEASE_EVALUATION.md](docs/RELEASE_EVALUATION.md)).
+release acceptance ran ([RELEASE_EVALUATION.md](RELEASE_EVALUATION.md)).
 Anything else is untested, not unsupported.
 
 | dimension | tested |
@@ -80,5 +80,5 @@ From [DEPLOYMENT.md §3](DEPLOYMENT.md), measured on one machine:
 These are measurements, not limits the code enforces. Measure your own
 workload before relying on them.
 """
-(ROOT / "STABILITY.md").write_text(doc, encoding="utf-8")
+(ROOT / "docs/STABILITY.md").write_text(doc, encoding="utf-8")
 print({k: len(v) for k, v in tiers.items()})

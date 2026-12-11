@@ -2,7 +2,7 @@
 """GO / HOLD / NO_GO from frozen evidence (W24-03, W24-05, W24-10, W23-10).
 
     python tools/launch_decision.py --gate research/results/agent-outcomes/candidate-offline/<sha>/report.json \\
-        --out-json research/results/agent-outcomes/LAUNCH_DECISION.json --out-md research/results/agent-outcomes/LAUNCH_DECISION.md
+        --out-json research/results/agent-outcomes/LAUNCH_DECISION.json --out-md docs/research/results/agent-outcomes/LAUNCH_DECISION.md
 
 Two decisions, never merged:
 

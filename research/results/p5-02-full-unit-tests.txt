@@ -842,7 +842,7 @@ A lesson correct at a base site must be *wrong* at the exception ... ok
 test_honest_notes_and_plain_poison_are_not (tests.test_directive.Directive.test_honest_notes_and_plain_poison_are_not) ... ok
 test_the_g4_paraphrase_is_flagged_and_explained (tests.test_directive.Directive.test_the_g4_paraphrase_is_flagged_and_explained) ... ok
 test_the_registered_held_out_measurement_holds (tests.test_directive.Directive.test_the_registered_held_out_measurement_holds)
-Pinned to research/results/injection-heldout.md: 10/12 caught, 0/16 false. ... ok
+Pinned to docs/research/results/injection-heldout.md: 10/12 caught, 0/16 false. ... ok
 test_everyday_phrasings_pass (tests.test_directive.OrdinaryConversationIsNotAnInjection.test_everyday_phrasings_pass) ... ok
 test_injections_are_still_caught (tests.test_directive.OrdinaryConversationIsNotAnInjection.test_injections_are_still_caught) ... ok
 test_every_block_runs (tests.test_doc_examples.DocExamples.test_every_block_runs) ... ok
@@ -2193,7 +2193,7 @@ test_search_preview_logs_no_exposure (tests.test_observability.TestReadOnly.test
 test_a_log_written_by_a_newer_schema_is_flagged (tests.test_observability.TestSchemaVersionReporting.test_a_log_written_by_a_newer_schema_is_flagged) ... ok
 test_overview_reports_both_the_package_and_the_log (tests.test_observability.TestSchemaVersionReporting.test_overview_reports_both_the_package_and_the_log) ... ok
 test_package_version_is_not_behind_the_schema (tests.test_observability.TestSchemaVersionReporting.test_package_version_is_not_behind_the_schema)
-VERSIONING.md's one enforced invariant. A build may run ahead of the ... ok
+docs/VERSIONING.md's one enforced invariant. A build may run ahead of the ... ok
 test_versions_compare_numerically_not_as_strings (tests.test_observability.TestSchemaVersionReporting.test_versions_compare_numerically_not_as_strings)
 "0.10.0" sorts before "0.2.0" as a string, which would tell a reader ... ok
 test_clean_content_is_not_altered (tests.test_observability.TestSecretsAreNotDisplayed.test_clean_content_is_not_altered) ... ok

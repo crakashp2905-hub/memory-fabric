@@ -171,7 +171,7 @@ class Claim:
 CLAIMS = [
     Claim(
         name="PB2 — retraction propagation",
-        source="research/results/phase-b-federated-agents.md",
+        source="docs/research/results/phase-b-federated-agents.md",
         kind="difference", effect=0.17, n=240, seeds=5, paired=True,
         replicated="both sharing policies",
         note="17% -> 0% acting on origin-retracted memory, 240 decisions per "
@@ -180,7 +180,7 @@ CLAIMS = [
     ),
     Claim(
         name="H4b — contested hypotheses preserved",
-        source="research/results/h4-topology-and-diversity.md",
+        source="docs/research/results/h4-topology-and-diversity.md",
         kind="difference", effect=0.095, n=200, seeds=200, paired=True,
         replicated="live run with three real models",
         note="P(correct) 0.905 -> 1.000, 200 replications per cell. "
@@ -189,7 +189,7 @@ CLAIMS = [
     ),
     Claim(
         name="H1 — causal value is estimable",
-        source="research/results/h1-causal-credit.md",
+        source="docs/research/results/h1-causal-credit.md",
         kind="difference", effect=0.29, n=2000, seeds=10, paired=True,
         replicated="two corpus sizes",
         note="rho 0.76 against a naive 0.47. The only supported result whose "
@@ -197,7 +197,7 @@ CLAIMS = [
     ),
     Claim(
         name="P3b — agent teams",
-        source="research/results/p3b-agent-teams.md",
+        source="docs/research/results/p3b-agent-teams.md",
         kind="difference", effect=0.19, n=300, seeds=5, paired=True,
         baseline=0.780, ceiling=1.000,
         replicated="agent-count sweep to 100",
@@ -209,7 +209,7 @@ CLAIMS = [
     ),
     Claim(
         name="Copy recognition — no double-counted support",
-        source="research/results/p2b-copy-recognition.md",
+        source="docs/research/results/p2b-copy-recognition.md",
         kind="absence", n=30, seeds=5,
         replicated="both splits",
         note="0.000 stale citations and 0.000 unrecognised copies, matching "
@@ -218,7 +218,7 @@ CLAIMS = [
     ),
     Claim(
         name="Live multi-agent — disagreement preserved",
-        source="research/results/live-multi-agent.md",
+        source="docs/research/results/live-multi-agent.md",
         kind="difference", effect=0.80, n=10, seeds=1, paired=True,
         replicated="no",
         note="80% confidently wrong -> 0% with three real disagreeing models. "
@@ -228,7 +228,7 @@ CLAIMS = [
     ),
     Claim(
         name="X3 — scoped adjustments",
-        source="research/results/x3-scoped-adjustments.md",
+        source="docs/research/results/x3-scoped-adjustments.md",
         kind="difference", effect=1.0, n=3, seeds=1, paired=True,
         deterministic=True, baseline=0.0, ceiling=1.0,
         replicated="no — test split is 0.000 at a ceiling of 0.000",

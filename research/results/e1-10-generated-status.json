@@ -27,6 +27,6 @@
     "tests/test_suite_hygiene.py": "8489f02d47bc086d6724c9c6ce988c0848f2e327cebb7564e92face675b9354c",
     "tests/test_capability_registry.py": "671b0bdd08621ed38850a223c9fe9403b433b8e2f6338d39139be114f92cd46d",
     ".github/workflows/ci.yml": "5578aa92454ce26c831dde30dbd0166ee65720b8d1f752bdcb4a6ccc514c9c7b",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "74098dd49b0a1e0054a12f91995f7a5649c94dc9f8ff0f77f42ac549f152a5d0"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "74098dd49b0a1e0054a12f91995f7a5649c94dc9f8ff0f77f42ac549f152a5d0"
   }
 }

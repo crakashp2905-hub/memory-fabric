@@ -7,8 +7,8 @@ copied, so the two cannot drift:
 
 | Situation | Where |
 |---|---|
-| Install and first run | [README](../README.md#quick-start), [DEPLOYMENT.md §2](../DEPLOYMENT.md#2-running-the-server) |
-| Backup and restore | [DEPLOYMENT.md §1](../DEPLOYMENT.md#backup), [OPERATIONS.md §2](OPERATIONS.md#backup) |
+| Install and first run | [README](../README.md#quick-start), [DEPLOYMENT.md §2](DEPLOYMENT.md#2-running-the-server) |
+| Backup and restore | [DEPLOYMENT.md §1](DEPLOYMENT.md#backup), [OPERATIONS.md §2](OPERATIONS.md#backup) |
 | Upgrade and rollback | [OPERATIONS.md §4–5](OPERATIONS.md#4-upgrades) |
 | Erasure or subject-access request | [OPERATIONS.md §3](OPERATIONS.md#answering-a-subject-access-or-erasure-request) |
 | "The event chain does not verify" | [OPERATIONS.md §3](OPERATIONS.md#the-event-chain-does-not-verify) |
@@ -160,7 +160,7 @@ conclusions that have independent support.
 1. Count agent **processes** per store. Each process with its own handle on the
    store serialises its writes with every other through one write lock.
 2. Compare with the measured limits in
-   [DEPLOYMENT.md §3](../DEPLOYMENT.md#3-capacity-as-measured). Above them,
+   [DEPLOYMENT.md §3](DEPLOYMENT.md#3-capacity-as-measured). Above them,
    expect tail latency in seconds.
 3. Move agents behind one `agent-api` process instead of one store handle each.
 4. If p50 rises with *one* process, it is not contention: check the store's size

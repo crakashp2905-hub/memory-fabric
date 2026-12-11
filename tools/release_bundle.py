@@ -15,7 +15,7 @@ Writes `<out>/<sha>/`:
 - `product-bench.json`: `experiments.product_bench` (quality, latency,
   throughput, growth, false blocks), with `--bench quick|full`;
 - `RELEASE_REPORT.md`: all of the above as one page (`tools/release_report.py`);
-- `LIMITATIONS.md`, `STABILITY.md`: what this release does not claim.
+- `LIMITATIONS.md`, `docs/STABILITY.md`: what this release does not claim.
 
 It exits non-zero if the tree is dirty, the scan finds anything, the gate
 fails or any test fails: a bundle exists only for a releasable commit.
@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     (out / "STATUS_AT_HEAD.md").write_text(status.stdout, encoding="utf-8")
     consistent = subprocess.run([sys.executable, str(ROOT / "tools" / "status_at_head.py"), "--check"],
                                 capture_output=True, text=True, cwd=ROOT).returncode == 0
-    for doc in ("docs/LIMITATIONS.md", "STABILITY.md"):
+    for doc in ("docs/LIMITATIONS.md", "docs/STABILITY.md"):
         shutil.copy(ROOT / doc, out / Path(doc).name)
 
     checks = {"clean tree": not dirty, "secret scan": scan.returncode == 0,

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ("docs/SAFETY_AND_SECURITY.md", "docs/SECURITY_TEST_PLAN.md",
-        "docs/IMPLEMENTATION_STATUS.md")
+        "archive/docs/IMPLEMENTATION_STATUS.md")
 CITATION = re.compile(r"`?(test_[a-z0-9_]+\.py)(?:::([A-Za-z0-9_]+)(…)?)?")
 
 

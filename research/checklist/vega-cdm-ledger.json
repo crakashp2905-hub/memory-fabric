@@ -1,5 +1,5 @@
 {
- "spec": "docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md",
+ "spec": "archive/docs/checklists/VEGA_CAUSAL_MEMORY_CHECKLIST.md",
  "spec_sha256": "8c3c9ed44eab2d699e01ca3ac370184a2df1527334d119653f2df6e7f961f0a3",
  "tasks": {
   "VEGA-CDM-001": {
@@ -806,7 +806,7 @@
   },
   "VEGA-CDM-080": {
    "evidence": [
-    "research/results/vega-cdm/README.md",
+    "docs/research/results/vega-cdm/README.md",
     "research/results/vega-cdm/development/vega-0.8b.json"
    ],
    "status": "VALIDATED",

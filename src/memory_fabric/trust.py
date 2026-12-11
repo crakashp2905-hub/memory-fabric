@@ -1,6 +1,6 @@
 """Recipient-specific trust in a sender, per context, from this store's own outcomes (S4).
 
-Research direction S4 (`research/prereg/s4-recipient-trust.md`).
+Research direction S4 (`docs/research/prereg/s4-recipient-trust.md`).
 
 A recipient has two pieces of evidence about an import, and only one of them
 is about the recipient:
@@ -91,7 +91,7 @@ HALF_LIVES: tuple[float | None, ...] = (None, 200.0, 60.0, 20.0)
 class TransferTrust:
     """Built from a store's log. Construct a fresh one to include later episodes.
 
-    **Forgetting (T1, `research/prereg/t1-learned-staleness.md`).** S4 found
+    **Forgetting (T1, `docs/research/prereg/t1-learned-staleness.md`).** S4 found
     that cumulative posteriors recover slowly when a context changes. That is
     the cost of never forgetting.
 

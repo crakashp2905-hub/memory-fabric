@@ -19,7 +19,7 @@
   },
   "input_sha256": {
     "benchmarks/agent_scale.py": "d27b8fa010335b6e8ca8dc0a0d5f84a6c8ee4ca3e23a70b74857409f779700d7",
-    "research/prereg/agent-scale-v1.md": "97e4a5bddba6a39670a8267a6d94aa420db24d041e7a864d802d6e5c8b121936"
+    "docs/research/prereg/agent-scale-v1.md": "97e4a5bddba6a39670a8267a6d94aa420db24d041e7a864d802d6e5c8b121936"
   },
   "invariant_failures": [],
   "limitations": [

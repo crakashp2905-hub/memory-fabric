@@ -12,8 +12,8 @@ Read these first; they are the claims under review.
 
 | document | what it holds |
 |---|---|
-| [ARCHITECTURE.md](../ARCHITECTURE.md) | components and how a memory moves through them |
-| [SPEC.md](../SPEC.md) | the event schema; every projection is rebuilt from the log |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | components and how a memory moves through them |
+| [SPEC.md](SPEC.md) | the event schema; every projection is rebuilt from the log |
 | [SECURITY.md](../SECURITY.md) | threats T1–T12, the guarantees and the known gaps |
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | the single threat register |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | every cryptographic decision, written for a reviewer |

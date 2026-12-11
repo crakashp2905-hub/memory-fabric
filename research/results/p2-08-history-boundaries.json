@@ -29,6 +29,6 @@
     "tests/test_control_center.py": "2b0f2e31da4fcf71059f182268a5b87722bb12d254adf97135493f6ab2f76424",
     "tests/test_control_center_ui.py": "fffabac3f3365cf3076213113e82f2f08fdfa5d0b8d8efe3056a5f2fb2e0d5c3",
     "tests/test_observability.py": "8c3269190cc475d7a322b9597c2b62bdb30dcef6258c2772f716c02453b67815",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "1a0fcd7c9b05106250d6105ebd3f9ea0ddbeccd29c44fffc13eb2a94eadf1e91"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "1a0fcd7c9b05106250d6105ebd3f9ea0ddbeccd29c44fffc13eb2a94eadf1e91"
   }
 }

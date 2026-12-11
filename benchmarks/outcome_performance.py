@@ -93,17 +93,20 @@ def latency_breakdown(seed: int = 0) -> dict[str, Any]:
                              effects={"set_target": effect}, recovery_enabled=ARMS["A5"].recovery,
                              store_events=task.store_events)
         total_wall, total_cpu = time.perf_counter() - w0, time.process_time() - c0
+        # cdm_advice calls the timed port.retrieve again; snapshot the stages
+        # first so they cover exactly the interval the total covers.
+        stage_wall, stage_cpu = dict(timer.wall), dict(timer.cpu)
         cw = time.perf_counter()
         cdm_advice(task, record, port, fabric)
         cdm_wall = time.perf_counter() - cw
     finally:
         fabric.close()
     # execute_commit includes the effect callback; report the commit part net of it.
-    wall = dict(timer.wall)
+    wall = stage_wall
     wall["execute_commit"] = wall.get("execute_commit", 0.0) - wall.get("effect_ack", 0.0)
     attributed = sum(wall.values())
     return {"stages_wall_s": {k: round(v, 6) for k, v in sorted(wall.items())},
-            "stages_cpu_s": {k: round(v, 6) for k, v in sorted(timer.cpu.items())},
+            "stages_cpu_s": {k: round(v, 6) for k, v in sorted(stage_cpu.items())},
             "total_wall_s": round(total_wall, 6), "total_cpu_s": round(total_cpu, 6),
             "unattributed_wall_s": round(total_wall - attributed, 6),
             "cdm_review_wall_s": round(cdm_wall, 6),

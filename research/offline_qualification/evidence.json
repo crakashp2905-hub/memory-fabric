@@ -7,7 +7,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "SPEC.md",
+        "docs/SPEC.md",
         "pyproject.toml",
         "src/memory_fabric/model.py",
         "src/memory_fabric/decision_records.py",
@@ -81,7 +81,7 @@
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/events.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "research/results/n1-05-alternative-reassessment.xml"
@@ -96,7 +96,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "SPEC.md",
+        "docs/SPEC.md",
         "src/memory_fabric/events.py",
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/model.py",
@@ -116,7 +116,7 @@
       "evidence_paths": [
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "tests/test_protocol_schemas.py",
@@ -137,7 +137,7 @@
         "src/memory_fabric/_fabric/common.py",
         "src/memory_fabric/fabric.py",
         "src/memory_fabric/__init__.py",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tools/gen_reference.py",
         "docs/API.md",
@@ -162,7 +162,7 @@
         "tests/test_n1_09_decision_continuity.py",
         "research/results/n1-09-decision-continuity-tests.xml",
         "research/results/n1-09-decision-continuity.json",
-        "research/results/n1-09-decision-continuity.md"
+        "docs/research/results/n1-09-decision-continuity.md"
       ],
       "limitations": [
         "Five deterministic synthetic seeds and an oracle routing rule; no real-agent task outcomes, model inference, or external actions. Host-specific routing timings use computationally different baseline operations; index build is reported separately."
@@ -174,8 +174,8 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/prereg/n1-10-decision-repair-novelty.md",
-        "research/CONTRIBUTION_MAP.md",
+        "docs/research/prereg/n1-10-decision-repair-novelty.md",
+        "docs/research/CONTRIBUTION_MAP.md",
         "tests/test_contribution_map.py",
         "research/results/n1-10-preregistration-tests.xml"
       ],
@@ -197,7 +197,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_requirement_explanations.py",
         "tests/test_requirement_graph.py",
@@ -224,7 +224,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_authority.py",
@@ -252,7 +252,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_answerability.py",
@@ -282,7 +282,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_action_requirements.py",
         "tests/test_authority.py",
@@ -308,7 +308,7 @@
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
-        "SPEC.md",
+        "docs/SPEC.md",
         "CHANGELOG.md",
         "tests/test_requirement_graph.py",
         "tests/test_reference_docs.py",
@@ -391,7 +391,7 @@
         "benchmarks/n2_09_decision_quality.py",
         "tests/test_n2_09_decision_quality.py",
         "research/results/n2-09-decision-quality.json",
-        "research/results/n2-09-decision-quality.md",
+        "docs/research/results/n2-09-decision-quality.md",
         "research/results/n2-09-evaluator-tests.xml"
       ],
       "test_command": "python -m benchmarks.n2_09_decision_quality",
@@ -441,7 +441,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/prereg/n3-01-counterfactual-interventions-v1.md"
+        "docs/research/prereg/n3-01-counterfactual-interventions-v1.md"
       ],
       "limitations": [
         "This preregistration defines interventions, estimands, and identification assumptions before estimator implementation; it does not establish that any estimator is unbiased or valid on real deployments."
@@ -453,7 +453,7 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-02-exact-oracle-worlds-v1.md",
+        "docs/research/prereg/n3-02-exact-oracle-worlds-v1.md",
         "benchmarks/n3_02_exact_oracle.py",
         "tests/test_n3_02_exact_oracle.py",
         "research/results/n3-02-exact-oracle.json",
@@ -469,11 +469,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-03-estimator-cost-comparison-v1.md",
+        "docs/research/prereg/n3-03-estimator-cost-comparison-v1.md",
         "benchmarks/n3_03_estimator_comparison.py",
         "tests/test_n3_03_estimator_comparison.py",
         "research/results/n3-03-estimator-comparison.json",
-        "research/results/n3-03-estimator-comparison.md",
+        "docs/research/results/n3-03-estimator-comparison.md",
         "research/results/n3-03-estimator-comparison-tests.xml"
       ],
       "limitations": [
@@ -486,11 +486,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-04-confounded-memory-credit-v1.md",
+        "docs/research/prereg/n3-04-confounded-memory-credit-v1.md",
         "benchmarks/n3_04_confounded_memory.py",
         "tests/test_n3_04_confounded_memory.py",
         "research/results/n3-04-confounded-memory.json",
-        "research/results/n3-04-confounded-memory.md",
+        "docs/research/results/n3-04-confounded-memory.md",
         "research/results/n3-04-confounded-memory-tests.xml"
       ],
       "limitations": [
@@ -503,13 +503,13 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-05-randomized-intervention-harness-v1.md",
+        "docs/research/prereg/n3-05-randomized-intervention-harness-v1.md",
         "benchmarks/intervention_harness.py",
         "benchmarks/n3_05_intervention_harness.py",
         "tests/test_n3_05_intervention_harness.py",
         "research/results/n3-05-intervention-harness.json",
         "research/results/n3-05-intervention-harness.ndjson",
-        "research/results/n3-05-intervention-harness.md",
+        "docs/research/results/n3-05-intervention-harness.md",
         "research/results/n3-05-intervention-harness-tests.xml"
       ],
       "limitations": [
@@ -522,11 +522,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-06-copy-invariance-v1.md",
+        "docs/research/prereg/n3-06-copy-invariance-v1.md",
         "benchmarks/n3_06_copy_invariance.py",
         "tests/test_n3_06_copy_invariance.py",
         "research/results/n3-06-copy-invariance.json",
-        "research/results/n3-06-copy-invariance.md",
+        "docs/research/results/n3-06-copy-invariance.md",
         "research/results/n3-06-copy-invariance-tests.xml"
       ],
       "limitations": [
@@ -539,10 +539,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "research/prereg/n3-07-outcome-authority-separation-v1.md",
+        "docs/research/prereg/n3-07-outcome-authority-separation-v1.md",
         "tests/test_authority.py",
         "research/results/n3-07-authority-feedback-tests.xml",
-        "research/results/n3-07-authority-feedback.md"
+        "docs/research/results/n3-07-authority-feedback.md"
       ],
       "limitations": [
         "Authority remains unchanged after successful synthetic outcomes for a false tool source and an injected instruction; the environment outcome label itself is not independently validated by this fixture."
@@ -554,11 +554,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-08-heldout-world-family-transfer-v1.md",
+        "docs/research/prereg/n3-08-heldout-world-family-transfer-v1.md",
         "benchmarks/n3_08_ood_retention.py",
         "tests/test_n3_08_ood_retention.py",
         "research/results/n3-08-ood-retention.json",
-        "research/results/n3-08-ood-retention.md",
+        "docs/research/results/n3-08-ood-retention.md",
         "research/results/n3-08-ood-retention-tests.xml"
       ],
       "limitations": [
@@ -571,7 +571,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "docs/NEXT_MASTER_CHECKLIST_EXECUTION.md",
+        "archive/docs/NEXT_MASTER_CHECKLIST_EXECUTION.md",
         "research/results/grand-50-agent-baseline-reproduction-v2.json"
       ],
       "limitations": [
@@ -639,7 +639,7 @@
         "benchmarks/evidence_completeness.py",
         "tests/test_benchmarks.py",
         "docs/BENCHMARK_MANIFEST_ENVIRONMENT.md",
-        "research/results/BENCHMARK_SCOREBOARD.md",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md",
         "research/results/e1-05-input-digests.json",
         "research/results/e1-05-input-digests.xml"
       ],
@@ -655,7 +655,7 @@
       "evidence_paths": [
         "tools/local_check_report.py",
         "tests/test_local_check_report.py",
-        "docs/LOCAL_CHECK_REPORT.md",
+        "archive/docs/LOCAL_CHECK_REPORT.md",
         "research/results/e1-06-local-check-report.json",
         "research/results/e1-06-local-check-report.xml",
         "research/results/e1-06-local-check-evidence.json"
@@ -883,7 +883,7 @@
       "evidence_paths": [
         "research/bench/retrieval_errors_v1/cases.json",
         "research/bench/retrieval_errors_v1/build.py",
-        "research/bench/retrieval_errors_v1/README.md",
+        "docs/research/bench/retrieval_errors_v1/README.md",
         "tests/test_retrieval_error_taxonomy.py"
       ],
       "limitations": [
@@ -1040,7 +1040,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "research/results/master-checklist-http-capacity-v1.json",
-        "research/results/master-checklist-http-capacity-v1.md"
+        "docs/research/results/master-checklist-http-capacity-v1.md"
       ],
       "limitations": [
         "Historical 32.6 ops/s was not reproduced exactly; the same fixed harness produced a worse capacity failure"
@@ -1077,7 +1077,7 @@
         "tests/test_p12b_api_load.py",
         "tests/test_p12b_harness.py",
         "research/results/e4-03-local-profile.json",
-        "research/results/e4-03-local-profile.md",
+        "docs/research/results/e4-03-local-profile.md",
         "research/results/e4-03-local-profile-manifest.json",
         "research/results/e4-03-profile-tests.xml"
       ],
@@ -1098,7 +1098,7 @@
         "tests/test_eventlog.py",
         "tests/test_multiprocess_crash.py",
         "research/results/e4-04-contention-before-after.json",
-        "research/results/e4-04-contention-before-after.md",
+        "docs/research/results/e4-04-contention-before-after.md",
         "research/results/e4-04-regression-tests.xml",
         "research/results/e4-04-batched-chain-pilot.json",
         "research/results/e4-04-100-client.json",
@@ -1121,7 +1121,7 @@
         "tests/test_concurrency.py",
         "tests/test_eventlog.py",
         "research/results/e4-05-sqlite-qualification.json",
-        "research/results/e4-05-sqlite-qualification.md",
+        "docs/research/results/e4-05-sqlite-qualification.md",
         "research/results/e4-05-sqlite-5s.json",
         "research/results/e4-05-sqlite-30s.json",
         "research/results/e4-05-regression-tests.xml",
@@ -1142,7 +1142,7 @@
         "experiments/e4_scan_benchmark.py",
         "tests/test_eventlog.py",
         "research/results/e4-06-page-scan.json",
-        "research/results/e4-06-page-scan.md",
+        "docs/research/results/e4-06-page-scan.md",
         "research/results/e4-06-page-scan.svg",
         "research/results/e4-06-regression-tests.xml",
         "research/results/e4-06-manifest.json"
@@ -1162,7 +1162,7 @@
         "tests/test_federation_transport.py",
         "tests/test_retraction_protocol.py",
         "research/results/e4-07-three-hosts.json",
-        "research/results/e4-07-three-hosts.md",
+        "docs/research/results/e4-07-three-hosts.md",
         "research/results/e4-07-regression-tests.xml",
         "research/results/e4-07-manifest.json"
       ],
@@ -1215,7 +1215,7 @@
         "tests/test_multiprocess_crash.py",
         "tests/test_backup.py",
         "research/results/e4-10-deterministic-soak.json",
-        "research/results/e4-10-deterministic-soak.md",
+        "docs/research/results/e4-10-deterministic-soak.md",
         "research/results/e4-10-crash-backup-regressions.xml",
         "research/results/e4-10-evidence.json"
       ],
@@ -1233,7 +1233,7 @@
         "tools/gen_stability.py",
         "docs/API_INVENTORY.json",
         "docs/API.md",
-        "STABILITY.md",
+        "docs/STABILITY.md",
         "tests/test_reference_docs.py",
         "tests/test_fabric_structure.py",
         "tests/test_stability.py",
@@ -2774,7 +2774,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/RESEARCH_LIMITATIONS.md",
+        "docs/research/RESEARCH_LIMITATIONS.md",
         "tests/test_research_limitations.py"
       ],
       "limitations": [
@@ -2788,7 +2788,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/CONTRIBUTION_MAP.md",
+        "docs/research/CONTRIBUTION_MAP.md",
         "tests/test_contribution_map.py"
       ],
       "limitations": [
@@ -2801,7 +2801,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/CONTRIBUTION_MAP.md",
+        "docs/research/CONTRIBUTION_MAP.md",
         "tests/test_contribution_map.py"
       ],
       "limitations": [
@@ -2814,7 +2814,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/FAILURE_TAXONOMY.md",
+        "docs/research/FAILURE_TAXONOMY.md",
         "tests/test_failure_taxonomy.py"
       ],
       "limitations": [
@@ -2832,7 +2832,7 @@
         "tests/test_claims_ledger.py",
         "tests/test_claim_checker_contract.py",
         "research/results/CLAIMS_LEDGER.json",
-        "research/results/CLAIMS_LEDGER.md"
+        "docs/research/results/CLAIMS_LEDGER.md"
       ],
       "limitations": [
         "Checker protects registered quantitative claims; it does not parse all unregistered prose or replace scientific review.",
@@ -2845,7 +2845,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/OFFLINE_REPRODUCIBILITY.md",
+        "docs/research/OFFLINE_REPRODUCIBILITY.md",
         "tests/test_offline_reproducibility.py",
         "research/claims.json",
         "research/results/CLAIMS_LEDGER.json"
@@ -2861,7 +2861,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/REPRODUCIBILITY_APPENDIX.md",
+        "docs/research/REPRODUCIBILITY_APPENDIX.md",
         "tests/test_reproducibility_appendix.py",
         "research/results/p4-04-correction-strategy-comparison.json",
         "research/results/p4-05-selective-correction-demo.json",
@@ -2878,7 +2878,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/FAILURE_TAXONOMY.md",
+        "docs/research/FAILURE_TAXONOMY.md",
         "tests/test_failure_taxonomy.py"
       ],
       "limitations": [
@@ -2978,9 +2978,9 @@
       "evidence_paths": [
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md",
         "docs/README.md",
-        "research/results/l1-long-running.md",
-        "research/results/x4-governed-vs-pooled.md",
-        "research/results/master-checklist-http-capacity-v1.md",
+        "docs/research/results/l1-long-running.md",
+        "docs/research/results/x4-governed-vs-pooled.md",
+        "docs/research/results/master-checklist-http-capacity-v1.md",
         "tests/test_product_fit_guidance.py",
         "tests/test_doc_links.py",
         "research/results/p4-07-product-fit.json",
@@ -3118,7 +3118,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "docs/NEXT_MASTER_CHECKLIST_EXECUTION.md"
+        "archive/docs/NEXT_MASTER_CHECKLIST_EXECUTION.md"
       ],
       "limitations": [
         "External validation is not complete"
@@ -3160,7 +3160,7 @@
         "tests/test_status_at_head.py",
         "tests/test_benchmarks.py",
         "research/results/MANIFEST.json",
-        "research/results/BENCHMARK_SCOREBOARD.md",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md",
         "research/results/r1-population-separation-tests.xml"
       ],
       "limitations": [
@@ -3308,7 +3308,7 @@
         "research/results/r2-false-withholding-ablation.json",
         "benchmarks/pr30_case_extractor.py",
         "tests/test_pr30_withheld_cases.py",
-        "docs/PR30_WITHHELD_CASES.md",
+        "archive/docs/PR30_WITHHELD_CASES.md",
         "research/results/pr30-withheld-cases.json",
         "research/results/pr30-withheld-cases-tests.xml"
       ],
@@ -3468,7 +3468,7 @@
       "evidence_paths": [
         "benchmarks/agent_scale.py",
         "tests/test_agent_scale.py",
-        "research/prereg/agent-scale-v1.md",
+        "docs/research/prereg/agent-scale-v1.md",
         "docs/AGENT_SCALE_BENCHMARK.md",
         "research/results/r3-01-agent-scale-tests.xml",
         "research/results/r3-01-agent-scale.json"
@@ -3502,7 +3502,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/matched_agent_arms.py",
-        "research/prereg/failure-taxonomy-v1.md",
+        "docs/research/prereg/failure-taxonomy-v1.md",
         "docs/FAILURE_TAXONOMY.md",
         "tests/test_matched_agent_arms.py",
         "research/results/r3-03-failure-taxonomy-tests.xml",
@@ -3553,7 +3553,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "benchmarks/safety_tradeoff.py",
-        "research/prereg/safety-tradeoff-v1.md",
+        "docs/research/prereg/safety-tradeoff-v1.md",
         "docs/SAFETY_COMPLETION_TRADEOFF.md",
         "tests/test_safety_tradeoff.py",
         "research/results/r3-06-safety-tradeoff-tests.xml",
@@ -3802,7 +3802,7 @@
       "evidence_level": "SIMULATED",
       "evidence_paths": [
         "research/results/grand-50-agent-baseline-reproduction-v2.json",
-        "research/results/grand-50-agent-baseline-reproduction-v2.md",
+        "docs/research/results/grand-50-agent-baseline-reproduction-v2.md",
         "tests/test_r4_seed_reporting.py",
         "research/results/r4-09-worst-seed-reporting.json",
         "research/results/r4-09-worst-seed-reporting.txt"
@@ -3922,7 +3922,7 @@
         "experiments/p4_03_retrieval_governance.py",
         "tests/test_p4_03_retrieval_governance.py",
         "research/results/p4-03-retrieval-governance.json",
-        "research/results/p4-03-retrieval-governance.md"
+        "docs/research/results/p4-03-retrieval-governance.md"
       ],
       "limitations": [
         "Twenty authored deterministic synthetic cases across five setting families; not a held-out or real-agent study.",
@@ -3936,12 +3936,12 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/prereg/n3-09-off-policy-support-v1.md",
+        "docs/research/prereg/n3-09-off-policy-support-v1.md",
         "src/memory_fabric/model.py",
         "src/memory_fabric/estimators.py",
         "tests/test_estimators.py",
         "research/results/n3-09-off-policy-support.json",
-        "research/results/n3-09-off-policy-support.md",
+        "docs/research/results/n3-09-off-policy-support.md",
         "research/results/n3-09-support-tests.xml",
         "research/results/n3-09-compat-tests.xml"
       ],
@@ -3956,11 +3956,11 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/n3-10-policy-graduation-v1.md",
+        "docs/research/prereg/n3-10-policy-graduation-v1.md",
         "benchmarks/n3_10_policy_graduation.py",
         "tests/test_n3_10_policy_graduation.py",
         "research/results/n3-10-policy-graduation.json",
-        "research/results/n3-10-policy-graduation.md",
+        "docs/research/results/n3-10-policy-graduation.md",
         "research/results/n3-10-policy-graduation-tests.xml"
       ],
       "limitations": [
@@ -3982,7 +3982,7 @@
         "tests/test_compaction.py",
         "tests/test_lossless_compaction.py",
         "research/results/n4-01-summary-dependencies.json",
-        "research/results/n4-01-summary-dependencies.md",
+        "docs/research/results/n4-01-summary-dependencies.md",
         "research/results/n4-01-dependency-map-tests.xml",
         "src/memory_fabric/_fabric/writes.py",
         "tests/test_hierarchical_compaction.py",
@@ -4007,7 +4007,7 @@
         "tests/test_compaction.py",
         "tests/test_lossless_compaction.py",
         "research/results/n4-02-hierarchical-compaction.json",
-        "research/results/n4-02-hierarchical-compaction.md",
+        "docs/research/results/n4-02-hierarchical-compaction.md",
         "research/results/n4-02-hierarchy-tests.xml",
         "research/results/n4-02-revision-compat-tests.xml",
         "tests/test_compaction_temporal.py",
@@ -4166,7 +4166,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "research/prereg/n4-10-provenance-compression-hypothesis-v1.md",
+        "docs/research/prereg/n4-10-provenance-compression-hypothesis-v1.md",
         "tests/test_n4_10_compaction_preregistration.py",
         "research/results/n4-10-preregistration-tests.xml"
       ],
@@ -4225,7 +4225,7 @@
         "experiments/n5_03_echo_chamber.py",
         "tests/test_n5_03_echo_chamber.py",
         "research/results/n5-03-echo-chamber.json",
-        "research/results/n5-03-echo-chamber.md",
+        "docs/research/results/n5-03-echo-chamber.md",
         "research/results/n5-03-echo-chamber-tests.xml"
       ],
       "limitations": [
@@ -4269,7 +4269,7 @@
         "research/results/n5-05-disagreement-budget.md",
         "research/results/n5-05-disagreement-tests.xml",
         "research/results/n5-05-context-regression.xml",
-        "SPEC.md",
+        "docs/SPEC.md",
         "docs/architecture/ADR-003-context-receipts.md"
       ],
       "limitations": [
@@ -4371,17 +4371,17 @@
       "acceptance_passed": true,
       "evidence_level": "SIMULATED",
       "evidence_paths": [
-        "research/prereg/h4-topology-and-diversity.md",
-        "research/results/h4-topology-and-diversity.md",
+        "docs/research/prereg/h4-topology-and-diversity.md",
+        "docs/research/results/h4-topology-and-diversity.md",
         "research/prereg/n5-10-false-consensus-recovery-v1.md",
         "research/prereg/n5-10-followup-false-consensus-recovery-v1.md",
         "experiments/n5_10_false_consensus_recovery.py",
         "tests/test_n5_10_false_consensus_recovery.py",
         "research/results/n5-10-experiment-tests.xml",
         "research/results/n5-10-false-consensus-recovery.json",
-        "research/results/n5-10-false-consensus-recovery.md",
+        "docs/research/results/n5-10-false-consensus-recovery.md",
         "research/results/n5-10-followup-false-consensus-recovery.json",
-        "research/results/n5-10-followup-false-consensus-recovery.md"
+        "docs/research/results/n5-10-followup-false-consensus-recovery.md"
       ],
       "limitations": [
         "The original preregistered batch produced 112 eligible seeds, below its 200-seed threshold; its verdict remains underpowered and inconclusive.",

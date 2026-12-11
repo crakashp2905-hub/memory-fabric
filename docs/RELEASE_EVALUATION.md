@@ -16,7 +16,7 @@ releases.
 **Tagged as `v0.11.0` from `rc/0.11.0`.** The code under test is `7d3fc25`. The
 only commit after it is this document, and CI is required to pass on the
 tagged commit itself (the release workflow refuses otherwise). Release note:
-[RELEASE_NOTES_0.11.0.md](RELEASE_NOTES_0.11.0.md).
+[RELEASE_NOTES_0.11.0.md](../archive/docs/RELEASE_NOTES_0.11.0.md).
 
 ## Acceptance at `7d3fc25ea582`
 
@@ -61,7 +61,7 @@ intended direction.
 
 # Release evaluation: 0.9.0 (plan Task 13)
 
-Covers the work from the [safety plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md),
+Covers the work from the [safety plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md),
 Tasks 0–12, on branch `claude/wonderful-newton-t55gww`. **Not a release.**
 Nothing is tagged and nothing is published to PyPI. "0.9.0" is the schema and
 package version string only.
@@ -83,11 +83,11 @@ model harnesses without Ollama or an API key.
 
 | Evaluation | Kind | Outcome |
 |---|---|---|
-| [P5 PoisonWorld](../research/results/p5-poisonworld.md) | Pre-registered before the harness existed. 10 seeds, 7 arms, oracle and degenerate arm | H5b, H5c and H5d supported. **H5a not supported** as registered. One disclosed harness ordering fix |
-| [P9 incidents](../research/results/p9-incidents.md) | Measurement against live withdrawal | Precision 0.996, recall 1.000 after a 20% false-attribution evaluator bug was found and fixed |
-| [P10 auditing](../research/results/p10-audit.md) | Measurement | Triggered policies find every planted problem; periodic sampling finds 32% |
-| [P12 load](../research/results/p12-load.md) | Operational measurement | SQLite: 214 ops/s at 1 agent, 31 at 10, 4 at 100 (p50 19 s). Postgres: 63, 5, 1. No errors, only queueing. Cause not isolated |
-| [P1 chains](../research/results/p1-evidence-chain-reconstruction.md) | Earlier, pre-registered | Still NOT SUPPORTED. `retrieve` remains the default |
+| [P5 PoisonWorld](research/results/p5-poisonworld.md) | Pre-registered before the harness existed. 10 seeds, 7 arms, oracle and degenerate arm | H5b, H5c and H5d supported. **H5a not supported** as registered. One disclosed harness ordering fix |
+| [P9 incidents](research/results/p9-incidents.md) | Measurement against live withdrawal | Precision 0.996, recall 1.000 after a 20% false-attribution evaluator bug was found and fixed |
+| [P10 auditing](research/results/p10-audit.md) | Measurement | Triggered policies find every planted problem; periodic sampling finds 32% |
+| [P12 load](research/results/p12-load.md) | Operational measurement | SQLite: 214 ops/s at 1 agent, 31 at 10, 4 at 100 (p50 19 s). Postgres: 63, 5, 1. No errors, only queueing. Cause not isolated |
+| [P1 chains](research/results/p1-evidence-chain-reconstruction.md) | Earlier, pre-registered | Still NOT SUPPORTED. `retrieve` remains the default |
 
 All of these benchmarks are internal and hand-built. **No independent scenario
 family exists**, so the plan's gate "do not claim general effectiveness without

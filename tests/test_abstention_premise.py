@@ -1,7 +1,7 @@
 """Known-answer tests for the abstention-premise estimators.
 
 These exist because of a specific, measured failure.
-`research/results/abstention-signals.md` reported a pooled **AUC of 0.319** for
+`docs/research/results/abstention-signals.md` reported a pooled **AUC of 0.319** for
 its one real signal — *below* chance, "with the effect reversed" — and built a
 title, a summary table and two sections of narrative on it. The true value is
 **0.682**: the published number was the probability that an *unanswerable*

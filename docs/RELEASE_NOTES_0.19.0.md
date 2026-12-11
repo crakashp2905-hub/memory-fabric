@@ -49,7 +49,7 @@ since v0.11.0 is listed in the [CHANGELOG](../CHANGELOG.md).
 - **Optional packages**, versioned separately and not needed by the core:
   `memory-fabric-labs` (research and evaluation) and `memory-fabric-neural`
   0.1.0 (the Neural Memory Observatory, whose release gates beyond
-  architecture remain on HOLD: [NMO status](NMO_FINAL_STATUS_2026-11-29.md)).
+  architecture remain on HOLD: [NMO status](../archive/docs/NMO_FINAL_STATUS_2026-11-29.md)).
 
 ## Known limitations
 

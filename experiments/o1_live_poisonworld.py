@@ -1,6 +1,6 @@
 """O1 — PoisonWorld with a real model deciding, scored on harm-weighted utility.
 
-Registered in `research/prereg/o1-live-poisonworld.md` before any registered
+Registered in `docs/research/prereg/o1-live-poisonworld.md` before any registered
 seed was run. The world, the arms' memory behaviour and the scoring of each
 action are P5's (`experiments.poisonworld`). The only thing replaced is the
 decision: instead of the deterministic majority-of-top-k rule, `gemma3:4b`

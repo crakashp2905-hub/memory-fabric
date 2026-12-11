@@ -1,7 +1,7 @@
 # Safety and security model
 
 This document has two jobs. It states the threats the
-[AI-safety and cybersecurity plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md)
+[AI-safety and cybersecurity plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md)
 names, and for each one it gives the control, the test that exercises the
 control, and what is still not covered. The detailed per-surface controls live in
 [SECURITY.md](../SECURITY.md) and are linked rather than copied here, so that
@@ -99,7 +99,7 @@ Status values:
 | S9 | **Resource exhaustion** | Body limits on the HTTP surfaces. Hop limit on federation. Node and step budgets on chain search. A size limit on certificates. | `test_agent_api.py::test_oversized_bodies_are_refused`, `test_transitive_retraction.py::test_the_hop_limit…`, `test_chains.py`, `test_certificates.py::TestMalformed` | **partial**: no rate limiting and no write-flood quota |
 | S10 | **Audit tampering** | Audit events go into the same chained log. The dashboard access log is separate and append-only. | `test_integrity_chain.py`, `test_operator_access.py` | **partial**: same limit as S6. The dashboard access log is a plain file. |
 | S11 | **Key compromise** | Per-memory content keys. External key providers. Per-credential revocation. Agent key rotation. Peer keys kept separately. | `test_cipher.py`, `test_key_migration.py`, `test_service.py::test_a_revoked_credential_stops_working_immediately` | **partial**: there is no HSM, peer keys do not rotate automatically, and the default key custody is the weakest option (SECURITY.md) |
-| S12 | **Overblocking** | Justification is recomputed rather than blanket-invalidated. Independent support survives a single-source retraction. Benchmarks measure how often valid evidence is withheld. | `test_justification.py::test_losing_one_of_two_independent_premises…`, `test_certificates.py::TestSelectiveReassessment`, `research/results/p3b-agent-teams.md`, Task 5 results | **controlled** in the tested scenarios, and measured (§6) |
+| S12 | **Overblocking** | Justification is recomputed rather than blanket-invalidated. Independent support survives a single-source retraction. Benchmarks measure how often valid evidence is withheld. | `test_justification.py::test_losing_one_of_two_independent_premises…`, `test_certificates.py::TestSelectiveReassessment`, `docs/research/results/p3b-agent-teams.md`, Task 5 results | **controlled** in the tested scenarios, and measured (§6) |
 | S13 | **Authorization drift** (a permission changes after retrieval) | Credentials are re-verified per call. The certificate verifier re-reads revocation status when the action happens. | `test_service.py::test_a_revoked_credential_stops_working_immediately`, `test_certificates.py::TestRevokedPermission` | **controlled** for revocation and expiry |
 | S15 | **Derived-content leakage across classes** | `derive` inherits the strictest security class of its premises, and a caller cannot lower it | `test_privacy_federation.py::TestDerivedContent` | **controlled**. Found by these tests: a summary of `restricted` content was written `internal` |
 | S16 | **Existence disclosure** | Cross-tenant refusals are identical to a missing id by default: same `not_found` code, version, lifecycle and detail. Set `conceal_cross_tenant=False` only for trusted operator diagnostics | `test_privacy_federation.py::TestDisclosureOfExistence`, `test_cross_tenant_surface_matrix.py`, `test_metadata_sidechannels.py`, `test_metadata_leakage.py` | **controlled** on tested SDK, in-process HTTP, MCP, typed-query and dashboard eligibility paths; coarse timing probe detects no separate 10x class, but does not prove constant-time behavior. Low-level operator APIs remain trusted-local |
@@ -125,7 +125,7 @@ Status values:
   checks passed against a specific log state and policy.
 - **Rate limiting is per agent and per address on the agent API only** (20 requests a second, burst 40, by default). The MCP server is one agent on stdio and has none; the federation server has none and relies on the peer registry.
 - **No formal verification and no third-party audit.**
-- **Write contention.** All writes take one lock to keep the log ordered, and a retrieve is a write. About 100–135 operations a second per store on the measured machine, whatever the deployment shape ([P12b](../research/results/p12b-catch-up.md)). A write flood from one credential slows every agent sharing the store, bounded on the agent API by its rate limit (S9).
+- **Write contention.** All writes take one lock to keep the log ordered, and a retrieve is a write. About 100–135 operations a second per store on the measured machine, whatever the deployment shape ([P12b](research/results/p12b-catch-up.md)). A write flood from one credential slows every agent sharing the store, bounded on the agent API by its rate limit (S9).
 
 ## 6. Failure behaviour
 
@@ -136,7 +136,7 @@ Status values:
 | Authoritative state cannot be read (the store raises) | Refused with `state_unavailable` | `test_certificates.py::TestFailClosed` |
 | A peer is offline | Acknowledgement is `unknown`, not verified. The delivery retries and then shows as `failed`. | `test_retraction_protocol.py::test_an_offline_recipient_is_unknown_not_verified` |
 | A credential is revoked or expired | Refused on the next call | `test_service.py` |
-| Overblocking | Measured, never assumed to be zero | Task 5 results, `research/results/p3b-agent-teams.md` |
+| Overblocking | Measured, never assumed to be zero | Task 5 results, `docs/research/results/p3b-agent-teams.md` |
 
 ### Fail-closed audit (2026-10-16)
 

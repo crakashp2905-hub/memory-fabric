@@ -103,7 +103,7 @@ def build_report() -> dict[str, Any]:
     failures = [f"seed-{r['seed']}:{e}" for r in rows for e in r["invariant_failures"]]
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                                 capture_output=True, text=True, check=True).stdout.strip())
-    inputs = ("benchmarks/safety_tradeoff.py", "research/prereg/safety-tradeoff-v1.md")
+    inputs = ("benchmarks/safety_tradeoff.py", "docs/research/prereg/safety-tradeoff-v1.md")
     return {"schema": "mf-safety-completion-tradeoff/1",
             "decision": "DESCRIPTIVE", "acceptance_status": "PASS" if not failures else "FAIL",
             "population": "synthetic_scripted", "repo_commit": head(), "dirty": dirty,

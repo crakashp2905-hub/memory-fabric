@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
-SCOPE = ROOT / "docs" / "MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md"
+SCOPE = ROOT / "archive" / "docs" / "MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md"
 BASE = ROOT / "research" / "offline_qualification"
 OVERRIDES = BASE / "evidence.json"
 REGISTER = BASE / "register.json"

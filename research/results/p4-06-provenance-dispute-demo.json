@@ -26,6 +26,6 @@
     "examples/README.md": "44230996df1bc01b083fdbd77b1e9d4bf6723383d679af566c0ed0b5cd7fefa5",
     "tests/test_examples_run.py": "eafa62389d614aa97da03852684b9baa514e23d1bb689ebfec50095e61cd572c",
     "tests/test_consensus.py": "d582168c75f0008ca856a495139ed5e0d42c4b58c3ad2a815d2f0d8d42dfcf3d",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "aaebd8dc0f0f458a7df8c0c556529caef5389c40eae74c12e0715bd2ce01b37c"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "aaebd8dc0f0f458a7df8c0c556529caef5389c40eae74c12e0715bd2ce01b37c"
   }
 }

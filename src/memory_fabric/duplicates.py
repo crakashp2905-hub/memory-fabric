@@ -60,7 +60,7 @@ declared a copy of a long one that happens to contain its words.
 stays checkable rather than remembered. The last threshold this project
 defended as "the midpoint of a bimodal gap" had overlapping tails, and the
 overlap was only visible once something printed it
-(`research/results/p2-context-sufficiency.md` §7).
+(`docs/research/results/p2-context-sufficiency.md` §7).
 
 ## The direction of error, chosen deliberately
 

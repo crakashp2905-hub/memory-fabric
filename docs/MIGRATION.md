@@ -32,7 +32,7 @@ stores: [MIGRATING_TO_MEMORY_FABRIC.md](MIGRATING_TO_MEMORY_FABRIC.md).
 ## Code calling the Python API
 
 - **Stable** modules keep their names within a minor series. **Beta** and
-  **experimental** ones may change ([STABILITY.md](../STABILITY.md)). The
+  **experimental** ones may change ([STABILITY.md](STABILITY.md)). The
   CHANGELOG lists every change.
 - **0.10.0** is the one behaviour change callers notice: a memory written
   `private` by one agent is invisible to the others. Pass `scope="team"` for

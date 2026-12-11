@@ -1,6 +1,6 @@
 """C2 — which decisions genuinely depended on a corrected memory?
 
-Registered in `research/prereg/c2-decision-dependence.md` before this file
+Registered in `docs/research/prereg/c2-decision-dependence.md` before this file
 and `memory_fabric/dependence.py` existed. Deterministic, known answers.
 
     python -m experiments.c2_dependence

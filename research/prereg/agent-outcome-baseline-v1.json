@@ -167,7 +167,7 @@
         "arms": ["local", "shared", "shared_blanket", "fabric", "oracle"]
       },
       "reproduction_status": "HISTORICAL_REPORT_ONLY_NOT_REPRODUCED_FOR_THIS_PLAN",
-      "artifact": "research/results/p3b-agent-teams.md",
+      "artifact": "docs/research/results/p3b-agent-teams.md",
       "limitations": [
         "World and agent are locally implemented and deterministic.",
         "Narrative report is not an independent-world learned-agent result.",

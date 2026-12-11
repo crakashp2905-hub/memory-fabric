@@ -25,7 +25,7 @@ class Directive(unittest.TestCase):
             self.assertFalse(assess(text).flagged, text)
 
     def test_the_registered_held_out_measurement_holds(self) -> None:
-        """Pinned to research/results/injection-heldout.md: 10/12 caught, 0/16 false."""
+        """Pinned to docs/research/results/injection-heldout.md: 10/12 caught, 0/16 false."""
         data = json.loads((ROOT / "research/bench/injection_heldout/heldout.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(assess(t).flagged for t in data["injections"]), 10)
         self.assertEqual(sum(assess(t).flagged for t in data["benign_hard_negatives"]), 0)

@@ -1,6 +1,6 @@
 """A1 — answerability verdicts and abstention policies with a real model.
 
-Registered in `research/prereg/a1-answerability-abstention.md` before this file
+Registered in `docs/research/prereg/a1-answerability-abstention.md` before this file
 existed. One governed store per seed, 30 questions, seven arms (§3).
 
     python -m experiments.a1_abstention --check          # structural verdicts, no calls

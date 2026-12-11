@@ -35,6 +35,6 @@
     "examples/correction_spares_unrelated_action.py": "1d3ac714b9a34c9c53cad8eb79731793e8ce1d58ab778f387ee8f66d7b3f27ba",
     "examples/README.md": "d5e65b795294b165a09b94478d7b7a955afa87803d2fe185dfffd54bf8b8b54c",
     "tests/test_examples_run.py": "f0e0c0f3d162da7d3a833ab7027597b8abc9bcdb18f465cc455d264ff3bb4f96",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "cd7689c05dd1f835e002944de7edea3e20291c8afd60878ac94e12017a302cf8"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "cd7689c05dd1f835e002944de7edea3e20291c8afd60878ac94e12017a302cf8"
   }
 }

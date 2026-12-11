@@ -45,7 +45,7 @@ episode, experimental).
 | G5 | No branches, commits, diff or merge | §7 | **done (experimental)**: `branching.py` (CAS heads, three-way classification, policy, stale preview, idempotency, revert, snapshot) |
 | G6 | A rolled-back write stayed in the copy index | found while building G5 | **fixed** in `_fabric/core.py` `_replay`; regression test in `tests/test_transactions.py` |
 | G7 | CLI, HTTP, MCP and dashboard surfaces for G3–G5 | §9, §10 | see the commit that adds them |
-| G8 | Benchmark matrix A–G | §11 | see `research/prereg/gme-matrix.md` and its result |
+| G8 | Benchmark matrix A–G | §11 | see `docs/research/prereg/gme-matrix.md` and its result |
 | G9 | Usability sessions with developers who did not build it | §11.2 #12, Sprint 8 | **not done**: needs outside participants |
 | G10 | Legal and privacy review of deletion semantics | §12.3 | **not done**: needs counsel; no compliance claim is made |
 | G11 | Literature review establishing novelty | §2.3 | **not done**: the GME contributions remain hypotheses, as the blueprint says |

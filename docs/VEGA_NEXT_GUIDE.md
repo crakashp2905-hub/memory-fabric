@@ -1,8 +1,8 @@
 # Vega next: install, host choice, compatibility and pilot plan
 
 What the next Vega study changed, how to run it locally, and what may and may not be claimed.
-The decision itself is in [VEGA_NEXT_DECISION.md](VEGA_NEXT_DECISION.md); results are in
-[research/results/vega-cdm/next/](../research/results/vega-cdm/next/BASELINE.md).
+The decision itself is in [VEGA_NEXT_DECISION.md](../archive/docs/VEGA_NEXT_DECISION.md); results are in
+[research/results/vega-cdm/next/](research/results/vega-cdm/next/BASELINE.md).
 
 ## What changed for safety
 

@@ -10,7 +10,7 @@ Memory Fabric adds policy, provenance, correction propagation, evidence checks a
 - You do not need a durable record of who asserted a claim, which sources support it, or what changed after correction.
 - A simple retrieval quality and latency benchmark shows that the extra governance path does not improve the task you care about.
 
-For a deterministic five-seed long-running-task world, both `vector_append` and `vector_replace` matched the oracle at 100% completion and zero harmful actions over 600 jobs; that registered experiment was abandoned because it had no headroom to demonstrate a Memory Fabric advantage. This is evidence that governance was unnecessary in that world, not a universal result ([L1 report](../../research/results/l1-long-running.md)). In DepotWorld, the perfect-selection oracle had only 2.5–5 percentage points of headroom over pooled vectors, so the registered comparison was again declared uninformative before attributing benefit to governance ([X4 report](../../research/results/x4-governed-vs-pooled.md)).
+For a deterministic five-seed long-running-task world, both `vector_append` and `vector_replace` matched the oracle at 100% completion and zero harmful actions over 600 jobs; that registered experiment was abandoned because it had no headroom to demonstrate a Memory Fabric advantage. This is evidence that governance was unnecessary in that world, not a universal result ([L1 report](../research/results/l1-long-running.md)). In DepotWorld, the perfect-selection oracle had only 2.5–5 percentage points of headroom over pooled vectors, so the registered comparison was again declared uninformative before attributing benefit to governance ([X4 report](../research/results/x4-governed-vs-pooled.md)).
 
 ## Consider Memory Fabric when
 
@@ -24,6 +24,6 @@ These are selection criteria, not proof that Memory Fabric improves every worklo
 
 ## Account for the cost
 
-Memory Fabric maintains an event log and projections, performs authorization and evidence checks, and requires operators to manage keys, backups, upgrades and recovery. The local authenticated 50-client HTTP capacity run completed its operations but measured 4.3–4.8 operations per second and a 24.2-second mean p99; it failed its release performance thresholds. This is a single-host Windows result, not a general capacity bound ([capacity report](../../research/results/master-checklist-http-capacity-v1.md)). A plain vector store may be the better engineering choice when those controls do not change the outcome.
+Memory Fabric maintains an event log and projections, performs authorization and evidence checks, and requires operators to manage keys, backups, upgrades and recovery. The local authenticated 50-client HTTP capacity run completed its operations but measured 4.3–4.8 operations per second and a 24.2-second mean p99; it failed its release performance thresholds. This is a single-host Windows result, not a general capacity bound ([capacity report](../research/results/master-checklist-http-capacity-v1.md)). A plain vector store may be the better engineering choice when those controls do not change the outcome.
 
 No buyer demand or revenue conclusion follows from these technical comparisons.

@@ -1,6 +1,6 @@
 """S1 -- CorrectionSim: correcting exact versions across stores under faults.
 
-Registered in research/prereg/s1-federated-correction.md before this file.
+Registered in docs/research/prereg/s1-federated-correction.md before this file.
 Deterministic (no model): five stores per arm, real MemoryFabric instances and
 the real dispatcher for the fabric-based arms, a dictionary store for
 `naive_overwrite`. Each seed: 12 facts shared to 2-4 stores, onward re-shares

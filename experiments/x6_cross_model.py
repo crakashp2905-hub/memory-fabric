@@ -1,6 +1,6 @@
 """X6 -- is a memory written by one model usable by another?
 
-Registered in `research/prereg/x6-cross-model-portability.md`.
+Registered in `docs/research/prereg/x6-cross-model-portability.md`.
 
 Three families at matched size -- `qwen2.5:3b`, `llama3.2:3b`, `gemma3:4b` --
 each **writes** the same DepotWorld learning episodes up as lessons, and each

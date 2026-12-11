@@ -145,7 +145,7 @@ def main() -> int:
         "output_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "confusion_matrix": result["confusion_matrix"], "network_calls": 0,
         "verifier_ablation": result["verifier_ablation"],
-        "protocol": "research/prereg/cdm-r9-verifier-ablation.md",
+        "protocol": "docs/research/prereg/cdm-r9-verifier-ablation.md",
         "protocol_sha256": hashlib.sha256(prereg.read_bytes()).hexdigest()}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True)
                                            + "\n", encoding="utf-8")

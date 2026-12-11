@@ -34,7 +34,7 @@ TARGETS = (
     "README.md",
     "docs/AGENT_OUTCOME_EVALUATION.md",
     "docs/OUTCOME_PROTOCOL_EVALUATION.md",
-    "docs/CDM_INTERNAL_GO_NO_GO.md",
+    "archive/docs/CDM_INTERNAL_GO_NO_GO.md",
     "docs/CDM_KNOWN_FINDINGS.md",
     "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md",
 )

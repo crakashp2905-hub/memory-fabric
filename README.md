@@ -1,11 +1,10 @@
 # Memory Fabric
 
-**Trust infrastructure for collective intelligence.**
+### Your agents remember. Memory Fabric makes what they remember accountable.
 
-Memory Fabric is a governed knowledge and memory infrastructure layer for AI agents,
-providing persistent context, verifiable provenance, correction propagation,
-federation, and evidence-aware action control. It helps agents check where a
-claim came from, withdraw incorrect knowledge, and verify evidence before acting.
+The governed memory layer for AI agents. Every memory carries where it came
+from. A wrong one can be withdrawn everywhere it spread. No agent acts on
+evidence that is no longer true.
 
 [![CI](https://github.com/crakashp2905-hub/memory-fabric/actions/workflows/ci.yml/badge.svg)](https://github.com/crakashp2905-hub/memory-fabric/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
@@ -13,23 +12,41 @@ claim came from, withdraw incorrect knowledge, and verify evidence before acting
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
-> **Status: alpha (source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md).** The latest Git tag is v0.11.0; not on PyPI.
-> Package-index publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
-> independent review, a real pilot and name clearance.
-> What is stable and what is experimental: [STABILITY.md](STABILITY.md).
-> Upgrading from v0.11.0? The import, command and environment namespace changed:
-> [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
-
-**New here?** [docs/PIPELINE.md](docs/PIPELINE.md) walks one memory from the write that creates it to the erasure that destroys its content, and says plainly what is measured to work, what is measured not to, and what is still open.
+```bash
+pip install . && memory-fabric tour      # the whole idea in sixty seconds, nothing leaves your machine
+```
 
 ---
 
-## See it in sixty seconds
+## The problem
 
-```bash
-pip install .
-memory-fabric tour
-```
+Giving an agent memory is easy. Any vector store will do it. Trouble starts
+when that memory is **shared**, kept for **months**, and **acted on**:
+
+- **A wrong fact spreads.** One agent writes it. Five others copy it, summarise
+  it and plan on it. When someone notices, nobody can say where all the copies
+  went.
+- **Retrieved is not the same as true.** A summary of a summary of a scraped
+  web page looks exactly like a fact. So does a prompt injection that was
+  rewritten twice.
+- **Agents act on stale knowledge.** The valve setting changed this morning.
+  The agent still has the old value, and the tool call goes through.
+
+Most memory systems are built to *find* things, not to answer for what they
+found.
+
+## What changes
+
+| Without Memory Fabric | With Memory Fabric |
+|---|---|
+| A memory is a string with an embedding | A memory is a versioned record with its source, author, parents and lifecycle |
+| A correction fixes one copy | A correction is withdrawn in every store it reached, and the conclusions built on it are re-checked |
+| An injected note becomes "knowledge" after one rewrite | Trust is bound to the origin and survives every summary, copy and hop |
+| An agent acts on whatever it recalled | A protected tool runs only on evidence re-verified at the moment of the side effect |
+| Conflicting facts: last write wins, silently | Conflicts stay visible as competing versions, with dates, until someone resolves them |
+| "Why did the agent do that?" | An append-only, hash-chained log replays every memory, exposure and action |
+
+## See it
 
 ```
 3. An operations agent asks to act on it
@@ -47,13 +64,11 @@ memory-fabric tour
    Re-certify with current evidence.
 ```
 
-One fact, four agents, one correction, in an in-memory store: nothing is
-written, downloaded or sent to a model. Then explore a store like it in the
-dashboard, with a replay of everything that happened and the story of each
-fact:
+One fact, four agents, one correction, and the unsafe action stopped. Then open
+the **Memory Control Center** and replay everything that happened:
 
 ```bash
-memory-fabric sandbox          # opens the Memory Control Center on localhost
+memory-fabric sandbox          # opens the dashboard on localhost
 ```
 
 ![The Memory Control Center](docs/images/control-center-home.png)
@@ -62,38 +77,64 @@ memory-fabric sandbox          # opens the Memory Control Center on localhost
 |---|---|
 | ![The story of one fact](docs/images/control-center.png) | ![The knowledge map](docs/images/knowledge-map.png) |
 
-`Ctrl K` finds anything; `?` lists the shortcuts.
-
-## Why
-
-A vector store gives an agent memory. It does not answer the questions that
-matter once that memory is shared, long-lived or used to act:
-
-- **Where did this come from?** A summary of a summary of a scraped web page
-  looks exactly like a fact.
-- **What happens when it turns out to be wrong?** The bad memory is already
-  copied into other agents' stores and baked into their conclusions.
-- **Should the agent act on it?** Being retrieved is not the same as being
-  true, and a successful outcome does not prove the memory was right.
-
-Memory Fabric is a memory layer built around those questions.
-
 ## What you get
 
-| | |
-|---|---|
-| **Provenance and authority** | Every memory records its source, its author and how it was made. Trust is bound to the origin and carried through summaries, tool copies and other stores, so an injected note stays untrusted however many times it is rewritten. |
-| **Correction that travels** | Withdraw a memory and it is withdrawn in every store it reached, including stores that received it second-hand. Conclusions built on it are re-checked; ones with independent support survive. |
-| **Safe actions** | A protected tool runs only with a short-lived grant for that exact action, on evidence that is re-verified in the same transaction as the side effect. Expired grants, replays, changed targets and withdrawn evidence are refused. |
-| **Poisoning defences** | Every claim is checked against what the store already knows: a corrected value stated again, a value far out of range, or a contradiction of an established fact is held for review and cannot be acted on. Injection and secret screens run at write time, disagreements are shown rather than ranked away, and a source caught injecting is withheld everywhere its memories travelled. |
-| **Audit and erasure** | An append-only, hash-chained event log is the source of truth. Erasure destroys content and keeps the audit trail. |
-| **Multi-tenant** | Tenant scope bound to the credential, seven separate permissions, or a physically separate store per tenant. |
-| **Session handoff** | A short, governed summary of what a session established, for the sessions that follow. A later correction reaches it like any other memory. |
-| **Runs anywhere** | Pure Python with no runtime dependencies. SQLite by default, PostgreSQL for several writers. MCP, HTTP, Python and LangChain. |
+**🧾 Provenance on everything.** Every memory knows its source, its author and
+what it was derived from. Ask any conclusion where it came from and get an
+answer.
 
-Memory Fabric is a governance layer. It works alongside your retriever and
-your models; it does not replace them. It makes what your agents remember
-accountable.
+**↩️ Corrections that travel.** Withdraw a memory once. It is withdrawn in
+every store it reached, including stores that received it second-hand.
+Conclusions built on it are re-checked, and ones with independent support
+survive.
+
+**🛡️ Actions gated on current evidence.** A protected tool needs a short-lived
+grant for that exact action, and its evidence is re-verified in the same
+transaction as the side effect. Withdrawn evidence, expired grants, replays and
+changed targets are refused, with a sentence saying why.
+
+**🧪 Poisoning and injection defences.** Injection and secret screens run on
+write. Claims that contradict what the store knows are held for review. A
+source caught injecting is withheld wherever its memories travelled.
+
+**🕰️ Facts that change, kept straight.** Every version keeps its validity time,
+so "what did we believe on Tuesday" and "what is true now" are both one
+query.
+
+**🔐 Built for real deployments.** Multi-tenant, with seven separate
+permissions or a physical store per tenant. Content encrypted with AES-256-GCM.
+Erasure that destroys content and keeps the audit trail. Backup,
+restore and a `doctor` that tells you whether to trust an installation.
+
+## Who it is for
+
+- **Teams running several agents on shared knowledge**: operations,
+  support, research and coding agents that hand work to each other.
+- **Agents that take real actions**: changing configurations, issuing
+  refunds, touching infrastructure, where acting on a stale fact has a cost.
+- **Regulated or audited environments** that must show what an agent knew,
+  where it came from and why it acted.
+- **Long-lived assistants** whose memory of a user has to stay correct as
+  that user's facts change.
+
+## Works with your stack
+
+Memory Fabric is a governance layer. It sits beside your retriever and your
+models; it does not replace them.
+
+- **Any MCP client**: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code,
+  Cline, Gemini CLI, Zed, Codex and Continue. One command:
+  `memory-fabric connect <tool> --write`.
+- **Any model**: Anthropic, OpenAI, Azure, Gemini, Groq, OpenRouter, and local
+  models through Ollama, vLLM or any OpenAI-compatible server. Small open models
+  on a laptop CPU work: [running live agents locally](docs/LIVE_AGENTS.md).
+- **Your framework**: [LangGraph](docs/guides/langgraph.md),
+  [OpenAI Agents SDK](docs/guides/openai-agents.md),
+  [CrewAI](docs/guides/crewai.md), LangChain, plain Python, or HTTP from any
+  language.
+- **Your infrastructure**: pure Python with **zero runtime dependencies**.
+  SQLite on a laptop, PostgreSQL for many writers, Docker and Helm for
+  clusters.
 
 ## Quick start
 
@@ -101,10 +142,10 @@ accountable.
 git clone https://github.com/crakashp2905-hub/memory-fabric.git
 cd memory-fabric
 pip install .
-memory-fabric init ./memory        # a store, keys kept outside it, one agent, MCP config, doctor
+memory-fabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
 ```
 
-Then, in Python: store, retrieve, inspect the evidence, correct, verify.
+Store, recall, trace, correct, verify:
 
 ```python
 from memory_fabric import MemoryFabric, correction
@@ -126,58 +167,14 @@ print(verify_recovery(fabric, wrong)["status"])     # contained: the plan was wi
 fabric.close()
 ```
 
-The ten-minute version, step by step: [docs/QUICKSTART.md](docs/QUICKSTART.md).
-Recipes for sharing, gating tools, federating, tenants and handoffs:
-[docs/COOKBOOK.md](docs/COOKBOOK.md).
+To connect an agent over MCP, paste the configuration that `init` printed. The
+agent gets four tools: `recall`, `fetch`, `verify` and `remember`. Each
+recalled memory comes with a one-line trust summary. Its identity is fixed at
+launch, and it cannot read withdrawn memories, widen who sees a memory, or
+grade its own work.
 
-## Connect your agent
-
-**Claude Code, Claude Desktop, IDE assistants (MCP):** paste the configuration
-`init` printed, or:
-
-```json
-{
-  "mcpServers": {
-    "memory-fabric": {
-      "command": "memory-fabric",
-      "args": ["--db", "/path/to/memory/store.db", "--keys", "/path/to/memory/keys",
-               "mcp", "--agent", "my-assistant"]
-    }
-  }
-}
-```
-
-The agent gets four tools: `recall`, `fetch`, `verify` (re-check before
-acting) and `remember`. Every recalled memory comes with a one-line trust
-summary (source, independent sources, age, corrections), and every refusal
-with a sentence saying why and what to do. Its identity is fixed at launch. It
-cannot read withdrawn memories, widen who sees a memory, or score its own work.
-
-**Any other tool, any model:** `memory-fabric connect <tool> --write` sets up
-Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, Gemini CLI, Zed,
-Codex or Continue; `MEMORY_FABRIC_MODEL=provider:model` picks the model for
-every model-backed feature (Anthropic, OpenAI, Azure, Gemini, Groq, OpenRouter,
-Ollama, vLLM and any OpenAI-compatible server):
-[Any agent, any model](docs/guides/any-agent-any-model.md).
-
-Framework guides: [Claude Code and Desktop](docs/guides/claude.md) ·
-[LangGraph](docs/guides/langgraph.md) · [OpenAI Agents SDK](docs/guides/openai-agents.md) ·
-[CrewAI](docs/guides/crewai.md).
-
-**Agents in other processes or languages (HTTP):**
-
-```bash
-memory-fabric --db memory/store.db agent-api --agents-file agents.txt     # 127.0.0.1:8766
-memory-fabric --db memory/store.db agent-api-issue --agents-file agents.txt --agent my-bot
-curl -s -X POST http://127.0.0.1:8766/v1/recall \
-  -H "Authorization: Bearer <credential>" -d '{"query": "pump fault E01"}'
-```
-
-**Python agents:** `sdk.agent(fabric, "my-bot")` for recall and remember;
-`sdk.operator(fabric, actor="lead")` for review. LangChain, function-calling
-tools and the Claude API adapter: [INTEGRATIONS.md](docs/INTEGRATIONS.md). A
-complete agent loop, from retrieval to a gated, verified action:
-[examples/reference_agent.py](examples/reference_agent.py).
+Next: the [ten-minute quickstart](docs/QUICKSTART.md), the
+[cookbook](docs/COOKBOOK.md), and [any agent, any model](docs/guides/any-agent-any-model.md).
 
 ## How it works
 
@@ -198,25 +195,49 @@ complete agent loop, from retrieval to a gated, verified action:
                        other stores (federation)  ·  CLI  ·  dashboard
 ```
 
-- **The event log is the source of truth.** Every other piece of state can be
-  rebuilt from it.
-- **Memories have a lifecycle**: candidate → active → contested, quarantined,
-  deprecated or deleted. Only active memories are shown by default.
-- **Outcomes need a third-party verifier.** An agent cannot score itself.
-- **Contradictions stay visible.** Nothing silently overwrites a disagreement.
+The event log is the source of truth, and everything else can be rebuilt from
+it. Memories have a lifecycle (candidate, active, contested, quarantined,
+deprecated, deleted), and only active ones are shown by default. Outcomes are
+scored by a third party, never by the agent itself. Ideas in one page:
+[concepts](docs/CONCEPTS.md). The full design: [architecture](docs/ARCHITECTURE.md)
+and [schema](docs/SPEC.md).
 
-The ideas in one page: [docs/CONCEPTS.md](docs/CONCEPTS.md). The design in
-full: [ARCHITECTURE.md](ARCHITECTURE.md) and [SPEC.md](SPEC.md).
+## Built to be trusted
 
-## How far it scales
+- **Tested in the open.** **4099 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
+  a multi-store fault matrix and an adversarial release gate run in CI on
+  Linux, macOS and Windows, across Python 3.11 to 3.13.
+- **Measured, not promised.** One store sustains **130 memory operations a
+  second** (p99 91 ms). A correction reaches every copy across chains of up to
+  16 hops, stars of 100 stores and meshes with cycles
+  ([scale](docs/SCALE.md)).
+- **Validated on real conversations.** Checked on a public benchmark of real
+  multi-session chat histories with local open models, its governance
+  guarantees held: no withdrawn memory was recalled and no action ran on
+  withdrawn evidence.
+- **Honest about its edges.** Memory Fabric governs what agents remember; it
+  does not make a model answer more accurately than a good vector store.
+  [What it does not do](docs/LIMITATIONS.md) is written down, starting with:
+  - A plain false claim from a source with a clean record looks true until
+    something contradicts it.
+  - The injection screens are text screens, so the action gate is the
+    backstop.
+  - Tenancy inside one store is an authorisation boundary. Use a store per
+    tenant when you need physical separation.
+  - There has been no independent security review yet
+    ([brief](docs/INDEPENDENT_EVALUATION.md)).
 
-One store sustains **130 memory operations a second** (p99 91 ms), and
-saturates at 160. Agents that touch memory once every few seconds fit by the
-hundred on one store. Past that, add stores and federate them. A correction
-reaches every copy across chains of up to 16 hops, stars of 100 stores and
-meshes with cycles. Details and sources: [docs/SCALE.md](docs/SCALE.md).
+## Status
 
-## Running it
+> **Alpha (source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md).** The latest Git tag is v0.11.0; not on PyPI.
+> Publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
+> independent review, a real pilot and name clearance. Which parts are
+> stable and which are experimental: [stability](docs/STABILITY.md). Upgrading
+> from v0.11.0: [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
+
+Interested in a pilot? Start with the [pilot kit](docs/PILOT_KIT.md).
+
+## Run it in production
 
 ```bash
 docker build -t memory-fabric .
@@ -224,67 +245,19 @@ docker run -p 8765:8765 -v mf-data:/data -v mf-keys:/keys \
   -e MEMORY_FABRIC_TOKEN=<token> memory-fabric
 ```
 
-- `memory-fabric doctor` says whether an installation's answers can be
-  believed (exit 0 ok, 1 warn, 5 fail).
-- `serve`, `mcp` and `agent-api` run the background manager by default. It
-  delivers retractions and notices, applies retention, scans for
-  contradictions and writes integrity checkpoints.
-- `backup --with-keys` and `restore` cover the log, keys and config, checked
-  against a manifest.
-- `--log-format json` gives structured logs.
-- The container uses the production cryptography profile: content is sealed
-  only with AES-256-GCM from the maintained `cryptography` library
-  ([CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md)).
-
-Deployment, capacity and upgrades: [DEPLOYMENT.md](DEPLOYMENT.md). Day-two
-operations and incidents: [docs/OPERATIONS.md](docs/OPERATIONS.md),
-[docs/RUNBOOKS.md](docs/RUNBOOKS.md).
-
-## What it does not do
-
-The full list is [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The ones to
-know before you start:
-
-- **A plain false claim from a source that has never misbehaved is
-  indistinguishable from truth** until something contradicts it.
-  Contradiction surfacing and review narrow the window; nothing closes it.
-- **The injection screens are text screens.** They catch common injection
-  patterns, not every paraphrase. Origin-bound authority at the action gate
-  is the backstop: untrusted content cannot authorise an action.
-- **Tenancy within one store is an authorisation boundary**, not a physical
-  one. Use a store per tenant (`tenancy.TenantRouter`) when that matters.
-- **There has been no independent security review**
-  ([brief](docs/INDEPENDENT_EVALUATION.md)).
+[Deployment](docs/DEPLOYMENT.md) · [operations](docs/OPERATIONS.md) ·
+[runbooks](docs/RUNBOOKS.md) · [troubleshooting](docs/TROUBLESHOOTING.md) ·
+[scale](docs/SCALE.md)
 
 ## Documentation
 
 | | |
 |---|---|
-| **Start** | [Quickstart](docs/QUICKSTART.md) · [Agent prototype](docs/AGENT_PROTOTYPE.md) · [Concepts](docs/CONCEPTS.md) · [Cookbook](docs/COOKBOOK.md) · [FAQ](docs/FAQ.md) · [Examples](examples/README.md) |
-| **Reference** | [Python API](docs/API.md) · [CLI](docs/CLI.md) · [Integrations](docs/INTEGRATIONS.md) · [Federation protocol](docs/PROTOCOL.md) · [Schema](SPEC.md) |
-| **Operate** | [Deployment](DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Runbooks](docs/RUNBOOKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Migration](docs/MIGRATION.md) · [Scale](docs/SCALE.md) |
-| **Trust** | [Security and threat model](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Stability](STABILITY.md) |
-| **Project** | [Changelog](CHANGELOG.md) · [Release notes](docs/RELEASE_NOTES_0.19.0.md) · [Versioning](VERSIONING.md) · [Contributing](CONTRIBUTING.md) · [All docs](docs/README.md) |
-
-## Development
-
-Canonical implementation lives in `src/memory_fabric`. Install an editable checkout
-before invoking the command directly from development scripts:
-
-```bash
-python -m pip install -e .
-```
-
-```bash
-python tools/check.py           # regenerate docs, lint, type-check, doc tests, adversarial gate
-python tools/check.py --full    # and the full suite, which needs no dependencies
-```
-
-**4491 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
-a multi-store fault matrix and an adversarial release gate run
-in CI on Linux, macOS and Windows. Read [AGENTS.md](AGENTS.md), the rules for
-everyone who changes this repository, humans and AI agents alike, and
-[CONTRIBUTING.md](CONTRIBUTING.md).
+| **Start** | [Quickstart](docs/QUICKSTART.md) · [Concepts](docs/CONCEPTS.md) · [Cookbook](docs/COOKBOOK.md) · [FAQ](docs/FAQ.md) · [Examples](examples/README.md) |
+| **Reference** | [Python API](docs/API.md) · [CLI](docs/CLI.md) · [Integrations](docs/INTEGRATIONS.md) · [Federation protocol](docs/PROTOCOL.md) · [Schema](docs/SPEC.md) |
+| **Operate** | [Deployment](docs/DEPLOYMENT.md) · [Operations](docs/OPERATIONS.md) · [Runbooks](docs/RUNBOOKS.md) · [Migration](docs/MIGRATION.md) |
+| **Trust** | [Security and threat model](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Stability](docs/STABILITY.md) |
+| **Project** | [Changelog](CHANGELOG.md) · [Versioning](docs/VERSIONING.md) · [Contributing and repository layout](CONTRIBUTING.md) · [All docs](docs/README.md) |
 
 ## License
 

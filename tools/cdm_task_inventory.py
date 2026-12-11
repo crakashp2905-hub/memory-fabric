@@ -13,9 +13,9 @@ from typing import Any
 from tools.cdm_offline_gate import source_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "docs" / "CDM_TASK_LEDGER.md"
+LEDGER = ROOT / "archive" / "docs" / "CDM_TASK_LEDGER.md"
 OUTPUT = ROOT / "research" / "results" / "cdm" / "task-evidence-inventory.json"
-PATH_RE = re.compile(r"(?<![\w.-])((?:docs|research|src|tests|benchmarks|tools)/[A-Za-z0-9_./-]+)")
+PATH_RE = re.compile(r"(?<![\w.-])((?:archive|docs|research|src|tests|benchmarks|tools)/[A-Za-z0-9_./-]+)")
 MODULE_RE = re.compile(r"\b(tests|benchmarks)\.([a-zA-Z0-9_]+)\b")
 FILE_RE = re.compile(r"(?:^|[\s`'(])((?:\.\./)?[A-Za-z0-9_./-]+\.(?:py|md|json|csv|html|yaml|yml|toml|txt))(?:$|[\s`'):,])")
 SOURCE_BUNDLES = (
@@ -182,7 +182,7 @@ def build_inventory() -> dict[str, Any]:
     counts = {status: sum(item["status"] == status for item in entries)
               for status in ("complete", "partial", "open")}
     all_artifacts = {item["path"]: item for item in artifact_cache.values()}
-    return {"schema": "cdm-task-evidence-inventory-v1", "ledger": "docs/CDM_TASK_LEDGER.md",
+    return {"schema": "cdm-task-evidence-inventory-v1", "ledger": "archive/docs/CDM_TASK_LEDGER.md",
         "git_head": git_head, "source_tree_sha256": source_tree_sha256,
         "working_tree_dirty": bool(git_status),
         "task_count": len(entries), "status_counts": counts,

@@ -3,7 +3,7 @@
     python tools/check.py           # regenerate docs, lint, type-check, doc tests, gate
     python tools/check.py --full    # also the whole unit suite
 
-Generated documents are regenerated first (STABILITY.md tiers, cited test
+Generated documents are regenerated first (docs/STABILITY.md tiers, cited test
 counts), because a forgotten regeneration is the commonest CI failure in
 this repository's history. Exits non-zero on the first failing step.
 """
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 STEPS = [
-    ("regenerate STABILITY.md", [PY, "tools/gen_stability.py"]),
+    ("regenerate docs/STABILITY.md", [PY, "tools/gen_stability.py"]),
     ("regenerate API and CLI references", [PY, "tools/gen_reference.py"]),
     ("regenerate cited test counts", [PY, "tools/count_tests.py", "--write"]),
     ("regenerate status page and results manifest", [PY, "tools/status_at_head.py", "--write"]),

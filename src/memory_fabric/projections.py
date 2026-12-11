@@ -1,7 +1,7 @@
 """Projections: in-memory state derived from the event log.
 
 Rebuilding from seq 0 must always produce identical state (the P1 gate in
-ROADMAP.md). So `apply` is pure with respect to the event stream: it reads
+docs/ROADMAP.md). So `apply` is pure with respect to the event stream: it reads
 nothing but events, and unknown event types are ignored rather than fatal.
 """
 
@@ -227,7 +227,7 @@ class Projection:
         if handler is not None:
             handler(self.state, event)
         # An unknown type is a newer schema writing events we do not model yet.
-        # Ignoring it keeps old readers working (SPEC.md section 8).
+        # Ignoring it keeps old readers working (docs/SPEC.md section 8).
         if event.seq is not None:
             self.state.applied_seq = max(self.state.applied_seq, event.seq)
 

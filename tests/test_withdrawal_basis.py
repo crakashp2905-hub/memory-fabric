@@ -183,7 +183,7 @@ class TestAttentionFlagsWeakWithdrawals(unittest.TestCase):
 
 
 class TestOldLogsStillReplay(unittest.TestCase):
-    """VERSIONING.md's guarantee: any event written by a released version
+    """docs/VERSIONING.md's guarantee: any event written by a released version
     replays on every later version of the same major series. `basis` is
     additive, so a 0.2.0 log has lifecycle events without it."""
 

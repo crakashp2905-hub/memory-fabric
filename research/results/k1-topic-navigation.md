@@ -1,6 +1,6 @@
 # K1 — does entering through a topic find what search misses?
 
-Registered in [k1-topic-navigation.md](../prereg/k1-topic-navigation.md). Produced by
+Registered in [k1-topic-navigation.md](../../docs/research/prereg/k1-topic-navigation.md). Produced by
 `experiments/k1_navigation.py --limit 60` at commit `539ba81` in CI (workflow `k1-eval`,
 run 40446593038). Raw numbers in [k1-topic-navigation.json](k1-topic-navigation.json).
 

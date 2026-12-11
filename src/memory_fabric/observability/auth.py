@@ -88,7 +88,7 @@ class AuthConfig:
     check_origin: bool = True
     operators: dict[str, str] = field(default_factory=dict)
     """Named tokens, name -> token. With them, every request is attributable to
-    a person, which one shared token never was: DEPLOYMENT.md recorded "no audit
+    a person, which one shared token never was: docs/DEPLOYMENT.md recorded "no audit
     of *who looked*" as a limit. The shared `token`, when also set, is the
     operator named `shared`."""
 

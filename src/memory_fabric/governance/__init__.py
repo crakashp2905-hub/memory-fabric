@@ -1,6 +1,6 @@
 """Governance: the checks that run before a memory is stored or shared.
 
-Product-first means this layer is the lead feature (ROADMAP.md). It answers the
+Product-first means this layer is the lead feature (docs/ROADMAP.md). It answers the
 questions every deployment faces regardless of whether outcome data exists:
 where did this come from, may it be shared, does it contain something it should
 not, and how do we pull it back.

@@ -23,7 +23,7 @@ Two rules keep it honest:
     open_topic(fabric, "agent-a", ["valve"], query="relief setting")
 
 Whether entering through a topic finds what search misses is measured, not
-assumed (`research/prereg/k1-topic-navigation.md`).
+assumed (`docs/research/prereg/k1-topic-navigation.md`).
 """
 
 from __future__ import annotations

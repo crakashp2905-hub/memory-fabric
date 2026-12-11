@@ -1,6 +1,6 @@
 """Q1 — end-to-end answers on real chat histories: Memory Fabric against a vector store.
 
-Registration: research/prereg/q1-lme-end-to-end.md. Every number LongMemEval
+Registration: docs/research/prereg/q1-lme-end-to-end.md. Every number LongMemEval
 has produced in this project so far is retrieval recall, and every one of
 those results says it is not comparable with answer accuracy. This harness
 measures answer accuracy: three local readers answer LongMemEval `s` questions

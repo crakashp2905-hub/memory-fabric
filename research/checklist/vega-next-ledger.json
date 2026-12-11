@@ -1,5 +1,5 @@
 {
- "spec": "docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
+ "spec": "archive/docs/checklists/VEGA_NEXT_CORRECTNESS_CHECKLIST_2026-11-25.md",
  "spec_sha256": "98c9df145d5da1468e41f8bf7fb48bffecda723be70c04b7510df1ed30fb3f11",
  "tasks": {
   "W01-01": {
@@ -30,7 +30,7 @@
   "W01-03": {
    "evidence": [
     "research/results/vega-cdm/development/vega-0.8b.json",
-    "research/results/vega-cdm/next/BASELINE.md"
+    "docs/research/results/vega-cdm/next/BASELINE.md"
    ],
    "note": "Original rows untouched; new results only under next/.",
    "status": "VALIDATED",
@@ -74,7 +74,7 @@
   },
   "W01-07": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "src/memory_fabric/conflicts.py",
     "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py"
    ],
@@ -87,7 +87,7 @@
   },
   "W01-08": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/baseline-manifest.json"
    ],
    "note": "Population table with tasks, seeds, learning status, source SHA, budget and inference level.",
@@ -111,7 +111,7 @@
   },
   "W01-10": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/reproduction/failure-trace.json"
    ],
    "note": "R1-R3 blocking with reproduction, owner test and stop rule.",
@@ -1311,7 +1311,7 @@
   "W12-10": {
    "evidence": [
     "benchmarks/vega_next_confirmatory.py",
-    "docs/VEGA_NEXT_DECISION.md"
+    "archive/docs/VEGA_NEXT_DECISION.md"
    ],
    "note": "The refused draft returns HOLD and prescribes a new prospective study (v3), not a rerun.",
    "status": "VALIDATED",
@@ -1627,7 +1627,7 @@
   },
   "W15-09": {
    "evidence": [
-    "research/results/vega-cdm/next/BASELINE.md",
+    "docs/research/results/vega-cdm/next/BASELINE.md",
     "research/results/vega-cdm/next/baseline-manifest.json"
    ],
    "note": "Every producer command is listed with the source and asset hashes it binds.",
@@ -1736,7 +1736,7 @@
   },
   "W16-10": {
    "evidence": [
-    "docs/VEGA_NEXT_DECISION.md",
+    "archive/docs/VEGA_NEXT_DECISION.md",
     "research/prereg/vega-cdm-v2.json",
     "research/results/vega-cdm/next/gate/matrix.json"
    ],

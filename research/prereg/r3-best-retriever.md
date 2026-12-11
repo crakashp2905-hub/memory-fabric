@@ -27,7 +27,7 @@ does. Nothing is tuned on either.
 ## 3. Baseline, measured where the threshold is written (AGENTS.md 8d)
 
 `lexical` on SciFact, nDCG@10, k=10, test split: **0.621**
-(`research/results/scifact-external.md`, same metric, k and split). It is
+(`docs/research/results/scifact-external.md`, same metric, k and split). It is
 **re-measured first in the same run**, and the thresholds below use the
 re-measured value `B`. The oracle (judged documents, same k) is 1.000, so the
 headroom is `1 − B`, about 0.379.

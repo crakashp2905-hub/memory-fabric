@@ -4,7 +4,7 @@
     python -m experiments.gme_matrix                  # registered seeds 1..5, every arm
     python -m experiments.gme_matrix --seeds 1 2 3 4 5 --out FILE
 
-Pre-registration: research/prereg/gme-matrix.md. A synthetic plant-operations
+Pre-registration: docs/research/prereg/gme-matrix.md. A synthetic plant-operations
 world, built from a seed:
 
 - each asset has one current fact (`Pump P7-ROT is pressurised to 41 bar ...`)
@@ -390,7 +390,7 @@ def main(argv: list[str] | None = None) -> int:
     arms = ("A", "B", "oracle") if args.pilot else ARMS
     runs = [run_seed(s, arms) for s in seeds]
     result = {"experiment": "gme-matrix", "metric_version": 2,
-              "prereg": "research/prereg/gme-matrix.md, gme-matrix-v2.md",
+              "prereg": "docs/research/prereg/gme-matrix.md, gme-matrix-v2.md",
               "budget_tokens": BUDGET, "k": K, "seeds": seeds, "arms": list(arms),
               "python": platform.python_version(), "runs": runs, "summary": summarise(runs)}
     print(json.dumps(result["summary"], indent=1))

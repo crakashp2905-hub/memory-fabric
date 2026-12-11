@@ -112,7 +112,7 @@ def main() -> int:
                 f"{t['other_place']:.2f} |")
     table = lambda wr: "\n".join(line(wr, a) for a in ARMS)  # noqa: E731
     mark = lambda k: "pass" if verdict[k] else "fail"  # noqa: E731
-    (ROOT / "research" / "results" / "o1-typed-claims.md").write_text(f"""# O1 — typed claims catch free-text contradictions without a model
+    (ROOT / "docs" / "research" / "results" / "o1-typed-claims.md").write_text(f"""# O1 — typed claims catch free-text contradictions without a model
 
 Registered in [o1-typed-claims.md](../prereg/o1-typed-claims.md) with the held-out templates fixed
 before the extractor existed. Produced by `python -m experiments.o1_typed_claims` at commit `{commit}`;

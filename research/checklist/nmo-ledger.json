@@ -1,6 +1,6 @@
 {
  "schema_id": "memory-fabric.nmo-ledger.v1",
- "spec_path": "docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md",
+ "spec_path": "archive/docs/checklists/NMO_PRODUCTION_CHECKLIST_2026-11-29.md",
  "spec_sha256": "47146753923cf41fb6b1fb8fb11f22ef507ee274dc6117d8a962b01955183472",
  "generated_from": "tools/build_nmo_ledger.py (one-time generator, scratchpad; not committed as a reusable tool -- see note in docs/adr/0005)",
  "baseline_commit": "3e20ee0c2eb0725ebe05ee1f554f5fcfd1ca227f",
@@ -14,10 +14,10 @@
    "status": "DONE",
    "evidence": [
     "docs/adr/0005-neural-memory-observatory.md",
-    "neural/pyproject.toml"
+    "archive/neural/pyproject.toml"
    ],
    "tests": [
-    "tests/test_neural_software_quality.py"
+    "archive/neural/tests/test_neural_software_quality.py"
    ],
    "verified_sha": "7929ce7050a0a859262c4cc64344efbd8a3c2803",
    "notes": "Pass 10: all attribution/orchestration/analysis/governance-integration code is in-house (graph.py, attribution.py, mediation.py, shapley.py, multi_agent.py, scheduler.py, permissions.py, etc.); no third-party interpretability/orchestration service is called anywhere. NoExternalApiDependency enforces this structurally (AST scan + pyproject check), not just by inspection."
@@ -29,14 +29,14 @@
    "text": "Use local open-weight models and optional local tensor runtimes; no paid APIs or externally hosted interpretability services required.",
    "status": "DONE",
    "evidence": [
-    "neural/pyproject.toml"
+    "archive/neural/pyproject.toml"
    ],
    "tests": [
-    "tests/test_neural_software_quality.py",
-    "tests/test_neural_install_regression.py"
+    "archive/neural/tests/test_neural_software_quality.py",
+    "archive/neural/tests/test_neural_install_regression.py"
    ],
    "verified_sha": "7929ce7050a0a859262c4cc64344efbd8a3c2803",
-   "notes": "Pass 10: neural/pyproject.toml declares exactly one required dependency (memory-fabric==0.19.0, same repository); optional backends extra is torch/transformers (local tensor runtimes, open-weight-model-compatible), never a paid-API client. NoExternalApiDependency scans every module and the pyproject dependency list for a network-client import/package and fails the build if found."
+   "notes": "Pass 10: archive/neural/pyproject.toml declares exactly one required dependency (memory-fabric==0.19.0, same repository); optional backends extra is torch/transformers (local tensor runtimes, open-weight-model-compatible), never a paid-API client. NoExternalApiDependency scans every module and the pyproject dependency list for a network-client import/package and fails the build if found."
   },
   {
    "id": "NMO-003",
@@ -58,14 +58,14 @@
    "text": "Support offline operation after model and dependency installation; document licenses and pinned artifacts.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_LICENSES_AND_PINS.md",
-    "neural/pyproject.toml"
+    "archive/docs/NMO_LICENSES_AND_PINS.md",
+    "archive/neural/pyproject.toml"
    ],
    "tests": [
-    "tests/test_neural_software_quality.py::NoExternalApiDependency"
+    "archive/neural/tests/test_neural_software_quality.py::NoExternalApiDependency"
    ],
    "verified_sha": "7929ce7050a0a859262c4cc64344efbd8a3c2803",
-   "notes": "Pass 10: docs/NMO_LICENSES_AND_PINS.md records the pinned runtime dependency (memory-fabric==0.19.0), the optional backends extra with its licenses (torch BSD-3-Clause, transformers Apache-2.0), the test-only pytest pin, and an explicit template for the first real model artifact once one is qualified (none is yet, honestly recorded as such rather than fabricated). Offline operation of the default dependency closure is enforced by NoExternalApiDependency."
+   "notes": "Pass 10: archive/docs/NMO_LICENSES_AND_PINS.md records the pinned runtime dependency (memory-fabric==0.19.0), the optional backends extra with its licenses (torch BSD-3-Clause, transformers Apache-2.0), the test-only pytest pin, and an explicit template for the first real model artifact once one is qualified (none is yet, honestly recorded as such rather than fabricated). Offline operation of the default dependency closure is enforced by NoExternalApiDependency."
   },
   {
    "id": "NMO-005",
@@ -74,10 +74,10 @@
    "text": "Keep analysis off the synchronous memory/action path by default.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_core_independence.py"
+    "archive/neural/tests/test_neural_core_independence.py"
    ],
    "tests": [
-    "tests/test_neural_core_independence.py::CoreNeverImportsNeural"
+    "archive/neural/tests/test_neural_core_independence.py::CoreNeverImportsNeural"
    ],
    "verified_sha": "7929ce7050a0a859262c4cc64344efbd8a3c2803",
    "notes": "Already DONE via test_neural_core_independence.py (built in an earlier pass): the core package never imports memory_fabric_neural (AST-scanned, not assumed) and constructs correctly with it absent entirely -- so NMO analysis is structurally off the synchronous memory/action path, never merely run async by convention. Pass 10: cross-referenced and marked DONE with this existing evidence rather than left NOT_STARTED."
@@ -115,10 +115,10 @@
    "text": "Support black-box fallback without fabricating hidden states or causal explanations.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/black_box.py"
+    "archive/neural/src/memory_fabric_neural/runtime/black_box.py"
    ],
    "tests": [
-    "tests/test_neural_black_box.py"
+    "archive/neural/tests/test_neural_black_box.py"
    ],
    "verified_sha": "7929ce7050a0a859262c4cc64344efbd8a3c2803",
    "notes": "Pass 10: runtime/black_box.py implements the checklist's L1 observation tier -- negotiate_tier() falls back to L1 whenever a runtime reports zero supported hook points; run_black_box_counterfactual() compares only forward-pass outputs (hook_points=()) for an external memory's presence vs absence, never a hooked activation; assert_no_hidden_state_claim() rejects any attached explanation that names a hidden-state/circuit/neuron/causal-mechanism term an L1 observation could not have seen. Validated with planted hidden-state-term and output-only explanation cases."
@@ -182,7 +182,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "performed: HEAD 3e20ee0c read, AGENTS.md re-read, STABILITY.md tier counts read, qualification/experimental-promotion-2026-11-29.json and docs/FREEZE_RELEASE_DECISION.md read before writing the ADR"
+   "notes": "performed: HEAD 3e20ee0c read, AGENTS.md re-read, docs/STABILITY.md tier counts read, qualification/experimental-promotion-2026-11-29.json and archive/docs/FREEZE_RELEASE_DECISION.md read before writing the ADR"
   },
   {
    "id": "NMO-014",
@@ -230,11 +230,11 @@
    "text": "Reuse existing event log, receipts, authority, tenancy, storage and dashboard contracts.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/permissions.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/runtime/permissions.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_permissions.py::TenantIdReusesTheCoresFormatRule"
+    "archive/neural/tests/test_neural_permissions.py::TenantIdReusesTheCoresFormatRule"
    ],
    "verified_sha": null,
    "notes": "Pass 30: the prior note ('no NMO code exists yet to reuse these contracts with') was itself stale by the time this item was re-checked -- receipts.py already reuses the core's exact HMAC-SHA256 signing/_canonical pattern (src/memory_fabric/receipts.py) and its authority='none' discipline mirrors ActionGate's own; permissions.py's capability separation parallels the core's authorization shape. What genuinely was not reused: the tenancy contract's id-format rule. TenantCredential now validates its tenant field against memory_fabric.tenancy.TENANT_ID -- the exact regex TenantRouter enforces because a tenant id becomes a directory name there -- so a tenant id this package accepts is always one the core would also accept later. What remains genuinely unreused: the event log (no persistent state exists in this package at all), storage (same reason) and the dashboard contract (no dashboard surface exists for this package to appear in). Not promoted to DONE: 3 of 6 named contracts (event log, storage, dashboard) have nothing here to reuse them with yet."
@@ -247,12 +247,12 @@
    "status": "DONE",
    "evidence": [
     "docs/adr/0005-neural-memory-observatory.md",
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_core_independence.py::CoreNeverImportsNeural",
-    "tests/test_neural_install_regression.py::ReinstallDoesNotRegressCore"
+    "archive/neural/tests/test_neural_core_independence.py::CoreNeverImportsNeural",
+    "archive/neural/tests/test_neural_install_regression.py::ReinstallDoesNotRegressCore"
    ],
    "verified_sha": "0d17cadb9dea8bdb4745132c4ac37ccac9cb2240",
    "notes": "Pass 26: all three sub-parts are now covered by evidence already built in earlier passes, cross-referenced here for the first time. 'Disabled by default': ADR 0005 -- NMO is a separate distribution nothing in memory_fabric or memory_fabric_labs imports, checked structurally by test_neural_core_independence.py::CoreNeverImportsNeural. 'Migration plan': capture/schema.py's and provenance/receipts.py's own migrate_v1_to_v2() functions, each with its own test, are real tested migration paths for this package's two schema-versioned types. 'Rollback plan': test_neural_install_regression.py's ReinstallDoesNotRegressCore exercises exactly this -- a reinstall-in-place (standing in for an upgrade/downgrade cycle, since this package has no prior release to actually upgrade from) is verified not to change any core governance behavior, and test_neural_core_independence.py separately proves core works correctly with the package entirely absent -- the full rollback story for an optional, never-imported-by-default package is simply: stop installing it, which is checked, not assumed."
@@ -264,13 +264,13 @@
    "text": "Implement common NeuralRuntime interface and capability negotiation.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "NeuralRuntime ABC + CapabilitySet/Capability negotiation, built against a pure-stdlib reference backend (no real transformer backend is installed in this environment -- see reference_backend.py's module docstring)."
@@ -282,13 +282,13 @@
    "text": "Discover architecture, supported hook points and runtime limitations.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "capabilities() is answerable before load() for the reference backend; a real transformer backend's own architecture-introspection logic is not built."
@@ -300,10 +300,10 @@
    "text": "Registry: model identity, weight SHA-256, tokenizer hash, architecture/config hash, precision, quantization, runtime version, device, seed and sampling settings.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/registry.py"
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "ModelIdentity carries weight_sha256, tokenizer_sha256, arch_hash, precision, device, seed, sampling, and a combined digest()."
@@ -315,13 +315,13 @@
    "text": "Support CPU and Apple Silicon; optional CUDA backend with separate qualification.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": null,
    "notes": "CPU path implemented and tested via the reference backend. Real Apple Silicon and CUDA backends are NOT built: no such hardware exists in this execution environment, and no tensor runtime (torch) is installed -- see qualification/neural-memory-baseline-2026-11-29.json and the honest-status report for the disk-budget reasoning."
@@ -355,10 +355,10 @@
    "text": "Secure local model loading; reject executable/untrusted checkpoint formats and unapproved remote code.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
+    "archive/neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
    ],
    "tests": [
-    "tests/test_neural_checkpoint_security.py"
+    "archive/neural/tests/test_neural_checkpoint_security.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "checkpoint_security.py allow-lists safetensors/gguf by extension AND magic bytes, rejecting pickle-based formats (.bin/.pt/.pth/.ckpt/.pkl), executable remote code (.py), and the known HDF5 Lambda-layer RCE path, all before any loader reads tensor content; a file that lies about its extension (pickle magic bytes renamed to .safetensors) is still rejected. No real backend wires this in yet (there is no real loader) -- this is the allow-list contract itself."
@@ -370,13 +370,13 @@
    "text": "Estimate resource needs before loading; manage lifecycle, unload, timeout and cancellation.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": null,
    "notes": "estimate_resources() and idempotent load()/unload() lifecycle (incl. context-manager unload-on-exception) are implemented and tested. Timeout and mid-forward-pass cancellation are NOT implemented -- the reference backend's forward pass is synchronous Python with no cancellation point."
@@ -388,10 +388,10 @@
    "text": "Isolate concurrent agents, model sessions and KV caches.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/sessions.py"
+    "archive/neural/src/memory_fabric_neural/runtime/sessions.py"
    ],
    "tests": [
-    "tests/test_neural_sessions.py"
+    "archive/neural/tests/test_neural_sessions.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "SessionManager gives each agent an exclusive ModelSession with its own cache dict; cross-agent reads/closes are rejected (ForeignSessionAccessError), and 50 concurrent opens under real thread contention never collide or lose a session. The reference backend itself has no mutable per-call state to isolate (confirmed by the Phase II NoPermanentWeightModification test), so this models the KV-cache-equivalent isolation contract a real backend's cache would need, not the reference backend's own (empty) cache."
@@ -403,16 +403,16 @@
    "text": "Record deterministic settings and hardware limitations; avoid promising universal bitwise replay.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "ModelIdentity.seed plus the reference backend's fixed-seed weight initialization make output bit-identical for a given (seed, tokens); test_determinism in tests/test_neural_runtime.py checks this directly. Hardware limitations are recorded in ResourceEstimate.note."
+   "notes": "ModelIdentity.seed plus the reference backend's fixed-seed weight initialization make output bit-identical for a given (seed, tokens); test_determinism in archive/neural/tests/test_neural_runtime.py checks this directly. Hardware limitations are recorded in ResourceEstimate.note."
   },
   {
    "id": "NMO-029",
@@ -421,19 +421,19 @@
    "text": "Implement instrumented versus uninstrumented inference parity tests on identical configuration.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py",
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py",
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py",
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_runtime.py",
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "check_parity() plus tests/test_neural_capture.py::Parity, which checks every subset of the reference backend's supported hook points."
+   "notes": "check_parity() plus archive/neural/tests/test_neural_capture.py::Parity, which checks every subset of the reference backend's supported hook points."
   },
   {
    "id": "NMO-030",
@@ -442,13 +442,13 @@
    "text": "Implement architecture-specific forward hooks for layer/token/neuron selection.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "forward_with_hooks(tokens, hook_points) selects which hook points fire per layer per token on the reference backend."
@@ -460,13 +460,13 @@
    "text": "Capture residual streams, MLP pre/post activations, attention outputs, normalization and gates when supported.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": null,
    "notes": "residual_stream and mlp_post are captured. mlp_pre, attention_output, normalization and gating are NOT captured: the reference backend has no attention mechanism or separate normalization step to hook (see capabilities.UNSUPPORTED_HOOKS), and no real transformer backend exists yet to capture them from."
@@ -489,11 +489,11 @@
    "text": "Record exact hook semantics, tensor shapes, axes, data types and positions.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "ExecutionTrace records hook_point, layer, shape, token_span and values per capture (schema.py); validate_trace checks shape-vs-values consistency."
@@ -505,10 +505,10 @@
    "text": "Support streaming, selective capture, sampling, bounded buffers, top-k retention and precision policies.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/bounded.py"
+    "archive/neural/src/memory_fabric_neural/capture/bounded.py"
    ],
    "tests": [
-    "tests/test_neural_bounded_capture.py"
+    "archive/neural/tests/test_neural_bounded_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "apply_capture_policy implements max_buffer (bounded buffer), sample_rate (selective capture), top_k_by_magnitude (top-k retention) and a truncated-precision policy, all operating on an already-captured ExecutionTrace without mutating it. True streaming (incremental capture during a forward pass, vs. post-hoc filtering of a finished trace) is NOT implemented -- the reference backend's forward pass is a single synchronous call with no incremental yield point."
@@ -531,11 +531,11 @@
    "text": "Validate shapes, numerical finiteness, coverage, alignment and parity before accepting a trace.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "validate_trace() checks shape, finiteness, hook-point coverage and token_span alignment; check_parity() is the separate parity check."
@@ -547,13 +547,13 @@
    "text": "Clean up hooks on success, error, cancellation and worker crash.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/capabilities.py",
-    "neural/src/memory_fabric_neural/runtime/registry.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/capabilities.py",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_runtime.py"
+    "archive/neural/tests/test_neural_runtime.py"
    ],
    "verified_sha": null,
    "notes": "load()/unload() are idempotent and unload() runs on context-manager exit even after an exception (test_context_manager_unloads_on_exception). Crash recovery (a killed worker process) and cancellation mid-forward-pass are untested: the reference backend has no external resources to leak and no cancellable loop."
@@ -565,7 +565,7 @@
    "text": "Detect instrumentation-induced divergence; invalidate affected trace.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "tests": [],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
@@ -578,11 +578,11 @@
    "text": "Associate each trace with execution ID and tenant; test isolation under concurrency.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/sessions.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/runtime/sessions.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py::ConcurrencyIsolation"
+    "archive/neural/tests/test_neural_capture.py::ConcurrencyIsolation"
    ],
    "verified_sha": "401da28028c3ab5da267e9b9ce5141d5b6d50a22",
    "notes": "Pass 16: the earlier note ('no concurrent-session code exists yet to test') was wrong -- runtime/sessions.py's SessionManager already exists and its own docstring establishes why concurrency is safe here: 'A NeuralRuntime instance holds fixed weights but no per-call mutable state.' test_neural_capture.py::ConcurrencyIsolation now exercises exactly this: 4 tenants' ActivationRecorders share one loaded ReferenceRuntime across an 8-worker thread pool (80 concurrent record() calls), and every returned trace is checked against a single-threaded re-run with the same tokens for (a) the correct tenant tag, (b) the correct input tokens, and (c) byte-identical activations -- proving no trace is ever cross-contaminated or corrupted by concurrent access, and that every execution_id stays unique across all 80 calls."
@@ -594,14 +594,14 @@
    "text": "Version execution, trace, component, intervention and analysis schemas.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py::ComponentSchema",
-    "tests/test_neural_causality.py::InterventionRecordSchema",
-    "tests/test_neural_attribution.py::AnalysisRecordSchema"
+    "archive/neural/tests/test_neural_capture.py::ComponentSchema",
+    "archive/neural/tests/test_neural_causality.py::InterventionRecordSchema",
+    "archive/neural/tests/test_neural_attribution.py::AnalysisRecordSchema"
    ],
    "verified_sha": "6aa105c53236d91ba01021b027bef4be49a480b5",
    "notes": "Pass 28: execution-trace.v2 and mechanistic-receipt.v2 were already versioned (an earlier pass's note describing them as 'v1 only' was itself stale). The remaining three pieces this item names -- component, intervention and analysis schemas -- did exist as plain runtime dataclasses (ComponentIdentifier-shaped tuples, Intervention/InterventionResult, RemovalEffect/SubstitutionEffect/RankedCandidate/BaselineComparison) but carried no schema_id of their own. Added: capture/schema.py's ComponentIdentifier (frozen, component.v1, to_dict/from_dict); causality/interventions.py's InterventionRecord (intervention-record.v1, wraps one Intervention + its InterventionResult as plain dicts); provenance/attribution.py's AnalysisRecord (analysis-record.v1, wraps whichever attribution finding -- removal/substitution/ranked_candidate/baseline_comparison -- a caller persists). All three round-trip through json.dumps with the standard library alone, matching ExecutionTrace's own serialization story. No migration function yet because nothing of this shape has ever been written to disk (AGENTS.md rule 10 only requires one once a prior version exists)."
@@ -613,11 +613,11 @@
    "text": "Bind execution to agent, tenant, model manifest, event revision, context receipt, memory input IDs and output claim IDs.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "ExecutionTrace v2 carries agent_id, event_revision, context_receipt_id and memory_input_ids; schema bumped to execution-trace.v2 per AGENTS.md rule 10."
@@ -629,11 +629,11 @@
    "text": "Store exact token spans and provenance for retrieved memories, tool outputs, system instructions, user context and generated claims.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "TokenProvenance binds a token_span to one of retrieved_memory/tool_output/system_instruction/user_input/model_output, with an optional memory_id; validated for in-range spans."
@@ -645,11 +645,11 @@
    "text": "Handle repeated, overlapping, truncated, summarized, compressed and multi-turn context; mark uncertain mappings explicitly.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "TokenProvenance.uncertain requires a non-empty uncertainty_reason (repeated/overlapping/truncated/summarized/compressed/multi-turn context all express as a reason string); enforced in __post_init__, not left to caller discipline."
@@ -661,11 +661,11 @@
    "text": "Hash manifests and sidecar artifacts; record capture coverage, error states and missing data.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "CaptureCoverage.from_request computes requested/captured/missing hook points and carries capture errors; model_digest already hashes the model manifest (ModelIdentity.digest())."
@@ -677,11 +677,11 @@
    "text": "Distinguish observed, correlated, experimentally supported and hypothesized relationships.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "RelationshipStrength enum (observed/correlated/experimentally_supported/hypothesized) is now the vocabulary binding.py and semantic_roles.py use for every claim this package makes about a memory-to-component or role relationship."
@@ -693,11 +693,11 @@
    "text": "Add erasure/retention semantics and schema compatibility tests.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "RetentionMetadata (erasure_eligible, retention_class) on every trace; migrate_v1_to_v2 plus a dedicated schema-compatibility test covers the only prior schema version this package has ever shipped."
@@ -709,11 +709,11 @@
    "text": "Never equate missing trace data with zero influence.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/capture/recorder.py"
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/capture/recorder.py"
    ],
    "tests": [
-    "tests/test_neural_capture.py"
+    "archive/neural/tests/test_neural_capture.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "validate_trace() treats every entry in coverage.missing_hook_points as a validation problem, not a silent zero -- a trace with missing coverage fails validation and is never accepted downstream."
@@ -725,13 +725,13 @@
    "text": "Compute activation frequency, magnitude, mean, median, variance, quantiles, sparsity and entropy.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/stats.py"
+    "archive/neural/src/memory_fabric_neural/profiling/stats.py"
    ],
    "tests": [
-    "tests/test_neural_profiling.py"
+    "archive/neural/tests/test_neural_profiling.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "neuron_stats() computes n, mean, median, variance, p10/p50/p90 quantiles, sparsity and Shannon entropy per neuron, validated against synthetic traces with a planted always-zero / always-high / noisy neuron (tests/test_neural_profiling.py::PlantedGroundTruth)."
+   "notes": "neuron_stats() computes n, mean, median, variance, p10/p50/p90 quantiles, sparsity and Shannon entropy per neuron, validated against synthetic traces with a planted always-zero / always-high / noisy neuron (archive/neural/tests/test_neural_profiling.py::PlantedGroundTruth)."
   },
   {
    "id": "NMO-049",
@@ -740,10 +740,10 @@
    "text": "Calculate conditional activation, selectivity, co-activation, correlation and mutual information on controlled labels.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/conditional.py"
+    "archive/neural/src/memory_fabric_neural/profiling/conditional.py"
    ],
    "tests": [
-    "tests/test_neural_conditional_profiling.py"
+    "archive/neural/tests/test_neural_conditional_profiling.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "conditional_means/selectivity/pearson_correlation/mutual_information, validated on synthetic traces with a planted condition-selective neuron (selectivity > 0.8) and a non-selective one (selectivity ~ 0), plus correlation/MI sanity checks (identical vectors correlate 1.0, inverted vectors -1.0, constant vectors don't crash)."
@@ -755,11 +755,11 @@
    "text": "Detect inactive, highly active, task-sensitive, context-sensitive and candidate polysemantic neurons.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/conditional.py"
+    "archive/neural/src/memory_fabric_neural/profiling/conditional.py"
    ],
    "tests": [
-    "tests/test_neural_conditional_profiling.py::TaskAndContextSensitiveDetection",
-    "tests/test_neural_conditional_profiling.py::CandidatePolysemanticDetection"
+    "archive/neural/tests/test_neural_conditional_profiling.py::TaskAndContextSensitiveDetection",
+    "archive/neural/tests/test_neural_conditional_profiling.py::CandidatePolysemanticDetection"
    ],
    "verified_sha": "efb81539bce79f64ccc446d6213a406f3ca2197a",
    "notes": "Pass 23: inactive (sparsity=1.0) and highly-active (high mean, low variance) neurons are correctly detected on planted synthetic ground truth. Task-sensitive and context-sensitive detection are now also implemented -- detect_task_sensitive_neurons() flags neurons whose conditional selectivity() (NMO-049's own machinery) meets a threshold, so a neuron that depends on which caller-labeled condition produced it is flagged without needing real model traces or a particular notion of 'task' vs 'context' beyond the condition labels themselves. Candidate-polysemantic detection is also implemented -- detect_candidate_polysemantic_neurons() flags a neuron only when multiple distinct conditions drive it comparably strongly (deliberately independent of selectivity, which is highest for a single-condition specialist, the opposite case). Both are a structural candidate signal only, never a semantic claim about what a neuron represents -- that needs qualitative review this module cannot do. Validated on synthetic planted ground truth."
@@ -771,10 +771,10 @@
    "text": "Implement clustering, similarity search, normalized cross-layer comparisons and repeated-session/agent comparisons.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/similarity.py"
+    "archive/neural/src/memory_fabric_neural/profiling/similarity.py"
    ],
    "tests": [
-    "tests/test_neural_similarity.py"
+    "archive/neural/tests/test_neural_similarity.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "cosine_similarity/nearest_neurons/cluster_by_correlation (deterministic greedy union-find over a correlation threshold, including transitive merging) / normalize_cross_layer (z-score), all pure stdlib, tested against planted correlated and uncorrelated neuron groups."
@@ -786,10 +786,10 @@
    "text": "Estimate uncertainty using task-level or cluster-aware bootstrap; correct multiple comparisons.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/stats.py"
+    "archive/neural/src/memory_fabric_neural/profiling/stats.py"
    ],
    "tests": [
-    "tests/test_neural_profiling.py"
+    "archive/neural/tests/test_neural_profiling.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "bootstrap_ci() implements resample-with-replacement bootstrap over pooled per-neuron samples; tested for correct coverage and width-scales-with-variance. Multiple-comparison correction across many neurons is NOT implemented."
@@ -801,10 +801,10 @@
    "text": "Include random, frequency-matched and magnitude-matched controls.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/stats.py"
+    "archive/neural/src/memory_fabric_neural/profiling/stats.py"
    ],
    "tests": [
-    "tests/test_neural_profiling.py::MatchedControls"
+    "archive/neural/tests/test_neural_profiling.py::MatchedControls"
    ],
    "verified_sha": "e78d82edd74ecf1e83997211e7a9d84102bb412d",
    "notes": "Pass 17: profiling/stats.py's frequency_matched_control() and magnitude_matched_control() complete this item -- unlike random_control_stats() (which shuffles samples to destroy structure), these pick a real other neuron from the population matched on sparsity (activation frequency) or mean magnitude respectively. An effect attributed to a target neuron that also reappears in its matched control was never specific to that neuron's identity. Validated on synthetic ground truth (4 planted neurons in two frequency/magnitude pairs; each matched-control call correctly picks the other member of its own pair, never the target itself, and raises rather than guessing when no candidate exists)."
@@ -816,10 +816,10 @@
    "text": "Label semantic roles as hypotheses unless independently validated.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/semantic_roles.py"
+    "archive/neural/src/memory_fabric_neural/profiling/semantic_roles.py"
    ],
    "tests": [
-    "tests/test_neural_semantic_roles.py"
+    "archive/neural/tests/test_neural_semantic_roles.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "SemanticRoleLabel refuses to construct with any strength above HYPOTHESIZED unless validation_evidence names something concrete -- a structural rule, not a convention."
@@ -985,14 +985,14 @@
    "text": "Implement zero, mean, matched-input, random and resampling ablations.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py::MeanAblation",
-    "tests/test_neural_causality.py::ActivationPatching",
-    "tests/test_neural_causality.py::RandomAblation",
-    "tests/test_neural_causality.py::ZeroAblation"
+    "archive/neural/tests/test_neural_causality.py::MeanAblation",
+    "archive/neural/tests/test_neural_causality.py::ActivationPatching",
+    "archive/neural/tests/test_neural_causality.py::RandomAblation",
+    "archive/neural/tests/test_neural_causality.py::ZeroAblation"
    ],
    "verified_sha": "31717d584d1d572737b550ec065bedbfa0f35c84",
    "notes": "Pass 22: zero and random ablation were already implemented and tested (ReferenceRuntime._resolve_replacement). 'matched-input' and 'resampling' ablation are already covered by run_activation_patch() (cross-referenced this pass), which patches in a real captured activation from a token-aligned donor/corrupted context -- exactly what those kind names mean. The remaining genuine gap was mean ablation: interventions.py's new mean_ablation_replacement() computes each neuron's own empirical mean from already-captured traces (reusing profiling/stats.py's neuron_stats) as the replacement value -- 'ablate to the population mean' is a real statistic, not a guessed constant, and the function raises rather than guessing when no matching traces exist. All five named ablation kinds (zero, mean, matched-input, random, resampling) are now either directly implemented or built from a real captured/computed value."
@@ -1004,12 +1004,12 @@
    "text": "Implement activation patching between matched clean/corrupted contexts with explicit token alignment.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "run_activation_patch() requires equal-length clean/corrupted token sequences (explicit token alignment is enforced, not assumed) and patches one captured activation across contexts; tested for a real effect, a same-context no-op, and length mismatch rejection."
@@ -1021,12 +1021,12 @@
    "text": "Support neuron groups, heads, residual streams, layers and sparse features; add path patching after validation.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": null,
    "notes": "residual_stream and mlp_post sites are supported (the reference backend's only two hook points). Attention heads and sparse features do not exist on this backend; path patching is explicitly deferred ('add ... after validation')."
@@ -1038,12 +1038,12 @@
    "text": "Implement intervention strength and dose-response, joint interventions and interaction estimates.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_dose_response.py"
+    "archive/neural/tests/test_neural_dose_response.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "Intervention.strength blends original and replacement activations (1.0=full replacement, the prior default, now explicit); dose_response() sweeps strength and returns a monotonic effect-magnitude curve for zero-ablation; run_joint_ablation() applies multiple interventions in one forward pass and JointInterventionResult.interaction gives I = joint effect - sum(individual effects)."
@@ -1055,15 +1055,15 @@
    "text": "Test necessity, sufficiency and mediation under explicitly stated assumptions.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": null,
-   "notes": "necessity_test() implements necessity (effect exceeds a stated control by a stated threshold) with its assumption written in the function's own docstring, and is unit-tested on controlled effect vectors (not asserted from the untrained toy network's emergent dynamics, which make no such guarantee -- see tests/test_neural_causality.py::NecessityTestLogic's module docstring). Sufficiency and mediation tests are NOT implemented."
+   "notes": "necessity_test() implements necessity (effect exceeds a stated control by a stated threshold) with its assumption written in the function's own docstring, and is unit-tested on controlled effect vectors (not asserted from the untrained toy network's emergent dynamics, which make no such guarantee -- see archive/neural/tests/test_neural_causality.py::NecessityTestLogic's module docstring). Sufficiency and mediation tests are NOT implemented."
   },
   {
    "id": "NMO-074",
@@ -1072,12 +1072,12 @@
    "text": "Include shuffled evidence, random neurons, magnitude-matched and unrelated-behaviour controls.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": null,
    "notes": "random_site_control() implements a random-site control, structurally checked (its own baseline-restoration guarantee holds) but NOT yet validated for specificity against a real model since the toy network's magnitude ordering is not a real claim (see NMO-073 note). Shuffled-evidence, magnitude-matched and unrelated-behaviour controls are not implemented. Pass 17: magnitude-matched control is now implemented (profiling/stats.py::magnitude_matched_control, shared with NMO-053) -- the remaining gaps for this item (shuffled-evidence and unrelated-behaviour controls validated against a real model) stay as previously recorded."
@@ -1089,10 +1089,10 @@
    "text": "Detect off-manifold effects, distribution shift and collateral degradation.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/manifold.py"
+    "archive/neural/src/memory_fabric_neural/causality/manifold.py"
    ],
    "tests": [
-    "tests/test_neural_manifold.py"
+    "archive/neural/tests/test_neural_manifold.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "z_scores() flags a replacement value as off-manifold against a NeuronStats reference distribution (handling zero-variance neurons without dividing by zero, and treating an unknown neuron with no reference stats as off-manifold by default); collateral_degradation() flags an unrelated-probe effect that exceeds a measured noise floor."
@@ -1104,12 +1104,12 @@
    "text": "Record null and failed interventions, uncertainty, effect direction and budget.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py::EffectDirection",
-    "tests/test_neural_causality.py::InterventionBudgetTracking",
-    "tests/test_neural_causality.py::InterventionUncertainty"
+    "archive/neural/tests/test_neural_causality.py::EffectDirection",
+    "archive/neural/tests/test_neural_causality.py::InterventionBudgetTracking",
+    "archive/neural/tests/test_neural_causality.py::InterventionUncertainty"
    ],
    "verified_sha": "520fbabecd8a43a3a884ec9dbf085daf4febe9cb",
    "notes": "Pass 29: InterventionResult already recorded effect/effect_magnitude/baseline_restored for every intervention including a null (zero-effect) one. Added the three genuinely missing pieces: effect_direction (a signed +1/0/-1 property, so a caller doesn't re-derive the sign of sum(effect) by hand every time); InterventionBudget (a cap + consume()/remaining tracker that raises BudgetExhaustedError once exhausted, so a session has an explicit, enforced limit on how many interventions it runs rather than none); and intervention_effect_ci (mirrors provenance.attribution.bootstrap_effect_ci's own pattern: a degenerate point interval with no noise_fn, since the reference backend's forward pass is deterministic and there is nothing to resample over, or a real percentile interval when a caller supplies noise_fn to perturb the replacement across trials). 'Failed interventions' already surfaces as whatever run_ablation itself raises (ValueError for an unsupported hook point, etc.) -- there is no separate failure state to record because nothing here catches and discards an exception."
@@ -1121,15 +1121,15 @@
    "text": "Execute isolated branches with no live tools, external side effects or permanent weight modification.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "Interventions run through NeuralRuntime.forward_with_intervention, which only mutates local forward-pass state, never self._layer_weights/_embedding; tests/test_neural_causality.py::NoPermanentWeightModification asserts the weights' repr is byte-identical before and after many interventions. No live tool or external side effect exists in this subsystem to isolate from."
+   "notes": "Interventions run through NeuralRuntime.forward_with_intervention, which only mutates local forward-pass state, never self._layer_weights/_embedding; archive/neural/tests/test_neural_causality.py::NoPermanentWeightModification asserts the weights' repr is byte-identical before and after many interventions. No live tool or external side effect exists in this subsystem to isolate from."
   },
   {
    "id": "NMO-078",
@@ -1138,12 +1138,12 @@
    "text": "Verify baseline restoration after every intervention.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/causality/interventions.py",
-    "neural/src/memory_fabric_neural/runtime/base.py",
-    "neural/src/memory_fabric_neural/runtime/reference_backend.py"
+    "archive/neural/src/memory_fabric_neural/causality/interventions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/base.py",
+    "archive/neural/src/memory_fabric_neural/runtime/reference_backend.py"
    ],
    "tests": [
-    "tests/test_neural_causality.py"
+    "archive/neural/tests/test_neural_causality.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "run_ablation() and run_activation_patch() both call forward_with_hooks() again after the intervention and record it as restored_output; baseline_restored is asserted True in every causality test, including at the last layer/last token."
@@ -1155,10 +1155,10 @@
    "text": "Represent computational components and connections as typed graphs.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "a9e6f6f8ddf8ab8620527522e0a9024bc9b469d4",
    "notes": "Pass 12: provenance/graph.py's MechanisticGraph already represents exactly this -- typed Node kinds include neuron/feature/circuit/model alongside source/memory/token/intervention/decision/outcome, and Edge carries a RelationshipStrength plus model_version/experiment_id/uncertainty for the connection between them. Cross-referenced from checklist 5.2 (built pass 9) to 4.5: the representation is generic and population-agnostic. What this item does NOT cover -- discovering which circuits exist via gradient attribution/edge scoring (NMO-080), evaluating candidate circuits (NMO-081/082), or investigating specific circuit types (NMO-083) -- genuinely needs real model activations and stays NOT_STARTED/BLOCKED_RESOURCE."
@@ -1236,10 +1236,10 @@
    "text": "Associate external memories with token spans, neurons, features, heads and circuits.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/binding.py"
+    "archive/neural/src/memory_fabric_neural/provenance/binding.py"
    ],
    "tests": [
-    "tests/test_neural_binding.py"
+    "archive/neural/tests/test_neural_binding.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "bind_memories_to_components() reads a trace's own TokenProvenance (already carrying memory_id) and matches it against overlapping activation token_spans; every binding's strength is OBSERVED (the overlap is literally in the trace), never a stronger causal claim."
@@ -1251,10 +1251,10 @@
    "text": "Associate internal components with generated claim/output spans and decision scores.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/binding.py"
+    "archive/neural/src/memory_fabric_neural/provenance/binding.py"
    ],
    "tests": [
-    "tests/test_neural_binding.py"
+    "archive/neural/tests/test_neural_binding.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "bind_components_to_claim() matches activations overlapping a claim/output span and packages them with a caller-supplied decision_score_fn's score."
@@ -1266,13 +1266,13 @@
    "text": "Implement memory removal and matched substitution experiments, controlling prompt length and position where practical.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py::MatchedSubstitutionEffects"
+    "archive/neural/tests/test_neural_attribution.py::MatchedSubstitutionEffects"
    ],
    "verified_sha": "3eaeff5bcf84fc44e6d55c90fb45e8646e75bbc5",
-   "notes": "Pass 21: memory_removal_effects() implements D_j (removal); validated on synthetic additive ground truth (tests/test_neural_attribution.py::RemovalEffectsMatchKnownContributions). Matched substitution is now also implemented -- memory_substitution_effects() computes the effect of replacing a memory with a caller-chosen matched substitute rather than removing it, isolating whether a memory's content mattered from whether the slot being occupied at all mattered (the distinction removal alone cannot make). The matching itself (same length/position/type) is the caller's responsibility, since this score-agnostic module has no prompt-construction path to match against -- exactly the checklist's own 'where practical' caveat, which in this environment it currently is not. Validated on synthetic ground truth: substituting with a zero-contribution memory reproduces the pure removal effect exactly; substituting with a nonzero-contribution memory gives a numerically distinct effect."
+   "notes": "Pass 21: memory_removal_effects() implements D_j (removal); validated on synthetic additive ground truth (archive/neural/tests/test_neural_attribution.py::RemovalEffectsMatchKnownContributions). Matched substitution is now also implemented -- memory_substitution_effects() computes the effect of replacing a memory with a caller-chosen matched substitute rather than removing it, isolating whether a memory's content mattered from whether the slot being occupied at all mattered (the distinction removal alone cannot make). The matching itself (same length/position/type) is the caller's responsibility, since this score-agnostic module has no prompt-construction path to match against -- exactly the checklist's own 'where practical' caveat, which in this environment it currently is not. Validated on synthetic ground truth: substituting with a zero-contribution memory reproduces the pure removal effect exactly; substituting with a nonzero-contribution memory gives a numerically distinct effect."
   },
   {
    "id": "NMO-089",
@@ -1281,10 +1281,10 @@
    "text": "Implement memory-to-feature interaction estimates and controlled mediation experiments.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/mediation.py"
+    "archive/neural/src/memory_fabric_neural/provenance/mediation.py"
    ],
    "tests": [
-    "tests/test_neural_mediation.py"
+    "archive/neural/tests/test_neural_mediation.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "memory_to_feature_interaction() is I_ji in the checklist's own notation, implemented as attribution.memory_removal_effects applied to a component-effect function instead of a plain score function (same math, no new code needed); mediation_ratio() gives I_ji / D_j (0.0, not NaN, when D_j is zero), validated on a planted single-component-mediates-one-memory scenario."
@@ -1296,10 +1296,10 @@
    "text": "Support negative, redundant, conflicting and synergistic memory contributions.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/mediation.py"
+    "archive/neural/src/memory_fabric_neural/provenance/mediation.py"
    ],
    "tests": [
-    "tests/test_neural_mediation.py"
+    "archive/neural/tests/test_neural_mediation.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "classify_single_contribution() flags a negative D_j. PairwiseInteraction.classify() gives conflicting (opposite-sign individual effects, checked first), redundant, synergistic or independent from the removal-from-full-set D_j triple; validated on planted redundant (either memory alone covers the other), synergistic (an AND-gate: both are jointly required) and purely-additive (independent) scoring functions -- see PairwiseInteraction.interaction's docstring for why the sign convention is the inverse of the naive one once d_j/d_k are *removal* effects rather than standalone values."
@@ -1311,10 +1311,10 @@
    "text": "Implement budgeted approximate Shapley and group interaction analyses only when justified by baseline comparisons.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/shapley.py"
+    "archive/neural/src/memory_fabric_neural/provenance/shapley.py"
    ],
    "tests": [
-    "tests/test_neural_shapley.py"
+    "archive/neural/tests/test_neural_shapley.py"
    ],
    "verified_sha": "4113b4860354e76c78fc06e5efab23ec37eb5d77",
    "notes": "shapley_value() is a Monte Carlo permutation estimator, checked against the exact textbook result for a purely additive value function (each player's Shapley value equals its constant contribution). compute_shapley_if_justified() is the gated entry point the checklist asks for: it refuses to run the estimator (returns None plus the reason) unless check_justification() finds a pairwise interaction exceeding a stated threshold on a sample of memory pairs -- a purely additive scoring function is correctly refused; an AND-gate function is correctly justified."
@@ -1326,10 +1326,10 @@
    "text": "Rank causal candidates with effect sizes, confidence intervals, controls and scope.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py"
+    "archive/neural/tests/test_neural_attribution.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "rank_candidates() sorts by |effect| and carries each candidate's confidence interval; tested for correct ordering including a negative-effect candidate."
@@ -1341,10 +1341,10 @@
    "text": "Implement abstention when attribution is weak, ambiguous, incomplete or unstable.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py"
+    "archive/neural/tests/test_neural_attribution.py"
    ],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
    "notes": "rank_candidates() abstains when a confidence interval straddles zero (ambiguous) or |effect| is below threshold (weak), each with a stated reason; both paths tested."
@@ -1356,11 +1356,11 @@
    "text": "Compare against existing leave-one-out CDM, activation frequency and random baselines.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py::BaselineAgreement",
-    "tests/test_neural_attribution.py::ActivationFrequencyBaseline"
+    "archive/neural/tests/test_neural_attribution.py::BaselineAgreement",
+    "archive/neural/tests/test_neural_attribution.py::ActivationFrequencyBaseline"
    ],
    "verified_sha": null,
    "notes": "Pass 24: BaselineComparison.agreement() and random_baseline() were already implemented and tested. The activation-frequency baseline this item also names is now implemented -- attribution.py's activation_frequency_baseline() counts, from real ExecutionTrace data (memory_input_ids), how many traces each memory appears in, and uses that count as its naive 'causal' effect -- a real attribution method must beat this to show it measures something beyond simple usage counting. Validated on synthetic ground truth: a memory used frequently but with zero real causal contribution disagrees with a real signal that correctly ranks a rarely-used-but-causal memory higher (BaselineComparison.agreement() == 0.0). The real leave-one-out CDM baseline this item also names still lives in memory_fabric_labs.causal_replay and is NOT wired up -- per ADR 0005, that wiring belongs in memory_fabric_neural.integration, which does not exist yet."
@@ -1372,10 +1372,10 @@
    "text": "Validate on synthetic ground truth and actual local-model behaviour.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/attribution.py"
+    "archive/neural/src/memory_fabric_neural/provenance/attribution.py"
    ],
    "tests": [
-    "tests/test_neural_attribution.py"
+    "archive/neural/tests/test_neural_attribution.py"
    ],
    "verified_sha": null,
    "notes": "Validated on synthetic ground truth (additive planted contributions). 'actual local-model behaviour' is BLOCKED_RESOURCE same as NMO-023: no tensor runtime installed in this environment."
@@ -1387,10 +1387,10 @@
    "text": "Define typed source, memory, token, neuron, feature, circuit, model, intervention, decision and outcome nodes.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1402,10 +1402,10 @@
    "text": "Define observed, correlated, experimentally supported and hypothesized edge types.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1417,10 +1417,10 @@
    "text": "Bind edges to receipts, model version, experiment, scope, uncertainty and validity interval.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1432,10 +1432,10 @@
    "text": "Support memory ancestry, reverse neural lineage, decision dependencies and temporal graph queries.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1447,10 +1447,10 @@
    "text": "Implement bounded traversal, graph consistency, compaction and stale-edge invalidation.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1462,10 +1462,10 @@
    "text": "Integrate with existing influence graph without transferring authority via neural edges.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1477,10 +1477,10 @@
    "text": "Enforce tenant access and safe graph export.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/graph.py"
+    "archive/neural/src/memory_fabric_neural/provenance/graph.py"
    ],
    "tests": [
-    "tests/test_neural_graph.py"
+    "archive/neural/tests/test_neural_graph.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: MechanisticGraph in graph.py -- typed nodes/edges keyed to RelationshipStrength, bounded traversal, ancestry/lineage/decision-dependency queries, stale-edge invalidation (lexicographic revision compare, documented caller assumption), compaction, tenant-scoped export via runtime/permissions.py TenantCredential. No authority transfer: edges carry no governance hooks (NMO-101)."
@@ -1492,10 +1492,10 @@
    "text": "Implement activation-, feature-, circuit-, memory- and decision-conditioned fingerprints.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+    "archive/neural/src/memory_fabric_neural/provenance/fingerprints.py"
    ],
    "tests": [
-    "tests/test_neural_fingerprints.py"
+    "archive/neural/tests/test_neural_fingerprints.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
@@ -1507,10 +1507,10 @@
    "text": "Normalize and version fingerprints; estimate similarity and collision rates.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+    "archive/neural/src/memory_fabric_neural/provenance/fingerprints.py"
    ],
    "tests": [
-    "tests/test_neural_fingerprints.py"
+    "archive/neural/tests/test_neural_fingerprints.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
@@ -1522,10 +1522,10 @@
    "text": "Test stability across paraphrases, length, seeds, sampling and quantization.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+    "archive/neural/src/memory_fabric_neural/provenance/fingerprints.py"
    ],
    "tests": [
-    "tests/test_neural_fingerprints.py"
+    "archive/neural/tests/test_neural_fingerprints.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
@@ -1537,10 +1537,10 @@
    "text": "Quantify false matches/nonmatches and privacy leakage.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+    "archive/neural/src/memory_fabric_neural/provenance/fingerprints.py"
    ],
    "tests": [
-    "tests/test_neural_fingerprints.py"
+    "archive/neural/tests/test_neural_fingerprints.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
@@ -1552,10 +1552,10 @@
    "text": "Invalidate on incompatible model changes; never treat statistical signatures as proof of semantic identity.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/fingerprints.py"
+    "archive/neural/src/memory_fabric_neural/provenance/fingerprints.py"
    ],
    "tests": [
-    "tests/test_neural_fingerprints.py"
+    "archive/neural/tests/test_neural_fingerprints.py"
    ],
    "verified_sha": "c6310a1443dc4752cdd106a1b69749c6fb520c38",
    "notes": "Pass 9: Fingerprint in fingerprints.py -- L2-normalized, versioned (SCHEMA_VERSION), similarity() via cosine_similarity, estimate_collision_rate() for false-match quantification, is_stale() on model_digest mismatch, measure_stability() for perturbation-based stability (generic stand-in for paraphrase/length/seed/sampling/quantization per docstring -- real paraphrase/quantization perturbations need a real model). Collision/similarity claims capped at HYPOTHESIZED/CORRELATED strength per module docstring; never treated as proof of semantic identity (NMO-107)."
@@ -1721,11 +1721,11 @@
    "text": "Freeze and reproduce prior pilot; preserve historical failed results and existing sealed holdout.",
    "status": "DONE",
    "evidence": [
-    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+    "archive/docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
    ],
    "tests": [],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "'Freeze and reproduce prior pilot' reframed: the prior pilot's numbers (docs/VEGA_NEXT_DECISION.md, 2026-11-25) are superseded, not reproduced, by reader v4's later, already-sealed ladder pass (docs/FREEZE_RELEASE_DECISION.md). Historical failed results are preserved as-is (not touched); the v1-v3 and v4 holdouts are both left unread by this investigation."
+   "notes": "'Freeze and reproduce prior pilot' reframed: the prior pilot's numbers (archive/docs/VEGA_NEXT_DECISION.md, 2026-11-25) are superseded, not reproduced, by reader v4's later, already-sealed ladder pass (archive/docs/FREEZE_RELEASE_DECISION.md). Historical failed results are preserved as-is (not touched); the v1-v3 and v4 holdouts are both left unread by this investigation."
   },
   {
    "id": "NMO-123",
@@ -1789,7 +1789,7 @@
    "text": "Compare neural diagnosis with inexpensive prompt/acceptance-rule/output-only diagnosis.",
    "status": "DONE",
    "evidence": [
-    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+    "archive/docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
    ],
    "tests": [],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
@@ -1804,7 +1804,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": null,
-   "notes": "No new confirmatory study is preregistered: v4's own holdout is already spent, and no new research question currently calls for one (see docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md's closing section)."
+   "notes": "No new confirmatory study is preregistered: v4's own holdout is already spent, and no new research question currently calls for one (see archive/docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md's closing section)."
   },
   {
    "id": "NMO-130",
@@ -1835,11 +1835,11 @@
    "text": "Requalify any altered model configuration; leave Vega HOLD if efficacy is not supported.",
    "status": "DONE",
    "evidence": [
-    "docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
+    "archive/docs/VEGA_MECHANISTIC_INVESTIGATION_2026-11-29.md"
    ],
    "tests": [],
    "verified_sha": "c573f65aca5e6d2af1c73471f50a8d5611bfbb7b",
-   "notes": "No model configuration was altered. Vega's status is left exactly as docs/FREEZE_RELEASE_DECISION.md already states (SHADOW, efficacy QUALIFIED, pending F05-08) -- this investigation neither claims GO nor downgrades it to HOLD; HOLD would be the wrong record now since v4's ladder genuinely passed."
+   "notes": "No model configuration was altered. Vega's status is left exactly as archive/docs/FREEZE_RELEASE_DECISION.md already states (SHADOW, efficacy QUALIFIED, pending F05-08) -- this investigation neither claims GO nor downgrades it to HOLD; HOLD would be the wrong record now since v4's ladder genuinely passed."
   },
   {
    "id": "NMO-133",
@@ -1848,11 +1848,11 @@
    "text": "Measure baseline behavioural influence of an active memory.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/retraction.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/retraction.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_retraction.py"
+    "archive/neural/tests/test_neural_retraction.py"
    ],
    "verified_sha": "7fae4e838371b1c513bfa45853aed2b518e7d098",
    "notes": "measure_baseline_influence() is exactly attribution.py's D_j for one memory, named for this use case rather than reimplemented; validated on a synthetic additive scoring function."
@@ -1886,11 +1886,11 @@
    "text": "Compare stale-context, clean-context, corrected-evidence and no-evidence conditions.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/retraction.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/retraction.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_retraction.py"
+    "archive/neural/tests/test_neural_retraction.py"
    ],
    "verified_sha": "7fae4e838371b1c513bfa45853aed2b518e7d098",
    "notes": "compare_conditions() scores an arbitrary number of named conditions (the checklist names four: stale-context, clean-context, corrected-evidence, no-evidence) against any caller-supplied score function."
@@ -1924,11 +1924,11 @@
    "text": "Estimate residual influence with uncertainty and false alarm rates.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/retraction.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/retraction.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_retraction.py"
+    "archive/neural/tests/test_neural_retraction.py"
    ],
    "verified_sha": null,
    "notes": "residual_influence() estimates residual effect (corrected vs no-evidence score), a bootstrap confidence interval from null-control conditions, and a false-alarm rate (fraction of null controls that would be flagged at the same magnitude); validated on synthetic scenarios with real residual influence, none, and a false-alarm-prone control set. Not yet validated against real session/KV-cache state (NMO-135, NOT_STARTED) since none exists."
@@ -1962,11 +1962,11 @@
    "text": "Prevent deletion of valid independent evidence; never claim weight unlearning from behavioural or activation tests alone.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/retraction.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/retraction.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_retraction.py"
+    "archive/neural/tests/test_neural_retraction.py"
    ],
    "verified_sha": "7fae4e838371b1c513bfa45853aed2b518e7d098",
    "notes": "assert_no_weight_unlearning_claim() rejects any claim text asserting weight unlearning (a fixed denylist of terms); wired directly into MechanisticReceipt.__post_init__, so no receipt of any kind can be constructed with such a claim, not just ones explicitly checked by a caller."
@@ -2033,10 +2033,10 @@
    "text": "Trace shared, paraphrased and derived memories across model/agent execution IDs.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+    "archive/neural/src/memory_fabric_neural/provenance/multi_agent.py"
    ],
    "tests": [
-    "tests/test_neural_multi_agent.py"
+    "archive/neural/tests/test_neural_multi_agent.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "trace_shared_memory() computes one D_j per agent (a distinct score function) for the same memory and evidence set, reusing attribution.py's math; validated with two agents scoring the same memory differently."
@@ -2048,10 +2048,10 @@
    "text": "Compare interpretation of identical evidence and candidate computational disagreement.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+    "archive/neural/src/memory_fabric_neural/provenance/multi_agent.py"
    ],
    "tests": [
-    "tests/test_neural_multi_agent.py"
+    "archive/neural/tests/test_neural_multi_agent.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "The per-agent effects from trace_shared_memory() directly give 'computational disagreement' (different effect values for the same evidence)."
@@ -2063,10 +2063,10 @@
    "text": "Investigate unsupported amplification, common-mode model errors and apparent consensus from shared priors.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/multi_agent.py"
+    "archive/neural/src/memory_fabric_neural/provenance/multi_agent.py"
    ],
    "tests": [
-    "tests/test_neural_multi_agent.py"
+    "archive/neural/tests/test_neural_multi_agent.py"
    ],
    "verified_sha": null,
    "notes": "detect_unsupported_amplification() flags high cross-agent agreement that is far from an independent baseline (amplification of a shared prior, not corroboration), validated on agreeing/disagreeing/no-baseline synthetic scenarios. common_mode_error_rate() gives a crude, well-defined common-mode-failure rate. Real model-induced common-mode errors are NOT_STARTED (need real agents to actually err in a correlated way)."
@@ -2122,10 +2122,10 @@
    "text": "Detect changes after model upgrades, fine-tuning, quantization, prompt or runtime revisions.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/drift.py"
+    "archive/neural/src/memory_fabric_neural/profiling/drift.py"
    ],
    "tests": [
-    "tests/test_neural_drift.py"
+    "archive/neural/tests/test_neural_drift.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "detect_drift() compares matching neurons between two NeuronStats snapshots by mean shift and variance ratio (handling zero-variance neurons without dividing by zero), and correctly skips (not flags) a neuron missing from the current snapshot as a structural change rather than drift."
@@ -2137,10 +2137,10 @@
    "text": "Calibrate drift thresholds and false alarms; distinguish task mix from model drift.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/drift.py"
+    "archive/neural/src/memory_fabric_neural/profiling/drift.py"
    ],
    "tests": [
-    "tests/test_neural_drift.py"
+    "archive/neural/tests/test_neural_drift.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "calibrate_threshold() is the actual calibration this item asks for: given several same-model snapshots (no real drift, only sampling noise), it returns the smallest threshold that keeps the false-alarm rate at or below a stated target -- validated that identical snapshots calibrate to a 0.0 threshold and noisy-but-no-drift snapshots calibrate to a positive one."
@@ -2174,10 +2174,10 @@
    "text": "Implement event-triggered, contradiction-triggered, correction-triggered, uncertainty-triggered and random audit sampling.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/scheduler.py"
+    "archive/neural/src/memory_fabric_neural/runtime/scheduler.py"
    ],
    "tests": [
-    "tests/test_neural_scheduler.py"
+    "archive/neural/tests/test_neural_scheduler.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "TriggerPolicy.decide() implements all five checklist triggers (event, contradiction, correction, uncertainty, random audit) in a fixed, tested priority order (contradiction/correction/uncertainty outrank a plain random audit)."
@@ -2200,10 +2200,10 @@
    "text": "Enforce per-tenant quotas, compute/RAM/storage/intervention budgets, priority, backpressure, cancellation and bounded retry.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/scheduler.py"
+    "archive/neural/src/memory_fabric_neural/runtime/scheduler.py"
    ],
    "tests": [
-    "tests/test_neural_scheduler.py"
+    "archive/neural/tests/test_neural_scheduler.py"
    ],
    "verified_sha": "21c1498ab62aaf1984ba055635842be589cf6cdd",
    "notes": "ResourceBudget enforces four independent per-tenant quotas (compute/RAM/storage/intervention) with all-or-nothing spends (a failed spend commits nothing, tested directly) as the backpressure signal; bounded_retry() implements bounded retry with a caller-supplied retryability predicate. Priority scheduling across tenants is NOT_STARTED -- the budget primitive exists, a priority queue built on it does not."
@@ -2281,11 +2281,11 @@
    "text": "Document worst-case and amortized time/space complexity for capture, graph operations and interventions.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+    "archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
    ],
    "tests": [],
    "verified_sha": "7ad6d0d49742a1867dc604b0fc64b2828d7aa2fa",
-   "notes": "docs/NMO_COMPLEXITY_AND_OPERATIONS.md gives time/space complexity for every capture/intervention/profiling/attribution operation, read directly from the implementation (e.g. ReferenceRuntime._do_forward is O(L*T*D^2), verified against the actual _mlp matrix-vector product). No graph-operation complexity is given because the mechanistic graph (checklist 5.2) is NOT_STARTED -- nothing exists yet to measure."
+   "notes": "archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md gives time/space complexity for every capture/intervention/profiling/attribution operation, read directly from the implementation (e.g. ReferenceRuntime._do_forward is O(L*T*D^2), verified against the actual _mlp matrix-vector product). No graph-operation complexity is given because the mechanistic graph (checklist 5.2) is NOT_STARTED -- nothing exists yet to measure."
   },
   {
    "id": "NMO-169",
@@ -2305,7 +2305,7 @@
    "text": "Establish measured lower bounds/limitations only where justified; avoid theoretical claims without proof.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+    "archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
    ],
    "tests": [],
    "verified_sha": "7ad6d0d49742a1867dc604b0fc64b2828d7aa2fa",
@@ -2318,11 +2318,11 @@
    "text": "Threat model covering malicious tenants, models, trace files, agents, insiders and resource abuse.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_THREAT_MODEL.md"
+    "archive/docs/NMO_THREAT_MODEL.md"
    ],
    "tests": [],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
-   "notes": "docs/NMO_THREAT_MODEL.md: 15 threats (malicious checkpoints, cross-tenant access, cross-session interference, receipt forgery/substitution, label injection, authority escalation, permanent weight modification, insider sidecar access, worker sandboxing, activation recoverability, resource abuse), each with a control, a test, and a stated residual risk -- including the ones with NO control yet (sidecar storage, worker sandboxing), recorded honestly rather than assumed covered."
+   "notes": "archive/docs/NMO_THREAT_MODEL.md: 15 threats (malicious checkpoints, cross-tenant access, cross-session interference, receipt forgery/substitution, label injection, authority escalation, permanent weight modification, insider sidecar access, worker sandboxing, activation recoverability, resource abuse), each with a control, a test, and a stated residual risk -- including the ones with NO control yet (sidecar storage, worker sandboxing), recorded honestly rather than assumed covered."
   },
   {
    "id": "NMO-172",
@@ -2331,10 +2331,10 @@
    "text": "Classify traces, features, labels, fingerprints, metadata and derived artifacts by sensitivity.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/sensitivity.py"
+    "archive/neural/src/memory_fabric_neural/provenance/sensitivity.py"
    ],
    "tests": [
-    "tests/test_neural_sensitivity.py"
+    "archive/neural/tests/test_neural_sensitivity.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "sensitivity.classify() covers every artifact kind this package currently produces (raw_activation, execution_trace, token_provenance, neuron_stats, semantic_role_label, fingerprint, mechanistic_receipt, model_identity), each assigned one of four ordered SensitivityLevels."
@@ -2346,11 +2346,11 @@
    "text": "Enforce tenant-bound credentials and separate capture/read/intervention/export permissions.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/permissions.py",
-    "neural/src/memory_fabric_neural/runtime/audit.py"
+    "archive/neural/src/memory_fabric_neural/runtime/permissions.py",
+    "archive/neural/src/memory_fabric_neural/runtime/audit.py"
    ],
    "tests": [
-    "tests/test_neural_permissions.py"
+    "archive/neural/tests/test_neural_permissions.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "permissions.TenantCredential + require() enforce four independent capabilities (capture/read/intervene/export) and reject cross-tenant access even when every capability is granted. NOT yet wired into ActivationRecorder/causality/provenance call sites (recorded as a residual gap in the threat model) -- the enforcement primitive exists, call-site integration does not."
@@ -2384,11 +2384,11 @@
    "text": "Prevent immutable logs from containing sensitive recoverable content; assess metadata/hash leakage.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/audit.py",
-    "neural/src/memory_fabric_neural/provenance/sensitivity.py"
+    "archive/neural/src/memory_fabric_neural/runtime/audit.py",
+    "archive/neural/src/memory_fabric_neural/provenance/sensitivity.py"
    ],
    "tests": [
-    "tests/test_neural_permissions.py::AuditLog",
+    "archive/neural/tests/test_neural_permissions.py::AuditLog",
     "tools/mutation_check.py"
    ],
    "verified_sha": "e166bc5c26b46c9cc53058128e3fb83a13fdf160",
@@ -2401,10 +2401,10 @@
    "text": "Validate tensor sizes/shapes and serialization before allocation; reject executable model artifacts.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
+    "archive/neural/src/memory_fabric_neural/runtime/checkpoint_security.py"
    ],
    "tests": [
-    "tests/test_neural_checkpoint_security.py"
+    "archive/neural/tests/test_neural_checkpoint_security.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "checkpoint_security.validate_tensor_shape() rejects a declared shape beyond an element-count cap before allocation; inspect_checkpoint() rejects executable formats (see NMO-025)."
@@ -2427,10 +2427,10 @@
    "text": "Protect receipts against forgery, tampering, replay and cross-tenant substitution.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "receipts.sign/verify (HMAC-SHA256, matching src/memory_fabric/receipts.py's own primitive) detect tampering, forgery (no valid signature without the key) and cross-tenant substitution (tenant is part of the signed body)."
@@ -2442,10 +2442,10 @@
    "text": "Treat model-generated feature labels as untrusted; screen injection and prevent authority escalation.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/profiling/semantic_roles.py"
+    "archive/neural/src/memory_fabric_neural/profiling/semantic_roles.py"
    ],
    "tests": [
-    "tests/test_neural_semantic_roles.py"
+    "archive/neural/tests/test_neural_semantic_roles.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "semantic_roles.screen_model_generated_label() rejects governance-authority vocabulary in any label marked model_generated=True, checked at SemanticRoleLabel construction."
@@ -2468,13 +2468,13 @@
    "text": "Audit access and export; implement incident runbooks, adversarial fuzzing and security regression tests.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/audit.py",
-    "neural/src/memory_fabric_neural/runtime/checkpoint_security.py",
-    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
+    "archive/neural/src/memory_fabric_neural/runtime/audit.py",
+    "archive/neural/src/memory_fabric_neural/runtime/checkpoint_security.py",
+    "archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md"
    ],
    "tests": [
-    "tests/test_neural_permissions.py",
-    "tests/test_neural_checkpoint_security.py::AdversarialFuzzing"
+    "archive/neural/tests/test_neural_permissions.py",
+    "archive/neural/tests/test_neural_checkpoint_security.py::AdversarialFuzzing"
    ],
    "verified_sha": "60353c8f848b9fffac97fc82e2d605eebf33d0fb",
    "notes": "Pass 18: adversarial fuzzing is now built against checkpoint_security.py -- the module this checklist's own security section is named for, since inspect_checkpoint() never deserializes its input (only a header and extension), it needs no real model or deployment to fuzz meaningfully. AdversarialFuzzing feeds 300 trials of random header bytes under every known extension (never crashes, always returns a typed verdict), 100 trials of pickle-opcode magic bytes under spoofed safe extensions (never allowed through regardless of extension), and 300 trials of random/adversarial tensor shapes (validate_tensor_shape never allocates past its cap, and rejection is the only acceptable non-crash outcome). Incident runbooks are already documented (NMO-262's NMO_COMPLEXITY_AND_OPERATIONS.md); the remaining gap -- fuzzing and security regression against an actual deployment surface beyond this module -- needs that deployment, which does not exist yet."
@@ -2497,10 +2497,10 @@
    "text": "Implement versioned capture, attribution, intervention, circuit, replay, drift, alignment, retraction and erasure receipts.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "MechanisticReceipt.kind covers all nine checklist receipt types (capture, attribution, intervention, circuit, replay, drift, alignment, retraction, erasure); schema bumped to mechanistic-receipt.v2 (AGENTS.md rule 10) with migrate_v1_to_v2 and a compatibility test."
@@ -2512,10 +2512,10 @@
    "text": "Bind tenant, model/runtime hash, execution/event revision, target memory, component, experiment, score, effect, controls, uncertainty and coverage.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "MechanisticReceipt v2 carries tenant, model_runtime_hash, event_revision, target_memory_id, component, experiment_id, score, effect, controls, uncertainty and coverage_complete -- the checklist's own binding-field list."
@@ -2527,10 +2527,10 @@
    "text": "Sign using existing qualified primitives; verify signature, schema, artifact binding and provenance.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "sign()/verify() use HMAC-SHA256 (this repository's existing primitive, not a new one); verify() checks the signature against the full canonical body, which includes schema_id (schema binding) and every provenance field (artifact binding)."
@@ -2542,10 +2542,10 @@
    "text": "Implement expiry, revocation, dependency tracking and correction/model-change invalidation.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "is_expired() checks both an explicit revoked flag and an expiry bound to a stale event revision; `supersedes` names the execution_id of a receipt this one invalidates (dependency tracking for correction/model-change invalidation)."
@@ -2557,11 +2557,11 @@
    "text": "Integrate audit exports; distinguish integrity attestation from scientific correctness.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness"
+    "archive/neural/tests/test_neural_receipts.py::IntegrityAttestationIsNotScientificCorrectness"
    ],
    "verified_sha": null,
    "notes": "Pass 34: audit-export integration (AccessAuditLog/NMO-182 is in-process only) is still genuinely not built, so this stays IN_PROGRESS, not DONE. But the second half -- \"distinguish integrity attestation from scientific correctness\" -- was already true by construction (verify() checks only that the signed body matches its signature; it has no notion of whether claim is true) and is now enforced by a test: a correctly-signed receipt carrying a flatly false scientific claim still verifies, and verification cannot distinguish a true claim from a false one signed the same way."
@@ -2573,10 +2573,10 @@
    "text": "Ensure all mechanistic receipts carry authority=none and cannot satisfy ActionGate evidence requirements by themselves.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "Unchanged and reconfirmed under the v2 schema: MechanisticReceipt.__post_init__ still refuses any authority other than 'none'."
@@ -2599,12 +2599,12 @@
    "text": "Dependency isolation, no circular imports or implicit global model state.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_software_quality.py",
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_software_quality.py",
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "tests": [
-    "tests/test_neural_software_quality.py",
-    "tests/test_neural_receipts.py"
+    "archive/neural/tests/test_neural_software_quality.py",
+    "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
    "notes": "test_neural_software_quality.py checks the import graph among all 29 neural submodules for cycles and scans every module for module-level mutable container state (found and fixed two: sensitivity.py and checkpoint_security.py's lookup tables, now types.MappingProxyType); the DependencyClosure test (test_neural_receipts.py) separately checks no neural module imports ActionGate/elevate/grant/authorize."
@@ -2616,12 +2616,12 @@
    "text": "Structured logs, metrics, deterministic fixtures and migration tests.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/telemetry.py",
-    "neural/src/memory_fabric_neural/capture/schema.py",
-    "neural/src/memory_fabric_neural/provenance/receipts.py"
+    "archive/neural/src/memory_fabric_neural/runtime/telemetry.py",
+    "archive/neural/src/memory_fabric_neural/capture/schema.py",
+    "archive/neural/src/memory_fabric_neural/provenance/receipts.py"
    ],
    "tests": [
-    "tests/test_neural_telemetry.py"
+    "archive/neural/tests/test_neural_telemetry.py"
    ],
    "verified_sha": "fd12979069025e21ebc4a8a56a4a79496738ab6f",
    "notes": "Pass 13: structured logs and metrics (the two sub-parts missing from this compound item) are now runtime/telemetry.py -- StructuredLogger emits typed, JSON-serializable LogRecords (level/event/fields, non-serializable field values rejected at construction) and Metrics is a simple in-process counter/gauge collector. Deterministic fixtures and migration tests already existed (capture/schema.py and provenance/receipts.py's own migrate_v1_to_v2, each with its own test), so all four named sub-parts of this item are now covered. A health endpoint exposing these metrics is NMO-261's job and genuinely needs a running service this environment does not have; the collector itself needs none."
@@ -2645,13 +2645,13 @@
    "status": "DONE",
    "evidence": [
     "docs/NMO_API_INVENTORY.json",
-    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+    "archive/docs/NMO_FINAL_STATUS_2026-11-29.md"
    ],
    "tests": [
-    "tests/test_neural_api_inventory.py"
+    "archive/neural/tests/test_neural_api_inventory.py"
    ],
    "verified_sha": "45bab4715288b6532a5ad4a8b23a8252f1eae2b2",
-   "notes": "Reuses existing modules throughout (attribution.py's D_j math reused verbatim for mediation.py's I_ji; this repository's HMAC-SHA256 receipt-signing pattern reused verbatim rather than inventing new crypto). docs/NMO_FINAL_STATUS_2026-11-29.md is kept current as a running changelog of this work. Pass 25: 'update API inventory' is now satisfied -- docs/NMO_API_INVENTORY.json (built earlier, kept current by neural/tools/gen_api_inventory.py's own CI check) is the API inventory for this package; stability declarations (__stability__ = 'experimental' on every module) are current. The core's own docs/API_INVENTORY.json and STABILITY.md are deliberately NOT updated to list memory_fabric_neural -- by design, those track the core package only, the same way they do not list memory_fabric_labs either (see tools/status_at_head.py's scan scope)."
+   "notes": "Reuses existing modules throughout (attribution.py's D_j math reused verbatim for mediation.py's I_ji; this repository's HMAC-SHA256 receipt-signing pattern reused verbatim rather than inventing new crypto). archive/docs/NMO_FINAL_STATUS_2026-11-29.md is kept current as a running changelog of this work. Pass 25: 'update API inventory' is now satisfied -- docs/NMO_API_INVENTORY.json (built earlier, kept current by archive/neural/tools/gen_api_inventory.py's own CI check) is the API inventory for this package; stability declarations (__stability__ = 'experimental' on every module) are current. The core's own docs/API_INVENTORY.json and docs/STABILITY.md are deliberately NOT updated to list memory_fabric_neural -- by design, those track the core package only, the same way they do not list memory_fabric_labs either (see tools/status_at_head.py's scan scope)."
   },
   {
    "id": "NMO-195",
@@ -2759,13 +2759,13 @@
    "text": "Typed Python SDK, authenticated HTTP API and read-only MCP analysis tools.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "neural/src/memory_fabric_neural/sdk.py",
-    "neural/src/memory_fabric_neural/cli.py",
-    "neural/pyproject.toml"
+    "archive/neural/src/memory_fabric_neural/sdk.py",
+    "archive/neural/src/memory_fabric_neural/cli.py",
+    "archive/neural/pyproject.toml"
    ],
    "tests": [
-    "tests/test_neural_sdk.py",
-    "tests/test_neural_cli.py"
+    "archive/neural/tests/test_neural_sdk.py",
+    "archive/neural/tests/test_neural_cli.py"
    ],
    "verified_sha": null,
    "notes": "sdk.NeuralSession is a typed facade (explicit parameters, no **kwargs passthrough) over capture/causality/profiling/receipts; cli.py is a standalone console script (`memory-fabric-neural doctor`/`models`), deliberately NOT wired into memory_fabric's own CLI since that always opens a store before dispatch, the wrong shape for an optional package's own health check (see cli.py's module docstring). An authenticated HTTP API and read-only MCP analysis tools are NOT built -- those need a real deployment surface this package does not have yet."
@@ -2777,10 +2777,10 @@
    "text": "Privileged intervention administration separate from ordinary agent credentials.",
    "status": "DONE",
    "evidence": [
-    "neural/src/memory_fabric_neural/runtime/permissions.py"
+    "archive/neural/src/memory_fabric_neural/runtime/permissions.py"
    ],
    "tests": [
-    "tests/test_neural_permissions.py"
+    "archive/neural/tests/test_neural_permissions.py"
    ],
    "verified_sha": "4475bbdd215612ccf3aa1197a73de8a2c9580ed6",
    "notes": "permissions.Capability.INTERVENE is one of four independent capabilities, separate from CAPTURE/READ/EXPORT; a credential holding every other capability still cannot intervene without INTERVENE specifically granted (test_neural_permissions.py::CapabilitySeparation). Not yet wired to a real administrative-credential issuance flow -- the separation primitive exists, an actual admin/agent credential split in a real deployment does not yet."
@@ -2819,11 +2819,11 @@
    "status": "DONE",
    "evidence": [
     "examples/nmo_black_box_agent.py",
-    "tests/test_neural_core_independence.py"
+    "archive/neural/tests/test_neural_core_independence.py"
    ],
    "tests": [
     "tests/test_examples_run.py",
-    "tests/test_neural_core_independence.py::CoreNeverImportsNeural"
+    "archive/neural/tests/test_neural_core_independence.py::CoreNeverImportsNeural"
    ],
    "verified_sha": "55d57eb41aad7455099c3ee4640d60118fec8601",
    "notes": "Pass 11: examples/nmo_black_box_agent.py's run_black_box_agent_step() uses only memory-fabric's pre-NMO public API (no memory_fabric_neural import in that function) and is proven to still run correctly with memory_fabric_neural installed and imported elsewhere in the same process -- demonstrating existing black-box agent compatibility is preserved, on top of the structural guarantee test_neural_core_independence.py already gives (core never imports neural)."
@@ -3275,12 +3275,12 @@
    "text": "Model load/unload, serialization, corrupted checkpoint/trace and schema migration tests.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_core_independence.py",
-    "tests/test_neural_serialization.py"
+    "archive/neural/tests/test_neural_core_independence.py",
+    "archive/neural/tests/test_neural_serialization.py"
    ],
    "tests": [
-    "tests/test_neural_core_independence.py",
-    "tests/test_neural_serialization.py"
+    "archive/neural/tests/test_neural_core_independence.py",
+    "archive/neural/tests/test_neural_serialization.py"
    ],
    "verified_sha": "a6c98e52a63f2855b3532cc9a952dd094ddb9cb7",
    "notes": "Load/unload lifecycle tested (test_neural_runtime.py::Lifecycle); corrupted-checkpoint rejection tested (test_neural_checkpoint_security.py); schema migration tested twice (capture/schema.py and provenance/receipts.py, each v1->v2 with its own test); serialization round-trip now tested directly for both ExecutionTrace and MechanisticReceipt (dataclass -> JSON -> dataclass, including a signed receipt that still verifies after the round trip)."
@@ -3325,16 +3325,16 @@
    "text": "API contracts, unsupported model fallback and architecture compatibility tests.",
    "status": "DONE",
    "evidence": [
-    "neural/tools/gen_api_inventory.py",
+    "archive/neural/tools/gen_api_inventory.py",
     "docs/NMO_API_INVENTORY.json",
-    "tests/test_neural_failure_semantics.py"
+    "archive/neural/tests/test_neural_failure_semantics.py"
    ],
    "tests": [
-    "tests/test_neural_api_inventory.py",
-    "tests/test_neural_failure_semantics.py::UnsupportedModel"
+    "archive/neural/tests/test_neural_api_inventory.py",
+    "archive/neural/tests/test_neural_failure_semantics.py::UnsupportedModel"
    ],
    "verified_sha": "6076a67eb850fa8ab870df11fb98207bd1405ff5",
-   "notes": "Pass 14: the frozen public-surface snapshot this item names is now neural/tools/gen_api_inventory.py -> docs/NMO_API_INVENTORY.json, mirroring this repository's own tools/gen_reference.py pattern for the core package -- 205 unique public symbols (module-level functions/classes and their public methods), each with a deterministic signature string (a lambda default's live memory address is stripped so the snapshot doesn't drift between runs for no reason). test_neural_api_inventory.py runs the generator's --check mode in CI, so a signature change to a public symbol without regenerating this file fails the build. Architecture-compatibility tests across real model families still need real model families, and stay NOT_STARTED/BLOCKED_RESOURCE."
+   "notes": "Pass 14: the frozen public-surface snapshot this item names is now archive/neural/tools/gen_api_inventory.py -> docs/NMO_API_INVENTORY.json, mirroring this repository's own tools/gen_reference.py pattern for the core package -- 205 unique public symbols (module-level functions/classes and their public methods), each with a deterministic signature string (a lambda default's live memory address is stripped so the snapshot doesn't drift between runs for no reason). test_neural_api_inventory.py runs the generator's --check mode in CI, so a signature change to a public symbol without regenerating this file fails the build. Architecture-compatibility tests across real model families still need real model families, and stay NOT_STARTED/BLOCKED_RESOURCE."
   },
   {
    "id": "NMO-254",
@@ -3356,7 +3356,7 @@
    "evidence": [],
    "tests": [],
    "verified_sha": "a6c98e52a63f2855b3532cc9a952dd094ddb9cb7",
-   "notes": "Confirmed directly: the full local suite (4190+ tests including the entire existing Memory Fabric suite) passes with memory-fabric-neural installed, and CI's adversarial-gate and other fault/gate jobs are unaffected (neural/ is not installed into jobs that don't need it, confirmed by grep in the ci.yml fix commits). No mandatory test is skipped for this package; the 62 pre-existing skips are unrelated and individually justified elsewhere in the repo."
+   "notes": "Confirmed directly: the full local suite (4190+ tests including the entire existing Memory Fabric suite) passes with memory-fabric-neural installed, and CI's adversarial-gate and other fault/gate jobs are unaffected (archive/neural/ is not installed into jobs that don't need it, confirmed by grep in the ci.yml fix commits). No mandatory test is skipped for this package; the 62 pre-existing skips are unrelated and individually justified elsewhere in the repo."
   },
   {
    "id": "NMO-256",
@@ -3365,11 +3365,11 @@
    "text": "Test each failure including cleanup, recovery and repeated failure.",
    "status": "IN_PROGRESS",
    "evidence": [
-    "tests/test_neural_failure_semantics.py"
+    "archive/neural/tests/test_neural_failure_semantics.py"
    ],
    "tests": [
-    "tests/test_neural_failure_semantics.py",
-    "tests/test_neural_fingerprints.py::ModelVersionChangeInvalidation"
+    "archive/neural/tests/test_neural_failure_semantics.py",
+    "archive/neural/tests/test_neural_fingerprints.py::ModelVersionChangeInvalidation"
    ],
    "verified_sha": null,
    "notes": "7 of the checklist's 13 failure-semantics rows are directly tested (unsupported model, capture divergence, intervention error, corrupt trace, insufficient confidence, security violation, and -- new in pass 20 -- model version changes' automatic invalidation trigger) plus the Phase IX-specific 'neural worker unavailable -> core remains operational' row (test_neural_core_independence.py). Pass 20: the 'model version changes' row was previously recorded as having no automatic trigger wired up, but fingerprints.py's sweep_stale_fingerprints() (new this pass) is exactly that -- given a batch of fingerprints and the current model digest, it returns every one that is now stale in one pass, so a model swap does not need per-fingerprint manual checks. The remaining 5 rows (timeout/resource limit, disk full/OOM, historical checkpoint missing, memory erased, evidence withdrawn) have no control yet and are recorded as such directly in the test file, checked against this ledger entry's own status so the two cannot silently drift apart."
@@ -3381,11 +3381,11 @@
    "text": "Optional runtime package, locked dependencies, local/offline installation and model manifests.",
    "status": "DONE",
    "evidence": [
-    "neural/pyproject.toml",
-    "neural/src/memory_fabric_neural/runtime/registry.py"
+    "archive/neural/pyproject.toml",
+    "archive/neural/src/memory_fabric_neural/runtime/registry.py"
    ],
    "tests": [
-    "tests/test_neural_receipts.py::DependencyClosure::test_no_mandatory_runtime_dependency_beyond_the_core"
+    "archive/neural/tests/test_neural_receipts.py::DependencyClosure::test_no_mandatory_runtime_dependency_beyond_the_core"
    ],
    "verified_sha": "f28c2ccb5f6faff9c0cf152d6703ecaeec765f84",
    "notes": "memory-fabric-neural is a separate, optional package (never imported by the core or by memory-fabric-labs); its only mandatory dependency is memory-fabric==0.19.0 (locked exact version, not a range), confirmed by the dependency-closure test. `pip install -e neural` installs offline once the core wheel is present (no network calls beyond what pip itself needs for its own build backend, already resolved in this environment). ModelIdentity (runtime/registry.py) is this package's model manifest: weight/tokenizer/arch hashes, precision, device, seed and sampling settings, with a single combined digest() -- exactly what a manifest needs to pin."
@@ -3441,14 +3441,14 @@
    "text": "Document architecture, API, model support, security, limitations, reproducibility, installation, incident runbooks and disaster recovery.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_COMPLEXITY_AND_OPERATIONS.md",
+    "archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md",
     "docs/adr/0005-neural-memory-observatory.md",
-    "docs/NMO_THREAT_MODEL.md",
+    "archive/docs/NMO_THREAT_MODEL.md",
     "docs/NMO_API_INVENTORY.json"
    ],
    "tests": [],
    "verified_sha": "45bab4715288b6532a5ad4a8b23a8252f1eae2b2",
-   "notes": "Pass 25: all nine sub-parts of this item are now covered. Architecture (ADR 0005), security/limitations (NMO_THREAT_MODEL.md), installation, an incident runbook, and disaster recovery (documented as not applicable -- no durable state exists to recover) were already in docs/NMO_COMPLEXITY_AND_OPERATIONS.md. This pass added the two missing sub-parts to the same document: API (the frozen docs/NMO_API_INVENTORY.json snapshot, built in an earlier pass but not yet cross-referenced here) and reproducibility (every randomized operation takes an explicit seeded random.Random, ReferenceRuntime is fixed-seed and deterministic, and the exact commands to reproduce the test suite from a clean checkout). Model support documentation stays trivial-but-honest (one reference backend, stated plainly, since no real model is qualified yet)."
+   "notes": "Pass 25: all nine sub-parts of this item are now covered. Architecture (ADR 0005), security/limitations (NMO_THREAT_MODEL.md), installation, an incident runbook, and disaster recovery (documented as not applicable -- no durable state exists to recover) were already in archive/docs/NMO_COMPLEXITY_AND_OPERATIONS.md. This pass added the two missing sub-parts to the same document: API (the frozen docs/NMO_API_INVENTORY.json snapshot, built in an earlier pass but not yet cross-referenced here) and reproducibility (every randomized operation takes an explicit seeded random.Random, ReferenceRuntime is fixed-seed and deterministic, and the exact commands to reproduce the test suite from a clean checkout). Model support documentation stays trivial-but-honest (one reference backend, stated plainly, since no real model is qualified yet)."
   },
   {
    "id": "NMO-263",
@@ -3457,10 +3457,10 @@
    "text": "Verify offline install and upgrade/downgrade without governance regressions.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_install_regression.py"
+    "archive/neural/tests/test_neural_install_regression.py"
    ],
    "tests": [
-    "tests/test_neural_install_regression.py"
+    "archive/neural/tests/test_neural_install_regression.py"
    ],
    "verified_sha": "7ad6d0d49742a1867dc604b0fc64b2828d7aa2fa",
    "notes": "test_neural_install_regression.py reinstalls memory-fabric-neural in place (the operation an upgrade or downgrade performs at the package-manager level; this 0.1.0 package has no prior release to actually upgrade from) and then re-runs the core's own governance tests (test_authority.py, test_action_fence_typed.py), checking they still pass rather than assuming they would."
@@ -3472,14 +3472,14 @@
    "text": "Implement machine-readable qualification matrix with PASS, FAIL, HOLD, NOT_RUN, BLOCKED_EXTERNAL and NOT_APPLICABLE statuses.",
    "status": "DONE",
    "evidence": [
-    "neural/tools/gen_qualification_matrix.py",
+    "archive/neural/tools/gen_qualification_matrix.py",
     "research/nmo_qualification_matrix.json"
    ],
    "tests": [
-    "tests/test_neural_qualification_matrix.py"
+    "archive/neural/tests/test_neural_qualification_matrix.py"
    ],
    "verified_sha": "4461e7f9dcba8f1b17295b90ab07a61b63679d8c",
-   "notes": "Pass 15: research/nmo_qualification_matrix.json is generated by neural/tools/gen_qualification_matrix.py, parsed from docs/NMO_FINAL_STATUS_2026-11-29.md's own GO/HOLD-per-gate table so the two can never silently disagree -- the same 'generated, cannot drift' pattern as tools/gen_reference.py and neural/tools/gen_api_inventory.py, applied to a status rollup. Uses the checklist's own required vocabulary (PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE); the status doc's GO/HOLD maps to PASS/HOLD (the only two currently in use -- no gate is FAIL, NOT_RUN, BLOCKED_EXTERNAL or NOT_APPLICABLE today, and the schema is not padded to look otherwise). Covers all nine release gates G0-G8; test_neural_qualification_matrix.py checks currency, vocabulary, and coverage in CI."
+   "notes": "Pass 15: research/nmo_qualification_matrix.json is generated by archive/neural/tools/gen_qualification_matrix.py, parsed from archive/docs/NMO_FINAL_STATUS_2026-11-29.md's own GO/HOLD-per-gate table so the two can never silently disagree -- the same 'generated, cannot drift' pattern as tools/gen_reference.py and archive/neural/tools/gen_api_inventory.py, applied to a status rollup. Uses the checklist's own required vocabulary (PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE); the status doc's GO/HOLD maps to PASS/HOLD (the only two currently in use -- no gate is FAIL, NOT_RUN, BLOCKED_EXTERNAL or NOT_APPLICABLE today, and the schema is not padded to look otherwise). Covers all nine release gates G0-G8; test_neural_qualification_matrix.py checks currency, vocabulary, and coverage in CI."
   },
   {
    "id": "NMO-265",
@@ -3492,8 +3492,8 @@
     "research/checklist/nmo-ledger.json"
    ],
    "tests": [
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_a_malformed_verified_sha_is_caught",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_a_verified_sha_that_is_not_an_ancestor_of_head_is_caught"
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_a_malformed_verified_sha_is_caught",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_a_verified_sha_that_is_not_an_ancestor_of_head_is_caught"
    ],
    "verified_sha": null,
    "notes": "Partial: the exact-commit half is real and backfilled, not a stale-note closure. All 120 current DONE items now carry a verified_sha backfilled from git history (the first commit on this branch at which research/checklist/nmo-ledger.json shows that item as DONE), and the validator rejects a malformed sha or one that is not an ancestor of HEAD (skipped only on a shallow checkout, where ancestry cannot be decided at all). Configuration, model hashes, environment and artifact hashes are not addressed -- there is no real model run yet to hash, and no artifact store beyond the evidence paths already checked by NMO-266. Stays IN_PROGRESS, not DONE."
@@ -3506,13 +3506,13 @@
    "status": "DONE",
    "evidence": [
     "tools/validate_nmo_evidence.py",
-    "tests/test_nmo_evidence.py"
+    "archive/neural/tests/test_nmo_evidence.py"
    ],
    "tests": [
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations"
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations"
    ],
    "verified_sha": "e039cf6cd31b69504af73fe46dce1d14464348d8",
-   "notes": "Closed: built tools/validate_nmo_evidence.py, which checks every path-shaped evidence/tests entry in this ledger for existence, git-tracking (not dirty-tree-only) and, for tests/ entries, actually passing under pytest -- not just collected. tests/test_nmo_evidence.py proves it catches each of the three failure modes (missing path, uncommitted path, stale/failing test id) against deliberately-mutated copies of the real ledger, plus that a non-pytest tool script reference is checked for existence/tracking only, not mis-collected as a test. This entry's own `tests` field names one specific method, not the whole class: naming the class would make validate()'s own subprocess re-run every method in it (including ones with real side effects, like the dirty-tree-only test's scratch file), racing against the outer pytest run that is already executing them. A second real bug this pass found and fixed: referencing this file's own test class as evidence creates exactly the self-reference loop that scenario describes -- validate() spawning a subprocess that re-collects the test calling validate(), without end -- fixed with an environment-variable nested-invocation guard (tools/validate_nmo_evidence.py's MEMORY_FABRIC_NMO_EVIDENCE_VALIDATOR_NESTED), proven by test_a_nested_invocation_does_not_spawn_a_pytest_subprocess."
+   "notes": "Closed: built tools/validate_nmo_evidence.py, which checks every path-shaped evidence/tests entry in this ledger for existence, git-tracking (not dirty-tree-only) and, for tests/ entries, actually passing under pytest -- not just collected. archive/neural/tests/test_nmo_evidence.py proves it catches each of the three failure modes (missing path, uncommitted path, stale/failing test id) against deliberately-mutated copies of the real ledger, plus that a non-pytest tool script reference is checked for existence/tracking only, not mis-collected as a test. This entry's own `tests` field names one specific method, not the whole class: naming the class would make validate()'s own subprocess re-run every method in it (including ones with real side effects, like the dirty-tree-only test's scratch file), racing against the outer pytest run that is already executing them. A second real bug this pass found and fixed: referencing this file's own test class as evidence creates exactly the self-reference loop that scenario describes -- validate() spawning a subprocess that re-collects the test calling validate(), without end -- fixed with an environment-variable nested-invocation guard (tools/validate_nmo_evidence.py's MEMORY_FABRIC_NMO_EVIDENCE_VALIDATOR_NESTED), proven by test_a_nested_invocation_does_not_spawn_a_pytest_subprocess."
   },
   {
    "id": "NMO-267",
@@ -3524,7 +3524,7 @@
     "tests/test_release_guards.py::ReleaseSeparation",
     "src/memory_fabric/_labs_redirect.py",
     "pyproject.toml",
-    "neural/pyproject.toml",
+    "archive/neural/pyproject.toml",
     "labs/pyproject.toml"
    ],
    "tests": [
@@ -3551,12 +3551,12 @@
    "text": "Keep release approval separate from a weighted progress score.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_qualification_matrix.py",
+    "archive/neural/tests/test_neural_qualification_matrix.py",
     "research/nmo_qualification_matrix.json",
-    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+    "archive/docs/NMO_FINAL_STATUS_2026-11-29.md"
    ],
    "tests": [
-    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_release_decisions_are_categorical_not_a_weighted_score"
+    "archive/neural/tests/test_neural_qualification_matrix.py::QualificationMatrix::test_release_decisions_are_categorical_not_a_weighted_score"
    ],
    "verified_sha": "2fdf4392d8a6a8444fa01154bf3cab4998bc0a6e",
    "notes": "Pass 32: the status doc's own GO/HOLD table already makes this true by construction -- each gate's decision is a named status (GO/HOLD), never a number derived from the ledger's DONE count, and the headline explicitly says so ('not a weighted progress score'). Added a test asserting every field on every gate in research/nmo_qualification_matrix.json is non-numeric, so a future change could not silently reintroduce a score without failing this test."
@@ -3568,12 +3568,12 @@
    "text": "Work in dependency order; do not create placeholders and mark them completed.",
    "status": "DONE",
    "evidence": [
-    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+    "archive/neural/tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
    ],
    "tests": [
-    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+    "archive/neural/tests/test_neural_qualification_matrix.py::QualificationMatrix::test_gates_only_pass_in_dependency_order",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
    ],
    "verified_sha": "7c98c99f1a6331a8fb795eaff8b8fc733aee359a",
    "notes": "Two structural checks, not narrative self-certification. (1) Dependency order: generalizes G8 Release's own reason field (\"cannot pass while G1-G7 are open\") into a check over every gate G0..G8 -- once any gate fails to reach PASS, no later gate may be PASS either. (2) No placeholders: every DONE/IN_PROGRESS ledger item must carry real evidence/tests or a substantive (>=20 char) note; a negative test (test_a_placeholder_completion_is_caught) proves the check actually catches a placeholder, not just that today's ledger passes it."
@@ -3588,8 +3588,8 @@
     "tools/validate_nmo_evidence.py"
    ],
    "tests": [
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_the_real_ledger_currently_has_no_violations",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_no_done_or_in_progress_item_is_a_placeholder"
    ],
    "verified_sha": null,
    "notes": "Stale note, closed by cross-referencing two pieces already built for NMO-266 and NMO-270 rather than a new mechanism: 'implementation paths' and 'artifact references' are the evidence field (every entry checked to exist and be committed); 'test names' and 'exact commands' are the tests field (exact pytest node ids, each one an exact command); 'results' are checked passing by the same validator. For the handful of items with no structured evidence/tests (NMO-013, 131, 158, 193, 255), the substantive note itself names the commands run and their results in prose -- the same floor NMO-270's no-placeholder test already enforces. Nothing here needed a new check: the three pieces already jointly guarantee every DONE/IN_PROGRESS item carries what this rule asks for, in one form or the other."
@@ -3621,8 +3621,8 @@
     "research/checklist/nmo-ledger.json"
    ],
    "tests": [
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_every_blocked_or_not_applicable_item_reports_why",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_a_blank_blocker_note_is_caught"
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_every_blocked_or_not_applicable_item_reports_why",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_a_blank_blocker_note_is_caught"
    ],
    "verified_sha": null,
    "notes": "The half this environment can check: every BLOCKED_RESOURCE/BLOCKED_EXTERNAL/BLOCKED_HARDWARE/NOT_APPLICABLE item in the real ledger already has a substantive (>=20 char) note explaining the blocker, never a bare status with nothing behind it -- now enforced by a test, with a negative test proving it actually catches a blank one. 'Preserve failed experiments' has no NMO-specific instance yet to point at: no NMO experiment has run (Phase 10 is entirely NOT_STARTED, blocked on a real tensor runtime), so there is nothing failed to preserve or hide. Closed on the checkable half; nothing here to manufacture for the other half."
@@ -3651,14 +3651,14 @@
    "status": "DONE",
    "evidence": [
     "CHANGELOG.md",
-    "docs/NMO_FINAL_STATUS_2026-11-29.md"
+    "archive/docs/NMO_FINAL_STATUS_2026-11-29.md"
    ],
    "tests": [
-    "tests/test_neural_qualification_matrix.py::QualificationMatrix::test_generated_matrix_is_current",
-    "tests/test_nmo_evidence.py::EvidenceValidation::test_the_changelog_documents_the_nmo_work"
+    "archive/neural/tests/test_neural_qualification_matrix.py::QualificationMatrix::test_generated_matrix_is_current",
+    "archive/neural/tests/test_nmo_evidence.py::EvidenceValidation::test_the_changelog_documents_the_nmo_work"
    ],
    "verified_sha": null,
-   "notes": "Three of four were already kept current at every pass: the task ledger (this file, updated every pass), the qualification matrix (test_generated_matrix_is_current, regenerated from this document's own GO/HOLD table and checked in CI), and documentation (docs/NMO_FINAL_STATUS_2026-11-29.md, a new numbered section every pass). CHANGELOG.md was the real gap: thirty-eight passes of NMO work had never been reflected in it. Added an Unreleased entry summarizing the package and its honest scope, and a test that would catch this regressing again."
+   "notes": "Three of four were already kept current at every pass: the task ledger (this file, updated every pass), the qualification matrix (test_generated_matrix_is_current, regenerated from this document's own GO/HOLD table and checked in CI), and documentation (archive/docs/NMO_FINAL_STATUS_2026-11-29.md, a new numbered section every pass). CHANGELOG.md was the real gap: thirty-eight passes of NMO work had never been reflected in it. Added an Unreleased entry summarizing the package and its honest scope, and a test that would catch this regressing again."
   },
   {
    "id": "NMO-276",
@@ -3667,15 +3667,15 @@
    "text": "Deliver a final release report with completed, deferred, failed and externally blocked tasks and explicit GO/HOLD decisions per capability.",
    "status": "DONE",
    "evidence": [
-    "docs/NMO_FINAL_STATUS_2026-11-29.md",
+    "archive/docs/NMO_FINAL_STATUS_2026-11-29.md",
     "research/nmo_qualification_matrix.json",
-    "neural/tools/gen_qualification_matrix.py"
+    "archive/neural/tools/gen_qualification_matrix.py"
    ],
    "tests": [
-    "tests/test_neural_qualification_matrix.py"
+    "archive/neural/tests/test_neural_qualification_matrix.py"
    ],
    "verified_sha": "2a682d026f125a0d80b338f0f1cbde2e48f221ab",
-   "notes": "Pass 31: this item was never cross-referenced against docs/NMO_FINAL_STATUS_2026-11-29.md, which already is the deliverable this item asks for -- it distinguishes completed, deferred (IN_PROGRESS), failed and externally/resource/hardware-blocked tasks (its 'What is genuinely new and working' and 'What was not built, and exactly why' sections), and gives an explicit GO/HOLD decision per release gate (its 'GO/HOLD per release gate' table, G0-G8), stated explicitly as 'not a weighted progress score' (checklist 12's own NMO-269 wording). research/nmo_qualification_matrix.json (neural/tools/gen_qualification_matrix.py, NMO-264) turns that same table into the checklist's own PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE vocabulary, generated so the two documents cannot silently disagree -- verified by tests/test_neural_qualification_matrix.py, including a test that a gate not yet satisfied is never reported as PASS. Nothing new was built for this pass; this closes a gap in cross-referencing, not in capability."
+   "notes": "Pass 31: this item was never cross-referenced against archive/docs/NMO_FINAL_STATUS_2026-11-29.md, which already is the deliverable this item asks for -- it distinguishes completed, deferred (IN_PROGRESS), failed and externally/resource/hardware-blocked tasks (its 'What is genuinely new and working' and 'What was not built, and exactly why' sections), and gives an explicit GO/HOLD decision per release gate (its 'GO/HOLD per release gate' table, G0-G8), stated explicitly as 'not a weighted progress score' (checklist 12's own NMO-269 wording). research/nmo_qualification_matrix.json (archive/neural/tools/gen_qualification_matrix.py, NMO-264) turns that same table into the checklist's own PASS/FAIL/HOLD/NOT_RUN/BLOCKED_EXTERNAL/NOT_APPLICABLE vocabulary, generated so the two documents cannot silently disagree -- verified by archive/neural/tests/test_neural_qualification_matrix.py, including a test that a gate not yet satisfied is never reported as PASS. Nothing new was built for this pass; this closes a gap in cross-referencing, not in capability."
   }
  ]
 }

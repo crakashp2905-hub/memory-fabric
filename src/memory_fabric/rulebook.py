@@ -1,6 +1,6 @@
 """A reflective rulebook: an agent's own rules, revised from outcomes, adopted only on evidence.
 
-M2 (`research/prereg/m2-reflective-rulebooks.md`), requested 2026-10-18 as
+M2 (`docs/research/prereg/m2-reflective-rulebooks.md`), requested 2026-10-18 as
 "memory-based recursive self-improvement through reflective rulebooks".
 
 An agent that reflects on its failures and rewrites its own rules can get

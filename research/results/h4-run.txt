@@ -1,5 +1,5 @@
 H4 - topology, premature consensus, and minority hypotheses
-Pre-registration: research/prereg/h4-topology-and-diversity.md
+Pre-registration: docs/research/prereg/h4-topology-and-diversity.md
 agents=10  replications=200  rounds=150  p=0.55/0.5
 
 === Topology x minority preservation ===

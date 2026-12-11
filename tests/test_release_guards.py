@@ -219,14 +219,14 @@ class ReleaseSeparation(unittest.TestCase):
                         f"{path.relative_to(ROOT)} statically imports {name}: the core release "
                         "must not depend on the experimental observatory or labs release")
 
-    def test_the_three_releases_are_named_as_separate_distributions(self) -> None:
+    def test_the_releases_are_named_as_separate_distributions(self) -> None:
         import tomllib
 
         names = {
             tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))["project"]["name"]
-            for rel in ("pyproject.toml", "neural/pyproject.toml", "labs/pyproject.toml")
+            for rel in ("pyproject.toml", "labs/pyproject.toml")
         }
-        self.assertEqual(names, {"memory-fabric", "memory-fabric-neural", "memory-fabric-labs"})
+        self.assertEqual(names, {"memory-fabric", "memory-fabric-labs"})
 
 
 class CiMatrix(unittest.TestCase):

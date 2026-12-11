@@ -1,0 +1,14 @@
+{
+  "ceiling": 0.7278,
+  "raw_evidence": 0.6111,
+  "question_aware_note": 0.5389,
+  "free": 0.4611,
+  "H": 0.2667,
+  "H_ci95": [
+    0.2037,
+    0.3333
+  ],
+  "8c_free_maxes_metric": false,
+  "proceed": true,
+  "commit": "62ce612ce25f53017354308226d1f0e4e489a1f9"
+}

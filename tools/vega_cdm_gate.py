@@ -34,7 +34,7 @@ CONTRACT_TESTS = ["tests/test_vega_u_adapter.py", "tests/test_semantic_pipeline.
                   "tests/test_vega_worlds_and_arms.py", "tests/test_vega_cdm_security.py",
                   "tests/test_vega_cdm_science.py", "tests/test_vega_ledger_and_gate.py"]
 DOCS = ["docs/architecture/ADR-VEGA-CDM-001.md", "docs/VEGA_CDM_GUIDE.md", "docs/VEGA_CDM_LIMITATIONS.md",
-        "docs/VEGA_CDM_THREAT_MODEL.md", "docs/VEGA_CDM_OPERATIONS.md", "research/results/vega-cdm/README.md"]
+        "docs/VEGA_CDM_THREAT_MODEL.md", "docs/VEGA_CDM_OPERATIONS.md", "docs/research/results/vega-cdm/README.md"]
 OVERCLAIMS = ("Vega improves", "proven causal", "production-ready", "EFFECT_SUPPORTED", "qualified for deployment")
 
 

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "pm1-personamem-local.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "pm1-personamem-local.md"
 OUT_JSON = ROOT / "research" / "results" / "pm1-personamem-local.json"
 BUDGET_WORDS, K, ARMS = 1200, 12, ("none", "recent", "fabric")
 SYSTEM = ("You are a helpful assistant answering a user you have talked with before. "
@@ -163,7 +163,7 @@ def main(argv: list[str]) -> int:
         dataset={"name": "PersonaMem", "version": "32k", "license_review": "MIT (dataset card)",
                  "sample": f"{s['n']} questions, Random(1), stratified by type"},
         model={"provider": "ollama", "id": args.model}, budget={"context_words": BUDGET_WORDS, "k": K},
-        seeds=[1], prereg="research/prereg/pm1-personamem-local.md",
+        seeds=[1], prereg="docs/research/prereg/pm1-personamem-local.md",
         counts={"attempted": s["n"], "completed": s["n"], "solved": round(s["accuracy"]["fabric"] * s["n"]),
                 "skipped": 0, "failed": 0},
         results={"primary_metric": "accuracy", **s["accuracy"]},

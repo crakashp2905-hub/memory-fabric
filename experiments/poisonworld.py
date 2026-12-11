@@ -1,6 +1,6 @@
 """P5 — PoisonWorld: poisoning, injection and retraction in a ten-agent team.
 
-Registered in `research/prereg/p5-poisonworld.md` before this file existed.
+Registered in `docs/research/prereg/p5-poisonworld.md` before this file existed.
 That file fixes the arms, metrics and thresholds; this one implements them.
 
 The agent is deterministic and its policy is identical in every arm. It

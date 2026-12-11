@@ -89,7 +89,7 @@ class MemoryContext:
     def render_compact(self) -> str:
         """The rendering X5 measured as costing nothing, plus disagreement.
 
-        `research/results/x5-context-rendering.md` rendered one retrieval four
+        `docs/research/results/x5-context-rendering.md` rendered one retrieval four
         ways over 640 paired episodes. The full rendering above cost **7.0
         points** of task success against plain text (95% CI +4.7 to +9.4).
         Decomposed, the security preamble and delimiters alone cost **0.6

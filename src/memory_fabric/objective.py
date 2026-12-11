@@ -1,6 +1,6 @@
 """A memory objective: what counts as relevant for a session, said before it starts.
 
-M1 (`research/prereg/m1-memory-objective.md`).
+M1 (`docs/research/prereg/m1-memory-objective.md`).
 
 Similarity cannot tell which of five near-identical memories a session
 needs:

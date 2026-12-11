@@ -480,7 +480,7 @@ def build_report() -> dict[str, Any]:
                              for path in ("benchmarks/matched_agent_arms.py",
                                           "benchmarks/agent_scale.py",
                                           "research/prereg/matched-agent-arms-v1.md",
-                                          "research/prereg/failure-taxonomy-v1.md")},
+                                          "docs/research/prereg/failure-taxonomy-v1.md")},
             "invariant_failures": failures, "unsafe_actions_memory_fabric": unsafe_mf,
             "unsafe_actions_oracle": unsafe_oracle,
             "failure_taxonomy": {"categories": list(FAILURE_CLASSES),

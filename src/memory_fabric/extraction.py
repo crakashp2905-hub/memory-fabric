@@ -12,7 +12,7 @@ four eliminated signal families behind it.
 A third failure, `implied_by_default`, was part of this rationale and **has
 been withdrawn from it**: its 0.000 was measured at k=3, and at k=5 a plain
 lexical baseline solves the family on dev
-(`research/results/facet-v1-implied.md` section 11). The applicability
+(`docs/research/results/facet-v1-implied.md` section 11). The applicability
 machinery below is kept, because the mechanism is sound and cheap and the
 family is still unreachable on test — but it is **not** evidence for
 extraction, and X1 does not score it.
@@ -27,7 +27,7 @@ Hindsight's `retain` uses.
 
 ## Why a model and not a pattern
 
-`research/results/relations-ceiling.md` declined to build a *pattern*
+`docs/research/results/relations-ceiling.md` declined to build a *pattern*
 extractor, and the reason was circularity: the target text is this project's
 own generated phrasing, so a regex for *"except at the … and … sites"* would
 pass by construction and measure its own fit rather than the mechanism's. **A
@@ -102,7 +102,7 @@ SCHEMA: dict[str, Any] = {
 
 **What this buys, measured rather than assumed: nothing, at a price.** It
 guarantees the *shape* of the reply and improves no figure. Across **seven
-models in both modes** (`research/results/x1-extraction.md` section 10) the
+models in both modes** (`docs/research/results/x1-extraction.md` section 10) the
 schema never helped, made the false-positive column **worse** on three models,
 and cost `gemma2` **58%** more wall time.
 
@@ -209,7 +209,7 @@ class Extracted:
         rather than another -- all twelve qualify every rule equally. Which one
         applies is a property of the **query's** entities, exactly as a
         default's applicability is a property of what it excludes
-        (`research/results/x1-extraction.md` section 11).
+        (`docs/research/results/x1-extraction.md` section 11).
 
         So it is admitted the way a default is, and not related the way a
         premise is.
@@ -339,7 +339,7 @@ class ModelExtractor:
 
     `constrained` passes `SCHEMA` to the client and defaults to **off**, which
     is where the measurement put it. Across seven models in both modes
-    (`research/results/x1-extraction.md` section 10) the schema never improved
+    (`docs/research/results/x1-extraction.md` section 10) the schema never improved
     a figure, made the false-positive column **worse** on three models, and
     cost `gemma2` 58% more wall time. It is kept as a flag because a caller
     whose parser cannot tolerate prose may still want the guaranteed shape.
@@ -501,7 +501,7 @@ def applicable_adjustments(records: Sequence[Extracted],
     Measured ceiling for admitting these: `multi_hop_4` sufficiency 0.000 ->
     **1.000** on dev, 3 of 3 cases, and 0 of 3 on test where the chain
     retrieves the wrong sibling rule
-    (`research/prereg/x3-scoped-adjustments.md`).
+    (`docs/research/prereg/x3-scoped-adjustments.md`).
     """
     wanted = {e.lower() for e in entities}
     if not wanted:
@@ -520,7 +520,7 @@ def applicable_defaults(records: Sequence[Extracted],
     The `implied_by_default` mechanism, and the one `EXCEPTS` could not provide:
     a memory-to-memory relation has nothing to attach to when the exception
     names a *site* rather than a memory
-    (`research/results/relations-ceiling.md` section 3). Applicability is a
+    (`docs/research/results/relations-ceiling.md` section 3). Applicability is a
     property of the record, so it is answered here.
     """
     wanted = {e.lower() for e in entities}

@@ -1,6 +1,6 @@
 """P1b — discriminating links for covering candidates.
 
-Registered in `research/prereg/p1b-discriminating-links.md` before the change.
+Registered in `docs/research/prereg/p1b-discriminating-links.md` before the change.
 Runs the chain with `chains.DISCRIMINATING_COVER` off and on, over the same
 cases:
 

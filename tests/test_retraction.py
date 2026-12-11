@@ -1,4 +1,4 @@
-"""The P1 gate (ROADMAP.md).
+"""The P1 gate (docs/ROADMAP.md).
 
 Two properties must hold before anything is built on top of this layer:
 

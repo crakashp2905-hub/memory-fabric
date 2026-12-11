@@ -183,7 +183,7 @@ no counts.** Until 2026-10-18 the field was the recipient's log head, and
 `detail` said how many copies were withdrawn and how many peers it forwarded
 to. So every origin learned the recipient's activity between two retractions
 and part of its sharing graph (security review F13, measured in
-[S5](../research/results/s5-correction-receipts.md)). A per-origin count still
+[S5](research/results/s5-correction-receipts.md)). A per-origin count still
 falls when the recipient regresses, which is the field's job. Both counts stay
 in the recipient's own log. The wire format is unchanged. For a receipt that
 proves enforcement to an auditor without revealing anything, see

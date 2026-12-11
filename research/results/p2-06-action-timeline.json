@@ -20,7 +20,7 @@
     "src/memory_fabric/observability/control.py": "978a563a80700b7287209fc30a7d222c49f5ae62bc7a74e1d91d1c59a4a49bc8",
     "src/memory_fabric/observability/server.py": "a115e9f6bb78708c0f1a137d05792e142ddce60ca8ec436f3ff86c90c169f96c",
     "src/memory_fabric/observability/static/dashboard.html": "57955e2220b3df1888210a0b6e3b116276cc2037a98e058082f3af5519b40b3a",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "1895ba278222466d9225b5955843ad329db49e135cfae72d4fef579a9a371cfa"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "1895ba278222466d9225b5955843ad329db49e135cfae72d4fef579a9a371cfa"
   },
   "result_text_sha256": "231069fa069d9f167fb8f04a19667462af9d8352724fc1f5ca7e4bfc919f7794"
 }

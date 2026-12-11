@@ -1,6 +1,6 @@
 """P2b — sufficiency at a fixed 400-token budget.
 
-Registered in `research/prereg/p2b-sufficiency-at-budget.md` (§5 thresholds,
+Registered in `docs/research/prereg/p2b-sufficiency-at-budget.md` (§5 thresholds,
 Amendment 1 for the arm under test and the split). Arms, all capped at the
 same budget except `full_context`, which is reported and non-compliant:
 

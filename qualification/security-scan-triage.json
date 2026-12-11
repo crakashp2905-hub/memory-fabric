@@ -667,7 +667,7 @@
   {
    "disposition": "false_positive",
    "line": 22,
-   "path": "docs/ci-evidence/58bfbdee9460/manifest.json",
+   "path": "archive/docs/ci-evidence/58bfbdee9460/manifest.json",
    "reason": "SHA-256 digest of a file whose name contains a keyword (API, secret)",
    "rule": "generic-api-key",
    "scanner": "gitleaks"
@@ -675,7 +675,7 @@
   {
    "disposition": "false_positive",
    "line": 22,
-   "path": "docs/ci-evidence/58bfbdee9460/manifest.json",
+   "path": "archive/docs/ci-evidence/58bfbdee9460/manifest.json",
    "reason": "SHA-256 digest of a file whose name contains a keyword (API, secret)",
    "rule": "generic-api-key",
    "scanner": "gitleaks"

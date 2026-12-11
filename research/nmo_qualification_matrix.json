@@ -1,7 +1,7 @@
 {
   "schema": "memory-fabric-neural-qualification-matrix/1",
-  "generated_by": "neural/tools/gen_qualification_matrix.py",
-  "generated_from": "docs/NMO_FINAL_STATUS_2026-11-29.md#go-hold-per-release-gate",
+  "generated_by": "archive/neural/tools/gen_qualification_matrix.py",
+  "generated_from": "archive/docs/NMO_FINAL_STATUS_2026-11-29.md#go-hold-per-release-gate",
   "statuses": [
     "PASS",
     "FAIL",

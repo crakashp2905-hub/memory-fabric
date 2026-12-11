@@ -1,6 +1,6 @@
 """Evidence independence from exposure: who could have copied whom.
 
-Research direction S2 (`research/prereg/s2-evidence-independence.md`).
+Research direction S2 (`docs/research/prereg/s2-evidence-independence.md`).
 
 ## The gap
 

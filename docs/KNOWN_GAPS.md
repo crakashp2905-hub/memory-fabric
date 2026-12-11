@@ -15,7 +15,7 @@ the tracker row that says why. Product limitations for users are in [LIMITATIONS
 
 ## Evidence
 
-- **Only one public benchmark has been run with a model, and only a small local one** (PersonaMem, qwen2.5:3b, descriptive). Harvey LAB, τ-knowledge, WideSearch, SWE-bench, AA-LCR and the rest are NOT_RUN or BLOCKED with reasons in the [scoreboard](../research/results/BENCHMARK_SCOREBOARD.md).
+- **Only one public benchmark has been run with a model, and only a small local one** (PersonaMem, qwen2.5:3b, descriptive). Harvey LAB, τ-knowledge, WideSearch, SWE-bench, AA-LCR and the rest are NOT_RUN or BLOCKED with reasons in the [scoreboard](research/results/BENCHMARK_SCOREBOARD.md).
 - **33 of 100 recorded results do not name the commit** that produced them; none records a dataset digest or prompt hash ([manifest](../research/results/MANIFEST.json)).
 - **Multi-host behaviour is measured on one physical host** (GOV-20, MF-021, MF-046).
 
@@ -24,4 +24,4 @@ the tracker row that says why. Product limitations for users are in [LIMITATIONS
 External security review, independent replication, onboarding study with outside developers,
 design partners, pricing and licence strategy (MF-022–MF-029, MF-050).
 
-See [MASTERPLAN_TRACKER.md](MASTERPLAN_TRACKER.md) for every item.
+See [MASTERPLAN_TRACKER.md](../archive/docs/MASTERPLAN_TRACKER.md) for every item.

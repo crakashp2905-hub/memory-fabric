@@ -1,6 +1,6 @@
 """PB3, live: does weighting imports by sender reputation beat uniform weighting?
 
-Pre-registration: research/prereg/pb3-reputation-live.md. Thresholds are read
+Pre-registration: docs/research/prereg/pb3-reputation-live.md. Thresholds are read
 from there and not from this file's defaults; the verdict function below is a
 transcription of its §5.
 

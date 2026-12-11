@@ -809,7 +809,7 @@ class TestSchemaVersionReporting(unittest.TestCase):
         self.assertEqual(report._version("0.2.0rc1"), (0, 2, 1))
 
     def test_package_version_is_not_behind_the_schema(self) -> None:
-        """VERSIONING.md's one enforced invariant. A build may run ahead of the
+        """docs/VERSIONING.md's one enforced invariant. A build may run ahead of the
         schema — a release can be packaging-only — but a build advertising an
         older version than the events it writes would mislead every reader of
         the log about what it can replay.

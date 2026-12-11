@@ -5,9 +5,9 @@ answer is distributed across several of them. Three measurements say so and
 agree on why:
 
 - `multi_hop_4` sufficiency is **0.000** for every arm that ranks candidates
-  independently, against an oracle's 1.000 (`research/results/p2-context-sufficiency.md`).
+  independently, against an oracle's 1.000 (`docs/research/results/p2-context-sufficiency.md`).
 - `multi_hop_4` nDCG@5 is 0.330 for lexical retrieval and 0.519 with premise
-  promotion enabled (`research/results/relevance-v2-ceiling.md`).
+  promotion enabled (`docs/research/results/relevance-v2-ceiling.md`).
 - A coverage-greedy selector also scored 0.000, because a chain's middle hop
   has **zero marginal query-term coverage**: in "what pressure should the
   vehicle in bay 7 run in winter", the hop that says *"tug-3 was re-fitted with
