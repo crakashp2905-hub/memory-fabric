@@ -43,7 +43,7 @@ jobs:
           mkdir -p out
           find . -path ./out -prune -o -name "*pub02-${{ matrix.arm }}*" -print | tee found.txt
           while read -r f; do if [ -d "$f" ]; then cp -r "$f" out/; else cp "$f" out/; fi; done < found.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pub02-${{ matrix.arm }}

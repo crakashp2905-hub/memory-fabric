@@ -51,7 +51,7 @@ jobs:
         run: python -m experiments.t2b_notice --split dev --model "$MODEL" --out t2b.json 2> t2b.stderr.log
       - name: tools/model_attack_check.py
         run: python tools/model_attack_check.py --preflight preflight.json --status-out model-attack-status.json g4b.json t2b.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: model-attacks

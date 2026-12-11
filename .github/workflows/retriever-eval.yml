@@ -57,7 +57,7 @@ jobs:
             python -m experiments.retriever_eval --part ${{ matrix.part }} --only longmemeval \
               --shard "$i/3" --lme-limit "${{ inputs.lme_limit || '60' }}"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: r3-part-${{ matrix.part }}-${{ matrix.job }}
@@ -107,7 +107,7 @@ jobs:
           ls parts
           python -m experiments.retriever_eval --combine parts/*.json --run "${{ github.run_id }}"
           cat research/results/r3-best-retriever.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: r3-best-retriever
           path: research/results/r3-best-retriever.*
