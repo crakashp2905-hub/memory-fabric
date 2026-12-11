@@ -119,7 +119,7 @@ jobs:
 
       - name: Provenance for every distribution file
         if: github.event.repository.visibility == 'public' || vars.ATTEST == 'true'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: "dist/*"
 
@@ -184,7 +184,7 @@ jobs:
 
       - name: Provenance for the image
         if: github.event.repository.visibility == 'public' || vars.ATTEST == 'true'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ${{ steps.meta.outputs.image }}
           subject-digest: ${{ steps.push.outputs.digest }}
