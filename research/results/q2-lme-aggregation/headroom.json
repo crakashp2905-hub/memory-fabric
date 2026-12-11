@@ -1,0 +1,14 @@
+{
+  "oracle": 0.5625,
+  "vector": 0.4018,
+  "no_memory": 0.0714,
+  "H": 0.1607,
+  "H_ci95": [
+    0.0923,
+    0.2292
+  ],
+  "8c_vector_maxes_metric": false,
+  "8c_no_memory_maxes_metric": false,
+  "proceed": true,
+  "commit": "6daf4d09c046b2c7399d0d869634b46285fd0b18"
+}
