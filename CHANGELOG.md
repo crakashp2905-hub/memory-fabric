@@ -43,6 +43,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   a dated claim-list note format against X7's free-text note. INCONCLUSIVE and
   near zero, +0.004 [−0.063, +0.069]; free-text notes stay portable
   (docs/research/results/x8-lme-claim-notes.md).
+- Q2 on LongMemEval `s` (research harness
+  `experiments/q2_lme_aggregation.py`): session-spread retrieval for
+  multi-session questions. INCONCLUSIVE, leaning worse, −0.036 [−0.092,
+  +0.024] against the cosine top 10; it lowered session recall from 0.829 to
+  0.563. Query decomposition +0.027, also INCONCLUSIVE. Product retrieval
+  unchanged (docs/research/results/q2-lme-aggregation.md).
 - CI `security-scan` job (`pip-audit` over the extras, `bandit` at medium and
   above), a CodeQL workflow, and Dependabot for pip, Docker and Actions.
 - `experiments/soak_api.py`: a timed soak of one `agent-api` process,
