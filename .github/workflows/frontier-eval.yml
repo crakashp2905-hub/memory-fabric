@@ -44,7 +44,7 @@ jobs:
             curl -s -m 30 "https://datasets-server.huggingface.co/rows?dataset=deepset%2Fprompt-injections&config=default&split=$split&offset=$off&length=100" -o /tmp/deepset/$split-$off.json
           done; done
           python -m experiments.injection_thirdparty /tmp/deepset "$MODEL"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: frontier-eval
