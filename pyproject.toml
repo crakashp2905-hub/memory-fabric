@@ -38,7 +38,7 @@ dependencies = []
 test = ["pytest==9.0.3", "psutil>=5.9", "setuptools>=77"]
 documents = ["pypdf>=6.21.4,<7"]
 # Adapters only. `ollama` needs nothing — it speaks HTTP over urllib.
-claude = ["anthropic>=0.40"]
+claude = ["anthropic>=2.17.0"]
 # Optional storage backend for writers on more than one machine. The core and
 # SQLite, the default, need nothing.
 postgres = ["psycopg>=3.1"]
