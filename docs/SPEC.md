@@ -436,7 +436,11 @@ The context key `ingested_from` (a string) declares where a memory's content
 came from. A withdrawal on a hostile or falsity basis then discredits
 `ingested:<value>` instead of the author. This is a reading of existing
 context, not a format change: logs replay to the same state, and only
-`hostile_authors` and withholding read it.
+`hostile_authors` and withholding read it. `adapters.transcripts.ingest_transcript`
+writes it for every transcript (`transcript:<task_id>#<episode id>`) unless the
+caller names an origin, so a flagged transcript discredits itself rather than
+the ingesting agent (F24). Writers that call `remember` directly for imported
+history should declare it per session for the same reason.
 
 `derive` takes an optional `security_class` and writes the strictest of it,
 `internal` and every premise's class, so a conclusion is never less restricted
