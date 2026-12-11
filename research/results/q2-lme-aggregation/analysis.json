@@ -1,0 +1,225 @@
+{
+  "accuracy": {
+    "no_memory": {
+      "pooled": 0.0714,
+      "n": 336,
+      "by_reader": {
+        "llama3.1:8b": 0.0268,
+        "qwen2.5:3b": 0.1339,
+        "gemma2:2b": 0.0536
+      },
+      "by_fold": {
+        "0": 0.0435,
+        "1": 0.087,
+        "2": 0.1061,
+        "3": 0.0606,
+        "4": 0.0606
+      },
+      "turn_recall": 0.0,
+      "session_recall": 0.0,
+      "non_abstention": 0.0667
+    },
+    "vector": {
+      "pooled": 0.4018,
+      "n": 336,
+      "by_reader": {
+        "llama3.1:8b": 0.4554,
+        "qwen2.5:3b": 0.3393,
+        "gemma2:2b": 0.4107
+      },
+      "by_fold": {
+        "0": 0.3478,
+        "1": 0.5072,
+        "2": 0.4545,
+        "3": 0.2879,
+        "4": 0.4091
+      },
+      "turn_recall": 0.8147,
+      "session_recall": 0.8288,
+      "non_abstention": 0.42
+    },
+    "oracle": {
+      "pooled": 0.5625,
+      "n": 336,
+      "by_reader": {
+        "llama3.1:8b": 0.6518,
+        "qwen2.5:3b": 0.5,
+        "gemma2:2b": 0.5357
+      },
+      "by_fold": {
+        "0": 0.5362,
+        "1": 0.6522,
+        "2": 0.5758,
+        "3": 0.5,
+        "4": 0.5455
+      },
+      "turn_recall": 1.0,
+      "session_recall": 1.0,
+      "non_abstention": 0.6167
+    },
+    "session_cover": {
+      "pooled": 0.3661,
+      "n": 336,
+      "by_reader": {
+        "llama3.1:8b": 0.3929,
+        "qwen2.5:3b": 0.3304,
+        "gemma2:2b": 0.375
+      },
+      "by_fold": {
+        "0": 0.4348,
+        "1": 0.4058,
+        "2": 0.4091,
+        "3": 0.2121,
+        "4": 0.3636
+      },
+      "turn_recall": 0.5506,
+      "session_recall": 0.5628,
+      "non_abstention": 0.38
+    },
+    "decompose": {
+      "pooled": 0.4286,
+      "n": 336,
+      "by_reader": {
+        "llama3.1:8b": 0.5179,
+        "qwen2.5:3b": 0.3304,
+        "gemma2:2b": 0.4375
+      },
+      "by_fold": {
+        "0": 0.4493,
+        "1": 0.4493,
+        "2": 0.3939,
+        "3": 0.4242,
+        "4": 0.4242
+      },
+      "turn_recall": 0.7429,
+      "session_recall": 0.7537,
+      "non_abstention": 0.4433
+    }
+  },
+  "headroom": {
+    "oracle": 0.5625,
+    "vector": 0.4018,
+    "no_memory": 0.0714,
+    "H": 0.1607,
+    "H_ci95": [
+      0.0923,
+      0.2292
+    ],
+    "8c_vector_maxes_metric": false,
+    "8c_no_memory_maxes_metric": false,
+    "proceed": true
+  },
+  "judge": {
+    "checkable": 1350,
+    "agreement": 0.8148,
+    "judge_yes_string_no": 213,
+    "judge_no_string_yes": 37
+  },
+  "session_cover": {
+    "minus_vector": -0.0357,
+    "ci95": [
+      -0.0923,
+      0.0238
+    ],
+    "share_of_headroom": -0.2222,
+    "per_reader": {
+      "llama3.1:8b": [
+        -0.0625,
+        -0.1607,
+        0.0357
+      ],
+      "qwen2.5:3b": [
+        -0.0089,
+        -0.0982,
+        0.0804
+      ],
+      "gemma2:2b": [
+        -0.0357,
+        -0.1429,
+        0.0625
+      ]
+    },
+    "verdict": "INCONCLUSIVE",
+    "oracle_minus_arm": [
+      0.1964,
+      0.119,
+      0.2738
+    ]
+  },
+  "decompose": {
+    "minus_vector": 0.0268,
+    "ci95": [
+      -0.0238,
+      0.0804
+    ],
+    "share_of_headroom": 0.1667,
+    "per_reader": {
+      "llama3.1:8b": [
+        0.0625,
+        -0.0179,
+        0.1429
+      ],
+      "qwen2.5:3b": [
+        -0.0089,
+        -0.0982,
+        0.0804
+      ],
+      "gemma2:2b": [
+        0.0268,
+        -0.0714,
+        0.125
+      ]
+    },
+    "verdict": "INCONCLUSIVE",
+    "oracle_minus_arm": [
+      0.1339,
+      0.0625,
+      0.2054
+    ]
+  },
+  "primary": {
+    "minus_vector": -0.0357,
+    "ci95": [
+      -0.0923,
+      0.0238
+    ],
+    "share_of_headroom": -0.2222,
+    "per_reader": {
+      "llama3.1:8b": [
+        -0.0625,
+        -0.1607,
+        0.0357
+      ],
+      "qwen2.5:3b": [
+        -0.0089,
+        -0.0982,
+        0.0804
+      ],
+      "gemma2:2b": [
+        -0.0357,
+        -0.1429,
+        0.0625
+      ]
+    },
+    "verdict": "INCONCLUSIVE",
+    "oracle_minus_arm": [
+      0.1964,
+      0.119,
+      0.2738
+    ]
+  },
+  "oracle_beaten": {
+    "no_memory": [],
+    "vector": [],
+    "session_cover": [],
+    "decompose": []
+  },
+  "cost": {
+    "rows": 1680,
+    "calls": 5796.0,
+    "prompt_tokens": 12352543.0,
+    "completion_tokens": 60092.0,
+    "model_seconds": 52233.9
+  },
+  "commit": "287bb32021f9835c3f728c3d9e584a640b9defc3"
+}
