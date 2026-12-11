@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 ## [Unreleased]
 
 ### Security
+- F24: `adapters.transcripts.ingest_transcript` records each transcript with its
+  own origin (`ingested_from: transcript:<task_id>#<episode id>`) unless the
+  caller names one. One transcript flagged by the ingest screen no longer marks
+  the ingesting agent as a hostile source, so its other transcripts stay
+  trusted and actionable. On real chat histories the old behaviour hid 28% of
+  users' memory; the same per-session attribution measured +0.621
+  [+0.455, +0.788] on the affected histories (LV3).
 - Current-format OpenAI keys (`sk-proj-`, `sk-svcacct-`, `sk-admin-`) and GitHub
   fine-grained tokens (`github_pat_`) are high-severity patterns, so a memory
   holding one is quarantined on write. Before, only the medium-severity entropy
