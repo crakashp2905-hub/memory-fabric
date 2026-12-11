@@ -143,12 +143,12 @@ perfectly well.
 
 | Capability | Measured |
 |---|---|
-| A retraction follows a memory into other stores and drives acting-on-withdrawn-knowledge to zero | **17% → 0%** under both sharing policies, 240 decisions per arm ([PB2](../research/results/phase-b-federated-agents.md)) |
-| Contradiction is preserved rather than collapsed | P(correct) **0.905 → 1.000**, recovery from a wrong belief **24% → 100%**, at *lower* cost ([H4b](../research/SCORECARD.md)) |
+| A retraction follows a memory into other stores and drives acting-on-withdrawn-knowledge to zero | **17% → 0%** under both sharing policies, 240 decisions per arm ([PB2](research/results/phase-b-federated-agents.md)) |
+| Contradiction is preserved rather than collapsed | P(correct) **0.905 → 1.000**, recovery from a wrong belief **24% → 100%**, at *lower* cost ([H4b](research/SCORECARD.md)) |
 | A premise can be invalidated without destroying independently justified conclusions | Lose one of two independent premises and the conclusion stays active; lose both and it is contested, never deleted |
-| A re-ingested copy does not become independent support | Product matches the oracle on both splits ([P2b](../research/results/p2b-copy-recognition.md)) |
-| Causal value of a memory is estimable | ρ **0.76** against a naive 0.47, 8% overhead ([H1](../research/SCORECARD.md)) |
-| Historical deterministic TeamWorld comparison | Original P3b reported **86%** of measured headroom; it is not the current release baseline. The exact current 50-agent run is **0.584** task success with zero stale actions ([current reproduction](../research/results/grand-50-agent-baseline-reproduction-v2.md), [P3b](../research/results/p3b-agent-teams.md), [claims ledger](../research/results/CLAIMS_LEDGER.md)) |
+| A re-ingested copy does not become independent support | Product matches the oracle on both splits ([P2b](research/results/p2b-copy-recognition.md)) |
+| Causal value of a memory is estimable | ρ **0.76** against a naive 0.47, 8% overhead ([H1](research/SCORECARD.md)) |
+| Historical deterministic TeamWorld comparison | Original P3b reported **86%** of measured headroom; it is not the current release baseline. The exact current 50-agent run is **0.584** task success with zero stale actions ([current reproduction](research/results/grand-50-agent-baseline-reproduction-v2.md), [P3b](research/results/p3b-agent-teams.md), [claims ledger](research/results/CLAIMS_LEDGER.md)) |
 | It holds up operationally | Every concurrency, scale and failure condition passes ([P4](../research/results/p4-envelope.md)) |
 | Content erased while accountability survives | Crypto-erasure, keys optionally outside the database |
 | The log is tamper-**evident**, not merely append-only | Hash chain plus external checkpoints |
@@ -161,8 +161,8 @@ expensive way.
 
 - **It does not retrieve better than plain lexical search.** On an external corpus the shipped hashing embedder scored **0.315 against lexical's 0.621**. Retrieval quality is not the product.
 - **It cannot decide what to forget from outcome evidence.** Five results, all losses: credit-driven retention killed; governed memory **0.283 against a pooled vector store's 0.583**; genuine leave-one-out attribution **0.483 against withdrawing nothing at 0.608**; selective sharing killed. The product now *warns against* quarantine-on-failure in the CLI, because blaming what was in context destroys more correct memory than wrong.
-- **It cannot reliably say "I don't know."** Four signal families eliminated; the fifth is real but unshippable at **best F1 0.206**. A typed decision model with calibrated probabilities was tried and lost to a one-line lexical score (**AUC 0.629 against 0.711**), and recalibration provably cannot fix that — a monotone rescaling cannot change a threshold-free metric ([X2b](../research/results/x2b-recalibration.md)).
-- **It cannot reach a rule that names neither the thing nor the place asked about**, except through an explicit admission rule. Extraction at ingest scored **0.000** against a bar of 0.400 ([X1](../research/results/x1-extraction.md)); a scoped-adjustment admission rule then took the same family **0.000 → 1.000 on dev and 0.000 on test** ([X3](../research/results/x3-scoped-adjustments.md)).
+- **It cannot reliably say "I don't know."** Four signal families eliminated; the fifth is real but unshippable at **best F1 0.206**. A typed decision model with calibrated probabilities was tried and lost to a one-line lexical score (**AUC 0.629 against 0.711**), and recalibration provably cannot fix that — a monotone rescaling cannot change a threshold-free metric ([X2b](research/results/x2b-recalibration.md)).
+- **It cannot reach a rule that names neither the thing nor the place asked about**, except through an explicit admission rule. Extraction at ingest scored **0.000** against a bar of 0.400 ([X1](research/results/x1-extraction.md)); a scoped-adjustment admission rule then took the same family **0.000 → 1.000 on dev and 0.000 on test** ([X3](research/results/x3-scoped-adjustments.md)).
 - **It does not accept concurrent writers.** SQLite with WAL: concurrent readers are fine, concurrent writers are not supported and not tested.
 - **Its HTTP surface has one shared token and no user model.** The library *does* have identity — signed, expiring per-agent credentials — but the two have not been joined up. Put it behind something with a user model.
 - **The database is not encrypted, only the content**, and erasure cannot reach an older backup.
@@ -191,7 +191,7 @@ pre-register a minimum detectable effect.
 **That the governed configuration is worth having.** Still open, and honestly
 so. The losses in §9 all used withdrawal-on-failure, which the product no
 longer recommends; whether the *recommended* configuration beats a pooled store
-has not been established. The attempt ([X4](../research/results/x4-governed-vs-pooled.md))
+has not been established. The attempt ([X4](research/results/x4-governed-vs-pooled.md))
 was **abandoned** under its own clause because the test world turned out to
 have almost no headroom — perfect memory selection there is worth at most **5
 points** over cosine similarity. That is a statement about the venue, not an
@@ -209,7 +209,7 @@ gates are developer experience and release qualification.
 
 - [README.md](../README.md) — the guarantees, with evidence links
 - [AGENTS.md](../AGENTS.md) — the constitution; read principles 8a–8d before designing an experiment
-- [SPEC.md](../SPEC.md) — the memory record and schema versioning
+- [SPEC.md](SPEC.md) — the memory record and schema versioning
 - [docs/INVARIANTS.md](INVARIANTS.md) — the 14 integrity invariants and the fault matrix
-- [DEPLOYMENT.md](../DEPLOYMENT.md) — capacity, operations, and §6's plain list of what this is not ready for
-- [research/SCORECARD.md](../research/SCORECARD.md) — every hypothesis and its verdict, including the killed ones
+- [DEPLOYMENT.md](DEPLOYMENT.md) — capacity, operations, and §6's plain list of what this is not ready for
+- [docs/research/SCORECARD.md](research/SCORECARD.md) — every hypothesis and its verdict, including the killed ones

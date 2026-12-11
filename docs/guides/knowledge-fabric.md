@@ -63,7 +63,7 @@ Python callers can use `knowledge_compiler.compile_markdown` then pass its tree
 to `docsource.import_document`. Heading paths are deterministic and hierarchical.
 Fenced code and tables are preserved as text. This does not extract typed entities,
 interpret tables, support PDF pages, or establish corpus completeness. See the
-[implementation status and ADR](../MF2_IMPLEMENTATION_STATUS.md).
+[implementation status and ADR](../../archive/docs/MF2_IMPLEMENTATION_STATUS.md).
 
 ## Local CSV, HTML, DOCX and PDF sources
 

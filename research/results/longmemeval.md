@@ -7,7 +7,7 @@ questions, the gap every internal measurement has reported: **the fabric
 essentially never says it does not know.**
 
 - **Benchmark:** [LongMemEval](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) — 500 questions, turn-level gold evidence written by its authors
-- **Found via** [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight); see [HINDSIGHT.md](../HINDSIGHT.md)
+- **Found via** [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight); see [HINDSIGHT.md](../../docs/research/HINDSIGHT.md)
 - **Runs:** 2026-10-12, `python -m experiments.longmemeval_bench`, k=10
 - **Retrieval stage only.** The paper and Hindsight report end-to-end QA accuracy with a model reading the context, so **those numbers and these are not comparable**
 - Nothing is tuned on this benchmark
@@ -18,7 +18,7 @@ essentially never says it does not know.**
 > `725ccb2`): `lexical` turn recall **0.750**, session recall **0.919** on all 500 `s` histories, with
 > hostile-source withholding on as shipped. Before S1 that setting withheld whole histories (0.08 turn
 > recall on a sample); after it, the default costs 0.003, about what the ~0.08% of turns the screen
-> still holds would explain ([s1-screen-false-positives.md](s1-screen-false-positives.md)).
+> still holds would explain ([s1-screen-false-positives.md](../../docs/research/results/s1-screen-false-positives.md)).
 
 ## 1. The realistic split — 500 instances, median 491 turns a history
 
@@ -232,7 +232,7 @@ not transfer to the embedder SciFact recommends.
 
 **Abstention is identical across all five arms at 0.067**, trained arms
 included — one more confirmation that it is not a retrieval-side property
-([abstention-signals.md](abstention-signals.md)).
+([abstention-signals.md](../../docs/research/results/abstention-signals.md)).
 
 ## 6. The oracle split is too small to be a retrieval test
 

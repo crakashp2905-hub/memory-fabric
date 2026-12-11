@@ -285,7 +285,7 @@ class TestBackupTakenBeforeErasure(ErasureCase):
     def test_an_older_backup_still_holds_the_content(self) -> None:
         """Stated rather than hidden: crypto-erasure cannot reach a copy made
         before the key was destroyed. Retention of backups is an operational
-        control, and DEPLOYMENT.md says so.
+        control, and docs/DEPLOYMENT.md says so.
         """
         from memory_fabric.cli import main
 

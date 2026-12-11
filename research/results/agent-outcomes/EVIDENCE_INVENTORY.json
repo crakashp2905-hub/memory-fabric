@@ -387,6 +387,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -399,6 +400,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -411,6 +413,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -423,6 +426,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -435,6 +439,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -447,6 +452,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -459,6 +465,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -471,6 +478,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -483,6 +491,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -495,6 +504,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -507,6 +517,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -519,6 +530,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -530,6 +542,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -931,6 +944,7 @@
    "git_sha": "f5a3b8b822cf903245503ca773b7bdb00c841c45",
    "missing": [
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -941,6 +955,7 @@
    "git_sha": "9260e482e05831db72afdada5820220448c15003",
    "missing": [
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -2004,6 +2019,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -2215,6 +2231,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2227,6 +2244,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2239,6 +2257,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2251,6 +2270,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -2262,6 +2282,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2274,6 +2295,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2286,6 +2308,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2298,6 +2321,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2310,6 +2334,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2322,6 +2347,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2334,6 +2360,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -2994,6 +3021,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3267,6 +3295,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3277,6 +3306,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3287,6 +3317,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3297,6 +3328,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3410,6 +3442,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3421,6 +3454,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3433,6 +3467,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3444,6 +3479,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3455,6 +3491,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3466,6 +3503,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3477,6 +3515,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3488,6 +3527,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3499,6 +3539,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3510,6 +3551,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3522,6 +3564,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3534,6 +3577,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3546,6 +3590,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3557,6 +3602,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash"
    ],
    "population": "synthetic_scripted",
@@ -3568,6 +3614,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3580,6 +3627,7 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],
@@ -3629,6 +3677,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",
@@ -3639,6 +3688,7 @@
    "git_sha": null,
    "missing": [
     "dataset_digest",
+    "prereg",
     "prompt_hash"
    ],
    "population": "unclassified",

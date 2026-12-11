@@ -1,4 +1,4 @@
-"""Memory Fabric: the public facade, per SPEC.md section 6.
+"""Memory Fabric: the public facade, per docs/SPEC.md section 6.
 
 Everything a caller does becomes an event first and state second. State is a
 projection that can be thrown away and rebuilt, which is what makes the audit

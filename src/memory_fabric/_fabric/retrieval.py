@@ -336,8 +336,8 @@ class RetrievalMixin(FabricCore):
         `vector` reproduces the pre-2026-10-11 behaviour exactly, for anyone
         who needs the old ranking while validating.
 
-        Numbers: `research/results/scifact-external.md` and
-        `research/results/relevance-v1-real-embedder.md`.
+        Numbers: `docs/research/results/scifact-external.md` and
+        `docs/research/results/relevance-v1-real-embedder.md`.
         """
         mode = method or self.retrieval_mode
         if mode == "auto":
@@ -476,7 +476,7 @@ class RetrievalMixin(FabricCore):
         0.752 to 0.795 nDCG@3 on dev and 0.658 to 0.732 on the frozen test
         split, with critical-memory omission falling from 0.214 to 0.143. Both
         can be switched off; the numbers are in
-        `research/results/relevance-v1-ceiling.md` so the choice is informed.
+        `docs/research/results/relevance-v1-ceiling.md` so the choice is informed.
 
         **`as_of` does not default**, and cannot. Defaulting it to `now` would
         make every historical question unanswerable — `temporal_drift-02` is
@@ -678,7 +678,7 @@ class RetrievalMixin(FabricCore):
         **0.000** for every arm that ranks candidates independently, against an
         oracle's 1.000, and a coverage-greedy selector scored 0.000 too because
         a connector's marginal query-term coverage is zero
-        (`research/results/p2-context-sufficiency.md`). Premise promotion lifts
+        (`docs/research/results/p2-context-sufficiency.md`). Premise promotion lifts
         the same family from 0.330 to 0.519 nDCG and cannot start from a query
         that matches nothing, because it promotes a parent only once the child
         has already ranked.
@@ -861,7 +861,7 @@ class RetrievalMixin(FabricCore):
         site asked about, so it is **not similar to the query** and no ranking
         can surface it. Its applicability is a property of what it *excludes*,
         which is a fact about the record rather than a relation between two
-        memories (`research/results/relations-ceiling.md` section 3).
+        memories (`docs/research/results/relations-ceiling.md` section 3).
 
         **Admitted inside the exposed set, which the first version was not.**
         A default has no similarity score to compete on, so the first version
@@ -911,7 +911,7 @@ class RetrievalMixin(FabricCore):
         # equally and only the query says which applies. Admitting defaults
         # alone left every adjustment unreachable, which is why X1's mechanism
         # scored 0.000 with correct extractions
-        # (`research/results/x1-extraction.md` section 11).
+        # (`docs/research/results/x1-extraction.md` section 11).
         candidates = list(extracting.applicable_defaults(records, wanted))
         candidates += [
             memory_id
@@ -979,7 +979,7 @@ class RetrievalMixin(FabricCore):
         measurement is a ceiling given perfect declarations, because the two
         families they target are text its own generators wrote and a pattern
         fitted to that phrasing would pass by construction
-        (`research/results/relations-ceiling.md`).
+        (`docs/research/results/relations-ceiling.md`).
         """
         self._require(subject_memory_id)
         self._require(object_memory_id)

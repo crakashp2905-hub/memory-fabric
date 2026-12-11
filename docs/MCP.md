@@ -114,7 +114,7 @@ are written at private scope, and an unvalidated memory is never shared.
 
 ## 4. Rendering, and why `compact` is the default
 
-[X5](../research/results/x5-context-rendering.md) rendered one retrieval four
+[X5](research/results/x5-context-rendering.md) rendered one retrieval four
 ways over 640 paired episodes. The library's full rendering — per-memory
 `[id | type | evidence | state]` headers plus an instruction to prefer
 well-evidenced memories — cost **7.0 points of task success** against plain

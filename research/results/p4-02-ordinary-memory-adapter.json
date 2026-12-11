@@ -25,6 +25,6 @@
   "file_sha256": {
     "examples/memory_vs_json.py": "578d5285c89a4cf9808365303f28b1ce98beb3f8e7cc8f3eac1fa70879452786",
     "tests/test_examples_run.py": "ac75373f418c4de520193dd549cf9d36fbce996e2ecb384455bded2ded955c41",
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "21088d6dbd087fa1374d41f938ab043f25b652602cca5f2a6d2b5de7d320c3fc"
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md": "21088d6dbd087fa1374d41f938ab043f25b652602cca5f2a6d2b5de7d320c3fc"
   }
 }

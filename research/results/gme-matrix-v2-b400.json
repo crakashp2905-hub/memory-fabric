@@ -1,7 +1,7 @@
 {
   "experiment": "gme-matrix",
   "metric_version": 2,
-  "prereg": "research/prereg/gme-matrix.md, gme-matrix-v2.md",
+  "prereg": "docs/research/prereg/gme-matrix.md, gme-matrix-v2.md",
   "budget_tokens": 400,
   "k": 20,
   "seeds": [

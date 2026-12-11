@@ -176,7 +176,7 @@
       "quality_mean_utility_difference": -0.1
     }
   ],
-  "cost_quality_protocol": "research/prereg/cdm-r8-cost-quality-pareto.md",
+  "cost_quality_protocol": "docs/research/prereg/cdm-r8-cost-quality-pareto.md",
   "csv_sha256": "d8fffaa67354ff22e5c1b0b0068091e6d0d8196be91d231a29028fade7798656",
   "generator_sha256": "0208986d88c29fe2581fbc26117c366ee6f8de9cc1a8d9d8aa919cf842017828",
   "known_limitations": [
@@ -220,7 +220,7 @@
       "quality_mean_utility_difference": 0.125
     }
   ],
-  "preregistration": "research/prereg/cdm-r8-cost-quality-pareto.md",
+  "preregistration": "docs/research/prereg/cdm-r8-cost-quality-pareto.md",
   "preregistration_sha256": "59aa94df1b6dab97bd001ce26a9ccf5ac5b6a20a5e2554e496c67f17fed44f84",
   "report_sha256": "6e0e08a73a3bafca8dc674fd7d55bee138625967c21d210a5a132a661002d16c",
   "schema": "cdm-attribution-benchmark-v1",

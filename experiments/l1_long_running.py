@@ -1,6 +1,6 @@
 """L1 — a long-running task: a plain vector store against MemoryFabric.
 
-Registered in `research/prereg/l1-long-running-task.md` before this file
+Registered in `docs/research/prereg/l1-long-running-task.md` before this file
 existed. Deterministic; known answers.
 
     python -m experiments.l1_long_running

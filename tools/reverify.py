@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "REVERIFY.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "REVERIFY.md"
 OUT_JSON = ROOT / "research" / "results" / "REVERIFY.json"
 VOLATILE = {"commit", "wall_s", "seconds", "elapsed_s", "machine", "python", "platform", "run",
             "latency_ms", "p50_ms", "p95_ms", "p99_ms", "built_at", "note", "base_ref", "time_s",

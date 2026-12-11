@@ -210,9 +210,9 @@ def main() -> int:
     prereg = Path(__file__).resolve().parents[1] / "research" / "prereg" / \
         "cdm-r8-cost-quality-pareto.md"
     manifest.update({"generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "preregistration": "research/prereg/cdm-r8-cost-quality-pareto.md",
+        "preregistration": "docs/research/prereg/cdm-r8-cost-quality-pareto.md",
         "preregistration_sha256": hashlib.sha256(prereg.read_bytes()).hexdigest(),
-        "cost_quality_protocol": "research/prereg/cdm-r8-cost-quality-pareto.md",
+        "cost_quality_protocol": "docs/research/prereg/cdm-r8-cost-quality-pareto.md",
         "configuration_sha256": hashlib.sha256(json.dumps({
             "seeds": args.seeds, "comparison_contract": result["comparison_contract"],
             "arms": sorted(result["arms"]),

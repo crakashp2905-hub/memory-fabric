@@ -1,6 +1,6 @@
 """U1 — H4c on real data: when a user's fact changed, does keeping both versions with dates help?
 
-Registration: research/prereg/u1-lme-knowledge-updates.md.
+Registration: docs/research/prereg/u1-lme-knowledge-updates.md.
 
 H4c tested, on a planted world, whether preserving a dissenting memory beats
 collapsing to the majority. LongMemEval's knowledge-update questions are the

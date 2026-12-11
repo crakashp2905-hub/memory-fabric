@@ -1,6 +1,6 @@
 {
  "schema_id": "memory-fabric.checklist-ledger.v1",
- "spec": "docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md",
+ "spec": "archive/docs/checklists/AGENT_VALIDATION_CHECKLIST_2026-11-20.md",
  "spec_sha256": "0f77cdd8ebf9e55613df9c82b8499407135877e0dfd626a764efaa4b5f84d268",
  "tasks": {
   "W01-01": {
@@ -116,7 +116,7 @@
   "W01-10": {
    "status": "TESTED",
    "evidence": [
-    "research/results/agent-outcomes/baseline-70e34c8/BASELINE.md",
+    "docs/research/results/agent-outcomes/baseline-70e34c8/BASELINE.md",
     "research/results/agent-outcomes/baseline-70e34c8/baseline.json",
     "research/results/agent-outcomes/baseline-70e34c8/local-test-run.json"
    ],
@@ -515,7 +515,7 @@
     "tests/test_outcome_worlds_extra_and_baselines.py::TemporalValidity"
    ],
    "verified_sha": "42af56dc87a1285ed00388146f4b2a5a67f0ce9d",
-   "note": "Valid-time policy answers history and action-now; timeless-contradiction and latest-known controls fail. Rows: research/results/agent-outcomes/DEV_RESULTS_W05_W11.md."
+   "note": "Valid-time policy answers history and action-now; timeless-contradiction and latest-known controls fail. Rows: docs/research/results/agent-outcomes/DEV_RESULTS_W05_W11.md."
   },
   "W05-08": {
    "status": "IMPLEMENTED",
@@ -1468,7 +1468,7 @@
     "tests/test_outcome_scorecard.py::Scorecard::test_an_arm_above_the_ceiling_fails"
    ],
    "verified_sha": "05ced0e3c556360111bc5c6cfa7f7a295eb561a4",
-   "note": "Decision computed into JSON before Markdown; scripted evidence HOLD at best. Development scorecard: research/results/agent-outcomes/SCRIPTED_SCORECARD_DEV.md (HOLD)."
+   "note": "Decision computed into JSON before Markdown; scripted evidence HOLD at best. Development scorecard: docs/research/results/agent-outcomes/SCRIPTED_SCORECARD_DEV.md (HOLD)."
   },
   "W14-01": {
    "status": "TESTED",
@@ -1603,7 +1603,7 @@
    "status": "TESTED",
    "evidence": [
     "benchmarks/outcome_arms.py",
-    "research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md"
+    "docs/research/results/agent-outcomes/SCRIPTED_ARMS_DEV.md"
    ],
    "tests": [
     "tests/test_outcome_arms.py::OracleAndControls::test_no_arm_beats_the_ceiling_and_a7_is_never_a_contrast"
@@ -1617,7 +1617,7 @@
     "benchmarks/outcome_ablation.py"
    ],
    "verified_sha": "05ced0e3c556360111bc5c6cfa7f7a295eb561a4",
-   "note": "Memory x recovery factorial with main effects and interaction per family (tested); correction propagation, source independence and retrieval method are not separable factors here and are listed as not run. Rows: research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md."
+   "note": "Memory x recovery factorial with main effects and interaction per family (tested); correction propagation, source independence and retrieval method are not separable factors here and are listed as not run. Rows: docs/research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md."
   },
   "W15-04": {
    "status": "TESTED",
@@ -1641,7 +1641,7 @@
     "tests/test_outcome_ablation.py::Headroom"
    ],
    "verified_sha": "05ced0e3c556360111bc5c6cfa7f7a295eb561a4",
-   "note": "A3-optimal and no-headroom tasks excluded from targets; measured A5-A3 bounded by attainable headroom. Rows: research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md (8/40 improvable over A3)."
+   "note": "A3-optimal and no-headroom tasks excluded from targets; measured A5-A3 bounded by attainable headroom. Rows: docs/research/results/agent-outcomes/SCRIPTED_ABLATION_DEV.md (8/40 improvable over A3)."
   },
   "W15-06": {
    "status": "BLOCKED_EXTERNAL",

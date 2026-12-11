@@ -10,7 +10,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research" / "claims.json"
 OUT_JSON = ROOT / "research" / "results" / "CLAIMS_LEDGER.json"
-OUT_MD = ROOT / "research" / "results" / "CLAIMS_LEDGER.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "CLAIMS_LEDGER.md"
 REQUIRED = {"id", "claim", "class", "source", "evidence", "dataset", "model",
             "commit_field", "verdict", "limitation", "expected_commit",
             "expected_evidence_sha256", "quantitative_assertions"}
@@ -93,7 +93,7 @@ def build() -> dict[str, Any]:
 def markdown(data: dict[str, Any]) -> str:
     lines = ["# Claims-to-evidence ledger", "", "Generated from `research/claims.json`. Every quantitative statement is bound to exact evidence bytes, the recorded run commit, and registered value/denominator assertions; a missing or changed field prevents SUPPORTED status.", "", "| ID | claim status | verdict | evidence / commit | limitation |", "|---|---|---|---|---|"]
     for row in data["claims"]:
-        evidence = f"[{row['evidence']}]({'../../' + row['evidence']}) @ `{str(row['commit'])[:12]}`"
+        evidence = f"[{row['evidence']}]({'../../../' + row['evidence']}) @ `{str(row['commit'])[:12]}`"
         lines.append(f"| `{row['id']}` | **{row['claim_status']}** | **{row['verdict']}** | {evidence} | {row['limitation']} |")
     return "\n".join(lines) + "\n"
 

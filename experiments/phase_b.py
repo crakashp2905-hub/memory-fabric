@@ -98,7 +98,7 @@ ARMS = (
 )
 PROPAGATING = ("share_all_propagate", "share_overlap_propagate")
 REPUTATION_ARMS = ("share_all_reputation",)
-"""PB3's arm, registered separately in research/prereg/pb3-reputation-live.md.
+"""PB3's arm, registered separately in docs/research/prereg/pb3-reputation-live.md.
 Kept out of ARMS so the Phase B run as registered is unchanged."""
 BASE_POLICY = {
     "share_all_propagate": "share_all",

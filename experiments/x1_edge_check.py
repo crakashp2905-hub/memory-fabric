@@ -19,7 +19,7 @@ Two statements per model, which is cheap enough to run for every candidate:
 * `h3`, what it modifies -- *"Vehicles with the standard axle set run 4.0 bar in summer."*
 
 A model passes only if `infer_relations` returns the `h4 QUALIFIES h3` edge
-from its own two records. `research/results/relations-ceiling.md` measured that
+from its own two records. `docs/research/results/relations-ceiling.md` measured that
 this edge takes `multi_hop_4` from 0.000 to 1.000, so a model that cannot
 produce it cannot move the primary at all, whatever it scores on class.
 """
@@ -136,7 +136,7 @@ def to_markdown(result: Mapping[str, Any]) -> str:
         "",
         "A model that cannot produce this edge cannot move `multi_hop_4` at "
         "all, whatever it scores on classification: "
-        "`research/results/relations-ceiling.md` measured that this one edge "
+        "`docs/research/results/relations-ceiling.md` measured that this one edge "
         "takes the family from 0.000 to 1.000.",
     ]
     return "\n".join(lines)

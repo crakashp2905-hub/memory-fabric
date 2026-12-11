@@ -91,7 +91,7 @@ ARMS = ("baseline", "extraction", "declared", "adjust_declared",
         "adjust_extracted", "oracle")
 
 # X3's admission rule, registered in
-# `research/prereg/x3-scoped-adjustments.md`. The fixture's own structure for
+# `docs/research/prereg/x3-scoped-adjustments.md`. The fixture's own structure for
 # the one memory the family turns on, so `adjust_declared` measures the
 # admission rule with extraction held perfect, and `adjust_extracted` measures
 # it with the records a model actually produces.
@@ -144,7 +144,7 @@ def load_cache(extractor: Any, path: pathlib.Path) -> int:
     models would make the result a property of whichever ran first, and the
     mode belongs in the key for the same reason: schema-constrained and
     free-form decoding produce different records from the same statement, as
-    the two measurements in `research/results/x1-extraction.md` sections 2 and
+    the two measurements in `docs/research/results/x1-extraction.md` sections 2 and
     8 show directly. A mixed cache is a mixed arm.
     """
     if not path.exists():

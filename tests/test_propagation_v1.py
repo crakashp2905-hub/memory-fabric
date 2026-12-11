@@ -230,7 +230,7 @@ class TestRules(unittest.TestCase):
         and carried the note: *if a change makes this fail, the product gained
         the ability, which is a result and needs its own write-up -- not a test
         to be deleted.* It failed. The write-up is
-        `research/results/p2b-copy-recognition.md`, and this is the inverted
+        `docs/research/results/p2b-copy-recognition.md`, and this is the inverted
         assertion.
 
         The recognition happens at **write** time, not in any propagation rule,

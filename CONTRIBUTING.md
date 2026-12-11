@@ -6,6 +6,37 @@ The implementation uses `src/memory_fabric`. Use `python -m pip install -e .` fo
 interactive development. Source test packages add that source root explicitly;
 clean-wheel acceptance clears source-path overrides and runs outside the checkout.
 
+## Repository layout
+
+| folder | what it holds |
+|---|---|
+| [`src/memory_fabric/`](src/memory_fabric/) | The product: library, CLI, servers and dashboard. The only code in the `memory-fabric` wheel |
+| [`tests/`](tests/) | The test suite for the product, the tools and the research harnesses |
+| [`docs/`](docs/README.md) | Every current document: guides, reference, operations, architecture, the schema spec and the roadmap |
+| [`examples/`](examples/README.md) | Runnable integration examples |
+| [`deploy/`](deploy/), `Dockerfile` | Docker, Compose and Helm |
+| [`labs/`](labs/README.md) | `memory-fabric-labs`, the separately released research package (causal replay, Vega) |
+| [`memeval/`](memeval/), [`benchmarks/`](benchmarks/) | The evaluation library and the benchmark harnesses |
+| [`experiments/`](experiments/) | Registered experiment harnesses. Each writes its raw rows to `research/results/` |
+| [`research/`](research/) | Research data: raw result rows, JSON records, registrations in machine form |
+| [`docs/research/`](docs/research/SCORECARD.md) | Research write-ups: pre-registrations, result reports and the scorecard |
+| [`qualification/`](qualification/), [`product/`](product/) | Release qualification records and the capability registry (reports in [`docs/qualification/`](docs/qualification/)) |
+| [`tools/`](tools/) | Generators, checkers and the release gate used by CI |
+| [`archive/`](archive/README.md) | Retired code and superseded documents, kept for history. Not built, linted or tested |
+
+Only files that tools look for at the root stay there: README, AGENTS.md,
+CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, LICENSE and the build files.
+Everything else that is prose goes in `docs/`; the only other Markdown files are the
+package READMEs (`examples/`, `labs/`, `memeval/`, `archive/`). Data stays beside the
+code that produces it, so a research report is in `docs/research/results/` and its raw
+rows are in `research/results/`. Some experiment scripts still write their report next
+to their rows when given an output directory; move the `.md` under `docs/` when you
+commit it. The exception is a document that hash-pinned code or a run record reads by
+path (56 preregistrations and reports): it stays in `research/` where that record expects
+it, because moving it would break the evidence. Retire material by moving it to
+`archive/` and listing it in [archive/README.md](archive/README.md), not by
+deleting it.
+
 ## Before you push
 
 ```bash
@@ -18,7 +49,7 @@ Some documents are **generated**, and CI fails if they are stale:
 
 | document | regenerate with |
 |---|---|
-| `STABILITY.md` tier lists | `python tools/gen_stability.py` |
+| `docs/STABILITY.md` tier lists | `python tools/gen_stability.py` |
 | `docs/API.md`, `docs/CLI.md` | `python tools/gen_reference.py` |
 | test counts in README.md and docs/VALIDATION.md | `python tools/count_tests.py --write` |
 
@@ -33,18 +64,18 @@ Some documents are **generated**, and CI fails if they are stale:
   explained in `docs/TROUBLESHOOTING.md`;
 - user-facing documents describe the product, not the research behind it:
   no links into `research/`, no experiment ids
-  (`tests/test_user_docs_no_research.py`). Research belongs in `research/`
+  (`tests/test_user_docs_no_research.py`). Research belongs in `docs/research/`
   and the maintainer documents.
 
 A change to behaviour updates every affected document in the same commit,
 including the CHANGELOG.
 
 ## Adding a feature
-1. Name the milestone in [ROADMAP.md](ROADMAP.md) it belongs to. If its gate hasn't passed, the feature waits.
-2. If it changes the memory schema or event types, update [SPEC.md](SPEC.md), bump `schema_version`, and add a migration.
+1. Name the milestone in [docs/ROADMAP.md](docs/ROADMAP.md) it belongs to. If its gate hasn't passed, the feature waits.
+2. If it changes the memory schema or event types, update [docs/SPEC.md](docs/SPEC.md), bump `schema_version`, and add a migration.
 3. Add unit tests. For estimators or policies, also add known-answer tests on RuleWorld.
 4. A change to the store's behaviour goes in the service that owns it
-   (`memory-fabric/_fabric/`, table in ARCHITECTURE.md §6), not in
+   (`memory-fabric/_fabric/`, table in docs/ARCHITECTURE.md §6), not in
    `fabric.py`. A new public `Memory Fabric` method is added to
    `tests/data/memory-fabric_api.json`, deliberately.
 5. A new security guard (a tenant, visibility, signature, grant or limit
@@ -56,10 +87,10 @@ including the CHANGELOG.
    `docs/TROUBLESHOOTING.md`. If it adds a CLI option, give it help text.
 
 ## Adding an experimental mechanism
-1. Write a pre-registration in `research/prereg/<id>.md`: hypothesis, primary metric, threshold, baselines, seeds, expected cost.
+1. Write a pre-registration in `docs/research/prereg/<id>.md`: hypothesis, primary metric, threshold, baselines, seeds, expected cost.
 2. Implement it behind the relevant protocol (estimator, exposure policy, conflict detector, firewall policy), not as a special case.
-3. Run the baselines and ablations from [EVALUATION.md](EVALUATION.md).
-4. Record the decision (proceed / kill / pivot) in `research/decisions/`.
+3. Run the baselines and ablations from [docs/EVALUATION.md](docs/EVALUATION.md).
+4. Record the decision (proceed / kill / pivot) in `docs/research/decisions/`.
 
 ## Graduating from research to product
 A mechanism moves into the stable SDK only when it has:

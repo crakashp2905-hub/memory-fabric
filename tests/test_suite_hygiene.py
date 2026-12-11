@@ -40,15 +40,15 @@ class TestMutationJobInstallsEveryPackageItsMutantsNeed(unittest.TestCase):
                     needed_packages.add("neural")
                 elif test_module.split(".")[-1].startswith("test_"):
                     needed_packages.add("")  # the core/tests tree itself
-        self.assertIn("neural", needed_packages,
-                       "expected at least one memory_fabric_neural mutant to exist")
+        # The neural package and its mutants moved to archive/neural/; no mutant may
+        # name one of its test modules again without the job installing it.
+        self.assertNotIn("neural", needed_packages,
+                         "a mutant names an archived memory_fabric_neural test module")
 
         workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
         mutation_job = workflow.split("\n  mutation:\n", 1)[1].split("\n  fresh-machine:", 1)[0]
-        if "neural" in needed_packages:
-            self.assertIn("neural", mutation_job,
-                          "the mutation job's steps must install memory-fabric-neural: at "
-                          "least one mutant's test module needs it")
+        self.assertIn("pip install -e .", mutation_job,
+                      "the mutation job's steps must install the core package its mutants test")
 
 
 class TestRegressionGatesAndDeliberatelyBrokenControls(unittest.TestCase):

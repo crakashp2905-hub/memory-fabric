@@ -1,7 +1,7 @@
 # Vega-U semantic advisor: limitations
 
 What the evidence does and does not show. Results are in
-[research/results/vega-cdm/](../research/results/vega-cdm/README.md).
+[research/results/vega-cdm/](research/results/vega-cdm/README.md).
 
 ## Measured negatives
 
@@ -47,7 +47,7 @@ What the evidence does and does not show. Results are in
 
 ## Next study (2026-11-25): what the fixes change and what stays true
 
-Evidence: [research/results/vega-cdm/next/](../research/results/vega-cdm/next/BASELINE.md).
+Evidence: [research/results/vega-cdm/next/](research/results/vega-cdm/next/BASELINE.md).
 
 - **The two PR #41 unsafe omissions are reproduced exactly** (0 row differences on re-run) and traced: the
   advisor answered p(hot) = 0.234 for "sixty-four degrees", decisively, and the arm chose `no_action`.
@@ -65,7 +65,7 @@ Evidence: [research/results/vega-cdm/next/](../research/results/vega-cdm/next/BA
   rollback. Identifiers that are not registered are never resolved into a registered sensor.
 - **A cheap deterministic reader saturates the development worlds.** Any model gain has to come from
   phrasing that the deterministic rules were not written for; the pilot split measures that headroom.
-- **The confirmatory study is on HOLD** ([VEGA_NEXT_DECISION.md](VEGA_NEXT_DECISION.md)). On unseen
+- **The confirmatory study is on HOLD** ([VEGA_NEXT_DECISION.md](../archive/docs/VEGA_NEXT_DECISION.md)). On unseen
   phrasing vega-U adds 0.06 safe success over the typed reader, but a placebo that asks it about a note
   from another world adds 0.05, so the gain is not specific to what it reads. The holdout split was not
   read.

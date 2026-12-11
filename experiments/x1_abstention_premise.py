@@ -37,7 +37,7 @@ Stratified, and for a reason this project has already paid for once: the
 LongMemEval file is **sorted by question type**, so `data[:60]` returned 60
 temporal-reasoning instances and nothing else -- a slicing artifact that looked
 like a result until the full-population number contradicted it
-(`research/results/abstention-signals.md`). Every `_abs` instance is taken,
+(`docs/research/results/abstention-signals.md`). Every `_abs` instance is taken,
 because there are only 30; the answerable comparison group is drawn round-robin
 over the question types.
 """
@@ -193,7 +193,7 @@ def auc(positive: Sequence[float], negative: Sequence[float]) -> float | None:
     Reported **beside** Cohen's d and trusted over it, because this project has
     already been fooled by exactly the pair of numbers below: a signal with
     d=0.68 on a sample turned out to have AUC 0.319 on the full population, and
-    the d was a slicing artifact (`research/results/abstention-signals.md`). A
+    the d was a slicing artifact (`docs/research/results/abstention-signals.md`). A
     standardised mean difference says the centres differ; only AUC says whether
     a threshold could separate the two groups. 0.5 is a coin flip.
     """

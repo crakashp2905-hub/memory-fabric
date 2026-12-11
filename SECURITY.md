@@ -122,8 +122,8 @@ can read. **Erasure removes the content, not the accountability.**
 
 Four limits, stated rather than implied:
 
-- **The cipher is authenticated.** New content is sealed with AES-256-GCM when `cryptography` is installed, and with HMAC-SHA256 counter mode plus an encrypt-then-MAC tag otherwise — the zero-dependency default. The original unauthenticated `enc:v1` envelope is read-only and never written again; details and history are in the bullets below and in SPEC.md §0.6.0.
-- **By default the keys are in the same file as the ciphertext.** That makes erasure *possible* and does nothing against an attacker who has the file. Production deployments should keep keys outside the database — see *Key custody* below and [DEPLOYMENT.md](DEPLOYMENT.md).
+- **The cipher is authenticated.** New content is sealed with AES-256-GCM when `cryptography` is installed, and with HMAC-SHA256 counter mode plus an encrypt-then-MAC tag otherwise — the zero-dependency default. The original unauthenticated `enc:v1` envelope is read-only and never written again; details and history are in the bullets below and in docs/SPEC.md §0.6.0.
+- **By default the keys are in the same file as the ciphertext.** That makes erasure *possible* and does nothing against an attacker who has the file. Production deployments should keep keys outside the database — see *Key custody* below and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - **Erasure is terminal for a memory's content.** `revise` is refused once content has been erased: writing a new version under the same id would make it readable again and defeat the erasure record. Record new information as a new memory. Found by a property-based walk, which hit the sequence (erase, then revise) and stored the new text in *plaintext*, because the destroyed key made the sealer fall back silently.
 - **Crypto-erasure cannot reach a backup taken before the key was destroyed.** Backup retention is an operational control; a test pins this behaviour rather than leaving it to be discovered.
 - **`fabric.erasure_scope(memory_id)` answers a subject-access request honestly**, in three parts. *Reached*, verified rather than asserted: the key destroyed, the log payload ciphertext, the content reading as the marker, and **both search indexes purged** — content left in an index is still matchable, which would make the erasure cosmetic exactly where a subject would notice. *Kept deliberately*: provenance, lineage, the withdrawal basis, the propagation record and the erasure event itself. *Outside this store*: backups taken before erasure hold both the ciphertext and the key; anything exported, logged or sent to a model provider left before erasure existed; and a federated copy at another store has **its own key** and must be erased there — a retraction withdraws it from use without destroying it. Those three are reported as **unknown rather than guessed**, because `doctor` cannot see them either.
@@ -177,7 +177,7 @@ and whether memory content was exposed. Do not include real credentials or
 customer data.
 
 - Acknowledged within **5 working days**.
-- Supported versions and the fix policy: [VERSIONING.md](VERSIONING.md#supported-versions).
+- Supported versions and the fix policy: [docs/VERSIONING.md](docs/VERSIONING.md#supported-versions).
 - A fix lands on the latest minor first, and is described in the CHANGELOG
   once released.
 

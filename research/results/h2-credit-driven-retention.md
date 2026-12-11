@@ -1,6 +1,6 @@
 # Result — H2: credit-driven forgetting does not beat a smoothed success rate
 
-- **Pre-registration:** [../prereg/h2-credit-driven-retention.md](../prereg/h2-credit-driven-retention.md), with a dated amendment made before any run.
+- **Pre-registration:** [../prereg/h2-credit-driven-retention.md](../../docs/research/prereg/h2-credit-driven-retention.md), with a dated amendment made before any run.
 - **Run:** 2026-10-01, 10 seeds, 2000 warm-up + 2000 evaluation episodes per arm. Raw output: [h2-run.txt](h2-run.txt).
 - **Reproduce:** `python -m experiments.h2`
 

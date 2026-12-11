@@ -83,7 +83,7 @@ class TestVectorIndex(unittest.TestCase):
         The hashing embedder matches whole tokens, so "repository" does not
         reach "repositories" and the query degenerates to a near-tie decided by
         the alphabetical tie-break. This is why the default embedder is a
-        placeholder and the real choice is deferred (ROADMAP.md, open item 8).
+        placeholder and the real choice is deferred (docs/ROADMAP.md, open item 8).
         """
         results = dict(self.index.search("searching a large repository", k=3))
         self.assertAlmostEqual(results["rg"], results["helm"], places=6)

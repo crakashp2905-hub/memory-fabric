@@ -76,4 +76,4 @@ security review, and it is not on PyPI yet. Read
 
 **How do I upgrade?**
 Every released schema replays on later versions. See
-[MIGRATION.md](MIGRATION.md) and [VERSIONING.md](../VERSIONING.md).
+[MIGRATION.md](MIGRATION.md) and [VERSIONING.md](VERSIONING.md).

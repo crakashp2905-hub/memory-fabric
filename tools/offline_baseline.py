@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_ENV = {"python", "implementation", "os", "machine", "sqlite",
                 "logical_cpus", "benchmark_threads", "benchmark_processes"}
 INPUTS = (
-    "docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md",
+    "archive/docs/MEMORY_FABRIC_OFFLINE_10_OF_10_MASTER_CHECKLIST.md",
     "research/offline_qualification/evidence.json",
     "research/claims.json",
     "benchmarks/registry.json",

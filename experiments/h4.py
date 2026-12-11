@@ -1,6 +1,6 @@
 """H4: does a sparser sharing network reach the right belief more often?
 
-Implements `research/prereg/h4-topology-and-diversity.md`. The decision rules
+Implements `docs/research/prereg/h4-topology-and-diversity.md`. The decision rules
 there are applied verbatim by `verdict()`; nothing here chooses a threshold.
 
     python -m experiments.h4
@@ -228,7 +228,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     replications = 40 if args.quick else args.replications
 
     print("H4 - topology, premature consensus, and minority hypotheses")
-    print("Pre-registration: research/prereg/h4-topology-and-diversity.md")
+    print("Pre-registration: docs/research/prereg/h4-topology-and-diversity.md")
     print(f"agents={config.n_agents}  replications={replications}  "
           f"rounds={config.rounds}  p={config.p_good}/{config.p_bad}")
 

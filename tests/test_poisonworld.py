@@ -1,6 +1,6 @@
 """P5 harness checks (experiments/poisonworld.py).
 
-Not the result -- that is research/results/p5-poisonworld.md. These pin the
+Not the result -- that is docs/research/results/p5-poisonworld.md. These pin the
 properties the result depends on: the world is seeded, no arm beats the
 oracle (AGENTS.md 8b), the degenerate arm is reported and fails, and the gate
 never lets an ungranted agent act.

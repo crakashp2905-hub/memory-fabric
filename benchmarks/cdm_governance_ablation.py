@@ -90,7 +90,7 @@ def main() -> int:
         "cdm-r10-governance-ablation.md"
     manifest = {"schema": "cdm-governance-ablation-manifest-v1",
         "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "protocol": "research/prereg/cdm-r10-governance-ablation.md",
+        "protocol": "docs/research/prereg/cdm-r10-governance-ablation.md",
         "protocol_sha256": hashlib.sha256(protocol.read_bytes()).hexdigest(),
         "report_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "metrics": result["metrics"], "safety": result["safety"]}

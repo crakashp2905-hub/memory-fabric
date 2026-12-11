@@ -8,7 +8,7 @@
   },
   "network_calls": 0,
   "output_sha256": "815d8f17d866b3ee9ff030400e77044d356dde8b979f3ee0203c1c44b579a03e",
-  "protocol": "research/prereg/cdm-r9-verifier-ablation.md",
+  "protocol": "docs/research/prereg/cdm-r9-verifier-ablation.md",
   "protocol_sha256": "a551ece35b1e2b8366fa70ac85e93e781167e427dff8e86749b94fbf88b4626e",
   "schema": "cdm-certificate-acceptance-manifest-v1",
   "source_sha256": "e2ba143b5d7cda064ca2717155854f86e343aff7a8e7192c54e248bc263d7847",

@@ -3,7 +3,7 @@
 Retrieval answers a different question: which stored memories are most like
 the query. Its scores are a ranking, and every measurement here says they are
 a poor abstention signal. Pooled AUC is 0.682 and the best threshold F1 is
-0.206 (`research/results/abstention-signals.md`). An unanswerable question
+0.206 (`docs/research/results/abstention-signals.md`). An unanswerable question
 still has near neighbours, so it still gets confident-looking results.
 
 So answerability is a separate verdict, made **after** retrieval and from

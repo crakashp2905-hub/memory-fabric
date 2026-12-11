@@ -1,6 +1,6 @@
 """P2 — context sufficiency: does the assembled set support a decision?
 
-Registered in `research/prereg/p2-context-sufficiency.md`, which fixed the
+Registered in `docs/research/prereg/p2-context-sufficiency.md`, which fixed the
 arms, the primary metric and the threshold before this selector existed.
 
 ## The selector, and why each part of it is here rather than guessed
@@ -35,7 +35,7 @@ the corpus contains abstains on none. Token presence is not evidence about a
 conjunction — on an `unanswerable` case every term of the absent tuple appears
 somewhere, in sentences about something else — and no setting between those two
 is a signal about the asked question. See
-`research/results/p2-context-sufficiency.md` section 5.
+`docs/research/results/p2-context-sufficiency.md` section 5.
 
 ## The restatement test, which does two jobs
 

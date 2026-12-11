@@ -58,7 +58,7 @@ class Candidate:
         The earlier version checked only `n_eff > 0`, which was too weak to be
         useful: a candidate with one observation outranked an unevaluated
         candidate nineteen times more relevant. Recorded at the time in
-        research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md and
+        docs/research/decisions/2026-10-10-value-ranking-ignores-uncertainty.md and
         deliberately left unfixed until the registered runs that depended on
         the old behaviour had finished.
         """
@@ -171,7 +171,7 @@ class EpsilonGreedyPolicy:
     exposed. Both directions are needed, and both carry a known propensity.
 
     The cost is real, and the exploration overhead it causes must be reported as
-    a cost in any result (EVALUATION.md section 2).
+    a cost in any result (docs/EVALUATION.md section 2).
     """
 
     id = "epsilon_greedy"

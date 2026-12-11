@@ -55,7 +55,7 @@
         "co_occurrence",
         "unstated"
       ],
-      "description": "Drawn from memory_fabric.model.WithdrawalBasis. co_occurrence and unstated are measured-weak: see research/results/phase-a-prime-attribution.md."
+      "description": "Drawn from memory_fabric.model.WithdrawalBasis. co_occurrence and unstated are measured-weak: see docs/research/results/phase-a-prime-attribution.md."
     },
     "evidence_digest": {
       "type": "string",

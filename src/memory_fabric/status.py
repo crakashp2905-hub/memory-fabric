@@ -28,7 +28,7 @@ its projections stopped exposing the version (`enforced`). The protocol
 defines a stronger state, `verified` -- the origin confirming it
 independently -- but nothing in this codebase sets it, so the label cannot
 claim it and says that the confirmation is self-reported. Closing that is
-research task S1 in docs/WORKPLAN.md.
+research task S1 in archive/docs/WORKPLAN.md.
 """
 
 from __future__ import annotations

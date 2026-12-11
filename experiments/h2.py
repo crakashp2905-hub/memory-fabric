@@ -1,6 +1,6 @@
 """H2: does credit-driven forgetting beat the heuristics?
 
-Implements `research/prereg/h2-credit-driven-retention.md`, including its
+Implements `docs/research/prereg/h2-credit-driven-retention.md`, including its
 2026-10-01 amendment. The decision rules there are applied verbatim by
 `verdict()`; nothing here chooses a threshold.
 
@@ -326,7 +326,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     configure_output()
     print("H2 - credit-driven forgetting")
-    print("Pre-registration: research/prereg/h2-credit-driven-retention.md")
+    print("Pre-registration: docs/research/prereg/h2-credit-driven-retention.md")
     print(f"seeds={len(seeds)}  budget={BUDGET}  arms={arms}")
 
     if args.budget_sweep:

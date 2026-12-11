@@ -1,7 +1,7 @@
 # What was actually run, and what it showed
 
 Every claim in [README.md](../README.md) about the engineering — as opposed to
-the research, which lives in [research/SCORECARD.md](../research/SCORECARD.md)
+the research, which lives in [docs/research/SCORECARD.md](research/SCORECARD.md)
 — traces to one of the checks below. Recorded because "686 tests pass" is not
 evidence of anything by itself: what matters is which checks could have failed
 and did not.
@@ -12,11 +12,11 @@ and did not.
 Python 3.13.5. The README cites the numbers here, not its own. The test count
 is checked against the suite on every run; the other rows are as of this date.
 Linux and macOS are covered by CI, which has not run since 2026-10-16 (account
-billing; see [WORKPLAN.md](WORKPLAN.md), X-CI).
+billing; see [WORKPLAN.md](../archive/docs/WORKPLAN.md), X-CI).
 
 | Check | Command | Result |
 |---|---|---|
-| Unit, integration, property | `python -m unittest discover -s tests -t .` | **4491 tests**, OK, 15 skipped (Postgres-only file without a server; live-model arms without Ollama or an API key). The count is checked against the suite by `tests/test_suite_hygiene.py`; `python tools/count_tests.py --write` updates it |
+| Unit, integration, property | `python -m unittest discover -s tests -t .` | **4099 tests**, OK, 15 skipped (Postgres-only file without a server; live-model arms without Ollama or an API key). The count is checked against the suite by `tests/test_suite_hygiene.py`; `python tools/count_tests.py --write` updates it |
 | Fault matrix | `python -m experiments.faultsim` | **17/17** |
 | Secret scan | `python tools/scan_secrets.py` | 114 high-severity findings, **0 unexpected** |
 | Compile | `python -m compileall -q memory-fabric experiments tests examples tools` | clean |
@@ -24,9 +24,9 @@ billing; see [WORKPLAN.md](WORKPLAN.md), X-CI).
 | Package | `python -m build`, then CI's wheel-content checks | wheel and sdist build; dashboard, `py.typed`, LICENSE and the new modules present; experiments and tests excluded |
 | Installed copy | venv outside the tree: `memory-fabric demo`, then `doctor` | **sound**, no warnings |
 | Examples | each of `examples/*.py` | `action_gate`, `agent_on_the_fabric`, `poisoning_and_rollback` exit 0. `live_memory_os` exits 2: it needs a running Ollama server, which this host does not have |
-| End-to-end, real processes | `python -m experiments.e2e_validation` ([result](../research/results/e2e-validation.md)) | **22/22** after a fix: an action gate in a long-running process verified against a stale projection and **allowed** an action on evidence another process had retracted |
+| End-to-end, real processes | `python -m experiments.e2e_validation` ([result](research/results/e2e-validation.md)) | **22/22** after a fix: an action gate in a long-running process verified against a stale projection and **allowed** an action on evidence another process had retracted |
 | Claude adapter contract | `tests/test_claude_contract.py` with `anthropic` 1.15 installed (CI job `claude-contract`) | 5/5: the real SDK accepts every argument and the loop runs append-only. **Not a live call**: there are no direct-API credentials here |
-| Live Claude over the agent HTTP API | `python -m experiments.live_claude_http --trials 3` ([result](../research/results/live-claude-http.md)) | 3/3 control and 3/3 retracted recalled and verified; the store refused all 3 retracted `verify` calls over HTTP; $0.07 total. Found the credential-expiry bug on the way |
+| Live Claude over the agent HTTP API | `python -m experiments.live_claude_http --trials 3` ([result](research/results/live-claude-http.md)) | 3/3 control and 3/3 retracted recalled and verified; the store refused all 3 retracted `verify` calls over HTTP; $0.07 total. Found the credential-expiry bug on the way |
 | CI | GitHub Actions on `3c76bd8` (the PR #4 head that was squashed into `1978d2b`) | all 14 jobs green |
 
 Later runs in this file are kept as history.
@@ -58,7 +58,7 @@ Later runs in this file are kept as history.
 | 14b | **Downstream (R6)** — a real model over the benchmark, 3 seeds, blind substring grading | inconclusive against its registered bar (20% of headroom against 40%); retrieval beat stuffing the corpus at a third of the tokens; zero gate violations across every arm and seed |
 | 15a | **Data-access audit** — every public member of `Memory Fabric` classified, enforced by test | 50 members classified; adding one fails the test until it is. Found 2 real misuses of the unenforced read in shipped code |
 | 16 | **MCP interop** — `memory-fabric mcp` driven by the official MCP Python SDK client over stdio | negotiates `2025-06-18`; lists exactly `recall`, `fetch`, `verify`, `remember`; a `remember` lands as a private `candidate`; `verify` on a memory not recalled this session is a tool error |
-| 17 | **Live Claude over MCP** — Sonnet 5.5 and Opus 5.5, 5 trials per arm each, retraction issued by a separate CLI process mid-session ([result](../research/results/live-claude-mcp.md)) | 20/20 recalled and verified; retracted arm refused by the store **10/10** and no model recommended the withdrawn fix; $0.43 total |
+| 17 | **Live Claude over MCP** — Sonnet 5.5 and Opus 5.5, 5 trials per arm each, retraction issued by a separate CLI process mid-session ([result](research/results/live-claude-mcp.md)) | 20/20 recalled and verified; retracted arm refused by the store **10/10** and no model recommended the withdrawn fix; $0.43 total |
 | 18 | **Secret-screen red team** — 13 obfuscated credentials and 9 near-miss negatives (`tests/test_sensitive_redteam.py`) | **0/13 → 12/13** caught at high severity; 0 near-miss false positives; display scrubbing removes the disguised value. One known miss (a reversed key), recorded with its reason |
 | 15 | **Tamper detection** — edited payload/timestamp/actor, deleted event, reordered pair, missing link, truncated log, wholesale chain rewrite | each caught, at the right sequence; the rewrite caught only by an external checkpoint |
 
@@ -112,7 +112,7 @@ because it is the honest argument for the checks existing:
 
 ## What none of this establishes
 
-- **Nothing here is a performance claim.** The accuracy thesis was tested properly and failed; [SCORECARD.md](../research/SCORECARD.md) has that, and these checks say nothing about it.
+- **Nothing here is a performance claim.** The accuracy thesis was tested properly and failed; [SCORECARD.md](research/SCORECARD.md) has that, and these checks say nothing about it.
 - **Concurrency is now tested, and the first account of it was wrong.** I added an explicit `busy_timeout` pragma and wrote that it fixed concurrent writers failing instantly, believing SQLite's default to be zero. That is true of the C library and false of Python: `sqlite3.connect` sets 5 seconds of its own accord, so writers had always serialised. The falsification run — remove the pragma, expect the contention tests to fail — passed instead, which is what caught it. The pragma stays because it makes the value visible and configurable, not because it repaired anything.
 - **The multi-process contention tests are weaker than they look, and `experiments/p4_envelope.py` is the answer to that.** The sweep runs 10, 25 and 50 real processes over 4.16 s, where overlap is no longer in doubt, and reports 500 appends landing with no sequence gaps and per-write cost rising 22% for 5× the writers ([result](../research/results/p4-envelope.md)). The original note stands for the tests themselves:
 - **The multi-process contention tests are weaker than they look.** They pass with the pragma removed, because the writers do not reliably overlap on a fast disk. They are strong evidence nothing is lost or corrupted under real load, and no evidence about timeout behaviour; the two deterministic tests that hold a write lock open are the ones that isolate that. The first version of *those* was also weak — `child.poll()` being None only proved the child had not finished importing — so the child now signals readiness before contending.

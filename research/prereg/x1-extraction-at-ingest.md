@@ -21,12 +21,12 @@ independently:
 
 Similarity cannot express entailment, modification, or assertion. A reranker
 without a model has no information the retriever lacks
-([R2a](../results/r2a-feature-reranker.md)); relations have the information and
-nothing to extract them ([ceiling 1.000](../results/relations-ceiling.md));
+([R2a](../../docs/research/results/r2a-feature-reranker.md)); relations have the information and
+nothing to extract them ([ceiling 1.000](../../docs/research/results/relations-ceiling.md));
 abstention has no retrieval-stage signal at all
-([four families eliminated](../results/abstention-signals.md)).
+([four families eliminated](../../docs/research/results/abstention-signals.md)).
 
-[Hindsight](../HINDSIGHT.md)'s `retain` — an LLM extracting entities, relations
+[Hindsight](../../docs/research/HINDSIGHT.md)'s `retain` — an LLM extracting entities, relations
 and facts at each write — is the one component that addresses all three, and it
 is the component this project has most carefully avoided building.
 
@@ -39,7 +39,7 @@ property of the pattern, not of extraction.
 
 ## 2. R6 is the standing objection, and it is about a different stage
 
-[R6](../results/r6-downstream.md) put a model in the loop and its dev finding
+[R6](../../docs/research/results/r6-downstream.md) put a model in the loop and its dev finding
 **did not replicate**. That is the reason to be careful, and it is not a reason
 to refuse, because **R6 measured the reading stage and this is the writing
 stage**. The difference is not cosmetic:
@@ -101,7 +101,7 @@ reinterpreted.
 **Ceiling check** every run: an arm above the oracle means the ceiling is wrong.
 
 **And a second bar that is not a metric.** `multi_hop_4` reaches 1.000 with
-*declared* relations ([relations-ceiling.md](../results/relations-ceiling.md)).
+*declared* relations ([relations-ceiling.md](../../docs/research/results/relations-ceiling.md)).
 Extraction is only interesting if it recovers a meaningful share of that, so
 the result must report **extraction against declaration**, not only against the
 baselines. Beating 0.000 while recovering 10% of a known ceiling is a weak
@@ -144,7 +144,7 @@ baselines = 0.000`, and answers 8c's check: *"No: every baseline is 0.000 on
 both families, which is why they were chosen."*
 
 `B` was taken from §1's table, which cites
-[`facet-v1-implied.md`](../results/facet-v1-implied.md). **That document reports
+[`facet-v1-implied.md`](../../docs/research/results/facet-v1-implied.md). **That document reports
 nDCG and critical recall at k=3.** The primary is sufficiency at k=5. Both
 numbers are "0.000 for every arm", so the substitution went unnoticed.
 

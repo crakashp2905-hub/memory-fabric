@@ -12,7 +12,7 @@ available:
 | multi-session reasoning (133) | chain reconstruction across memories | `multi_hop_3/4` — mine |
 | abstention (30) | reporting insufficiency | **0.000 on every arm, and no external check at all** |
 
-`research/SCORECARD.md` has said for several milestones that SciFact is this
+`docs/research/SCORECARD.md` has said for several milestones that SciFact is this
 project's only external check and that **SciFact has no provenance, no
 lifecycle, no retraction and no tenants**. This is the benchmark that does.
 

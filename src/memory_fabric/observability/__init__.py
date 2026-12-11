@@ -1,7 +1,7 @@
 """Observability: the read model behind both the CLI and the web dashboard.
 
 The P2 gate is that someone outside the project can answer "why did this agent
-remember this?" unaided (ROADMAP.md). Two surfaces serve that question, and both
+remember this?" unaided (docs/ROADMAP.md). Two surfaces serve that question, and both
 read through `report.py` rather than querying the fabric themselves, so they
 cannot drift into telling different stories about the same store.
 

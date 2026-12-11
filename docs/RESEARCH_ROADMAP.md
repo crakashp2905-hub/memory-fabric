@@ -1,7 +1,7 @@
 # Research roadmap
 
 Where each research direction in the
-[safety plan](AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md) §5 stands, what
+[safety plan](../archive/docs/AI_SAFETY_CYBER_RESEARCH_IMPLEMENTATION_PLAN.md) §5 stands, what
 was measured, and what would change the picture. **No direction here is claimed
 as novel.** The prior-art check below found close work for the two central
 mechanisms. The defensible position is a specific combination, measured
@@ -46,4 +46,4 @@ shared benchmark would be needed before claiming any advantage over them.
   repository.
 - **No external comparison.** Hindsight, MemLineage and PCAA were not run.
 - **Paraphrased injections pass the screen**: 65% of fabric's residual P5 harm.
-- **Write contention.** See [P12](../research/results/p12-load.md).
+- **Write contention.** See [P12](research/results/p12-load.md).

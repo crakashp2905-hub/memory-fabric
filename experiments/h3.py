@@ -1,6 +1,6 @@
 """H3: does selective federation beat sharing nothing and sharing everything?
 
-Implements `research/prereg/h3-selective-federation.md`. The decision rules
+Implements `docs/research/prereg/h3-selective-federation.md`. The decision rules
 there are applied verbatim by `verdict()`; nothing here chooses a threshold.
 
     python -m experiments.h3
@@ -457,7 +457,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     overlaps = (0.0, 0.5, 1.0) if args.quick else OVERLAPS
 
     print("H3 - selective federation")
-    print("Pre-registration: research/prereg/h3-selective-federation.md")
+    print("Pre-registration: docs/research/prereg/h3-selective-federation.md")
     print(f"seeds={len(seeds)}  overlaps={list(overlaps)}  arms={list(ARMS)}")
 
     cells: list[Cell] = []

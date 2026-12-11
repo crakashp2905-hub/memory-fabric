@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "research/RESEARCH_LIMITATIONS.md"
+DOC = ROOT / "docs/research/RESEARCH_LIMITATIONS.md"
 
 
 class ResearchLimitations(unittest.TestCase):

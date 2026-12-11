@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_MD = ROOT / "research" / "results" / "s1-screen-false-positives.md"
+OUT_MD = ROOT / "docs" / "research" / "results" / "s1-screen-false-positives.md"
 OUT_JSON = ROOT / "research" / "results" / "s1-screen-false-positives.json"
 
 

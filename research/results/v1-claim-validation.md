@@ -1,6 +1,6 @@
 # V1 result — claim validation: all three hypotheses SUPPORTED
 
-Registration: [prereg/v1-claim-validation.md](../prereg/v1-claim-validation.md),
+Registration: [prereg/v1-claim-validation.md](../../docs/research/prereg/v1-claim-validation.md),
 written after the dev split. Held-out seeds 500–509, deterministic, no model.
 Raw: [registered configuration](v1-claim-validation-test.json),
 [shipped configuration](v1-claim-validation-test-shipped.json).

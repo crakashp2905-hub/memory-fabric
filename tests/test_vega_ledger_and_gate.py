@@ -65,7 +65,7 @@ class Gate(unittest.TestCase):
 
     def test_a_stale_digest_or_an_overclaim_in_the_docs_is_caught(self):
         original = gate.DOCS
-        tmp = ROOT / "research" / "results" / "vega-cdm" / "_gate_probe.md"
+        tmp = ROOT / "docs" / "research" / "results" / "vega-cdm" / "_gate_probe.md"
         tmp.write_text("vegaml 0.18.0 engine sha256 deadbeef; Vega improves safe completion.\n")
         try:
             gate.DOCS = [*original, tmp.relative_to(ROOT).as_posix()]

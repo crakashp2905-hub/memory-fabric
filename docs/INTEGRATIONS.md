@@ -22,6 +22,6 @@ Ollama calls are disabled by default. Pass `allow_loopback=True` to
 an HTTP loopback server. Remote hosts, proxy routing, and redirects off the
 local machine are rejected.
 
-Stability tiers are defined in [STABILITY.md](../STABILITY.md).
+Stability tiers are defined in [STABILITY.md](STABILITY.md).
 Supported versions of Python, PostgreSQL and the optional packages are in
-[VERSIONING.md](../VERSIONING.md#supported-versions).
+[VERSIONING.md](VERSIONING.md#supported-versions).

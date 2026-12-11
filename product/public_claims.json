@@ -19,7 +19,7 @@
       "id": "claim.vector-fit",
       "text": "Plain vector retrieval is sufficient for many semantic lookup workloads.",
       "capabilities": ["memory.retrieve.governed"],
-      "evidence": ["docs/product/WHEN_TO_USE_MEMORY_FABRIC.md", "research/results/l1-long-running.md", "research/results/x4-governed-vs-pooled.md"],
+      "evidence": ["docs/product/WHEN_TO_USE_MEMORY_FABRIC.md", "docs/research/results/l1-long-running.md", "docs/research/results/x4-governed-vs-pooled.md"],
       "qualification": "Workload-specific synthetic results; no universal performance claim."
     }
   ]

@@ -1095,7 +1095,7 @@
   "input_sha256": {
     "benchmarks/agent_scale.py": "d27b8fa010335b6e8ca8dc0a0d5f84a6c8ee4ca3e23a70b74857409f779700d7",
     "benchmarks/matched_agent_arms.py": "9d896ab01b7176ff810f8c813345e755367d13611b7c1cb737a504d6ade68625",
-    "research/prereg/failure-taxonomy-v1.md": "1a5ff50933a8179678dca7e5c50f111202b9bdb6b3fc061383905397bbfc2a96",
+    "docs/research/prereg/failure-taxonomy-v1.md": "1a5ff50933a8179678dca7e5c50f111202b9bdb6b3fc061383905397bbfc2a96",
     "research/prereg/matched-agent-arms-v1.md": "118061ff5a763917939207b76e4c428b0e9e37d926c660d17d46ef0b1b05adcf"
   },
   "invariant_failures": [],
