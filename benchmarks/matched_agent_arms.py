@@ -93,6 +93,12 @@ def run(seed: int, agent_count: int, arm: str, *, randomize_order: bool = True) 
     scratch = tempfile.TemporaryDirectory()
     with MemoryFabric(str(Path(scratch.name) / "arm.db"), recognise_copies=False, encrypt_content=False,
                       hold_suspicious=False) as fabric:
+        # A scratch store deleted at the end of the run: nothing needs to
+        # survive a crash, so commits skip the per-commit flush to disk. With
+        # it, the ~160 commits of one run took 18-67 s on Windows CI runners
+        # against a 10 s budget (0.1 s locally), measuring the runner's disk
+        # rather than the arms.
+        fabric.log._conn.execute("PRAGMA synchronous=OFF")
         policy = ActionPolicy(tools={tool: ToolRule(tool) for tool in tool_order},
                               grants={agent: frozenset({TOOL}) for agent in agents})
         gate = ActionGate(fabric, policy)
