@@ -18,6 +18,7 @@ __stability__ = "stable"
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Iterable, Mapping, Sequence
 
+from ..hindsight import INGESTED_FROM
 from ..model import MemoryType, ProvenanceMethod
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -75,6 +76,11 @@ def ingest_transcript(
     resolution, a human review. It still needs a `verifier_id`, and the fabric
     still refuses one equal to the agent.
 
+    Each transcript is recorded with its own origin (`ingested_from`,
+    `transcript:<task_id>#<episode id>`) unless `context` already names one, so
+    content the ingest screen flags discredits that transcript only, never the
+    ingesting agent's other imports (F24).
+
     Returns the episode id, the memory id, and whether the content tripped the
     ingest screen.
     """
@@ -86,11 +92,20 @@ def ingest_transcript(
     episode = fabric.start_episode(agent_id, task_id, context or {})
     content = f"{summary.strip()}\n\n{body}" if summary else body
 
+    # Each transcript is its own origin (F24). Without one, a single turn the
+    # ingest screen flags discredits the ingesting agent, and every other
+    # transcript it imported for the tenant is withheld: on real chat
+    # histories that hid 28% of users' memory (docs/SECURITY_REVIEW.md, F24).
+    # A caller that knows the true origin (a URL, an export id) keeps it.
+    memory_context = dict(context or {})
+    if not str(memory_context.get(INGESTED_FROM) or "").strip():
+        memory_context[INGESTED_FROM] = f"transcript:{task_id}#{episode.id}"
+
     memory_id = fabric.remember(
         agent_id=agent_id,
         content=content,
         type=MemoryType.EPISODIC,
-        context=context or {},
+        context=memory_context,
         source_episodes=[episode.id],
         method=ProvenanceMethod.IMPORTED,
         episode_id=episode.id,
