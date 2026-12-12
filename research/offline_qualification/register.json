@@ -6,8 +6,8 @@
     "tasks": 260
   },
   "source": {
-    "commit": "bf7d7efb0c4dab9b98cda61f547a387861aba287",
-    "dirty": true
+    "commit": "c6cf51a5f23b587b89169fe43eada22d83ca1eb0",
+    "dirty": false
   },
   "summary": {
     "counts": {
@@ -2060,7 +2060,7 @@
         "research/results/r3-02-matched-agent-arms.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "benchmarks/agent_scale.py": "31784e4d7775b95054f12ea5e3421fa2904effa601797c1a5c54eed6129a44c9",
         "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
         "docs/MATCHED_AGENT_ARMS.md": "d5d5072c046d9c2f1a7f8231a7c200c71851b5222f7545d651cff61251f9cb88",
@@ -2090,7 +2090,7 @@
         "research/results/r3-03-failure-taxonomy.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "docs/research/prereg/failure-taxonomy-v1.md": "1a5ff50933a8179678dca7e5c50f111202b9bdb6b3fc061383905397bbfc2a96",
         "docs/FAILURE_TAXONOMY.md": "1bb27ae902a6fd82f156aa9eefc9937a48bbe284785bba1f7a6a8e67344c40fd",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
@@ -2292,7 +2292,7 @@
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
         "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
@@ -2458,7 +2458,7 @@
         "research/results/r4-05-adversarial-cases.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "tools/r4_06_randomization_qualification.py": "49656c95fdfa68b8590b5b38f4d45cb58cd7f989eee354b1869c6d9c0fa9a686",
         "research/prereg/r4-06-order-randomization-v1.md": "8a62c10d81c7cb277e8a335212b537cb41e9b0640edadb1f06fee566d762095f",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
@@ -2516,7 +2516,7 @@
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
         "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "tools/r5_06_pareto_qualification.py": "62e04c59c9f1e4af66d49d7edefee7473396a110a172200e5925c398d91d9cb9",
@@ -2718,7 +2718,7 @@
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "31f2a036305ffd6598e898c1b3cea54a027255b74f941510dc84042d5d4ad20e",
+        "benchmarks/matched_agent_arms.py": "1299964fc25f6d20d2b03adef5f30a95f67a3678c23a40cdbec58c96a74f0ee2",
         "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
         "tests/test_r5_06_pareto_qualification.py": "75491066829a9322a14ad53dd4b5ef090c2f1e6a960fd2b6f2bfc141d21c9210",
         "tools/r5_06_pareto_qualification.py": "62e04c59c9f1e4af66d49d7edefee7473396a110a172200e5925c398d91d9cb9",
