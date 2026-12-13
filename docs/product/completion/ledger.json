@@ -851,14 +851,20 @@
       "note": "contract tests: test_mode_change_needs_an_administrator_and_is_audited"
     },
     "CP06-12": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/actions.py"
       ],
-      "note": "guard_action checks exact versions, high-risk usability and the provider copy; not yet wired into ActionGate.authorize",
+      "note": "MemoryGateway.authorize_action runs the gateway's exact-version check on the certificate's evidence, then ActionGate.authorize; refuses a gate over another fabric or a certificate from another agent/tenant; contract test passes on local providers and real Qdrant 1.15.1 (CI qdrant). Direct tool calls are documented as outside coverage (GATEWAY.md, Coverage)",
       "tests": [
-        "tests/test_gateway.py"
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "src/memory_fabric/gateway/gateway.py",
+        "docs/GATEWAY.md"
       ]
     },
     "CP06-13": {
@@ -1196,8 +1202,23 @@
       "note": "SECURITY.md GW1-GW11; review found and fixed redirect key replay, URL credentials in the audit, plaintext key, unbounded responses, and a RecursionError that aborted scans; gaps (one provider credential for all tenants, egress not restricted, no change feed) stated"
     },
     "CP14-02": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "src/memory_fabric/gateway/tenants.py",
+        "src/memory_fabric/gateway/qdrant.py",
+        "SECURITY.md",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway_tenants.py::Routing",
+        "tests/test_gateway_tenants.py::QdrantTenantContract",
+        "tests/test_gateway_tenants.py::Egress",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey"
+      ],
+      "note": "TenantProviders: one provider and credential per tenant; Qdrant JWT scoped to the tenant's collection (403 elsewhere, measured on 1.15.1 with jwt_rbac); rotate/revoke (fails closed)/restore per tenant; no credential in repr, info, audit, coverage or outbox. A provider connects only to its configured host (redirects refused) and allowed_hosts is an egress allowlist; process-wide egress stays a deployment control. CI qdrant job runs the full contract on scoped tokens, 0 skips. SECURITY.md GW12"
     },
     "CP14-03": {
       "status": "NOT_STARTED",
@@ -1379,8 +1400,17 @@
       "note": "standing process rule"
     },
     "CP18-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "tools/gate_report.py",
+        "docs/product/completion/GATE_REPORT.md"
+      ],
+      "tests": [
+        "tests/test_gate_report.py::GateReport"
+      ],
+      "note": "Verdict per gate R0-R8 from the ledger only: PASS needs every task DONE/NOT_APPLICABLE, any FAILED fails, no score; lists evidence, blockers and rollback; page goes stale with the ledger"
     }
   }
 }

@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         if not PAGE.exists() or PAGE.read_text(encoding="utf-8") != render(ledger, spec):
             print(f"{PAGE.relative_to(cl.ROOT)} is stale; run --write", file=sys.stderr)
             return 1
-        print("release report OK")
+        print("gate report OK")
     return 0
 
 
