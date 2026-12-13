@@ -63,6 +63,8 @@ class EventType:
     DECISION_SEEN = "DecisionSeen"
     DECISION_OPTION_ASSESSED = "DecisionOptionAssessed"
     DECISION_STATUS_CHANGED = "DecisionStatusChanged"
+    INCIDENT_OPENED = "IncidentOpened"
+    INCIDENT_CHANGED = "IncidentChanged"
 
 
 @dataclass(frozen=True)

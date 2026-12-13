@@ -155,11 +155,11 @@ class TestSchemaMatchesTheCode(unittest.TestCase):
         # context receipts and branches, 0.14.0 tenant-scoped copy links and
         # 0.15.0 decision evidence links, 0.16.0 alternatives, 0.17.0 status events,
         # and 0.18.0 deterministic re-evaluation receipts, and 0.19.0
-        # budgeted disagreement context receipts
+        # budgeted disagreement context receipts, and 0.20.0 incident events
         # additive. The protocol
         # version did not move, which is the point this test makes -- an
         # additive log change must not force a wire break.
-        self.assertEqual(SCHEMA_VERSION, "0.19.0")
+        self.assertEqual(SCHEMA_VERSION, "0.20.0")
         self.assertEqual(
             load("retraction-v1.schema.json")["properties"]["protocol_version"]["const"], 1
         )

@@ -1,0 +1,97 @@
+# Blast radius and incident lifecycle
+
+Two workflows for the moment a memory turns out to be wrong. **Blast radius** asks what the memory reached before anyone acts. **Incidents** take it from the finding to a verified recovery, and record every step in the store's own log.
+
+Stability: **beta** (`blast_radius`, `incidents`, `incidents_cli`). Schema: incident events were added in 0.20.0 ([SPEC.md](SPEC.md)).
+
+## Blast radius
+
+```bash
+memory-fabric --db store.db blast-radius MEMORY_ID          # summary
+memory-fabric --db store.db --json blast-radius MEMORY_ID   # the full impact, with its digest
+```
+
+The graph is built from records the store already keeps. Every edge is labelled with how it is known, and the three kinds are never merged:
+
+| How it is known | Edges | Counted as |
+|---|---|---|
+| `proven`, a recorded dependency | derivation parent; a decision that recorded relying on this exact version; an action that named it as evidence; an agent that cited it | **affected** |
+| `observed`, the store saw it happen | placed in an agent's context (exposure); sent to another store; withdrawn | **potentially affected** |
+| `inferred`, a similarity judgement | recognised copy; recorded relation | shown, never counted as affected. A recognised copy falls with its original because the store's own correction rule says so. |
+
+The impact has four parts:
+
+| Part | Contents |
+|---|---|
+| **affected** | Records that withdrawal would contest, using the same rules the correction applies; decisions and executed actions that used the memory; agents that cited it |
+| **potentially affected** | Agents it was only shown to; stores holding a copy, with each store's acknowledgement state; actions still awaiting reconciliation; records related only by similarity |
+| **unknown** | Always present, never empty: what another store did with its copy; agents and uses the store cannot see; anything a traversal budget cut off |
+| **not requiring invalidation** | Records still held up by independent support; descendants already withdrawn |
+
+Traversal is breadth-first and bounded by `--max-nodes` and `--max-depth`. It detects cycles, can be cancelled, and pages its results. A budget of zero, a negative budget, or one above 200,000 nodes is refused. A truncated walk says why it stopped.
+
+Node identity is store / tenant / kind / id, so the same id in two stores is two nodes. An edge that would cross a tenant boundary is refused and counted. The graph and the impact hold ids, versions, agents and sequence numbers, never content.
+
+The impact carries a digest. `check_fresh(fabric, memory_id, digest)` recomputes the impact and raises `StalePreview` if anything it showed has changed: a new derivation, a new copy, a peer acknowledgement. `compare(before, after)` lists what changed. Both are read-only.
+
+## Incident lifecycle
+
+```
+DETECTED → INVESTIGATING → CONTAINED → CORRECTING → RECOVERING → VERIFIED → CLOSED
+```
+
+The other transitions:
+
+- DETECTED or INVESTIGATING can close as a false alarm, with a reason.
+- RECOVERING can go back to CORRECTING (partial recovery).
+- VERIFIED can go back to CORRECTING.
+- CLOSED can reopen to INVESTIGATING, with a reason.
+
+Escalation raises severity without changing state. An illegal transition appends nothing.
+
+```bash
+mf="memory-fabric --db store.db"
+$mf incidents open MEMORY_ID --reporter ana --severity high      # or: from scanner findings (API)
+$mf incidents investigate INC --actor ana                        # records the blast radius
+$mf incidents contain INC --actor ana --reason "wrong policy" [--approved-by lead]
+$mf incidents replace INC --actor ana --replaces MEMORY_ID --content "corrected text"
+$mf incidents recover INC --actor ana                            # queues affected decisions
+$mf incidents verify INC --actor ana                             # exit 0 verified, 3 unresolved
+$mf incidents reconcile INC --actor ana --item action:42 --reason "checked: not paid out"
+$mf incidents close INC --actor ana
+$mf incidents export INC                                         # redacted evidence report
+```
+
+Every change except `open`, `list`, `show` and `export` needs `--actor`. The rules each step enforces:
+
+- **Deduplication** is by affected memory version. A second finding about the same version joins the open incident as linked evidence. It is kept, never suppressed. `IncidentLedger.from_scanner_findings` turns scanner findings on a native store into incidents the same way.
+- **Containment** quarantines each affected memory through `correction.apply`, checked against the blast-radius digest recorded at investigation.
+  - A memory whose blast radius has changed since then is refused and stays active. The incident stays in INVESTIGATING until a fresh investigation records the current one.
+  - More than 5 memories, or memories by more than one author, need `--approved-by` from a second principal.
+  - No single step withdraws more than 200.
+- **Replacement evidence** is written as a candidate. It becomes usable only through the store's existing validation, never because a person or a model proposed it.
+- **Recovery** queues every decision that recorded relying on an affected version, for deterministic replay. A gate record that has no replayable decision record is queued for supervised review and labelled not replayable.
+- **Verification** reads current state (`response.verify_recovery`). It requires all of the following:
+  - every affected memory is withdrawn;
+  - every record derived directly from it, unless it has independent support, is withdrawn or contested;
+  - every peer has acknowledged the retraction;
+  - every action that used the memory has been reconciled by a person.
+
+  An offline peer keeps the incident in RECOVERING. **CLOSED requires VERIFIED, and nothing closes on its own.** The store cannot undo an executed external action. It lists that action for review and never reports it as reversed.
+- **Retry and crash recovery**: incident state is replayed from the log. A step carries a key, and its event id is derived from that key, so a retried step lands once.
+- **Notes** that look like a secret or personal data are refused.
+- **Notifications**: `IncidentLedger(notify=...)` calls a function on every change, for example to post a webhook. If the call fails, the failure is recorded and the workflow carries on.
+- **Metrics** (`ledger.metrics(id)`), each computed from the log:
+  - time to detect, contain and recover;
+  - false blocks, meaning memories contained and later released;
+  - correction completeness;
+  - records kept on independent support;
+  - operator steps;
+  - what is still unresolved.
+
+## What these do not do
+
+- They see one store and what it recorded. A peer's onward copies, and agents that read memory outside this store, are reported as unknown rather than guessed.
+- An exposure means a memory was placed in context. It does not prove the memory was used.
+- Neither workflow decides what is true. They follow the store's recorded dependencies and its correction rules.
+- There is no graphical view yet. The Control Center graph, filters, review queue and incident timeline are open items in the [completion ledger](product/completion/LEDGER.md).

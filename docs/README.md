@@ -59,6 +59,9 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Every error message and what to do |
 | [MIGRATION.md](MIGRATION.md) | Moving between versions, and moving in from elsewhere |
 | [SCALE.md](SCALE.md) | How many agents, how far federated, what carries between sessions |
+| [INCIDENTS.md](INCIDENTS.md) | Blast radius of a bad memory, and the incident lifecycle from finding to verified recovery |
+| [SCANNER.md](SCANNER.md) | Read-only health scan of an existing memory store: rules, reports, exit codes |
+| [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md) | Scanner throughput and memory at 10k / 100k / 1M records, measured |
 | [PILOT_KIT.md](PILOT_KIT.md) | Try it with your own agents and send back only the numbers |
 | [LIVE_AGENTS.md](LIVE_AGENTS.md) | Run real open-weight model agents on a store for days, and what to check |
 | [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md) | What a pilot must show to pass the release gate, fixed in advance |
@@ -118,7 +121,8 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | document | for |
 |---|---|
 | [../CHANGELOG.md](../CHANGELOG.md) | Every change |
-| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0, the current source version (not yet tagged) |
+| [RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md) | 0.20.0, the current source version (not yet tagged, not yet qualified) |
+| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0 (not yet tagged) |
 | [RELEASE_EVALUATION.md](RELEASE_EVALUATION.md) | The release gate's evidence, per release |
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
 | [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |

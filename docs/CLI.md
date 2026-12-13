@@ -103,6 +103,14 @@ Consistent snapshot of the event log, verified by replaying it
 - `--with-keys`: also copy the key directory named by --keys, beside the copy (<path>.keys/). Keep that copy as protected as the original
 - `--include`: a config file or directory to keep with the backup (<path>.config/): agents.txt, a peers file, a checkpoint directory. Repeatable
 
+### `blast-radius`
+
+What withdrawing a memory would touch: affected, potentially affected, unknown (read-only)
+
+- `id`: the memory to assess
+- `--max-nodes`: traversal node budget
+- `--max-depth`: traversal depth budget
+
 ### `branch`
 
 Memory branches: list, show, diff, or WRITES: create, add, revise, withdraw (each a one-change commit), close
@@ -292,6 +300,22 @@ Guided incident response: list candidates, assess one, --contain it (WRITES), --
 - `--verify`: check containment from the store's state: exit 0 contained, 1 contained with actions to review, 3 unresolved
 - `--reason`: why, recorded with the change
 - `--actor`: who is making this change; recorded in the audit trail
+
+### `incidents`
+
+Incident lifecycle: open, investigate, contain, correct, recover, verify, close (WRITES except list/show/export)
+
+- `action`: what to do
+- `target`: incident id; for open, the memory id the incident is about
+- `--actor`: who is doing this; recorded with every change
+- `--reporter`: who reported it (open)
+- `--severity`: low, medium, high or critical
+- `--reason`: why; recorded with the change
+- `--approved-by`: second principal approving a mass containment
+- `--content`: corrected text for replace; registered as a candidate
+- `--replaces`: the affected memory a replacement corrects
+- `--item`: what reconcile resolves, e.g. action:42
+- `--text`: note text (refused if it looks like a secret)
 
 ### `init`
 

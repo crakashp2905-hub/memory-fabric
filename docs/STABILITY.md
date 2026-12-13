@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.txn`
 - `memory_fabric.vectors`
 
-## Beta (96)
+## Beta (99)
 
 - `memory_fabric.action_receipt`
 - `memory_fabric.actions`
@@ -93,6 +93,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.auditor`
 - `memory_fabric.authority`
 - `memory_fabric.authorization_receipt`
+- `memory_fabric.blast_radius`
 - `memory_fabric.branching`
 - `memory_fabric.chains`
 - `memory_fabric.compaction`
@@ -115,6 +116,8 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.hindsight`
 - `memory_fabric.import_preview`
 - `memory_fabric.incident`
+- `memory_fabric.incidents`
+- `memory_fabric.incidents_cli`
 - `memory_fabric.independence`
 - `memory_fabric.influence`
 - `memory_fabric.integrations.__init__`

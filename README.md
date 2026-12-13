@@ -204,7 +204,7 @@ and [schema](docs/SPEC.md).
 
 ## Built to be trusted
 
-- **Tested in the open.** **4143 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
+- **Tested in the open.** **4176 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
   a multi-store fault matrix and an adversarial release gate run in CI on
   Linux, macOS and Windows, across Python 3.11 to 3.13.
 - **Measured, not promised.** One store sustains **130 memory operations a
@@ -229,7 +229,7 @@ and [schema](docs/SPEC.md).
 
 ## Status
 
-> **Alpha (source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md).** The latest Git tag is v0.11.0; not on PyPI.
+> **Alpha (source version 0.20.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.20.0.md).** The latest Git tag is v0.11.0; not on PyPI.
 > Publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
 > independent review, a real pilot and name clearance. Which parts are
 > stable and which are experimental: [stability](docs/STABILITY.md). Upgrading

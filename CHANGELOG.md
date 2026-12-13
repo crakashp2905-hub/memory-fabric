@@ -81,6 +81,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   was exceeded under seven concurrent writers. The harness now counts and
   retries that error instead of losing the agent.
 
+### Added (schema 0.20.0): scanner, blast radius, incident lifecycle
+- `memory-fabric scanner`: the Memory Health Scanner. Read-only rules over
+  SQLite, JSONL and PostgreSQL stores, with resumable checkpoints and redacted
+  reports (docs/SCANNER.md). On its labelled fixture, every deterministic rule
+  has precision and recall 1.00; the injection heuristic MF-INJ-001 has
+  precision 0.71 (`python -m pytest tests/test_scanner.py`).
+- `memory-fabric blast-radius ID`: a bounded traversal over derivation, copy,
+  exposure, reliance, action, share and correction edges. It reports
+  affected, potentially affected, unknown and refused (cross-tenant) edges
+  (docs/INCIDENTS.md).
+- `memory-fabric incidents ...`: an incident lifecycle recorded as the new
+  `IncidentOpened` / `IncidentChanged` events. Every step is idempotent;
+  containing more than five memories, or memories from more than one author,
+  needs an approver other than the actor; recovery marks gated actions as
+  non-replayable; and `verify` refuses to close an incident while anything is
+  unresolved.
+
 ## [0.19.0] - 2026-12-07
 
 Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade notes: [docs/RELEASE_NOTES_0.19.0.md](docs/RELEASE_NOTES_0.19.0.md).
