@@ -220,6 +220,32 @@ jobs:
           sys.exit(subprocess.call([sys.executable, "-m", "unittest", *modules]))
           EOF
 
+  qdrant:
+    # The gateway's one real third-party provider, against a real server at
+    # the qualified version. The same contract suite also runs on the local
+    # provider in `test`; only this job qualifies the Qdrant connector.
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.15.1
+        ports: ["6333:6333"]
+    env:
+      MF_TEST_QDRANT_URL: http://localhost:6333
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[test]"
+      - name: Wait for the server
+        run: |
+          for i in $(seq 1 60); do curl -sf http://localhost:6333/readyz && exit 0; sleep 1; done
+          echo "qdrant did not become ready" >&2; exit 1
+      - name: Gateway contract on Qdrant (no skips allowed)
+        run: |
+          python -m unittest tests.test_gateway_qdrant -v 2>&1 | tee qdrant.log
+          if grep -q "skipped" qdrant.log; then echo "a Qdrant test was skipped" >&2; exit 1; fi
+
   faults:
     # The deterministic integrity fault matrix. Not a benchmark: it replays
     # exact fault schedules and asserts six invariants after every step, so a

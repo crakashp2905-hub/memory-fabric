@@ -62,6 +62,8 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [INCIDENTS.md](INCIDENTS.md) | Blast radius of a bad memory, and the incident lifecycle from finding to verified recovery |
 | [SCANNER.md](SCANNER.md) | Read-only health scan of an existing memory store: rules, reports, exit codes |
 | [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md) | Scanner throughput and memory at 10k / 100k / 1M records, measured |
+| [GATEWAY.md](GATEWAY.md) | The Memory Security Gateway in front of a provider: modes, failures, coverage, provider compatibility |
+| [GATEWAY_LATENCY.md](GATEWAY_LATENCY.md) | Gateway latency over direct provider access and a hand-governed client, measured |
 | [PILOT_KIT.md](PILOT_KIT.md) | Try it with your own agents and send back only the numbers |
 | [LIVE_AGENTS.md](LIVE_AGENTS.md) | Run real open-weight model agents on a store for days, and what to check |
 | [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md) | What a pilot must show to pass the release gate, fixed in advance |

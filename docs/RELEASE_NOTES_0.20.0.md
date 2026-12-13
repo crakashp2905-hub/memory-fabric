@@ -33,5 +33,9 @@ Publication still waits on the gates in
   contain, correct, recover, verify and close, recorded as events. Mass
   containment needs a second approver
   ([INCIDENTS.md](INCIDENTS.md)).
+- **Memory Security Gateway** (`memory_fabric.gateway`, experimental, Python
+  API only): governed reads and writes in front of a provider, with a local
+  SQLite provider and a Qdrant connector qualified for 1.15.x
+  ([GATEWAY.md](GATEWAY.md)).
 
 Every change is listed in the [CHANGELOG](../CHANGELOG.md).

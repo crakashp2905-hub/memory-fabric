@@ -97,6 +97,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   needs an approver other than the actor; recovery marks gated actions as
   non-replayable; and `verify` refuses to close an incident while anything is
   unresolved.
+- `memory_fabric.gateway` (experimental, Python API): the Memory Security
+  Gateway in front of a memory provider. It sends writes through the ledger and
+  a durable outbox (at-least-once delivery, idempotent upserts, and a read-back
+  of ambiguous results), re-checks every read against the ledger, and refuses
+  protected actions on stale evidence in `enforce` mode. `reconcile` reports
+  out-of-band records, and `coverage()` lists what the gateway cannot see. The
+  providers are a local SQLite provider and Qdrant over REST: the Qdrant
+  connector is qualified for 1.15.x against a real 1.15.1 server, in the new
+  CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
+  are not built.
 
 ## [0.19.0] - 2026-12-07
 
