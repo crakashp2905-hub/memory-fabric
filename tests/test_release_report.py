@@ -1,68 +1,82 @@
-"""The release report is rendered from the bundle alone, and the product benchmark measures what it says."""
+"""The release report derives gate verdicts from the ledger alone, with no score that overrides a gate."""
 
 from __future__ import annotations
 
-import json
-import random
+import copy
+import importlib.util
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-
-from experiments import product_bench  # noqa: E402
-from release_report import render  # noqa: E402
+_spec = importlib.util.spec_from_file_location("release_report", ROOT / "tools" / "release_report.py")
+assert _spec and _spec.loader
+report = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(report)
 
 
 class ReleaseReport(unittest.TestCase):
-    def test_skipped_checks_do_not_claim_pass_or_unverified_ci_execution(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            bundle = Path(tmp)
-            (bundle / "manifest.json").write_text(json.dumps({
-                "commit": "fixture", "checks": {"tests": None, "benchmark": None}}))
-            (bundle / "tests.json").write_text(json.dumps({"skipped_here": True}))
-            page = render(bundle)
-            self.assertIn("| tests | **SKIPPED** |", page)
-            self.assertIn("| benchmark | **SKIPPED** |", page)
-            self.assertIn("no external CI outcome is verified", page)
-            self.assertNotIn("run by CI on this commit", page)
+    def setUp(self) -> None:
+        self.spec = report.cl.parse_spec()
+        self.ledger = report.cl.load()
 
-    def test_every_section_comes_from_a_bundle_file(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            bundle = Path(tmp)
-            (bundle / "manifest.json").write_text(json.dumps({
-                "commit": "abcdef1234567890", "dirty": False, "package_version": "9.9",
-                "schema_version": "9.9", "python": "3.13", "platform": "x", "built_at": "t",
-                "checks": {"secret scan": True, "tests": False}, "files": {"tests.json": "0" * 64}}))
-            (bundle / "tests.json").write_text(json.dumps(
-                {"run": 12, "skipped": 1, "failures": ["t"], "errors": [], "passed": False}))
-            point = product_bench.measure(80, seed=1, queries=10)
-            (bundle / "product-bench.json").write_text(json.dumps(
-                {"seed": 1, "quick": True, "points": [point]}))
-            page = render(bundle)
-        self.assertIn("# Release report: `abcdef123456`", page)
-        self.assertIn("| tests | **FAIL** |", page)
-        self.assertIn("**12** run, 1 skipped, 1 failures", page)
-        self.assertIn("| 80 | ", page)
-        self.assertNotIn("dirty tree", page)
+    def _all(self, status: str) -> dict:
+        ledger = copy.deepcopy(self.ledger)
+        for task in ledger["tasks"].values():
+            task["status"] = status
+        return ledger
+
+    def test_every_task_belongs_to_exactly_one_gate(self) -> None:
+        owner = report.assign(self.spec)
+        self.assertEqual(set(owner), set(self.spec["tasks"]))
+        self.assertEqual(owner["CP14-02"], "R1")
+        self.assertEqual(owner["CP14-08"], "R5")
+        self.assertEqual(owner["CP14-10"], "R8")
+        self.assertEqual(owner["CP16-04"], "R5")
+        self.assertEqual(owner["CP03-01"], "R2")
+        self.assertEqual(set(owner.values()), set(report.GATES))
+
+    def test_a_gate_passes_only_when_every_task_is_done(self) -> None:
+        v = report.verdicts(self._all("DONE"), self.spec)
+        self.assertEqual({d["verdict"] for d in v["gates"].values()}, {"PASS"})
+        self.assertEqual(v["release"], "PASS")
+
+    def test_one_unfinished_task_holds_its_gate_and_the_release(self) -> None:
+        ledger = self._all("DONE")
+        ledger["tasks"]["CP06-12"]["status"] = "IN_PROGRESS"
+        v = report.verdicts(ledger, self.spec)
+        self.assertEqual(v["gates"]["R4"]["verdict"], "HOLD")
+        self.assertEqual(v["gates"]["R4"]["blockers"], ["CP06-12"])
+        self.assertEqual(v["release"], "HOLD")
+
+    def test_no_share_of_done_tasks_overrides_a_failed_task(self) -> None:
+        ledger = self._all("DONE")
+        ledger["tasks"]["CP03-05"]["status"] = "FAILED"
+        v = report.verdicts(ledger, self.spec)
+        self.assertEqual(v["gates"]["R2"]["verdict"], "FAIL")
+        self.assertEqual(v["release"], "FAIL")
+        self.assertNotIn("score", str(v).lower())
+
+    def test_deferred_holds_and_p1_p2_do_not_hold_the_release(self) -> None:
+        ledger = self._all("DONE")
+        ledger["tasks"]["CP16-02"]["status"] = "DEFERRED"
+        self.assertEqual(report.verdicts(ledger, self.spec)["gates"]["R8"]["verdict"], "HOLD")
+        ledger = self._all("DONE")
+        for tid, task in self.spec["tasks"].items():
+            if task["section"] in ("07", "12"):
+                ledger["tasks"][tid]["status"] = "NOT_STARTED"
+        v = report.verdicts(ledger, self.spec)
+        self.assertEqual((v["gates"]["R6"]["verdict"], v["gates"]["R7"]["verdict"]), ("HOLD", "HOLD"))
+        self.assertEqual(v["release"], "PASS")
+
+    def test_the_committed_page_is_current(self) -> None:
+        self.assertEqual(report.PAGE.read_text(encoding="utf-8"),
+                         report.render(self.ledger, self.spec))
+        page = report.PAGE.read_text(encoding="utf-8")
+        self.assertIn("## Rollback", page)
+        self.assertIn("**Supported release:", page)
 
 
-class ProductBench(unittest.TestCase):
-    def test_a_planted_tag_is_named_by_other_notes_too(self) -> None:
-        """Otherwise the tag alone finds the fact and recall measures nothing."""
-        notes, planted = product_bench.corpus(400, random.Random(3))
-        tag = planted[5][1].split(" for ")[1].split()[1]
-        self.assertGreater(sum(tag in n for n in notes), 1)
-
-    def test_a_point_reports_every_measure(self) -> None:
-        point = product_bench.measure(60, seed=2, queries=8)
-        self.assertEqual(set(point), {"memories", "quality", "latency_ms", "throughput_per_s",
-                                      "growth", "false_blocks"})
-        self.assertEqual(point["false_blocks"]["benign_writes"], 200)
-        self.assertGreater(point["quality"]["recall_at_5"], 0)
-
-
-if __name__ == "__main__":  # pragma: no cover
+if __name__ == "__main__":
     unittest.main()

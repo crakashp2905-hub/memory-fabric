@@ -154,6 +154,10 @@ ALLOWED_SNIPPETS = {
     ("tests/test_gateway_tenants.py", "password_assignment", "api_key=token"),
     ("tests/test_gateway_tenants.py", "password_assignment", "api_key=qdrant_scoped_token("),
     ("tests/test_gateway_tenants.py", "password_assignment", "token = qdrant_scoped_token("),
+    # The per-tenant credentials example in the gateway guide: code that mints
+    # a token from a variable, with no value in it.
+    ("docs/GATEWAY.md", "password_assignment", "token = qdrant_scoped_token("),
+    ("docs/GATEWAY.md", "password_assignment", "api_key=token"),
     ("src/memory_fabric/enforcement.py", "password_assignment", "ExposureToken"),
     ("src/memory_fabric/enforcement.py", "password_assignment", "token.expired"),
     # Erasure replay uses a digest-like cache token, never an authentication

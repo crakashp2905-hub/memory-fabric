@@ -107,6 +107,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   connector is qualified for 1.15.x against a real 1.15.1 server, in the new
   CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
   are not built.
+- `tools/release_report.py`: the release report by gate (R0–R8), written to
+  `docs/product/completion/RELEASE_REPORT.md` from the completion ledger. A gate
+  passes only when every task in it is DONE or not applicable; any FAILED task
+  fails it; there is no score. It lists evidence, remaining blockers and
+  rollback steps. At this commit every gate is HOLD.
 - `gateway.TenantProviders` and `gateway.qdrant_scoped_token`: per-tenant
   provider credentials. Each tenant gets its own provider and a Qdrant JWT
   scoped to its own collection; `rotate`, `revoke` (fails closed) and
