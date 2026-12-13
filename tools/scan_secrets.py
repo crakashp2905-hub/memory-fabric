@@ -148,6 +148,12 @@ ALLOWED_SNIPPETS = {
     # The Qdrant transport tests check the key never leaks into a redirect,
     # `repr` or the instance id; FAKE_KEY is assembled at runtime from words.
     ("tests/test_gateway_qdrant_transport.py", "password_assignment", "api_key=FAKE_KEY"),
+    # Per-tenant credential tests: keys come from MF_TEST_QDRANT_AUTH_KEY at
+    # run time or are tokens minted from it; "signing" is a dummy test string.
+    ("tests/test_gateway_tenants.py", "password_assignment", "api_key=AUTH_KEY"),
+    ("tests/test_gateway_tenants.py", "password_assignment", "api_key=token"),
+    ("tests/test_gateway_tenants.py", "password_assignment", "api_key=qdrant_scoped_token("),
+    ("tests/test_gateway_tenants.py", "password_assignment", "token = qdrant_scoped_token("),
     ("src/memory_fabric/enforcement.py", "password_assignment", "ExposureToken"),
     ("src/memory_fabric/enforcement.py", "password_assignment", "token.expired"),
     # Erasure replay uses a digest-like cache token, never an authentication

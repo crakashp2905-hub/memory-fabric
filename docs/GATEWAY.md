@@ -95,6 +95,41 @@ has listed.
 Each connector gets its own operation matrix; their APIs and guarantees are
 not assumed to match Qdrant's or each other's.
 
+## Per-tenant provider credentials
+
+By default one provider credential serves every tenant: anyone holding the
+gateway's Qdrant key can read every tenant's collection. `TenantProviders`
+gives each namespace its own provider and its own credential instead, and is
+passed to `MemoryGateway` wherever a single provider would be:
+
+```python
+from memory_fabric.gateway import QdrantProvider, TenantProviders, qdrant_scoped_token
+
+def per_tenant(namespace: str) -> QdrantProvider:
+    token = qdrant_scoped_token(signing_key, [f"mf_{namespace}"],
+                                expires_at_s=now_s + 3600)
+    return QdrantProvider(url, api_key=token, allowed_hosts={"qdrant.internal"})
+
+providers = TenantProviders(per_tenant, probe_namespace="health")
+```
+
+- `qdrant_scoped_token` signs a Qdrant JWT (HS256) limited to the listed
+  collections, read-write or read-only, with an expiry. Measured on Qdrant
+  1.15.1 with `jwt_rbac` on: a token for one tenant's collection gets 403 on
+  another tenant's collection and on creating collections, so a leaked tenant
+  credential exposes that tenant only. The signing key is an administrator
+  credential; it creates collections and must stay with the operator.
+- `rotate(ns)` drops the tenant's provider so the next call builds one with a
+  fresh credential; `revoke(ns)` makes every call for that tenant fail closed
+  (`ProviderError("invalid")`, nothing applied) until `restore(ns)`. Other
+  tenants are untouched.
+- `allowed_hosts` on `QdrantProvider` is an egress allowlist: a URL whose host
+  is not listed is refused at construction.
+
+Tested: `tests/test_gateway_tenants.py`, including the whole gateway contract
+with every tenant on its own scoped token against a real Qdrant with JWT RBAC
+on (CI job `qdrant`).
+
 ## Testing
 
 `tests/gateway_contract.py` is one workflow suite. It runs on the local

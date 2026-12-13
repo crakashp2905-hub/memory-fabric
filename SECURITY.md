@@ -170,16 +170,17 @@ disappears.
 | GW9 | **Stale cache**: a provider copy outlives a correction | Search results are judged against the ledger on every call (`stale_copy`, `withdrawn`); a protected action fails closed when the provider cannot be checked | `tests/test_gateway.py::FailureHandling` (`test_provider_down_fails_protected_actions_closed`), `tests/test_gateway.py::LocalProviderContract` |
 | GW10 | **Graph leakage**: blast radius reveals content or crosses tenants | The impact graph holds ids, kinds and digests only, never content; cross-tenant edges are refused and counted; traversal is read-only and budgeted | `tests/test_blast_radius.py::Identity` (`test_cross_tenant_edges_are_refused_and_counted`), `tests/test_blast_radius.py::Impact` (`test_the_graph_holds_no_content`, `test_impact_is_read_only`) |
 | GW11 | **Supply chain** | The core has no runtime dependencies (`dependencies = []`); extras are audited with `pip-audit` and the package with `bandit` in CI; `uv.lock` pins the resolved set; the release bundle carries a CycloneDX SBOM built from the lock (resolved versions, purls, sdist hashes) and an unsigned SLSA provenance statement (`tools/sbom.py`). Artifacts are **not signed** | `tests/test_sbom.py::Sbom`, CI jobs `security` and `release-evidence` |
+| GW12 | **One credential, every tenant**: a leaked provider key reads every tenant | `TenantProviders` gives each tenant its own provider credential; `qdrant_scoped_token` limits a Qdrant token to that tenant's collection, with an expiry; `rotate` and `revoke` act on one tenant, and a revoked tenant fails closed. `allowed_hosts` restricts where a provider may connect | `tests/test_gateway_tenants.py` (`Routing`, `Egress`, `ScopedToken`; `QdrantScopedTokens` and `QdrantTenantContract` against a real Qdrant with JWT RBAC) |
 
 **Gaps in this layer, stated rather than implied:**
 
-- **One provider credential serves every tenant.** Qdrant isolates tenants by
-  collection, so anyone holding the gateway's Qdrant key can read all of them.
-  Per-tenant provider credentials and rotation are not built (checklist §14,
-  CP14-02).
-- **Egress is not restricted by the gateway.** The URL is trusted
-  configuration; limiting where the process can connect is a deployment
-  control (network policy, egress proxy).
+- **Per-tenant credentials are opt-in.** A gateway built on one
+  `QdrantProvider` still uses one key for every tenant; use `TenantProviders`
+  (GW12) to change that. The JWT signing key is an administrator credential and
+  rotating it is the operator's job; `rotate` replaces tenant tokens, not it.
+- **Egress is restricted only by host.** `allowed_hosts` checks the configured
+  URL; DNS resolution and the network path remain deployment controls (network
+  policy, egress proxy).
 - **Out-of-band changes are found only by `reconcile`.** Qdrant has no change
   feed, so a direct write stays unseen until the next reconcile or search hits it.
 - **Hostile-input limits cover the JSONL scanner and the Qdrant transport.**

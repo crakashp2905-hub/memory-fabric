@@ -2,11 +2,11 @@
 
 **New here? Three steps, in order:**
 
-1. `memory-fabric tour` â€” the idea in sixty seconds, in your terminal.
-2. [QUICKSTART.md](QUICKSTART.md) â€” ten minutes with your own store.
+1. `memory-fabric tour` — the idea in sixty seconds, in your terminal.
+2. [QUICKSTART.md](QUICKSTART.md) — ten minutes with your own store.
 3. [Any agent, any model](guides/any-agent-any-model.md): connect your tool and pick your
-   model in two commands. Or a guide for your stack: [Claude Code and Desktop](guides/claude.md) Â·
-   [LangGraph](guides/langgraph.md) Â· [OpenAI Agents SDK](guides/openai-agents.md) Â·
+   model in two commands. Or a guide for your stack: [Claude Code and Desktop](guides/claude.md) ·
+   [LangGraph](guides/langgraph.md) · [OpenAI Agents SDK](guides/openai-agents.md) ·
    [CrewAI](guides/crewai.md).
 
 Then [CONCEPTS.md](CONCEPTS.md) when you want the why, and
@@ -87,7 +87,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 
 | document | for |
 |---|---|
-| [../SECURITY.md](../SECURITY.md) | The threat model, T1â€“T12 and gateway GW1â€“GW11, and how to report a vulnerability |
+| [../SECURITY.md](../SECURITY.md) | The threat model, T1–T12 and gateway GW1–GW12, and how to report a vulnerability |
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | The safety model |
 | [LIMITATIONS.md](LIMITATIONS.md) | What it does not do |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Every cryptographic and key-management decision, written for review |

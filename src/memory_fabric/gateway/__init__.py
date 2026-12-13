@@ -13,10 +13,12 @@ from .contract import (CONTRACT_VERSION, ENFORCE_REQUIRES, Capability, GatewayRe
 from .gateway import MemoryGateway, Mode, ReconcileReport, SearchResult
 from .providers import FaultInjectingProvider, LocalSQLiteProvider, Provider
 from .qdrant import QdrantProvider
+from .tenants import TenantProviders, qdrant_scoped_token
 
 __all__ = [
     "CONTRACT_VERSION", "ENFORCE_REQUIRES", "Capability", "FaultInjectingProvider",
     "GatewayRefused", "LocalSQLiteProvider", "MemoryGateway", "MemoryRef", "Mode",
     "OperationReceipt", "Provider", "ProviderError", "ProviderInfo", "ProviderRecord",
-    "QdrantProvider", "ReconcileReport", "Refusal", "SearchResult",
+    "QdrantProvider", "ReconcileReport", "Refusal", "SearchResult", "TenantProviders",
+    "qdrant_scoped_token",
 ]

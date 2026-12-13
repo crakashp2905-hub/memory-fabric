@@ -229,8 +229,18 @@ jobs:
       qdrant:
         image: qdrant/qdrant:v1.15.1
         ports: ["6333:6333"]
+      # A second server with API keys and JWT RBAC on, for per-tenant scoped
+      # tokens. The key is a throwaway for this job's container only.
+      qdrant-auth:
+        image: qdrant/qdrant:v1.15.1
+        ports: ["6343:6333"]
+        env:
+          QDRANT__SERVICE__API_KEY: ci-throwaway-signing-key-not-a-secret
+          QDRANT__SERVICE__JWT_RBAC: "true"
     env:
       MF_TEST_QDRANT_URL: http://localhost:6333
+      MF_TEST_QDRANT_AUTH_URL: http://localhost:6343
+      MF_TEST_QDRANT_AUTH_KEY: ci-throwaway-signing-key-not-a-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -239,11 +249,14 @@ jobs:
       - run: python -m pip install -e ".[test]"
       - name: Wait for the server
         run: |
-          for i in $(seq 1 60); do curl -sf http://localhost:6333/readyz && exit 0; sleep 1; done
-          echo "qdrant did not become ready" >&2; exit 1
-      - name: Gateway contract on Qdrant (no skips allowed)
+          for port in 6333 6343; do
+            ok=
+            for i in $(seq 1 60); do curl -sf http://localhost:$port/readyz && { ok=1; break; }; sleep 1; done
+            [ -n "$ok" ] || { echo "qdrant on $port did not become ready" >&2; exit 1; }
+          done
+      - name: Gateway contract on Qdrant, shared and per-tenant credentials (no skips allowed)
         run: |
-          python -m unittest tests.test_gateway_qdrant -v 2>&1 | tee qdrant.log
+          python -m unittest tests.test_gateway_qdrant tests.test_gateway_tenants -v 2>&1 | tee qdrant.log
           if grep -q "skipped" qdrant.log; then echo "a Qdrant test was skipped" >&2; exit 1; fi
 
   faults:

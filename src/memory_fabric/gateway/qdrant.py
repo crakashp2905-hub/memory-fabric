@@ -27,6 +27,8 @@ from it is written to the gateway's audit; an API key is refused over plain
 HTTP to anything but loopback; redirects are refused rather than followed, so
 the key is never replayed to a host the operator did not name; and a response
 larger than `MAX_RESPONSE_BYTES` is refused rather than read into memory.
+`allowed_hosts`, when given, is an egress allowlist: any other host is refused
+at construction.
 """
 
 from __future__ import annotations
@@ -40,7 +42,7 @@ import urllib.error
 import urllib.request
 import urllib.parse
 import uuid
-from typing import Any
+from typing import Any, Collection
 
 from ..vectors import Embedder, HashingEmbedder
 from .contract import Capability, ProviderError, ProviderInfo, ProviderRecord, check_id
@@ -71,7 +73,8 @@ class QdrantProvider:
 
     def __init__(self, url: str, *, api_key: str | None = None, timeout: float = 10.0,
                  embedder: Embedder | None = None, prefix: str = "mf_",
-                 instance: str | None = None) -> None:
+                 instance: str | None = None,
+                 allowed_hosts: Collection[str] | None = None) -> None:
         parts = urllib.parse.urlsplit(url)
         if parts.scheme not in ("http", "https") or not parts.hostname:
             raise ValueError("Qdrant url must be http(s)://host[:port][/path]")
@@ -79,6 +82,8 @@ class QdrantProvider:
             raise ValueError("Qdrant url must not carry credentials; pass api_key")
         if parts.query or parts.fragment:
             raise ValueError("Qdrant url must not carry a query or fragment")
+        if allowed_hosts is not None and parts.hostname not in set(allowed_hosts):
+            raise ValueError(f"host {parts.hostname!r} is not in allowed_hosts")
         if api_key and parts.scheme == "http" and parts.hostname not in _LOOPBACK:
             raise ValueError("refusing to send an api_key over plain http to a non-loopback "
                              "host; use https")
