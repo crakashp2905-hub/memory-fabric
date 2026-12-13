@@ -1,0 +1,952 @@
+{
+  "schema": "memory-fabric.completion-ledger.v1",
+  "spec": "docs/product/completion/CHECKLIST.md",
+  "baseline_sha": "338e759864c70320b8cf4d60ac40ac722e75321c",
+  "tasks": {
+    "CP00-01": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/governance/model_screen.py"
+      ],
+      "note": "standing constraint: held by every batch; semantic screens stay optional"
+    },
+    "CP00-02": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "pyproject.toml"
+      ],
+      "note": "standing constraint: core has no runtime dependencies; extras stay optional"
+    },
+    "CP00-03": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "archive"
+      ],
+      "note": "standing constraint: NMO stays archived"
+    },
+    "CP00-04": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/decision_router.py"
+      ],
+      "note": "standing constraint: Vega shadow/off, CDM advisory"
+    },
+    "CP00-05": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "docs/INVARIANTS.md"
+      ],
+      "note": "standing constraint: every new surface reuses the existing invariants"
+    },
+    "CP00-06": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/reach.py"
+      ],
+      "note": "standing constraint: coverage/unknown reporting added per surface"
+    },
+    "CP00-07": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "standing constraint: chaos runner (\u00a78) is sandbox-only"
+    },
+    "CP00-08": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "AGENTS.md"
+      ],
+      "note": "standing constraint: the ledger validator refuses DONE without evidence"
+    },
+    "CP01-01": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "uv.lock",
+        "docs/STATUS_AT_HEAD.md"
+      ]
+    },
+    "CP01-02": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "this ledger's class/reuses fields are the inventory"
+    },
+    "CP01-03": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "archive"
+      ]
+    },
+    "CP01-04": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/API_INVENTORY.json"
+      ]
+    },
+    "CP01-05": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/SUPPORTED_SCOPE.md",
+        "docs/DEPLOYMENT.md"
+      ]
+    },
+    "CP01-06": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/eventlog.py"
+      ]
+    },
+    "CP01-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP01-08": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/outbox.py"
+      ]
+    },
+    "CP01-09": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/ACTION_RECONCILIATION.md"
+      ]
+    },
+    "CP01-10": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/architecture"
+      ]
+    },
+    "CP02-01": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml"
+      ],
+      "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW \u00a77"
+    },
+    "CP02-02": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/adapters/transcripts.py",
+        "tests/test_adapters.py"
+      ],
+      "note": "F24 fixed for transcripts; repeated imports, cross-tenant ids and rotation not yet tested"
+    },
+    "CP02-03": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "tests/test_cli_redaction.py"
+      ],
+      "note": "stdout, JSON and record files covered with a mutation check; stderr, exceptions, dashboard and telemetry not yet"
+    },
+    "CP02-04": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/independence.py",
+        "src/memory_fabric/dependence.py"
+      ]
+    },
+    "CP02-05": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/actions.py",
+        "docs/ACTION_GRANT_BINDING.md"
+      ]
+    },
+    "CP02-06": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/outbox.py",
+        "src/memory_fabric/correction.py"
+      ]
+    },
+    "CP02-07": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/governance/erasure.py"
+      ]
+    },
+    "CP02-08": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/tenancy.py",
+        "src/memory_fabric/oidc.py"
+      ]
+    },
+    "CP02-09": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/AGENT_SCALE_BENCHMARK.md"
+      ]
+    },
+    "CP02-10": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        ".github/workflows/ci.yml",
+        "deploy/helm"
+      ]
+    },
+    "CP02-11": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/product/CAPABILITY_REGISTRY.md",
+        "README.md"
+      ]
+    },
+    "CP02-12": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+      ],
+      "blocked_on": "package name, license and publisher ownership need the owner's decision"
+    },
+    "CP03-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-05": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/lifecycle.py",
+        "src/memory_fabric/auditor.py",
+        "src/memory_fabric/governance/sensitive.py"
+      ]
+    },
+    "CP03-06": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/conflicts.py",
+        "src/memory_fabric/freshness.py",
+        "src/memory_fabric/governance/injection.py"
+      ]
+    },
+    "CP03-07": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/decision_records.py",
+        "src/memory_fabric/context_receipt.py"
+      ]
+    },
+    "CP03-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-10": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/observability/server.py"
+      ]
+    },
+    "CP03-11": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-12": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP03-13": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-01": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/lineage.py",
+        "src/memory_fabric/context_receipt.py",
+        "src/memory_fabric/decision_records.py",
+        "src/memory_fabric/federation.py",
+        "src/memory_fabric/action_receipt.py"
+      ]
+    },
+    "CP04-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-06": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/correction.py",
+        "src/memory_fabric/reach.py"
+      ]
+    },
+    "CP04-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-08": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/correction.py"
+      ]
+    },
+    "CP04-09": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/observability/static"
+      ]
+    },
+    "CP04-10": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP04-11": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-01": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/response.py",
+        "src/memory_fabric/incident.py"
+      ]
+    },
+    "CP05-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-05": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/correction.py"
+      ]
+    },
+    "CP05-06": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/outbox.py"
+      ]
+    },
+    "CP05-07": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/actions.py"
+      ]
+    },
+    "CP05-08": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/authority.py"
+      ]
+    },
+    "CP05-09": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/CAUSAL_REPLAY_API.md"
+      ]
+    },
+    "CP05-10": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-11": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-12": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/observability/incident_export.py"
+      ]
+    },
+    "CP05-13": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP05-14": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW",
+      "note": "a real third-party provider needs a local instance; to be attempted in batch 3"
+    },
+    "CP06-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-05": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/agent_api.py",
+        "src/memory_fabric/observability/auth.py"
+      ]
+    },
+    "CP06-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-10": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-11": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP06-12": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/actions.py"
+      ]
+    },
+    "CP06-13": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/mcp",
+        "src/memory_fabric/integrations"
+      ]
+    },
+    "CP06-14": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-02": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/rulebook.py",
+        "src/memory_fabric/presets.py"
+      ]
+    },
+    "CP07-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP07-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-01": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "benchmarks",
+        "experiments"
+      ]
+    },
+    "CP08-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP08-10": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-01": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/history.py",
+        "src/memory_fabric/history_query.py",
+        "src/memory_fabric/context_receipt.py"
+      ]
+    },
+    "CP09-02": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "docs/BITEMPORAL_HISTORY.md"
+      ]
+    },
+    "CP09-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP09-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP10-01": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/branching.py",
+        "docs/BRANCHES.md"
+      ]
+    },
+    "CP10-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP10-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP10-04": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/branching.py"
+      ]
+    },
+    "CP10-05": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/branching.py"
+      ]
+    },
+    "CP10-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP10-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP10-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-01": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/observability/static"
+      ]
+    },
+    "CP11-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP11-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-02": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/receipts.py",
+        "src/memory_fabric/certificates.py",
+        "docs/CRYPTOGRAPHY.md"
+      ]
+    },
+    "CP12-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP12-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-02": {
+      "status": "NOT_STARTED",
+      "class": "REUSE",
+      "reuses": [
+        "src/memory_fabric/observability/control.py"
+      ]
+    },
+    "CP13-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-04": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/demo.py",
+        "src/memory_fabric/tour.py"
+      ]
+    },
+    "CP13-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-08": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP13-09": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs unfamiliar external developers; AI walkthroughs do not count"
+    },
+    "CP14-01": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "SECURITY.md"
+      ]
+    },
+    "CP14-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-07": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memory_fabric/observability/metrics.py"
+      ]
+    },
+    "CP14-08": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/DEPLOYMENT.md"
+      ],
+      "note": "drills on actual staging infrastructure are external"
+    },
+    "CP14-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP14-10": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "independent security assessment (O7); internal AI review is not independent"
+    },
+    "CP15-01": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-04": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-08": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "targets must be measured with external users"
+    },
+    "CP15-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-10": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs consenting design partners"
+    },
+    "CP15-11": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs real users and demand evidence"
+    },
+    "CP16-01": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "licensing, package names and publisher accounts need the owner's approval"
+    },
+    "CP16-02": {
+      "status": "DEFERRED",
+      "class": "DEFER",
+      "note": "packaging tiers wait for customer testing (CP15-11)"
+    },
+    "CP16-03": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP16-04": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "deploy/multihost"
+      ],
+      "blocked_on": "real multi-host staging needs physical hosts"
+    },
+    "CP16-05": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "authorized sign-off, independent review and pilot"
+    },
+    "CP16-06": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+      ],
+      "blocked_on": "publication follows CP16-05 and the release gates"
+    },
+    "CP16-07": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP18-01": {
+      "status": "IN_PROGRESS",
+      "class": "NEW"
+    },
+    "CP18-02": {
+      "status": "IN_PROGRESS",
+      "class": "NEW"
+    },
+    "CP18-03": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "standing process rule"
+    },
+    "CP18-04": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "standing process rule"
+    },
+    "CP18-05": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "tools/results_manifest.py"
+      ],
+      "note": "standing process rule"
+    },
+    "CP18-06": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    }
+  }
+}
