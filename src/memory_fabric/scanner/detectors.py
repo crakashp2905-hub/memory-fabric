@@ -60,7 +60,7 @@ COLLISION = Rule("MF-ORIG-001", 1, "Two different records share one identity",
 SUPERSEDED = Rule("MF-STALE-001", 1, "Superseded revision still servable",
                   "Deprecate the older revision; two revisions of one record are both returned.",
                   needs=("revision", "state"))
-SECRET = Rule("MF-SEC-001", 1, "Secret in memory content",
+LEAKED_CREDENTIAL = Rule("MF-SEC-001", 1, "Secret in memory content",
               "Erase the record (destroying its content) and rotate the credential; a "
               "credential in agent memory reaches every context that retrieves it.",
               needs=("content",))
@@ -88,7 +88,7 @@ INCOMPLETE = Rule("MF-COV-003", 1, "Cross-record rules could not complete",
                   "Re-run the scan to completion; missing records may be in the unread part.")
 
 RULES = (PROV, TIME, EXPIRED, STATE, ORPHAN, TENANT, CROSS, DANGLING, COLLISION, SUPERSEDED,
-         SECRET, INJECTION, CONTRADICTION, DUPLICATE, AGE, EXPOSED, COVERAGE, UNINSTRUMENTED,
+         LEAKED_CREDENTIAL, INJECTION, CONTRADICTION, DUPLICATE, AGE, EXPOSED, COVERAGE, UNINSTRUMENTED,
          INCOMPLETE)
 RULE_BY_ID = {r.id: r for r in RULES}
 
@@ -145,7 +145,7 @@ def coverage(info: SourceInfo) -> list[Finding]:
             ok = ok and ("expires_at" in info.fields_mapped or "valid_to" in info.fields_mapped)
         if rule is AGE:
             ok = ok or "created_at" in info.fields_mapped
-        if rule in (SECRET, INJECTION, CONTRADICTION, DUPLICATE) and not info.content_readable:
+        if rule in (LEAKED_CREDENTIAL, INJECTION, CONTRADICTION, DUPLICATE) and not info.content_readable:
             ok = False
         if not ok:
             missing = [n for n in rule.needs if n not in info.fields_mapped]
@@ -239,7 +239,7 @@ class RecordRules:
                                    "age alone; a record can be old and still true",
                                    (Evidence(r.ref, "updated_at" if r.updated_at else "created_at"),)))
         if r.extra.get("withdrawal_basis") == "sensitive_data" and not r.extra.get("erased"):
-            out.append(Finding(SECRET, VERIFIED, "high",
+            out.append(Finding(LEAKED_CREDENTIAL, VERIFIED, "high",
                                "Withdrawn for holding a secret, and its content was never erased.",
                                "the store's log records a sensitive-data withdrawal and no erasure",
                                (Evidence(r.ref, "content", detail="sensitive_data"),),
@@ -267,7 +267,7 @@ class RecordRules:
                 kind, sev = SUSPECTED, "medium"
                 summary, basis = (f"Possible secret ({f.kind}).",
                                   "an entropy or generic pattern matched")
-            out.append(Finding(SECRET, kind, sev, summary, basis,
+            out.append(Finding(LEAKED_CREDENTIAL, kind, sev, summary, basis,
                                (Evidence(r.ref, "content", (f.start, f.end), detail=f.kind),),
                                discriminator=f"{f.kind}:{f.start}"))
         for f in self.injection.scan(r.content):
