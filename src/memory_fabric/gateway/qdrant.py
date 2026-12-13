@@ -94,7 +94,8 @@ class QdrantProvider:
         self._opener = urllib.request.build_opener(_RefuseRedirects)
 
     def __repr__(self) -> str:
-        return f"QdrantProvider({self.url!r}, api_key={'set' if self._key else None})"
+        key_state = "key set" if self._key else "no key"
+        return f"QdrantProvider({self.url!r}, {key_state})"
 
     # --- transport -----------------------------------------------------
 

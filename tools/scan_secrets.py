@@ -145,6 +145,9 @@ ALLOWED_SNIPPETS = {
     # A placeholder for a stubbed HTTP transport: the SDK requires *some*
     # credential to build a client, and no request leaves the process.
     ("tests/test_claude_contract.py", "password_assignment", "api_key=STUB_KEY"),
+    # The Qdrant transport tests check the key never leaks into a redirect,
+    # `repr` or the instance id; FAKE_KEY is assembled at runtime from words.
+    ("tests/test_gateway_qdrant_transport.py", "password_assignment", "api_key=FAKE_KEY"),
     ("src/memory_fabric/enforcement.py", "password_assignment", "ExposureToken"),
     ("src/memory_fabric/enforcement.py", "password_assignment", "token.expired"),
     # Erasure replay uses a digest-like cache token, never an authentication

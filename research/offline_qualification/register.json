@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "c729c3aeac62710a21e1aeaef6ff9a4fda189f83",
+    "commit": "dddf5d60e697bb9f4449d8995d8f67aac637e82b",
     "dirty": true
   },
   "summary": {
@@ -5568,7 +5568,7 @@
       ],
       "evidence_digests": {
         "tests/test_personal_data_redaction.py": "c3e3bb7f6b5a1693d6825b34ab2a7c92879f792895f45a4b8b12f6b3fbc90560",
-        "tools/scan_secrets.py": "aaca96164b432afbc26ea25121136cacd575b885a9f000303614f3cbd3758291",
+        "tools/scan_secrets.py": "83de803cd86aa8391d0fddb468a879a00c3458f0d7b5692881f1a66d644df718",
         "research/results/h3-05-personal-data-redaction.json": "56f307ea684ac08ef56414b32e6b08d6785fc2e1292c0147aa6b3013659d5f8c",
         "research/results/h3-05-personal-data-redaction-tests.xml": "55945996c93d0c540dd450fa2e5b6a93a87d3ddbc2083541820865b377967e49"
       },

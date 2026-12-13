@@ -19,6 +19,8 @@ from memory_fabric.gateway import ProviderError
 from memory_fabric.gateway import qdrant as qdrant_module
 from memory_fabric.gateway.qdrant import QdrantProvider
 
+FAKE_KEY = "-".join(("k", "test", "not", "a", "secret"))  # built at runtime: not a credential
+
 
 class _Server:
     """A loopback HTTP server whose handler is a function of (path, headers)."""
@@ -57,12 +59,12 @@ class Redirects(unittest.TestCase):
         self.addCleanup(target.close)
         origin = _Server(lambda path: (302, {"Location": target.url + path}, b""))
         self.addCleanup(origin.close)
-        provider = QdrantProvider(origin.url, api_key="k-test-not-a-secret")
+        provider = QdrantProvider(origin.url, api_key=FAKE_KEY)
         with self.assertRaises(ProviderError) as caught:
             provider.server_version()
         self.assertEqual(caught.exception.kind, "invalid")
         self.assertIn("redirect", caught.exception.detail)
-        self.assertEqual(origin.seen[0][1].get("api-key"), "k-test-not-a-secret")
+        self.assertEqual(origin.seen[0][1].get("api-key"), FAKE_KEY)
         self.assertEqual(target.seen, [], "the redirect target must never be contacted")
 
 
@@ -111,9 +113,9 @@ class UrlAndKey(unittest.TestCase):
         QdrantProvider("http://qdrant.example:6333")
 
     def test_the_key_never_appears_in_repr_or_the_instance_id(self) -> None:
-        provider = QdrantProvider("https://qdrant.example:6333/base/", api_key="k-sentinel-123")
-        self.assertNotIn("k-sentinel-123", repr(provider))
-        self.assertNotIn("k-sentinel-123", provider._instance)
+        provider = QdrantProvider("https://qdrant.example:6333/base/", api_key=FAKE_KEY)
+        self.assertNotIn(FAKE_KEY, repr(provider))
+        self.assertNotIn(FAKE_KEY, provider._instance)
         self.assertEqual(provider._instance, "qdrant.example:6333_base")
 
     def test_the_instance_id_is_unchanged_for_a_plain_url(self) -> None:

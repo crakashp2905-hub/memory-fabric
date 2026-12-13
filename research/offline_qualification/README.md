@@ -4,7 +4,7 @@ Strict completion: **259 / 260 (99.62%)**. Internal status: **BLOCKED**.
 
 A task is counted only when its exact acceptance condition has evidence. Every artifact is SHA-256 bound; malformed or missing evidence is INCOMPLETE. Existing code without acceptance evidence is PARTIAL or TODO, never DONE.
 
-Normalized ledger digest: `695cb7ee55092d9beb758158fd5ab1670d89122079c61894d85973eeba55e9e7`.
+Normalized ledger digest: `e55f952f3205a4ce00447f39b66de57098909b9070b9f6367e57766921890b14`.
 
 | status | count |
 |---|---:|
