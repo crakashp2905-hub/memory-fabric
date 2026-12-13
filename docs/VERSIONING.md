@@ -19,7 +19,7 @@ So the guarantee is placed where the irreversible damage is:
 
 `SCHEMA_VERSION` in `memory-fabric/model.py` is the authority on the schema;
 the version in `pyproject.toml` is what `pip` sees. They are equal at
-`0.19.0` in the current source tree, and the invariant that is actually tested
+`0.20.0` in the current source tree, and the invariant that is actually tested
 (`test_package_version_is_not_behind_the_schema`) is the weaker one:
 
 > the package version is never *behind* the schema version.
@@ -56,14 +56,15 @@ the ones that would be lost.
 
 What 1.0 will mean: the API surface in SPEC.md §API v0 settles, and the estimator
 whose output drives retention and federation decisions has been validated against
-live agents rather than only RuleWorld. Neither is true at source version 0.19.0.
+live agents rather than only RuleWorld. Neither is true at source version 0.20.0.
 
 ## Supported versions
 
 | version | status | support statement |
 |---|---|---|
-| 0.19.0 | current source version; not yet tagged; not published on PyPI | Release notes are ready; the support windows below apply once it is tagged. |
-| v0.11.0 | latest Git tag; not published on PyPI | The latest tagged release; upgrade to 0.19.0 from source ([MIGRATION.md](MIGRATION.md)). |
+| 0.20.0 | current source version; not yet tagged; not published on PyPI | Release notes are drafted ([RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md)); the support windows below apply once it is tagged. |
+| 0.19.0 | untagged; superseded by 0.20.0 | Never tagged, so never supported; upgrade in place to 0.20.0 (the schema change is additive). |
+| v0.11.0 | latest Git tag; not published on PyPI | The latest tagged release; upgrade to 0.20.0 from source ([MIGRATION.md](MIGRATION.md)). |
 | 0.12.0 and 0.13.0 notes | qualification snapshots; untagged | Not releases and not supported package versions. |
 
 The support windows below apply to tagged releases; this table does not claim

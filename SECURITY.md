@@ -149,6 +149,42 @@ before parsing. Both sentences predated the mechanism they named.
 - **Coverage is explicit.** Chaining starts when the table first appears, so a store written earlier has an unchained prefix, reported as `unchained_before` rather than counted as verified. There is deliberately no backfill: hashing old events after the fact proves only that they agree with themselves.
 - **The chain's own table is append-only too**, by trigger — without that, a tamper could edit an event and fix its link in one transaction, which is the whole attack.
 
+## Memory Security Gateway, scanner and incidents (0.20.0)
+
+The gateway holds a credential for a memory provider and acts on behalf of
+many principals; the scanner reads exports nobody vetted; the incident graph
+joins records across tenants and stores. Each row names the test that
+exercises the control. `tests/test_threat_model.py` fails if a cited test
+disappears.
+
+| # | Threat | Mitigation | Evidence |
+|---|---|---|---|
+| GW1 | **Confused deputy**: the gateway's provider credential is used to read or change another tenant's records | The namespace comes from the verified principal, never from the request; `FORBIDDEN_REQUEST_FIELDS` refuses `tenant`, `agent_id`, `authority` and similar fields; switching to `enforce` needs `administer` | `tests/test_gateway.py::LocalProviderContract`, `tests/test_gateway_qdrant.py::QdrantContract` (`test_tenants_cannot_read_or_change_each_other`, `test_caller_cannot_set_authority_or_tenant`, `test_mode_change_needs_an_administrator_and_is_audited`) |
+| GW2 | **Provider credential leakage** through the audit or logs | A provider URL carrying `user:password@`, a query or a fragment is refused, because the instance id built from it is written to the audit; the API key is never in `repr` or the instance id | `tests/test_gateway_qdrant_transport.py::UrlAndKey` |
+| GW3 | **Credential sniffing** | An API key is refused over plain `http` to anything but loopback | `tests/test_gateway_qdrant_transport.py::UrlAndKey` |
+| GW4 | **SSRF and credential replay by redirect** | No request field chooses a URL: the provider URL is operator configuration. Redirects are refused rather than followed, since `urllib` copies the `api-key` header to the redirect target | `tests/test_gateway_qdrant_transport.py::Redirects` |
+| GW5 | **Hostile provider responses** | A response over `MAX_RESPONSE_BYTES` (32 MiB) is refused unread; bodies are parsed as JSON only | `tests/test_gateway_qdrant_transport.py::ResponseSize` |
+| GW6 | **Malicious imports**: a crafted export stops or exhausts the scanner | A row that is too deep, badly encoded or over `MAX_ROW_BYTES` (1 MiB) is reported as malformed by position and the scan continues; a JSON array too deep to parse fails the scan visibly; the scan is read-only and refuses any writable source | `tests/test_scanner.py::HostileImports`, `tests/test_scanner.py::ReadOnly` |
+| GW7 | **Unsafe deserialization** | The 0.20.0 modules read JSON only. `tools/security_ast_scan.py` now covers `gateway/`, `scanner/`, `incidents.py` and `blast_radius.py` (34 modules) for `pickle`, unsafe `yaml.load`, `eval`, `exec` and shell execution, with no exceptions | `tests/test_security_ast_scan.py::test_the_0_20_surfaces_are_scanned_and_clean` |
+| GW8 | **Source impersonation and out-of-band writes**: a record written to the provider directly poses as governed memory | The ledger is authoritative. A provider record with no ledger entry is `ungoverned`; one whose content differs from the ledger is `modified_out_of_band`; in `enforce` both are withheld, and `reconcile` reports and repairs them | `tests/test_gateway.py::LocalProviderContract` (`test_out_of_band_and_stale_copies_are_withheld_in_enforce`), `tests/test_gateway.py::FailureHandling` |
+| GW9 | **Stale cache**: a provider copy outlives a correction | Search results are judged against the ledger on every call (`stale_copy`, `withdrawn`); a protected action fails closed when the provider cannot be checked | `tests/test_gateway.py::FailureHandling` (`test_provider_down_fails_protected_actions_closed`), `tests/test_gateway.py::LocalProviderContract` |
+| GW10 | **Graph leakage**: blast radius reveals content or crosses tenants | The impact graph holds ids, kinds and digests only, never content; cross-tenant edges are refused and counted; traversal is read-only and budgeted | `tests/test_blast_radius.py::Identity` (`test_cross_tenant_edges_are_refused_and_counted`), `tests/test_blast_radius.py::Impact` (`test_the_graph_holds_no_content`, `test_impact_is_read_only`) |
+| GW11 | **Supply chain** | The core has no runtime dependencies (`dependencies = []`); extras are audited with `pip-audit` and the package with `bandit` in CI; `uv.lock` pins the resolved set; the release bundle carries a CycloneDX SBOM built from the lock (resolved versions, purls, sdist hashes) and an unsigned SLSA provenance statement (`tools/sbom.py`). Artifacts are **not signed** | `tests/test_sbom.py::Sbom`, CI jobs `security` and `release-evidence` |
+
+**Gaps in this layer, stated rather than implied:**
+
+- **One provider credential serves every tenant.** Qdrant isolates tenants by
+  collection, so anyone holding the gateway's Qdrant key can read all of them.
+  Per-tenant provider credentials and rotation are not built (checklist §14,
+  CP14-02).
+- **Egress is not restricted by the gateway.** The URL is trusted
+  configuration; limiting where the process can connect is a deployment
+  control (network policy, egress proxy).
+- **Out-of-band changes are found only by `reconcile`.** Qdrant has no change
+  feed, so a direct write stays unseen until the next reconcile or search hits it.
+- **Hostile-input limits cover the JSONL scanner and the Qdrant transport.**
+  The SQLite and PostgreSQL scan adapters trust their database's own limits.
+
 ## Known gaps
 
 - **Prompt injection carried by memory is screened at ingest, coarsely.** A memory whose content is an instruction to whatever model reads it later is a *persistent* injection: once validated and shared it reaches every agent that recalls it. `governance/injection.py` quarantines high-confidence cases (instruction overrides, chat-template role tokens, requests to reveal a system prompt) on write and again at share time, and warns on persona-override phrasing. Pattern-based like the secret screen, with a positive and a near-miss negative per pattern (`tests/test_injection_patterns.py`); paraphrased or encoded injections will get through. The read-side delimiting in `adapters/context.py` remains the main defence.

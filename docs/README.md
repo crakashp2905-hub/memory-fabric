@@ -87,7 +87,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 
 | document | for |
 |---|---|
-| [../SECURITY.md](../SECURITY.md) | The threat model, T1â€“T12, and how to report a vulnerability |
+| [../SECURITY.md](../SECURITY.md) | The threat model, T1â€“T12 and gateway GW1â€“GW11, and how to report a vulnerability |
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | The safety model |
 | [LIMITATIONS.md](LIMITATIONS.md) | What it does not do |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Every cryptographic and key-management decision, written for review |
@@ -129,6 +129,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
 | [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
 | [VERSIONING.md](VERSIONING.md) | What a version number promises; supported versions |
+| [SUPPORT.md](SUPPORT.md) | Support, issue reporting, vulnerability disclosure and end-of-life policy |
 
 ## For maintainers
 

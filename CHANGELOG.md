@@ -107,6 +107,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   connector is qualified for 1.15.x against a real 1.15.1 server, in the new
   CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
   are not built.
+- `tools/sbom.py`: the release bundle's SBOM is now built from `uv.lock`, with
+  resolved versions, `pkg:pypi` purls, sdist hashes and the extras that pull
+  each component in (previously it listed the version ranges from
+  `pyproject.toml`). The bundle also gains `provenance.intoto.json`, an
+  **unsigned** SLSA v1 provenance statement naming each wheel by sha256.
+- docs/SUPPORT.md: support, issue reporting, vulnerability disclosure and
+  end-of-life policy.
+- `examples/flagship_incident.py`: the checklist §19 scenario on synthetic data,
+  run once with Memory Fabric and once on the bare provider with a manual fix,
+  with the same counters for both (`tests/test_flagship_incident.py`). A
+  scripted demonstration, not a measurement. The Time Machine step is not built.
+
+### Security
+- Qdrant connector: redirects are refused instead of followed, because `urllib`
+  would copy the `api-key` header to the redirect target. A provider URL
+  carrying credentials, a query or a fragment is refused. An API key is
+  refused over plain `http` except to loopback. A response over 32 MiB is
+  refused unread.
+- Scanner: a JSONL row nested deeply enough to raise `RecursionError` used to
+  abort the whole scan. It is now reported as one malformed row and the scan
+  continues. Rows over 1 MiB are reported as malformed without being parsed.
+- `tools/security_ast_scan.py` now covers `gateway/`, `scanner/`,
+  `incidents.py` and `blast_radius.py`. SECURITY.md gains the gateway threat
+  table (GW1–GW11), and `tests/test_threat_model.py` checks every test it cites.
 
 ## [0.19.0] - 2026-12-07
 

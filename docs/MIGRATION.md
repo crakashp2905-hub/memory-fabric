@@ -24,6 +24,7 @@ whole path is drilled in CI against the last release
 | 0.14.0 | copy recognition stays inside a tenant (a projection rule) | nothing: projections are rebuilt from the log on every open |
 | 0.15.0 to 0.18.0 | decision records, alternatives, status history, re-evaluation receipts (additive) | nothing |
 | 0.19.0 | context receipts budget for disagreement (receipt schema v2) | nothing: v1 receipts stay readable |
+| 0.20.0 | incidents (`IncidentOpened`, `IncidentChanged`, additive); scanner, blast radius and gateway add no store schema (the gateway keeps its own outbox file) | nothing. A JSONL row longer than 1 MiB is now reported as malformed by the scanner rather than parsed |
 
 The package was also renamed to `memory_fabric` / `memory-fabric` in this
 range. That breaks imports, commands and environment variable names, not

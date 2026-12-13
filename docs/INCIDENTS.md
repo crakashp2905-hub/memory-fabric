@@ -110,6 +110,17 @@ Every change except `open`, `list`, `show` and `export` needs `--actor`. The rul
   - operator steps;
   - what is still unresolved.
 
+## The flagship scenario
+
+[examples/flagship_incident.py](../examples/flagship_incident.py) runs the
+whole path once on synthetic data: scanner finding, incident, containment,
+gateway reconciliation, a refused stale action beside an allowed unrelated
+one, a peer shown as pending until it acknowledges, verification and close.
+It runs the same workload against the bare provider with a manual delete, and
+prints both arms' counters side by side (`tests/test_flagship_incident.py`
+pins them). It is a scripted demonstration, not a measurement. The Time
+Machine reconstruction named in checklist §19 is not built.
+
 ## What these do not do
 
 - They see one store and what it recorded. A peer's onward copies, and agents that read memory outside this store, are reported as unknown rather than guessed.

@@ -20,6 +20,13 @@ isolation Qdrant offers. A version outside `QUALIFIED_VERSIONS` reports
 
 Vectors come from `HashingEmbedder`, which is deterministic and local; a
 deployment with a trained embedder passes its own.
+
+**Transport hardening** (SECURITY.md, "Memory Security Gateway"): the URL may
+not carry credentials, a query or a fragment, because the instance id built
+from it is written to the gateway's audit; an API key is refused over plain
+HTTP to anything but loopback; redirects are refused rather than followed, so
+the key is never replayed to a host the operator did not name; and a response
+larger than `MAX_RESPONSE_BYTES` is refused rather than read into memory.
 """
 
 from __future__ import annotations
@@ -31,6 +38,7 @@ import re
 import socket
 import urllib.error
 import urllib.request
+import urllib.parse
 import uuid
 from typing import Any
 
@@ -43,6 +51,20 @@ QUALIFIED_VERSIONS = ("1.15.",)
 _NS = uuid.UUID("6f1d3c2e-8a4b-5c7d-9e0f-a1b2c3d4e5f6")
 _COLLECTION = re.compile(r"[^A-Za-z0-9_\-]")
 
+MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+"""Largest response body read from the provider; a bigger one is refused."""
+
+_LOOPBACK = {"localhost", "127.0.0.1", "::1"}
+
+
+class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib would follow a redirect and copy the `api-key` header to the new host."""
+
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any,
+                         newurl: str) -> None:
+        raise ProviderError("invalid", f"provider answered {code} redirect; redirects are refused",
+                            applied=False)
+
 
 class QdrantProvider:
     NAME = "qdrant"
@@ -50,17 +72,29 @@ class QdrantProvider:
     def __init__(self, url: str, *, api_key: str | None = None, timeout: float = 10.0,
                  embedder: Embedder | None = None, prefix: str = "mf_",
                  instance: str | None = None) -> None:
-        if not url.startswith(("http://", "https://")):
-            raise ValueError("Qdrant url must be http(s)")
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("Qdrant url must be http(s)://host[:port][/path]")
+        if parts.username is not None or parts.password is not None:
+            raise ValueError("Qdrant url must not carry credentials; pass api_key")
+        if parts.query or parts.fragment:
+            raise ValueError("Qdrant url must not carry a query or fragment")
+        if api_key and parts.scheme == "http" and parts.hostname not in _LOOPBACK:
+            raise ValueError("refusing to send an api_key over plain http to a non-loopback "
+                             "host; use https")
         self.url = url.rstrip("/")
         self._key = api_key
         self.timeout = timeout
         self.embedder = embedder or HashingEmbedder(256)
         self.prefix = prefix
         self._instance = check_id(instance or re.sub(r"[^A-Za-z0-9_.:\-]", "_",
-                                                     self.url.split("://", 1)[1])[:200],
+                                                     parts.netloc + parts.path.rstrip("/"))[:200],
                                   "instance")
         self._version: str | None = None
+        self._opener = urllib.request.build_opener(_RefuseRedirects)
+
+    def __repr__(self) -> str:
+        return f"QdrantProvider({self.url!r}, api_key={'set' if self._key else None})"
 
     # --- transport -----------------------------------------------------
 
@@ -71,8 +105,8 @@ class QdrantProvider:
         if self._key:
             request.add_header("api-key", self._key)
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:  # nosec B310 - scheme checked in __init__
-                raw = response.read()
+            with self._opener.open(request, timeout=self.timeout) as response:  # nosec B310 - scheme checked in __init__
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
         except urllib.error.HTTPError as exc:
             detail = exc.read()[:300].decode("utf-8", "replace")
             if exc.code == 404:
@@ -99,6 +133,9 @@ class QdrantProvider:
             raise ProviderError("unavailable", str(exc.reason), applied=False) from None
         except ConnectionError as exc:
             raise ProviderError("unavailable", str(exc), applied=None if mutating else False) from None
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ProviderError("invalid", f"response larger than {MAX_RESPONSE_BYTES} bytes",
+                                applied=None if mutating else False)
         if not raw:
             return None
         try:

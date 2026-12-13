@@ -38,4 +38,17 @@ Publication still waits on the gates in
   SQLite provider and a Qdrant connector qualified for 1.15.x
   ([GATEWAY.md](GATEWAY.md)).
 
+## Security fixes and supply chain
+
+- The Qdrant connector refuses redirects (it would otherwise replay the API key
+  to the new host), credentials or a query in the URL, and an API key over
+  plain `http` to a non-loopback host. Check your `QdrantProvider` URL if you
+  passed `user:password@` in it.
+- The scanner no longer stops on a JSONL row nested deeply enough to raise
+  `RecursionError`, and it reports rows over 1 MiB as malformed.
+- The release bundle's SBOM is built from `uv.lock` and is now accompanied by
+  an **unsigned** SLSA provenance statement. Artifacts are not signed.
+- Gateway threat model: SECURITY.md GW1–GW11. Support and end-of-life policy:
+  [SUPPORT.md](SUPPORT.md).
+
 Every change is listed in the [CHANGELOG](../CHANGELOG.md).

@@ -6,8 +6,11 @@ Writes `<out>/<sha>/`:
 
 - `manifest.json`: commit, dirty flag, package and schema versions, Python,
   platform, timestamps, and the sha256 of every file in the bundle;
-- `sbom.cdx.json`: a CycloneDX 1.5 SBOM. The core has no runtime
-  dependencies; optional extras are listed as optional components;
+- `sbom.cdx.json`: a CycloneDX 1.5 SBOM from `uv.lock` (`tools/sbom.py`):
+  resolved versions, purls and sdist hashes. The core has no runtime
+  dependencies; every component is optional and names its extras;
+- `provenance.intoto.json`: an unsigned SLSA v1 provenance statement naming
+  each wheel by sha256 and the exact commit (with `--wheel`);
 - `secret-scan.txt`: `tools/scan_secrets.py` output and exit code;
 - `adversarial-gate.json`: `tools/adversarial_gate.py` per-family results;
 - `tests.json`: the unit suite's counts and failures;
@@ -48,25 +51,6 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sbom(project: dict) -> dict:
-    components = []
-    for extra, deps in sorted(project.get("optional-dependencies", {}).items()):
-        for dep in deps:
-            name = dep.split(">")[0].split("=")[0].split("<")[0].strip()
-            components.append({"type": "library", "name": name, "version": dep[len(name):],
-                               "scope": "optional",
-                               "properties": [{"name": "extra", "value": extra}]})
-    for dep in project.get("dependencies", []):
-        name = dep.split(">")[0].split("=")[0].strip()
-        components.append({"type": "library", "name": name, "version": dep[len(name):],
-                           "scope": "required"})
-    return {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
-            "metadata": {"timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                         "component": {"type": "library", "name": project["name"],
-                                       "version": project["version"]}},
-            "components": components}
-
-
 def run_tests() -> dict:
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(ROOT))
@@ -102,7 +86,14 @@ def main(argv: list[str] | None = None) -> int:
     sys.path.insert(0, str(ROOT))
     from memory_fabric.model import SCHEMA_VERSION
 
-    (out / "sbom.cdx.json").write_text(json.dumps(sbom(project), indent=2), encoding="utf-8")
+    import sbom as bom  # tools/ is this script's directory
+
+    (out / "sbom.cdx.json").write_text(json.dumps(bom.sbom(wheels=args.wheel), indent=2),
+                                       encoding="utf-8")
+    if args.wheel:
+        (out / "provenance.intoto.json").write_text(json.dumps(bom.provenance(
+            args.wheel, command="python -m build", commit=sha, dirty=dirty), indent=2),
+            encoding="utf-8")
     scan = subprocess.run([sys.executable, str(ROOT / "tools" / "scan_secrets.py")],
                           capture_output=True, text=True, cwd=ROOT)
     (out / "secret-scan.txt").write_text(f"exit {scan.returncode}\n{scan.stdout}{scan.stderr}",

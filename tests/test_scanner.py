@@ -413,5 +413,47 @@ class Postgres(unittest.TestCase):
             self.assertEqual((scores[rule]["fp"], scores[rule]["fn"]), (0, 0), rule)
 
 
+class HostileImports(unittest.TestCase):
+    """A malicious or broken export is data to report, never a way to stop the scan."""
+
+    def _scan(self, body: bytes, suffix: str = ".jsonl") -> Any:
+        directory = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, directory)
+        path = os.path.join(directory, "export" + suffix)
+        with open(path, "wb") as handle:
+            handle.write(body)
+        adapter = open_adapter("jsonl", path)
+        try:
+            return scan(adapter, now_ms=NOW_MS).to_json()
+        finally:
+            adapter.close()
+
+    def test_deep_nesting_is_one_malformed_row(self) -> None:
+        good = json.dumps({"external_id": "m1", "created_by": "a"}).encode()
+        result = self._scan(good + b"\n" + b"[" * 100_000 + b"]" * 100_000 + b"\n" + good + b"\n")
+        done = result["completeness"]
+        self.assertEqual(done["status"], "complete")
+        self.assertEqual(done["malformed_rows"], ["row 1: not a JSON object"])
+        self.assertEqual(done["records_read"], 2)
+
+    def test_an_oversized_row_is_reported_without_being_parsed(self) -> None:
+        from memory_fabric.scanner import adapters
+
+        original = adapters.MAX_ROW_BYTES
+        adapters.MAX_ROW_BYTES = 256
+        self.addCleanup(setattr, adapters, "MAX_ROW_BYTES", original)
+        good = json.dumps({"external_id": "m1", "created_by": "a"}).encode()
+        huge = json.dumps({"external_id": "m2", "created_by": "a", "content": "x" * 2000}).encode()
+        result = self._scan(huge + b"\n" + good + b"\n")
+        done = result["completeness"]
+        self.assertEqual(done["malformed_rows"], ["row 0: longer than 256 bytes"])
+        self.assertEqual(done["records_read"], 1)
+
+    def test_a_deeply_nested_json_array_fails_the_scan_visibly(self) -> None:
+        done = self._scan(b"[" * 100_000 + b"]" * 100_000, suffix=".json")["completeness"]
+        self.assertEqual(done["status"], "failed")
+        self.assertIn("RecursionError", done["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()

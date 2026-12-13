@@ -53,6 +53,10 @@ def _tenant_ok(record: ScanRecord, tenant: str | None) -> bool:
 # --- JSON / JSONL -----------------------------------------------------------
 
 
+MAX_ROW_BYTES = 1024 * 1024
+"""Largest JSONL row parsed; a longer one is reported as malformed without being held."""
+
+
 class JsonlAdapter:
     """A `.jsonl` file (one object per line) or a `.json` file (an array of objects).
 
@@ -86,23 +90,39 @@ class JsonlAdapter:
                 with self.path.open("rb") as handle:
                     try:
                         data = json.loads(handle.read().decode("utf-8"))
-                    except (ValueError, UnicodeDecodeError) as exc:
-                        raise SourceError(f"{self.path} is not a JSON array: {exc}") from exc
+                    except (ValueError, UnicodeDecodeError, RecursionError) as exc:
+                        raise SourceError(f"{self.path} is not a JSON array: "
+                                          f"{type(exc).__name__}") from None
                 if not isinstance(data, list):
                     raise SourceError(f"{self.path} holds a JSON {type(data).__name__}, not an array")
                 self._rows = data
             yield from ((i, self._rows[i]) for i in range(start, len(self._rows)))
             return
         with self.path.open("rb") as handle:
-            for index, raw in enumerate(handle):
+            index = -1
+            while True:
+                raw = handle.readline(MAX_ROW_BYTES + 1)
+                if not raw:
+                    return
+                index += 1
+                oversized = len(raw) > MAX_ROW_BYTES
+                while oversized and not raw.endswith(b"\n"):
+                    raw = handle.readline(MAX_ROW_BYTES + 1)   # discard the rest of the row
+                    if not raw:
+                        break
                 if index < start:
+                    continue
+                if oversized:
+                    yield index, _OVERSIZED
                     continue
                 if not raw.strip():
                     yield index, None
                     continue
                 try:
                     yield index, json.loads(raw.decode("utf-8"))
-                except (ValueError, UnicodeDecodeError):
+                except (ValueError, UnicodeDecodeError, RecursionError):
+                    # A hostile row (deep nesting, bad encoding) is one malformed row,
+                    # never the end of the scan.
                     yield index, _MALFORMED
 
     def page(self, cursor: str | None, limit: int) -> Page:
@@ -113,6 +133,9 @@ class JsonlAdapter:
             if len(records) + len(malformed) >= limit:
                 return Page(records, str(index), malformed)
             if row is None:
+                continue
+            if row is _OVERSIZED:
+                malformed.append(f"row {index}: longer than {MAX_ROW_BYTES} bytes")
                 continue
             if row is _MALFORMED or not isinstance(row, Mapping):
                 malformed.append(f"row {index}: not a JSON object")
@@ -134,6 +157,7 @@ class JsonlAdapter:
 
 
 _MALFORMED = object()
+_OVERSIZED = object()
 
 
 # --- SQLite -----------------------------------------------------------------
