@@ -54,6 +54,8 @@ from .contract import (CONTRACT_VERSION, ENFORCE_REQUIRES, Capability, GatewayRe
 from .providers import Provider
 
 if TYPE_CHECKING:  # pragma: no cover
+    from ..actions import ActionGate, ActionRequest
+    from ..certificates import EvidenceCertificate
     from ..fabric import MemoryFabric
 
 GATEWAY_SCHEMA = 1
@@ -578,6 +580,15 @@ class MemoryGateway:
         is outside its coverage.
         """
         principal = self.authenticate(credential, PERM_READ)
+        verdict = self._guard(principal, evidence, action=action, target=target)
+        if verdict["problems"] and self.mode is Mode.ENFORCE:
+            raise GatewayRefused(Refusal("stale_or_unverifiable_evidence",
+                                         "; ".join(verdict["problems"]),
+                                         "re-read the evidence and cite current versions"))
+        return verdict
+
+    def _guard(self, principal: Principal, evidence: Iterable[tuple[str, int]], *,
+               action: str, target: str) -> dict[str, Any]:
         check_id(action, "action")
         problems: list[str] = []
         checked: list[dict[str, Any]] = []
@@ -618,10 +629,53 @@ class MemoryGateway:
             verdict = {"action": action, "target": target, "allowed": not problems,
                        "problems": problems, "evidence": checked, "mode": self.mode.value}
             self._audit("action_guarded", principal.agent_id, verdict)
-        if problems and self.mode is Mode.ENFORCE:
-            raise GatewayRefused(Refusal("stale_or_unverifiable_evidence", "; ".join(problems),
-                                         "re-read the evidence and cite current versions"))
         return verdict
+
+    def authorize_action(self, credential: Credential, gate: "ActionGate", tool: str,
+                         certificate: "EvidenceCertificate", *, request: "ActionRequest",
+                         **gate_kwargs: Any) -> dict[str, Any]:
+        """The protected-action proxy: the gateway's checks and `ActionGate.authorize`, both.
+
+        The caller is the verified principal, never a parameter: the certificate
+        must have been issued to that agent in that tenant, so one agent cannot
+        spend another's evidence through the gateway's credential. The
+        certificate's exact (memory, version) evidence goes through
+        `guard_action` (current, usable at high risk, held by the provider at
+        that version) and then the whole certificate, tool and exact
+        `request.target` / parameters through the gate, which checks the grant,
+        approvals and authority. In `enforce` the action is allowed only if
+        both allow it; in `observe` and `advisory` the gateway's verdict is
+        reported and only the gate decides. Nothing is raised: run the tool
+        only when `allowed` is true. A tool called directly, not through this
+        method, is outside the gateway's coverage.
+        """
+        from ..actions import ActionGate as _Gate
+
+        principal = self.authenticate(credential, PERM_READ)
+        if not isinstance(gate, _Gate) or gate.fabric is not self.fabric:
+            raise GatewayRefused(Refusal("gate_mismatch", "the gate must guard this gateway's ledger",
+                                         "construct the ActionGate on the same MemoryFabric"))
+        if (certificate.agent_id != principal.agent_id
+                or (certificate.tenant_id or principal.tenant_id) != principal.tenant_id):
+            raise GatewayRefused(Refusal("certificate_not_yours",
+                                         "the certificate was issued to another agent or tenant",
+                                         "certify the evidence as the calling agent"))
+        evidence = [(e.memory_id, e.version) for e in certificate.evidence]
+        verdict = self._guard(principal, evidence, action=tool, target=request.target)
+        decision = gate.authorize(tool, principal.agent_id, certificate,
+                                  tenant_id=principal.tenant_id, request=request, **gate_kwargs)
+        gateway_blocks = bool(verdict["problems"]) and self.mode is Mode.ENFORCE
+        gate_reasons = list(decision.reason_codes)
+        result: dict[str, Any] = {"allowed": bool(decision.allowed) and not gateway_blocks, "tool": tool,
+                  "target": request.target, "mode": self.mode.value,
+                  "gateway": {"allowed": verdict["allowed"], "problems": verdict["problems"],
+                              "enforced": self.mode is Mode.ENFORCE},
+                  "gate": {"allowed": bool(decision.allowed), "reason_codes": gate_reasons}}
+        with self._lock:
+            self._audit("action_authorized", principal.agent_id,
+                        {k: v for k, v in result.items() if k != "gate"}
+                        | {"gate_allowed": bool(decision.allowed), "gate_reasons": gate_reasons})
+        return result
 
     # --- reconcile and coverage -------------------------------------------
 

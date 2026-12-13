@@ -187,6 +187,58 @@ class GatewayContract:
             self.gateway.guard_action(self.agent, [(w.memory_id, 2)], action="refund",
                                       target="customer-42")
 
+    def test_protected_action_proxy_needs_the_gateway_and_the_gate(self) -> None:
+        from memory_fabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+
+        t: unittest.TestCase = self  # type: ignore[assignment]
+        gate = ActionGate(self.fabric, ActionPolicy(tools={"refund": ToolRule("refund")},
+                                                    grants={"agent": frozenset({"refund"})}))
+        w = self.gateway.write(self.agent, "Customer 42 is eligible for a refund",
+                               idempotency_key="proxy")
+        assert w.memory_id is not None
+        self.gateway.set_mode(self.operator, Mode.ENFORCE, "enforce")
+        request = ActionRequest("customer-42", {"amount": 10})
+        cert = self.fabric.certify("c-ok", [w.memory_id], "agent", tenant_id=self.tenant)
+        ok = self.gateway.authorize_action(self.agent, gate, "refund", cert, request=request)
+        t.assertTrue(ok["allowed"], ok)
+        t.assertTrue(ok["gateway"]["allowed"] and ok["gate"]["allowed"])
+
+        # Another agent's certificate cannot be spent through this credential.
+        with t.assertRaises(GatewayRefused) as theirs:
+            self.gateway.authorize_action(self.operator, gate, "refund", cert, request=request)
+        t.assertEqual(theirs.exception.refusal.code, "certificate_not_yours")
+        # A gate over another ledger is refused rather than trusted.
+        other = MemoryFabric(":memory:")
+        try:
+            with t.assertRaises(GatewayRefused) as mismatch:
+                self.gateway.authorize_action(self.agent, ActionGate(other, gate.policy),
+                                              "refund", cert, request=request)
+            t.assertEqual(mismatch.exception.refusal.code, "gate_mismatch")
+        finally:
+            other.close()
+
+        # The provider copy vanishes out of band: the gate alone would allow it,
+        # the gateway does not, and enforce mode makes that decisive.
+        self.provider.delete(self.gateway.namespace_for(self.tenant), w.memory_id)
+        gone = self.gateway.authorize_action(
+            self.agent, gate, "refund",
+            self.fabric.certify("c-gone", [w.memory_id], "agent", tenant_id=self.tenant),
+            request=request)
+        t.assertTrue(gone["gate"]["allowed"], gone)
+        t.assertFalse(gone["gateway"]["allowed"])
+        t.assertFalse(gone["allowed"])
+        t.assertTrue(any("absent" in p for p in gone["gateway"]["problems"]))
+
+        # In observe mode the gateway reports and the gate alone decides.
+        self.gateway.set_mode(self.operator, Mode.OBSERVE, "back to observe")
+        observed = self.gateway.authorize_action(
+            self.agent, gate, "refund",
+            self.fabric.certify("c-obs", [w.memory_id], "agent", tenant_id=self.tenant),
+            request=request)
+        t.assertTrue(observed["allowed"])
+        t.assertFalse(observed["gateway"]["enforced"])
+        t.assertIn("action_authorized", {e["kind"] for e in self.gateway.audit_log()})
+
     # --- mode promotion --------------------------------------------------
 
     def test_mode_change_needs_an_administrator_and_is_audited(self) -> None:

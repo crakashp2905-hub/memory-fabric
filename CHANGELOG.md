@@ -107,6 +107,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   connector is qualified for 1.15.x against a real 1.15.1 server, in the new
   CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
   are not built.
+- `MemoryGateway.authorize_action`: the protected-action proxy. It refuses a
+  certificate issued to another agent or tenant, checks the certificate's exact
+  evidence against the ledger and the provider copy, then runs
+  `ActionGate.authorize` on the exact target and parameters. In `enforce`, both
+  checks must allow the action. A tool called directly is outside coverage.
 - `tools/sbom.py`: the release bundle's SBOM is now built from `uv.lock`, with
   resolved versions, `pkg:pypi` purls, sdist hashes and the extras that pull
   each component in (previously it listed the version ranges from

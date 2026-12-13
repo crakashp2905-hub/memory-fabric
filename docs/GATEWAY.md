@@ -27,6 +27,7 @@ A runnable version is [examples/gateway_provider.py](../examples/gateway_provide
 | `correct` | `quarantine`; derived memories become contested | delete, confirmed by reading back absence where the provider supports it | caller lacks `correct` |
 | `search` | every hit is re-checked: tenant, version, content, lifecycle and authority (`MemoryFabric.use`) | similarity search | — (in `enforce`, failing hits are withheld and listed) |
 | `guard_action` | each cited `(memory_id, version)` must be current and usable at high risk | the provider copy must be reachable and at that version | anything fails, in `enforce` (fails closed when the provider is down) |
+| `authorize_action` | the protected-action proxy: the certificate must be the caller's own; its exact evidence goes through `guard_action`, then the certificate, tool and exact target and parameters through `ActionGate.authorize` (grant, approvals, authority) | as `guard_action` | either check fails, in `enforce`; in `observe`/`advisory` only the gate decides and the gateway verdict is reported. Returns a decision rather than raising |
 | `reconcile` | compares the namespace with the ledger | lists every record | — (reports unknown, stale, missing, withdrawn and out-of-band-modified records; repairs in `enforce` or with `repair=True`) |
 | `coverage` | — | health | — |
 
@@ -76,7 +77,8 @@ unobserved paths:
 
 - clients that call the provider directly, bypassing the gateway;
 - copies, caches or replicas the provider or its clients make on their own;
-- tool calls an agent makes without routing them through `guard_action`.
+- tool calls an agent makes directly, without routing them through
+  `authorize_action` or `guard_action`.
 
 Out-of-band changes are found only by `reconcile`, and only in namespaces it
 has listed.
@@ -114,8 +116,6 @@ mode. It also times the outbox draining after an outage. Results:
 ## Not done yet
 
 - No CLI, HTTP or MCP surface; Python API only.
-- `guard_action` is not yet wired into `ActionGate.authorize`: it is a separate
-  check a caller makes before acting.
 - No reconciliation UI; `outbox()`, `audit_log()` and `coverage()` are the data
   a UI would show.
 - Change feeds are not consumed (Qdrant has none).
