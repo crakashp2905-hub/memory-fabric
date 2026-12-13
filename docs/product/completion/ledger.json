@@ -1136,12 +1136,22 @@
       "class": "NEW"
     },
     "CP13-04": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/demo.py",
         "src/memory_fabric/tour.py"
-      ]
+      ],
+      "evidence": [
+        "examples/flagship_incident.py",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_flagship_incident.py::Flagship",
+        "tests/test_examples_run.py"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "note": "synthetic maintenance policy: scanner finding, incident, containment, gateway reconcile, stale action refused while an unrelated one passes, offline peer pending until it acknowledges; bare-provider arm scored with the same counters; Time Machine step not built"
     },
     "CP13-05": {
       "status": "NOT_STARTED",
@@ -1165,11 +1175,25 @@
       "blocked_on": "needs unfamiliar external developers; AI walkthroughs do not count"
     },
     "CP14-01": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "SECURITY.md"
-      ]
+      ],
+      "evidence": [
+        "SECURITY.md",
+        "tests/test_gateway_qdrant_transport.py",
+        "src/memory_fabric/scanner/adapters.py"
+      ],
+      "tests": [
+        "tests/test_threat_model.py::ThreatTable",
+        "tests/test_gateway_qdrant_transport.py::Redirects",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey",
+        "tests/test_scanner.py::HostileImports",
+        "tests/test_security_ast_scan.py"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "note": "SECURITY.md GW1-GW11; review found and fixed redirect key replay, URL credentials in the audit, plaintext key, unbounded responses, and a RecursionError that aborted scans; gaps (one provider credential for all tenants, egress not restricted, no change feed) stated"
     },
     "CP14-02": {
       "status": "NOT_STARTED",
@@ -1207,8 +1231,17 @@
       "note": "drills on actual staging infrastructure are external"
     },
     "CP14-09": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "evidence": [
+        "tools/sbom.py",
+        "research/results/cp16-03-artifact-qualification.json",
+        "uv.lock"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "note": "SBOM from uv.lock (106 components, 0 required), pinned lock, unsigned SLSA provenance in the release bundle, findings triage via tools/security_scan_triage.py and the CodeQL triage; artifact signing not done: needs a publisher signing identity from the owner"
     },
     "CP14-10": {
       "status": "BLOCKED_EXTERNAL",
@@ -1273,8 +1306,17 @@
       "note": "packaging tiers wait for customer testing (CP15-11)"
     },
     "CP16-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "evidence": [
+        "research/results/cp16-03-artifact-qualification.json",
+        "tools/fresh_machine.py",
+        "tools/package_parity.py"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "note": "wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; not signed, no container image, upgrade/rollback smoke not run for 0.20.0"
     },
     "CP16-04": {
       "status": "BLOCKED_EXTERNAL",
@@ -1298,8 +1340,17 @@
       "blocked_on": "publication follows CP16-05 and the release gates"
     },
     "CP16-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "docs/SUPPORT.md",
+        "docs/VERSIONING.md",
+        "SECURITY.md"
+      ],
+      "tests": [
+        "tests/test_support_policy.py::SupportPolicy"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d"
     },
     "CP18-01": {
       "status": "IN_PROGRESS",

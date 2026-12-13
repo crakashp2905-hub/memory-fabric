@@ -91,7 +91,7 @@
  ],
  "promoted_complete": true,
  "result_status_counts": {
-  "LEGACY_UNVERIFIED": 185,
+  "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
   "RECORDED_WITH_COMMIT": 140
  },
@@ -314,6 +314,19 @@
   },
   {
    "file": "research/results/cp06-gateway-latency.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/cp16-03-artifact-qualification.json",
    "git_sha": null,
    "missing": [
     "dataset_digest",

@@ -1,0 +1,51 @@
+{
+  "schema": "memory-fabric-artifact-qualification/1",
+  "checklist": [
+    "CP16-03",
+    "CP14-09"
+  ],
+  "source_commit": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+  "tree_dirty": false,
+  "built_with": "python -m build --sdist --wheel (build 1.6.1) in a clean detached worktree",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "artifacts": {
+    "memory_fabric-0.20.0-py3-none-any.whl": "63970ecb8c7dbabcee190ae7a1c464df4e553f66c71e2ba08e71533a3a5d8b89",
+    "memory_fabric-0.20.0.tar.gz": "c930e7d843ca0fc24bd963ba5daf5f3bf7dd1a4a451b582441856e641e9a2e6c"
+  },
+  "checks": {
+    "twine check --strict": "PASSED (wheel and sdist)",
+    "tools/fresh_machine.py (wheel installed in a new venv outside the checkout, used, uninstalled)": "passed",
+    "tools/package_parity.py (sdist and wheel each installed and smoke-tested outside the source tree)": "passed",
+    "tools/release_bundle.py: clean tree": "pass",
+    "tools/release_bundle.py: secret scan": "pass",
+    "tools/release_bundle.py: adversarial gate": "pass",
+    "tools/release_bundle.py: tests": "pass",
+    "tools/release_bundle.py: benchmark": "skipped",
+    "tools/release_bundle.py: versions consistent": "pass"
+  },
+  "unit_tests_in_bundle": {
+    "passed": true,
+    "failures": [],
+    "errors": [],
+    "skipped": 76
+  },
+  "sbom": {
+    "components": 106,
+    "required": 0,
+    "sha256": "082cdec4cd9194248d157d47ffd4a21f9b631963da20ba0bb84d28ec5b12e3c8"
+  },
+  "provenance": {
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "signed": false,
+    "subject_sha256": "63970ecb8c7dbabcee190ae7a1c464df4e553f66c71e2ba08e71533a3a5d8b89"
+  },
+  "not_done": [
+    "artifacts are not signed: no publisher signing identity has been set up by the owner",
+    "no container image is built or verified",
+    "the bundle's benchmark step was skipped here; CI's release-evidence job runs it with --bench full",
+    "upgrade and rollback (tools/upgrade_rollback_smoke.py) were not run in this qualification",
+    "one platform only (linux, CPython 3.13); CI covers macOS and Windows for the fresh-machine check"
+  ],
+  "recorded_at_utc": "2026-12-13T18:41:56Z"
+}

@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 330,
+ "results": 331,
  "missing_field_counts": {
-  "git_sha": 185,
-  "prereg": 170,
-  "dataset_digest": 325,
-  "model_id": 291,
-  "prompt_hash": 330,
-  "seed": 235,
-  "cost": 304,
-  "verdict": 245
+  "git_sha": 186,
+  "prereg": 171,
+  "dataset_digest": 326,
+  "model_id": 292,
+  "prompt_hash": 331,
+  "seed": 236,
+  "cost": 305,
+  "verdict": 246
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 315
+  "unclassified": 316
  },
  "rows": [
   {
@@ -460,6 +460,24 @@
    "experiment_id": "cp06-gateway-latency",
    "file": "research/results/cp06-gateway-latency.json",
    "file_sha256": "ef8741325df7c14d6231ee934ea9387c2eaf387e8a8ce16fdddcb46a3ad475e9",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp16-03-artifact-qualification",
+   "file": "research/results/cp16-03-artifact-qualification.json",
+   "file_sha256": "10e03cb371dcad425340ad2d2b6bd9186dddbca7273c97b3349bd800dd5678d0",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,
