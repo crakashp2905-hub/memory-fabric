@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 184,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 138
+  "RECORDED_WITH_COMMIT": 139
  },
  "results": [
   {
@@ -284,6 +284,18 @@
     "model_id",
     "prompt_hash",
     "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp03-scanner-throughput.json",
+   "git_sha": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"

@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 327,
+ "results": 328,
  "missing_field_counts": {
   "git_sha": 184,
-  "prereg": 167,
-  "dataset_digest": 322,
-  "model_id": 288,
-  "prompt_hash": 327,
+  "prereg": 168,
+  "dataset_digest": 323,
+  "model_id": 289,
+  "prompt_hash": 328,
   "seed": 234,
-  "cost": 301,
-  "verdict": 242
+  "cost": 302,
+  "verdict": 243
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 312
+  "unclassified": 313
  },
  "rows": [
   {
@@ -394,6 +394,39 @@
     },
     "ceiling_ok": true
    },
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp03-scanner-throughput",
+   "file": "research/results/cp03-scanner-throughput.json",
+   "file_sha256": "c85e53944f2e96cfa1f0070d9a992f8a7544376b0dac3fc6f25fbfb63bdd4a38",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite",
+     "jsonl",
+     "postgres"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "postgres": "local server on the same host"
+   },
+   "cost": null,
+   "verdict": null,
    "parsable": true
   },
   {
