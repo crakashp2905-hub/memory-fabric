@@ -3388,6 +3388,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     add("posture", cmd_posture,
         "Which security controls are on in this store, and the accepted gaps")
+    from .scanner.cli import add_parsers as add_scanner_parsers
+
+    add_scanner_parsers(add)
+
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")
     p.add_argument("path", help="the receipt JSON file")
@@ -3796,6 +3800,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_tour(None, args)  # type: ignore[arg-type]
     if args.command == "sandbox":  # creates its own store; opens no --db
         return cmd_sandbox(None, args)  # type: ignore[arg-type]
+    if args.command in ("scan", "scan-fixture", "scan-triage"):  # read-only of a source; no --db
+        return int(args.func(None, args))
     if args.command == "receipt-verify":  # reads a file; opens no --db
         return cmd_receipt_verify(None, args)  # type: ignore[arg-type]
     if args.command == "access-log-verify":  # reads a file; opens no --db

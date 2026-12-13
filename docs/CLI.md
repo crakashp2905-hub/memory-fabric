@@ -474,6 +474,47 @@ A throwaway store with deliberately wrong memories, opened in the dashboard
 - `--dir`: where to create it (default: a new temporary folder)
 - `--no-serve`: seed only; print the path
 
+### `scan`
+
+Read-only health scan of a memory store (exit 0 clean, 1 findings, 2 bad source, 3 incomplete); needs no --db
+
+- `--provider`: kind of store to read (read-only)
+- `--source`: file path (jsonl, sqlite, native) or postgresql:// URL
+- `--table`: table to scan (sqlite, postgres)
+- `--order-by`: keyset column for postgres paging (default: the id column)
+- `--mapping`: JSON file mapping your field names onto the scanner's
+- `--tenant`: scan only this tenant's records
+- `--report`: write a report; format from the suffix: .json .html .sarif .txt. Repeatable
+- `--triage`: triage state file: keeps status, notes and suppressions across scans
+- `--checkpoint`: resume file; the scan continues from it if present
+- `--previous`: an earlier JSON report: unchanged records reuse findings
+- `--stale-days`: flag servable records unchanged this long
+- `--max-records`: stop after this many records; the scan is reported partial (exit 3)
+- `--rate`: at most this many records per second
+- `--deadline`: stop after this many seconds (exit 3)
+- `--page-size`: records read per page
+- `--fail-on`: lowest severity of a verified finding that makes the exit code 1 (default high)
+- `--fail-on-suspected`: also let suspected findings at --fail-on set exit code 1
+- `--now-ms`: ==SUPPRESS==
+
+### `scan-fixture`
+
+Write the labelled scanner fixture and scan it: the first report, with no setup
+
+- `dir`: directory to write the fixture and report into
+- `--seed`: seed for the synthetic fixture
+
+### `scan-triage`
+
+Set a finding's triage status in a triage file (false_positive needs --expires-days)
+
+- `triage_file`: triage state file (created if missing)
+- `finding_id`: finding id from a report (F-...)
+- `--status`: new status (resolved is set only by a complete scan)
+- `--by`: who is making the change
+- `--note`: reviewer note kept in the finding's history
+- `--expires-days`: days until a suppression lapses and the finding reopens
+
 ### `search`
 
 Search the index without logging anything

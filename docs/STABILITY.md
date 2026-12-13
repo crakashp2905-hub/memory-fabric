@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.txn`
 - `memory_fabric.vectors`
 
-## Beta (86)
+## Beta (96)
 
 - `memory_fabric.action_receipt`
 - `memory_fabric.actions`
@@ -154,6 +154,16 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.retrieval_routing`
 - `memory_fabric.retrievers`
 - `memory_fabric.review`
+- `memory_fabric.scanner.__init__`
+- `memory_fabric.scanner.adapters`
+- `memory_fabric.scanner.cli`
+- `memory_fabric.scanner.contract`
+- `memory_fabric.scanner.detectors`
+- `memory_fabric.scanner.findings`
+- `memory_fabric.scanner.fixtures`
+- `memory_fabric.scanner.report`
+- `memory_fabric.scanner.run`
+- `memory_fabric.scanner.triage`
 - `memory_fabric.stage_trace`
 - `memory_fabric.status`
 - `memory_fabric.summary_dependencies`

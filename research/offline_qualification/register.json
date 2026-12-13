@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "338e759864c70320b8cf4d60ac40ac722e75321c",
+    "commit": "e02fe4038ddf67f74d4a7479fd4be5d17a054de4",
     "dirty": true
   },
   "summary": {
@@ -761,7 +761,7 @@
         "src/memory_fabric/sdk.py": "fad8025d813c97dc71b4de31b7a34fa578ad2baf8030bea7e6ec3f21b5e164a3",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_read_surface_semantics.py": "ea2ce641997152fe06f0616b3142e5254bd15cbd3383e2dff77dc1686f7d4d30",
         "docs/READ_SURFACE_SEMANTICS.md": "1fbdcd94c0e092722b4931077fb07fabf95761380ebf39df3f439390042496ae"
       },
@@ -1173,7 +1173,7 @@
         "tools/gen_stability.py": "f86641f5b7fbe60e5dd988ef083f316e2d7ef2bff14f6d32279602406e630dd0",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
-        "docs/STABILITY.md": "0672b835b907726fa676ac2a77df2dc98361364379843e9f43522a6b3231b10c",
+        "docs/STABILITY.md": "ed5beafb30617604f599a648986b0654b0d5b26b5dbdb6a5949182cf5ce539f9",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
         "tests/test_fabric_structure.py": "174b51ad406344d4427c232f5dcd3547841cc128555c288b54ce00d120757c10",
         "tests/test_stability.py": "7596f7f7d8d5e1613546b7a42cee3d68cf4d6a61747012d38197e219430ea6b4",
@@ -1236,7 +1236,7 @@
         "src/memory_fabric/sdk.py": "fad8025d813c97dc71b4de31b7a34fa578ad2baf8030bea7e6ec3f21b5e164a3",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_sdk.py": "e7bac98b9485a04943030ea6e5019e845ba8f1010635864fa0b939e70a2cd4f5",
         "tests/test_mcp.py": "b339fee340d18f787c2eef205b0643663975fb1ca9ef88553f507f699e80337d",
         "tests/test_agent_api.py": "5afa3275e840534084a85b504b5ef8d0652e68936aefaaa92533d98adb3a01b7",
@@ -4364,7 +4364,7 @@
         "src/memory_fabric/context_map.py": "be36c237087437befb481640b861e86f8504f96087cfe16ba093afe64ceb21b3",
         "src/memory_fabric/context_receipt.py": "37f036cb217fe31c425bd50db5dfd631f5e4bc122ddbec568d39a102bc02ada2",
         "src/memory_fabric/adapters/mcp.py": "3222432632f89de2e2f6044ecc0ecaba8646c33fe6cbd2c298cbe7432030e7da",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_n5_05_disagreement_budget.py": "d0d9a282ea0b6483161630c503bb46264ee2ad70e6e4a0c8a395efcaae126fdb",
         "experiments/n5_05_disagreement_budget.py": "1e18f56a07c1adaebd8a299ed72b12d4e4495c0b59262e27fd6030d19d79a32f",
         "research/results/n5-05-disagreement-budget.json": "9ca4ab2df1701b3f25ce8259385f7865fd30cd25767279a62cc71ddde8b8b382",
@@ -5667,7 +5667,7 @@
         "research/results/h3-08-backup-erasure-limits-tests.xml"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "src/memory_fabric/tombstones.py": "3269433f5a13103bb38292f3f093821a80433dce91576a1754adfac58ace09ea",
         "tests/test_tombstone_exchange.py": "7d196dd78ef2be365bf27d6e7b60bece46de6c46ca6764ff5ea91783f1a52434",
         "tests/test_restore_erasure_reconciliation.py": "57b4a281012bf57110afe58d060cd958b9e47f2d974e2f52bcdd7fc93da42de7",
@@ -5675,7 +5675,7 @@
         "tests/test_backup_restore_qualification.py": "c1b6f056153dce31b7e70a893edf65f32cc29b9914f71d2c400be28ba3da376c",
         "docs/RETENTION_AND_AUDIT_PRESERVATION.md": "1ea7656067f18f6635ec65a53fac49601be976d5d1e17dc62e8d75b30af54f5d",
         "docs/RUNBOOKS.md": "c52cdc119c789d291b26e4cf01cf9325868f5bcbc1a2196a82967368435d991e",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
         "research/results/h3-08-backup-erasure-limits.json": "8e4474aaab37cb86d67d5f79d0e04d98dba734f449f44e49251cf4d02e12bb19",
         "research/results/h3-08-backup-erasure-limits-tests.xml": "e8cff9c8cd6766db6b68cbcaafd9f2f88ea7e63ff7f559e2440547e5564377ee"
       },
@@ -6011,7 +6011,7 @@
       "evidence_digests": {
         "src/memory_fabric/incident.py": "85b89f19e84cc7474c1afd4b500dec846f149ad97435628fb4778084e9d40fab",
         "src/memory_fabric/response.py": "0c7f0dd6f3096db0a3fb7775f579ab12dd993e33374eaf977053574f40094b29",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_incident.py": "5fbd8c27ad17c4e1373e09c86b8b1b325c1dda37fd6669d792dfa7675dd6a93e",
         "tests/test_response.py": "a95ddd6b815ba5a101d95ed7adc2e6e28387c0a26ca8baa410e1dc5a1dd210bb",
         "research/results/h4-10-incident-replay.json": "3752702cb0ecb1473f385123e321960836547acdac2cffd992f9710ca892068d",
@@ -6500,11 +6500,11 @@
         "research/results/p1-05-setup-doctor.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_doctor.py": "ef7b1d40a9ca0e64ae9d499239b2cd93bc609801a83597f54b5650ea1012d815",
         "tests/test_first_run.py": "192f499741d2590891598dae3f10cfe37f796dae8f8630ccb9555b7f7f0d8c26",
         "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
         "research/results/p1-05-setup-doctor.json": "2b018235a267aca04597226e30722a1066ece8a182a4ff8ae3788526af7224ed",
         "research/results/p1-05-setup-doctor.txt": "d5ca65d4f2ca5e97bd83dfdce8ddaba98e2d0ee9b3de050a6beca5a9607553ca"
       },
@@ -7061,13 +7061,13 @@
         "research/results/p3-03-refusal-explainer.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "src/memory_fabric/reasons.py": "bd43d040742ca55b32930780a872d36aee5a7c2477f344a424fd2a883fef4fac",
         "tests/test_cli_explain.py": "9f6a941e8cb1138d7043df75f2bf25d7124d7c075ac387bf11248f4db0f953a6",
         "tests/test_reasons.py": "c340aebd79ff175175ff340b5c1226529a236163e386fa67cbff22ac8c86d77a",
         "tests/test_troubleshooting.py": "8a77dafba572475d9c6024b570528f1ed730249321156c5aece6c4a3b3e220f2",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
         "docs/TROUBLESHOOTING.md": "293e6d304c7425a809c9b8fe0352d3165559a3265f25052d317704f422d14f1f",
         "research/results/p3-03-refusal-explainer.json": "d9917a0dfe835b66e52b8ff1ad202e634b7fe8db797ffbc8df3de6cffe198125",
         "research/results/p3-03-refusal-explainer.txt": "5ac70956cbf6f466f328dcbe47273603ca37d5686235f7005450c8594ad8bbcd"
@@ -7095,10 +7095,10 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/upgrade_preview.py": "b8b3d4263ebdf349a8b2656c7d496c55ae2798b85dff98789ceb99f89f933b65",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_upgrade_preview.py": "90a5d715f66b9a7ec3abf5778815d4077b4582b29c373e6403d15420f2beabfc",
         "docs/UPGRADE_PREVIEW.md": "f70ddff7e01967493918d021f2ecdc8e5e3ceb450e9fbcc03dc54b90bd4b0bb6",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
         "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},
@@ -7129,8 +7129,8 @@
       "evidence_digests": {
         "docs/RUNBOOKS.md": "c52cdc119c789d291b26e4cf01cf9325868f5bcbc1a2196a82967368435d991e",
         "docs/OPERATIONS.md": "581f980a8a9a808962932b1675729ae61fe69ae63031d33302c1081da3069b25",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_backup_runbook.py": "9a1646c9d645cd9e534795a7c8a5c20ad0f15891e166bab3ab9e7182cd6f0a40",
         "tests/test_backup_custody.py": "8f7d767d22f411c104d32ed51236c7c45eb501952627f6d23497cca0dea73df5",
         "tests/test_backup.py": "f540e7935d211c9c49c5ccf0909ea91c36a5f41fbb1cf0561a1ced2f252c491b",
@@ -7202,7 +7202,7 @@
         "src/memory_fabric/agent_api.py": "7c1cf57145fcf923cecad1646260d14156678475cad13c9205f7283f13302f47",
         "src/memory_fabric/_fabric/writes.py": "b4b6a23bf19df859194a5f7b12b986e5a4eca9aed6a12f74002eac0c181c13e9",
         "src/memory_fabric/_fabric/lifecycle.py": "1db276183754d85cee041741876136e04d30e9d9f619b766ba591090b22d28fb",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_operational_budgets.py": "7c684f51186ff98019b1e6cbaaa751e3912a6075bd78dbb204e4f25fac6b71f4",
         "tools/resource_budget_smoke.py": "9266a01470812752947a3331b598f7e8f873a5c36934b0e80cbb89128f4522ce",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
@@ -7258,10 +7258,10 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/support_bundle.py": "71de51bce5344fb735ed93c92a75688a2f48e6cfe142b63c4e2be68a38ef813b",
-        "src/memory_fabric/cli.py": "31c233840e7c53865692cd0ef9b0734b8f866ec3a7c4afada74c4639e64f03e8",
+        "src/memory_fabric/cli.py": "53bf609a491e9a8555221dc587c6eee11d5bb32cee8c9f0db4396a28b6ce896f",
         "tests/test_support_bundle.py": "e508e82e58526f6c7e496042596f1704e9d868b68af5a95b27286016cd0e9e68",
         "docs/SUPPORT_BUNDLE.md": "05f51e86b163bb2c82e10be05e7a79777ccf48f50bcabea2b31bab1c7f9ea8d4",
-        "docs/CLI.md": "06787b395b6ff28a42436197f58e3a13b8f0f82ab0355f3445162cf0e44e52fb",
+        "docs/CLI.md": "097bc0c25dd3d9ed1d6e8a2f21760f2a02b48a2adac79581bc1ed23373359e86",
         "docs/README.md": "49684d47efb21c8f473a52c72dd0e9c2c87cd6f0c109b280e44ea061d21853b3"
       },
       "evidence_issues": {},

@@ -227,8 +227,14 @@ def claim(content: str, version: str | None = None) -> tuple[frozenset[str], fro
 
 
 def contradicts(left: str, right: str) -> bool:
-    li, lw, lv = claim(left)
-    ri, rw, rv = claim(right)
+    return claims_contradict(claim(left), claim(right))
+
+
+def claims_contradict(left: tuple[frozenset[str], frozenset[str], frozenset[str]],
+                      right: tuple[frozenset[str], frozenset[str], frozenset[str]]) -> bool:
+    """`contradicts` on claims already extracted, for callers that keep claims, not text."""
+    li, lw, lv = left
+    ri, rw, rv = right
     if not li or li != ri or not lv or not rv or lv == rv:
         return False
     shorter, longer = (lw, rw) if len(lw) <= len(rw) else (rw, lw)
