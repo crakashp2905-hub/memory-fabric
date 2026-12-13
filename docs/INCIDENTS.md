@@ -34,6 +34,27 @@ Node identity is store / tenant / kind / id, so the same id in two stores is two
 
 The impact carries a digest. `check_fresh(fabric, memory_id, digest)` recomputes the impact and raises `StalePreview` if anything it showed has changed: a new derivation, a new copy, a peer acknowledgement. `compare(before, after)` lists what changed. Both are read-only.
 
+### Traversal cost under large fan-out
+
+Measured by `python -m benchmarks.blast_radius_fanout` at commit
+`47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d` in a clean worktree. The graphs have a fan-out of
+20 with 5% cross-links;
+each figure is the median of 3 repeats, on one host with
+4 logical CPUs. Raw results:
+[cp04-blast-radius-fanout.json](../research/results/cp04-blast-radius-fanout.json).
+
+| graph edges | default budget (5,000 nodes) | hard max (200,000 nodes) | peak RSS | over the hard max |
+|---:|---:|---:|---:|---|
+| 10,500 | 7.1 ms, 5,000 nodes (max_nodes) | 16.8 ms, 10,001 nodes (complete) | 49 MB | refused |
+| 105,000 | 10.0 ms, 5,000 nodes (max_nodes) | 295.7 ms, 100,001 nodes (complete) | 134 MB | refused |
+| 1,050,000 | 6.7 ms, 5,000 nodes (max_nodes) | 463.8 ms, 200,000 nodes (max_nodes) | 600 MB | refused |
+
+The default budget answers in milliseconds whatever the graph size, and says
+it stopped early (`max_nodes`). A walk at the hard maximum is bounded in both
+time and memory. A request above the hard maximum is refused
+(`TraversalRefused`), never run unbounded. A truncated walk is reported as
+truncated, never as the whole blast radius.
+
 ## Incident lifecycle
 
 ```

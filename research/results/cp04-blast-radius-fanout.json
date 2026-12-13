@@ -1,0 +1,119 @@
+{
+  "experiment_id": "cp04-blast-radius-fanout",
+  "commit": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+  "seed": 9191,
+  "config": {
+    "sizes": [
+      10000,
+      100000,
+      1000000
+    ],
+    "fanout": 20,
+    "cross_links": 0.05,
+    "repeats": 3
+  },
+  "environment": {
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "sqlite": "3.53.1",
+    "logical_cpus": 4,
+    "thread_count": 1,
+    "process_count": 1
+  },
+  "rows": [
+    {
+      "target_edges": 10000,
+      "edges": 10500,
+      "build_s": 0.018571969999356952,
+      "default_budget": {
+        "max_nodes": 5000,
+        "elapsed_ms": [
+          7.067,
+          7.264,
+          6.668
+        ],
+        "elapsed_ms_median": 7.067,
+        "visited": 5000,
+        "truncated": "max_nodes",
+        "cycle_edges": 0
+      },
+      "hard_max": {
+        "max_nodes": 200000,
+        "elapsed_ms": [
+          16.815,
+          19.278,
+          16.714
+        ],
+        "elapsed_ms_median": 16.815,
+        "visited": 10001,
+        "truncated": "",
+        "cycle_edges": 0
+      },
+      "over_limit": "refused",
+      "peak_rss_mb": 49.32421875
+    },
+    {
+      "target_edges": 100000,
+      "edges": 105000,
+      "build_s": 0.24212879800052178,
+      "default_budget": {
+        "max_nodes": 5000,
+        "elapsed_ms": [
+          11.242,
+          10.012,
+          6.132
+        ],
+        "elapsed_ms_median": 10.012,
+        "visited": 5000,
+        "truncated": "max_nodes",
+        "cycle_edges": 0
+      },
+      "hard_max": {
+        "max_nodes": 200000,
+        "elapsed_ms": [
+          295.747,
+          382.081,
+          219.987
+        ],
+        "elapsed_ms_median": 295.747,
+        "visited": 100001,
+        "truncated": "",
+        "cycle_edges": 0
+      },
+      "over_limit": "refused",
+      "peak_rss_mb": 133.9375
+    },
+    {
+      "target_edges": 1000000,
+      "edges": 1050000,
+      "build_s": 4.940541087000383,
+      "default_budget": {
+        "max_nodes": 5000,
+        "elapsed_ms": [
+          7.122,
+          6.679,
+          6.511
+        ],
+        "elapsed_ms_median": 6.679,
+        "visited": 5000,
+        "truncated": "max_nodes",
+        "cycle_edges": 0
+      },
+      "hard_max": {
+        "max_nodes": 200000,
+        "elapsed_ms": [
+          446.212,
+          463.763,
+          616.572
+        ],
+        "elapsed_ms_median": 463.763,
+        "visited": 200000,
+        "truncated": "max_nodes",
+        "cycle_edges": 0
+      },
+      "over_limit": "refused",
+      "peak_rss_mb": 600.2734375
+    }
+  ],
+  "caveat": "one host; a local measurement, not a capacity guarantee"
+}

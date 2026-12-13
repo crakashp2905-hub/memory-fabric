@@ -1,0 +1,214 @@
+{
+  "local": {
+    "added_vs_direct_ms": {
+      "search": {
+        "p50_ms": 5.904,
+        "p95_ms": 5.035,
+        "p99_ms": 5.045
+      },
+      "write": {
+        "p50_ms": 1.01,
+        "p95_ms": 1.331,
+        "p99_ms": 1.737
+      }
+    },
+    "added_vs_inline_ms": {
+      "search": {
+        "p50_ms": 0.796,
+        "p95_ms": 5.079,
+        "p99_ms": 3.599
+      },
+      "write": {
+        "p50_ms": 0.567,
+        "p95_ms": 0.478,
+        "p99_ms": 0.74
+      }
+    },
+    "arms": {
+      "direct": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 32.06,
+          "n": 500,
+          "ops_per_s": 31.2,
+          "p50_ms": 28.154,
+          "p95_ms": 43.699,
+          "p99_ms": 44.903
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 0.014,
+          "n": 500,
+          "ops_per_s": 69775.2,
+          "p50_ms": 0.011,
+          "p95_ms": 0.025,
+          "p99_ms": 0.047
+        }
+      },
+      "gateway": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 36.778,
+          "n": 500,
+          "ops_per_s": 27.2,
+          "p50_ms": 34.058,
+          "p95_ms": 48.734,
+          "p99_ms": 49.948
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 1.044,
+          "n": 500,
+          "ops_per_s": 953.7,
+          "p50_ms": 1.021,
+          "p95_ms": 1.356,
+          "p99_ms": 1.784
+        }
+      },
+      "inline": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 34.677,
+          "n": 500,
+          "ops_per_s": 28.8,
+          "p50_ms": 33.262,
+          "p95_ms": 43.655,
+          "p99_ms": 46.349
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 0.565,
+          "n": 500,
+          "ops_per_s": 1766.2,
+          "p50_ms": 0.454,
+          "p95_ms": 0.878,
+          "p99_ms": 1.044
+        }
+      }
+    },
+    "environment": {
+      "command": "python -m benchmarks.gateway_latency --provider local -n 500 --seed 0",
+      "commit": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+      "machine": "x86_64",
+      "python": "3.13.18",
+      "tree_dirty": true
+    },
+    "n_per_op": 500,
+    "provider": "local",
+    "provider_version": "3.53.1",
+    "recovery": {
+      "acknowledged_after_drain": 20,
+      "backoff_ms": 50,
+      "drain_seconds": 0.063,
+      "pending_after_outage": 20,
+      "writes_during_outage": 20
+    },
+    "seed": 0
+  },
+  "qdrant": {
+    "added_vs_direct_ms": {
+      "search": {
+        "p50_ms": 0.511,
+        "p95_ms": 0.384,
+        "p99_ms": 0.99
+      },
+      "write": {
+        "p50_ms": 1.248,
+        "p95_ms": 1.852,
+        "p99_ms": 3.314
+      }
+    },
+    "added_vs_inline_ms": {
+      "search": {
+        "p50_ms": 0.24,
+        "p95_ms": 0.46,
+        "p99_ms": 1.752
+      },
+      "write": {
+        "p50_ms": 0.56,
+        "p95_ms": 1.098,
+        "p99_ms": 2.255
+      }
+    },
+    "arms": {
+      "direct": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 1.295,
+          "n": 500,
+          "ops_per_s": 770.1,
+          "p50_ms": 1.222,
+          "p95_ms": 1.891,
+          "p99_ms": 2.901
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 1.604,
+          "n": 500,
+          "ops_per_s": 622.2,
+          "p50_ms": 1.509,
+          "p95_ms": 2.182,
+          "p99_ms": 3.173
+        }
+      },
+      "gateway": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 1.793,
+          "n": 500,
+          "ops_per_s": 556.1,
+          "p50_ms": 1.733,
+          "p95_ms": 2.275,
+          "p99_ms": 3.891
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 2.918,
+          "n": 500,
+          "ops_per_s": 342.1,
+          "p50_ms": 2.757,
+          "p95_ms": 4.034,
+          "p99_ms": 6.487
+        }
+      },
+      "inline": {
+        "search": {
+          "errors": 0,
+          "mean_ms": 1.491,
+          "n": 500,
+          "ops_per_s": 669.3,
+          "p50_ms": 1.493,
+          "p95_ms": 1.815,
+          "p99_ms": 2.139
+        },
+        "write": {
+          "errors": 0,
+          "mean_ms": 2.364,
+          "n": 500,
+          "ops_per_s": 422.4,
+          "p50_ms": 2.197,
+          "p95_ms": 2.936,
+          "p99_ms": 4.232
+        }
+      }
+    },
+    "environment": {
+      "command": "python -m benchmarks.gateway_latency --provider qdrant -n 500 --seed 0",
+      "commit": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+      "machine": "x86_64",
+      "python": "3.13.18",
+      "tree_dirty": true
+    },
+    "n_per_op": 500,
+    "provider": "qdrant",
+    "provider_version": "1.15.1",
+    "recovery": {
+      "acknowledged_after_drain": 20,
+      "backoff_ms": 50,
+      "drain_seconds": 0.113,
+      "pending_after_outage": 20,
+      "writes_during_outage": 20
+    },
+    "seed": 0
+  }
+}

@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 328,
+ "results": 330,
  "missing_field_counts": {
-  "git_sha": 184,
-  "prereg": 168,
-  "dataset_digest": 323,
-  "model_id": 289,
-  "prompt_hash": 328,
-  "seed": 234,
-  "cost": 302,
-  "verdict": 243
+  "git_sha": 185,
+  "prereg": 170,
+  "dataset_digest": 325,
+  "model_id": 291,
+  "prompt_hash": 330,
+  "seed": 235,
+  "cost": 304,
+  "verdict": 245
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 313
+  "unclassified": 315
  },
  "rows": [
   {
@@ -425,6 +425,51 @@
     "rules": "all",
     "postgres": "local server on the same host"
    },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp04-blast-radius-fanout",
+   "file": "research/results/cp04-blast-radius-fanout.json",
+   "file_sha256": "8eb38e8b0ac7f7bd326bf5fe25787b3c579c1842053336e39e745a36fc2fb31e",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 9191,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "fanout": 20,
+    "cross_links": 0.05,
+    "repeats": 3
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp06-gateway-latency",
+   "file": "research/results/cp06-gateway-latency.json",
+   "file_sha256": "ef8741325df7c14d6231ee934ea9387c2eaf387e8a8ce16fdddcb46a3ad475e9",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
    "cost": null,
    "verdict": null,
    "parsable": true
