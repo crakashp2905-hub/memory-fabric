@@ -147,13 +147,31 @@ def _child(provider: str, source: str, mapping: str) -> None:
 
 
 def run(sizes: tuple[int, ...], providers: tuple[str, ...], repeats: int, seed: int,
-        postgres_url: str | None) -> dict[str, Any]:
-    rows = []
+        postgres_url: str | None, out: Path, resume: bool = False) -> dict[str, Any]:
+    """Write `out` after every row, so a crash keeps what finished. With `resume`,
+    rows already in `out` from the same commit, seed and repeats are kept, not rerun."""
+    result: dict[str, Any] = {
+        "experiment_id": "cp03-scanner-throughput", "commit": head(), "seed": seed,
+        "config": {"sizes": list(sizes), "providers": list(providers), "repeats": repeats,
+                   "checkpoint": False, "rules": "all",
+                   "postgres": "local server on the same host" if postgres_url else None},
+        "environment": capture_environment(), "rows": [],
+        "caveat": "one host; a local measurement, not a capacity guarantee"}
+    if resume and out.exists():
+        old = json.loads(out.read_text(encoding="utf-8"))
+        if (old.get("commit"), old.get("seed"), old["config"].get("repeats")) == (
+                result["commit"], seed, repeats):
+            result["rows"] = [r for r in old["rows"] if r["provider"] in providers
+                              and r["records"] in sizes]
+    done_keys = {(r["provider"], r["records"]) for r in result["rows"]}
+    rows: list[dict[str, Any]] = result["rows"]
     with tempfile.TemporaryDirectory() as tmp:
         mapping = Path(tmp) / "mapping.json"
         mapping.write_text(json.dumps(MAPPING), encoding="utf-8")
         for provider in providers:
             for n in sizes:
+                if (provider, n) in done_keys:
+                    continue
                 if provider == "postgres":
                     if not postgres_url:
                         raise SystemExit("--providers postgres needs --postgres-url")
@@ -185,15 +203,12 @@ def run(sizes: tuple[int, ...], providers: tuple[str, ...], repeats: int, seed: 
                              "findings_by_rule": runs[-1]["findings_by_rule"]})
                 if provider != "postgres":
                     os.unlink(source)
+                rows.sort(key=lambda r: (providers.index(r["provider"]), r["records"]))
+                out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
                 print(f"{provider:>8} {n:>9,} records  median {median:7.2f}s  "
                       f"{n / median:>9,.0f} rec/s  peak RSS {rows[-1]['peak_rss_mb_max']:.0f} MB",
                       flush=True)
-    return {"experiment_id": "cp03-scanner-throughput", "commit": head(), "seed": seed,
-            "config": {"sizes": list(sizes), "providers": list(providers), "repeats": repeats,
-                       "checkpoint": False, "rules": "all",
-                       "postgres": "local server on the same host" if postgres_url else None},
-            "environment": capture_environment(), "rows": rows,
-            "caveat": "one host; a local measurement, not a capacity guarantee"}
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -205,14 +220,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--providers", nargs="+", default=["sqlite"],
                         choices=sorted(TABLES))
     parser.add_argument("--postgres-url", default=os.environ.get("MF_BENCH_POSTGRES_URL"))
+    parser.add_argument("--resume", action="store_true",
+                        help="keep rows already in --out from this commit and seed")
     parser.add_argument("--child", nargs=3, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.child:
         _child(*args.child)
         return 0
-    result = run(tuple(args.sizes), tuple(args.providers), args.repeats, args.seed,
-                 args.postgres_url)
-    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    run(tuple(args.sizes), tuple(args.providers), args.repeats, args.seed, args.postgres_url,
+        args.out, resume=args.resume)
     print(f"wrote {args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out}")
     return 0
 
