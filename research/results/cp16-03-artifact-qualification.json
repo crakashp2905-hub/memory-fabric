@@ -42,10 +42,16 @@
   },
   "not_done": [
     "artifacts are not signed: no publisher signing identity has been set up by the owner",
-    "no container image is built or verified",
     "the bundle's benchmark step was skipped here; CI's release-evidence job runs it with --bench full",
-    "upgrade and rollback (tools/upgrade_rollback_smoke.py) were not run in this qualification",
-    "one platform only (linux, CPython 3.13); CI covers macOS and Windows for the fresh-machine check"
+    "one platform only (linux, CPython 3.13); CI covers macOS and Windows for the fresh-machine check",
+    "the container image is built and run by CI's docker job, but it is neither signed nor published"
   ],
-  "recorded_at_utc": "2026-12-13T18:41:56Z"
+  "recorded_at_utc": "2026-12-13T18:41:56Z",
+  "ci_at_32612c60": {
+    "note": "jobs on the next commit, which adds only the ledger and this record",
+    "docker (image builds, serves over the published port as non-root)": "success",
+    "rollback (experiments/rollback_drill.py --old-ref v0.11.0)": "success",
+    "fresh-machine on linux, macOS and Windows": "success",
+    "release-evidence (--bench full)": "success"
+  }
 }

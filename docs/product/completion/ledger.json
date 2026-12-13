@@ -1316,7 +1316,7 @@
       "tests": [
         "tests/test_sbom.py::Sbom"
       ],
-      "note": "wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; not signed, no container image, upgrade/rollback smoke not run for 0.20.0"
+      "note": "wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; CI at 32612c60 builds and runs the container image and passes the v0.11.0 upgrade/rollback drill; nothing is signed and the image is not published"
     },
     "CP16-04": {
       "status": "BLOCKED_EXTERNAL",

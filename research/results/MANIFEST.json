@@ -477,7 +477,7 @@
   {
    "experiment_id": "cp16-03-artifact-qualification",
    "file": "research/results/cp16-03-artifact-qualification.json",
-   "file_sha256": "10e03cb371dcad425340ad2d2b6bd9186dddbca7273c97b3349bd800dd5678d0",
+   "file_sha256": "984e970d4189cca818f7675f256d58864037c5e6b605ab33621167db70c37329",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,

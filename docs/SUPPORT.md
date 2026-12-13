@@ -51,9 +51,11 @@ is described in the CHANGELOG once released.
 - **Stores are never stranded.** Upgrades run on open, are idempotent and
   are recorded in [MIGRATION.md](MIGRATION.md). Every schema change there is
   additive or comes with a migration, so a store written by any earlier
-  version opens in the current one. `tools/upgrade_rollback_smoke.py`
-  exercises an upgrade and a rollback against a persistent store; it is run
-  by hand before a release, not in CI.
+  version opens in the current one. CI's `rollback` job runs a real drill
+  on every push (`experiments/rollback_drill.py`): back up on the last tagged
+  release (`v0.11.0`), upgrade and write with the current commit, check the
+  old code refuses the upgraded store, restore the backup, and check both
+  versions call it sound.
 - **Rollback** to an earlier package version is supported only where that
   migration table says the change is additive. Otherwise restore the backup
   taken before the upgrade ([OPERATIONS.md](OPERATIONS.md)).
