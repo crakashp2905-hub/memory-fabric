@@ -426,7 +426,7 @@ trials; a one-trial point has a zero-width interval and is descriptive only.
 |---|---:|---:|---:|---:|
 {curves}
 
-Compare [P12](p12-load.md), where each agent was its own process opening the
+Compare [P12](../../docs/research/results/p12-load.md), where each agent was its own process opening the
 store: 214 → 31 → 9 → 4 ops/s at 1, 10, 50 and 100 agents on SQLite.
 """
 

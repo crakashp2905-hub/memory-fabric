@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "3f0302d946c2c55de66428405fe8d05c7059198f",
+    "commit": "6451517de5bf00e75474ea7d49fc8dd0cb334953",
     "dirty": true
   },
   "summary": {
@@ -898,7 +898,7 @@
         "research/results/e4-03-profile-tests.xml"
       ],
       "evidence_digests": {
-        "experiments/p12b_api_load.py": "4c584074721900bc5ce65dca0257a99740cef26d68f384ed2597495207e0364b",
+        "experiments/p12b_api_load.py": "d0135b84a8e72201871f234054a02e5a3f76f2d8044a7ace78fd5d16bb0c4858",
         "src/memory_fabric/agent_api.py": "525164bcb14721053dbbd6f8b534fdd52e062286edd39bdf40111f6bc911ab81",
         "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
         "src/memory_fabric/stage_trace.py": "2068e53b7ac511c750bd27cb99ea8f57190636d4f8f3e27c0ed68dab4ad7ff4b",

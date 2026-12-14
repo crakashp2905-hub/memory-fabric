@@ -70,7 +70,7 @@ trials; a one-trial point has a zero-width interval and is descriptive only.
 | 100 | 3 | 6000/6000 | 351.6 [327.1, 376.2] | 3160.5 [2621.7, 3699.3] |
 | 200 | 3 | 12000/12000 | 343.0 [309.5, 376.5] | 6265.7 [5931.5, 6599.9] |
 
-Compare [P12](p12-load.md), where each agent was its own process opening the
+Compare [P12](../../docs/research/results/p12-load.md), where each agent was its own process opening the
 store: 214 → 31 → 9 → 4 ops/s at 1, 10, 50 and 100 agents on SQLite.
 
 ## Analysis (hand-written, 2026-12-14)
