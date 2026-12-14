@@ -105,6 +105,16 @@ if __name__ == "__main__":  # pragma: no cover
     unittest.main()
 
 
+def _events(db: str) -> int:
+    from memory_fabric import MemoryFabric
+
+    f = MemoryFabric(db)
+    try:
+        return len(list(f.log.read()))
+    finally:
+        f.close()
+
+
 class ChangesNeedANamedActor(unittest.TestCase):
     """CP13-06: a CLI change that withdraws, destroys or widens a memory is attributed."""
 
@@ -116,7 +126,7 @@ class ChangesNeedANamedActor(unittest.TestCase):
             f = MemoryFabric(db, auto_activate=True)
             mid = f.remember("ag", "Pump P-7 bolts are torqued to 40 Nm.", scope="team")
             f.close()
-            before = len(list(MemoryFabric(db).log.read()))
+            before = _events(db)
             for argv in (["forget", mid, "--reason", "r"],
                          ["quarantine", mid, "--reason", "r"],
                          ["erase", mid, "--reason", "r"],
@@ -124,7 +134,7 @@ class ChangesNeedANamedActor(unittest.TestCase):
                          ["erase", mid, "--reason", "r", "--actor", "operator"]):
                 code, _ = run(["--db", db, *argv])
                 self.assertEqual(code, 2, argv)
-            self.assertEqual(len(list(MemoryFabric(db).log.read())), before,
+            self.assertEqual(_events(db), before,
                              "a refused change must write nothing")
             code, _ = run(["--db", db, "forget", mid, "--reason", "r", "--actor", "alice"])
             self.assertEqual(code, 0)
@@ -137,9 +147,9 @@ class ChangesNeedANamedActor(unittest.TestCase):
             f = MemoryFabric(db, auto_activate=True)
             mid = f.remember("ag", "Pump P-7 bolts are torqued to 40 Nm.", scope="team")
             f.close()
-            before = len(list(MemoryFabric(db).log.read()))
+            before = _events(db)
             for argv in (["correct", mid], ["blast-radius", mid], ["incident", mid], ["list"],
                          ["attention"], ["search", "pump"]):
                 code, _ = run(["--db", db, *argv])
                 self.assertEqual(code, 0, argv)
-            self.assertEqual(len(list(MemoryFabric(db).log.read())), before)
+            self.assertEqual(_events(db), before)

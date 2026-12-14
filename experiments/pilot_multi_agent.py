@@ -159,7 +159,7 @@ def one_run(n: int, model: str | None, workdir: Path) -> dict[str, Any]:
 
         withdrawn = relief[0].id if relief else None
         if withdrawn:
-            done = subprocess.run(cli + ["quarantine", withdrawn, "--reason",
+            done = subprocess.run(cli + ["quarantine", withdrawn, "--actor", "supervisor", "--reason",
                                          "relief setting was re-specified by the vendor",
                                          "--basis", "contradicted"],
                                   capture_output=True, text=True, env=env)

@@ -121,7 +121,7 @@ def scenario_action_time_and_tenancy(tmp: Path) -> None:
         check("E1", "gate allows before the retraction",
               gate.authorize("open_valve", "ag_a", cert, tenant_id="tn_acme").allowed)
 
-        done = run(CLI + ["--db", str(store), "quarantine", fact, "--reason",
+        done = run(CLI + ["--db", str(store), "quarantine", fact, "--actor", "alice", "--reason",
                           "valve 7 is downstream, survey was wrong", "--basis", "contradicted"])
         check("E1", "a separate CLI process quarantines", done.returncode == 0,
               done.stderr.strip()[-120:])
