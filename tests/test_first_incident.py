@@ -103,3 +103,43 @@ class FirstIncident(unittest.TestCase):
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
+
+
+class ChangesNeedANamedActor(unittest.TestCase):
+    """CP13-06: a CLI change that withdraws, destroys or widens a memory is attributed."""
+
+    def test_forget_quarantine_erase_and_share_refuse_the_placeholder_actor(self) -> None:
+        from memory_fabric import MemoryFabric
+
+        with TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "s.db")
+            f = MemoryFabric(db, auto_activate=True)
+            mid = f.remember("ag", "Pump P-7 bolts are torqued to 40 Nm.", scope="team")
+            f.close()
+            before = len(list(MemoryFabric(db).log.read()))
+            for argv in (["forget", mid, "--reason", "r"],
+                         ["quarantine", mid, "--reason", "r"],
+                         ["erase", mid, "--reason", "r"],
+                         ["share", mid, "--scope", "team"],
+                         ["erase", mid, "--reason", "r", "--actor", "operator"]):
+                code, _ = run(["--db", db, *argv])
+                self.assertEqual(code, 2, argv)
+            self.assertEqual(len(list(MemoryFabric(db).log.read())), before,
+                             "a refused change must write nothing")
+            code, _ = run(["--db", db, "forget", mid, "--reason", "r", "--actor", "alice"])
+            self.assertEqual(code, 0)
+
+    def test_scan_and_previews_write_nothing(self) -> None:
+        from memory_fabric import MemoryFabric
+
+        with TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "s.db")
+            f = MemoryFabric(db, auto_activate=True)
+            mid = f.remember("ag", "Pump P-7 bolts are torqued to 40 Nm.", scope="team")
+            f.close()
+            before = len(list(MemoryFabric(db).log.read()))
+            for argv in (["correct", mid], ["blast-radius", mid], ["incident", mid], ["list"],
+                         ["attention"], ["search", "pump"]):
+                code, _ = run(["--db", db, *argv])
+                self.assertEqual(code, 0, argv)
+            self.assertEqual(len(list(MemoryFabric(db).log.read())), before)

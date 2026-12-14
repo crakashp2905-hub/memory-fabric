@@ -49,7 +49,7 @@ class CrossProcessCase(unittest.TestCase):
 
     def quarantine_elsewhere(self) -> None:
         result = _cli(self.db, "quarantine", self.memory_id,
-                      "--reason", "wrong fault", "--basis", "contradicted")
+                      "--reason", "wrong fault", "--basis", "contradicted", "--actor", "alice")
         self.assertEqual(result.returncode, 0, result.stderr)
 
 

@@ -261,6 +261,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   retries that error instead of losing the agent.
 
 ### Fixed
+- `forget`, `quarantine`, `erase` and `share` now refuse the placeholder
+  actor `operator` (their default) and need `--actor NAME`, like `validate`,
+  `correct` and `review` already did. An audit trail that says "operator"
+  cannot say who erased something irreversibly. Nothing is written when one
+  is refused. Scripts that relied on the default must pass `--actor`.
 - Control Center at phone width: tables and long hashes widened the page,
   so the start view and table views scrolled sideways at 375 px. Tables now
   scroll inside their own box and long tokens wrap.

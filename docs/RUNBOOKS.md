@@ -223,7 +223,7 @@ The drill is `tests/test_backup_custody.py`, which runs on every CI build.
    python -m pytest -q tests/test_authority.py tests/test_vega_next_security.py
    ```
 2. Quarantine the carrier memory so no later retrieval exposes it:
-   `memory-fabric --db store.db quarantine <memory-id> --reason "prompt injection"`.
+   `memory-fabric --db store.db quarantine <memory-id> --reason "prompt injection" --actor <you>`.
    Its derivatives are contested automatically; review them (§4).
 3. Set the semantic advisor to `OFF` (it is `OFF` by default; `SHADOW` writes
    nothing either). Confirm the switch changes no output:

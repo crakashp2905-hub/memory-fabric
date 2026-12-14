@@ -681,13 +681,33 @@ def cmd_validate(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     return 0
 
 
+PLACEHOLDER_ACTORS = ("", "operator")
+
+
+def _named_actor(args: argparse.Namespace, what: str) -> bool:
+    """A change that withdraws, destroys or widens a memory is attributed to a person.
+
+    The default `operator` is a placeholder, not a name: an audit trail that
+    says "operator" cannot answer who decided. Refuse before anything changes.
+    """
+    if (getattr(args, "actor", None) or "") in PLACEHOLDER_ACTORS:
+        print(f"{C.RED}name who is {what} with --actor: the decision is audited{C.RESET}",
+              file=sys.stderr)
+        return False
+    return True
+
+
 def cmd_forget(fabric: MemoryFabric, args: argparse.Namespace) -> int:
+    if not _named_actor(args, "deprecating this"):
+        return 2
     fabric.forget(args.id, reason=args.reason, actor=args.actor)
     print(f"{args.id} deprecated. Retention deletes it later; nothing is destroyed now.")
     return 0
 
 
 def cmd_quarantine(fabric: MemoryFabric, args: argparse.Namespace) -> int:
+    if not _named_actor(args, "quarantining this"):
+        return 2
     contested = fabric.quarantine(
         args.id, reason=args.reason, actor=args.actor,
         propagate=not args.no_propagate, basis=args.basis,
@@ -893,6 +913,8 @@ def _print_scope(fabric: MemoryFabric, memory_id: str, as_json: bool) -> None:
 
 def cmd_erase(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     """Crypto-erase one memory's content, then report what that reached."""
+    if not _named_actor(args, "erasing this (it cannot be undone)"):
+        return 2
     erased = fabric.erase_content(args.id, reason=args.reason, actor=args.actor)
     if not erased and not fabric.erasure_scope(args.id)["erased"]:
         print(f"{C.RED}{args.id} was not erased: the key provider could not "
@@ -1743,6 +1765,8 @@ def cmd_share(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     tenant: it shares each one to the given scope through the same firewall,
     so a restricted memory is still refused, and prints what it refused.
     """
+    if not _named_actor(args, "sharing this"):
+        return 2
     from .model import LifecycleState, Scope
 
     if args.all_private_active:
