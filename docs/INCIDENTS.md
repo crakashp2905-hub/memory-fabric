@@ -137,6 +137,45 @@ prints both arms' counters side by side (`tests/test_flagship_incident.py`
 pins them). It is a scripted demonstration, not a measurement. The Time
 Machine reconstruction named in checklist §19 is not built.
 
+## Measured across a scenario set
+
+`python -m benchmarks.incident_scenarios` generates 25 synthetic scenarios (five
+families, seeds 11 to 15; 716 records, 150 gated actions) and takes each from
+the finding to CLOSED with the commands above, as one scripted operator. Ground
+truth comes from the generator's declared premises, not from the store. Commit
+`70f49a4eb82702408fc5e967ea30822062b490a2`; raw results in
+[cp05-incident-scenarios.json](../research/results/cp05-incident-scenarios.json).
+
+| family | closed | false blocks | completeness | valid actions refused | missed blocks | commands (median) | review items | unresolved at first verify (median) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| chain (depth 3 to 6) | 5/5 | 0 | 1.00 | 0 | 0 | 8 | 2 | 0 |
+| fan-out (width 3 to 6) | 5/5 | 0 | 1.00 | 0 | 0 | 8 | 2 | 0 |
+| diamond (records also resting on a correct source) | 5/5 | 3 | 1.00 | 12 | 0 | 9 | 3 | 1 |
+| offline peer holding a copy | 5/5 | 0 | 1.00 | 0 | 0 | 10 | 3 | 2 |
+| two incorrect roots by different authors | 5/5 | 0 | 1.00 | 0 | 0 | 10 | 5 | 1 |
+
+- Every should-withdraw record was withdrawn, no action on withdrawn evidence
+  was allowed, and every incident verified and closed with nothing unresolved.
+- Machine time for the operator's commands, as medians over all 25: open
+  0.16 ms, investigate and contain 5.3 ms, recover to verified 5.0 ms. The
+  slowest single scenario took 62.9 ms to contain and 16.4 ms to recover. This
+  is not response time: the people deciding are not in it.
+- **The diamond family is where the workflow costs something.** Three records
+  whose alternative premise was the correct source were withdrawn anyway,
+  because the support rule does not count an alternative that is also an
+  ancestor of a lost premise as independent. Twelve gated actions on records
+  that kept their support were refused after containment: eleven because a
+  record with a withdrawn ancestor drops to untrusted authority until someone
+  reviews it (a hard reason, by design; see `authority.py`), and one on a
+  record that was itself contested. Both are conservative: they block valid
+  work, they never let invalid work through.
+- An offline peer holds verification until its acknowledgement arrives (two
+  unresolved items at the first verify, none at close).
+
+Synthetic scenarios with one scripted operator on one host. It measures what the
+workflow does with what the store recorded, not how an organisation responds to
+a real incident, and it is not a pilot.
+
 ## Control Center views
 
 `memory-fabric --db store.db serve` has three tabs for this work, visible to the security role (and Incidents to the lead role):

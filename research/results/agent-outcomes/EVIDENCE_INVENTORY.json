@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 140
+  "RECORDED_WITH_COMMIT": 143
  },
  "results": [
   {
@@ -289,6 +289,30 @@
    "status": "RECORDED_WITH_COMMIT"
   },
   {
+   "file": "research/results/cp03-scanner-throughput-memory.json",
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp03-scanner-throughput-spill.json",
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
    "file": "research/results/cp03-scanner-throughput.json",
    "git_sha": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
    "missing": [
@@ -308,6 +332,19 @@
     "model_id",
     "prereg",
     "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp05-incident-scenarios.json",
+   "git_sha": "70f49a4eb82702408fc5e967ea30822062b490a2",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"

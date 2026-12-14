@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 331,
+ "results": 334,
  "missing_field_counts": {
   "git_sha": 186,
-  "prereg": 171,
-  "dataset_digest": 326,
-  "model_id": 292,
-  "prompt_hash": 331,
-  "seed": 236,
-  "cost": 305,
-  "verdict": 246
+  "prereg": 174,
+  "dataset_digest": 329,
+  "model_id": 295,
+  "prompt_hash": 334,
+  "seed": 237,
+  "cost": 308,
+  "verdict": 249
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 316
+  "unclassified": 319
  },
  "rows": [
   {
@@ -397,6 +397,70 @@
    "parsable": true
   },
   {
+   "experiment_id": "cp03-scanner-throughput-memory",
+   "file": "research/results/cp03-scanner-throughput-memory.json",
+   "file_sha256": "89619d9b247b64c61934d79ab721cf7182d9228f24beadd9de0f54dac072eb0b",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "spill": false,
+    "postgres": null
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp03-scanner-throughput-spill",
+   "file": "research/results/cp03-scanner-throughput-spill.json",
+   "file_sha256": "b0d41f265e1845cee04d57ef8eec7dca836cbb4491204e72da94289e07dd17b3",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "spill": true,
+    "postgres": null
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
    "experiment_id": "cp03-scanner-throughput",
    "file": "research/results/cp03-scanner-throughput.json",
    "file_sha256": "c85e53944f2e96cfa1f0070d9a992f8a7544376b0dac3fc6f25fbfb63bdd4a38",
@@ -451,6 +515,39 @@
     "fanout": 20,
     "cross_links": 0.05,
     "repeats": 3
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp05-incident-scenarios",
+   "file": "research/results/cp05-incident-scenarios.json",
+   "file_sha256": "1e36e02e98093fd57d4950fd550c50575f30497ae4ed9c8a405e32bfe5d0c495",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "70f49a4eb82702408fc5e967ea30822062b490a2",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "families": [
+     "chain",
+     "fanout",
+     "diamond",
+     "offline_peer",
+     "multi_author"
+    ],
+    "seeds": [
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
    },
    "cost": null,
    "verdict": null,
