@@ -179,8 +179,12 @@ class LettaTransport(unittest.TestCase):
         with self.assertRaises(ValueError):
             LettaProvider("http://127.0.0.1:8283", embedding={"embedding_model": "m"})
 
-    def test_unreachable_server_is_unavailable(self) -> None:
+    def test_unreachable_server_is_a_retryable_error_with_nothing_applied(self) -> None:
+        # Linux refuses a closed port at once (unavailable); Windows retries the
+        # connection until the timeout (timeout). Both are retryable, neither applied.
         p = LettaProvider("http://127.0.0.1:9", embedding=self.EMB, timeout=2.0)
         with self.assertRaises(ProviderError) as failed:
             p.health()
-        self.assertEqual(failed.exception.kind, "unavailable")
+        self.assertIn(failed.exception.kind, ("unavailable", "timeout"))
+        self.assertTrue(failed.exception.retryable)
+        self.assertIs(failed.exception.applied, False)
