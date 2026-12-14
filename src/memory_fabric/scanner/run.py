@@ -237,6 +237,15 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
         reason = ("the source changed during the scan (fingerprint "
                   f"{before[:24]} → {after[:24]}); results do not describe one state")
 
+    if status == "complete" and records_read == 0 and malformed_count:
+        # Every row was rejected, so nothing was checked. Reporting that as a
+        # clean, complete scan would tell an operator their store is healthy
+        # when the scanner has not read it - usually a missing --mapping.
+        first = malformed[0] if malformed else "no detail kept"
+        status, reason = "failed", (
+            f"no record could be read: all {malformed_count} row(s) were rejected "
+            f"(first: {first}); if the export names its fields differently, "
+            "pass --mapping")
     complete = status == "complete"
     if implicit:
         # No mapping was given, so "mapped" means "some record carries it".

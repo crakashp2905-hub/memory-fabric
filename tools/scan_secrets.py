@@ -128,6 +128,9 @@ ALLOWED_LINES = {
     # Generated passport test vectors: 13-digit epoch-millisecond timestamps,
     # some of which happen to satisfy the Luhn check. No card data exists here.
     ("docs/passport/test-vectors.json", "credit_card"),
+    # The onboarding walkthrough plants a made-up password in its sample export
+    # so the scanner, the ingest screen and erasure have something to find.
+    ("docs/ONBOARDING.md", "password_in_prose"),
 }
 
 

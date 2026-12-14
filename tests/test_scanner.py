@@ -625,6 +625,21 @@ class HostileImports(unittest.TestCase):
         self.assertEqual(done["malformed_rows"], ["row 0: longer than 256 bytes"])
         self.assertEqual(done["records_read"], 1)
 
+    def test_a_scan_that_read_no_record_is_not_clean(self) -> None:
+        # A Mem0-style export names its id `id`, not `external_id`. Without a
+        # mapping every row is rejected; that must not read as a healthy store.
+        rows = b"".join(json.dumps({"id": f"m{i}", "content": "Valve V1 is open."}).encode()
+                        + b"\n" for i in range(4))
+        done = self._scan(rows)["completeness"]
+        self.assertEqual(done["status"], "failed")
+        self.assertEqual(done["records_read"], 0)
+        self.assertEqual(done["malformed"], 4)
+        self.assertIn("--mapping", done["reason"])
+
+    def test_an_empty_export_is_still_a_complete_scan(self) -> None:
+        done = self._scan(b"")["completeness"]
+        self.assertEqual(done["status"], "complete")
+
     def test_a_deeply_nested_json_array_fails_the_scan_visibly(self) -> None:
         done = self._scan(b"[" * 100_000 + b"]" * 100_000, suffix=".json")["completeness"]
         self.assertEqual(done["status"], "failed")

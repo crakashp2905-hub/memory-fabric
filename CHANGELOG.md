@@ -75,6 +75,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- docs/ONBOARDING.md: one onboarding flow from an existing memory export -
+  initialize, scan, import, inspect a finding, preview the correction,
+  recover, verify and keep the report. Executed in order by
+  `tests/test_onboarding.py`.
 - docs/FIRST_INCIDENT.md: a first-incident tutorial on the command line,
   from finding a wrong memory to a closed, exported incident. Every command
   on the page is executed in order by `tests/test_first_incident.py`.
@@ -244,6 +248,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   retries that error instead of losing the agent.
 
 ### Fixed
+- A scan whose every row was rejected (for example a Mem0 export scanned
+  without `--mapping`, so no row has an `external_id`) reported itself
+  `complete` and exited 0, as if the store were clean. It now fails with exit
+  3 and says that no record was read and that a mapping may be needed.
 - A descendant already contested by a newer parent revision disappeared from
   the blast radius. It is now listed under not requiring invalidation.
 
