@@ -262,6 +262,17 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Limitation:** The registry is one SQLite file per host; there is no replication between hosts, and the signing key is the host's to protect.
 - **Limitation:** Simulation replays recorded decisions against the store as it is now; it cannot know whether an approval or grant would have been supplied, and reports those cases separately.
 
+### Seeded sandbox chaos scenarios with matched baseline arms and an independent oracle
+
+`chaos.sandbox` — Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory — and see the check fail when a protection is removed.
+
+- **Surfaces:** sdk: `chaos.run`, cli: `chaos`
+- **Code:** `src/memory_fabric/chaos.py`, `src/memory_fabric/chaos_cli.py`
+- **Tests:** `tests/test_chaos.py`
+- **Limitation:** One simulated world with a rule-based agent; no language model or real provider is exercised.
+- **Limitation:** partition models a delayed correction, not two stores; storage_failure fails event writes in-process, not at the OS level.
+- **Limitation:** There is no overall safety score; each invariant is judged on its own and does not generalise to a deployment.
+
 
 ## Unsupported
 

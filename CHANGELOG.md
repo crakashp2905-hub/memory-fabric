@@ -75,6 +75,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- **Memory chaos engineering** (checklist §8, `chaos.py`, `memory-fabric chaos`,
+  [CHAOS.md](docs/CHAOS.md)). Thirteen seeded sandbox scenarios (control plus twelve
+  fault families) run four matched arms (ordinary retrieval, manual governance,
+  Memory Fabric observe and enforce) against an oracle the runner owns. Reports
+  stale-action, false-block, correction-completeness and recovery metrics with a trace
+  and a reproduction command. Scenarios are bounded JSON. Runs refuse any environment
+  but `sandbox` and block outbound connections. `--weaken` removes one protection and
+  each removal is detected. An insensitive oracle makes a run inconclusive. There is
+  no overall score.
 - **Memory policy as code** (checklist §7, `policy_code.py`, `memory-fabric policy`,
   [POLICY_AS_CODE.md](docs/POLICY_AS_CODE.md)). Versioned JSON bundles
   (`memory-fabric.policy/1`) compile to the existing `ActionPolicy`/`ToolRule` and

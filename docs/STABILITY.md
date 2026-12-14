@@ -179,8 +179,10 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (35)
+## Experimental (37)
 
+- `memory_fabric.chaos`
+- `memory_fabric.chaos_cli`
 - `memory_fabric.claimcheck`
 - `memory_fabric.decision_models`
 - `memory_fabric.decision_router`

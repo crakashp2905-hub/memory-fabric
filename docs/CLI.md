@@ -127,6 +127,17 @@ Memory branches: list, show, diff, or WRITES: create, add, revise, withdraw (eac
 - `--reviewer`: repeatable: an agent who may merge it into main
 - `--tenant`: tenant id to act within
 
+### `chaos`
+
+Seeded resilience scenarios in a throwaway sandbox: ordinary retrieval, manual governance and Memory Fabric observe/enforce against one oracle (never opens --db)
+
+- `action`: list the built-in scenarios, or run one
+- `--scenario`: a built-in scenario kind, or a scenario JSON file
+- `--environment`: must be 'sandbox'; nothing else is accepted
+- `--seed`: override a built-in scenario's seed
+- `--weaken`: remove one protection from the enforce arm, to check that the scenario notices: gate_off, no_propagation, no_reverify, audit_optional
+- `--out`: write the full JSON report here
+
 ### `checkpoint`
 
 Print an integrity checkpoint, or verify against a saved one

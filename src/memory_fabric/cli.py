@@ -3462,6 +3462,9 @@ def build_parser() -> argparse.ArgumentParser:
     from .policy_cli import add_parsers as add_policy_parsers
 
     add_policy_parsers(add)
+    from .chaos_cli import add_parsers as add_chaos_parsers
+
+    add_chaos_parsers(add)
 
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")
@@ -3873,6 +3876,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_tour(None, args)  # type: ignore[arg-type]
     if args.command == "sandbox":  # creates its own store; opens no --db
         return cmd_sandbox(None, args)  # type: ignore[arg-type]
+    if args.command == "chaos":  # its own throwaway sandbox stores; opens no --db
+        return int(args.func(None, args))
     if args.command == "policy":  # a registry file and bundle files; opens no --db
         return int(args.func(None, args))
     if args.command in ("scan", "scan-fixture", "scan-triage"):  # read-only of a source; no --db

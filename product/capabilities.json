@@ -490,6 +490,30 @@
       ]
     },
     {
+      "id": "chaos.sandbox",
+      "title": "Seeded sandbox chaos scenarios with matched baseline arms and an independent oracle",
+      "status": "experimental",
+      "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory — and see the check fail when a protection is removed.",
+      "modules": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py"
+      ],
+      "tests": [
+        "tests/test_chaos.py"
+      ],
+      "surfaces": {
+        "sdk": "chaos.run",
+        "mcp": null,
+        "cli": "chaos",
+        "dashboard": null
+      },
+      "limitations": [
+        "One simulated world with a rule-based agent; no language model or real provider is exercised.",
+        "partition models a delayed correction, not two stores; storage_failure fails event writes in-process, not at the OS level.",
+        "There is no overall safety score; each invariant is judged on its own and does not generalise to a deployment."
+      ]
+    },
+    {
       "id": "versioning.branches",
       "title": "Branches, commits, diff and governance-aware merge",
       "status": "available",
