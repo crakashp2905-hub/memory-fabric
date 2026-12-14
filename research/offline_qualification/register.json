@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "977542020d4c6771d3b0e8c301ddff2df9f2ec17",
+    "commit": "9ce171d1b7c482ffd87b860bb9e2ea5a807abb13",
     "dirty": true
   },
   "summary": {
@@ -1173,7 +1173,7 @@
         "tools/gen_stability.py": "f86641f5b7fbe60e5dd988ef083f316e2d7ef2bff14f6d32279602406e630dd0",
         "docs/API_INVENTORY.json": "a7f7c209b6351eef182e023223302529d18d14c36918d2b8ae7b10c649da9934",
         "docs/API.md": "4bee70602b93d5f41081379535f6299cf4466bb39170300938035b6bcfac0d9f",
-        "docs/STABILITY.md": "d439ebc888e023376cd045d8357cf45d36037477263fc5f03e92a6f58e5489ed",
+        "docs/STABILITY.md": "c1ab845461e81bb31f3298312b3ab8ba7cf5f2efc0a286a290965049eba372bf",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
         "tests/test_fabric_structure.py": "174b51ad406344d4427c232f5dcd3547841cc128555c288b54ce00d120757c10",
         "tests/test_stability.py": "7596f7f7d8d5e1613546b7a42cee3d68cf4d6a61747012d38197e219430ea6b4",

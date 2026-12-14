@@ -22,6 +22,8 @@ role (``agent:tenant:key:operator`` in the agents file); the gateway checks it.
 
 from __future__ import annotations
 
+__stability__ = "experimental"
+
 import argparse
 import json
 import os

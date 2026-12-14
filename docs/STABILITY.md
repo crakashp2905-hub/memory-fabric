@@ -179,13 +179,14 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (28)
+## Experimental (29)
 
 - `memory_fabric.claimcheck`
 - `memory_fabric.decision_models`
 - `memory_fabric.decision_router`
 - `memory_fabric.evidence_completeness`
 - `memory_fabric.gateway.__init__`
+- `memory_fabric.gateway.cli`
 - `memory_fabric.gateway.contract`
 - `memory_fabric.gateway.gateway`
 - `memory_fabric.gateway.mem0_provider`
