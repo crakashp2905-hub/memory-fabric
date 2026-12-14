@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from ..identity import IdentityError
-from .contract import CONTRACT_VERSION, GatewayRefused, ProviderError
+from .contract import CONTRACT_VERSION, CoverageReport, GatewayRefused, ProviderError
 from .gateway import MemoryGateway, Mode
 
 MAX_BODY = 64 * 1024
@@ -394,9 +394,19 @@ def provider_coverage(path: str | Path, memory_ids: Iterable[str]) -> dict[str, 
             "stale_copies", "missing", "withdrawn_present", "modified_out_of_band")}
         reconciled[namespace] = {"reconciled": True, "complete": report.get("complete", False),
                                  "flagged": {k: v for k, v in flagged.items() if v}}
+    unknowns = [f"{u['memory_id']} {u['op']} is {u['state']}" for u in unresolved]
+    for namespace, r in reconciled.items():
+        if not r["reconciled"]:
+            unknowns.append(f"namespace {namespace} never reconciled")
+        elif not r["complete"] or r["flagged"]:
+            unknowns.append(f"namespace {namespace} last reconcile incomplete or flagged")
+    coverage = CoverageReport(f"provider copies of {len(ids)} memories",
+                              tuple(n for n, r in reconciled.items() if r["reconciled"]),
+                              tuple(UNOBSERVED_PATHS), tuple(unknowns))
     return {"provider_copies": copies, "unresolved_deliveries": unresolved,
             "reconcile": reconciled, "not_delivered": sorted(set(ids) - set(by_memory)),
-            "mode": meta.get("mode", "observe"), "unobserved_paths": list(UNOBSERVED_PATHS)}
+            "mode": meta.get("mode", "observe"), "unobserved_paths": list(UNOBSERVED_PATHS),
+            "coverage": coverage.to_json()}
 
 
 def snapshot(path: str | Path, *, audit_tail: int = 50) -> dict[str, Any]:

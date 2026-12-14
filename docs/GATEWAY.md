@@ -2,8 +2,8 @@
 
 `memory_fabric.gateway` puts governed reads and writes in front of an existing
 memory provider. The Memory Fabric ledger stays the authority; the provider
-holds copies. **Stability: experimental** (Python API only; no CLI or HTTP
-surface yet).
+holds copies. **Stability: experimental.** It has a Python API, an HTTP API,
+an MCP (stdio) server and a CLI (see "Serving it" below).
 
 ```python
 from memory_fabric.gateway import MemoryGateway, QdrantProvider, Mode

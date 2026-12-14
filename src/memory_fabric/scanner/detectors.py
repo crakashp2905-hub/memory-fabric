@@ -227,10 +227,8 @@ class SpillIndex(Index):
         return Entry(RecordRef(**json.loads(row[0])), row[1], row[2],
                      tuple(json.loads(row[3])) if row[3] else (), row[4], row[5])
 
-    _COLS = "ref, state, digest, parents, created_by, updated_at"
-
     def entry(self, position: int) -> Entry:
-        row = self.conn.execute(f"SELECT {self._COLS} FROM entries WHERE pos=?",
+        row = self.conn.execute("SELECT ref, state, digest, parents, created_by, updated_at FROM entries WHERE pos=?",
                                 (position,)).fetchone()
         return self._entry(row)
 
@@ -248,12 +246,12 @@ class SpillIndex(Index):
             yield group
 
     def groups_by_id(self) -> Iterable[list[Entry]]:
-        return self._grouped(f"SELECT tenant, ext, {self._COLS} FROM entries "
+        return self._grouped("SELECT tenant, ext, ref, state, digest, parents, created_by, updated_at FROM entries "
                              "ORDER BY tenant, ext, pos", 2)
 
     def lookup(self, tenant: str | None, external_id: str) -> list[Entry]:
         return [self._entry(row) for row in self.conn.execute(
-            f"SELECT {self._COLS} FROM entries WHERE tenant IS ? AND ext=? ORDER BY pos",
+            "SELECT ref, state, digest, parents, created_by, updated_at FROM entries WHERE tenant IS ? AND ext=? ORDER BY pos",
             (tenant, external_id))]
 
     def exists_anywhere(self, external_id: str) -> bool:
@@ -263,10 +261,10 @@ class SpillIndex(Index):
     def with_parents(self) -> Iterable[Entry]:
         cursor = self.conn.cursor()
         return (self._entry(row) for row in cursor.execute(
-            f"SELECT {self._COLS} FROM entries WHERE parents IS NOT NULL ORDER BY pos"))
+            "SELECT ref, state, digest, parents, created_by, updated_at FROM entries WHERE parents IS NOT NULL ORDER BY pos"))
 
     def groups_by_digest(self) -> Iterable[list[Entry]]:
-        return self._grouped(f"SELECT tenant, digest, {self._COLS} FROM entries "
+        return self._grouped("SELECT tenant, digest, ref, state, digest, parents, created_by, updated_at FROM entries "
                              "WHERE digest IS NOT NULL ORDER BY tenant, digest, pos", 2)
 
     def close(self) -> None:

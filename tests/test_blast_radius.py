@@ -284,6 +284,10 @@ class ProviderCoverage(unittest.TestCase):
             before = [e.seq for e in fabric.log.read()]
             got = impact(fabric, bad, gateway_db=path)
             without = impact(fabric, bad)
+            from memory_fabric.gateway.contract import parse_contract
+            from memory_fabric.gateway.serving import provider_coverage
+
+            coverage = parse_contract(provider_coverage(path, [bad])["coverage"])
             self.assertEqual([e.seq for e in fabric.log.read()], before)  # read-only
         copies = got["potentially_affected"]["provider_copies"]
         self.assertEqual([(c["memory_id"], c["version"]) for c in copies], [(bad, 1)])
@@ -297,6 +301,10 @@ class ProviderCoverage(unittest.TestCase):
         self.assertNotIn("provider_copies", without["potentially_affected"])
         self.assertTrue(any("not checked" in u for u in without["unknown"]))
         self.assertNotIn("9 bar", __import__("json").dumps(got))
+        # The same gaps, as a versioned CoverageReport that cannot claim completeness.
+        self.assertFalse(coverage.complete)
+        self.assertTrue(any("never reconciled" in u for u in coverage.unknowns))
+        self.assertTrue(coverage.unobserved)
 
 
 if __name__ == "__main__":  # pragma: no cover

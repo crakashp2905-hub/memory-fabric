@@ -677,7 +677,7 @@
     },
     {
       "module": "memory_fabric.adapters.transcripts",
-      "signature": "(fabric: MemoryFabric, agent_id: str, task_id: str, turns: Iterable[Turn | Mapping[str, Any]], context: Mapping[str, Any] | None = None, outcome: float | None = None, verifier_id: str | None = None, summary: str | None = None) -> dict[str, Any]",
+      "signature": "(fabric: MemoryFabric, agent_id: str, task_id: str, turns: Iterable[Turn | Mapping[str, Any]], context: Mapping[str, Any] | None = None, outcome: float | None = None, verifier_id: str | None = None, summary: str | None = None, tenant_id: str | None = None) -> dict[str, Any]",
       "symbol": "memory_fabric.adapters.transcripts.ingest_transcript",
       "tier": "stable"
     },

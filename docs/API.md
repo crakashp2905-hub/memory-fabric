@@ -517,7 +517,7 @@ The session's current, usable summary: what a handoff to a later session reads f
 ### `adapters.transcripts.ingest_transcript` (stable)
 
 ```python
-ingest_transcript(fabric: MemoryFabric, agent_id: str, task_id: str, turns: Iterable[Turn | Mapping[str, Any]], context: Mapping[str, Any] | None = None, outcome: float | None = None, verifier_id: str | None = None, summary: str | None = None) -> dict[str, Any]
+ingest_transcript(fabric: MemoryFabric, agent_id: str, task_id: str, turns: Iterable[Turn | Mapping[str, Any]], context: Mapping[str, Any] | None = None, outcome: float | None = None, verifier_id: str | None = None, summary: str | None = None, tenant_id: str | None = None) -> dict[str, Any]
 ```
 
 Record one past conversation as an episode plus an episodic memory.

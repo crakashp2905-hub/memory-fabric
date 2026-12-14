@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Iterable, Mapping, Sequence
 
 from ..hindsight import INGESTED_FROM
+from ..identity import DEFAULT_TENANT
 from ..model import MemoryType, ProvenanceMethod
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -68,6 +69,7 @@ def ingest_transcript(
     outcome: float | None = None,
     verifier_id: str | None = None,
     summary: str | None = None,
+    tenant_id: str | None = None,
 ) -> dict[str, Any]:
     """Record one past conversation as an episode plus an episodic memory.
 
@@ -80,6 +82,10 @@ def ingest_transcript(
     `transcript:<task_id>#<episode id>`) unless `context` already names one, so
     content the ingest screen flags discredits that transcript only, never the
     ingesting agent's other imports (F24).
+
+    `tenant_id` puts the memory in that tenant. A transcript flagged there
+    discredits its origin there only: the same export id in another tenant is
+    another source.
 
     Returns the episode id, the memory id, and whether the content tripped the
     ingest screen.
@@ -109,6 +115,7 @@ def ingest_transcript(
         source_episodes=[episode.id],
         method=ProvenanceMethod.IMPORTED,
         episode_id=episode.id,
+        tenant_id=tenant_id or DEFAULT_TENANT,
     )
 
     if outcome is not None:
@@ -142,6 +149,7 @@ def ingest_many(
             outcome=entry.get("outcome"),
             verifier_id=entry.get("verifier_id"),
             summary=entry.get("summary"),
+            tenant_id=entry.get("tenant_id"),
         )
         for entry in transcripts
     ]

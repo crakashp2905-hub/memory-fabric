@@ -194,3 +194,165 @@ class OperationReceipt:
                 "detail": self.detail,
                 "refusal": self.refusal.to_json() if self.refusal else None,
                 "warnings": list(self.warnings)}
+
+
+def _check_version(data: Mapping[str, Any], what: str) -> None:
+    if str(data.get("contract", "")) != CONTRACT_VERSION:
+        raise ValueError(f"unsupported {what} contract {data.get('contract')!r}")
+
+
+def _positive(value: Any, what: str, optional: bool = True) -> None:
+    if value is None and optional:
+        return
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"{what} must be a positive int, got {value!r}")
+
+
+SOURCE_KINDS = frozenset({"agent", "tool", "document", "transcript", "peer", "external"})
+DECISION_KINDS = frozenset({"action", "decision", "gate"})
+
+
+@dataclass(frozen=True)
+class SourceRef:
+    """Who or what first observed or wrote something: an origin, never a transformer."""
+
+    kind: str
+    source_id: str
+    tenant: str
+    observed_at_ms: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.kind not in SOURCE_KINDS:
+            raise ValueError(f"source kind must be one of {sorted(SOURCE_KINDS)}, got {self.kind!r}")
+        check_id(self.source_id, "source_id")
+        check_id(self.tenant, "tenant")
+        _positive(self.observed_at_ms, "observed_at_ms")
+
+    def to_json(self) -> dict[str, Any]:
+        return {"contract": CONTRACT_VERSION, "type": "SourceRef", "kind": self.kind,
+                "source_id": self.source_id, "tenant": self.tenant,
+                "observed_at_ms": self.observed_at_ms}
+
+    @staticmethod
+    def from_json(data: Mapping[str, Any]) -> "SourceRef":
+        _check_version(data, "SourceRef")
+        at = data.get("observed_at_ms")
+        return SourceRef(str(data["kind"]), str(data["source_id"]), str(data["tenant"]),
+                         None if at is None else int(at))
+
+
+@dataclass(frozen=True)
+class EvidenceRef:
+    """One exact memory version used as evidence, and where a copy of it lives if known."""
+
+    memory_id: str
+    version: int
+    tenant: str
+    ref: MemoryRef | None = None
+
+    def __post_init__(self) -> None:
+        check_id(self.memory_id, "memory_id")
+        _positive(self.version, "version", optional=False)
+        check_id(self.tenant, "tenant")
+        if self.ref is not None and self.ref.tenant != self.tenant:
+            raise ValueError("an EvidenceRef's MemoryRef must be in the same tenant")
+
+    def to_json(self) -> dict[str, Any]:
+        return {"contract": CONTRACT_VERSION, "type": "EvidenceRef", "memory_id": self.memory_id,
+                "version": self.version, "tenant": self.tenant,
+                "ref": self.ref.to_json() if self.ref else None}
+
+    @staticmethod
+    def from_json(data: Mapping[str, Any]) -> "EvidenceRef":
+        _check_version(data, "EvidenceRef")
+        ref = data.get("ref")
+        return EvidenceRef(str(data["memory_id"]), int(data["version"]), str(data["tenant"]),
+                           MemoryRef.from_json(ref) if ref else None)
+
+
+@dataclass(frozen=True)
+class DecisionRef:
+    """A recorded decision, gated action or gate record that relied on evidence."""
+
+    decision_id: str
+    kind: str
+    tenant: str
+    seq: int | None = None
+
+    def __post_init__(self) -> None:
+        check_id(self.decision_id, "decision_id")
+        if self.kind not in DECISION_KINDS:
+            raise ValueError(f"decision kind must be one of {sorted(DECISION_KINDS)}, "
+                             f"got {self.kind!r}")
+        check_id(self.tenant, "tenant")
+        _positive(self.seq, "seq")
+
+    def to_json(self) -> dict[str, Any]:
+        return {"contract": CONTRACT_VERSION, "type": "DecisionRef",
+                "decision_id": self.decision_id, "kind": self.kind, "tenant": self.tenant,
+                "seq": self.seq}
+
+    @staticmethod
+    def from_json(data: Mapping[str, Any]) -> "DecisionRef":
+        _check_version(data, "DecisionRef")
+        seq = data.get("seq")
+        return DecisionRef(str(data["decision_id"]), str(data["kind"]), str(data["tenant"]),
+                           None if seq is None else int(seq))
+
+
+@dataclass(frozen=True)
+class CoverageReport:
+    """What a component saw, what it could not see, and whether that adds up to complete.
+
+    `complete` is True only when nothing is unobserved and nothing is unknown:
+    a report can never claim completeness while naming a gap.
+    """
+
+    scope: str
+    observed: tuple[str, ...]
+    unobserved: tuple[str, ...]
+    unknowns: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.scope, str) or not self.scope:
+            raise ValueError("a CoverageReport needs a scope")
+        for name in ("observed", "unobserved", "unknowns"):
+            value = getattr(self, name)
+            if isinstance(value, str) or not all(isinstance(v, str) for v in value):
+                raise ValueError(f"{name} must be a sequence of strings")
+
+    @property
+    def complete(self) -> bool:
+        return not self.unobserved and not self.unknowns
+
+    def to_json(self) -> dict[str, Any]:
+        return {"contract": CONTRACT_VERSION, "type": "CoverageReport", "scope": self.scope,
+                "observed": list(self.observed), "unobserved": list(self.unobserved),
+                "unknowns": list(self.unknowns), "complete": self.complete}
+
+    @staticmethod
+    def from_json(data: Mapping[str, Any]) -> "CoverageReport":
+        _check_version(data, "CoverageReport")
+        report = CoverageReport(str(data["scope"]), tuple(data.get("observed", ())),
+                                tuple(data.get("unobserved", ())), tuple(data.get("unknowns", ())))
+        if "complete" in data and bool(data["complete"]) != report.complete:
+            raise ValueError("a CoverageReport cannot claim completeness while naming a gap")
+        return report
+
+
+_PARSERS: dict[str, Any] = {"SourceRef": SourceRef.from_json, "EvidenceRef": EvidenceRef.from_json,
+                            "DecisionRef": DecisionRef.from_json,
+                            "CoverageReport": CoverageReport.from_json}
+
+
+def parse_contract(data: Mapping[str, Any]) -> Any:
+    """Parse a typed boundary object by its `type`, refusing other contract versions."""
+    if not isinstance(data, Mapping):
+        raise ValueError("a contract object must be a JSON object")
+    kind = data.get("type")
+    if kind == "MemoryRef" or (kind is None and "external_id" in data):
+        return MemoryRef.from_json(data)
+    parser = _PARSERS.get(str(kind))
+    if parser is None:
+        raise ValueError(f"unknown contract type {kind!r}")
+    return parser(data)

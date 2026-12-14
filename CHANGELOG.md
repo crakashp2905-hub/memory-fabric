@@ -56,6 +56,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - `blast-radius --gateway-db`: copies at external memory providers, with
   unacknowledged deliveries, unreconciled namespaces and unobserved paths as
   unknowns. Without it the report says those copies were not checked.
+- `gateway/contract.py`: `SourceRef`, `EvidenceRef`, `DecisionRef` and
+  `CoverageReport` beside `MemoryRef`, all versioned and validated where they
+  are built; `parse_contract` refuses another contract version. A
+  `CoverageReport` cannot claim completeness while naming a gap. Provider
+  coverage in the blast radius now carries one.
+- `ingest_transcript(..., tenant_id=...)`: a transcript can be imported into a
+  tenant. The same export id in two tenants is two sources.
+- docs/CONTROL_PLANE.md and ADR 0006: every read, write and action path with
+  what enforces it (pinned by test), deployment profiles and unsupported
+  configurations, which record is authoritative, delivery semantics and
+  transaction states.
 - Control Center tabs for blast radius, incidents and the health scan
   (`serve --scan-report`, `--scan-triage`), described in docs/INCIDENTS.md.
 
