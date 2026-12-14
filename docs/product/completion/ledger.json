@@ -54,7 +54,7 @@
     "CP00-07": {
       "status": "IN_PROGRESS",
       "class": "NEW",
-      "note": "standing constraint: chaos runner (\u00a78) is sandbox-only"
+      "note": "standing constraint: chaos runner (§8) is sandbox-only"
     },
     "CP00-08": {
       "status": "IN_PROGRESS",
@@ -138,7 +138,7 @@
         ".github/workflows/ci.yml",
         ".github/workflows/codeql.yml"
       ],
-      "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW \u00a77"
+      "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW §7"
     },
     "CP02-02": {
       "status": "IN_PROGRESS",
@@ -735,12 +735,24 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP06-03": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "local SQLite and Qdrant (qualified 1.15.x) done end to end; Mem0, Zep/Graphiti and Letta connectors not built",
+      "note": "native local SQLite, Qdrant (1.15.x), then Mem0 (mem0ai 2.2.x over Qdrant), Zep/Graphiti (graphiti-core 0.32.x on FalkorDB, episode layer only: no LLM extraction, lexical search) and Letta (self-hosted server 0.16.x archival memory; update emulated, not atomic), each with its own version-pinned operation matrix in GATEWAY.md; the full gateway contract passes against each real provider in its own CI job (qdrant, mem0, graphiti, letta), and each job fails on any skip. Not covered: Zep Cloud, Mem0 Platform, Letta Cloud",
       "tests": [
-        "tests/test_gateway.py",
-        "tests/test_gateway_qdrant.py"
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract",
+        "tests/test_gateway_mem0.py::Mem0Contract",
+        "tests/test_gateway_graphiti.py::GraphitiContract",
+        "tests/test_gateway_letta.py::LettaContract"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memory_fabric/gateway/mem0_provider.py",
+        "src/memory_fabric/gateway/graphiti_provider.py",
+        "src/memory_fabric/gateway/letta_provider.py",
+        "deploy/letta/server-0.16.8.txt",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
       ]
     },
     "CP06-04": {
@@ -803,11 +815,20 @@
       "note": "no read cache: every hit is re-checked against the ledger; contract tests: test_out_of_band_and_stale_copies_are_withheld_in_enforce, test_protected_action_on_stale_evidence_refuses"
     },
     "CP06-08": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "update/delete, derived contest, duplicate requests, outbox, retries and dead-letter done; reconciliation UI not built",
+      "note": "update/delete, derived contest, duplicate requests, durable outbox, bounded retries and dead-letter; reconciliation view: dashboard gateway tab over a read-only snapshot (needs attention, per-namespace last reconcile, the command that acts on each), CLI/HTTP reconcile and retry with an operator credential",
       "tests": [
-        "tests/test_gateway.py"
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_serving.py::Snapshot",
+        "tests/test_gateway_serving.py::Cli"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memory_fabric/gateway/serving.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memory_fabric/gateway/cli.py",
+        "docs/GATEWAY.md"
       ]
     },
     "CP06-09": {
@@ -868,15 +889,25 @@
       ]
     },
     "CP06-13": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/mcp",
         "src/memory_fabric/integrations"
       ],
-      "note": "SDK example runs offline and on Qdrant; no MCP or HTTP surface for the gateway yet",
+      "note": "HTTP API and MCP (stdio) surfaces for the gateway, the gateway CLI, and examples/gateway_http_mcp.py covering success and coded refusals; run from the installed wheel by tools/fresh_machine.py, which also checks a CLI refusal's exit code and message",
       "tests": [
+        "tests/test_gateway_serving.py::Http",
+        "tests/test_gateway_serving.py::Mcp",
+        "tests/test_gateway_serving.py::Cli",
         "tests/test_examples_run.py"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memory_fabric/gateway/serving.py",
+        "examples/gateway_http_mcp.py",
+        "tools/fresh_machine.py",
+        "docs/GATEWAY.md"
       ]
     },
     "CP06-14": {
