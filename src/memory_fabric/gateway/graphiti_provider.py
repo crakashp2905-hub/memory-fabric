@@ -263,11 +263,13 @@ def _record(node: Any) -> ProviderRecord:
 
 
 def qualified_graphiti_factory(*, falkordb_path: str | None = None, host: str = "localhost",
-                               port: int = 6379, password: str | None = None) -> GraphitiFactory:
+                               port: int = 6379) -> GraphitiFactory:
     """The configuration the connector was qualified with: Graphiti over FalkorDB.
 
     `falkordb_path` runs FalkorDB embedded (`falkordblite`, the same server
-    binary in a local process); otherwise the driver connects to `host:port`.
+    binary in a local process); otherwise the driver connects to `host:port`
+    without authentication. A deployment whose FalkorDB needs credentials
+    writes its own factory and builds the `FalkorDriver` itself.
     Graphiti's constructor requires LLM, embedder and reranker clients. The
     connector never calls them, so they point at an unroutable loopback port and
     an accidental call fails instead of reaching a paid API. Telemetry is turned
@@ -288,12 +290,12 @@ def qualified_graphiti_factory(*, falkordb_path: str | None = None, host: str = 
 
             driver = FalkorDriver(falkor_db=AsyncFalkorDB(falkordb_path))
         else:
-            driver = FalkorDriver(host=host, port=port, password=password)
-        unused = LLMConfig(api_key="unused-never-called", base_url="http://127.0.0.1:9/v1")
+            driver = FalkorDriver(host=host, port=port)
+        never_called = {"api_key": "unused-never-called", "base_url": "http://127.0.0.1:9/v1"}
+        unused = LLMConfig(**never_called)
         return Graphiti(
             graph_driver=driver, llm_client=OpenAIClient(config=unused),
-            embedder=OpenAIEmbedder(config=OpenAIEmbedderConfig(
-                api_key="unused-never-called", base_url="http://127.0.0.1:9/v1")),
+            embedder=OpenAIEmbedder(config=OpenAIEmbedderConfig(**never_called)),
             cross_encoder=OpenAIRerankerClient(config=unused))
 
     return build
