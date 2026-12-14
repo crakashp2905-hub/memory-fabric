@@ -35,6 +35,7 @@ from typing import Any, Iterable, Mapping
 
 from .. import request_id
 from ..identity import IdentityError
+from ..limits import loads_bounded
 from .contract import CONTRACT_VERSION, CoverageReport, GatewayRefused, ProviderError
 from .gateway import MemoryGateway, Mode
 
@@ -246,7 +247,7 @@ def build_gateway_server(api: GatewayApi, host: str = "127.0.0.1", port: int = 8
                     "detail": f"bodies are limited to {MAX_BODY} bytes"})
                 return
             try:
-                body = json.loads(self.rfile.read(length) or b"{}")
+                body = loads_bounded(self.rfile.read(length) or b"{}")
             except ValueError:
                 body = None
             if not isinstance(body, dict):

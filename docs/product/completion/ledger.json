@@ -1955,8 +1955,16 @@
       "note": "TenantProviders: one provider and credential per tenant; Qdrant JWT scoped to the tenant's collection (403 elsewhere, measured on 1.15.1 with jwt_rbac); rotate/revoke (fails closed)/restore per tenant; no credential in repr, info, audit, coverage or outbox. A provider connects only to its configured host (redirects refused) and allowed_hosts is an egress allowlist; process-wide egress stays a deployment control. CI qdrant job runs the full contract on scoped tokens, 0 skips. SECURITY.md GW12"
     },
     "CP14-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "payload, write-quota, federation-budget and (new) JSON nesting limits tested, with a mutation check; bounded queues, atomic reservation, cancellation and noisy-tenant overload tests not yet written",
+      "tests": [
+        "tests/test_limits.py",
+        "tests/test_request_shape_limits.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/limits.py"
+      ]
     },
     "CP14-04": {
       "status": "NOT_STARTED",

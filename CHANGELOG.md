@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 ## [Unreleased]
 
 ### Security
+- A request body of a few thousand open brackets raised `RecursionError` in the agent
+  API, the gateway and the federation transport, which only caught `ValueError`:
+  the connection dropped with no answer. Bodies now go through
+  `limits.loads_bounded`, which answers 400 for hostile nesting (limit 64 deep).
 - The gateway reported a valid credential that lacked a permission as
   `unauthenticated`, so an agent calling `correct` or `reconcile` was told its
   credential was bad. It is now `permission_denied`, naming the permission.

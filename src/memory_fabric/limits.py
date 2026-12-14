@@ -96,3 +96,34 @@ class Meter:
                 raise LimitExceeded(code, f"{key} used {budget} writes in "
                                           f"{self.limits.window_ms} ms; try again later")
             window.append(now_ms)
+
+
+MAX_JSON_DEPTH = 64
+"""Nesting limit for a request body. Real requests are two or three deep."""
+
+
+def loads_bounded(raw: bytes | str, max_depth: int = MAX_JSON_DEPTH) -> object:
+    """`json.loads` that refuses hostile nesting with the same `ValueError` as bad JSON.
+
+    A body of a few thousand `[` raises `RecursionError` in the stdlib parser, which is
+    not a `ValueError`: a handler that only catches the latter drops the connection
+    instead of answering 400. Bodies are already size-capped; this caps their shape.
+    """
+    import json
+    try:
+        value = json.loads(raw)
+    except RecursionError:
+        raise ValueError("JSON is nested too deeply") from None
+    stack: list[tuple[object, int]] = [(value, 1)]
+    while stack:
+        item, depth = stack.pop()
+        if isinstance(item, dict):
+            children = list(item.values())
+        elif isinstance(item, list):
+            children = item
+        else:
+            continue
+        if depth > max_depth:
+            raise ValueError(f"JSON is nested deeper than {max_depth}")
+        stack.extend((c, depth + 1) for c in children)
+    return value

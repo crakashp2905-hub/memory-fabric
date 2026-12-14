@@ -64,7 +64,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Mapping
 
 from . import request_id
-from .limits import LimitExceeded
+from .limits import LimitExceeded, loads_bounded
 from .enforcement import ExposureToken, RiskLevel
 from .identity import Credential, IdentityError, ROLE_AGENT, ROLE_AUDITOR, ROLE_OPERATOR
 from .ids import new_ulid
@@ -641,7 +641,7 @@ def build_agent_server(api: AgentApi, host: str = "127.0.0.1", port: int = 8766,
             try:
                 if trace is not None:
                     trace.mark("body_decode")
-                body = json.loads(self.rfile.read(length) or b"{}")
+                body = loads_bounded(self.rfile.read(length) or b"{}")
             except (ValueError, UnicodeDecodeError):
                 self._reply(HTTPStatus.BAD_REQUEST, {"error": "body is not JSON"})
                 return None

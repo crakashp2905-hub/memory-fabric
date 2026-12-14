@@ -44,6 +44,7 @@ from .protocol import (
     Retraction,
 )
 from . import request_id
+from .limits import loads_bounded
 from .urls import require_http_url
 
 MAX_BODY_BYTES = 256 * 1024
@@ -416,8 +417,8 @@ def build_federation_server(
             if length > MAX_BODY_BYTES:
                 raise ProtocolError(RejectionCode.MALFORMED, "body too large")
             try:
-                body = json.loads(self.rfile.read(length))
-            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                body = loads_bounded(self.rfile.read(length))
+            except ValueError as exc:
                 raise ProtocolError(RejectionCode.MALFORMED, f"bad JSON: {exc}") from exc
             if not isinstance(body, dict):
                 raise ProtocolError(RejectionCode.MALFORMED, "body must be a JSON object")
