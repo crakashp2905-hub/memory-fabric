@@ -81,9 +81,12 @@ class FirstIncident(unittest.TestCase):
     def _check_outcome(self, ids: dict[str, str]) -> None:
         code, text = run(["--db", "first.db", "--json", "search", "staging cluster"])
         self.assertEqual(code, 0)
-        live = {h["id"]: h for h in json.loads(text)["memories"] if h["retrievable"]}
-        self.assertIn(ids["replacement-id"], live)
+        live = {h["id"] for h in json.loads(text)["memories"] if h["retrievable"]}
         self.assertNotIn(ids["memory-id"], live)
+        code, text = run(["--db", "first.db", "--json", "list"])
+        state = {m["id"]: m["lifecycle_state"] for m in json.loads(text)}
+        self.assertEqual(state[ids["replacement-id"]], "active")
+        self.assertNotEqual(state[ids["memory-id"]], "active")
         code, text = run(["--db", "first.db", "incidents", "export", ids["incident-id"]])
         self.assertEqual(code, 0)
         record = json.loads(text)

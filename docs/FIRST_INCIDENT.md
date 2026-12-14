@@ -116,7 +116,7 @@ $ memory-fabric --db first.db search "staging cluster"
 $ memory-fabric --db first.db incidents export <incident-id>
 ```
 
-The search now returns the eu-central-1 memory and not the withdrawn one.
+The search no longer returns the withdrawn memory, and `memory-fabric list` shows the replacement as active (how high the replacement ranks depends on the query).
 `export` prints the whole incident as JSON (format
 `memory-fabric-incident/1`): who reported it, every transition with its actor
 and reason, the frozen blast-radius snapshot, and the replacement. Attach it
