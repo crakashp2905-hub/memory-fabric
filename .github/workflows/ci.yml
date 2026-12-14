@@ -637,6 +637,23 @@ jobs:
       - run: pip install ".[documents]"
       - run: python -m unittest tests.test_document_formats tests.test_ingest_hardening -v
 
+  passport:
+    # Trust passports and signed action receipts need the optional
+    # `cryptography` package ([crypto] extra), which the test matrix does not
+    # install, so their tests skip there. Here they must run: MF_REQUIRE_CRYPTO
+    # turns a missing package into a failure instead of a skip.
+    runs-on: ubuntu-latest
+    env:
+      MF_REQUIRE_CRYPTO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ".[crypto]"
+      - run: python -m unittest tests.test_passport -v
+      - run: python tools/gen_passport_vectors.py --check
+
   pdf-contract:
     # PDF import against pypdf (the [pdf] extra), which the document-formats job
     # does not exercise here; test_format_adapters skips when pypdf is absent.

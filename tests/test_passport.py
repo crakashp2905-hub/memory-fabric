@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,15 @@ from pathlib import Path
 from memory_fabric import MemoryFabric
 from memory_fabric import passport as pp
 from memory_fabric.identity import DEFAULT_TENANT
+
+try:
+    import cryptography  # noqa: F401
+    HAVE_CRYPTO = True
+except ImportError:
+    HAVE_CRYPTO = False
+# The `passport` CI job sets this, so a missing package fails there instead of skipping.
+NEEDS_CRYPTO = unittest.skipUnless(HAVE_CRYPTO or os.environ.get("MF_REQUIRE_CRYPTO"),
+                                   "cryptography not installed (the passport CI job runs these)")
 
 T0 = 1_800_000_000_000
 HOUR = 3600 * 1000
@@ -30,6 +40,7 @@ def counter() -> object:
     return lambda: f"{next(n):032x}"
 
 
+@NEEDS_CRYPTO
 class Base(unittest.TestCase):
     def setUp(self) -> None:
         self.a = MemoryFabric(":memory:", auto_activate=True)
@@ -338,6 +349,7 @@ class Files(Base):
             g.close()
 
 
+@NEEDS_CRYPTO
 class Vectors(unittest.TestCase):
     """docs/passport/test-vectors.json: fixed key, fixed envelopes, expected results."""
 
@@ -359,6 +371,15 @@ class Vectors(unittest.TestCase):
                 self.assertEqual(v.reasons, vector["expected"]["reasons"])
 
 
+class WithoutCrypto(unittest.TestCase):
+    @unittest.skipIf(HAVE_CRYPTO, "cryptography is installed")
+    def test_no_unsigned_fallback(self) -> None:
+        with self.assertRaises(pp.PassportUnavailable):
+            pp.Issuer("acme", "k1", FIXED_PRIVATE)
+        with self.assertRaises(pp.PassportUnavailable):
+            pp.verify({"format": pp.FORMAT}, pp.TrustStore(), audience="x")
+
+
 class Schema(unittest.TestCase):
     def test_schema_names_every_envelope_field(self) -> None:
         root = Path(__file__).resolve().parents[1] / "docs" / "passport"
@@ -372,6 +393,7 @@ class Schema(unittest.TestCase):
         self.assertEqual(schema["properties"]["format"]["const"], pp.FORMAT)
 
 
+@NEEDS_CRYPTO
 class Interop(unittest.TestCase):
     """Two isolated instances, separate processes, files only (experiments/passport_interop)."""
 
