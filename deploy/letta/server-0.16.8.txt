@@ -1,5 +1,5 @@
 # The Letta 0.16.8 server environment the gateway's Letta connector was qualified
-# against (CI job `letta`). Exact pins: a fresh resolve of letta==0.16.8 today pulls
+# against (CI job `letta`). Exact pins: a fresh resolve of letta==0.16.8 (measured 2026-12-14) pulls
 # fastmcp/mcp/pydantic releases that no longer import together. Python 3.13.
 aiofile==3.13.0
 aiofiles==25.1.0

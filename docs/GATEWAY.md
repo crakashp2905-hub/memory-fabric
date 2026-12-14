@@ -189,7 +189,7 @@ same server binary in a local process.
 REST API (standard library only). On PyPI, `letta` 0.32 and later is a
 different product (Letta Code, a terminal agent) with no memory server. The
 qualified server is 0.16.8, whose exact environment is pinned in
-`deploy/letta/server-0.16.8.txt`. A fresh resolve of `letta==0.16.8` today
+`deploy/letta/server-0.16.8.txt`. A fresh resolve of `letta==0.16.8` (measured 2026-12-14)
 installs fastmcp, mcp and pydantic releases that do not import together.
 
 Measured against a Letta 0.16.8 server:
