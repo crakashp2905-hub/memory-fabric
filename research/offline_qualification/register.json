@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "0a2192dec4a704384261d9d4030e644b745bd111",
+    "commit": "6c333138f3b7362f29a393f6a5bc3e2e4c3a9208",
     "dirty": true
   },
   "summary": {
@@ -6685,7 +6685,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-01-decision-detail.json": "727109deeed8465395dba4a5b89bd175422f5a1a6c890c8b39a3ee247c929c25",
@@ -6714,8 +6714,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "research/results/p2-02-event-links.json": "d4ccd7aa2f280e4b21293322cdd70b78cc15caa3c1c19f324beb565460ca8c55",
         "research/results/p2-02-event-links.txt": "170972a208a43c381d559f564db810aead99788fd8f9955fb9c2993bb037819c"
@@ -6743,7 +6743,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-03-block-reasons.json": "aa442a1f03ba92e8f01411e0b29e7361efa7534a588821f4cf43db90f527192b",
@@ -6771,7 +6771,7 @@
         "research/results/p2-04-correction-preview.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "src/memory_fabric/correction.py": "dfdfef0d108e209b8617aa9a3425281f964c7b04c95eb99862d761b8a236bb2e",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_correction.py": "5dbd32c5d2ea46e1ed300a37a3353ce6b632bb8b973167b9337085a2e4e111c8",
@@ -6802,8 +6802,8 @@
         "research/results/p2-05-withholding-scorecard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "src/memory_fabric/observability/static/withholding-benchmark.json": "2f9db9a22238dafc0ba0740438ec1e53f095d559eabe92f25a6cf43e85d40d0d",
         "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
@@ -6838,8 +6838,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "src/memory_fabric/actions.py": "f9855907c27a92b8331bfe9ec9be4f26de2aeae4b8acd4b1037e47c24979d133",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_action_reconciliation.py": "bf181279af3a889f91351adeda6d1aa7d67985e2d063e163b5cfec4f058af1ca",
@@ -6868,7 +6868,7 @@
         "research/results/p2-07-accessibility.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "research/results/p2-07-accessibility.json": "ae5d9c5d80ce660329ece6368d6a5aa33f2f101772eb1ba56a7e2f05cc3268dd",
         "research/results/p2-07-accessibility.txt": "cfdf0723104afa75e07710005db5d63d56e076826da3d3981fc8fa55f29765af"
@@ -6899,8 +6899,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/report.py": "f0585716b0defa41910c3e03ce9ef5988365e5fb2efe86197f2535d0a7e3d31d",
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
@@ -6930,8 +6930,8 @@
         "research/results/p2-09-read-only-dashboard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-09-read-only-dashboard.json": "a3b332a1e726d73651186d16ff7a21d50eb267cc3510daa2da5af968c8c1f688",
@@ -6961,8 +6961,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/incident_export.py": "19791ab64e57fd77fbeeefa659d59ac8f1ebc133fd5f3b5a590a1e4d2bf3ee3c",
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_incident.py": "5fbd8c27ad17c4e1373e09c86b8b1b325c1dda37fd6669d792dfa7675dd6a93e",
         "research/results/p2-10-incident-export.json": "a014dcd5655c8aca1c7389df459b890fb455962aea7128b167e6d3770a564dcc",
@@ -6991,8 +6991,8 @@
         "docs/OPERATIONS.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_slo_dashboard.py": "10093fb7b50145f8dd87b7452b776e2ecad130d33c52633062e7228fc6b10323",
         "tools/slo_dashboard_smoke.py": "b47b623feee314ebe3d7992af5dfcc9a029745c4a5061f03419339bbd9c2ffcb",
         "research/results/p3-01-slo-dashboard.json": "5ec0a4506cbaae429879b0d35b8d74608c1cfe45c2675580312cb55d5d7cfd1f",
@@ -7025,8 +7025,8 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/health.py": "22b3f40f9128c32e0135da3b21f9543539a6ee2f03de55a1a1d16855311b665c",
-        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
-        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "src/memory_fabric/observability/server.py": "9db1fefd4e8c6e19d6481ff8ed64bce9c461037854d043bf4b090fd15ffc0260",
+        "src/memory_fabric/observability/static/dashboard.html": "e9abb5db5010d540b4daeb5eff091be2376e04d5e40f2ae032af6afec6e7617f",
         "tests/test_service_health.py": "c64bbad379b2989ac05f20557850ef3a7b4b4d100b7254f3966c5d5e930e1d28",
         "tools/service_health_smoke.py": "30697ff61e53ca9160ee432af67e2f6fb76642d5fad51323983275f4c9d24eb6",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",

@@ -2387,7 +2387,7 @@ function showTab(name) {
     section.insertBefore(box, section.children[1] || null);
     showError(err);
   }).finally(() => section.removeAttribute("aria-busy"));
-  fillLimits(section).catch(showError);
+  fillLimits($("tab-" + name)).catch(showError);
   loadStatus().catch(showError);
 }
 
