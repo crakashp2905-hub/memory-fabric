@@ -9,8 +9,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.MF_PLAYWRIGHT || "playwright");
 
 const base = process.env.MF_URL;
-const token = process.env.MF_TOKEN;
-const secret = process.env.MF_SECRET;
+const operatorKey = process.env.MF_TOKEN;
+const planted = process.env.MF_SECRET;
 const failures = [];
 const check = (ok, what) => { if (!ok) failures.push(what); };
 
@@ -25,7 +25,7 @@ try {
   check(bad.status() === 401, `wrong token -> ${bad.status()}, want 401`);
   for (const method of ["post", "put", "delete", "patch"]) {
     const r = await anon.request[method](base + "/api/memories", {
-      headers: { Authorization: `Bearer ${token}` }, data: "{}" });
+      headers: { Authorization: `Bearer ${operatorKey}` }, data: "{}" });
     check(r.status() === 405, `${method.toUpperCase()} /api/memories -> ${r.status()}, want 405`);
   }
   await anon.close();
@@ -35,7 +35,9 @@ try {
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?token=${encodeURIComponent(token)}`);
+  const entry = new URL(base + "/");
+  entry.searchParams.set("token", operatorKey);
+  await page.goto(entry.href);
   await page.waitForSelector("#nav button[data-tab]");
   const tabs = await page.$$eval("#nav button[data-tab]", (bs) => bs.map((b) => b.dataset.tab));
   check(tabs.length >= 20, `only ${tabs.length} tabs`);
@@ -56,7 +58,7 @@ try {
 
   // 4. Redaction: after visiting every view, the planted secret is nowhere in the DOM.
   const html = await page.content();
-  check(!html.includes(secret), "planted secret appears in the page");
+  check(!html.includes(planted), "planted secret appears in the page");
 
   // 5. Keyboard: tab buttons are reachable and Enter opens one.
   await page.focus('#nav button[data-tab="incidents"]');

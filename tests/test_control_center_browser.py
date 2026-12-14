@@ -60,8 +60,8 @@ class ControlCenterInABrowser(unittest.TestCase):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        token = "browser-test-" + os.urandom(8).hex()
-        env = {**os.environ, "MEMORY_FABRIC_TOKEN": token}
+        operator_key = os.urandom(12).hex()
+        env = {**os.environ, "MEMORY_FABRIC_TOKEN": operator_key}
         env.pop("MEMORY_FABRIC_GATEWAY_DB", None)
         server = subprocess.Popen(
             [sys.executable, "-m", "memory_fabric", "--db", db, "serve", "--port", str(port),
@@ -80,7 +80,7 @@ class ControlCenterInABrowser(unittest.TestCase):
                 time.sleep(0.1)
         run = subprocess.run(
             ["node", str(SCRIPT)], capture_output=True, text=True, timeout=240,
-            env={**os.environ, "MF_URL": base, "MF_TOKEN": token, "MF_SECRET": SECRET,
+            env={**os.environ, "MF_URL": base, "MF_TOKEN": operator_key, "MF_SECRET": SECRET,
                  "MF_PLAYWRIGHT": PLAYWRIGHT or "playwright"})
         self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
 
