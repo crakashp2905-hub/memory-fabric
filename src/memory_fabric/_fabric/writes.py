@@ -408,17 +408,27 @@ class WritesMixin(FabricCore):
                 else []
             ),
         )
+        # Stale restatements are contested *before* support is recomputed.
+        # Recomputing first let a conclusion count a restatement of the old
+        # value as surviving support, record itself justified, and stay active
+        # once that restatement was contested a moment later.
+        self._contest(left_behind, f"restates the value {memory_id} v{current.version} "
+                                   f"had before it was corrected", agent_id)
         # Parent references are version-pinned. A revision changes the root
         # version a derived memory relied on, so recompute downstream support
         # nearest-first; independent alternative support can survive, while
         # summaries that depended on the superseded version become contested.
-        for node in sorted(
-            self.lineage_graph.descendants(memory_id), key=lambda item: item.depth
-        ):
-            descendant = self.state.memories.get(node.memory_id)
+        # Conclusions resting on a restatement just contested are recomputed
+        # too, since that restatement no longer carries support.
+        depth: dict[str, int] = {}
+        for start in (memory_id, *left_behind):
+            for node in self.lineage_graph.descendants(start):
+                depth[node.memory_id] = min(node.depth, depth.get(node.memory_id, node.depth))
+        for node_id in sorted(depth, key=lambda item: (depth[item], item)):
+            descendant = self.state.memories.get(node_id)
             if descendant is None or descendant.lifecycle_state is not LifecycleState.ACTIVE:
                 continue
-            verdict = self.justifications.recompute(node.memory_id)
+            verdict = self.justifications.recompute(node_id)
             events = [ev.support_recomputed(
                 ts=self.now(),
                 memory_id=verdict.memory_id,
@@ -438,10 +448,7 @@ class WritesMixin(FabricCore):
                     agent_id,
                 ))
             self._emit(*events)
-        current = self.state.memories[memory_id]
-        self._contest(left_behind, f"restates the value {memory_id} v{current.version - 1} "
-                                   f"had before it was corrected", agent_id)
-        return current
+        return self.state.memories[memory_id]
 
     @_fresh
     def derive(

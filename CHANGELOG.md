@@ -84,6 +84,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   conflicts. Supports server-side paging, bounded drill-down, incremental refresh from a
   revision, redacted export and an accessible table view. Other tenants' ids, labels and
   counts never appear.
+- **Fixed: a copy counted as independent alternative support.** The support rule judged
+  alternatives independent by lineage only, and a recognised re-ingestion has no parent
+  edge. A premise and its copy counted as two independent justifications, and after the
+  premise was revised the copy of its old text kept the conclusion justified by itself.
+  Alternatives are now independent only if they share neither lineage nor original
+  (`global_ref`: copies and federation imports resolved).
+- **Fixed: `revise` recomputed support before contesting stale restatements**, so a
+  conclusion resting on a restatement of the old value recorded itself justified and
+  stayed active after that restatement was contested. Restatements are now contested
+  first, and conclusions resting on them are recomputed as well.
 - **Memory trust passports** (checklist §12, `passport.py`, `memory-fabric passport`,
   [PASSPORT.md](docs/PASSPORT.md)). A versioned, Ed25519-signed statement about one memory
   for one named recipient: content digest, origin, tenant and scope, log revision, valid

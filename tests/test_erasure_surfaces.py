@@ -83,7 +83,9 @@ class Exports(unittest.TestCase):
         target = self.dir / "events.jsonl"
         export_events(f, target)
         text = target.read_text(encoding="utf-8")
-        for fragment in ("Okafor", "Larch", "4417"):
+        # Phrases, not the bare digits: a four-digit run occurs by chance in
+        # event ids and millisecond timestamps (it failed CI on macOS once).
+        for fragment in ("Okafor", "Larch", "card ending 4417", "card 4417"):
             self.assertNotIn(fragment, text)
         self.assertIn(self.m, text)
 
@@ -92,7 +94,7 @@ class Exports(unittest.TestCase):
                      ("search", "customer address payment")):
             with self.subTest(argv=argv):
                 out = self.cli(*argv)
-                for fragment in ("Okafor", "Larch", "4417"):
+                for fragment in ("Okafor", "Larch", "card ending 4417", "card 4417"):
                     self.assertNotIn(fragment, out)
 
     def test_a_ledger_export_holds_ids_only(self) -> None:

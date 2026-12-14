@@ -205,20 +205,37 @@ class JustificationGraph:
 
         Deterministic order, because an operator reading two runs of the same
         store should see the same answer.
+
+        Two memories are one piece of evidence when they share lineage **or**
+        resolve to the same original (`independence.global_ref`: recognised
+        copies and federation imports followed back to the first
+        observation). Lineage alone missed a recognised re-ingestion, which
+        has no parent edge: a copy of a premise counted as a second
+        independent justification, and when the premise was revised the copy
+        of its old text kept the conclusion justified on its own.
         """
+        from .independence import global_ref
+
         graph = self.fabric.lineage_graph
+        memories = self.fabric.state.memories
+        origins: dict[str, object] = {}
+
+        def origin(memory_id: str) -> object:
+            if memory_id not in origins:
+                origins[memory_id] = (global_ref(self.fabric, memory_id)
+                                      if memory_id in memories else ("missing", memory_id))
+            return origins[memory_id]
+
+        def same_evidence(left: str, right: str) -> bool:
+            return (origin(left) == origin(right)
+                    or not graph.evidence_is_independent([left, right]))
+
         tainted = list(tainted_by)
         kept: list[str] = []
         for candidate in sorted(memory_ids):
-            if any(
-                not graph.evidence_is_independent([candidate, lost])
-                for lost in tainted
-            ):
+            if any(same_evidence(candidate, lost) for lost in tainted):
                 continue
-            if all(
-                graph.evidence_is_independent([candidate, existing])
-                for existing in kept
-            ):
+            if not any(same_evidence(candidate, existing) for existing in kept):
                 kept.append(candidate)
         return kept
 
