@@ -123,16 +123,20 @@ def build(provider: str, target: str, n: int, seed: int) -> str:
 TABLES = {"sqlite": "memories", "jsonl": None, "postgres": "mf_bench_memories"}
 
 
-def _child(provider: str, source: str, mapping: str) -> None:
+def _child(provider: str, source: str, mapping: str, spill: str = "-") -> None:
     import resource
 
     from memory_fabric.scanner import open_adapter, scan
     with open(mapping, encoding="utf-8") as fh:
         m = json.load(fh)
-    adapter = open_adapter(provider, source, mapping=m, table=TABLES[provider])
+    # The benchmark builds its table as the owner, so it accepts that credential
+    # explicitly; a real scan is refused one that can write.
+    adapter = open_adapter(provider, source, mapping=m, table=TABLES[provider],
+                           allow_write_credential=provider == "postgres")
     started = time.perf_counter()
     try:
-        report = scan(adapter, now_ms=NOW_MS).to_json()
+        report = scan(adapter, now_ms=NOW_MS,
+                      spill=None if spill == "-" else spill).to_json()
     finally:
         adapter.close()
     wall = time.perf_counter() - started
@@ -147,13 +151,15 @@ def _child(provider: str, source: str, mapping: str) -> None:
 
 
 def run(sizes: tuple[int, ...], providers: tuple[str, ...], repeats: int, seed: int,
-        postgres_url: str | None, out: Path, resume: bool = False) -> dict[str, Any]:
+        postgres_url: str | None, out: Path, resume: bool = False,
+        spill: bool = False) -> dict[str, Any]:
     """Write `out` after every row, so a crash keeps what finished. With `resume`,
     rows already in `out` from the same commit, seed and repeats are kept, not rerun."""
     result: dict[str, Any] = {
-        "experiment_id": "cp03-scanner-throughput", "commit": head(), "seed": seed,
+        "experiment_id": "cp03-scanner-throughput" + ("-spill" if spill else ""),
+        "commit": head(), "seed": seed,
         "config": {"sizes": list(sizes), "providers": list(providers), "repeats": repeats,
-                   "checkpoint": False, "rules": "all",
+                   "checkpoint": False, "rules": "all", "spill": spill,
                    "postgres": "local server on the same host" if postgres_url else None},
         "environment": capture_environment(), "rows": [],
         "caveat": "one host; a local measurement, not a capacity guarantee"}
@@ -185,7 +191,8 @@ def run(sizes: tuple[int, ...], providers: tuple[str, ...], repeats: int, seed: 
                 for _ in range(repeats):
                     done = subprocess.run(
                         [sys.executable, "-m", "benchmarks.scanner_throughput", "--child",
-                         provider, source, str(mapping)],
+                         provider, source, str(mapping),
+                         str(Path(tmp) / "spill") if spill else "-"],
                         capture_output=True, text=True, cwd=ROOT, check=True)
                     runs.append(json.loads(done.stdout.strip().splitlines()[-1]))
                 walls = [r["wall_s"] for r in runs]
@@ -222,13 +229,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--postgres-url", default=os.environ.get("MF_BENCH_POSTGRES_URL"))
     parser.add_argument("--resume", action="store_true",
                         help="keep rows already in --out from this commit and seed")
-    parser.add_argument("--child", nargs=3, help=argparse.SUPPRESS)
+    parser.add_argument("--spill", action="store_true",
+                        help="scan with the cross-record index on disk (scan(spill=...))")
+    parser.add_argument("--child", nargs=4, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.child:
         _child(*args.child)
         return 0
     run(tuple(args.sizes), tuple(args.providers), args.repeats, args.seed, args.postgres_url,
-        args.out, resume=args.resume)
+        args.out, resume=args.resume, spill=args.spill)
     print(f"wrote {args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out}")
     return 0
 

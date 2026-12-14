@@ -18,8 +18,14 @@ Properties a caller can rely on:
 - **Incremental.** With `previous=` a prior report's record digests, records
   whose revision and content digest are unchanged reuse their earlier
   per-record findings. Cross-record rules always run fresh.
-- **Bounded.** Memory grows with the record count only through the compact
-  index. Contradiction claims are capped (`Settings.max_claims`).
+- **Bounded.** By default memory grows with the record count through the
+  compact index and the per-record digests kept for incremental rescans. With
+  `spill=<directory>` the index and the per-record findings go to a SQLite
+  working file there instead, and resident memory no longer grows with the
+  record count: it grows with the findings reported, and with the claims,
+  which are capped (`Settings.max_claims`) in both modes. A spilled scan
+  keeps no record digests, so it cannot feed a later `previous=` rescan.
+  Malformed rows are counted and only the first 100 positions kept.
   `max_records`, `rate_per_s` and `deadline_s` bound work, and `cancel` (a
   `threading.Event`) stops at the next page.
 """
@@ -37,10 +43,11 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .contract import SCAN_CONTRACT, ReadAdapter, RecordRef, SourceError
-from .detectors import (RULE_BY_ID, RULES, Entry, Index, RecordRules, Settings, coverage, cross_record,
-                        index_record)
-from .findings import Finding
+from .detectors import (RULE_BY_ID, RULES, Entry, Index, RecordRules, Settings, SpillIndex, coverage,
+                        cross_record, index_record, iter_cross_record)
 
+MALFORMED_KEPT = 100
+SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
 REPORT_SCHEMA = "memory-fabric.scan-report.v1"
 CHECKPOINT_SCHEMA = "memory-fabric.scan-checkpoint.v1"
 
@@ -58,11 +65,17 @@ class ScanReport:
     per_record_findings: dict[str, list[str]] = field(default_factory=dict)
     """`uri#digest` → ids of the per-record findings it produced (for reuse)."""
 
+    counts: dict[str, dict[str, int]] | None = None
+    """Kind → severity → count over every finding. Set by a spilled scan, whose
+    `findings` holds only the first `report_findings` of them."""
+
     def to_json(self) -> dict[str, Any]:
         counts: dict[str, dict[str, int]] = {}
         for f in self.findings:
             counts.setdefault(f["kind"], {}).setdefault(f["severity"], 0)
             counts[f["kind"]][f["severity"]] += 1
+        if self.counts is not None:
+            counts = self.counts
         return {"schema": REPORT_SCHEMA, "contract": SCAN_CONTRACT, "source": self.source,
                 "completeness": self.completeness, "settings": self.settings,
                 "rules": [{"id": r.id, "version": r.version, "title": r.title} for r in RULES],
@@ -94,6 +107,7 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
          page_size: int = 500, max_records: int | None = None, rate_per_s: float | None = None,
          deadline_s: float | None = None, cancel: threading.Event | None = None,
          checkpoint: str | Path | None = None, previous: dict[str, Any] | None = None,
+         spill: str | Path | None = None, report_findings: int = 10_000,
          sleep: Callable[[float], None] = time.sleep,
          clock: Callable[[], float] = time.monotonic) -> ScanReport:
     """Scan `adapter`'s source; see the module docstring for the guarantees."""
@@ -102,13 +116,29 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
     info = adapter.info()
     before = adapter.fingerprint()
     rules = RecordRules(info, settings)
-    index = Index()
+    cp_path = Path(checkpoint) if checkpoint else None
+    if spill is not None and previous is not None:
+        raise ValueError("previous= reuses record digests, which a spilled scan does not keep")
+    index: Index
+    spill_path: Path | None = None
+    if spill is not None:
+        Path(spill).mkdir(parents=True, exist_ok=True)
+        name = (hashlib.sha256(str(cp_path.resolve()).encode()).hexdigest()[:16]
+                if cp_path else f"{time.time_ns()}-{threading.get_ident()}")
+        spill_path = Path(spill) / f"scan-index-{name}.sqlite"
+        if not (cp_path and cp_path.exists()) and spill_path.exists():
+            spill_path.unlink()
+        index = SpillIndex(spill_path)
+        index.conn.execute("CREATE TABLE IF NOT EXISTS findings (pos INTEGER, key TEXT, "
+                           "body TEXT)")
+    else:
+        index = Index()
     per_record: dict[str, list[dict[str, Any]]] = {}
     digests: dict[str, list[str]] = {}
     malformed: list[str] = []
+    malformed_count = 0
     cursor: str | None = None
     records_read = pages = reused = 0
-    cp_path = Path(checkpoint) if checkpoint else None
     mapping = getattr(adapter, "mapping", None)
     implicit = mapping is not None and not getattr(mapping, "explicit", True)
     seen_fields: set[str] = set()
@@ -118,14 +148,26 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
         if saved.get("schema") != CHECKPOINT_SCHEMA:
             raise SourceError(f"{cp_path} is not a scan checkpoint")
         if saved["fingerprint"] != before:
+            index.close()
             raise SourceError("the source changed since the checkpoint was taken; "
                               "delete the checkpoint to scan from the start")
+        if bool(saved.get("spilled")) != (spill is not None):
+            index.close()
+            raise SourceError("the checkpoint was taken with" + ("out" if spill else "")
+                              + " --spill; resume it the same way")
         cursor = saved["cursor"]
         records_read, pages = saved["records_read"], saved["pages"]
-        per_record, digests, malformed = saved["per_record"], saved["digests"], saved["malformed"]
+        malformed = saved["malformed"]
+        malformed_count = saved.get("malformed_count", len(malformed))
         seen_fields = set(saved.get("seen_fields", []))
-        for d in saved["entries"]:
-            index.entries.append(_entry_from(d))
+        if isinstance(index, SpillIndex):
+            # Rows written after the last checkpoint belong to a page that will be read again.
+            index.truncate(records_read)
+            index.conn.execute("DELETE FROM findings WHERE pos >= ?", (records_read,))
+        else:
+            per_record, digests = saved["per_record"], saved["digests"]
+            for d in saved["entries"]:
+                index.add(_entry_from(d))
         # Claims are not checkpointed (they are derived from content); the
         # contradiction rule on a resumed scan covers only records read after it.
         index.claims_dropped += saved.get("claims_kept", 0) + saved.get("claims_dropped", 0)
@@ -153,20 +195,29 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
             limit = page_size if max_records is None else min(page_size, max_records - records_read)
             page = adapter.page(cursor, limit)
             pages += 1
-            malformed += page.malformed
+            malformed_count += len(page.malformed)
+            malformed += page.malformed[:max(0, MALFORMED_KEPT - len(malformed))]
             for record in page.records:
-                records_read += 1
                 seen_fields |= record.present
                 uri = record.ref.uri()
                 digest = _record_digest(record)
                 key = f"{uri}#{digest}"
-                if digest in (prior.get(uri) or ()):
+                if isinstance(index, SpillIndex):
+                    found = [f.to_json() for f in rules.run(record)]
+                    if found:
+                        index.conn.execute("INSERT INTO findings VALUES (?,?,?)",
+                                           (records_read, key, json.dumps(found)))
+                elif digest in (prior.get(uri) or ()):
                     per_record[key] = prior_findings.get(key, [])
                     reused += 1
                 else:
                     per_record[key] = [f.to_json() for f in rules.run(record)]
-                digests.setdefault(uri, []).append(digest)
+                if not isinstance(index, SpillIndex):
+                    digests.setdefault(uri, []).append(digest)
                 index_record(index, record, settings)
+                records_read += 1
+            if isinstance(index, SpillIndex):
+                index.flush()
             if rate_per_s:
                 rate_count += len(page.records)
                 wait = rate_count / rate_per_s - (clock() - rate_started)
@@ -175,7 +226,7 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
             cursor = page.next_cursor
             if cp_path:
                 _save_checkpoint(cp_path, before, cursor, records_read, pages, per_record,
-                                 digests, malformed, index, seen_fields)
+                                 digests, malformed, malformed_count, index, seen_fields)
             if cursor is None:
                 break
     except SourceError as exc:
@@ -204,20 +255,75 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
             return all(n in mapped for n in rule.needs)
 
         per_record = {k: [f for f in v if applies(f["rule"])] for k, v in per_record.items()}
-    findings: list[Finding] = coverage(info)
-    findings += cross_record(index, info, settings, complete=complete)
-    out = [f.to_json() for f in findings]
-    for items in per_record.values():
-        out += items
-    per_record_index = {k: [f["id"] for f in v] for k, v in per_record.items() if v}
+    else:
+        def applies(rule_id: str) -> bool:
+            return True
     seen: set[str] = set()
-    unique = []
-    for f in out:
-        if f["id"] not in seen:
-            seen.add(f["id"])
-            unique.append(f)
-    unique.sort(key=lambda f: (["critical", "high", "medium", "low", "info"].index(f["severity"]),
-                               f["rule"], f["id"]))
+    unique: list[dict[str, Any]] = []
+    counts: dict[str, dict[str, int]] | None = None
+    findings_file: Path | None = None
+    total = 0
+
+    if isinstance(index, SpillIndex):
+        # Every finding goes to the working file, deduplicated by id; the report keeps
+        # the most severe `report_findings` and exact counts, and the full ordered
+        # list is written next to the working file.
+        conn = index.conn
+        conn.execute("DROP TABLE IF EXISTS final")
+        conn.execute("CREATE TABLE final (id TEXT PRIMARY KEY, rank INTEGER, rule TEXT, "
+                     "kind TEXT, severity TEXT, body TEXT)")
+
+        def put(f: dict[str, Any]) -> None:
+            if applies(f["rule"]):
+                conn.execute("INSERT OR IGNORE INTO final VALUES (?,?,?,?,?,?)",
+                             (f["id"], SEVERITY_ORDER.index(f["severity"]), f["rule"],
+                              f["kind"], f["severity"], json.dumps(f)))
+
+        for finding in coverage(info):
+            put(finding.to_json())
+        for finding in iter_cross_record(index, info, settings, complete=complete):
+            put(finding.to_json())
+        for (body,) in conn.cursor().execute("SELECT body FROM findings ORDER BY pos"):
+            for f in json.loads(body):
+                put(f)
+        conn.commit()
+        counts = {}
+        for kind, severity, n in conn.execute(
+                "SELECT kind, severity, COUNT(*) FROM final GROUP BY kind, severity"):
+            counts.setdefault(kind, {})[severity] = n
+            total += n
+        ordered = "SELECT body FROM final ORDER BY rank, rule, id"
+        unique = [json.loads(b) for (b,) in conn.execute(ordered + " LIMIT ?",
+                                                         (report_findings,))]
+        assert spill_path is not None
+        findings_file = spill_path.with_name(spill_path.stem.replace("scan-index", "findings")
+                                             + ".jsonl")
+        with findings_file.open("w", encoding="utf-8") as handle:
+            for (b,) in conn.execute(ordered):
+                handle.write(b + "\n")
+        if implicit:
+            info.notes.append("spilled scan: per-record findings for unmapped fields dropped "
+                              "at the end, as in memory")
+        info.notes.append("spilled scan: the cross-record index and the findings were kept "
+                          "on disk; no record digests are kept for a later incremental rescan")
+    else:
+        def keep(items: list[dict[str, Any]]) -> None:
+            for f in items:
+                if f["id"] not in seen and applies(f["rule"]):
+                    seen.add(f["id"])
+                    unique.append(f)
+
+        keep([f.to_json() for f in coverage(info)])
+        keep([f.to_json() for f in cross_record(index, info, settings, complete=complete)])
+        for items in per_record.values():
+            keep(items)
+        unique.sort(key=lambda f: (SEVERITY_ORDER.index(f["severity"]), f["rule"], f["id"]))
+        total = len(unique)
+    per_record_index = {k: [f["id"] for f in v] for k, v in per_record.items() if v}
+    claims_kept, claims_dropped = index.claims_kept, index.claims_dropped
+    index.close()
+    if spill_path is not None and (complete or cp_path is None) and spill_path.exists():
+        spill_path.unlink()
     if cp_path and complete and cp_path.exists():
         cp_path.unlink()
     source = info.to_json()
@@ -225,23 +331,29 @@ def scan(adapter: ReadAdapter, *, now_ms: int | None = None, stale_days: int | N
     return ScanReport(
         source=source,
         completeness={"status": status, "reason": reason, "records_read": records_read,
-                      "pages": pages, "malformed": len(malformed),
-                      "malformed_rows": malformed[:100], "reused_from_previous": reused,
-                      "claims_compared": index.claims_kept, "claims_skipped": index.claims_dropped,
+                      "pages": pages, "malformed": malformed_count,
+                      "malformed_rows": malformed[:MALFORMED_KEPT], "reused_from_previous": reused,
+                      "claims_compared": claims_kept, "claims_skipped": claims_dropped,
+                      "spilled": spill is not None, "findings_total": total,
+                      "findings_in_report": len(unique),
+                      "findings_file": str(findings_file) if findings_file else None,
                       "cursor": cursor if not complete else None},
         findings=unique,
         settings={"now_ms": settings.now_ms, "stale_days": stale_days, "page_size": page_size,
                   "max_records": max_records, "rate_per_s": rate_per_s, "deadline_s": deadline_s},
-        record_digests=digests, per_record_findings=per_record_index)
+        record_digests=digests, per_record_findings=per_record_index, counts=counts)
 
 
 def _save_checkpoint(path: Path, fingerprint: str, cursor: str | None, records_read: int,
                      pages: int, per_record: dict[str, Any], digests: dict[str, list[str]],
-                     malformed: list[str], index: Index, seen_fields: set[str]) -> None:
+                     malformed: list[str], malformed_count: int, index: Index,
+                     seen_fields: set[str]) -> None:
+    spilled = isinstance(index, SpillIndex)
     data = {"schema": CHECKPOINT_SCHEMA, "fingerprint": fingerprint, "cursor": cursor,
-            "records_read": records_read, "pages": pages, "per_record": per_record,
-            "digests": digests, "malformed": malformed,
-            "entries": [_entry_json(e) for e in index.entries],
+            "records_read": records_read, "pages": pages,
+            "per_record": {} if spilled else per_record, "digests": {} if spilled else digests,
+            "malformed": malformed, "malformed_count": malformed_count, "spilled": spilled,
+            "entries": [] if spilled else [_entry_json(e) for e in index.entries],
             "claims_kept": index.claims_kept, "claims_dropped": index.claims_dropped,
             "seen_fields": sorted(seen_fields)}
     tmp = path.with_suffix(path.suffix + ".tmp")

@@ -17,9 +17,11 @@ from __future__ import annotations
 __stability__ = "beta"
 
 import hashlib
+import json
 from collections import defaultdict
-from dataclasses import dataclass, field
-from typing import Any, Iterable
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Iterable, Iterator
 
 from ..conflicts import claim, claims_contradict
 from ..governance.injection import InjectionDetector
@@ -115,15 +117,160 @@ class Entry:
     updated_at: int | None
 
 
-@dataclass
 class Index:
-    """What the cross-record rules need, kept small: no content."""
+    """What the cross-record rules need, kept small: no content, in memory.
 
-    entries: list[Entry] = field(default_factory=list)
-    claims: dict[tuple[str | None, frozenset[str]], list[tuple[int, Any]]] = field(
-        default_factory=lambda: defaultdict(list))
-    claims_kept: int = 0
-    claims_dropped: int = 0
+    `SpillIndex` has the same interface on a SQLite file, for scans whose
+    record count would not fit. Claims stay in memory in both, capped by
+    `Settings.max_claims`, so neither grows them past the budget.
+    """
+
+    def __init__(self) -> None:
+        self.entries: list[Entry] = []
+        self.claims: dict[tuple[str | None, frozenset[str]], list[tuple[int, Any]]] = \
+            defaultdict(list)
+        self.claims_kept = 0
+        self.claims_dropped = 0
+        self._by_id: dict[tuple[str | None, str], list[Entry]] | None = None
+        self._bare: set[str] | None = None
+
+    def __len__(self) -> int:
+        return len(self.entries)
+
+    def add(self, entry: Entry) -> None:
+        self.entries.append(entry)
+        self._by_id = self._bare = None
+
+    def entry(self, position: int) -> Entry:
+        return self.entries[position]
+
+    def _ids(self) -> dict[tuple[str | None, str], list[Entry]]:
+        if self._by_id is None:
+            self._by_id = defaultdict(list)
+            for e in self.entries:
+                self._by_id[(e.ref.tenant, e.ref.external_id)].append(e)
+            self._bare = {e.ref.external_id for e in self.entries}
+        return self._by_id
+
+    def groups_by_id(self) -> Iterable[list[Entry]]:
+        return list(self._ids().values())
+
+    def lookup(self, tenant: str | None, external_id: str) -> list[Entry]:
+        return list(self._ids().get((tenant, external_id), ()))
+
+    def exists_anywhere(self, external_id: str) -> bool:
+        self._ids()
+        assert self._bare is not None
+        return external_id in self._bare
+
+    def with_parents(self) -> Iterable[Entry]:
+        return (e for e in self.entries if e.parents)
+
+    def groups_by_digest(self) -> Iterable[list[Entry]]:
+        groups: dict[tuple[str | None, str], list[Entry]] = defaultdict(list)
+        for e in self.entries:
+            if e.digest:
+                groups[(e.ref.tenant, e.digest)].append(e)
+        return list(groups.values())
+
+    def close(self) -> None:
+        pass
+
+
+class SpillIndex(Index):
+    """The cross-record index on a SQLite file: resident memory does not grow with records.
+
+    Rows are written as the scan reads and grouped by SQL at the end, a group
+    at a time. Lookups for references go through indexes on (tenant, id) and
+    id. The file is the scanner's own working file, never the scanned source.
+    """
+
+    def __init__(self, path: str | Path) -> None:
+        super().__init__()
+        import sqlite3
+
+        self.path = Path(path)
+        self.conn = sqlite3.connect(str(self.path))
+        self.conn.executescript("""
+            PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-8192;
+            CREATE TABLE IF NOT EXISTS entries (pos INTEGER PRIMARY KEY, tenant TEXT, ext TEXT,
+                rev TEXT, state TEXT, digest TEXT, created_by TEXT, updated_at INTEGER,
+                ref TEXT, parents TEXT);
+            CREATE INDEX IF NOT EXISTS entries_id ON entries(tenant, ext, pos);
+            CREATE INDEX IF NOT EXISTS entries_ext ON entries(ext);
+            """)
+        self._count = int(self.conn.execute("SELECT COUNT(*) FROM entries").fetchone()[0])
+
+    def __len__(self) -> int:
+        return self._count
+
+    def truncate(self, count: int) -> None:
+        """Drop rows past `count`: what a crash between index and checkpoint left behind."""
+        self.conn.execute("DELETE FROM entries WHERE pos >= ?", (count,))
+        self.conn.commit()
+        self._count = count
+
+    def add(self, entry: Entry) -> None:
+        r = entry.ref
+        self.conn.execute(
+            "INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (self._count, r.tenant, r.external_id, r.revision, entry.state, entry.digest,
+             entry.created_by, entry.updated_at, json.dumps(asdict(r)),
+             json.dumps(list(entry.parents)) if entry.parents else None))
+        self._count += 1
+
+    def flush(self) -> None:
+        self.conn.commit()
+
+    @staticmethod
+    def _entry(row: Any) -> Entry:
+        return Entry(RecordRef(**json.loads(row[0])), row[1], row[2],
+                     tuple(json.loads(row[3])) if row[3] else (), row[4], row[5])
+
+    _COLS = "ref, state, digest, parents, created_by, updated_at"
+
+    def entry(self, position: int) -> Entry:
+        row = self.conn.execute(f"SELECT {self._COLS} FROM entries WHERE pos=?",
+                                (position,)).fetchone()
+        return self._entry(row)
+
+    def _grouped(self, sql: str, key: int) -> Iterator[list[Entry]]:
+        group: list[Entry] = []
+        current: Any = object()
+        for row in self.conn.execute(sql):
+            k = tuple(row[i] for i in range(key))
+            if k != current and group:
+                yield group
+                group = []
+            current = k
+            group.append(self._entry(row[key:]))
+        if group:
+            yield group
+
+    def groups_by_id(self) -> Iterable[list[Entry]]:
+        return self._grouped(f"SELECT tenant, ext, {self._COLS} FROM entries "
+                             "ORDER BY tenant, ext, pos", 2)
+
+    def lookup(self, tenant: str | None, external_id: str) -> list[Entry]:
+        return [self._entry(row) for row in self.conn.execute(
+            f"SELECT {self._COLS} FROM entries WHERE tenant IS ? AND ext=? ORDER BY pos",
+            (tenant, external_id))]
+
+    def exists_anywhere(self, external_id: str) -> bool:
+        return self.conn.execute("SELECT 1 FROM entries WHERE ext=? LIMIT 1",
+                                 (external_id,)).fetchone() is not None
+
+    def with_parents(self) -> Iterable[Entry]:
+        cursor = self.conn.cursor()
+        return (self._entry(row) for row in cursor.execute(
+            f"SELECT {self._COLS} FROM entries WHERE parents IS NOT NULL ORDER BY pos"))
+
+    def groups_by_digest(self) -> Iterable[list[Entry]]:
+        return self._grouped(f"SELECT tenant, digest, {self._COLS} FROM entries "
+                             "WHERE digest IS NOT NULL ORDER BY tenant, digest, pos", 2)
+
+    def close(self) -> None:
+        self.conn.close()
 
 
 def _digest(content: str) -> str:
@@ -301,8 +448,8 @@ class RecordRules:
 
 
 def index_record(index: Index, r: ScanRecord, settings: Settings) -> None:
-    position = len(index.entries)
-    index.entries.append(Entry(r.ref, r.state, _digest(r.content) if r.content else None,
+    position = len(index)
+    index.add(Entry(r.ref, r.state, _digest(r.content) if r.content else None,
                                r.parents, r.created_by, r.updated_at))
     if r.content and (r.state in SERVABLE or r.state is None):
         identifiers, _, values = claim(r.content)
@@ -324,22 +471,22 @@ def _rev_key(revision: str | None) -> tuple[int, Any]:
 
 
 def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete: bool) -> list[Finding]:
-    out: list[Finding] = []
-    by_id: dict[tuple[str | None, str], list[Entry]] = defaultdict(list)
-    by_bare: dict[str, list[Entry]] = defaultdict(list)
-    for e in index.entries:
-        by_id[(e.ref.tenant, e.ref.external_id)].append(e)
-        by_bare[e.ref.external_id].append(e)
+    return list(iter_cross_record(index, info, settings, complete=complete))
+
+
+def iter_cross_record(index: Index, info: SourceInfo, settings: Settings, *,
+                      complete: bool) -> Iterator[Finding]:
+    """The cross-record findings one at a time, so a spilled scan need not hold them all."""
 
     # identity collisions and superseded revisions
-    for (_, _), rows in by_id.items():
+    for rows in index.groups_by_id():
         by_rev: dict[str | None, list[Entry]] = defaultdict(list)
         for e in rows:
             by_rev[e.ref.revision].append(e)
         for rev, same in by_rev.items():
             digests = {e.digest for e in same}
             if len(same) > 1 and (len(digests) > 1 or rev is None):
-                out.append(Finding(COLLISION, VERIFIED, "high",
+                yield (Finding(COLLISION, VERIFIED, "high",
                                    f"{len(same)} rows share id {same[0].ref.external_id!r}"
                                    + (f" at revision {rev}" if rev is not None else "") + ".",
                                    "identical id and revision with differing content"
@@ -350,7 +497,7 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
             newest = servable[-1]
             for e in rows:
                 if e.state in SERVABLE and e.ref.revision != newest:
-                    out.append(Finding(SUPERSEDED, VERIFIED, "medium",
+                    yield (Finding(SUPERSEDED, VERIFIED, "medium",
                                        f"Revision {e.ref.revision} is servable alongside newer "
                                        f"revision {newest}.",
                                        "two servable revisions of one id; ordered by revision",
@@ -359,16 +506,15 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
     # references
     if "parents" in info.fields_mapped:
         unresolved = 0
-        for e in index.entries:
+        for e in index.with_parents():
             for parent in e.parents:
-                same_tenant = by_id.get((e.ref.tenant, parent))
-                anywhere = by_bare.get(parent)
+                same_tenant = index.lookup(e.ref.tenant, parent)
                 if same_tenant:
                     # A contested child is already held for review, which is what the
                     # remediation asks for; only an uncontested servable child is a violation.
                     if (e.state in SERVABLE and e.state != "contested"
                             and all(p.state in WITHDRAWN for p in same_tenant)):
-                        out.append(Finding(ORPHAN, VERIFIED, "high",
+                        yield (Finding(ORPHAN, VERIFIED, "high",
                                            f"Derived from {parent!r}, which is "
                                            f"{same_tenant[-1].state}.",
                                            "the source's recorded state is withdrawn and this "
@@ -378,15 +524,15 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
                                            caveats=("independent support, if any, is not "
                                                     "visible to the scanner",),
                                            discriminator=parent))
-                elif anywhere:
-                    out.append(Finding(CROSS, VERIFIED, "critical",
+                elif index.exists_anywhere(parent):
+                    yield (Finding(CROSS, VERIFIED, "critical",
                                        f"References {parent!r}, which exists only in another "
                                        "tenant.",
                                        "the referenced id resolves outside this record's tenant",
                                        (Evidence(e.ref, "parents", detail=parent),),
                                        discriminator=parent))
                 elif complete and info.tenant_scope is None:
-                    out.append(Finding(DANGLING, VERIFIED, "medium",
+                    yield (Finding(DANGLING, VERIFIED, "medium",
                                        f"References {parent!r}, which the source does not hold.",
                                        "the complete scan found no record with that id",
                                        (Evidence(e.ref, "parents", detail=parent),),
@@ -397,20 +543,16 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
             why = ("the scan did not finish" if not complete else
                    f"the scan was limited to tenant {info.tenant_scope!r}, so a reference into "
                    "another tenant cannot be told from a reference to nothing")
-            out.append(Finding(INCOMPLETE, UNKNOWN, "info",
+            yield (Finding(INCOMPLETE, UNKNOWN, "info",
                                f"{unresolved} reference(s) could not be resolved: {why}.",
                                "scan incomplete or tenant-scoped", (Evidence(None),),
                                discriminator="references"))
 
     # copies
-    by_digest: dict[tuple[str | None, str], list[Entry]] = defaultdict(list)
-    for e in index.entries:
-        if e.digest:
-            by_digest[(e.ref.tenant, e.digest)].append(e)
-    for (_, _), rows in by_digest.items():
+    for rows in index.groups_by_digest():
         ids = {e.ref.external_id for e in rows}
         if len(ids) > 1:
-            out.append(Finding(DUPLICATE, SUSPECTED, "low",
+            yield (Finding(DUPLICATE, SUSPECTED, "low",
                                f"The same content is stored under {len(ids)} ids.",
                                "normalised content digests are equal",
                                tuple(Evidence(e.ref) for e in rows[:5]),
@@ -424,14 +566,14 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
                 if pairs >= settings.max_pairs_per_subject:
                     break
                 (pi, ci), (pj, cj) = members[i], members[j]
-                a, b = index.entries[pi], index.entries[pj]
+                a, b = index.entry(pi), index.entry(pj)
                 if a.ref.external_id == b.ref.external_id:
                     continue
                 if a.created_by is not None and a.created_by == b.created_by:
                     continue  # an author's later claim is a correction, not a conflict
                 pairs += 1
                 if claims_contradict(ci, cj):
-                    out.append(Finding(CONTRADICTION, SUSPECTED, "medium",
+                    yield (Finding(CONTRADICTION, SUSPECTED, "medium",
                                        "Two records assert different values for the same "
                                        "subject.",
                                        "same identifiers, overlapping wording, different numbers",
@@ -439,11 +581,10 @@ def cross_record(index: Index, info: SourceInfo, settings: Settings, *, complete
                                        caveats=("the scanner does not know which is wrong",),
                                        discriminator=b.ref.uri()))
     if index.claims_dropped:
-        out.append(Finding(INCOMPLETE, UNKNOWN, "info",
+        yield (Finding(INCOMPLETE, UNKNOWN, "info",
                            f"{index.claims_dropped} record(s) were not compared for contradictions "
                            f"(budget {settings.max_claims}).", "contradiction budget reached",
                            (Evidence(None),), discriminator="claims"))
-    return out
 
 
 def by_rev_ref(rows: Iterable[Entry], revision: str | None) -> RecordRef:

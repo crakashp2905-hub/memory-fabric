@@ -265,6 +265,76 @@ class ResumeAndIncremental(_Fixture):
                          second["completeness"]["records_read"])
         self.assertEqual({f["id"] for f in first["findings"]}, {f["id"] for f in second["findings"]})
 
+    def test_a_spilled_scan_finds_exactly_what_an_in_memory_scan_finds(self) -> None:
+        spill = self.dir / "spill"
+        for provider in ("jsonl", "sqlite"):
+            with self.subTest(provider=provider):
+                memory = self.run_scan(provider)
+                spilled = self.run_scan(provider, spill=spill)
+                self.assertEqual([f["id"] for f in spilled["findings"]],
+                                 [f["id"] for f in memory["findings"]])
+                self.assertTrue(spilled["completeness"]["spilled"])
+                self.assertEqual(spilled["counts"], memory["counts"])
+                self.assertEqual(spilled["record_digests"], {})
+                # The working index is removed; the full findings list is kept as JSONL.
+                listed = Path(spilled["completeness"]["findings_file"])
+                self.assertEqual([p.name for p in spill.iterdir()], [listed.name])
+                self.assertEqual([json.loads(line)["id"] for line in listed.open()],
+                                 [f["id"] for f in memory["findings"]])
+                listed.unlink()
+
+    def test_a_spilled_report_keeps_the_most_severe_findings_and_exact_counts(self) -> None:
+        memory = self.run_scan()
+        spilled = self.run_scan(spill=self.dir / "spill", report_findings=7)
+        self.assertEqual([f["id"] for f in spilled["findings"]],
+                         [f["id"] for f in memory["findings"]][:7])
+        self.assertEqual(spilled["counts"], memory["counts"])
+        self.assertEqual(spilled["completeness"]["findings_total"], len(memory["findings"]))
+        self.assertEqual(spilled["completeness"]["findings_in_report"], 7)
+
+    def test_failing_findings_beyond_a_spilled_report_still_fail_the_scan(self) -> None:
+        from memory_fabric.scanner.cli import _exit_code
+
+        spilled = self.run_scan(spill=self.dir / "spill", report_findings=1)
+        # Only a critical finding is in the report; the window hides the rest, and
+        # medium verified findings beyond it must still decide the exit code.
+        self.assertEqual(spilled["findings"][0]["severity"], "critical")
+        spilled["findings"][0]["triage"] = {"status": "accepted_risk"}
+        self.assertEqual(_exit_code(spilled, "medium", False), 1)
+
+    def test_a_spilled_scan_resumes_from_its_checkpoint(self) -> None:
+        full = self.run_scan(page_size=50)
+        spill, cp = self.dir / "spill", self.dir / "scan.checkpoint"
+        first = self.run_scan(page_size=50, max_records=120, checkpoint=cp, spill=spill)
+        self.assertEqual(first["completeness"]["status"], "partial")
+        self.assertEqual(len(list(spill.glob("scan-index-*"))), 1)  # kept for the resume
+        self.assertNotIn('"entries": [{', cp.read_text())  # the index is not in the JSON
+        with self.assertRaises(SourceError):
+            self.run_scan(page_size=50, checkpoint=cp)  # resumed without --spill
+        resumed = self.run_scan(page_size=50, checkpoint=cp, spill=spill)
+        self.assertEqual(resumed["completeness"]["status"], "complete")
+        self.assertEqual(self._per_record(resumed), self._per_record(full))
+        cross = {f["id"] for f in full["findings"] if f["rule"] in ("MF-LIFE-002", "MF-REF-001",
+                                                                   "MF-ORIG-001", "MF-DUP-001")}
+        self.assertTrue(cross <= {f["id"] for f in resumed["findings"]})
+        self.assertEqual([p.name for p in spill.iterdir()],
+                         [Path(resumed["completeness"]["findings_file"]).name])
+
+    def test_a_spilled_scan_cannot_feed_an_incremental_rescan(self) -> None:
+        with self.assertRaises(ValueError):
+            self.run_scan(spill=self.dir / "spill", previous=self.run_scan())
+
+    def test_malformed_rows_are_counted_but_only_the_first_hundred_kept(self) -> None:
+        path = self.dir / "bad.jsonl"
+        path.write_text("not json\n" * 250)
+        adapter = open_adapter("jsonl", str(path))
+        try:
+            report = scan(adapter, now_ms=NOW_MS, page_size=40).to_json()
+        finally:
+            adapter.close()
+        self.assertEqual(report["completeness"]["malformed"], 250)
+        self.assertEqual(len(report["completeness"]["malformed_rows"]), 100)
+
     def test_rate_limit_sleeps(self) -> None:
         slept: list[float] = []
         ticks = iter(range(10_000))
@@ -448,7 +518,8 @@ class Postgres(unittest.TestCase):
                     [[json.dumps(r[c]) if c == "derived_from" else
                       (None if r[c] is None else str(r[c])) if c in ("created_at", "updated_at")
                       else r[c] for c in cols] for r in rows])
-        adapter = open_adapter("postgres", url, mapping=MAPPING, table="mf_scan_fixture")
+        reader, tenant_reader = self._roles(url)
+        adapter = open_adapter("postgres", reader, mapping=MAPPING, table="mf_scan_fixture")
         try:
             with self.assertRaises(Exception):
                 adapter.conn.execute("DELETE FROM mf_scan_fixture")
@@ -460,6 +531,62 @@ class Postgres(unittest.TestCase):
         scores = evaluate(report, labels)
         for rule in DETERMINISTIC:
             self.assertEqual((scores[rule]["fp"], scores[rule]["fn"]), (0, 0), rule)
+        self.assertIn("credential: read-only True", " ".join(report["source"]["notes"]))
+
+        # A credential that can write is refused before a row is read, unless the
+        # caller accepts the risk, and then the report says so.
+        with self.assertRaisesRegex(SourceError, "superuser"):
+            open_adapter("postgres", url, mapping=MAPPING, table="mf_scan_fixture")
+        risky = open_adapter("postgres", url, mapping=MAPPING, table="mf_scan_fixture",
+                             allow_write_credential=True)
+        try:
+            self.assertIn("accepted risk: write credential", risky.info().notes)
+        finally:
+            risky.close()
+
+        # --tenant needs a credential that row-level security confines to the tenant.
+        with self.assertRaisesRegex(SourceError, "row-level security"):
+            open_adapter("postgres", reader, mapping=MAPPING, table="mf_scan_fixture",
+                         tenant="acme")
+        scoped = open_adapter("postgres", tenant_reader, mapping=MAPPING,
+                              table="mf_scan_fixture", tenant="acme")
+        try:
+            seen = scoped.conn.execute(
+                "SELECT DISTINCT tenant FROM mf_scan_fixture").fetchall()
+            self.assertEqual([r["tenant"] for r in seen], ["acme"])  # the database confines it
+            scoped_report = scan(scoped, now_ms=NOW_MS).to_json()
+        finally:
+            scoped.close()
+        self.assertEqual(scoped_report["completeness"]["status"], "complete")
+        self.assertIn("confined by row-level security True",
+                      " ".join(scoped_report["source"]["notes"]))
+
+    def _roles(self, url: str) -> tuple[str, str]:
+        """A SELECT-only role, and one confined to tenant acme by row-level security."""
+        import secrets
+
+        import psycopg
+        from psycopg import conninfo, sql
+
+        urls = []
+        with psycopg.connect(url, autocommit=True) as conn:
+            for role in ("mf_scan_reader", "mf_scan_acme"):
+                login = secrets.token_hex(12)
+                conn.execute(sql.SQL("DROP OWNED BY {} CASCADE").format(sql.Identifier(role))
+                             if conn.execute("SELECT 1 FROM pg_roles WHERE rolname = %s",
+                                             (role,)).fetchone() else sql.SQL("SELECT 1"))
+                conn.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(role)))
+                conn.execute(sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(
+                    sql.Identifier(role), sql.Literal(login)))
+                conn.execute(sql.SQL("GRANT SELECT ON mf_scan_fixture TO {}").format(
+                    sql.Identifier(role)))
+                urls.append(conninfo.make_conninfo(url, **{"user": role, "password": login}))
+            conn.execute("ALTER TABLE mf_scan_fixture ENABLE ROW LEVEL SECURITY")
+            conn.execute("CREATE POLICY mf_scan_reader_all ON mf_scan_fixture FOR SELECT "
+                         "TO mf_scan_reader USING (true)")
+            conn.execute("CREATE POLICY mf_scan_acme_only ON mf_scan_fixture FOR SELECT "
+                         "TO mf_scan_acme USING (tenant = 'acme')")
+        return urls[0], urls[1]
 
 
 class HostileImports(unittest.TestCase):

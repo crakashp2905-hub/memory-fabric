@@ -39,7 +39,27 @@ memory-fabric scan --provider native   --source store.db --report scan.html
 
 Table and column names are checked as identifiers before any query is built. A name that is not an identifier is refused, not quoted.
 
-The scanner fingerprints the source before and after it reads. If the fingerprint changed, the scan is marked `failed`, because the source changed under the scan. This is a tripwire: it proves the source did not change during the scan, and that is all it proves. Run the scan with a read-only database role as well. The scanner never asks for write access.
+The scanner fingerprints the source before and after it reads. If the fingerprint changed, the scan is marked `failed`, because the source changed under the scan. This is a tripwire: it proves the source did not change during the scan, and that is all it proves. The scanner never asks for write access.
+
+### Credentials (PostgreSQL)
+
+The scanner checks the database role before it reads a row, and refuses two kinds of credential unless you accept the risk with a flag:
+
+| Credential | Refused because | Accept with |
+|---|---|---|
+| A superuser, or a role that can `INSERT`, `UPDATE`, `DELETE` or `TRUNCATE` the table | the scan must not be able to write, whatever the transaction mode | `--allow-write-credential` |
+| With `--tenant`: a role that row-level security does not confine to that tenant | a `WHERE tenant = ...` in the scanner's own query is a filter, not a credential | `--allow-unscoped-credential` |
+
+Confined means the table has row-level security enabled, the role is neither superuser nor `BYPASSRLS`, and it does not own the table unless RLS is `FORCE`d. On top of that, no row of another tenant may be visible to the role. The last check catches a permissive policy such as `USING (true)`. A report from an accepted risk says so in `source.notes`. A minimal tenant-scoped setup:
+
+```sql
+CREATE ROLE scan_acme LOGIN PASSWORD '...';
+GRANT SELECT ON memories TO scan_acme;
+ALTER TABLE memories ENABLE ROW LEVEL SECURITY;
+CREATE POLICY scan_acme_only ON memories FOR SELECT TO scan_acme USING (tenant_id = 'acme');
+```
+
+JSONL and SQLite files have no credential to check. They are opened read-only (`"rb"`; `mode=ro` with `query_only`), and the tripwire covers them. A native store is read the same way as SQLite.
 
 ### Mapping
 
@@ -125,6 +145,8 @@ A report never contains record content. Evidence names a record URI, a field and
 - `--checkpoint FILE` saves the cursor and the per-record results after every page. Rerunning with the same checkpoint resumes from that cursor; a completed scan deletes the file. Cross-record claims are not checkpointed, so the resumed scan reports how many it skipped.
 - `--previous report.json` reuses the per-record results for every record whose content digest is unchanged. Cross-record rules always run again.
 - Three flags bound the scan: `--rate` caps records per second, `--deadline` sets the seconds allowed, and `--max-records` caps the record count. A scan stopped by any of them is reported as `partial`, never as clean.
+- `--spill DIR` bounds memory. The cross-record index and every finding go to a SQLite working file in `DIR` instead of memory. The report holds the most severe `--report-findings` (default 10,000) together with exact counts over all of them, and the full ordered list is written to `DIR/findings-*.jsonl` (`completeness.findings_file`). Findings beyond the report window still decide the exit code. A spilled scan keeps no record digests, so it cannot be a later scan's `--previous`. With `--checkpoint`, the working file is kept until the scan completes, and resuming needs the same `--spill`.
+- Malformed rows are counted in full. Only the first 100 positions are kept in the report.
 
 Throughput on one host is measured by `python -m benchmarks.scanner_throughput`; see [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md).
 

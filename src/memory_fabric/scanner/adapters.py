@@ -262,12 +262,26 @@ class PostgresAdapter:
     """One table of a PostgreSQL database, read in one REPEATABLE READ, READ ONLY transaction.
 
     Needs `psycopg` (`pip install 'memory-fabric[postgres]'`) and a role that can
-    SELECT the table. Grant it nothing else: the transaction refuses writes,
-    and a read-only role refuses them too. `order_by` names the keyset column.
+    SELECT the table and nothing else. `order_by` names the keyset column.
+
+    The credential is checked before any row is read, and refused unless the
+    caller explicitly accepts the risk:
+
+    - a role that can INSERT, UPDATE, DELETE or TRUNCATE the table, or a
+      superuser, is refused (`allow_write_credential=True` accepts it; the
+      transaction is still READ ONLY);
+    - with `tenant=`, a role that row-level security does not confine is
+      refused (`allow_unscoped_credential=True` accepts it). Confined means
+      the table has RLS enabled, the role is neither superuser nor BYPASSRLS,
+      either it does not own the table or RLS is FORCEd, and no row of
+      another tenant is visible to it. The scanner then also filters by
+      tenant, but a filter in the query is not a credential.
     """
 
     def __init__(self, url: str, table: str, mapping: Mapping_ | None = None, *,
-                 order_by: str | None = None, tenant: str | None = None) -> None:
+                 order_by: str | None = None, tenant: str | None = None,
+                 allow_write_credential: bool = False,
+                 allow_unscoped_credential: bool = False) -> None:
         try:
             import psycopg  # type: ignore[import-not-found]
             from psycopg.rows import dict_row  # type: ignore[import-not-found]
@@ -284,8 +298,68 @@ class PostgresAdapter:
             raise SourceError(f"order_by is not a plain identifier: {self.order_by!r}")
         self.tenant = tenant
         self.conn = psycopg.connect(url, row_factory=dict_row, autocommit=True)
+        try:
+            self.credential = self._check_credential(allow_write_credential,
+                                                     allow_unscoped_credential)
+        except BaseException:
+            self.conn.close()
+            raise
         self.conn.execute("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
         self._instance = f"{self.conn.info.dbname}:{table}"
+
+    def _check_credential(self, allow_write: bool, allow_unscoped: bool) -> dict[str, Any]:
+        row = self.conn.execute(
+            "SELECT r.rolsuper AS super, r.rolbypassrls AS bypass, "
+            "to_regclass(%s) IS NOT NULL AS exists FROM pg_roles r "
+            "WHERE r.rolname = current_user", (self.table,)).fetchone()
+        if row is None or not row["exists"]:
+            raise SourceError(f"table {self.table!r} is not visible to this role")
+        rel = self.conn.execute(
+            "SELECT c.relrowsecurity AS rls, c.relforcerowsecurity AS forced, "
+            "pg_has_role(current_user, c.relowner, 'USAGE') AS owner, "
+            "has_table_privilege(current_user, c.oid, 'INSERT') AS ins, "
+            "has_table_privilege(current_user, c.oid, 'UPDATE') AS upd, "
+            "has_table_privilege(current_user, c.oid, 'DELETE') AS del, "
+            "has_table_privilege(current_user, c.oid, 'TRUNCATE') AS trunc "
+            "FROM pg_class c WHERE c.oid = to_regclass(%s)", (self.table,)).fetchone()
+        assert rel is not None
+        writes = [name for name, key in (("INSERT", "ins"), ("UPDATE", "upd"),
+                                         ("DELETE", "del"), ("TRUNCATE", "trunc")) if rel[key]]
+        writable = bool(writes) or bool(row["super"])
+        confined = (bool(rel["rls"]) and not row["super"] and not row["bypass"]
+                    and (not rel["owner"] or bool(rel["forced"])))
+        leaks = False
+        if self.tenant is not None and confined:
+            # RLS on is not the same as confined: a permissive policy can still show
+            # every tenant. Check that no other tenant's row is visible to this role.
+            column = self.columns.get("tenant")
+            if column is None:
+                confined = False
+            else:
+                other = self.conn.execute(
+                    f"SELECT 1 FROM {self.table} WHERE {column} IS DISTINCT FROM %s "  # nosec B608
+                    "LIMIT 1", (self.tenant,)).fetchone()  # identifiers checked
+                leaks = other is not None
+                confined = not leaks
+        if writable and not allow_write:
+            what = "is a superuser" if row["super"] else f"can {', '.join(writes)}"
+            raise SourceError(
+                f"the database role {what} on {self.table}; scan with a role that can only "
+                "SELECT it (or pass --allow-write-credential to accept the risk)")
+        if self.tenant is not None and not confined and not allow_unscoped:
+            raise SourceError(
+                f"--tenant {self.tenant!r} needs a credential confined to that tenant by "
+                f"row-level security on {self.table}, and this role is not (RLS "
+                f"{'on' if rel['rls'] else 'off'}"
+                + (", superuser" if row["super"] else "")
+                + (", BYPASSRLS" if row["bypass"] else "")
+                + (", owner without FORCE" if rel["owner"] and not rel["forced"] else "")
+                + (", other tenants' rows visible" if leaks else "")
+                + "); pass --allow-unscoped-credential to accept a query filter instead")
+        return {"read_only": not writable, "tenant_confined": confined,
+                "accepted_risk": [r for r, on in (("write", writable and allow_write),
+                                                  ("unscoped", self.tenant is not None
+                                                   and not confined and allow_unscoped)) if on]}
 
     def info(self) -> SourceInfo:
         return SourceInfo(provider="postgres", instance=self._instance,
@@ -293,7 +367,12 @@ class PostgresAdapter:
                           snapshot=self.fingerprint(),
                           tenant_scope=self.tenant, consistent_snapshot=True,
                           tenant_filtered_at_source=self.tenant is not None
-                          and "tenant" in self.columns)
+                          and "tenant" in self.columns,
+                          notes=[f"credential: read-only {self.credential['read_only']}, "
+                                 f"confined by row-level security "
+                                 f"{self.credential['tenant_confined']}"]
+                          + [f"accepted risk: {r} credential"
+                             for r in self.credential["accepted_risk"]])
 
     def page(self, cursor: str | None, limit: int) -> Page:
         # Keyset on (order_by as text, ctid). order_by need not be unique (an identity
@@ -465,7 +544,8 @@ def _native_ref(instance: str, memory: Any) -> Any:
 
 def open_adapter(provider: str, source: str, *, mapping: Mapping[str, Any] | None = None,
                  table: str | None = None, tenant: str | None = None,
-                 order_by: str | None = None) -> Any:
+                 order_by: str | None = None, allow_write_credential: bool = False,
+                 allow_unscoped_credential: bool = False) -> Any:
     """The adapter `memory-fabric scan --provider` names."""
     m = Mapping_.from_json(mapping)
     if provider == "jsonl":
@@ -477,7 +557,9 @@ def open_adapter(provider: str, source: str, *, mapping: Mapping[str, Any] | Non
     if provider == "postgres":
         if not table:
             raise SourceError("--provider postgres needs --table")
-        return PostgresAdapter(source, table, m, order_by=order_by, tenant=tenant)
+        return PostgresAdapter(source, table, m, order_by=order_by, tenant=tenant,
+                               allow_write_credential=allow_write_credential,
+                               allow_unscoped_credential=allow_unscoped_credential)
     if provider == "native":
         if mapping:
             raise SourceError("--provider native takes no --mapping: the schema is known")
