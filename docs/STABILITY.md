@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.txn`
 - `memory_fabric.vectors`
 
-## Beta (99)
+## Beta (100)
 
 - `memory_fabric.action_receipt`
 - `memory_fabric.actions`
@@ -151,6 +151,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.reach`
 - `memory_fabric.reasons`
 - `memory_fabric.relations`
+- `memory_fabric.request_id`
 - `memory_fabric.rerank`
 - `memory_fabric.response`
 - `memory_fabric.retrieval_profiles`

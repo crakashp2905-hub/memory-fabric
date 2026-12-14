@@ -75,6 +75,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- `X-Request-Id` on every response of the dashboard, agent API, gateway and
+  federation HTTP servers (success and error); a plain caller-supplied value
+  is echoed, anything else is replaced. New module `memory_fabric.request_id`.
 - Control Center: an **Audit log** tab (the whole event log, newest first,
   paged, filterable by tenant; ids, types, actors and times, never content),
   and a header strip on every view with a tenant selector, the gateway's

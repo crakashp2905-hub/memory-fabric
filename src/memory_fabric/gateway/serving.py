@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from .. import request_id
 from ..identity import IdentityError
 from .contract import CONTRACT_VERSION, CoverageReport, GatewayRefused, ProviderError
 from .gateway import MemoryGateway, Mode
@@ -193,6 +194,7 @@ def build_gateway_server(api: GatewayApi, host: str = "127.0.0.1", port: int = 8
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header(request_id.HEADER, request_id.request_id_from(self.headers.get(request_id.HEADER)))
             self.end_headers()
             self.wfile.write(data)
 

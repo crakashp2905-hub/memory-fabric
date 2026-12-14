@@ -63,6 +63,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Mapping
 
+from . import request_id
 from .limits import LimitExceeded
 from .enforcement import ExposureToken, RiskLevel
 from .identity import Credential, IdentityError, ROLE_AGENT, ROLE_AUDITOR, ROLE_OPERATOR
@@ -572,6 +573,7 @@ def build_agent_server(api: AgentApi, host: str = "127.0.0.1", port: int = 8766,
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header(request_id.HEADER, request_id.request_id_from(self.headers.get(request_id.HEADER)))
             if status == HTTPStatus.UNAUTHORIZED:
                 self.send_header("WWW-Authenticate", 'Bearer realm="memory-fabric-agents"')
             if retry_after is not None:

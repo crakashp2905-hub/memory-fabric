@@ -43,6 +43,7 @@ from .protocol import (
     RejectionCode,
     Retraction,
 )
+from . import request_id
 from .urls import require_http_url
 
 MAX_BODY_BYTES = 256 * 1024
@@ -377,6 +378,7 @@ def build_federation_server(
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
+            self.send_header(request_id.HEADER, request_id.request_id_from(self.headers.get(request_id.HEADER)))
             self.end_headers()
             self.wfile.write(body)
 

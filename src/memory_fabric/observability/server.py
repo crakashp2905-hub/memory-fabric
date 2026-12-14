@@ -33,6 +33,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qs, urlparse
 
 from ..identity import DEFAULT_TENANT
+from .. import request_id
 from . import report
 from .health import classify as classify_health
 from .auth import (
@@ -895,6 +896,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header(request_id.HEADER, request_id.request_id_from(self.headers.get(request_id.HEADER)))
         # The page loads no third-party resources, so lock that in.
         self.send_header(
             "Content-Security-Policy",
