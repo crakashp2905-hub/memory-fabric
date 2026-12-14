@@ -41,6 +41,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- Scanner rule MF-DEP-002: a withdrawn record that recorded decisions relied
+  on is a verified high finding. A native store without decision records gets
+  an explicit MF-COV-002 "unknown, not safe" for that check.
+- `scanner --spill DIR` keeps the index and findings in a SQLite file, so a
+  scan's memory stays flat as the store grows (docs/SCANNER_THROUGHPUT.md).
+  The report keeps the top `--report-findings` findings with exact counts;
+  the full list goes to a JSONL file. The exit code counts findings outside
+  the report window.
+- PostgreSQL scans refuse a superuser or a credential that can write, and,
+  with `--tenant`, one that row-level security does not confine. Each is
+  overridable by an explicit flag, recorded in the report as an accepted
+  risk.
+- `blast-radius --gateway-db`: copies at external memory providers, with
+  unacknowledged deliveries, unreconciled namespaces and unobserved paths as
+  unknowns. Without it the report says those copies were not checked.
+- Control Center tabs for blast radius, incidents and the health scan
+  (`serve --scan-report`, `--scan-triage`), described in docs/INCIDENTS.md.
+
 - Graphiti connector (`gateway.graphiti_provider.GraphitiProvider`) for
   open-source Graphiti (`graphiti-core` 0.32.x) over FalkorDB, on the episode
   layer only. Approved text is stored verbatim, and no LLM extraction runs, so
@@ -105,6 +123,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   P1, P2, P3 and P5 pass. P4 has one Medium finding: SQLite's 5 s busy timeout
   was exceeded under seven concurrent writers. The harness now counts and
   retries that error instead of losing the agent.
+
+### Fixed
+- A descendant already contested by a newer parent revision disappeared from
+  the blast radius. It is now listed under not requiring invalidation.
 
 ### Added (schema 0.20.0): scanner, blast radius, incident lifecycle
 - `memory-fabric scanner`: the Memory Health Scanner. Read-only rules over

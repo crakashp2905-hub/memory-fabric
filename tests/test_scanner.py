@@ -299,7 +299,7 @@ class ResumeAndIncremental(_Fixture):
         # Only a critical finding is in the report; the window hides the rest, and
         # medium verified findings beyond it must still decide the exit code.
         self.assertEqual(spilled["findings"][0]["severity"], "critical")
-        spilled["findings"][0]["triage"] = {"status": "accepted_risk"}
+        spilled["findings"][0]["triage"] = {"status": "false_positive"}
         self.assertEqual(_exit_code(spilled, "medium", False), 1)
 
     def test_a_spilled_scan_resumes_from_its_checkpoint(self) -> None:

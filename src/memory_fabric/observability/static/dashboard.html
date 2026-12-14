@@ -122,6 +122,14 @@
   .badge.medium { background: var(--medium-soft); color: var(--medium); }
   .badge.low { background: var(--low-soft); color: var(--low); }
   .badge.active { background: var(--accent-soft); color: var(--accent); }
+  .blast-graph svg { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+  .blast-graph .node { cursor: pointer; }
+  .blast-graph .node:focus { outline: 2px solid var(--accent); }
+  .blast-graph text { font-size: 11px; fill: var(--text); }
+  .blast-graph .e-proven { stroke: var(--text); stroke-width: 1.6; }
+  .blast-graph .e-observed { stroke: var(--muted); stroke-dasharray: 5 3; }
+  .blast-graph .e-inferred { stroke: var(--faint); stroke-dasharray: 1 3; }
+  .blast-legend { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
   .badge.quarantined, .badge.deleted { background: var(--high-soft); color: var(--high); }
   .badge.contested { background: var(--medium-soft); color: var(--medium); }
   .badge.candidate, .badge.deprecated { background: var(--panel-2); color: var(--muted); }
@@ -473,6 +481,9 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <button data-tab="lifecycle" aria-selected="false"><i aria-hidden="true">↻</i>Lifecycle</button>
     <button data-tab="posture" aria-selected="false"><i aria-hidden="true">⛨</i>Posture</button>
     <button data-tab="gateway" aria-selected="false"><i aria-hidden="true">⇌</i>Gateway<span class="count" id="c-gateway"></span></button>
+    <button data-tab="scan" aria-selected="false"><i aria-hidden="true">✚</i>Health scan<span class="count" id="c-scan"></span></button>
+    <button data-tab="blast" aria-selected="false"><i aria-hidden="true">◎</i>Blast radius</button>
+    <button data-tab="incidents" aria-selected="false"><i aria-hidden="true">⚑</i>Incidents<span class="count" id="c-incidents"></span></button>
     <button data-tab="quality" aria-selected="false"><i aria-hidden="true">◈</i>Quality scorecard</button>
     <button data-tab="changes" aria-selected="false"><i aria-hidden="true">⑂</i>Changes<span class="count" id="c-changes"></span></button>
     <button data-tab="capabilities" aria-selected="false"><i aria-hidden="true">ⓘ</i>Capabilities &amp; limits</button>
@@ -721,6 +732,59 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       that acts on it, which needs an operator credential. Provider health is not checked from
       this page; run <code>memory-fabric gateway status</code>.</div>
     <div id="gateway-body"></div>
+  </section>
+
+  <section id="tab-scan" hidden>
+    <h2>Memory health scan</h2>
+    <div class="note">Findings from a <code>memory-fabric scan</code> report, read-only. The
+      report holds no memory content, and this page shows an allowlisted subset of each finding.
+      Suspected findings are candidates for review, not verdicts. Triage changes are made with
+      the command shown on each finding.</div>
+    <div class="filters">
+      <select id="scan-severity" aria-label="Filter findings by severity"><option value="">any severity</option></select>
+      <select id="scan-kind" aria-label="Filter findings by kind"><option value="">any kind</option></select>
+      <select id="scan-rule" aria-label="Filter findings by rule"><option value="">any rule</option></select>
+      <select id="scan-status" aria-label="Filter findings by triage status"><option value="">any status</option></select>
+    </div>
+    <div id="scan-head"></div>
+    <div id="scan-list"></div>
+    <div id="scan-detail" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-blast" hidden>
+    <h2>Blast radius</h2>
+    <div class="note">What withdrawing one memory would touch, read-only and without content.
+      <b>Affected</b> means a recorded dependency; <b>potentially affected</b> means observed
+      (exposure is placement in context, not proof of use); similarity is never counted as
+      affected. The unknown list is never empty: this is what the store can see, not everything
+      that happened.</div>
+    <div class="filters">
+      <input type="search" id="blast-id" aria-label="Memory id to assess" placeholder="Memory id (ULID)…" autocomplete="off">
+      <select id="blast-pick" aria-label="Pick a withdrawn or contested memory"><option value="">or pick a withdrawn / contested memory</option></select>
+      <label><input type="checkbox" class="blast-conf" value="proven" checked> proven</label>
+      <label><input type="checkbox" class="blast-conf" value="observed" checked> observed</label>
+      <label><input type="checkbox" class="blast-conf" value="inferred" checked> inferred</label>
+      <button id="blast-go">Assess</button>
+      <button id="blast-export" class="secondary" disabled>Export redacted JSON</button>
+    </div>
+    <div id="blast-tiers"></div>
+    <div id="blast-graph" class="blast-graph"></div>
+    <div id="blast-node" aria-live="polite"></div>
+    <h3>Review queue</h3>
+    <div id="blast-queue"><div class="sub">Assess a memory to build its review queue.</div></div>
+  </section>
+
+  <section id="tab-incidents" hidden>
+    <h2>Incidents</h2>
+    <div class="note">Every memory incident, its timeline from the log, and what is waiting on
+      a person. Nothing here changes an incident: each waiting item shows the command that does,
+      which needs an operator credential. The export is redacted: ids, versions, actors and
+      times, never memory content.</div>
+    <h3>Waiting on a person</h3>
+    <div id="incidents-queue"></div>
+    <h3>All incidents</h3>
+    <div id="incidents-list"></div>
+    <div id="incident-detail" aria-live="polite"></div>
   </section>
 
   <section id="tab-search" hidden>
@@ -997,6 +1061,224 @@ async function loadGateway() {
     <table><thead><tr><th>#</th><th>When</th><th>Kind</th><th>Actor</th></tr></thead><tbody>
     ${(g.audit || []).slice(0, 20).map((a) => `<tr><td>${a.seq}</td><td>${esc(new Date(a.ts).toISOString())}</td><td>${esc(a.kind)}</td><td>${esc(a.actor)}</td></tr>`).join("")}
     </tbody></table>`;
+}
+
+/* ---------- health scan ---------- */
+
+const SCAN_SEV = {critical: "high", high: "high", medium: "medium", low: "low", info: "low"};
+
+function fillScanFacet(id, counts, word) {
+  const el = $(id);
+  const keep = el.value;
+  el.innerHTML = `<option value="">any ${word}</option>` + Object.entries(counts || {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join("");
+  el.value = keep;
+}
+
+async function loadScan() {
+  const q = new URLSearchParams();
+  for (const [key, id] of [["severity", "scan-severity"], ["kind", "scan-kind"], ["rule", "scan-rule"], ["status", "scan-status"]]) {
+    if ($(id).value) q.set(key, $(id).value);
+  }
+  const r = await api("/api/scan?" + q.toString());
+  if (!r.configured) {
+    $("scan-head").innerHTML = `<div class="card"><div class="card-detail">${esc(r.detail)}</div></div>`;
+    $("scan-list").innerHTML = "";
+    return;
+  }
+  fillScanFacet("scan-severity", r.facets.severity, "severity");
+  fillScanFacet("scan-kind", r.facets.kind, "kind");
+  fillScanFacet("scan-rule", r.facets.rule, "rule");
+  fillScanFacet("scan-status", r.facets.status, "status");
+  const c = r.completeness || {};
+  const open = (r.facets.status || {}).open || 0;
+  $("c-scan").textContent = open ? String(open) : "";
+  $("scan-head").innerHTML = `<dl class="kv">
+      <dt>Source</dt><dd>${esc(r.source.provider)} · ${esc(r.source.instance)}</dd>
+      <dt>Completeness</dt><dd>${badge(c.status || "unknown", c.status === "complete" ? "active" : "high")}
+        ${esc(c.records_read)} record(s)${c.reason ? ` · ${esc(c.reason)}` : ""}</dd>
+      <dt>Decisions</dt><dd>${r.source.decisions_instrumented ? "decision records read" : "no decision records: reliance unknown, not safe"}</dd>
+      <dt>Unmapped</dt><dd>${esc((r.source.fields_missing || []).join(", ") || "none")}</dd></dl>
+    ${r.caveat ? `<div class="card medium"><div class="card-detail">${esc(r.caveat)}</div></div>` : ""}
+    <h3>${r.total} finding(s) match</h3>`;
+  $("scan-list").innerHTML = r.findings.map((f) => `<div class="card ${SCAN_SEV[f.severity] || ""}">
+      <div class="card-head">${badge(f.severity, SCAN_SEV[f.severity])} ${badge(f.kind.replaceAll("_", " ").toLowerCase(), "low")}
+        <span class="card-title">${esc(f.rule)} ${esc(f.title)}</span>
+        ${f.triage.status !== "open" ? badge(f.triage.status.replaceAll("_", " "), "low") : ""}</div>
+      <div class="card-detail">${esc(f.summary)}<br><span class="sub">${esc((f.evidence[0] && f.evidence[0].record && f.evidence[0].record.uri) || "source-wide")}</span></div>
+      <button class="secondary" data-scan-finding="${esc(f.id)}">Evidence and history</button></div>`).join("")
+    + (r.total > r.findings.length ? `<div class="sub">Showing ${r.findings.length} of ${r.total}; narrow the filters.</div>` : "");
+  for (const b of $("scan-list").querySelectorAll("button[data-scan-finding]")) {
+    b.addEventListener("click", () => showScanFinding(b.dataset.scanFinding));
+  }
+}
+
+async function showScanFinding(id) {
+  const d = await api("/api/scan/" + encodeURIComponent(id));
+  const f = d.finding;
+  $("scan-detail").innerHTML = `<h3>${esc(f.rule)} · ${esc(f.id)}</h3>
+    <dl class="kv"><dt>Why</dt><dd>${esc(f.confidence_basis)}</dd>
+      <dt>Remediation</dt><dd>${esc(f.remediation)}</dd>
+      ${(f.caveats || []).length ? `<dt>Caveats</dt><dd>${f.caveats.map(esc).join("; ")}</dd>` : ""}</dl>
+    <h3>Evidence</h3>
+    <table><thead><tr><th>Record</th><th>Field</th><th>Detail</th></tr></thead><tbody>
+    ${f.evidence.map((e) => `<tr><td>${esc((e.record && e.record.uri) || "source")}</td><td>${esc(e.field || "")}</td><td>${esc(e.detail || "")}</td></tr>`).join("")}
+    </tbody></table>
+    <h3>Other findings on this record (${d.related.length})</h3>
+    ${d.related.length ? `<ul>${d.related.map((x) => `<li>${badge(x.severity, SCAN_SEV[x.severity])} ${esc(x.rule)} ${esc(x.summary)}</li>`).join("")}</ul>` : `<div class="sub">None.</div>`}
+    <h3>Triage history</h3>
+    ${d.history.length ? `<ul>${d.history.map((h) => `<li>${esc(new Date(h.at).toISOString())} ${esc(h.event)}${h.to ? ` → ${esc(h.to)}` : ""}${h.by ? ` by ${esc(h.by)}` : ""}</li>`).join("")}</ul>` : `<div class="sub">No triage file, or no history for this finding.</div>`}
+    <h3>Change its status</h3>${d.actions.map(actionBlock).join("")}`;
+  $("scan-detail").scrollIntoView({block: "nearest"});
+}
+
+/* ---------- blast radius ---------- */
+
+let BLAST = { id: null };
+const BLAST_FILL = { memory: "#6d5dfc", agent: "#0ea5a4", decision: "#d97706", action: "#dc2626", store: "#64748b" };
+
+async function loadBlast() {
+  const pick = $("blast-pick");
+  if (pick.options.length <= 1) {
+    const rows = [];
+    for (const st of ["quarantined", "contested", "deprecated"]) {
+      try { rows.push(...(await api(`/api/memories?state=${st}&limit=50`)).map((r) => ({ ...r, st }))); } catch (_) {}
+    }
+    pick.innerHTML = `<option value="">or pick a withdrawn / contested memory</option>` +
+      rows.map((r) => `<option value="${esc(r.id)}">${esc(r.st)} · ${esc(r.id)}</option>`).join("");
+  }
+  if (BLAST.id) await assessBlast(BLAST.id);
+}
+
+async function assessBlast(id) {
+  BLAST.id = id;
+  const conf = [...document.querySelectorAll(".blast-conf")].filter((c) => c.checked).map((c) => c.value);
+  if (!conf.length) { $("blast-tiers").innerHTML = `<div class="sub">Choose at least one confidence.</div>`; return; }
+  let d;
+  try { d = await api(`/api/blast/${encodeURIComponent(id)}?confidence=${conf.join(",")}`); }
+  catch (e) { $("blast-tiers").innerHTML = `<div class="card high"><div class="card-detail">${esc(e.message)}</div></div>`; return; }
+  $("blast-export").disabled = false;
+  const r = d.impact, a = r.affected, p = r.potentially_affected, k = r.not_requiring_invalidation;
+  const list = (xs) => xs.length ? xs.map((x) => `<code>${esc(typeof x === "string" ? x : JSON.stringify(x))}</code>`).join(" ") : `<span class="sub">none</span>`;
+  $("blast-tiers").innerHTML = `
+    <div class="card high"><div class="card-head">${badge("affected", "high")}<span class="card-title">recorded dependencies</span></div>
+      <dl class="kv"><dt>Records</dt><dd>${list(a.records)}</dd><dt>Decisions</dt><dd>${list(a.decisions)}</dd>
+      <dt>Executed actions</dt><dd>${list(a.actions_executed)}</dd><dt>Agents that cited it</dt><dd>${list(a.agents_relied)}</dd></dl></div>
+    <div class="card medium"><div class="card-head">${badge("potentially affected", "medium")}<span class="card-title">observed only</span></div>
+      <dl class="kv"><dt>Agents exposed</dt><dd>${list(p.agents_exposed_only)}</dd>
+      <dt>Stores</dt><dd>${list(p.stores.map((s) => `${s.store_id} (${s.acknowledgement})`))}</dd>
+      <dt>Pending actions</dt><dd>${list(p.actions_pending_reconciliation)}</dd>
+      ${p.provider_copies ? `<dt>Provider copies</dt><dd>${list(p.provider_copies.map((c) => `${c.namespace}/${c.memory_id}@${c.version}`))}</dd>` : ""}
+      <dt>Similar (not counted)</dt><dd>${list(p.records_related_by_similarity)}</dd></dl></div>
+    <div class="card"><div class="card-head">${badge("unknown", "low")}<span class="card-title">what the store cannot see</span></div>
+      <ul>${r.unknown.map((u) => `<li>${esc(u)}</li>`).join("")}</ul></div>
+    <div class="card low"><div class="card-head">${badge("kept", "active")}<span class="card-title">not requiring invalidation</span></div>
+      <dl class="kv"><dt>Independently supported</dt><dd>${list(k.independently_supported)}</dd>
+      <dt>Already withdrawn</dt><dd>${list(k.already_withdrawn)}</dd><dt>Already contested</dt><dd>${list(k.already_contested || [])}</dd></dl></div>
+    <div class="sub">snapshot seq ${esc(r.snapshot_seq)} · digest ${esc(r.digest.slice(0, 16))} · preview with <code>memory-fabric --db STORE correct ${esc(id)}</code></div>`;
+  drawBlastGraph(d.graph);
+  $("blast-queue").innerHTML = d.queue.length ? `<table><thead><tr><th>Priority</th><th>What</th><th>Why</th><th>Do</th></tr></thead><tbody>${d.queue.map((q) => `<tr>
+      <td>${q.priority}</td><td>${badge(q.kind, q.priority <= 1 ? "high" : q.priority <= 3 ? "medium" : "low")} <code>${esc(q.id)}</code></td>
+      <td>${esc(q.why)}</td><td>${q.action ? `<code>${esc(q.action)}</code>` : ""}</td></tr>`).join("")}</tbody></table>` : `<div class="sub">Nothing to review.</div>`;
+}
+
+function drawBlastGraph(g) {
+  const byDepth = {};
+  for (const n of g.nodes) (byDepth[n.depth] = byDepth[n.depth] || []).push(n);
+  const depths = Object.keys(byDepth).map(Number).sort((x, y) => x - y);
+  const colW = 190, rowH = 46, pad = 30;
+  const rows = Math.max(1, ...depths.map((d) => byDepth[d].length));
+  const W = pad * 2 + Math.max(1, depths.length) * colW, H = pad * 2 + rows * rowH;
+  const pos = {};
+  for (const d of depths) byDepth[d].forEach((n, i) => { pos[n.key] = { x: pad + d * colW + 70, y: pad + i * rowH + rowH / 2 }; });
+  const short = (n) => n.kind === "memory" ? n.id.slice(-8) : n.id.length > 18 ? n.id.slice(0, 17) + "…" : n.id;
+  const edges = [...g.edges, ...g.cycle_edges].filter((e) => pos[e.src] && pos[e.dst]).map((e) =>
+    `<line class="e-${esc(e.confidence)}" x1="${pos[e.src].x}" y1="${pos[e.src].y}" x2="${pos[e.dst].x}" y2="${pos[e.dst].y}"><title>${esc(e.kind)} · ${esc(e.confidence)}</title></line>`).join("");
+  const nodes = g.nodes.map((n) => `<g class="node" tabindex="0" role="button" data-key="${esc(n.key)}" aria-label="${esc(n.kind)} ${esc(n.id)}">
+      <circle cx="${pos[n.key].x}" cy="${pos[n.key].y}" r="${n.depth === 0 ? 11 : 8}" fill="${BLAST_FILL[n.kind] || "#888"}" ${n.state && n.state !== "active" ? 'stroke="#dc2626" stroke-width="3"' : ""}></circle>
+      <text x="${n.depth === 0 ? pos[n.key].x - 30 : pos[n.key].x + 14}" y="${n.depth === 0 ? pos[n.key].y - 18 : pos[n.key].y + 4}">${esc(n.kind)} ${esc(short(n))}</text></g>`).join("");
+  $("blast-graph").innerHTML = `<div class="blast-legend">${g.nodes.length} node(s), ${g.edges.length} edge(s)${g.truncated ? ` · <b>truncated at ${esc(g.truncated)}</b>` : ""} ·
+      solid = proven, dashed = observed, dotted = inferred · red ring = not active · click a node for its evidence</div>
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Blast radius graph">${edges}${nodes}</svg>`;
+  for (const el of $("blast-graph").querySelectorAll(".node")) {
+    const open = () => showBlastNode(g, el.dataset.key);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
+  }
+}
+
+function showBlastNode(g, key) {
+  const node = g.nodes.find((n) => n.key === key);
+  const touching = [...g.edges, ...g.cycle_edges].filter((e) => e.src === key || e.dst === key);
+  $("blast-node").innerHTML = `<h3>${esc(node.kind)} ${esc(node.id)}${node.state ? ` ${badge(node.state, node.state === "active" ? "active" : "high")}` : ""}</h3>
+    <table><thead><tr><th>From</th><th>Link</th><th>To</th><th>Known as</th><th>Seq</th><th>Version</th><th>Detail</th></tr></thead><tbody>
+    ${touching.map((e) => `<tr><td><code>${esc(e.src.split("/").pop())}</code></td><td>${esc(e.kind)}</td><td><code>${esc(e.dst.split("/").pop())}</code></td>
+      <td>${badge(e.confidence, e.confidence === "proven" ? "high" : e.confidence === "observed" ? "medium" : "low")}</td>
+      <td>${esc(e.seq ?? "")}</td><td>${esc(e.version ?? "")}</td><td>${esc(e.detail)}</td></tr>`).join("")}</tbody></table>
+    ${node.kind === "memory" && node.id !== BLAST.id ? `<button class="secondary" id="blast-reroot">Assess this memory</button>` : ""}`;
+  const reroot = $("blast-reroot");
+  if (reroot) reroot.addEventListener("click", () => { $("blast-id").value = node.id; assessBlast(node.id); });
+}
+
+async function exportBlast() {
+  if (!BLAST.id) return;
+  const doc = await api(`/api/blast/${encodeURIComponent(BLAST.id)}/export`);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url; link.download = `blast-radius-${BLAST.id}.json`; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- incidents ---------- */
+
+async function loadIncidents() {
+  const v = await api("/api/incidents");
+  $("c-incidents").textContent = v.open ? String(v.open) : "";
+  const sev = { critical: "high", high: "high", medium: "medium", low: "low" };
+  $("incidents-queue").innerHTML = v.approval_queue.length ? v.approval_queue.map((q) => `<div class="card ${sev[q.severity] || ""}">
+      <div class="card-head">${badge(q.severity, sev[q.severity])} ${badge(q.state.toLowerCase(), "low")}<span class="card-title">${esc(q.needs)}</span></div>
+      <div class="card-detail">${esc(q.incident_id)} · needs ${esc(q.who)}</div>${actionBlock(q.action)}</div>`).join("")
+    : `<div class="sub">Nothing is waiting on a person.</div>`;
+  $("incidents-list").innerHTML = v.incidents.length ? `<table><thead><tr><th>Incident</th><th>State</th><th>Severity</th><th>Owner</th><th>Affected</th><th>Opened</th></tr></thead><tbody>
+    ${v.incidents.map((i) => `<tr><td><a href="#" data-incident="${esc(i.incident_id)}">${esc(i.incident_id)}</a></td>
+      <td>${badge(i.state.toLowerCase(), i.state === "CLOSED" ? "low" : "medium")}</td><td>${badge(i.severity, sev[i.severity])}</td>
+      <td>${esc(i.owner)}</td><td>${i.affected}</td><td>${esc(new Date(i.opened_ts).toISOString())}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="sub">No incidents. Open one with <code>memory-fabric --db STORE incidents open MEMORY_ID --reporter YOU</code>.</div>`;
+  for (const a of $("incidents-list").querySelectorAll("a[data-incident]")) {
+    a.addEventListener("click", (ev) => { ev.preventDefault(); showIncident(a.dataset.incident); });
+  }
+}
+
+async function showIncident(id) {
+  const d = await api(`/api/incidents/${encodeURIComponent(id)}`);
+  const inc = d.incident, m = d.metrics;
+  const ms = (x) => x == null ? "—" : x < 1000 ? `${x} ms` : `${(x / 1000).toFixed(1)} s`;
+  $("incident-detail").innerHTML = `<h3>${esc(inc.incident_id)} ${badge(inc.state.toLowerCase(), "medium")} ${badge(inc.severity, "high")}</h3>
+    <dl class="kv"><dt>Affected</dt><dd>${inc.affected.map((a) => `<code>${esc(a.memory_id)} v${esc(a.version)}</code>`).join(" ")}</dd>
+      <dt>Owner</dt><dd>${esc(inc.owner)} (reported by ${esc(inc.reporter)})</dd>
+      <dt>Time to detect / contain / recover</dt><dd>${ms(m.time_to_detect_ms)} / ${ms(m.time_to_contain_ms)} / ${ms(m.time_to_recover_ms)}</dd>
+      <dt>Correction completeness</dt><dd>${m.correction_completeness == null ? "—" : Math.round(m.correction_completeness * 100) + "%"}</dd>
+      <dt>False blocks</dt><dd>${esc(m.false_blocks)}</dd><dt>Operator steps</dt><dd>${esc(m.operator_steps)}</dd>
+      <dt>Verified</dt><dd>${d.verification.verified ? badge("yes", "active") : badge("no", "high")}</dd></dl>
+    ${d.verification.unresolved.length ? `<h3>Unresolved</h3><ul>${d.verification.unresolved.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}
+    ${d.approvals.length ? `<h3>Next step</h3>${d.approvals.map((q) => `<div class="sub">${esc(q.needs)}</div>${actionBlock(q.action)}`).join("")}` : ""}
+    <h3>Timeline</h3>
+    <ol class="story">${d.timeline.map((t) => `<li><span class="sub">${esc(new Date(t.ts).toISOString())}</span>
+      <b>${esc(t.change)}</b>${t.from ? ` ${esc(t.from)} →` : ""}${t.to ? ` ${esc(t.to)}` : ""}${t.step ? ` ${esc(t.step)}` : ""}
+      ${t.actor ? ` by ${esc(t.actor)}` : ""}${t.reason ? ` — ${esc(t.reason)}` : ""}${t.text ? `: “${esc(t.text)}”` : ""}</li>`).join("")}</ol>
+    <h3>Add a note or export</h3>
+    ${actionBlock(`memory-fabric --db STORE incidents note ${inc.incident_id} --actor YOU --text '...'`)}
+    ${actionBlock(`memory-fabric --db STORE incidents export ${inc.incident_id} > incident.json`)}
+    <button class="secondary" id="incident-export">Download redacted evidence report</button>`;
+  $("incident-export").addEventListener("click", async () => {
+    const doc = await api(d.export);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = `${inc.incident_id}.json`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("incident-detail").scrollIntoView({ block: "nearest" });
 }
 
 /* ---------- review ---------- */
@@ -1834,7 +2116,7 @@ async function loadCapabilities() {
 
 /* ---------- wiring ---------- */
 
-const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway",
+const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "scan", "blast", "incidents",
   "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto"];
 const LOADERS = {
   value: loadValue,
@@ -1860,6 +2142,9 @@ const LOADERS = {
   graph: loadGraph,
   agents: loadAgents,
   gateway: loadGateway,
+  scan: loadScan,
+  blast: loadBlast,
+  incidents: loadIncidents,
 };
 
 function showTab(name) {
@@ -1922,6 +2207,14 @@ function wire() {
     } else if (dialog) trapFocus(dialog, ev);
   });
 
+  $("blast-go").addEventListener("click", () => { const id = $("blast-id").value.trim(); if (id) assessBlast(id); });
+  $("blast-id").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("blast-go").click(); });
+  $("blast-pick").addEventListener("change", () => { if ($("blast-pick").value) { $("blast-id").value = $("blast-pick").value; assessBlast($("blast-pick").value); } });
+  for (const c of document.querySelectorAll(".blast-conf")) c.addEventListener("change", () => { if (BLAST.id) assessBlast(BLAST.id); });
+  $("blast-export").addEventListener("click", exportBlast);
+  for (const id of ["scan-severity", "scan-kind", "scan-rule", "scan-status"]) {
+    $(id).addEventListener("change", () => { $("scan-detail").innerHTML = ""; loadScan(); });
+  }
   for (const id of ["f-state", "f-scope", "f-type", "f-sort"]) {
     $(id).addEventListener("change", () => { MEMORY_OFFSET = 0; loadMemories().catch(showError); });
   }
@@ -2284,13 +2577,14 @@ const TAB_LABELS = { value: "Your impact", start: "Get started", notifications: 
   graph: "Knowledge map", search: "Search", agents: "Agents", replay: "Replay", actions: "Actions",
   context: "Agent context", episodes: "Episodes", lifecycle: "Lifecycle", posture: "Posture",
   changes: "Changes", capabilities: "Capabilities & limits", studio: "Agent Studio",
-  compare: "With vs without", quality: "Quality scorecard", howto: "How to use", proof: "Proof & benchmarks" };
+  compare: "With vs without", quality: "Quality scorecard", howto: "How to use", proof: "Proof & benchmarks",
+  gateway: "Gateway", scan: "Health scan", blast: "Blast radius", incidents: "Incidents" };
 
 const ROLE_TABS = {
   individual: ["value", "start", "notifications", "memories", "graph", "agents", "studio", "replay", "context", "compare", "quality", "proof", "howto"],
-  lead: ["value", "notifications", "attention", "review", "memories", "graph", "agents", "replay", "actions", "context", "episodes", "quality", "compare", "proof", "howto"],
+  lead: ["value", "notifications", "attention", "review", "memories", "graph", "agents", "replay", "actions", "incidents", "context", "episodes", "quality", "compare", "proof", "howto"],
   reviewer: ["value", "notifications", "attention", "review", "memories", "search", "replay", "actions", "lifecycle", "changes", "quality", "proof", "howto"],
-  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "capabilities", "compare", "quality", "proof", "howto"],
+  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "scan", "blast", "incidents", "capabilities", "compare", "quality", "proof", "howto"],
   developer: TABS,
 };
 function applyRole(role) {

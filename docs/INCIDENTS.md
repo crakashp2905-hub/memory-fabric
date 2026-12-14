@@ -26,13 +26,29 @@ The impact has four parts:
 | **affected** | Records that withdrawal would contest, using the same rules the correction applies; decisions and executed actions that used the memory; agents that cited it |
 | **potentially affected** | Agents it was only shown to; stores holding a copy, with each store's acknowledgement state; actions still awaiting reconciliation; records related only by similarity |
 | **unknown** | Always present, never empty: what another store did with its copy; agents and uses the store cannot see; anything a traversal budget cut off |
-| **not requiring invalidation** | Records still held up by independent support; descendants already withdrawn |
+| **not requiring invalidation** | Records still held up by independent support; descendants already withdrawn; descendants already contested (for example by a newer revision of a parent), which are listed rather than dropped |
 
 Traversal is breadth-first and bounded by `--max-nodes` and `--max-depth`. It detects cycles, can be cancelled, and pages its results. A budget of zero, a negative budget, or one above 200,000 nodes is refused. A truncated walk says why it stopped.
 
 Node identity is store / tenant / kind / id, so the same id in two stores is two nodes. An edge that would cross a tenant boundary is refused and counted. The graph and the impact hold ids, versions, agents and sequence numbers, never content.
 
 The impact carries a digest. `check_fresh(fabric, memory_id, digest)` recomputes the impact and raises `StalePreview` if anything it showed has changed: a new derivation, a new copy, a peer acknowledgement. `compare(before, after)` lists what changed. Both are read-only.
+
+### Copies at external memory providers
+
+Without a gateway database, the unknown part says that copies at external memory providers were not checked. With one, the provider copies join the potentially affected part:
+
+```bash
+memory-fabric --db store.db blast-radius MEMORY_ID --gateway-db gateway.db
+```
+
+`gateway.serving.provider_coverage` reads the gateway's outbox and reconcile records, read-only. A provider holds a copy when the last acknowledged operation for that memory version was a `put`. The unknown part then adds:
+
+- deliveries that were never acknowledged (pending or dead-lettered);
+- namespaces that were never reconciled, or whose last reconcile was incomplete or flagged a finding;
+- the paths the gateway cannot observe at all, such as an agent writing to the provider directly.
+
+A provider that confirms nothing is never reported as clean. A missing gateway database is refused, not treated as empty.
 
 ### Traversal cost under large fan-out
 
@@ -121,9 +137,21 @@ prints both arms' counters side by side (`tests/test_flagship_incident.py`
 pins them). It is a scripted demonstration, not a measurement. The Time
 Machine reconstruction named in checklist §19 is not built.
 
+## Control Center views
+
+`memory-fabric --db store.db serve` has three tabs for this work, visible to the security role (and Incidents to the lead role):
+
+| Tab | API | Shows |
+|---|---|---|
+| Blast radius | `/api/blast/ID`, `/api/blast/ID/export` | The graph laid out by depth, with edge style by how it is known (proven solid, observed dashed, inferred dotted) and a red ring on any record that is not active. Filters by edge kind and confidence, and budgets (`max_nodes` up to 5,000, `max_depth` up to 64). A review queue ordered by what to check first, each row with the existing command that checks it. A redacted JSON export. |
+| Incidents | `/api/incidents`, `/api/incidents/inc_ID`, `/api/incidents/inc_ID/export` | Open incidents, the approval each one waits on (a second approver when containment exceeds the mass limit or spans several authors), the timeline with notes, metrics, verification and a redacted export. |
+| Health scan | `/api/scan`, `/api/scan/FINDING_ID` | A scanner report given with `serve --scan-report report.json [--scan-triage triage.json]`: facets, filters, each finding's redacted evidence, related findings, triage history and the `scan-triage` commands for it. |
+
+The blast tab reads the gateway database named by `MEMORY_FABRIC_GATEWAY_DB`, if set. Every view projects through an allowlist of fields and shows ids, versions and counts, never memory content. `tests/test_scan_view.py` and `tests/test_incident_view.py` cover them.
+
 ## What these do not do
 
 - They see one store and what it recorded. A peer's onward copies, and agents that read memory outside this store, are reported as unknown rather than guessed.
 - An exposure means a memory was placed in context. It does not prove the memory was used.
 - Neither workflow decides what is true. They follow the store's recorded dependencies and its correction rules.
-- There is no graphical view yet. The Control Center graph, filters, review queue and incident timeline are open items in the [completion ledger](product/completion/LEDGER.md).
+- The Control Center views below read the same functions. They add no edges of their own and change nothing.

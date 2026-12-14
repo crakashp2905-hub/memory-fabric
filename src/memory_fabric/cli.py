@@ -813,6 +813,11 @@ def cmd_serve(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     if args.gateway_db:
         # Read by the dashboard's /api/gateway route, read-only.
         os.environ["MEMORY_FABRIC_GATEWAY_DB"] = os.path.abspath(args.gateway_db)
+    if args.scan_report:
+        # Read by the dashboard's /api/scan route, read-only.
+        os.environ["MEMORY_FABRIC_SCAN_REPORT"] = os.path.abspath(args.scan_report)
+    if args.scan_triage:
+        os.environ["MEMORY_FABRIC_SCAN_TRIAGE"] = os.path.abspath(args.scan_triage)
     manager = _start_manager(fabric, args)
     try:
         serve(fabric, host=args.host, port=args.port, quiet=args.quiet, auth=config,
@@ -3225,6 +3230,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--gateway-db", default=None,
                    help="show this gateway database's delivery and reconciliation state "
                         "(opened read-only)")
+    p.add_argument("--scan-report", default=None,
+                   help="browse this `memory-fabric scan` JSON report in the Health scan tab "
+                        "(read-only)")
+    p.add_argument("--scan-triage", default=None,
+                   help="the triage file kept with --scan-report, for status and history")
     p.add_argument(
         "--token",
         help=f"fixed session token; a random one is generated if omitted. "

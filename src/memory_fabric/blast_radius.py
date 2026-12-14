@@ -327,8 +327,16 @@ def _head(fabric: "MemoryFabric") -> int:
 # --- impact -----------------------------------------------------------------------
 
 def impact(fabric: "MemoryFabric", memory_id: str, *, max_depth: int = DEFAULT_MAX_DEPTH,
-           max_nodes: int = DEFAULT_MAX_NODES) -> dict[str, Any]:
-    """What withdrawing `memory_id` would touch, in three tiers, with a digest."""
+           max_nodes: int = DEFAULT_MAX_NODES, gateway_db: str | None = None) -> dict[str, Any]:
+    """What withdrawing `memory_id` would touch, in three tiers, with a digest.
+
+    With `gateway_db`, copies the Memory Security Gateway delivered to an external
+    provider are joined in: an acknowledged copy is potentially affected (anything
+    reading the provider may have seen it), an unresolved delivery or a reconcile
+    that flagged the record is unknown, and the provider paths the gateway cannot
+    observe are listed as unknown. Without it, the result says provider copies were
+    not checked.
+    """
     from .correction import status as delivery_status
 
     state = fabric.state
@@ -372,8 +380,14 @@ def impact(fabric: "MemoryFabric", memory_id: str, *, max_depth: int = DEFAULT_M
     ledger = {row["key"]: row for row in reconciliation_ledger(fabric)}
     pending = sorted(k for k in actions if ledger.get(k, {}).get("status") == "unknown")
     done = sorted(k for k in actions if k not in pending)
-    already_withdrawn = sorted(m for m in _descendants(state, memory_id)
+    descendants = _descendants(state, memory_id)
+    already_withdrawn = sorted(m for m in descendants
                                if state.memories[m].lifecycle_state in WITHDRAWN)
+    # A descendant already contested (by a revision of this memory, say) is held for
+    # review, so the correction would not touch it; it is listed, not dropped.
+    already_contested = sorted(m for m in descendants
+                               if state.memories[m].lifecycle_state is LifecycleState.CONTESTED
+                               and m not in falls)
 
     unknown: list[str] = []
     if walk.truncated:
@@ -384,6 +398,29 @@ def impact(fabric: "MemoryFabric", memory_id: str, *, max_depth: int = DEFAULT_M
                        f"(acknowledgement: {s['acknowledgement']})")
     unknown.append("agents outside this store, and uses of retrieved text that were not cited "
                    "or recorded as evidence, are not visible")
+    provider: dict[str, Any] | None = None
+    if gateway_db is None:
+        unknown.append("copies at external memory providers were not checked: no gateway "
+                       "database was given")
+    else:
+        from .gateway.serving import provider_coverage
+
+        provider = provider_coverage(gateway_db, falls)
+        for row in provider["unresolved_deliveries"]:
+            unknown.append(f"provider copy of {row['memory_id']} in namespace "
+                           f"{row['namespace']}: {row['op']} is {row['state']}, so whether "
+                           "the provider holds it is not known")
+        for namespace, rec in provider["reconcile"].items():
+            if not rec["reconciled"]:
+                unknown.append(f"namespace {namespace} was never reconciled: out-of-band "
+                               "changes at the provider are not known")
+            elif not rec["complete"]:
+                unknown.append(f"the last reconcile of namespace {namespace} did not finish")
+            for kind, ids in rec.get("flagged", {}).items():
+                unknown.append(f"the last reconcile of namespace {namespace} found "
+                               f"{kind.replace('_', ' ')}: {', '.join(ids)}")
+        for path in provider["unobserved_paths"]:
+            unknown.append(f"not observed by the gateway: {path}")
 
     result: dict[str, Any] = {
         "memory_id": memory_id,
@@ -399,11 +436,13 @@ def impact(fabric: "MemoryFabric", memory_id: str, *, max_depth: int = DEFAULT_M
             "stores": sorted(stores, key=lambda s: str(s["store_id"])),
             "actions_pending_reconciliation": pending,
             "records_related_by_similarity": sorted(related - falls),
+            **({"provider_copies": provider["provider_copies"]} if provider else {}),
         },
         "unknown": unknown,
         "not_requiring_invalidation": {
             "independently_supported": sorted(pre.would_survive),
             "already_withdrawn": already_withdrawn,
+            "already_contested": already_contested,
         },
         "refused_edges": len(graph.refused),
         "traversal": {"nodes": len(walk.nodes), "truncated": walk.truncated,

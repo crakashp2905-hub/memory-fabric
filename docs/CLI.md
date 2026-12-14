@@ -110,6 +110,7 @@ What withdrawing a memory would touch: affected, potentially affected, unknown (
 - `id`: the memory to assess
 - `--max-nodes`: traversal node budget
 - `--max-depth`: traversal depth budget
+- `--gateway-db`: join copies this gateway delivered to an external provider (opened read-only)
 
 ### `branch`
 
@@ -514,9 +515,13 @@ Read-only health scan of a memory store (exit 0 clean, 1 findings, 2 bad source,
 - `--order-by`: keyset column for postgres paging (default: the id column)
 - `--mapping`: JSON file mapping your field names onto the scanner's
 - `--tenant`: scan only this tenant's records
+- `--allow-write-credential`: postgres: accept a role that can write the table (refused by default)
+- `--allow-unscoped-credential`: postgres with --tenant: accept a role that row-level security does not confine to the tenant (refused by default)
 - `--report`: write a report; format from the suffix: .json .html .sarif .txt. Repeatable
 - `--triage`: triage state file: keeps status, notes and suppressions across scans
 - `--checkpoint`: resume file; the scan continues from it if present
+- `--spill`: directory for working files holding the cross-record index and the findings, so memory does not grow with the record count; the report keeps the most severe --report-findings and the full list is written there as JSONL (no --previous)
+- `--report-findings`: with --spill, how many findings the report itself holds
 - `--previous`: an earlier JSON report: unchanged records reuse findings
 - `--stale-days`: flag servable records unchanged this long
 - `--max-records`: stop after this many records; the scan is reported partial (exit 3)
@@ -561,6 +566,8 @@ Start the read-only web dashboard
 - `--port`: TCP port to listen on
 - `--quiet`: do not log requests
 - `--gateway-db`: show this gateway database's delivery and reconciliation state (opened read-only)
+- `--scan-report`: browse this `memory-fabric scan` JSON report in the Health scan tab (read-only)
+- `--scan-triage`: the triage file kept with --scan-report, for status and history
 - `--token`: fixed session token; a random one is generated if omitted. Also read from $MEMORY_FABRIC_TOKEN, which keeps it out of the process list.
 - `--no-auth`: serve without authentication; refused unless bound to loopback
 - `--allowed-host`: extra Host header value to accept; repeatable. Needed when reaching the server by a name or address other than localhost.

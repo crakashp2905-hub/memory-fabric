@@ -234,6 +234,13 @@ class Impact(unittest.TestCase):
         self.assertNotIn(self.step, got["affected"]["records"])
         self.assertIn(self.step, got["not_requiring_invalidation"]["already_withdrawn"])
 
+    def test_a_descendant_already_contested_is_listed_not_dropped(self) -> None:
+        self.fabric.revise(self.bad, "valve V2 relief is set to 9.5 bar", agent_id="mallory",
+                           reason="re-read")
+        got = impact(self.fabric, self.bad)
+        self.assertIn(self.plan, got["not_requiring_invalidation"]["already_contested"])
+        self.assertNotIn(self.plan, got["affected"]["records"])
+
     def test_the_graph_holds_no_content(self) -> None:
         import json
         dump = json.dumps([e.to_json() for e in build(self.fabric).edges])
@@ -244,6 +251,52 @@ class Impact(unittest.TestCase):
         before = [e.seq for e in self.fabric.log.read()]
         impact(self.fabric, self.bad)
         self.assertEqual([e.seq for e in self.fabric.log.read()], before)
+
+
+class ProviderCoverage(unittest.TestCase):
+    """Copies a gateway delivered to an external provider join the blast radius."""
+
+    def test_provider_copies_unresolved_deliveries_and_unobserved_paths(self) -> None:
+        import os
+        import tempfile
+
+        from memory_fabric.gateway import FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway
+        from memory_fabric.identity import ROLE_OPERATOR
+
+        fabric = MemoryFabric(":memory:", auto_activate=True)
+        self.addCleanup(fabric.close)
+        fabric.principals.register("bot", b"b" * 32, tenant_id="acme")
+        fabric.principals.register("ops", b"o" * 32, tenant_id="acme", roles=[ROLE_OPERATOR])
+        bot = fabric.principals.issue("bot", now=fabric.now())
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            path = os.path.join(tmp, "gw.db")
+            provider = FaultInjectingProvider(LocalSQLiteProvider())
+            gateway = MemoryGateway(fabric, provider, path=path)
+            bad = gateway.write(bot, "valve V3 relief is set to 9 bar",
+                                idempotency_key="a").memory_id
+            gateway.deliver()
+            assert bad is not None
+            provider.inject("put", *["unavailable"] * 10)  # the provider is down for the update
+            gateway.update(bot, bad, "valve V3 relief is set to 9.5 bar", expected_version=1,
+                           reason="revised reading")
+            plan = fabric.derive("cho", "V3 plan assumes 9 bar", parents=[bad], scope="team")
+            gateway.close()
+            before = [e.seq for e in fabric.log.read()]
+            got = impact(fabric, bad, gateway_db=path)
+            without = impact(fabric, bad)
+            self.assertEqual([e.seq for e in fabric.log.read()], before)  # read-only
+        copies = got["potentially_affected"]["provider_copies"]
+        self.assertEqual([(c["memory_id"], c["version"]) for c in copies], [(bad, 1)])
+        unknown = " | ".join(got["unknown"])
+        self.assertIn(f"provider copy of {bad}", unknown)
+        self.assertRegex(unknown, r"put is (pending|dead_letter)")
+        self.assertIn("never reconciled", unknown)
+        self.assertIn("bypassing the gateway", unknown)
+        self.assertIn(plan, got["affected"]["records"])
+        # Without the gateway database the result says provider copies were not checked.
+        self.assertNotIn("provider_copies", without["potentially_affected"])
+        self.assertTrue(any("not checked" in u for u in without["unknown"]))
+        self.assertNotIn("9 bar", __import__("json").dumps(got))
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -29,6 +29,8 @@ def add_parsers(add: Any) -> None:
     p.add_argument("id", help="the memory to assess")
     p.add_argument("--max-nodes", type=int, default=5000, help="traversal node budget")
     p.add_argument("--max-depth", type=int, default=32, help="traversal depth budget")
+    p.add_argument("--gateway-db", help="join copies this gateway delivered to an external "
+                   "provider (opened read-only)")
 
     p = add("incidents", cmd_incidents,
             "Incident lifecycle: open, investigate, contain, correct, recover, verify, close "
@@ -61,7 +63,11 @@ def cmd_blast_radius(fabric: Any, args: Any) -> int:
         print(f"no memory {args.id}")
         return EXIT_MISSING
     try:
-        result = impact(fabric, args.id, max_nodes=args.max_nodes, max_depth=args.max_depth)
+        result = impact(fabric, args.id, max_nodes=args.max_nodes, max_depth=args.max_depth,
+                        gateway_db=args.gateway_db)
+    except FileNotFoundError as exc:
+        print(f"refused: {exc}")
+        return EXIT_REFUSED
     except TraversalRefused as exc:
         print(f"refused: {exc}")
         return EXIT_REFUSED
@@ -76,7 +82,9 @@ def cmd_blast_radius(fabric: Any, args: Any) -> int:
           f"{len(a['agents_relied'])} agent(s) that cited it")
     print(f"  potentially affected: {len(p['agents_exposed_only'])} agent(s) exposed only, "
           f"{len(p['stores'])} store(s), {len(p['actions_pending_reconciliation'])} "
-          "action(s) pending reconciliation")
+          "action(s) pending reconciliation"
+          + (f", {len(p['provider_copies'])} provider cop(ies)" if "provider_copies" in p
+             else ""))
     kept = result["not_requiring_invalidation"]["independently_supported"]
     print(f"  kept on independent support: {len(kept)}")
     for u in result["unknown"]:

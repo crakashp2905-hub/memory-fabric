@@ -381,6 +381,76 @@ class Api:
                 except (FileNotFoundError, sqlite3.Error) as exc:
                     return {"configured": False, "detail": f"gateway database unreadable: {exc}"}
 
+            case ["blast", raw] | ["blast", raw, "export"]:
+                # Read-only, content-free: ids, versions, reasons. Copies the gateway
+                # delivered to a provider are joined when a gateway is configured.
+                import os
+
+                from . import incident_view
+
+                mid = _memory_id(raw)
+                if mid not in f.state.memories:
+                    raise ApiError(HTTPStatus.NOT_FOUND, "no such memory")
+                gateway_db = os.environ.get("MEMORY_FABRIC_GATEWAY_DB")
+                if len(rest) == 3:
+                    return incident_view.blast_export(f, mid, gateway_db=gateway_db)
+
+                def listed(key: str) -> list[str] | None:
+                    values = [v for raw_v in params.get(key, []) for v in raw_v.split(",")]
+                    return values or None
+
+                return incident_view.blast_view(
+                    f, mid, kinds=listed("kind"), confidence=listed("confidence"),
+                    max_nodes=min(_int(params, "max_nodes", 500) or 500, 5000),
+                    max_depth=min(_int(params, "max_depth", 8) or 8, 64), gateway_db=gateway_db)
+
+            case ["incidents"]:
+                from . import incident_view
+
+                return incident_view.incidents_view(f)
+
+            case ["incidents", raw] | ["incidents", raw, "export"] if raw.startswith("inc_"):
+                # Lifecycle incidents carry an inc_ id; a numeric segment is
+                # the older gated-action export below.
+                from . import incident_view
+
+                try:
+                    if len(rest) == 3:
+                        return incident_view.incident_export(f, raw)
+                    return incident_view.incident_detail(f, raw)
+                except KeyError:
+                    raise ApiError(HTTPStatus.NOT_FOUND, "no such incident") from None
+
+            case ["scan"] | ["scan", _]:
+                # A scan report and its triage file, read-only. The dashboard never
+                # runs a scan and never changes triage.
+                import os
+
+                from . import scan_view
+
+                path = os.environ.get("MEMORY_FABRIC_SCAN_REPORT")
+                if not path:
+                    return {"configured": False,
+                            "detail": "No scan report is configured for this dashboard. Start "
+                                      "it with `serve --scan-report scan.json` (and "
+                                      "`--scan-triage triage.json`) to browse findings."}
+                triage_path = os.environ.get("MEMORY_FABRIC_SCAN_TRIAGE")
+                try:
+                    if len(rest) == 2:
+                        try:
+                            return scan_view.finding(path, rest[1], triage_path)
+                        except KeyError:
+                            raise ApiError(HTTPStatus.NOT_FOUND,
+                                           f"no finding {rest[1]!r} in the report") from None
+                    limit = min(_int(params, "limit", 100) or 100, 500)
+                    offset = max(_int(params, "offset", 0) or 0, 0)
+                    return {"configured": True, **scan_view.summary(
+                        path, triage_path, rule=_one(params, "rule"),
+                        severity=_one(params, "severity"), kind=_one(params, "kind"),
+                        status=_one(params, "status"), offset=offset, limit=limit)}
+                except scan_view.ScanViewError as exc:
+                    return {"configured": False, "detail": str(exc)}
+
             case ["agents"]:
                 from .control import agents
 

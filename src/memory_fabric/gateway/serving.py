@@ -31,7 +31,7 @@ import sqlite3
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
 
 from ..identity import IdentityError
 from .contract import CONTRACT_VERSION, GatewayRefused, ProviderError
@@ -332,6 +332,73 @@ def build_gateway_mcp(gateway: MemoryGateway, credential: Any) -> Any:
 
 # --- read-only reconciliation snapshot ----------------------------------------
 
+UNOBSERVED_PATHS = (
+    "clients that call the provider directly, bypassing the gateway",
+    "copies, caches or replicas the provider or its clients make on their own",
+    "tool calls an agent makes without routing them through the gateway",
+)
+
+
+def provider_coverage(path: str | Path, memory_ids: Iterable[str]) -> dict[str, Any]:
+    """What the gateway knows about these memories' copies at its provider, read-only.
+
+    For the blast radius: which copies the provider acknowledged (the memory is
+    there, and anything reading the provider may have seen it), which deliveries
+    are unresolved, and what the last reconcile of each namespace found for them.
+    It does not call the provider, so it describes the provider as of the last
+    acknowledgement and reconcile, and lists what the gateway cannot see at all.
+    """
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"no gateway database at {path}")
+    ids = sorted(set(memory_ids))
+    db = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    try:
+        rows: list[dict[str, Any]] = []
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            marks = ",".join("?" * len(chunk))
+            rows += [{"row": r[0], "op": r[1], "memory_id": r[2], "version": r[3],
+                      "tenant": r[4], "namespace": r[5], "state": r[6]}
+                     for r in db.execute(
+                         "SELECT id, op, memory_id, version, tenant, namespace, state "  # nosec B608
+                         f"FROM gw_outbox WHERE memory_id IN ({marks}) ORDER BY id", chunk)]
+        meta = dict(db.execute("SELECT key, value FROM gw_meta"))
+    finally:
+        db.close()
+    by_memory: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        by_memory.setdefault(row["memory_id"], []).append(row)  # oldest first
+    copies, unresolved = [], []
+    for mid, history in sorted(by_memory.items()):
+        # The provider holds what the last acknowledged operation left there: a put
+        # leaves a copy (of that version), a delete removes it.
+        acked = [r for r in history if r["state"] == "acknowledged"]
+        if acked and acked[-1]["op"] == "put":
+            last = acked[-1]
+            copies.append({"memory_id": mid, "version": last["version"],
+                           "namespace": last["namespace"], "tenant": last["tenant"]})
+        for r in history:
+            if r["state"] not in ("acknowledged", "superseded"):
+                unresolved.append({"memory_id": mid, "op": r["op"], "state": r["state"],
+                                   "version": r["version"], "namespace": r["namespace"],
+                                   "row": r["row"]})
+    reconciled: dict[str, Any] = {}
+    for namespace in sorted({r["namespace"] for r in rows}):
+        raw = meta.get(f"last_reconcile:{namespace}")
+        if raw is None:
+            reconciled[namespace] = {"reconciled": False}
+            continue
+        report = json.loads(raw)
+        flagged = {k: sorted(set(report.get(k, [])) & set(ids)) for k in (
+            "stale_copies", "missing", "withdrawn_present", "modified_out_of_band")}
+        reconciled[namespace] = {"reconciled": True, "complete": report.get("complete", False),
+                                 "flagged": {k: v for k, v in flagged.items() if v}}
+    return {"provider_copies": copies, "unresolved_deliveries": unresolved,
+            "reconcile": reconciled, "not_delivered": sorted(set(ids) - set(by_memory)),
+            "mode": meta.get("mode", "observe"), "unobserved_paths": list(UNOBSERVED_PATHS)}
+
+
 def snapshot(path: str | Path, *, audit_tail: int = 50) -> dict[str, Any]:
     """What reconciliation needs an operator for, read without the provider.
 
@@ -398,9 +465,5 @@ def snapshot(path: str | Path, *, audit_tail: int = 50) -> dict[str, Any]:
             "provider health (needs the provider: `memory-fabric gateway status`)",
             "records written to the provider since the last reconcile",
         ],
-        "unobserved_paths": [
-            "clients that call the provider directly, bypassing the gateway",
-            "copies, caches or replicas the provider or its clients make on their own",
-            "tool calls an agent makes without routing them through the gateway",
-        ],
+        "unobserved_paths": list(UNOBSERVED_PATHS),
     }
