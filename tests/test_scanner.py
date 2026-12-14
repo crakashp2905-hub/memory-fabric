@@ -325,8 +325,57 @@ class Native(unittest.TestCase):
         self.assertEqual(rules["MF-DEP-001"]["kind"], "SUSPECTED_ANOMALY")
         self.assertEqual(rules["MF-SEC-001"]["severity"], "high")  # quarantined on ingest
         self.assertNotIn("MF-LIFE-002", rules)  # quarantine already contested the child
-        self.assertNotIn("MF-COV-002", rules)  # native records exposures
         self.assertNotIn("AKIA", json.dumps(report))
+        # Exposures are recorded, decisions are not: the scanner says reliance is unknown
+        # rather than reporting the withdrawn record as safe.
+        self.assertFalse(report["source"]["decisions_instrumented"])
+        self.assertNotIn("MF-DEP-002", rules)
+        self.assertEqual(rules["MF-COV-002"]["kind"], "UNKNOWN")
+        self.assertIn("unknown, not safe", rules["MF-COV-002"]["summary"])
+
+    def _store_with_decisions(self, db: str) -> tuple[str, str]:
+        from memory_fabric.decision_records import (DecisionEdge, DecisionLedger,
+                                                    DecisionOption, DecisionRecord,
+                                                    EvidenceVersion)
+
+        with MemoryFabric(db, auto_activate=True) as fabric:
+            used = fabric.remember("planner", "Valve V3 opens at 6 bar.", scope="team")
+            seen = fabric.remember("planner", "Valve V4 opens at 2 bar.", scope="team")
+            fabric.retrieve("agent-b", "valve opens")
+            version = fabric.get(used).version
+            ledger = DecisionLedger(fabric.log, lambda: 1_800_000_000_000)
+            evidence = EvidenceVersion(used, version)
+            ledger.record(DecisionRecord(
+                "d-open", "default", "agent-b", "2026-12-14T10:00:00Z", "open the line",
+                (DecisionOption("open", "open", (evidence,)),), "open", (evidence,), {}))
+            ledger.link(DecisionEdge("e1", "d-open", "relied_on", "claim:v3", "agent-b",
+                                     "2026-12-14T10:01:00Z", evidence))
+            fabric.quarantine(used, reason="wrong pressure", actor="operator")
+            fabric.quarantine(seen, reason="wrong pressure", actor="operator")
+        return used, seen
+
+    def test_recorded_reliance_on_a_withdrawn_record_is_a_verified_dependency(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            db = os.path.join(tmp, "store.db")
+            used, seen = self._store_with_decisions(db)
+            before = Path(db).read_bytes()
+            adapter = open_adapter("native", db)
+            try:
+                report = scan(adapter).to_json()
+            finally:
+                adapter.close()
+            self.assertEqual(Path(db).read_bytes(), before)
+        self.assertTrue(report["source"]["decisions_instrumented"])
+        relied = [f for f in report["findings"] if f["rule"] == "MF-DEP-002"]
+        self.assertEqual(len(relied), 1)
+        self.assertEqual(relied[0]["kind"], "VERIFIED_VIOLATION")
+        self.assertIn("decision=d-open", json.dumps(relied[0]["evidence"]))
+        self.assertIn(used, json.dumps(relied[0]["evidence"]))
+        # The other withdrawn record was exposed but no decision recorded reliance on it:
+        # that stays a suspected exposure, never promoted to a dependency.
+        self.assertNotIn(seen, json.dumps(relied))
+        self.assertFalse([f for f in report["findings"] if f["rule"] == "MF-COV-002"])
+        self.assertNotIn("6 bar", json.dumps(report))
 
 
 class Cli(_Fixture):

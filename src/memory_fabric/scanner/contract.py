@@ -14,6 +14,10 @@ each adapter to be honest about what it does *not* provide:
 - `SourceInfo.dependencies_instrumented`: whether exposures and decisions are
   recorded at all. Where they are not, "no recorded dependency" is reported as
   unknown, never as safe.
+- `SourceInfo.decisions_instrumented`: whether the source holds decision records
+  with explicit reliance edges (`decision_records.py`). Exposures say a record
+  was placed in context; only a reliance edge says a decision used it. Where
+  there are none, the scanner reports that no decision dependency can be read.
 
 `fingerprint()` is the read-only tripwire. The scanner takes it before and after
 a scan. A change means the source was written during the scan, by someone. The
@@ -114,6 +118,7 @@ class SourceInfo:
     scan cannot see other tenants' records, so it cannot tell a reference into
     another tenant from a reference to nothing."""
     dependencies_instrumented: bool = False
+    decisions_instrumented: bool = False
     content_readable: bool = True
     notes: list[str] = field(default_factory=list)
 
@@ -127,6 +132,7 @@ class SourceInfo:
                 "tenant_filtered_at_source": self.tenant_filtered_at_source,
                 "tenant_scope": self.tenant_scope,
                 "dependencies_instrumented": self.dependencies_instrumented,
+                "decisions_instrumented": self.decisions_instrumented,
                 "content_readable": self.content_readable,
                 "fields_mapped": list(self.fields_mapped),
                 "fields_missing": list(self.fields_missing), "notes": list(self.notes)}

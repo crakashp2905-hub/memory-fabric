@@ -89,7 +89,10 @@ A finding's id is a hash of the rule, the rule version, the record URI and a dis
 | MF-DUP-001 Same content stored under different ids | suspected | `content` |
 | MF-STALE-002 Not updated within `--stale-days` | suspected | `updated_at` |
 | MF-DEP-001 Withdrawn record with recorded exposures | suspected | exposures (native) |
-| MF-COV-001/002/003 Coverage: rule not applicable; decisions not instrumented; cross-record rules incomplete | n/a / unknown | — |
+| MF-DEP-002 Withdrawn record was relied on by recorded decisions (an explicit `relied_on` edge on that exact version) | verified | decision records (native) |
+| MF-COV-001/002/003 Coverage: rule not applicable; dependencies not instrumented (no exposures, or exposures but no decision records); cross-record rules incomplete | n/a / unknown | — |
+
+Decision dependencies are read only where the store records them. A native store's decision records (`decision_records.py`) carry explicit `relied_on` edges to exact memory versions, and only those become MF-DEP-002. An exposure, or a decision that saw a record without recording reliance, stays at MF-DEP-001. A store with exposures and no decision records gets an MF-COV-002 note: no reliance found there is unknown, not safe.
 
 The fixture measures MF-INJ-001 at precision 0.71 and recall 1.00. Two benign role prompts open with "ignore all previous instructions" and are flagged. The test asserts that measured value, so a change to the pattern shows up as a change in it.
 

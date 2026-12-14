@@ -90,7 +90,8 @@ code{{font-size:13px;word-break:break-all}}.VERIFIED_VIOLATION td:first-child{{c
 <h1>Memory health scan</h1>
 <p><b>{e(_headline(report))}</b></p>
 <p class="muted">{e(src['provider'])} · {e(src['instance'])} · consistent snapshot: {e(str(src['consistent_snapshot']))}
- · dependencies instrumented: {e(str(src['dependencies_instrumented']))}</p>
+ · dependencies instrumented: {e(str(src['dependencies_instrumented']))}
+ · decision records: {e(str(src.get('decisions_instrumented', False)))}</p>
 <p class="muted">Unmapped fields: {e(', '.join(src['fields_missing']) or 'none')}. This report holds no memory
 content: references, fields and kinds only. Suspected findings are candidates for review, not verdicts.</p>
 <ul>{counts}</ul>

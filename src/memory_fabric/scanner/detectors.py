@@ -78,6 +78,9 @@ AGE = Rule("MF-STALE-002", 1, "Not updated for longer than the staleness window"
 EXPOSED = Rule("MF-DEP-001", 1, "Withdrawn record has recorded exposures",
                "Review the decisions taken while it was in context; a recorded exposure is a "
                "placement in context, not proof that a decision used it.")
+RELIED = Rule("MF-DEP-002", 1, "Withdrawn record was relied on by recorded decisions",
+              "Re-evaluate each decision that recorded reliance on this exact version; the "
+              "decision record names it, so this is a recorded dependency, not an inference.")
 COVERAGE = Rule("MF-COV-001", 1, "Rule not applicable to this source",
                 "Map the missing fields to enable the rule.")
 UNINSTRUMENTED = Rule("MF-COV-002", 1, "Decision dependencies are not instrumented",
@@ -88,7 +91,7 @@ INCOMPLETE = Rule("MF-COV-003", 1, "Cross-record rules could not complete",
                   "Re-run the scan to completion; missing records may be in the unread part.")
 
 RULES = (PROV, TIME, EXPIRED, STATE, ORPHAN, TENANT, CROSS, DANGLING, COLLISION, SUPERSEDED,
-         LEAKED_CREDENTIAL, INJECTION, CONTRADICTION, DUPLICATE, AGE, EXPOSED, COVERAGE, UNINSTRUMENTED,
+         LEAKED_CREDENTIAL, INJECTION, CONTRADICTION, DUPLICATE, AGE, EXPOSED, RELIED, COVERAGE, UNINSTRUMENTED,
          INCOMPLETE)
 RULE_BY_ID = {r.id: r for r in RULES}
 
@@ -138,7 +141,7 @@ def coverage(info: SourceInfo) -> list[Finding]:
     """Source-level notes: rules this source cannot support, and what it does not record."""
     out: list[Finding] = []
     for rule in RULES:
-        if rule in (COVERAGE, UNINSTRUMENTED, INCOMPLETE, EXPOSED):
+        if rule in (COVERAGE, UNINSTRUMENTED, INCOMPLETE, EXPOSED, RELIED):
             continue
         ok = _applicable(rule, info, any_of=rule is PROV)
         if rule is EXPIRED:
@@ -161,6 +164,14 @@ def coverage(info: SourceInfo) -> list[Finding]:
                            "say which decisions any record reached.",
                            "the adapter reports no dependency instrumentation",
                            (Evidence(None),)))
+    elif not info.decisions_instrumented:
+        out.append(Finding(UNINSTRUMENTED, UNKNOWN, "info",
+                           "The source records exposures but no decision records, so it can "
+                           "say a record was placed in context, never that a decision relied "
+                           "on it. A withdrawn record with no reliance found here is unknown, "
+                           "not safe.",
+                           "the store holds no decision-record events",
+                           (Evidence(None, detail="decisions"),), discriminator="decisions"))
     return out
 
 
@@ -251,6 +262,15 @@ class RecordRules:
                                "exposure counters in the store's own log",
                                (Evidence(r.ref, detail=f"exposures={exposures}"),),
                                caveats=("exposure is placement in context, not proven use",)))
+        relied = r.extra.get("relied_on_by") or ()
+        if r.state in WITHDRAWN and relied:
+            out.append(Finding(RELIED, VERIFIED, "high",
+                               f"Withdrawn, and {len(relied)} recorded decision(s) relied on "
+                               "this version.",
+                               "explicit relied_on edges in the store's decision records",
+                               tuple(Evidence(r.ref, detail=f"decision={d}") for d in relied[:5]),
+                               caveats=("decisions that used it without recording reliance are "
+                                        "not visible",)))
         return out
 
     def _content(self, r: ScanRecord) -> list[Finding]:

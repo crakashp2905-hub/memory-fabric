@@ -359,11 +359,13 @@ class NativeAdapter:
         self.path = Path(path)
         self.conn = open_sqlite_readonly(self.path)
         self.tenant = tenant
+        self.decisions = 0
+        self.relied_on: dict[tuple[str, int], set[str]] = {}
         try:
             self.conn.execute("BEGIN")
             projection = Projection()
-            projection.apply_all(_row_to_event(r)
-                                 for r in self.conn.execute("SELECT * FROM events ORDER BY seq"))
+            projection.apply_all(self._watch(_row_to_event(r)) for r in
+                                 self.conn.execute("SELECT * FROM events ORDER BY seq"))
         except sqlite3.DatabaseError as exc:
             raise SourceError(f"{self.path} is not a Memory Fabric store: {exc}") from exc
         self.state = projection.state
@@ -374,6 +376,24 @@ class NativeAdapter:
         self.sealed_total = sum(1 for m in self.state.memories.values()
                                 if m.content.startswith((LEGACY_PREFIX, ETM_PREFIX, GCM_PREFIX)))
 
+    def _watch(self, event: Any) -> Any:
+        """Note decision records and reliance edges as the log streams past.
+
+        Only explicit `relied_on` edges count, keyed by the exact memory version
+        the decision named; a seen exposure is not reliance.
+        """
+        from ..events import EventType
+
+        if event.type == EventType.DECISION_RECORDED:
+            self.decisions += 1
+        elif event.type == EventType.DECISION_EDGE_RECORDED:
+            edge = event.payload.get("edge") or {}
+            evidence = edge.get("evidence")
+            if edge.get("relation") == "relied_on" and isinstance(evidence, dict):
+                key = (str(evidence.get("memory_id")), int(evidence.get("version") or 0))
+                self.relied_on.setdefault(key, set()).add(str(edge.get("decision_id")))
+        return event
+
     def info(self) -> SourceInfo:
         return SourceInfo(provider="native", instance=self.path.name,
                           fields_mapped=tuple(f for f in FIELDS if f not in ("expires_at",
@@ -382,8 +402,12 @@ class NativeAdapter:
                           tenant_scope=self.tenant, consistent_snapshot=True,
                           tenant_filtered_at_source=self.tenant is not None,
                           dependencies_instrumented=True,
+                          decisions_instrumented=self.decisions > 0,
                           content_readable=self.sealed_total < len(self._ids),
-                          notes=["exposures are recorded placements in context, not proven use"]
+                          notes=["exposures are recorded placements in context, not proven use",
+                                 f"{self.decisions} decision record(s) with "
+                                 f"{sum(len(v) for v in self.relied_on.values())} reliance "
+                                 "edge(s)"]
                           + ([f"{self.sealed_total} of {len(self._ids)} memories have sealed "
                               "content; content rules (secrets, injection, contradictions, "
                               "copies) see only the others"] if self.sealed_total else []))
@@ -416,6 +440,8 @@ class NativeAdapter:
                 present=frozenset({"external_id", "revision", "tenant", "state", "created_by",
                                    "created_at", "parents"} | ({"content"} if content else set())),
                 extra={"exposures": stats.exposures if stats else 0,
+                       "relied_on_by": tuple(sorted(self.relied_on.get(
+                           (memory.id, memory.version), ()))),
                        "withdrawal_basis": self.state.withdrawal_basis.get(memory_id),
                        "erased": memory.content == ERASED_MARKER}))
         next_cursor = str(start + limit) if start + limit < len(self._ids) else None
