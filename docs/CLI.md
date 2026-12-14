@@ -641,6 +641,19 @@ Memories whose claim contradicts what the store knows: a corrected value restate
 Which tenants this store holds
 
 
+### `timemachine`
+
+Reconstruct a recorded decision: evidence available, exposed and omitted, policy, authorization, outcome; compare with now (read-only)
+
+- `action`: what to do
+- `ref`: a context receipt id (ctx_...) or action:<seq>; for timeline, an optional memory id
+- `--tenant`: tenant the decision belongs to (default tn_default)
+- `--agent`: list: only this agent's decisions
+- `--viewer`: export: principal the export is prepared for
+- `--include-content`: export: include content the viewer may read now (never erased content)
+- `--policy-id`: compare: the policy id in force now
+- `--json`: emit JSON
+
 ### `tour`
 
 The whole idea in sixty seconds: one fact, four agents, one correction

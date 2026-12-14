@@ -179,7 +179,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (37)
+## Experimental (39)
 
 - `memory_fabric.chaos`
 - `memory_fabric.chaos_cli`
@@ -214,6 +214,8 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.skills`
 - `memory_fabric.storage.__init__`
 - `memory_fabric.storage.postgres`
+- `memory_fabric.time_machine`
+- `memory_fabric.time_machine_cli`
 - `memory_fabric.tombstones`
 - `memory_fabric.tool_protocol`
 - `memory_fabric.trust`

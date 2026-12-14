@@ -64,6 +64,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md) | Scanner throughput and memory at 10k / 100k / 1M records, measured |
 | [CONTROL_PLANE.md](CONTROL_PLANE.md) | How the control plane fits around the store: every read, write and action path, deployment profiles, which record is authoritative, boundary contracts, delivery semantics and transaction states |
 | [GATEWAY.md](GATEWAY.md) | The Memory Security Gateway in front of a provider: modes, failures, coverage, provider compatibility |
+| [TIME_MACHINE.md](TIME_MACHINE.md) | Decision time machine: reconstruct a recorded decision, compare with now, counterfactual, export |
 | [CHAOS.md](CHAOS.md) | Seeded sandbox chaos scenarios: arms, faults, invariants, weakened controls, report format |
 | [POLICY_AS_CODE.md](POLICY_AS_CODE.md) | Memory policy as code: the bundle schema, refusal codes, deny-overrides precedence, registry lifecycle, grant binding |
 | [GATEWAY_LATENCY.md](GATEWAY_LATENCY.md) | Gateway latency over direct provider access and a hand-governed client, measured |

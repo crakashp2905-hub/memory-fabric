@@ -273,6 +273,17 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Limitation:** partition models a delayed correction, not two stores; storage_failure fails event writes in-process, not at the OS level.
 - **Limitation:** There is no overall safety score; each invariant is judged on its own and does not generalise to a deployment.
 
+### Reconstruct a recorded decision's evidence, omissions, policy and authorization from the log, and compare with now
+
+`decision.time_machine` — After an agent acted, I need to see exactly what it was given, what was left out and why, what authorised it, and which recorded dependency has changed since.
+
+- **Surfaces:** sdk: `time_machine.reconstruct`, cli: `timemachine`
+- **Code:** `src/memory_fabric/time_machine.py`, `src/memory_fabric/time_machine_cli.py`
+- **Tests:** `tests/test_time_machine.py`
+- **Limitation:** The query is stored only as a digest, so why an available memory was not a candidate cannot be reconstructed.
+- **Limitation:** The model's reasoning is never reconstructed; reports say so in `unknown`.
+- **Limitation:** Replay walks the whole log for each decision; no index by decision yet.
+
 
 ## Unsupported
 

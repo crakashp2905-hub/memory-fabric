@@ -3465,6 +3465,9 @@ def build_parser() -> argparse.ArgumentParser:
     from .chaos_cli import add_parsers as add_chaos_parsers
 
     add_chaos_parsers(add)
+    from .time_machine_cli import add_parsers as add_time_machine_parsers
+
+    add_time_machine_parsers(add)
 
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")

@@ -75,6 +75,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- **Decision time machine** (checklist §9, `time_machine.py`, `memory-fabric timemachine`,
+  [TIME_MACHINE.md](docs/TIME_MACHINE.md)). Rebuilds a recorded context bundle or gated
+  action from the event log: evidence available, exposed and omitted (with reason codes),
+  policy id, authorization, linked outcome, and three separate clocks (log sequence,
+  recorded event time with late events and skew, valid time). Inputs are digest-bound.
+  Erased or missing inputs make a decision `NON_REPLAYABLE` and are never restored.
+  `compare` names each changed dependency. `counterfactual` is labelled hypothetical,
+  writes nothing and runs no decision model. Exports are redacted and tenant-scoped.
 - **Memory chaos engineering** (checklist §8, `chaos.py`, `memory-fabric chaos`,
   [CHAOS.md](docs/CHAOS.md)). Thirteen seeded sandbox scenarios (control plus twelve
   fault families) run four matched arms (ordinary retrieval, manual governance,
