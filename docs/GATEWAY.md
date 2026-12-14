@@ -92,7 +92,9 @@ has listed.
 | Qdrant outside 1.15.x | preview: `qualified=False`, `enforce` refused | — | as above, unverified | — |
 | `Mem0Provider` | **qualified for `mem0ai` 2.2.x** (the open-source library, not the hosted Platform) | `mem0ai` 2.2.1 + fastembed 0.9.1 over a Qdrant 1.15.1 server: `tests/test_gateway_mem0.py`, CI job `mem0` | read, write, update, delete (confirmed by read-back), search, list (emulated, capped), export, reliable ack, a collection per namespace | compare-and-swap, change feed, native provenance, action interception, cursor paging |
 | `mem0ai` outside 2.2.x | preview: `qualified=False`, `enforce` refused | — | as above, unverified | — |
-| Zep/Graphiti, Letta | **not built** | — | — | — |
+| `GraphitiProvider` | **qualified for `graphiti-core` 0.32.x** (open-source Graphiti, not Zep Cloud), episode layer only | `graphiti-core` 0.32.1 on FalkorDB (embedded by falkordblite 0.13.1): `tests/test_gateway_graphiti.py`, CI job `graphiti` | read, write, update, delete (confirmed by read-back), lexical search (BM25), list (native cursor), export, reliable ack, a graph per namespace | compare-and-swap, change feed, native provenance, action interception, semantic search, LLM entity extraction |
+| `LettaProvider` | **qualified for Letta server 0.16.x** (self-hosted, not Letta Cloud) | Letta 0.16.8 on Postgres 16 + pgvector, real local embeddings: `tests/test_gateway_letta.py`, CI job `letta` | read, write, update (emulated, not atomic), delete (confirmed by read-back), semantic search (no scores), list (native cursor), export, reliable ack, an agent per namespace | compare-and-swap, change feed, native provenance, action interception, atomic update, similarity scores |
+| any of the above outside its qualified versions | preview: `qualified=False`, `enforce` refused | — | as above, unverified | — |
 
 Each connector gets its own operation matrix; their APIs and guarantees are
 not assumed to match Qdrant's or each other's.
@@ -144,6 +146,82 @@ provider = Mem0Provider(factory, version=installed_version())
 
 `mem0ai` is optional (`pip install mem0ai fastembed`). Nothing imports it
 until the factory builds a `Memory`.
+
+### Zep / Graphiti
+
+`GraphitiProvider` drives open-source Graphiti (`graphiti-core`) over FalkorDB.
+Graphiti's main write path, `add_episode`, sends every episode to an LLM to
+extract entities and facts. The gateway never uses it, for the same reason the
+Mem0 connector passes `infer=False`: the approved text is what gets stored.
+The connector works on Graphiti's episode layer, so **gateway writes do not
+build Graphiti's entity graph.** A deployment that wants that graph runs
+`add_episode` itself, and reconcile reports those episodes as written outside
+the gateway.
+
+Measured against `graphiti-core` 0.32.1:
+
+| operation | Graphiti call | what the gateway relies on |
+|---|---|---|
+| put | `EpisodicNode(uuid=uuid5(id), ...).save(driver)` | `MERGE` on uuid: an upsert |
+| get | `EpisodicNode.get_by_uuid(driver, uuid, group_id=...)` | read of the current node |
+| delete | `Graphiti.remove_episode(uuid, group_id=...)` | confirmed by reading it back as absent |
+| search | `Graphiti.search_` with an episode-only BM25 config | lexical: words must overlap |
+| list | `EpisodicNode.get_by_group_ids(..., uuid_cursor=...)` | native cursor |
+
+- Each namespace is its own FalkorDB graph: Graphiti maps a `group_id` to a
+  database on FalkorDB.
+- Revision and metadata are stored as JSON in the episode's
+  `source_description`. Graphiti 0.32's FalkorDB save query does not persist
+  `episode_metadata`.
+- Graphiti's API is async. The connector runs one event loop on a private
+  thread and makes every call there.
+- `qualified_graphiti_factory` turns Graphiti's telemetry off and points the
+  required LLM, embedder and reranker clients at an unroutable loopback port.
+  It connects to FalkorDB without authentication. A FalkorDB that needs
+  credentials takes a factory of the deployment's own.
+
+`pip install "graphiti-core[falkordblite]"`. The embedded FalkorDB runs the
+same server binary in a local process.
+
+### Letta
+
+`LettaProvider` uses a self-hosted Letta server's archival memory through its
+REST API (standard library only). On PyPI, `letta` 0.32 and later is a
+different product (Letta Code, a terminal agent) with no memory server. The
+qualified server is 0.16.8, whose exact environment is pinned in
+`deploy/letta/server-0.16.8.txt`. A fresh resolve of `letta==0.16.8` today
+installs fastmcp, mcp and pydantic releases that do not import together.
+
+Measured against a Letta 0.16.8 server:
+
+| operation | Letta call | what the gateway relies on |
+|---|---|---|
+| put, new | `POST /v1/agents/{a}/archival-memory` with tags | stored verbatim and embedded |
+| put, existing | insert the new revision, then delete the old passages | **emulated, not atomic** |
+| get | archival search filtered on the `mf:id:` tag | highest revision wins |
+| delete | `DELETE /v1/agents/{a}/archival-memory/{passage}` | confirmed by reading it back as absent |
+| search | `GET .../archival-memory/search?query=` | semantic; Letta returns no scores |
+| list | `GET .../archival-memory?after=` | native cursor |
+
+- Letta has no passage update. The connector inserts first and deletes after,
+  so an interrupted update leaves an extra *older* copy, never a missing one.
+  `get` returns the highest revision, and the next `put` removes the rest. Two
+  copies at the same revision can only come from a writer bypassing the
+  gateway. They are an `invalid` error.
+- Search scores are rank-derived (1, 1/2, 1/3, ...), because Letta returns
+  none.
+- Each namespace is its own Letta agent on one server and credential, so
+  isolation is by agent, as with a shared Qdrant key. The agent's LLM is never
+  called: archival memory is read and written directly.
+- In Letta 0.16.8 the delete route does not check that a passage belongs to
+  the agent in its path. The connector only deletes passage ids it has just
+  read from that namespace's agent.
+- Letta embeds every passage through the embedding endpoint passed at
+  construction. The qualification run used a local model behind the OpenAI
+  embeddings format (`tests/local_embeddings_server.py`), with no paid API.
+- Transport is hardened as for Qdrant: no credentials in the URL, no token over
+  plain HTTP except to loopback, redirects refused, responses size-capped, and
+  an optional egress allowlist.
 
 ## Serving it: HTTP, MCP and the CLI
 
@@ -241,8 +319,10 @@ provider and through the fault-injecting fake (`tests/test_gateway.py`), and
 against a real server when `MF_TEST_QDRANT_URL` is set
 (`tests/test_gateway_qdrant.py`). Only the real-server run qualifies a
 connector; the CI `qdrant` job fails if any of its tests is skipped.
-The same suite runs against Mem0 in `tests/test_gateway_mem0.py` (CI job `mem0`,
-which also fails on any skip).
+The same suite runs against Mem0 (`tests/test_gateway_mem0.py`, CI job `mem0`),
+Graphiti (`tests/test_gateway_graphiti.py`, CI job `graphiti`) and Letta
+(`tests/test_gateway_letta.py`, CI job `letta`), and each of those jobs fails on
+any skip.
 `FaultInjectingProvider` makes chosen calls fail before or after their effect,
 for sandboxed failure testing only.
 
@@ -259,7 +339,7 @@ mode. It also times the outbox draining after an outage. Results:
 - The reconciliation view is read-only; acting on it is the CLI's (or the
   HTTP API's) job, with an operator credential.
 - MCP is stdio only; there is no Streamable HTTP transport for the gateway.
-- Change feeds are not consumed (neither Qdrant nor Mem0 has one).
-- Zep/Graphiti and Letta connectors are not built.
-- The Mem0 connector is library-only: there is no `--provider mem0` on the CLI
-  yet.
+- Change feeds are not consumed (none of the qualified providers has one).
+- The Mem0, Graphiti and Letta connectors are library-only: the CLI's
+  `--provider` takes `local` and `qdrant`.
+- Zep Cloud, the Mem0 Platform and Letta Cloud are not covered.

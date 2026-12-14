@@ -306,6 +306,53 @@ jobs:
           if grep -q "skipped" graphiti.log; then echo "a Graphiti test was skipped" >&2; exit 1; fi
           grep -q "^OK" graphiti.log
 
+  letta:
+    # The Letta connector against a real Letta 0.16.8 server on Postgres +
+    # pgvector. Passages are embedded by a local model behind the OpenAI
+    # embeddings format (tests/local_embeddings_server.py); no paid API.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: letta
+          POSTGRES_PASSWORD: letta
+          POSTGRES_DB: letta
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U letta" --health-interval 2s
+          --health-timeout 5s --health-retries 30
+    env:
+      MF_TEST_LETTA_URL: http://127.0.0.1:8283
+      LETTA_TELEMETRY_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Letta server environment (exact pins)
+        run: |
+          python -m venv /tmp/letta
+          /tmp/letta/bin/pip install -q -r deploy/letta/server-0.16.8.txt
+      - name: Letta database migrations (from the 0.16.8 source; the wheel does not ship them)
+        run: |
+          PGPASSWORD=letta psql -h 127.0.0.1 -U letta -d letta -c "CREATE EXTENSION IF NOT EXISTS vector"
+          git clone -q --depth 1 --branch 0.16.8 https://github.com/letta-ai/letta /tmp/letta-src
+          cd /tmp/letta-src
+          LETTA_PG_URI=postgresql://letta:letta@127.0.0.1:5432/letta /tmp/letta/bin/alembic upgrade head
+      - name: Start the Letta server
+        run: |
+          LETTA_PG_URI="postgresql://letta:letta@127.0.0.1:5432/letta?sslmode=disable" \
+            nohup /tmp/letta/bin/letta server --host 127.0.0.1 --port 8283 > letta.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:8283/v1/health/ && exit 0; sleep 2; done
+          tail -50 letta.log; echo "letta did not become ready" >&2; exit 1
+      - run: python -m pip install -e ".[test]" "fastembed==0.9.1"
+      - name: Gateway contract on Letta (no skips allowed)
+        run: |
+          python -m unittest tests.test_gateway_letta -v 2>&1 | tee letta-test.log
+          if grep -q "skipped" letta-test.log; then echo "a Letta test was skipped" >&2; exit 1; fi
+          grep -q "^OK" letta-test.log
+
   faults:
     # The deterministic integrity fault matrix. Not a benchmark: it replays
     # exact fault schedules and asserts six invariants after every step, so a

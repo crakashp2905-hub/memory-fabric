@@ -41,6 +41,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- Graphiti connector (`gateway.graphiti_provider.GraphitiProvider`) for
+  open-source Graphiti (`graphiti-core` 0.32.x) over FalkorDB, on the episode
+  layer only. Approved text is stored verbatim, and no LLM extraction runs, so
+  gateway writes build no entity graph. Search is lexical (BM25), and each
+  namespace is its own graph. The full gateway contract passes on a real
+  FalkorDB (CI job `graphiti`).
+- Letta connector (`gateway.letta_provider.LettaProvider`) for a self-hosted
+  Letta 0.16.x server's archival memory over REST. Update is emulated
+  (insert, then delete) and documented as not atomic. Search is semantic with
+  rank-derived scores, and each namespace is its own agent. The full gateway
+  contract passes against a real Letta 0.16.8 on Postgres + pgvector with real
+  local embeddings (CI job `letta`). The server environment is pinned in
+  `deploy/letta/server-0.16.8.txt`.
+- `MemoryGateway.close()`.
 - Mem0 connector for the gateway (`gateway.mem0_provider.Mem0Provider`), over
   the open-source `mem0ai` library (2.2.x), not the hosted Platform. Its own
   operation matrix is in docs/GATEWAY.md. Writes use `infer=False`, so no LLM
