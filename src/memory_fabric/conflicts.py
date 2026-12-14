@@ -51,6 +51,7 @@ from __future__ import annotations
 
 __stability__ = "beta"
 
+import functools
 import os
 import re
 from typing import TYPE_CHECKING, Any, Sequence
@@ -146,6 +147,22 @@ class Claim(tuple):
 def claim(content: str, version: str | None = None) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
     """(identifiers, content words, numeric values) of a memory's text.
 
+    Parsing is pure in the text and the claim-identity version, so results are
+    memoised. `consensus.support` parses every memory in the store for each
+    result it badges; without the cache one recall cost about 120 ms of CPU on
+    a 200-memory store (CP02-09 capacity run, 2026-12-14).
+    """
+    return _claim_cached(content, version or CLAIM_IDENTITY)
+
+
+@functools.lru_cache(maxsize=32768)
+def _claim_cached(content: str, version: str) -> "Claim":
+    return _parse_claim(content, version)
+
+
+def _parse_claim(content: str, version: str) -> "Claim":
+    """The parser behind `claim`.
+
     A code written with a separator ("hoist H-14") used to be split into a
     word and a number, so the claim had **no identifier** and every check
     that needs one (`contradicts`, `validation`) passed it untested: an
@@ -186,7 +203,7 @@ def claim(content: str, version: str | None = None) -> tuple[frozenset[str], fro
 
     # Component identity is kept whole and before the codes are read, so a sensor on a
     # unit is a different subject from the unit's other sensors (W03-02, W03-04).
-    if (version or CLAIM_IDENTITY) != "v1":
+    if version != "v1":
         text = _SLASHED.sub(lambda m: f" {m.group(1)}-{m.group(2)} ", text)
         text = _QUALIFIER_PUNCT.sub(_designator, text)
         for match in _COMPOUND.finditer(text):

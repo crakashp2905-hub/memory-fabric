@@ -66,3 +66,22 @@ class Presentation(unittest.TestCase):
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
+
+
+class ClaimParsingIsMemoised(unittest.TestCase):
+    """CP02-09: `consensus.support` parses every memory per badged result."""
+
+    def test_the_same_text_parses_once_and_versions_stay_separate(self) -> None:
+        import memory_fabric.conflicts as conflicts
+
+        text = "On K/31's loop, valve V-3 holds at 4 bar"
+        self.assertIs(conflicts.claim(text), conflicts.claim(text))
+        self.assertEqual(conflicts.claim(text, "v1"), conflicts._parse_claim(text, "v1"))
+        self.assertEqual(conflicts.claim(text, "v2"), conflicts._parse_claim(text, "v2"))
+        old = conflicts.CLAIM_IDENTITY
+        try:
+            conflicts.CLAIM_IDENTITY = "v1"
+            self.assertEqual(conflicts.claim(text), conflicts._parse_claim(text, "v1"))
+        finally:
+            conflicts.CLAIM_IDENTITY = old
+        self.assertEqual(conflicts.claim(text).places, conflicts._parse_claim(text, "v2").places)
