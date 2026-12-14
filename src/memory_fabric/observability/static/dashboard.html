@@ -472,6 +472,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <div class="group">Governance</div>
     <button data-tab="lifecycle" aria-selected="false"><i aria-hidden="true">↻</i>Lifecycle</button>
     <button data-tab="posture" aria-selected="false"><i aria-hidden="true">⛨</i>Posture</button>
+    <button data-tab="gateway" aria-selected="false"><i aria-hidden="true">⇌</i>Gateway<span class="count" id="c-gateway"></span></button>
     <button data-tab="quality" aria-selected="false"><i aria-hidden="true">◈</i>Quality scorecard</button>
     <button data-tab="changes" aria-selected="false"><i aria-hidden="true">⑂</i>Changes<span class="count" id="c-changes"></span></button>
     <button data-tab="capabilities" aria-selected="false"><i aria-hidden="true">ⓘ</i>Capabilities &amp; limits</button>
@@ -713,6 +714,15 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <div id="posture-gaps"></div>
   </section>
 
+  <section id="tab-gateway" hidden>
+    <h2>Gateway reconciliation</h2>
+    <div class="note">Delivery and reconciliation state of the Memory Security Gateway, read
+      from its database read-only. Nothing here changes delivery: each item shows the command
+      that acts on it, which needs an operator credential. Provider health is not checked from
+      this page; run <code>memory-fabric gateway status</code>.</div>
+    <div id="gateway-body"></div>
+  </section>
+
   <section id="tab-search" hidden>
     <h2>Search the index</h2>
     <div class="note">
@@ -946,6 +956,47 @@ async function loadPosture() {
     <div class="card medium"><div class="card-head">${badge(g.id, "medium")}
       <span class="card-title">${esc(g.gap)}</span></div>
       ${g.mitigation ? `<div class="card-detail">${esc(g.mitigation)}</div>` : ""}</div>`).join("");
+}
+
+/* ---------- gateway ---------- */
+
+async function loadGateway() {
+  const g = await api("/api/gateway");
+  const body = $("gateway-body");
+  if (!g.configured) {
+    body.innerHTML = `<div class="card"><div class="card-detail">${esc(g.detail)}</div></div>`;
+    return;
+  }
+  const attention = g.needs_attention || [];
+  const dead = attention.filter((r) => r.state === "dead_letter").length;
+  $("c-gateway").textContent = dead ? String(dead) : "";
+  const states = Object.entries(g.outbox || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" · ") || "empty";
+  const sev = {dead_letter: "high", ambiguous: "medium", pending: "low"};
+  const ns = (g.namespaces || []).map((n) => {
+    const bad = Object.entries(n.counts).filter(([, v]) => v > 0);
+    const cls = !n.complete ? "high" : bad.length ? "medium" : "active";
+    return `<div class="card ${cls}"><div class="card-head">${badge(n.complete ? "complete" : "incomplete", cls)}
+      <span class="card-title">${esc(n.namespace)}</span></div>
+      <div class="card-detail">${n.in_sync} in sync; ${bad.length ? bad.map(([k, v]) => `${esc(k.replaceAll("_", " "))} ${v}`).join(", ") : "nothing to repair"}
+      ${n.error ? `<br>error: ${esc(n.error)}` : ""}
+      ${n.last_successful_sync_ms ? `<br><span class="sub">last full sync ${esc(new Date(n.last_successful_sync_ms).toISOString())}</span>` : ""}</div>
+      ${bad.length || !n.complete ? `<div class="sub"><code>${esc(n.action)}</code></div>` : ""}</div>`;
+  }).join("");
+  body.innerHTML = `<dl class="kv"><dt>Mode</dt><dd>${badge(g.mode, g.mode === "enforce" ? "active" : "medium")}</dd>
+      <dt>Outbox</dt><dd>${states}</dd></dl>
+    <h3>Needs an operator (${attention.length})</h3>
+    ${attention.length ? attention.map((r) => `<div class="card ${sev[r.state] || ""}"><div class="card-head">
+      ${badge(r.state.replaceAll("_", " "), sev[r.state] || "")}<span class="card-title">${esc(r.op)} ${esc(r.memory_id)} v${r.version}</span></div>
+      <div class="card-detail">tenant ${esc(r.tenant)}, ${r.attempts} attempt(s)${r.last_error ? `: ${esc(r.last_error)}` : ""}</div>
+      <div class="sub"><code>${esc(r.action)}</code></div></div>`).join("") : `<div class="sub">Nothing waiting.</div>`}
+    <h3>Last reconcile by namespace</h3>
+    ${g.never_reconciled ? `<div class="card medium"><div class="card-detail">Never reconciled: out-of-band changes at the provider are unknown. Run <code>memory-fabric gateway reconcile</code>.</div></div>` : ns}
+    <h3>Not seen by the gateway</h3>
+    <ul>${[...(g.unobserved_paths || []), ...(g.not_checked_here || [])].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h3>Recent gateway audit</h3>
+    <table><thead><tr><th>#</th><th>When</th><th>Kind</th><th>Actor</th></tr></thead><tbody>
+    ${(g.audit || []).slice(0, 20).map((a) => `<tr><td>${a.seq}</td><td>${esc(new Date(a.ts).toISOString())}</td><td>${esc(a.kind)}</td><td>${esc(a.actor)}</td></tr>`).join("")}
+    </tbody></table>`;
 }
 
 /* ---------- review ---------- */
@@ -1783,7 +1834,7 @@ async function loadCapabilities() {
 
 /* ---------- wiring ---------- */
 
-const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture",
+const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway",
   "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto"];
 const LOADERS = {
   value: loadValue,
@@ -1808,6 +1859,7 @@ const LOADERS = {
   replay: loadReplay,
   graph: loadGraph,
   agents: loadAgents,
+  gateway: loadGateway,
 };
 
 function showTab(name) {
@@ -2238,7 +2290,7 @@ const ROLE_TABS = {
   individual: ["value", "start", "notifications", "memories", "graph", "agents", "studio", "replay", "context", "compare", "quality", "proof", "howto"],
   lead: ["value", "notifications", "attention", "review", "memories", "graph", "agents", "replay", "actions", "context", "episodes", "quality", "compare", "proof", "howto"],
   reviewer: ["value", "notifications", "attention", "review", "memories", "search", "replay", "actions", "lifecycle", "changes", "quality", "proof", "howto"],
-  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "capabilities", "compare", "quality", "proof", "howto"],
+  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "capabilities", "compare", "quality", "proof", "howto"],
   developer: TABS,
 };
 function applyRole(role) {

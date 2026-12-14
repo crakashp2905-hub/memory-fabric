@@ -32,6 +32,7 @@ independent compliance validation.
 | [vega_cdm_demo.py](vega_cdm_demo.py) | A suggested cause, checked by deterministic replay, then a repaired decision (scripted advisor by default) | the research package: `pip install ./labs` |
 | [vega_next_demo.py](vega_next_demo.py) | A model proposal never lowers a verified hazard; inaction needs verified negative readings | the research package: `pip install ./labs` |
 | [gateway_provider.py](gateway_provider.py) | The Memory Security Gateway in front of a provider: governed write, an out-of-band record withheld in enforce mode, a correction, a refused action, reconcile and coverage | nothing (set `MF_QDRANT_URL` to use a real Qdrant) |
+| [gateway_http_mcp.py](gateway_http_mcp.py) | The gateway over HTTP and MCP: a write and search, the typed refusals a client gets back (no credential, a caller-set tenant, a missing permission, a browser origin, a malformed body), and the MCP tools | nothing |
 | [flagship_incident.py](flagship_incident.py) | The flagship incident (checklist §19): an obsolete maintenance policy spreads through a provider, three agents, a gated action and an offline peer; the scanner flags it, an incident contains it, the gateway withholds the stale copies, a stale action is refused while an unrelated one passes, and verification waits for the peer. The same workload on the bare provider with a manual fix is scored with the same counters | nothing |
 
 Shorter, task-sized snippets are in [docs/COOKBOOK.md](../docs/COOKBOOK.md).

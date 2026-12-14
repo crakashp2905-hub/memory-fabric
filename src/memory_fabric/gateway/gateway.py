@@ -238,11 +238,19 @@ class MemoryGateway:
         """
         try:
             principal = self.fabric.principals.verify(credential, self.fabric.now())
-            principal.require_permission(permission)
         except IdentityError as exc:
             raise self._refuse("unauthenticated", str(exc),
-                               "present a valid, unrevoked credential with the permission",
+                               "present a valid, unexpired, unrevoked credential",
                                actor=getattr(credential, "agent_id", "?")) from None
+        try:
+            principal.require_permission(permission)
+        except IdentityError as exc:
+            # A verified principal without the permission is a different
+            # failure with a different remedy; reporting it as an
+            # authentication failure sent operators looking at their keys.
+            raise self._refuse("permission_denied", str(exc),
+                               f"act as a principal whose role grants '{permission}'",
+                               actor=principal.agent_id) from None
         return principal
 
     def _check_fields(self, principal: Principal, request: Mapping[str, Any] | None) -> None:

@@ -87,7 +87,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 
 | document | for |
 |---|---|
-| [../SECURITY.md](../SECURITY.md) | The threat model, T1–T12 and gateway GW1–GW12, and how to report a vulnerability |
+| [../SECURITY.md](../SECURITY.md) | The threat model, T1–T12 and gateway GW1–GW13, and how to report a vulnerability |
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | The safety model |
 | [LIMITATIONS.md](LIMITATIONS.md) | What it does not do |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Every cryptographic and key-management decision, written for review |

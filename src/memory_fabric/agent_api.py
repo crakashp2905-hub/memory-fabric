@@ -65,7 +65,7 @@ from typing import Any, Callable, Mapping
 
 from .limits import LimitExceeded
 from .enforcement import ExposureToken, RiskLevel
-from .identity import Credential, IdentityError, ROLE_AGENT
+from .identity import Credential, IdentityError, ROLE_AGENT, ROLE_AUDITOR, ROLE_OPERATOR
 from .ids import new_ulid
 from .oidc import TokenVerifier
 from ._fabric.common import FabricError
@@ -100,10 +100,18 @@ class AgentEntry:
     agent_id: str
     tenant_id: str
     key: bytes
+    roles: tuple[str, ...] = (ROLE_AGENT,)
+
+
+_KNOWN_ROLES = frozenset({ROLE_AGENT, ROLE_OPERATOR, ROLE_AUDITOR})
 
 
 def load_agents(path: str) -> list[AgentEntry]:
-    """Read `agent_id:tenant_id:hex_key` lines; `#` comments and blanks ignored.
+    """Read `agent_id:tenant_id:hex_key[:roles]` lines; `#` comments and blanks ignored.
+
+    `roles` is optional, comma-separated, from agent, operator and auditor, and
+    defaults to agent. The agent API serves only the agent's narrow surface
+    whatever the roles; the gateway's administrative commands need operator.
 
     The keys are secrets: this file belongs on the server only, with owner-only
     permissions. Short keys and duplicates are refused.
@@ -116,9 +124,17 @@ def load_agents(path: str) -> list[AgentEntry]:
             if not line or line.startswith("#"):
                 continue
             parts = line.split(":")
-            if len(parts) != 3 or not all(p.strip() for p in parts):
-                raise ConfigurationError(f"{path}:{number}: expected agent_id:tenant_id:hex_key")
-            agent_id, tenant_id, hex_key = (p.strip() for p in parts)
+            if len(parts) not in (3, 4) or not all(p.strip() for p in parts):
+                raise ConfigurationError(
+                    f"{path}:{number}: expected agent_id:tenant_id:hex_key[:roles]")
+            agent_id, tenant_id, hex_key = (p.strip() for p in parts[:3])
+            roles = tuple(r.strip() for r in parts[3].split(",")) if len(parts) == 4 else (
+                ROLE_AGENT,)
+            unknown = sorted(set(roles) - _KNOWN_ROLES)
+            if unknown or not all(roles):
+                raise ConfigurationError(
+                    f"{path}:{number}: unknown role(s) {unknown}; use "
+                    f"{', '.join(sorted(_KNOWN_ROLES))}")
             try:
                 key = bytes.fromhex(hex_key)
             except ValueError:
@@ -131,7 +147,7 @@ def load_agents(path: str) -> list[AgentEntry]:
             if agent_id in seen:
                 raise ConfigurationError(f"{path}:{number}: duplicate agent {agent_id!r}")
             seen.add(agent_id)
-            entries.append(AgentEntry(agent_id, tenant_id, key))
+            entries.append(AgentEntry(agent_id, tenant_id, key, roles))
     if not entries:
         raise ConfigurationError(f"{path}: no agents defined")
     return entries
@@ -140,7 +156,7 @@ def load_agents(path: str) -> list[AgentEntry]:
 def register_all(service: MemoryService, entries: list[AgentEntry]) -> None:
     for entry in entries:
         service.register_agent(entry.agent_id, key=entry.key,
-                               tenant_id=entry.tenant_id, roles=(ROLE_AGENT,))
+                               tenant_id=entry.tenant_id, roles=entry.roles)
 
 
 def encode_credential(credential: Credential) -> str:

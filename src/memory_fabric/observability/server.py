@@ -20,6 +20,7 @@ __stability__ = "beta"
 import hashlib
 import json
 import re
+import sqlite3
 import threading
 import time
 from collections import deque
@@ -361,6 +362,24 @@ class Api:
                 from .control import graph
 
                 return graph(f, limit=min(_int(params, "limit", 400) or 400, 2000))
+
+            case ["gateway"]:
+                # The gateway's own database, opened read-only; the provider
+                # is not called from here.
+                import os
+
+                from ..gateway.serving import snapshot
+
+                path = os.environ.get("MEMORY_FABRIC_GATEWAY_DB")
+                if not path:
+                    return {"configured": False,
+                            "detail": "No gateway is configured for this dashboard. Start it "
+                                      "with `serve --gateway-db PATH` to show delivery and "
+                                      "reconciliation state."}
+                try:
+                    return {"configured": True, **snapshot(path)}
+                except (FileNotFoundError, sqlite3.Error) as exc:
+                    return {"configured": False, "detail": f"gateway database unreadable: {exc}"}
 
             case ["agents"]:
                 from .control import agents

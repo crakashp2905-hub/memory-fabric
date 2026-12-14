@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 ## [Unreleased]
 
 ### Security
+- The gateway reported a valid credential that lacked a permission as
+  `unauthenticated`, so an agent calling `correct` or `reconcile` was told its
+  credential was bad. It is now `permission_denied`, naming the permission.
 - F24: `adapters.transcripts.ingest_transcript` records each transcript with its
   own origin (`ingested_from: transcript:<task_id>#<episode id>`) unless the
   caller names one. One transcript flagged by the ingest screen no longer marks
@@ -38,6 +41,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- Mem0 connector for the gateway (`gateway.mem0_provider.Mem0Provider`), over
+  the open-source `mem0ai` library (2.2.x), not the hosted Platform. Its own
+  operation matrix is in docs/GATEWAY.md. Writes use `infer=False`, so no LLM
+  rewrites approved text. `list` is emulated and refuses rather than truncates.
+  Duplicate gateway ids written outside the gateway are an error, not a guess.
+  The whole gateway contract passes against a real Mem0 over Qdrant
+  (`tests/test_gateway_mem0.py`, CI job `mem0`, no skips allowed). `mem0ai` is
+  optional and imported only when used.
 - Real-data validation on LongMemEval `s` (research/SCORECARD.md §2e):
   Q1 (end-to-end QA against a vector store and an oracle; abandoned at the
   registered headroom gate, H = 0.040), U1 (H4c on real knowledge updates;
@@ -107,6 +118,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   connector is qualified for 1.15.x against a real 1.15.1 server, in the new
   CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
   are not built.
+- The gateway over HTTP, MCP and the CLI: `memory-fabric gateway serve | mcp |
+  status | deliver | reconcile | retry | mode | issue`
+  (`gateway/serving.py`, `gateway/cli.py`). HTTP keeps the agent API's
+  transport rules; MCP exposes write, search and correct and no
+  administrative tool. A **Gateway** tab in the Control Center
+  (`serve --gateway-db`) shows delivery and reconciliation state, read-only,
+  with the command for each item. `examples/gateway_http_mcp.py`; the
+  `fresh-machine` CI job runs it and the CLI's refusal from the installed wheel.
+- The agents file takes an optional fourth field of roles
+  (`agent_id:tenant_id:hex_key:agent,operator`); unknown roles are refused.
 - `tools/gate_report.py`: the release report by gate (R0–R8), written to
   `docs/product/completion/GATE_REPORT.md` from the completion ledger. A gate
   passes only when every task in it is DONE or not applicable; any FAILED task

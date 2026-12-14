@@ -48,7 +48,7 @@ Publication still waits on the gates in
   `RecursionError`, and it reports rows over 1 MiB as malformed.
 - The release bundle's SBOM is built from `uv.lock` and is now accompanied by
   an **unsigned** SLSA provenance statement. Artifacts are not signed.
-- Gateway threat model: SECURITY.md GW1–GW12. Support and end-of-life policy:
+- Gateway threat model: SECURITY.md GW1–GW13. Support and end-of-life policy:
   [SUPPORT.md](SUPPORT.md).
 
 Every change is listed in the [CHANGELOG](../CHANGELOG.md).

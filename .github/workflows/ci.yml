@@ -259,6 +259,34 @@ jobs:
           python -m unittest tests.test_gateway_qdrant tests.test_gateway_tenants -v 2>&1 | tee qdrant.log
           if grep -q "skipped" qdrant.log; then echo "a Qdrant test was skipped" >&2; exit 1; fi
 
+  mem0:
+    # The Mem0 connector against the real `mem0ai` library at the qualified
+    # version, storing into a real Qdrant. No paid API: embeddings are local
+    # (fastembed) and the connector never asks Mem0 to call an LLM.
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.15.1
+        ports: ["6333:6333"]
+    env:
+      MF_TEST_QDRANT_URL: http://localhost:6333
+      MEM0_TELEMETRY: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[test]" "mem0ai==2.2.1" "fastembed==0.9.1"
+      - name: Wait for the server
+        run: |
+          for i in $(seq 1 60); do curl -sf http://localhost:6333/readyz && exit 0; sleep 1; done
+          echo "qdrant did not become ready" >&2; exit 1
+      - name: Gateway contract on Mem0 (no skips allowed)
+        run: |
+          python -m unittest tests.test_gateway_mem0 -v 2>&1 | tee mem0.log
+          if grep -q "skipped" mem0.log; then echo "a Mem0 test was skipped" >&2; exit 1; fi
+          grep -q "^OK" mem0.log
+
   faults:
     # The deterministic integrity fault matrix. Not a benchmark: it replays
     # exact fault schedules and asserts six invariants after every step, so a

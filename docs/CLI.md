@@ -258,6 +258,12 @@ WRITES: deprecate a memory
 - `--actor`: who is making this change; recorded in the audit trail
 - `--reason`: why, recorded with the change
 
+### `gateway`
+
+Run and operate the Memory Security Gateway (serve, mcp, status, deliver, reconcile, retry, mode, issue)
+
+- `gateway_command`: what to do with the gateway
+
 ### `import`
 
 WRITES: import another store's export (JSON list or JSONL: Mem0, LangChain documents, plain content) as private candidates waiting for review
@@ -554,6 +560,7 @@ Start the read-only web dashboard
 - `--host`: bind address (default 127.0.0.1). Anything else needs authentication.
 - `--port`: TCP port to listen on
 - `--quiet`: do not log requests
+- `--gateway-db`: show this gateway database's delivery and reconciliation state (opened read-only)
 - `--token`: fixed session token; a random one is generated if omitted. Also read from $MEMORY_FABRIC_TOKEN, which keeps it out of the process list.
 - `--no-auth`: serve without authentication; refused unless bound to loopback
 - `--allowed-host`: extra Host header value to accept; repeatable. Needed when reaching the server by a name or address other than localhost.

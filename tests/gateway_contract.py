@@ -165,6 +165,15 @@ class GatewayContract:
             self.gateway.write(self.agent, "x", idempotency_key="r")
         t.assertEqual(refused.exception.refusal.code, "unauthenticated")
 
+    def test_a_missing_permission_is_not_reported_as_bad_credentials(self) -> None:
+        t: unittest.TestCase = self  # type: ignore[assignment]
+        w = self.gateway.write(self.agent, "Invoices are paid net 30", idempotency_key="p")
+        assert w.memory_id is not None
+        with t.assertRaises(GatewayRefused) as refused:
+            self.gateway.correct(self.agent, w.memory_id, reason="agents cannot correct")
+        t.assertEqual(refused.exception.refusal.code, "permission_denied")
+        t.assertIn("correct", refused.exception.refusal.remedy)
+
     # --- protected actions -------------------------------------------------
 
     def test_protected_action_on_stale_evidence_refuses(self) -> None:

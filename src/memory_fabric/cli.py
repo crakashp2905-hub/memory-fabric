@@ -810,6 +810,9 @@ def cmd_serve(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     if access_log == "-":
         access_log = None
 
+    if args.gateway_db:
+        # Read by the dashboard's /api/gateway route, read-only.
+        os.environ["MEMORY_FABRIC_GATEWAY_DB"] = os.path.abspath(args.gateway_db)
     manager = _start_manager(fabric, args)
     try:
         serve(fabric, host=args.host, port=args.port, quiet=args.quiet, auth=config,
@@ -3219,6 +3222,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--quiet", action="store_true", help="do not log requests")
+    p.add_argument("--gateway-db", default=None,
+                   help="show this gateway database's delivery and reconciliation state "
+                        "(opened read-only)")
     p.add_argument(
         "--token",
         help=f"fixed session token; a random one is generated if omitted. "
@@ -3394,6 +3400,9 @@ def build_parser() -> argparse.ArgumentParser:
     from .incidents_cli import add_parsers as add_incident_parsers
 
     add_incident_parsers(add)
+    from .gateway.cli import add_parsers as add_gateway_parsers
+
+    add_gateway_parsers(add)
 
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")
