@@ -102,6 +102,7 @@ def _reason_groups(codes: list[str]) -> list[dict[str, Any]]:
     from ..reasons import fix, say
 
     evidence_codes = {"no_supporting_evidence", "insufficient_independent_support",
+                      "independence_unknown",
                       "certificate_required", "certificate_too_large"}
     policy_codes = {"unknown_tool", "tool_not_granted", "execute_permission_missing",
                     "human_approval_required", "approval_invalid", "credential_invalid",

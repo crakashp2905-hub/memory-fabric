@@ -42,14 +42,22 @@ original store and id (`global_ref`). So the dependency survives the hop.
   corroboration that was real. S2 measures this cost as a family of its own
   rather than leaving it out.
 
-Opt-in. Nothing in retrieval or the firewall calls this yet. AGENTS.md
-principle 9 applies: that waits on S2's result.
+## Where it is used
+
+S2 did not support counting an exposed author's report as a copy: that
+blocks a quarter of real second reports. So the action path uses
+`Independence.corroboration`, which says neither: an exposed author's report,
+or an import whose author's exposures were never recorded here, is *unknown*.
+It is reported, and it never counts towards a certificate's
+`min_independent_sources` (`certificates.py`, reason `independence_unknown`).
+Retrieval and the firewall still do not call this.
 """
 
 from __future__ import annotations
 
 __stability__ = "beta"  # promoted 2026-11-29: imported by `federation.py` (stable) and `consensus.py` (beta); see qualification/experimental-promotion-2026-11-29.json
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Iterable, Sequence
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -59,6 +67,45 @@ Ref = tuple[str, str]
 """(store id, memory id) of an original observation, the same in every store."""
 
 ORIGIN_KEY = "federation"
+
+# Why a member's independence is unknown rather than established.
+AUTHOR_EXPOSED = "author_exposed"
+"""Its author had been shown another member's evidence first. It may be a
+paraphrase or an independent observation; S2 showed the store cannot tell
+which (docs/research/results/s2-launder-sim.md), so it says neither."""
+EXPOSURE_UNOBSERVED = "exposure_unobserved"
+"""An import whose author worked where this store keeps no exposure record (a
+transcript, a document, a migrated record, a peer that sent no
+`informed_by`). What it was written from is not known."""
+SAME_ORIGIN = "same_origin"
+"""A copy, a derivation or an import of another member's original."""
+
+
+@dataclass(frozen=True)
+class Corroboration:
+    """How many independent sources a set of memories amounts to, and why.
+
+    `independent` holds one member per original that counts. `dependent`
+    holds members recognised as the same original as a counted one. `unknown`
+    holds members whose independence the store cannot establish, with the
+    reason: they are reported, and never counted as corroboration.
+    """
+
+    independent: tuple[str, ...]
+    dependent: tuple[tuple[str, str], ...]
+    unknown: tuple[tuple[str, str], ...]
+
+    @property
+    def count(self) -> int:
+        """Independent sources, at least one whenever there is any evidence."""
+        if self.independent:
+            return len(self.independent)
+        return 1 if self.unknown or self.dependent else 0
+
+    def to_json(self) -> dict[str, object]:
+        return {"count": self.count, "independent": list(self.independent),
+                "dependent": [list(d) for d in self.dependent],
+                "unknown": [list(u) for u in self.unknown]}
 
 
 def global_ref(fabric: "MemoryFabric", memory_id: str) -> Ref:
@@ -126,6 +173,53 @@ class Independence:
         if a == b:
             return True
         return a in self.informed_by(right) or b in self.informed_by(left)
+
+    def observed(self, memory_id: str) -> bool:
+        """Whether this store can see what the memory's author was shown."""
+        from .model import ProvenanceMethod
+
+        memory = self.fabric.state.memories[memory_id]
+        origin = memory.context.get(ORIGIN_KEY)
+        if isinstance(origin, dict):
+            return "informed_by" in origin
+        return memory.provenance.method is not ProvenanceMethod.IMPORTED
+
+    def corroboration(self, memory_ids: Sequence[str]) -> Corroboration:
+        """Classify each member: independent, dependent or unknown.
+
+        Unlike `sources`, which counts an exposed author's report as a copy,
+        this does not decide either way: an exposed author, or an author whose
+        exposures were never recorded here, is `unknown`. Unknown members add
+        nothing to the count, so a requirement of two independent sources is
+        never met by a paraphrase, a summary or an import whose equivalence
+        the store failed to recognise.
+        """
+        ids = list(dict.fromkeys(memory_ids))
+        ordered = sorted(ids, key=lambda m: self.fabric.state.created_seq.get(m, 0))
+        refs = {m: global_ref(self.fabric, m) for m in ids}
+        independent: dict[Ref, str] = {}
+        dependent: list[tuple[str, str]] = []
+        unknown: list[tuple[str, str]] = []
+        for m in ordered:
+            if refs[m] in independent:
+                dependent.append((m, SAME_ORIGIN))
+                continue
+            others = {refs[o] for o in ids if refs[o] != refs[m]}
+            if self.informed_by(m) & others:
+                unknown.append((m, AUTHOR_EXPOSED))
+            elif not self.observed(m):
+                unknown.append((m, EXPOSURE_UNOBSERVED))
+            else:
+                independent[refs[m]] = m
+        # An unknown member that shares an original with a counted one is a
+        # recognised copy after all.
+        still: list[tuple[str, str]] = []
+        for m, why in unknown:
+            if refs[m] in independent:
+                dependent.append((m, SAME_ORIGIN))
+            else:
+                still.append((m, why))
+        return Corroboration(tuple(independent.values()), tuple(dependent), tuple(still))
 
     def sources(self, memory_ids: Sequence[str]) -> list[str]:
         """The members that count as independent sources, one per original.

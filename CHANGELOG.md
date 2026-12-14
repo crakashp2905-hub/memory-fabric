@@ -9,11 +9,45 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - The gateway reported a valid credential that lacked a permission as
   `unauthenticated`, so an agent calling `correct` or `reconcile` was told its
   credential was bad. It is now `permission_denied`, naming the permission.
+- Authority and corroboration can no longer be laundered by rewording
+  (CP02-04). An agent shown untrusted content before writing a memory with no
+  recorded parent carries the soft reason `exposed_to_untrusted`; a
+  transcript, document section or migrated record carries `imported` like a
+  peer's import. Both need an elevation by someone other than the author
+  before they back a protected action. A certificate's
+  `min_independent_sources` now counts with `Independence.corroboration`: a
+  report by an author shown the other evidence, or an import whose author's
+  exposures were not recorded, is unknown and not counted, and the refusal adds
+  `independence_unknown`. `tests/test_laundering.py`.
+- The capability registry lists the health scan, blast radius and incident
+  workflow (available) and the provider gateway (experimental), each with its
+  registered limits, and the Control Center shows those limits on the Health
+  scan, Blast radius, Incidents and Gateway views (CP02-11). The package job
+  also builds the sdist and installs it into a fresh venv (CP02-10).
+- `erasure_scope` names conclusions derived from an erased memory
+  (`derived_not_erased`). Summaries are erased with their source; a derived
+  conclusion is its author's own memory and is not erased automatically, but
+  it may restate the erased text, so the answer now lists it for review
+  instead of leaving it out (CP02-07). `tests/test_erasure_surfaces.py` also
+  checks that event exports, `show`, `lineage`, `search` and the ledger export
+  hold no erased text after the erasure.
+- Restoring a backup taken before a correction no longer brings the corrected
+  memory back (CP02-06). `export-erasure-ledger` writes format 2, which also
+  lists withdrawn memory ids, versions and states (no content); `restore`
+  quarantines each one still active in the backup, which contests what rests
+  on it. A format 1 ledger is still accepted, with a warning that corrections
+  are not reconciled. `tests/test_correction_paths.py` also covers two
+  operators correcting at once and corrections from two processes.
+- Protected-action contract checks across time and restarts (CP02-05): a
+  corrected premise voids an issued grant, a used grant stays used after a
+  restart, an approval does not transfer across tenants or to the actor, and
+  `docs/ACTION_GRANT_BINDING.md` now states external-effect ambiguity and how
+  to reconcile an uncertain outcome. `tests/test_action_contract.py`.
 - F24: `adapters.transcripts.ingest_transcript` records each transcript with its
   own origin (`ingested_from: transcript:<task_id>#<episode id>`) unless the
   caller names one. One transcript flagged by the ingest screen no longer marks
   the ingesting agent as a hostile source, so its other transcripts stay
-  trusted and actionable. On real chat histories the old behaviour hid 28% of
+  visible and are not discredited. On real chat histories the old behaviour hid 28% of
   users' memory; the same per-session attribution measured +0.621
   [+0.455, +0.788] on the affected histories (LV3).
 - Current-format OpenAI keys (`sk-proj-`, `sk-svcacct-`, `sk-admin-`) and GitHub
@@ -41,6 +75,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- **Memory policy as code** (checklist §7, `policy_code.py`, `memory-fabric policy`,
+  [POLICY_AS_CODE.md](docs/POLICY_AS_CODE.md)). Versioned JSON bundles
+  (`memory-fabric.policy/1`) compile to the existing `ActionPolicy`/`ToolRule` and
+  store settings; there is no second engine. Validation refuses unknown fields, bad
+  types and durations, duplicated keys, wildcards and anything that weakens an
+  invariant, each with a stable code. Bundles merge deny-overrides, deterministically
+  and explainably. A SQLite registry handles propose, approve (not by the proposer),
+  signed activation, rollback as a new revision, and expiry that fails closed. Dry runs
+  show the diff, the affected scope, the grants voided and a simulation over recorded
+  decisions. The `personal`/`team`/`regulated` templates are tested equal to `presets`.
+  The dashboard gains a read-only Policies tab.
+- Grants are now bound to the policy they were issued under (`grant_policy_binding`):
+  after a policy change a pending grant is refused with `grant_binding_mismatch`.
 - Scanner rule MF-DEP-002: a withdrawn record that recorded decisions relied
   on is a verified high finding. A native store without decision records gets
   an explicit MF-COV-002 "unknown, not safe" for that check.

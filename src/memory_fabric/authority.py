@@ -65,6 +65,7 @@ INSTRUCTION = "instruction_ancestor"
 TOOL_OUTPUT = "external_origin"
 IMPORTED = "imported"
 ORIGIN_FLOOR = "origin_store_floor"
+EXPOSED_TO_UNTRUSTED = "exposed_to_untrusted"
 HARD = frozenset({WITHDRAWN, CONTESTED, HOSTILE_SOURCE, INSTRUCTION})
 
 
@@ -128,10 +129,55 @@ def _origin(fabric: "MemoryFabric", memory: Any, first: Any) -> str:
 def of(fabric: "MemoryFabric", memory_id: str) -> Authority:
     """The origin-bound authority of a memory's current version."""
     from . import hindsight
-    from .model import LifecycleState, WITHDRAWN_STATES
 
-    hostile = hindsight.discredited_authors(fabric, hindsight.HOSTILE)
-    elevations = _elevations(fabric)
+    seen_by: dict[str, list[tuple[int, str]]] = {}
+    for record in fabric.state.exposures:
+        if record.exposed and record.agent_id is not None:
+            seen_by.setdefault(record.agent_id, []).append((record.seq, record.memory_id))
+    walk = _Walk(hindsight.discredited_authors(fabric, hindsight.HOSTILE),
+                 _elevations(fabric), seen_by, {}, set())
+    return _of(fabric, memory_id, walk)
+
+
+@dataclass
+class _Walk:
+    hostile: Any
+    elevations: dict[tuple[str, int], str]
+    seen_by: dict[str, list[tuple[int, str]]]
+    memo: dict[str, Authority]
+    active: set[str]
+
+
+def _exposed_untrusted(fabric: "MemoryFabric", node: Any, walk: _Walk) -> str | None:
+    """An untrusted memory this source's author was shown before writing it.
+
+    A source with no recorded parent can still be a paraphrase of something
+    its author read. The store cannot tell a paraphrase from an independent
+    observation (S2, docs/research/results/s2-launder-sim.md), so it does not
+    guess: an author shown untrusted content before writing carries a soft
+    reason, which an approver other than the author can lift with
+    `MemoryFabric.elevate`. Without it, rewording an injected note or a tool
+    output in an agent's own words would launder it to `unverified`.
+    """
+    created = fabric.state.created_seq.get(node.id, 0)
+    for seq, seen in walk.seen_by.get(str(node.provenance.created_by), ()):
+        if seq >= created or seen == node.id or seen in walk.active:
+            continue
+        if seen not in fabric.state.memories:
+            continue
+        if _of(fabric, seen, walk).trust == UNTRUSTED:
+            return seen
+    return None
+
+
+def _of(fabric: "MemoryFabric", memory_id: str, walk: _Walk) -> Authority:
+    from . import hindsight
+    from .model import LifecycleState, ProvenanceMethod, WITHDRAWN_STATES
+
+    if memory_id in walk.memo:
+        return walk.memo[memory_id]
+    walk.active.add(memory_id)
+    hostile, elevations = walk.hostile, walk.elevations
     memory = fabric.state.memories[memory_id]
 
     reasons: dict[str, str] = {}
@@ -179,6 +225,14 @@ def of(fabric: "MemoryFabric", memory_id: str) -> Authority:
                     reasons.setdefault(INSTRUCTION, current)
         if source.startswith(EXTERNAL_PREFIXES):
             reasons.setdefault(TOOL_OUTPUT, current)
+        if not isinstance(fed, Mapping) and node.provenance.method is ProvenanceMethod.IMPORTED:
+            # A transcript, a document or a migrated record: written somewhere
+            # this store never saw, so it is an import like a peer's.
+            reasons.setdefault(IMPORTED, current)
+        if is_source and not isinstance(fed, Mapping) and EXPOSED_TO_UNTRUSTED not in reasons:
+            tainted = _exposed_untrusted(fabric, node, walk)
+            if tainted is not None:
+                reasons.setdefault(EXPOSED_TO_UNTRUSTED, tainted)
         # An ancestor elevated at its current version vouches for its soft
         # reasons only; everything above it is still walked for hard ones.
         stack.extend(parents)
@@ -198,11 +252,14 @@ def of(fabric: "MemoryFabric", memory_id: str) -> Authority:
         trust = UNTRUSTED
     else:
         trust = UNVERIFIED
-    return Authority(memory_id=memory_id, version=memory.version, kind=own_kind, trust=trust,
-                     origins=tuple(sorted(origins)), transformed_by=tuple(sorted(transformers)),
-                     reasons=tuple(sorted(reasons)),
-                     elevated_by=elevated_by if trust == ELEVATED else None,
-                     via=dict(sorted(reasons.items())))
+    result = Authority(memory_id=memory_id, version=memory.version, kind=own_kind, trust=trust,
+                       origins=tuple(sorted(origins)), transformed_by=tuple(sorted(transformers)),
+                       reasons=tuple(sorted(reasons)),
+                       elevated_by=elevated_by if trust == ELEVATED else None,
+                       via=dict(sorted(reasons.items())))
+    walk.active.discard(memory_id)
+    walk.memo[memory_id] = result
+    return result
 
 
 def _elevations(fabric: "MemoryFabric") -> dict[tuple[str, int], str]:

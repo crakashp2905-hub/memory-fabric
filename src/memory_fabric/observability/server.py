@@ -381,6 +381,31 @@ class Api:
                 except (FileNotFoundError, sqlite3.Error) as exc:
                     return {"configured": False, "detail": f"gateway database unreadable: {exc}"}
 
+            case ["policies"]:
+                # The policy registry, opened read-only. The dashboard shows and
+                # explains policy; proposing and approving happen in the CLI/API.
+                import os
+
+                from ..policy_code import PolicyError, PolicyRegistry
+                from ..policy_code import snapshot as policy_snapshot
+
+                path = os.environ.get("MEMORY_FABRIC_POLICY_REGISTRY")
+                key_file = os.environ.get("MEMORY_FABRIC_POLICY_KEY_FILE")
+                if not path or not key_file:
+                    return {"configured": False,
+                            "detail": "No policy registry is configured for this dashboard. "
+                                      "Start it with `serve --policy-registry PATH` and "
+                                      "MEMORY_FABRIC_POLICY_KEY_FILE set."}
+                try:
+                    key = Path(key_file).read_bytes().strip()
+                    with PolicyRegistry(path, signing_key=key, read_only=True) as registry:
+                        return {"configured": True,
+                                **policy_snapshot(registry, _one(params, "tenant"), f)}
+                except (OSError, ValueError, sqlite3.Error) as exc:
+                    detail = exc.to_json() if isinstance(exc, PolicyError) else str(exc)
+                    return {"configured": False,
+                            "detail": f"policy registry unreadable: {detail}"}
+
             case ["blast", raw] | ["blast", raw, "export"]:
                 # Read-only, content-free: ids, versions, reasons. Copies the gateway
                 # delivered to a provider are joined when a gateway is configured.

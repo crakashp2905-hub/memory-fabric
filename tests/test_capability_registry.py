@@ -19,7 +19,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "product" / "capabilities.json").read_text(encoding="utf-8"))
-CLI = (ROOT / "src" / "memory_fabric" / "cli.py").read_text(encoding="utf-8")
+# Subcommands registered by their own modules (`add_parsers`) count too.
+CLI = "\n".join((ROOT / "src" / "memory_fabric" / rel).read_text(encoding="utf-8") for rel in (
+    "cli.py", "scanner/cli.py", "incidents_cli.py", "gateway/cli.py",
+    "policy_cli.py"))
 MCP = (ROOT / "src" / "memory_fabric" / "adapters" / "mcp.py").read_text(encoding="utf-8")
 SERVER = (ROOT / "src" / "memory_fabric" / "observability" / "server.py").read_text(encoding="utf-8")
 
@@ -75,6 +78,22 @@ class Registry(unittest.TestCase):
                 if s.get("dashboard"):
                     head = s["dashboard"].split("/")[0]
                     self.assertIn(f'"{head}"', SERVER)
+
+    def test_product_views_show_their_registered_limits(self) -> None:
+        html = (ROOT / "src" / "memory_fabric" / "observability" / "static" /
+                "dashboard.html").read_text(encoding="utf-8")
+        by_id = {c["id"]: c for c in DATA["capabilities"]}
+        slots = re.findall(r'<section id="tab-([a-z-]+)".*?</section>', html, flags=re.S)
+        placed = dict(re.findall(
+            r'<section id="tab-([a-z-]+)"(?:(?!</section>).)*?data-capability="([a-z_.]+)"',
+            html, flags=re.S))
+        for tab, cap in (("scan", "health.scan.readonly"), ("blast", "incident.blast_radius"),
+                         ("incidents", "incident.lifecycle"), ("gateway", "gateway.provider")):
+            with self.subTest(tab=tab):
+                self.assertIn(tab, slots)
+                self.assertEqual(placed.get(tab), cap)
+                self.assertTrue(by_id[cap]["limitations"])
+        self.assertIn("fillLimits($(\"tab-\" + name))", html)
 
     def test_the_generated_page_is_current(self) -> None:
         done = subprocess.run([sys.executable, str(ROOT / "tools" / "gen_capabilities.py"),

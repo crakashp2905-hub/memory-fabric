@@ -481,6 +481,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <button data-tab="lifecycle" aria-selected="false"><i aria-hidden="true">↻</i>Lifecycle</button>
     <button data-tab="posture" aria-selected="false"><i aria-hidden="true">⛨</i>Posture</button>
     <button data-tab="gateway" aria-selected="false"><i aria-hidden="true">⇌</i>Gateway<span class="count" id="c-gateway"></span></button>
+    <button data-tab="policies" aria-selected="false"><i aria-hidden="true">§</i>Policies<span class="count" id="c-policies"></span></button>
     <button data-tab="scan" aria-selected="false"><i aria-hidden="true">✚</i>Health scan<span class="count" id="c-scan"></span></button>
     <button data-tab="blast" aria-selected="false"><i aria-hidden="true">◎</i>Blast radius</button>
     <button data-tab="incidents" aria-selected="false"><i aria-hidden="true">⚑</i>Incidents<span class="count" id="c-incidents"></span></button>
@@ -731,7 +732,19 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       from its database read-only. Nothing here changes delivery: each item shows the command
       that acts on it, which needs an operator credential. Provider health is not checked from
       this page; run <code>memory-fabric gateway status</code>.</div>
+    <div class="cap-limits" data-capability="gateway.provider"></div>
     <div id="gateway-body"></div>
+  </section>
+
+  <section id="tab-policies" hidden>
+    <h2>Policies</h2>
+    <div class="note">The memory policy in force, how each setting was decided, and what each
+      open proposal would change, read from the policy registry read-only. Proposing,
+      approving and rolling back happen with <code>memory-fabric policy</code>, by a
+      registered approver who is not the proposer.</div>
+    <div class="cap-limits" data-capability="policy.code"></div>
+    <label>Tenant <input id="policies-tenant" placeholder="global" size="16"></label>
+    <div id="policies-body"></div>
   </section>
 
   <section id="tab-scan" hidden>
@@ -740,6 +753,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       report holds no memory content, and this page shows an allowlisted subset of each finding.
       Suspected findings are candidates for review, not verdicts. Triage changes are made with
       the command shown on each finding.</div>
+    <div class="cap-limits" data-capability="health.scan.readonly"></div>
     <div class="filters">
       <select id="scan-severity" aria-label="Filter findings by severity"><option value="">any severity</option></select>
       <select id="scan-kind" aria-label="Filter findings by kind"><option value="">any kind</option></select>
@@ -758,6 +772,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       (exposure is placement in context, not proof of use); similarity is never counted as
       affected. The unknown list is never empty: this is what the store can see, not everything
       that happened.</div>
+    <div class="cap-limits" data-capability="incident.blast_radius"></div>
     <div class="filters">
       <input type="search" id="blast-id" aria-label="Memory id to assess" placeholder="Memory id (ULID)…" autocomplete="off">
       <select id="blast-pick" aria-label="Pick a withdrawn or contested memory"><option value="">or pick a withdrawn / contested memory</option></select>
@@ -780,6 +795,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       a person. Nothing here changes an incident: each waiting item shows the command that does,
       which needs an operator credential. The export is redacted: ids, versions, actors and
       times, never memory content.</div>
+    <div class="cap-limits" data-capability="incident.lifecycle"></div>
     <h3>Waiting on a person</h3>
     <div id="incidents-queue"></div>
     <h3>All incidents</h3>
@@ -1060,6 +1076,56 @@ async function loadGateway() {
     <h3>Recent gateway audit</h3>
     <table><thead><tr><th>#</th><th>When</th><th>Kind</th><th>Actor</th></tr></thead><tbody>
     ${(g.audit || []).slice(0, 20).map((a) => `<tr><td>${a.seq}</td><td>${esc(new Date(a.ts).toISOString())}</td><td>${esc(a.kind)}</td><td>${esc(a.actor)}</td></tr>`).join("")}
+    </tbody></table>`;
+}
+
+/* ---------- policies ---------- */
+
+async function loadPolicies() {
+  const tenant = ($("policies-tenant").value || "").trim();
+  const p = await api("/api/policies" + (tenant ? "?tenant=" + encodeURIComponent(tenant) : ""));
+  const body = $("policies-body");
+  if (!p.configured) {
+    body.innerHTML = `<div class="card"><div class="card-detail">${esc(typeof p.detail === "string" ? p.detail : JSON.stringify(p.detail))}</div></div>`;
+    return;
+  }
+  const open = (p.proposals || []).length;
+  $("c-policies").textContent = open ? String(open) : "";
+  const eff = p.effective;
+  const head = eff
+    ? `<dl class="kv"><dt>Policy id</dt><dd><code>${esc(eff.policy_id)}</code></dd>
+        <dt>Bundles</dt><dd>${eff.bundles.map((b) => `${esc(b.name)}@${b.revision}`).join(", ")}</dd>
+        <dt>Approvers</dt><dd>${esc(eff.approvers.join(", ") || "none")}</dd></dl>`
+    : `<div class="card high"><div class="card-head">${badge(p.refused.code.replaceAll("_", " "), "high")}
+        <span class="card-title">No policy in force for ${esc(tenant || "global")}</span></div>
+        <div class="card-detail">${esc(p.refused.message)}. Gates built from this registry refuse
+        to start rather than fall back to a weaker policy.</div></div>`;
+  const rows = (p.explain || []).map((r) => `<tr><td><code>${esc(r.setting)}</code></td>
+      <td>${esc(JSON.stringify(r.value))}</td><td>${esc(r.decided_by.join(", "))}</td></tr>`).join("");
+  const proposals = (p.proposals || []).map((x) => {
+    const rev = x.revision;
+    if (x.refused) {
+      return `<div class="card high"><div class="card-head">${badge(x.refused.code.replaceAll("_", " "), "high")}
+        <span class="card-title">${esc(rev.name)}@${rev.revision}</span></div>
+        <div class="card-detail">${esc(x.refused.message)}</div></div>`;
+    }
+    const changes = (x.changes || []).map((c) => `<li>${badge(c.direction, c.direction === "tightens" ? "active" : "medium")}
+        <code>${esc(c.setting)}</code>: ${esc(JSON.stringify(c.old))} → ${esc(JSON.stringify(c.new))}</li>`).join("");
+    return `<div class="card ${x.loosens ? "medium" : "active"}"><div class="card-head">
+        ${badge(x.loosens ? "loosens" : "tightens only", x.loosens ? "medium" : "active")}
+        <span class="card-title">${esc(rev.name)}@${rev.revision} proposed by ${esc(rev.proposer)}</span></div>
+        <div class="card-detail"><ul>${changes || "<li>no effective change</li>"}</ul></div>
+        <div class="sub"><code>memory-fabric policy approve ${esc(rev.name)} ${rev.revision} --registry … --actor …${x.loosens ? " --acknowledge-loosening" : ""}</code></div></div>`;
+  }).join("");
+  const grants = (p.pending_grants || []).map((g) => `<li><code>${esc(g.grant_id)}</code> ${esc(g.tool)} for ${esc(g.agent)}</li>`).join("");
+  body.innerHTML = `${head}
+    <h3>Open proposals (${open})</h3>${proposals || `<div class="sub">None.</div>`}
+    <h3>Pending grants a policy change voids</h3><ul>${grants || "<li>none</li>"}</ul>
+    <h3>How each setting was decided</h3>
+    <table><thead><tr><th>Setting</th><th>Value</th><th>Decided by</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3>History</h3>
+    <table><thead><tr><th>Bundle</th><th>Status</th><th>Proposer</th><th>Approver</th><th>Digest</th></tr></thead><tbody>
+    ${(p.history || []).map((r) => `<tr><td>${esc(r.name)}@${r.revision}</td><td>${esc(r.status)}</td><td>${esc(r.proposer)}</td><td>${esc(r.approver || "")}</td><td><code>${esc(r.digest.slice(0, 12))}</code></td></tr>`).join("")}
     </tbody></table>`;
 }
 
@@ -2116,7 +2182,7 @@ async function loadCapabilities() {
 
 /* ---------- wiring ---------- */
 
-const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "scan", "blast", "incidents",
+const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents",
   "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto"];
 const LOADERS = {
   value: loadValue,
@@ -2142,10 +2208,29 @@ const LOADERS = {
   graph: loadGraph,
   agents: loadAgents,
   gateway: loadGateway,
+  policies: loadPolicies,
   scan: loadScan,
   blast: loadBlast,
   incidents: loadIncidents,
 };
+
+$("policies-tenant").addEventListener("change", () => loadPolicies());
+
+// Each product view states the registered limits of the capability behind it
+// (product/capabilities.json), so a limitation is read where the feature is used.
+let CAPS = null;
+async function fillLimits(section) {
+  const slots = section.querySelectorAll(".cap-limits[data-capability]");
+  if (!slots.length) return;
+  if (!CAPS) CAPS = (await api("/api/capabilities")).capabilities;
+  for (const slot of slots) {
+    const cap = CAPS.find((c) => c.id === slot.dataset.capability);
+    if (!cap || slot.dataset.filled) continue;
+    slot.dataset.filled = "1";
+    slot.innerHTML = `<details class="note"><summary>${badge(cap.status, cap.status === "available" ? "low" : "medium")}
+      Known limits of this view (${cap.limitations.length})</summary>${cap.limitations.map((l) => `<div class="sub">${esc(l)}</div>`).join("")}</details>`;
+  }
+}
 
 function showTab(name) {
   for (const t of TABS) {
@@ -2158,6 +2243,7 @@ function showTab(name) {
   if (name !== "graph" && G && G.stop) G.stop();
   const foot = $("footer"); if (foot) foot.hidden = !["memories", "search", "episodes"].includes(name);
   LOADERS[name]().catch(showError);
+  fillLimits($("tab-" + name)).catch(showError);
 }
 
 function showError(err) {
@@ -2578,13 +2664,13 @@ const TAB_LABELS = { value: "Your impact", start: "Get started", notifications: 
   context: "Agent context", episodes: "Episodes", lifecycle: "Lifecycle", posture: "Posture",
   changes: "Changes", capabilities: "Capabilities & limits", studio: "Agent Studio",
   compare: "With vs without", quality: "Quality scorecard", howto: "How to use", proof: "Proof & benchmarks",
-  gateway: "Gateway", scan: "Health scan", blast: "Blast radius", incidents: "Incidents" };
+  gateway: "Gateway", policies: "Policies", scan: "Health scan", blast: "Blast radius", incidents: "Incidents" };
 
 const ROLE_TABS = {
   individual: ["value", "start", "notifications", "memories", "graph", "agents", "studio", "replay", "context", "compare", "quality", "proof", "howto"],
   lead: ["value", "notifications", "attention", "review", "memories", "graph", "agents", "replay", "actions", "incidents", "context", "episodes", "quality", "compare", "proof", "howto"],
   reviewer: ["value", "notifications", "attention", "review", "memories", "search", "replay", "actions", "lifecycle", "changes", "quality", "proof", "howto"],
-  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "scan", "blast", "incidents", "capabilities", "compare", "quality", "proof", "howto"],
+  security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents", "capabilities", "compare", "quality", "proof", "howto"],
   developer: TABS,
 };
 function applyRole(role) {

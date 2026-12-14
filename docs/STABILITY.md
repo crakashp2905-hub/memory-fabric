@@ -179,7 +179,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (33)
+## Experimental (35)
 
 - `memory_fabric.claimcheck`
 - `memory_fabric.decision_models`
@@ -205,6 +205,8 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.objective_v2`
 - `memory_fabric.observability.incident_view`
 - `memory_fabric.observability.scan_view`
+- `memory_fabric.policy_cli`
+- `memory_fabric.policy_code`
 - `memory_fabric.receipts`
 - `memory_fabric.rulebook`
 - `memory_fabric.skills`

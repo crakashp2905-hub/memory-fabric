@@ -1,0 +1,29 @@
+{
+  "schema": "memory-fabric.policy/1",
+  "name": "team-preset",
+  "description": "The team preset (presets.py) as a policy bundle.",
+  "tools": {
+    "issue_refund": {
+      "evidence": {
+        "min_independent_sources": 1,
+        "refuse_suspicious": true,
+        "refuse_provisional": true,
+        "require_fresh": false
+      }
+    }
+  },
+  "agents": {
+    "support-bot": [
+      "issue_refund"
+    ]
+  },
+  "store": {
+    "review_new_memories": true,
+    "hold_suspicious": true,
+    "withhold_hostile_sources": true,
+    "encryption_profile": "default"
+  },
+  "approvers": [
+    "team-lead"
+  ]
+}

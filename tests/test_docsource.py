@@ -60,6 +60,12 @@ class DocumentSource(unittest.TestCase):
             tools={"set_relief": ToolRule("set_relief")}, grants={"ag": frozenset({"set_relief"})},
             approvers=frozenset()))
         cert = self.fabric.certify("relief is 12 bar", [section], "ag")
+        # An imported section is an import: it carries no authority of its own
+        # until a reviewer other than its source elevates it.
+        refused = gate.authorize("set_relief", "ag", cert)
+        self.assertFalse(refused.allowed)
+        self.assertIn("authority_insufficient", refused.reason_codes)
+        self.fabric.elevate(section, approver="sup", reason="SOP 12 v1 reviewed")
         self.assertTrue(gate.authorize("set_relief", "ag", cert).allowed)
         import_document(self.fabric, doc("v2", s4_1="Set P-14 relief to 10 bar.",
                                          s4_2="Inspect the seals monthly."), activate=True)

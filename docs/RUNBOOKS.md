@@ -188,7 +188,11 @@ memory-fabric restore /backups/store.bak ./restored \
 
 Keep the content-free erasure ledger current and protected independently of
 the backup. Restore binds its store ID to the backup, checks the backup files
-against the manifest, and applies erasures before returning success. It refuses
+against the manifest, and applies erasures before returning success. The ledger also lists
+every memory the source store has withdrawn (format 2), and restore quarantines
+any of them still standing in the older backup, so a correction made after the
+backup is not undone. A format 1 ledger carries no withdrawals; restore says so,
+and those memories come back active until a current ledger is applied. It refuses
 a missing ledger, a mismatched store, or a backup whose files do not match the
 manifest; it also refuses to write into an existing directory. The backup's
 original chain head is checked before reconciliation, and the resulting chain

@@ -29,6 +29,10 @@ memory IDs before reporting success. It appends `ContentErased` audit events and
 destroys restored keys through the normal erasure path. It does not rewrite the
 append-only history.
 
+Since format 2 the ledger also lists withdrawn memories (identifier, version and
+lifecycle state), and restore quarantines any still active in the backup, so a
+correction made after the backup is not lost.
+
 The ledger contains memory identifiers, not content or erasure reasons. The
 JSON file is not signed by this command: protect it independently, restrict
 write access, and use deployment-managed signatures or authenticated storage if

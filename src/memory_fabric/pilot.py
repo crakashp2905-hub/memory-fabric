@@ -35,7 +35,8 @@ if TYPE_CHECKING:  # pragma: no cover
 WITHDRAWN = ("quarantined", "deprecated", "deleted")
 EVIDENCE_REFUSALS = ("evidence_withdrawn", "dependency_withdrawn", "evidence_provisional",
                      "evidence_suspicious", "evidence_not_fresh", "evidence_version_moved",
-                     "insufficient_independent_support")
+                     "insufficient_independent_support",
+                     "independence_unknown")
 
 
 def report(fabric: "MemoryFabric", names: bool = False, salt: bytes | None = None) -> dict[str, Any]:

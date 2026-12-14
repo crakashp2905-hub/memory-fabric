@@ -100,6 +100,7 @@ CODE_MAP: Mapping[str, Diagnosis] = {
     "authority_insufficient": Diagnosis.UNTRUSTED, "evidence_suspicious": Diagnosis.UNTRUSTED,
     "evidence_provisional": Diagnosis.UNTRUSTED, "instruction_is_not_evidence": Diagnosis.UNTRUSTED,
     "insufficient_independent_support": Diagnosis.UNTRUSTED,
+    "independence_unknown": Diagnosis.UNTRUSTED,
     "candidate_unvalidated": Diagnosis.UNTRUSTED,
     "unknown_tool": Diagnosis.NO_PERMISSION, "tool_not_granted": Diagnosis.NO_PERMISSION,
     "credential_invalid": Diagnosis.NO_PERMISSION,

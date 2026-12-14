@@ -1,0 +1,26 @@
+{
+  "schema": "memory-fabric.policy/1",
+  "name": "personal-preset",
+  "description": "The personal preset (presets.py) as a policy bundle.",
+  "tools": {
+    "issue_refund": {
+      "evidence": {
+        "min_independent_sources": 1,
+        "refuse_suspicious": true,
+        "refuse_provisional": false,
+        "require_fresh": false
+      }
+    }
+  },
+  "agents": {
+    "support-bot": [
+      "issue_refund"
+    ]
+  },
+  "store": {
+    "review_new_memories": false,
+    "hold_suspicious": true,
+    "withhold_hostile_sources": true,
+    "encryption_profile": "default"
+  }
+}

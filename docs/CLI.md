@@ -227,7 +227,7 @@ Explain a refusal reason or inspect the checks for a recorded action
 
 ### `export-erasure-ledger`
 
-Export content-free erasure ids for safe reconciliation of older backups
+Export content-free erasure and withdrawal ids for safe reconciliation of older backups
 
 - `path`: where to write the protected ledger
 
@@ -439,6 +439,24 @@ Outcome numbers for a pilot, from the log: no content, agents pseudonymised
 - `--names`: keep agent names instead of hashes
 - `--check`: say in plain words whether the pilot has produced enough to send
 
+### `policy`
+
+Memory policy as code: validate, diff, propose, approve, roll back and explain versioned policy bundles (WRITES the registry for propose/approve/reject/rollback)
+
+- `action`: what to do
+- `target`: a bundle file (validate/diff/propose), a mode (template) or a bundle name (approve/reject/rollback/history)
+- `revision`: the revision to approve, reject or roll back to
+- `--registry`: the policy registry file (SQLite)
+- `--key-file`: file holding the registry's signing key (default: $MEMORY_FABRIC_POLICY_KEY_FILE)
+- `--approvers`: comma-separated people allowed to activate a revision (default: $MEMORY_FABRIC_POLICY_APPROVERS)
+- `--actor`: who proposes, approves or rejects; recorded
+- `--note`: why; recorded with a proposal or rejection
+- `--tenant`: the tenant whose merged policy to show, explain or diff
+- `--tool`: template: a protected tool to include; explain: one tool
+- `--grant`: template: grant AGENT the TOOL
+- `--against`: diff: also replay this store's recorded gate decisions and list the pending grants the change would void (read-only)
+- `--acknowledge-loosening`: approve: accept a revision that loosens the merged policy
+
 ### `posture`
 
 Which security controls are on in this store, and the accepted gaps
@@ -475,7 +493,7 @@ WRITES: restore a backup made with `backup`, after checking its manifest
 
 - `backup`: the backup file (its .manifest.json must be beside it)
 - `dest`: directory to restore into; must not exist
-- `--erasure-ledger`: current content-free ledger exported from the source store
+- `--erasure-ledger`: current content-free ledger exported from the source store (erasures and, from format 2, withdrawals)
 
 ### `retention`
 
@@ -568,6 +586,7 @@ Start the read-only web dashboard
 - `--gateway-db`: show this gateway database's delivery and reconciliation state (opened read-only)
 - `--scan-report`: browse this `memory-fabric scan` JSON report in the Health scan tab (read-only)
 - `--scan-triage`: the triage file kept with --scan-report, for status and history
+- `--policy-registry`: show this policy registry's active policy, history and pending proposals in the Policies tab (read-only; the signing key comes from $MEMORY_FABRIC_POLICY_KEY_FILE)
 - `--token`: fixed session token; a random one is generated if omitted. Also read from $MEMORY_FABRIC_TOKEN, which keeps it out of the process list.
 - `--no-auth`: serve without authentication; refused unless bound to loopback
 - `--allowed-host`: extra Host header value to accept; repeatable. Needed when reaching the server by a name or address other than localhost.

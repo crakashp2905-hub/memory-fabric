@@ -404,6 +404,15 @@ class Grant:
     expires_ms: int
 
 
+def grant_policy_binding(binding: str, policy_id: str) -> str:
+    """What a stored grant commits to: the action's `binding_digest` and the policy id.
+
+    A grant issued under one policy does not match under another, so changing
+    the policy voids every pending grant (`grant_binding_mismatch`).
+    """
+    return hashlib.sha256(f"grant/2|{policy_id}|{binding}".encode()).hexdigest()
+
+
 def binding_digest(tool: str, agent_id: str, tenant_id: str | None,
                    request: ActionRequest | None,
                    certificate: EvidenceCertificate | None,
@@ -884,8 +893,12 @@ class ActionGate:
                                  claim_certificates)
         grant = Grant("gr_" + new_ulid(), tool, agent_id, binding,
                       self.fabric.now() + int(ttl_s * 1000))
+        # The stored binding also covers the policy the grant was issued under,
+        # so a grant outlives no policy change (policy_code.py).
         self.fabric._emit(ev.grant_issued(ts=self.fabric.now(), grant_id=grant.grant_id,
-                                          tool=tool, agent_id=agent_id, binding=binding,
+                                          tool=tool, agent_id=agent_id,
+                                          binding=grant_policy_binding(binding,
+                                                                       self.policy.policy_id),
                                           expires_ms=grant.expires_ms, issuer=issuer))
         return grant
 
@@ -910,7 +923,8 @@ class ActionGate:
             return GRANT_REVOKED
         if self.fabric.now() >= int(issued["expires_ms"]):
             return GRANT_EXPIRED
-        if (issued["tool"], issued["agent"], issued["binding"]) != (tool, agent_id, binding):
+        if (issued["tool"], issued["agent"], issued["binding"]) != (
+                tool, agent_id, grant_policy_binding(binding, self.policy.policy_id)):
             return GRANT_MISMATCH
         for event in self.fabric.log.read_types([ev.EventType.ACTION_GATED]):
             if event.payload.get("grant_id") == grant_id and event.payload.get("allowed"):

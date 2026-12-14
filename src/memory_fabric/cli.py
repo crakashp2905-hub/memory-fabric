@@ -818,6 +818,9 @@ def cmd_serve(fabric: MemoryFabric, args: argparse.Namespace) -> int:
         os.environ["MEMORY_FABRIC_SCAN_REPORT"] = os.path.abspath(args.scan_report)
     if args.scan_triage:
         os.environ["MEMORY_FABRIC_SCAN_TRIAGE"] = os.path.abspath(args.scan_triage)
+    if args.policy_registry:
+        # Read by the dashboard's /api/policies route, opened read-only.
+        os.environ["MEMORY_FABRIC_POLICY_REGISTRY"] = os.path.abspath(args.policy_registry)
     manager = _start_manager(fabric, args)
     try:
         serve(fabric, host=args.host, port=args.port, quiet=args.quiet, auth=config,
@@ -1988,8 +1991,19 @@ def _backup_custody(fabric: MemoryFabric, args: argparse.Namespace, target: Path
     print(f"  manifest {target.name}.manifest.json ({len(files)} file(s))")
 
 
+LEDGER_FORMATS = ("memory-fabric-erasure-ledger/1", "memory-fabric-erasure-ledger/2")
+"""Accepted by `restore`; the last is written by `export-erasure-ledger`.
+Format 2 adds `withdrawals`; format 1 carries erasures only."""
+
+
 def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
-    """Restore a verified backup and reconcile it with a current erasure ledger."""
+    """Restore a verified backup and reconcile it with a current erasure ledger.
+
+    The ledger (format 2) also lists every memory the source store has
+    withdrawn. A backup taken before a correction would otherwise bring the
+    corrected memory back into circulation, so each one still standing in the
+    restored copy is quarantined again, which contests what rests on it.
+    """
     import shutil
 
     backup = Path(args.backup)
@@ -2004,7 +2018,7 @@ def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"{C.RED}cannot read erasure ledger: {exc}{C.RESET}", file=sys.stderr)
         return 2
-    if ledger.get("format") != "memory-fabric-erasure-ledger/1":
+    if ledger.get("format") not in LEDGER_FORMATS:
         print(f"{C.RED}unsupported erasure ledger format{C.RESET}", file=sys.stderr)
         return 2
     manifest_path = backup.with_name(backup.name + ".manifest.json")
@@ -2023,6 +2037,13 @@ def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
         or not item["memory_id"] for item in erasures
     ):
         print(f"{C.RED}invalid erasure ledger entries{C.RESET}", file=sys.stderr)
+        return 2
+    withdrawals = ledger.get("withdrawals", [])
+    if not isinstance(withdrawals, list) or any(
+        not isinstance(item, dict) or not isinstance(item.get("memory_id"), str)
+        or not item["memory_id"] for item in withdrawals
+    ):
+        print(f"{C.RED}invalid withdrawal entries in the ledger{C.RESET}", file=sys.stderr)
         return 2
     bad = [name for name, digest in manifest["files"].items()
            if not (backup.parent / name).is_file()
@@ -2067,6 +2088,15 @@ def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
             restored.erase_content(memory_id, "restore reconciliation from current erasure ledger",
                                    actor="restore-erasure-ledger")
             reconciled += 1
+        withdrawn_again = 0
+        from .model import WITHDRAWN_STATES
+        for item in withdrawals:
+            memory = restored.state.memories.get(item["memory_id"])
+            if memory is None or memory.lifecycle_state in WITHDRAWN_STATES:
+                continue
+            restored.quarantine(memory.id, "restore reconciliation: withdrawn in the current "
+                                "store after this backup was taken", actor="restore-ledger")
+            withdrawn_again += 1
         events = len(restored.log)
         memories = len(restored.state.memories)
         verification = restored.log.chain.verify(restored.log.read())
@@ -2078,7 +2108,12 @@ def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
     print(f"restored {events} events, {memories} memories into {dest}; "
           f"backup head {'matches' if head_matches else 'does not match'}; "
           f"chain {'verifies' if ok else 'DOES NOT VERIFY'}; "
-          f"reconciled {reconciled} erased record(s)")
+          f"reconciled {reconciled} erased record(s), "
+          f"re-withdrew {withdrawn_again} corrected record(s)")
+    if "withdrawals" not in ledger:
+        print(f"  {C.YELLOW}this ledger is format 1 and lists no corrections: memories withdrawn "
+              f"after the backup are active again. Export a current ledger to reconcile "
+              f"them.{C.RESET}")
     if keys is None:
         print(f"  {C.YELLOW}no keys in this backup: if the store's keys were external, "
               f"its content cannot be read until they are restored.{C.RESET}")
@@ -2086,14 +2121,21 @@ def cmd_restore(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
 
 
 def cmd_export_erasure_ledger(fabric: MemoryFabric, args: argparse.Namespace) -> int:
-    """Export content-free erasure identifiers for reconciling an older backup."""
+    """Export content-free erasure and withdrawal ids for reconciling an older backup."""
+    from .model import WITHDRAWN_STATES
+
     rows = sorted({str(event.payload.get("memory_id")) for event in fabric.log.read()
                    if event.type == "ContentErased" and event.payload.get("memory_id")})
-    payload = {"format": "memory-fabric-erasure-ledger/1", "store_id": fabric.store_id,
-               "erasures": [{"memory_id": memory_id} for memory_id in rows]}
+    withdrawn = sorted((m.id, m.version, m.lifecycle_state.value)
+                       for m in fabric.state.memories.values()
+                       if m.lifecycle_state in WITHDRAWN_STATES)
+    payload = {"format": LEDGER_FORMATS[-1], "store_id": fabric.store_id,
+               "erasures": [{"memory_id": memory_id} for memory_id in rows],
+               "withdrawals": [{"memory_id": mid, "version": version, "state": state}
+                               for mid, version, state in withdrawn]}
     Path(args.path).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {len(rows)} content-free erasure record(s) to {args.path}; "
-          "protect and retain this ledger independently of the backup")
+    print(f"wrote {len(rows)} content-free erasure record(s) and {len(withdrawn)} withdrawal "
+          f"record(s) to {args.path}; protect and retain this ledger independently of the backup")
     return 0
 
 
@@ -3235,6 +3277,10 @@ def build_parser() -> argparse.ArgumentParser:
                         "(read-only)")
     p.add_argument("--scan-triage", default=None,
                    help="the triage file kept with --scan-report, for status and history")
+    p.add_argument("--policy-registry", default=None,
+                   help="show this policy registry's active policy, history and pending "
+                        "proposals in the Policies tab (read-only; the signing key comes "
+                        "from $MEMORY_FABRIC_POLICY_KEY_FILE)")
     p.add_argument(
         "--token",
         help=f"fixed session token; a random one is generated if omitted. "
@@ -3413,6 +3459,9 @@ def build_parser() -> argparse.ArgumentParser:
     from .gateway.cli import add_parsers as add_gateway_parsers
 
     add_gateway_parsers(add)
+    from .policy_cli import add_parsers as add_policy_parsers
+
+    add_policy_parsers(add)
 
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")
@@ -3605,10 +3654,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("backup", help="the backup file (its .manifest.json must be beside it)")
     p.add_argument("dest", help="directory to restore into; must not exist")
     p.add_argument("--erasure-ledger", required=True,
-                   help="current content-free ledger exported from the source store")
+                   help="current content-free ledger exported from the source store "
+                   "(erasures and, from format 2, withdrawals)")
 
     p = add("export-erasure-ledger", cmd_export_erasure_ledger,
-            "Export content-free erasure ids for safe reconciliation of older backups")
+            "Export content-free erasure and withdrawal ids for safe reconciliation "
+            "of older backups")
     p.add_argument("path", help="where to write the protected ledger")
 
     add("demo", cmd_demo, "WRITES: seed a demonstration store")
@@ -3822,6 +3873,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_tour(None, args)  # type: ignore[arg-type]
     if args.command == "sandbox":  # creates its own store; opens no --db
         return cmd_sandbox(None, args)  # type: ignore[arg-type]
+    if args.command == "policy":  # a registry file and bundle files; opens no --db
+        return int(args.func(None, args))
     if args.command in ("scan", "scan-fixture", "scan-triage"):  # read-only of a source; no --db
         return int(args.func(None, args))
     if args.command == "receipt-verify":  # reads a file; opens no --db

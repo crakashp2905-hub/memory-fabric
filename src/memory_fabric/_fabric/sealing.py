@@ -184,6 +184,13 @@ class SealingMixin(FabricCore):
             )
         )
         shared = self.shared_with(memory_id)
+        # Summaries are erased with their source (decay.erase_summaries_of). A
+        # conclusion an agent derived from it is that agent's own memory and is
+        # not erased automatically, but it may restate the erased text, so it
+        # is listed for review rather than left out of the answer.
+        derived = sorted(
+            m.id for m in self.state.memories.values()
+            if memory_id in dict(m.provenance.parents) and m.id not in self.state.erased)
         return {
             "memory_id": memory_id,
             "erased": record.erased,
@@ -196,6 +203,10 @@ class SealingMixin(FabricCore):
                 "removed_from_vector_index": memory_id not in self.index,
                 "removed_from_lexical_index": memory_id not in self.lexical._terms,
             },
+            "derived_not_erased": derived,
+            "derived_not_erased_note": "conclusions derived from this memory keep "
+            "their own content and may restate it; review each and erase it "
+            "separately if it does",
             "kept_deliberately": [
                 "provenance and the creating agent",
                 "derivation lineage in both directions",

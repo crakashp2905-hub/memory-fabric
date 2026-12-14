@@ -216,3 +216,10 @@ print(a.kind, a.trust, a.origins, a.transformed_by, a.reasons)
 print(fabric.explain(summary).narrative())
 fabric.close()
 ```
+
+Two more soft reasons stop rewording from laundering trust. `imported` marks a
+transcript, a document section or a migrated record as well as a peer's
+import. `exposed_to_untrusted` marks a memory with no recorded parent whose
+author had been shown an untrusted memory before writing it, because the store
+cannot tell a paraphrase from an independent observation. A reviewer other than
+the author lifts either with `fabric.elevate`.

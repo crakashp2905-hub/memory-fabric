@@ -101,6 +101,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Code:** `src/memory_fabric/actions.py`, `src/memory_fabric/enforcement.py`, `src/memory_fabric/certificates.py`
 - **Tests:** `tests/test_action_fence.py`, `tests/test_visibility_at_action.py`, `tests/test_action_crash.py`
 - **Limitation:** Covers tools run through the gate only.
+- **Limitation:** A second source counts towards min_independent_sources only when its independence is established; a report by an author shown the other evidence, or an import with no exposure record, is unknown and not counted.
 
 ### Tenant isolation on every access path
 
@@ -110,6 +111,37 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Code:** `src/memory_fabric/tenancy.py`, `src/memory_fabric/identity.py`
 - **Tests:** `tests/test_tenancy.py`, `tests/test_access_matrix.py`, `tests/test_metadata_leakage.py`
 - **Limitation:** Single store; tenants share a process and its keys.
+
+### Read-only memory health scan of a store or a provider export
+
+`health.scan.readonly` — Before trusting an existing memory store I need to know what in it is stale, duplicated, contradicted, secret-bearing or unattributed, without changing it.
+
+- **Surfaces:** sdk: `scanner.run.scan`, cli: `scan`, dashboard: `scan`
+- **Code:** `src/memory_fabric/scanner/run.py`, `src/memory_fabric/scanner/detectors.py`, `src/memory_fabric/scanner/report.py`
+- **Tests:** `tests/test_scanner.py`, `tests/test_scan_view.py`
+- **Limitation:** Findings are suspected unless the source records what verifies them; the scanner never infers truth.
+- **Limitation:** Detectors cover the documented finding kinds only; precision and recall are measured on fixtures, not on customer data.
+- **Limitation:** The default mode holds the index in memory; use --spill for large exports (docs/SCANNER_THROUGHPUT.md).
+
+### Blast radius of a memory: dependents, agents, decisions and provider copies
+
+`incident.blast_radius` — When a memory turns out to be wrong I need to know what rests on it and who was shown it.
+
+- **Surfaces:** sdk: `blast_radius.impact`, cli: `blast-radius`, dashboard: `blast`
+- **Code:** `src/memory_fabric/blast_radius.py`, `src/memory_fabric/incidents_cli.py`
+- **Tests:** `tests/test_blast_radius.py`, `tests/test_incident_view.py`
+- **Limitation:** Only recorded paths: lineage, recognised copies, exposures, decisions and gateway deliveries. Unobserved paths are listed as unknown, never as clear.
+- **Limitation:** Depth and node counts are bounded; a truncated result says so.
+
+### Incident workflow: open, contain, correct, recover, verify
+
+`incident.lifecycle` — I need to take a wrong memory out of circulation, fix what rested on it, and show what is and is not recovered.
+
+- **Surfaces:** cli: `incidents`, dashboard: `incidents`
+- **Code:** `src/memory_fabric/incidents.py`, `src/memory_fabric/incident.py`, `src/memory_fabric/observability/incident_view.py`
+- **Tests:** `tests/test_incidents.py`, `tests/test_incident_scenarios.py`, `tests/test_flagship_incident.py`
+- **Limitation:** Recovery is verified only for covered dependencies; an offline peer stays pending until it acknowledges.
+- **Limitation:** Valid actions resting on an untrusted or imported premise are refused until elevated (docs/INCIDENTS.md, measured scenario set).
 
 ### Context receipts: what an agent was given, and what was excluded and why
 
@@ -207,6 +239,28 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Limitation:** Pre-registered bars narrowly not met (research/results/decay-view.md), though the view beat recency on every seed.
 - **Limitation:** Inspired by OptMem's published design; no OptMem code is used (upstream has no licence).
 - **Limitation:** With real local models the registered bar was missed (qwen2.5:7b 0.12, llama3.1:8b 0.53 of the headroom); model summaries can pick an older real value, which the check cannot catch.
+
+### Memory security gateway in front of an external memory provider
+
+`gateway.provider` — Agents already use a memory provider; I need writes screened, corrections delivered and reconciled, and protected actions checked against the ledger.
+
+- **Surfaces:** cli: `gateway`, dashboard: `gateway`
+- **Code:** `src/memory_fabric/gateway/gateway.py`, `src/memory_fabric/gateway/serving.py`, `src/memory_fabric/gateway/contract.py`
+- **Tests:** `tests/test_gateway.py`, `tests/test_gateway_serving.py`, `tests/test_gateway_qdrant.py`, `tests/test_contracts.py`
+- **Limitation:** Writes that bypass the gateway are invisible until reconcile reports them as out of band; coverage() lists the unobserved paths.
+- **Limitation:** enforce mode is refused unless the provider is qualified; see the provider compatibility table in docs/GATEWAY.md.
+
+### Memory policy as code: versioned bundles compiled to the gate's rules
+
+`policy.code` — I need the rules for trusting and acting on memory reviewed, versioned and rolled back like code, without a second rule engine that could disagree with the gate.
+
+- **Surfaces:** sdk: `policy_code.PolicyRegistry`, cli: `policy`, dashboard: `policies`
+- **Code:** `src/memory_fabric/policy_code.py`, `src/memory_fabric/policy_cli.py`
+- **Tests:** `tests/test_policy_code.py`
+- **Limitation:** The dashboard view is read-only; proposing, approving and rolling back are CLI/SDK operations.
+- **Limitation:** Requirement graphs and claim predicates are not expressible in policy/1; tools that use them stay configured in code.
+- **Limitation:** The registry is one SQLite file per host; there is no replication between hosts, and the signing key is the host's to protect.
+- **Limitation:** Simulation replays recorded decisions against the store as it is now; it cannot know whether an approval or grant would have been supplied, and reports those cases separately.
 
 
 ## Unsupported

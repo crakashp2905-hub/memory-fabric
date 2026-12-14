@@ -239,7 +239,8 @@
         "dashboard": null
       },
       "limitations": [
-        "Covers tools run through the gate only."
+        "Covers tools run through the gate only.",
+        "A second source counts towards min_independent_sources only when its independence is established; a report by an author shown the other evidence, or an import with no exposure record, is unknown and not counted."
       ]
     },
     {
@@ -264,6 +265,82 @@
       },
       "limitations": [
         "Single store; tenants share a process and its keys."
+      ]
+    },
+    {
+      "id": "health.scan.readonly",
+      "title": "Read-only memory health scan of a store or a provider export",
+      "status": "available",
+      "user_problem": "Before trusting an existing memory store I need to know what in it is stale, duplicated, contradicted, secret-bearing or unattributed, without changing it.",
+      "modules": [
+        "src/memory_fabric/scanner/run.py",
+        "src/memory_fabric/scanner/detectors.py",
+        "src/memory_fabric/scanner/report.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py",
+        "tests/test_scan_view.py"
+      ],
+      "surfaces": {
+        "sdk": "scanner.run.scan",
+        "mcp": null,
+        "cli": "scan",
+        "dashboard": "scan"
+      },
+      "limitations": [
+        "Findings are suspected unless the source records what verifies them; the scanner never infers truth.",
+        "Detectors cover the documented finding kinds only; precision and recall are measured on fixtures, not on customer data.",
+        "The default mode holds the index in memory; use --spill for large exports (docs/SCANNER_THROUGHPUT.md)."
+      ]
+    },
+    {
+      "id": "incident.blast_radius",
+      "title": "Blast radius of a memory: dependents, agents, decisions and provider copies",
+      "status": "available",
+      "user_problem": "When a memory turns out to be wrong I need to know what rests on it and who was shown it.",
+      "modules": [
+        "src/memory_fabric/blast_radius.py",
+        "src/memory_fabric/incidents_cli.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py",
+        "tests/test_incident_view.py"
+      ],
+      "surfaces": {
+        "sdk": "blast_radius.impact",
+        "mcp": null,
+        "cli": "blast-radius",
+        "dashboard": "blast"
+      },
+      "limitations": [
+        "Only recorded paths: lineage, recognised copies, exposures, decisions and gateway deliveries. Unobserved paths are listed as unknown, never as clear.",
+        "Depth and node counts are bounded; a truncated result says so."
+      ]
+    },
+    {
+      "id": "incident.lifecycle",
+      "title": "Incident workflow: open, contain, correct, recover, verify",
+      "status": "available",
+      "user_problem": "I need to take a wrong memory out of circulation, fix what rested on it, and show what is and is not recovered.",
+      "modules": [
+        "src/memory_fabric/incidents.py",
+        "src/memory_fabric/incident.py",
+        "src/memory_fabric/observability/incident_view.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py",
+        "tests/test_incident_scenarios.py",
+        "tests/test_flagship_incident.py"
+      ],
+      "surfaces": {
+        "sdk": null,
+        "mcp": null,
+        "cli": "incidents",
+        "dashboard": "incidents"
+      },
+      "limitations": [
+        "Recovery is verified only for covered dependencies; an offline peer stays pending until it acknowledges.",
+        "Valid actions resting on an untrusted or imported premise are refused until elevated (docs/INCIDENTS.md, measured scenario set)."
       ]
     },
     {
@@ -358,6 +435,58 @@
         "Pre-registered bars narrowly not met (research/results/decay-view.md), though the view beat recency on every seed.",
         "Inspired by OptMem's published design; no OptMem code is used (upstream has no licence).",
         "With real local models the registered bar was missed (qwen2.5:7b 0.12, llama3.1:8b 0.53 of the headroom); model summaries can pick an older real value, which the check cannot catch."
+      ]
+    },
+    {
+      "id": "gateway.provider",
+      "title": "Memory security gateway in front of an external memory provider",
+      "status": "experimental",
+      "user_problem": "Agents already use a memory provider; I need writes screened, corrections delivered and reconciled, and protected actions checked against the ledger.",
+      "modules": [
+        "src/memory_fabric/gateway/gateway.py",
+        "src/memory_fabric/gateway/serving.py",
+        "src/memory_fabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py",
+        "tests/test_gateway_serving.py",
+        "tests/test_gateway_qdrant.py",
+        "tests/test_contracts.py"
+      ],
+      "surfaces": {
+        "sdk": null,
+        "mcp": null,
+        "cli": "gateway",
+        "dashboard": "gateway"
+      },
+      "limitations": [
+        "Writes that bypass the gateway are invisible until reconcile reports them as out of band; coverage() lists the unobserved paths.",
+        "enforce mode is refused unless the provider is qualified; see the provider compatibility table in docs/GATEWAY.md."
+      ]
+    },
+    {
+      "id": "policy.code",
+      "title": "Memory policy as code: versioned bundles compiled to the gate's rules",
+      "status": "experimental",
+      "user_problem": "I need the rules for trusting and acting on memory reviewed, versioned and rolled back like code, without a second rule engine that could disagree with the gate.",
+      "modules": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py"
+      ],
+      "tests": [
+        "tests/test_policy_code.py"
+      ],
+      "surfaces": {
+        "sdk": "policy_code.PolicyRegistry",
+        "mcp": null,
+        "cli": "policy",
+        "dashboard": "policies"
+      },
+      "limitations": [
+        "The dashboard view is read-only; proposing, approving and rolling back are CLI/SDK operations.",
+        "Requirement graphs and claim predicates are not expressible in policy/1; tools that use them stay configured in code.",
+        "The registry is one SQLite file per host; there is no replication between hosts, and the signing key is the host's to protect.",
+        "Simulation replays recorded decisions against the store as it is now; it cannot know whether an approval or grant would have been supplied, and reports those cases separately."
       ]
     },
     {

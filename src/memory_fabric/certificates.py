@@ -118,6 +118,7 @@ DEPENDENCY_WITHDRAWN = "dependency_withdrawn"
 DEPENDENCY_VERSION_MOVED = "dependency_version_moved"
 DEPENDENCY_NOT_FOUND = "dependency_not_found"
 INSUFFICIENT_INDEPENDENT_SUPPORT = "insufficient_independent_support"
+INDEPENDENCE_UNKNOWN = "independence_unknown"
 EVIDENCE_OFF_TARGET = "evidence_off_target"
 STATE_UNAVAILABLE = "state_unavailable"
 
@@ -653,10 +654,21 @@ class CertificateVerifier:
         # nothing (found by C2, docs/research/results/c2-dependence.md).
         if (CHECK_INDEPENDENT_SUPPORT in cert.required_checks
                 or cert.min_independent_sources > 1):
-            independent_ok = len(roots) >= cert.min_independent_sources
+            # Counted by `Independence.corroboration`: a paraphrase by an
+            # author shown the other evidence, or an import whose author's
+            # exposures were never recorded here, is unknown and not counted.
+            from .independence import Independence
+
+            support = Independence(fabric).corroboration(usable_ids)
+            for mid, why in support.unknown:
+                notes.append(f"{INDEPENDENCE_UNKNOWN}:{mid}:{why}")
+            independent_ok = len(roots) >= cert.min_independent_sources and (
+                support.count >= cert.min_independent_sources)
             checks[CHECK_INDEPENDENT_SUPPORT] = independent_ok
             if not independent_ok:
                 reasons.append(INSUFFICIENT_INDEPENDENT_SUPPORT)
+                if support.unknown and len(roots) >= cert.min_independent_sources:
+                    reasons.append(INDEPENDENCE_UNKNOWN)
         if CHECK_STRICT_INDEPENDENCE in cert.required_checks:
             strict = _merge(roots, possible, {m: fabric.source_root(m) for m in usable_ids})
             strict_ok = strict >= cert.min_independent_sources
