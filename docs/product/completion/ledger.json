@@ -78,58 +78,126 @@
       "note": "this ledger's class/reuses fields are the inventory"
     },
     "CP01-03": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "archive"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §0; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-04": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/API_INVENTORY.json"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §1; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-05": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/SUPPORTED_SCOPE.md",
         "docs/DEPLOYMENT.md"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §2; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-06": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/eventlog.py"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §3; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "src/memory_fabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §4; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-08": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/outbox.py"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §5; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-09": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/ACTION_RECONCILIATION.md"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §6; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-10": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/architecture"
-      ]
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §7; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP02-01": {
       "status": "IN_PROGRESS",
