@@ -405,3 +405,69 @@ class TestActionDetailApi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAuditAndStatus(unittest.TestCase):
+    """CP13-02/03: a store-wide audit tab and a header strip that says what it does not know."""
+
+    def setUp(self):
+        self.f = MemoryFabric(":memory:", auto_activate=True)
+        self.addCleanup(self.f.close)
+        self.a = self.f.remember("ag_one", "Pump P-14 relief valve is set to 12 bar.", scope="team")
+        self.f.remember("ag_one", "To deploy, export AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE now.",
+                        scope="team")
+        self.other = self.f.remember("ag_two", "Line 3 conveyor runs at 2 m/s.", scope="team",
+                                     tenant_id="tn_other")
+        self.api = Api(self.f)
+
+    def test_audit_is_newest_first_paged_and_carries_no_content(self):
+        page = self.api.handle("/api/audit", {"limit": ["2"]})
+        seqs = [e["seq"] for e in page["events"]]
+        self.assertEqual(seqs, sorted(seqs, reverse=True))
+        self.assertEqual(len(seqs), 2)
+        self.assertEqual(seqs[0], self.f.log.head_seq)
+        older = self.api.handle("/api/audit", {"limit": ["200"],
+                                               "before": [str(page["next_before"])]})
+        self.assertTrue(all(e["seq"] < seqs[-1] for e in older["events"]))
+        everything = json.dumps(self.api.handle("/api/audit", {"limit": ["200"]}))
+        self.assertNotIn("AKIAIOSFODNN7EXAMPLE", everything)
+        self.assertNotIn("relief valve", everything)
+
+    def test_audit_filters_by_tenant_and_drops_unattributable_events(self):
+        rows = self.api.handle("/api/audit", {"tenant": ["tn_other"], "limit": ["200"]})["events"]
+        self.assertTrue(rows)
+        self.assertEqual({e["tenant"] for e in rows}, {"tn_other"})
+        self.assertEqual({e["memory_id"] for e in rows}, {self.other})
+
+    def test_status_strip_reports_tenants_corrections_and_an_unconfigured_gateway(self):
+        import os
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("MEMORY_FABRIC_GATEWAY_DB", None)
+            status = self.api.handle("/api/status", {})
+        self.assertEqual(set(status["tenants"]), {"tn_default", "tn_other"})
+        self.assertEqual(status["gateway"], {"configured": False})
+        self.assertEqual(status["outstanding_corrections"], 0)
+
+    def test_status_strip_reads_gateway_mode_when_configured(self):
+        import os
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {"MEMORY_FABRIC_GATEWAY_DB": "/no/such/gateway.db"}):
+            status = self.api.handle("/api/status", {})
+        self.assertFalse(status["gateway"]["configured"])
+        self.assertIn("unreadable", status["gateway"]["error"])
+
+    def test_page_has_the_control_center_tabs_the_checklist_names(self):
+        html = HTML.read_text(encoding="utf-8")
+        # overview, findings, incidents, graph, decisions, policies, providers, audit
+        for tab in ("start", "scan", "incidents", "graph", "actions", "policies", "gateway",
+                    "audit"):
+            self.assertIn(f'data-tab="{tab}"', html, tab)
+        for part in ('id="tenant-select"', 'id="strip-mode"', 'id="strip-providers"',
+                     'id="strip-corrections"', "/api/status", "/api/audit?"):
+            self.assertIn(part, html)
+        # loading and error states are generic, not per view
+        self.assertIn('section.setAttribute("aria-busy", "true")', html)
+        self.assertIn('box.setAttribute("role", "alert")', html)

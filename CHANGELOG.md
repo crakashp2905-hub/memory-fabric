@@ -75,6 +75,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- Control Center: an **Audit log** tab (the whole event log, newest first,
+  paged, filterable by tenant; ids, types, actors and times, never content),
+  and a header strip on every view with a tenant selector, the gateway's
+  observe/enforce mode, provider reconciliation and outstanding corrections,
+  each saying "not configured" or "unknown" rather than defaulting to healthy.
+  Views mark themselves loading and show a load failure in place. New
+  `/api/audit` and `/api/status`; docs/CONTROL_CENTER.md.
+- A browser test of the Control Center in Chromium (keyboard, accessible
+  names, phone-width layout, redaction, 401/405 from the server), run by a
+  new `browser` CI job.
 - docs/ONBOARDING.md: one onboarding flow from an existing memory export -
   initialize, scan, import, inspect a finding, preview the correction,
   recover, verify and keep the report. Executed in order by
@@ -248,6 +258,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   retries that error instead of losing the agent.
 
 ### Fixed
+- Control Center at phone width: tables and long hashes widened the page,
+  so the start view and table views scrolled sideways at 375 px. Tables now
+  scroll inside their own box and long tokens wrap.
 - A scan whose every row was rejected (for example a Mem0 export scanned
   without `--mapping`, so no row has an `external_id`) reported itself
   `complete` and exited 0, as if the store were clean. It now fails with exit

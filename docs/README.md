@@ -60,6 +60,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [MIGRATION.md](MIGRATION.md) | Moving between versions, and moving in from elsewhere |
 | [SCALE.md](SCALE.md) | How many agents, how far federated, what carries between sessions |
 | [INCIDENTS.md](INCIDENTS.md) | Blast radius of a bad memory, and the incident lifecycle from finding to verified recovery |
+| [CONTROL_CENTER.md](CONTROL_CENTER.md) | The web Control Center: where each view is, the header strip, access, what is tested |
 | [ONBOARDING.md](ONBOARDING.md) | One flow from an existing export: initialize, scan, import, inspect, preview a correction, recover, verify |
 | [FIRST_INCIDENT.md](FIRST_INCIDENT.md) | Tutorial: your first wrong memory, from report to closed incident, on the command line |
 | [SCANNER.md](SCANNER.md) | Read-only health scan of an existing memory store: rules, reports, exit codes |

@@ -156,6 +156,10 @@
   /* Tables scroll sideways rather than forcing the whole page to, which is what
      keeps this usable at phone width. */
   #memories-table, #episodes-table, #search-results { overflow-x: auto; }
+  /* Any table scrolls inside its own box, so no view scrolls sideways at phone width. */
+  div:has(> table) { overflow-x: auto; }
+  /* Hashes, ids and paths are long unbroken tokens: let them wrap rather than widen the page. */
+  .card, .note, .sub { overflow-wrap: anywhere; }
   table { width: 100%; border-collapse: collapse; background: var(--panel);
           border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
           min-width: 620px; }
@@ -447,6 +451,10 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
 .quality-card .grade { font-size:24px; font-weight:700; }
 .callout-good { border-left:3px solid var(--st-active); }
 @media (max-width:700px) { .compare { grid-template-columns:1fr; } }
+.status-strip { display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:13px; margin:6px 0; }
+.status-strip select { max-width:220px; }
+section[aria-busy="true"] > h2::after { content:" · loading…"; font-weight:400; font-size:13px; opacity:.7; }
+.load-error { border-left:3px solid var(--st-withdrawn); }
 </style>
 </head>
 <body>
@@ -485,6 +493,7 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <button data-tab="scan" aria-selected="false"><i aria-hidden="true">✚</i>Health scan<span class="count" id="c-scan"></span></button>
     <button data-tab="blast" aria-selected="false"><i aria-hidden="true">◎</i>Blast radius</button>
     <button data-tab="incidents" aria-selected="false"><i aria-hidden="true">⚑</i>Incidents<span class="count" id="c-incidents"></span></button>
+    <button data-tab="audit" aria-selected="false"><i aria-hidden="true">☰</i>Audit log</button>
     <button data-tab="quality" aria-selected="false"><i aria-hidden="true">◈</i>Quality scorecard</button>
     <button data-tab="changes" aria-selected="false"><i aria-hidden="true">⑂</i>Changes<span class="count" id="c-changes"></span></button>
     <button data-tab="capabilities" aria-selected="false"><i aria-hidden="true">ⓘ</i>Capabilities &amp; limits</button>
@@ -506,6 +515,13 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
       <button class="icon-btn" id="notifications-open" aria-label="Open notifications">●<span id="notification-badge"></span></button>
       <button class="icon-btn" id="theme-toggle" aria-label="Switch light or dark theme">☾</button>
     </div>
+  </div>
+  <div class="status-strip" id="status-strip" role="status" aria-live="polite">
+    <label>Tenant <select id="tenant-select" aria-label="Tenant shown in tenant-scoped views">
+      <option value="">all tenants</option></select></label>
+    <span id="strip-mode" class="strip-item">gateway: …</span>
+    <span id="strip-providers" class="strip-item">providers: …</span>
+    <span id="strip-corrections" class="strip-item">corrections: …</span>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
@@ -818,6 +834,17 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
     <h3>All incidents</h3>
     <div id="incidents-list"></div>
     <div id="incident-detail" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-audit" hidden>
+    <h2>Audit log</h2>
+    <div class="note">Every event in the store's append-only log, newest first: what happened,
+      when, who did it and which memory it touched. Content and free-text reasons are not shown
+      here; open a memory to read its own audit trail with secrets redacted. The tenant selector
+      at the top narrows this to one tenant's memories, and then leaves out events that concern
+      no memory.</div>
+    <div id="audit-table"></div>
+    <div class="pager"><button id="audit-more" hidden>Older events</button></div>
   </section>
 
   <section id="tab-search" hidden>
@@ -2240,7 +2267,7 @@ $("amap-form").addEventListener("submit", (ev) => { ev.preventDefault(); loadAge
 /* ---------- wiring ---------- */
 
 const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents",
-  "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto"];
+  "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto", "audit"];
 const LOADERS = {
   value: loadValue,
   start: loadStart,
@@ -2269,7 +2296,56 @@ const LOADERS = {
   scan: loadScan,
   blast: loadBlast,
   incidents: loadIncidents,
+  audit: () => loadAudit(null),
 };
+
+// The header strip: shown on every view, and honest about what it does not know.
+async function loadStatus() {
+  const s = await api("/api/status");
+  const sel = $("tenant-select");
+  const have = new Set([...sel.options].map((o) => o.value));
+  for (const t of Object.keys(s.tenants || {})) {
+    if (!have.has(t)) sel.add(new Option(`${t} (${s.tenants[t]})`, t));
+  }
+  const g = s.gateway || {};
+  $("strip-mode").innerHTML = g.configured
+    ? `gateway: ${badge(g.mode, g.mode === "enforce" ? "active" : "medium")}`
+    : `gateway: ${badge(g.error ? "unreadable" : "not configured", "low")}`;
+  $("strip-providers").innerHTML = g.configured
+    ? `providers: ${g.complete}/${g.namespaces} reconciled${g.dead_letter ? ` · ${badge(g.dead_letter + " dead letter", "high")}` : ""}${g.ambiguous ? ` · ${badge(g.ambiguous + " ambiguous", "medium")}` : ""}`
+    : "providers: unknown (no gateway)";
+  $("strip-corrections").innerHTML = s.outstanding_corrections
+    ? `corrections: ${badge(s.outstanding_corrections + " outstanding", "medium")}${s.unacknowledged_corrections ? ` (${s.unacknowledged_corrections} unacknowledged)` : ""}`
+    : "corrections: none outstanding";
+}
+
+function currentTenant() { return ($("tenant-select").value || "").trim(); }
+
+$("tenant-select").addEventListener("change", () => {
+  const t = currentTenant();
+  if ($("policies-tenant")) $("policies-tenant").value = t;
+  if ($("amap-tenant")) $("amap-tenant").value = t || "tn_default";
+  const open = TABS.find((n) => !$("tab-" + n).hidden);
+  if (open) showTab(open);
+});
+
+let AUDIT_ROWS = [];
+async function loadAudit(before) {
+  const t = currentTenant();
+  const q = new URLSearchParams({ limit: "50" });
+  if (before) q.set("before", String(before));
+  if (t) q.set("tenant", t);
+  const v = await api("/api/audit?" + q.toString());
+  AUDIT_ROWS = before ? AUDIT_ROWS.concat(v.events) : v.events;
+  $("audit-table").innerHTML = AUDIT_ROWS.length ? `<table><thead><tr><th>Seq</th><th>When</th><th>Event</th><th>Actor</th><th>Memory</th><th>Tenant</th></tr></thead><tbody>
+    ${AUDIT_ROWS.map((e) => `<tr><td class="mono">${e.seq}</td><td>${esc(new Date(e.ts).toISOString())}</td><td>${esc(e.type)}</td>
+      <td>${esc(e.actor || "—")}</td><td class="mono">${e.memory_id ? `<a href="#" data-id="${esc(e.memory_id)}">${esc(e.memory_id)}</a>` : "—"}</td>
+      <td>${esc(e.tenant || "—")}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="empty">${t ? `No events about ${esc(t)}'s memories.` : "The log is empty."}</div>`;
+  const more = $("audit-more");
+  more.hidden = !v.next_before;
+  more.onclick = () => loadAudit(v.next_before).catch(showError);
+}
 
 $("policies-tenant").addEventListener("change", () => loadPolicies());
 
@@ -2299,8 +2375,20 @@ function showTab(name) {
   try { localStorage.setItem("memory_fabric.tab", name); } catch (_) {}
   if (name !== "graph" && G && G.stop) G.stop();
   const foot = $("footer"); if (foot) foot.hidden = !["memories", "search", "episodes"].includes(name);
-  LOADERS[name]().catch(showError);
-  fillLimits($("tab-" + name)).catch(showError);
+  const section = $("tab-" + name);
+  section.setAttribute("aria-busy", "true");
+  const stale = section.querySelector(":scope > .load-error");
+  if (stale) stale.remove();
+  LOADERS[name]().catch((err) => {
+    const box = document.createElement("div");
+    box.className = "note load-error";
+    box.setAttribute("role", "alert");
+    box.textContent = `This view could not load: ${err.message || err}. Nothing was changed; reload to try again.`;
+    section.insertBefore(box, section.children[1] || null);
+    showError(err);
+  }).finally(() => section.removeAttribute("aria-busy"));
+  fillLimits(section).catch(showError);
+  loadStatus().catch(showError);
 }
 
 function showError(err) {

@@ -383,6 +383,19 @@ class Api:
                                    policy_id=_one(params, "policy"))
                 except km.MapRefused as exc:
                     return {"error": str(exc)}
+            case ["audit"]:
+                from .control import audit_feed
+
+                before = _int(params, "before", 0) or None
+                audit_tenant = (params.get("tenant") or [""])[0].strip() or None
+                return audit_feed(f, before=before, limit=_int(params, "limit", 50) or 50,
+                                  tenant=audit_tenant)
+
+            case ["status"]:
+                from .control import status_strip
+
+                return status_strip(f)
+
             case ["graph"]:
                 from .control import graph
 

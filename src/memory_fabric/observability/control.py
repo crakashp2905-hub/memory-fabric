@@ -653,3 +653,101 @@ def agents(f: "MemoryFabric") -> list[dict[str, Any]]:
         else:
             r["actions_blocked"] += 1
     return sorted(rows.values(), key=lambda r: -r["last_ts"])
+
+
+AUDIT_PAGE_MAX = 200
+AUDIT_SCAN_MAX = 5000
+"""Events one audit request may read; a sparse tenant filter pages on, not forever."""
+
+
+def _event_memory_id(payload: Any) -> str | None:
+    if not isinstance(payload, dict):
+        return None
+    memory = payload.get("memory")
+    if isinstance(memory, dict) and isinstance(memory.get("id"), str):
+        return memory["id"]
+    for key in ("memory_id", "origin_memory_id", "target_id"):
+        value = payload.get(key)
+        if isinstance(value, str):
+            return value
+    return None
+
+
+def audit_feed(f: "MemoryFabric", before: int | None = None, limit: int = 50,
+               tenant: str | None = None) -> dict[str, Any]:
+    """The store's event log, newest first, one page at a time.
+
+    Rows carry what happened, when, by whom and to which memory: never memory
+    content or free-text reasons, which `memories/<id>/audit` shows with
+    redaction for one memory at a time. With `tenant`, only events about that
+    tenant's memories are listed; events about no memory are left out, since
+    they cannot be attributed to a tenant.
+    """
+    limit = max(1, min(int(limit), AUDIT_PAGE_MAX))
+    head = int(f.log.head_seq)
+    cursor = head + 1 if before is None else max(1, min(int(before), head + 1))
+    memories = f.state.memories
+    rows: list[dict[str, Any]] = []
+    scanned = 0
+    while cursor > 1 and len(rows) < limit and scanned < AUDIT_SCAN_MAX:
+        window = min(limit * 4, cursor - 1)
+        batch = list(f.log.read(since_seq=cursor - 1 - window, limit=window))
+        scanned += len(batch)
+        for event in reversed(batch):
+            cursor = int(event.seq or cursor)
+            memory_id = _event_memory_id(event.payload)
+            memory = memories.get(memory_id) if memory_id else None
+            event_tenant = memory.tenant_id if memory is not None else None
+            if tenant is not None and event_tenant != tenant:
+                continue
+            payload = event.payload if isinstance(event.payload, dict) else {}
+            actor = payload.get("actor") if isinstance(payload.get("actor"), str) else None
+            rows.append({"seq": event.seq, "ts": event.ts, "type": event.type,
+                         "actor": actor or event.agent_id, "memory_id": memory_id,
+                         "tenant": event_tenant})
+            if len(rows) >= limit:
+                break
+        if not batch:
+            break
+    return {"events": rows, "head": head,
+            "next_before": cursor if cursor > 1 else None,
+            "tenant": tenant}
+
+
+def status_strip(f: "MemoryFabric") -> dict[str, Any]:
+    """What the header shows on every view: mode, tenants, providers, open corrections.
+
+    Each part says when it is not known rather than defaulting to healthy: no
+    gateway configured is reported as such, not as zero problems.
+    """
+    import os
+    import sqlite3
+
+    from . import report
+
+    pending = report.propagation_rows(f)
+    gateway: dict[str, Any] = {"configured": False}
+    path = os.environ.get("MEMORY_FABRIC_GATEWAY_DB")
+    if path:
+        from ..gateway.serving import snapshot
+
+        try:
+            snap = snapshot(path)
+        except (FileNotFoundError, sqlite3.Error) as exc:
+            gateway = {"configured": False, "error": f"gateway database unreadable: {exc}"}
+        else:
+            spaces = snap.get("namespaces") or []
+            gateway = {
+                "configured": True, "mode": snap.get("mode", "observe"),
+                "namespaces": len(spaces),
+                "complete": sum(1 for n in spaces if n.get("complete")),
+                "dead_letter": int((snap.get("outbox") or {}).get("dead_letter", 0)),
+                "ambiguous": int((snap.get("outbox") or {}).get("ambiguous", 0)),
+            }
+    return {
+        "store_id": f.store_id,
+        "tenants": f.tenants(),
+        "gateway": gateway,
+        "outstanding_corrections": len(pending),
+        "unacknowledged_corrections": sum(1 for r in pending if r["acknowledged_state"] is None),
+    }

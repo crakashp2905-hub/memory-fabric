@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "032424b38156c678e8e69441cc74ab05dd319ef3",
+    "commit": "0a2192dec4a704384261d9d4030e644b745bd111",
     "dirty": true
   },
   "summary": {
@@ -303,7 +303,7 @@
         "tests/test_status_at_head.py": "a94af08ffd7a9ae82125935147a9c2057d822beabcbed7691bc675bb2dd598f6",
         "tests/test_suite_hygiene.py": "6e32d4093c06e9e7dfd242c04704abf72851580642207cd309c068d6f469b0a2",
         "tests/test_capability_registry.py": "bb0b939ce0937e65840420c586f547725406d6ecafe36f7198b5096402d98b08",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         "research/results/e1-10-generated-status.json": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
         "research/results/e1-10-generated-status.txt": "0d9fc0283dfbfdf975853265e25bbb615a9cc8b170fb717a4bb978a2c1dcd83b"
       },
@@ -3083,7 +3083,7 @@
         "src/memory_fabric/fabric.py": "9026da642b04bb54ba1f747fc5d18b27b016ec4f9da13ae4a4f694382cbac6df",
         "src/memory_fabric/__init__.py": "42ee233e59f7f38cba79c57b35e97335d1a1462bb2ee97461d04c964db4c5595",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tools/gen_reference.py": "b706905f0563f2ce1c6b066ab51976a8e1dc55a913d62c0bcb6ce47563299100",
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
@@ -3180,7 +3180,7 @@
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
@@ -3223,7 +3223,7 @@
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
@@ -3277,7 +3277,7 @@
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
         "tests/test_requirement_graph.py": "f980d9a45ffb5448a912662315ee88d0c965f66b7f454f7ff643422e6b1d8491",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
@@ -3329,7 +3329,7 @@
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_answerability.py": "f7c87241342bd4c15f3b6888773a6c0c872fab7db283449406cc940331c8bb5d",
         "tests/test_requirement_explanations.py": "feebfff9e022d5331a755b35cdfe1f39b0e513bb30fc1463a33c2e3908dbb587",
@@ -3379,7 +3379,7 @@
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
         "docs/SPEC.md": "6f4947783b934e8410000d00e559303c4a7c8f6518b0b4114e945560e1166a78",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_authority.py": "1a6ba2bf1e97de7c7f986a056279e0e3c37fb3f72f72d003a204decc6967fa25",
         "tests/test_certificates.py": "424cec3498ebca69bc8712d6982ba5961df4dded0505fe21cb575f231fa04b84",
@@ -3480,7 +3480,7 @@
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_advisory.py": "971538a1972b069c5c70d7e48e73e3482c2ecd4d44cab010b45424dfc0f381e3",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
         "tests/test_reference_docs.py": "0ab93a9b8de83d7772061cd5f699878914f712782205b433803ad21bc39f2bf3",
@@ -3564,7 +3564,7 @@
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
         "docs/API.md": "b8a6d5ea555993d098b336d86628040b85b3becf5ac857935756a9ff9fb96f31",
         "docs/API_INVENTORY.json": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
-        "CHANGELOG.md": "5dbd7ac91d5aeb70dea6324ea2ae915ebcf6621c753ebfbc0cca9ae52882ccba",
+        "CHANGELOG.md": "b7019536c7f7f84e36f822b21ed8595dc1b5c176e1f3bf1a6f0bc304ff91dcdf",
         "tests/test_authorization_receipt.py": "1a3a4842e9d4592c77e422ad748917af018d024ad32868cabeee1032c0b4041e",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "tests/test_action_requirements.py": "9a77b0051aa2c1e87d1d8e858aa13ee69906ce57d949ddf3a203d48c04f558d1",
@@ -5459,7 +5459,7 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/_fabric/core.py": "c00152ecbd886ee12a06b868c5eaf0b543e39ff468ef7cbafaa4a15fa887b341",
-        "src/memory_fabric/observability/control.py": "712cf60fbca8ac4c68e2fde30a9203badd20591780d3c1dcb622df90f9c32b7f",
+        "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
         "tests/test_cross_tenant_surface_matrix.py": "bec96622ebdfe427211df19557c964b875207fd6b9a5add281cf8aaca401fad4",
         "tests/test_privacy_federation.py": "62f0f7c8b89113729ad6ecdd7c54c91ff2e53ffef099da5f27adb4c6574c4f85",
         "docs/SAFETY_AND_SECURITY.md": "7474ca3e2ed37c259afaae66fe391fb3dbb5b6964f3f8215a6bcd2ee051ada2f",
@@ -6138,7 +6138,7 @@
       "evidence_digests": {
         "tools/audit_package_assets.py": "b082384ba90153f9ae9526572c26d4b1f8305b56060897318e809f9d06f91a97",
         "tests/test_package_asset_audit.py": "a8315243a35a1a51b7686ba1b6b3ea0e47e83509077079f643de102fd79d3707",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         ".github/workflows/release.yml": "7e4167d2ad8fef457f895e3d1bab33a1cbbdd32b6be5201f9c803b294afbb91c",
         ".github/workflows/publish-pypi.yml": "894dc0df49b44bb4d200968055033e7b92a248794b5b2621871fdacb847ba2c5",
         "research/results/h5-04-package-asset-audit.json": "c3e3f671b1269a6c83b8eda0110e437c7ce97a6ecad05ee127b47f5e07f79d31",
@@ -6227,7 +6227,7 @@
         "tests/data/code_mode_malicious_plans.json": "b69b192f705605dab3170c656f62ecf05324ff5b3b15e21b32af0b616a6ba707",
         "tools/fuzz_security_boundaries.py": "39316cac085a920b59d5056726d501a2b296323adbf3c65f194dbd3ec6971d59",
         "tests/test_security_fuzz.py": "6b2defcb703974cbcea1ec88482e840e12910b09918693328594a31d2bde6017",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         "research/results/h5-07-security-fuzz.json": "ea91584af49295e88c2f2d263aac468a37b9e47353022224ec8692facdc39afe",
         "research/results/h5-07-security-fuzz-tests.xml": "b90891d538af5d6f16624a36f79cc721c7350e1ca93c09b25a22a9e787bdac55"
       },
@@ -6258,7 +6258,7 @@
         "src/memory_fabric/limits.py": "e1fe979eec94a8ae10da3d593fdc670e914b9460c138e9b161fcad6c61c3fc5a",
         "tests/test_agent_api_rate_limit.py": "8bb625164847d1cedbc0db09d48faba29944ce74c6d3dfef5e0ddc9852e6fc7f",
         "tools/rate_limit_qualification.py": "0cefa6dee233086c9234b9dc1164f44693819e28a1e3cc41e3f6778b1d9ee110",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         "research/results/h5-08-rate-limit-qualification.json": "d7fd1bfbeee4742c4a71faba54c936434f5d3825d2ea193989d949614089d360",
         "research/results/h5-08-rate-limit-tests.xml": "e6cd7fe4bb858f12367d76c59ffadfdcefe3961157061bce8ecc3adb73f31595"
       },
@@ -6286,7 +6286,7 @@
         "tools/audit_production_defaults.py": "48485e4850c517bc9fa4d585ff8121853d569183be084f1a19e7061f4c02cc88",
         "tests/data/default_features.json": "b058343380ee63bef9729e4cef58f578923f708c9178a94d9d76d1f363bf7705",
         "tests/test_presets.py": "5e6bdae2d9a000aeb70a262300129b68aebdf34eabab32e69687b26425029ed5",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         "research/results/h5-09-production-defaults.json": "111d68367caa19615ea163dc4948d936e578daeb1aacba419453b751f9aab4ff"
       },
       "evidence_issues": {},
@@ -6534,7 +6534,7 @@
         "tests/test_connect.py": "4a1c32df98eb27f4b34e47c18bdc16d297301a093ca5f14c6f9a6ce38efb0812",
         "tests/test_portable_paths.py": "d4c1927426bac86beb33fd011798d1c9076e988714b482576840a14a7f36b682",
         "tests/test_first_run.py": "192f499741d2590891598dae3f10cfe37f796dae8f8630ccb9555b7f7f0d8c26",
-        ".github/workflows/ci.yml": "ff09747e6d620d12a00e5815e3936b33cb450d173c775294a480d3ddcdd69240",
+        ".github/workflows/ci.yml": "d3bcc5356e898ac9e0e70f05366b516981a40b8094e48d8c4d9b9d4ef5b8b133",
         "research/results/p1-06-portable-paths.json": "c76e51d00fe306650fdde985b0b84e6538136a3448bb215a1152b17f1f258a6e",
         "research/results/p1-06-portable-paths.txt": "ac97056f61c835ffd2f682535ecab934e8fbf6e5cb3626b8ac71371a6413b75c"
       },
@@ -6684,9 +6684,9 @@
         "research/results/p2-01-decision-detail.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/control.py": "712cf60fbca8ac4c68e2fde30a9203badd20591780d3c1dcb622df90f9c32b7f",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-01-decision-detail.json": "727109deeed8465395dba4a5b89bd175422f5a1a6c890c8b39a3ee247c929c25",
         "research/results/p2-01-decision-detail.txt": "9814dc5c1d3a044e2e10ebdd6af91337940990b0538f7ddbbb9ca016f65ce8f9"
@@ -6713,10 +6713,10 @@
         "research/results/p2-02-event-links.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/control.py": "712cf60fbca8ac4c68e2fde30a9203badd20591780d3c1dcb622df90f9c32b7f",
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "research/results/p2-02-event-links.json": "d4ccd7aa2f280e4b21293322cdd70b78cc15caa3c1c19f324beb565460ca8c55",
         "research/results/p2-02-event-links.txt": "170972a208a43c381d559f564db810aead99788fd8f9955fb9c2993bb037819c"
       },
@@ -6742,9 +6742,9 @@
         "research/results/p2-03-block-reasons.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/control.py": "712cf60fbca8ac4c68e2fde30a9203badd20591780d3c1dcb622df90f9c32b7f",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-03-block-reasons.json": "aa442a1f03ba92e8f01411e0b29e7361efa7534a588821f4cf43db90f527192b",
         "research/results/p2-03-block-reasons.txt": "9237c1ae18573eb9d6501a398ea426e46f7b633841e46040d8ba1ebceb07e133"
@@ -6771,9 +6771,9 @@
         "research/results/p2-04-correction-preview.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "src/memory_fabric/correction.py": "dfdfef0d108e209b8617aa9a3425281f964c7b04c95eb99862d761b8a236bb2e",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_correction.py": "5dbd32c5d2ea46e1ed300a37a3353ce6b632bb8b973167b9337085a2e4e111c8",
         "research/results/p2-04-correction-preview.json": "583fd5a8e3309d0430f4f6e8a82f14e6253da7b3dd9eb0e40b235dcfa8f1af8c",
         "research/results/p2-04-correction-preview.txt": "5caec3d9bfaad2d07cdc82fe53d68356d536a9a043097f544898f0b0a9668221"
@@ -6802,11 +6802,11 @@
         "research/results/p2-05-withholding-scorecard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "src/memory_fabric/observability/static/withholding-benchmark.json": "2f9db9a22238dafc0ba0740438ec1e53f095d559eabe92f25a6cf43e85d40d0d",
         "research/results/r2-false-withholding-ablation.json": "b1677ca6f5f5dcd14c3c6be083127d4da61bf99ce0cd7c19b54ea80e08780f24",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_false_withholding.py": "dd66bd5fcbe419f19d54b73d60b304b8af3081c1e76e71be1790a272d2869663",
         "research/results/p2-05-withholding-scorecard.json": "a58f6e95cceae3eb0fe3ab9ce9c042725065074b744e94a2bda9abd21068ef01",
         "research/results/p2-05-withholding-scorecard.txt": "cbe371cbb50ed8f044516444bb8a4effc1a783646177d88022e3ef3b3680b6c6"
@@ -6837,11 +6837,11 @@
         "research/results/p2-06-action-timeline.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/control.py": "712cf60fbca8ac4c68e2fde30a9203badd20591780d3c1dcb622df90f9c32b7f",
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/control.py": "a031a19ee103b21679b6f26a5f31c7c5c54e9c6e6684d5bcc15f87fe8d781558",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "src/memory_fabric/actions.py": "f9855907c27a92b8331bfe9ec9be4f26de2aeae4b8acd4b1037e47c24979d133",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_action_reconciliation.py": "bf181279af3a889f91351adeda6d1aa7d67985e2d063e163b5cfec4f058af1ca",
         "tests/test_action_execution_receipt.py": "bef0f44ce2d45ed9f13aeb830a7e389f268db107a957782f4a8917dc4e199bc5",
         "tests/test_action_fence.py": "28aa96ee5336cce9cf822fdbebd10058c5f0a490b6229974face264989ed2c6b",
@@ -6868,8 +6868,8 @@
         "research/results/p2-07-accessibility.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "research/results/p2-07-accessibility.json": "ae5d9c5d80ce660329ece6368d6a5aa33f2f101772eb1ba56a7e2f05cc3268dd",
         "research/results/p2-07-accessibility.txt": "cfdf0723104afa75e07710005db5d63d56e076826da3d3981fc8fa55f29765af"
       },
@@ -6899,10 +6899,10 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/report.py": "f0585716b0defa41910c3e03ce9ef5988365e5fb2efe86197f2535d0a7e3d31d",
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
         "research/results/p2-08-history-boundaries.json": "8d2150109a45fb532d26c09d629a56808b264048fec7d92cba167390a9b49a86",
         "research/results/p2-08-history-boundaries.txt": "ee9a27db98ea057784e38934d001610989e5fdd4a01e4f0d2f97cb5de44f673c"
@@ -6930,8 +6930,8 @@
         "research/results/p2-09-read-only-dashboard.txt"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "tests/test_observability.py": "98655baecad711613f8569fecae14db965f8b8f54174dbbbcdcf1a225b0b3f20",
         "tests/test_control_center.py": "43d324bdf8e55af0b954ad1cb72c2eb16247527f4626934cef3df9439fc49d84",
         "research/results/p2-09-read-only-dashboard.json": "a3b332a1e726d73651186d16ff7a21d50eb267cc3510daa2da5af968c8c1f688",
@@ -6961,9 +6961,9 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/incident_export.py": "19791ab64e57fd77fbeeefa659d59ac8f1ebc133fd5f3b5a590a1e4d2bf3ee3c",
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "tests/test_incident.py": "5fbd8c27ad17c4e1373e09c86b8b1b325c1dda37fd6669d792dfa7675dd6a93e",
         "research/results/p2-10-incident-export.json": "a014dcd5655c8aca1c7389df459b890fb455962aea7128b167e6d3770a564dcc",
         "research/results/p2-10-incident-export.txt": "d91ca575c576098758ca29c58a05fe017d0bca01ffcab9bbc8016ed8a512383d"
@@ -6991,8 +6991,8 @@
         "docs/OPERATIONS.md"
       ],
       "evidence_digests": {
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "tests/test_slo_dashboard.py": "10093fb7b50145f8dd87b7452b776e2ecad130d33c52633062e7228fc6b10323",
         "tools/slo_dashboard_smoke.py": "b47b623feee314ebe3d7992af5dfcc9a029745c4a5061f03419339bbd9c2ffcb",
         "research/results/p3-01-slo-dashboard.json": "5ec0a4506cbaae429879b0d35b8d74608c1cfe45c2675580312cb55d5d7cfd1f",
@@ -7025,13 +7025,13 @@
       ],
       "evidence_digests": {
         "src/memory_fabric/observability/health.py": "22b3f40f9128c32e0135da3b21f9543539a6ee2f03de55a1a1d16855311b665c",
-        "src/memory_fabric/observability/server.py": "ef6abbba9777b105a509c3e6690123daeb45f53977ec7a2fcc9065e0ff121eca",
-        "src/memory_fabric/observability/static/dashboard.html": "5ff28033c0c80121081144bbb806d55604b7b9e5e46f3aefbfc3e4ae92ac598d",
+        "src/memory_fabric/observability/server.py": "f07807eceb2e8e7a09b1210eeafb6d35b0a88ea1e06c68470d86d9952b8c8c2a",
+        "src/memory_fabric/observability/static/dashboard.html": "81c57a0440eff7cff9775b40cbb1c64723fd487e5c603e242ae230ac402af898",
         "tests/test_service_health.py": "c64bbad379b2989ac05f20557850ef3a7b4b4d100b7254f3966c5d5e930e1d28",
         "tools/service_health_smoke.py": "30697ff61e53ca9160ee432af67e2f6fb76642d5fad51323983275f4c9d24eb6",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658"
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7099,7 +7099,7 @@
         "tests/test_upgrade_preview.py": "90a5d715f66b9a7ec3abf5778815d4077b4582b29c373e6403d15420f2beabfc",
         "docs/UPGRADE_PREVIEW.md": "f70ddff7e01967493918d021f2ecdc8e5e3ceb450e9fbcc03dc54b90bd4b0bb6",
         "docs/CLI.md": "d2315367d61fd4acdb0e44dabe3b3bb30a2a7a01bc58bcd11af072d1de9eeb70",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658"
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7165,9 +7165,9 @@
         "tools/replay_redacted_incident.py": "44dfc662b7998957c76c8c5330b52c7e7e033c2ec282e0657217649d8c27bc09",
         "tools/incident_replay_smoke.py": "80acdd1bb617a8dc1f0a97008d706c4efb9c7bd07999e33e9da0e24a39eccc7f",
         "tests/test_incident_replay.py": "bab1345b0fdf9590ba93ef84c8bab6510dd773cfde6c9cde7011bf813c6fa7a3",
-        "tests/test_control_center_ui.py": "e311f5c5731fd14476039562a3b9ad89f6f958a77b8d8c8d1fd298fbd4fcd55b",
+        "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658",
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {},
@@ -7207,7 +7207,7 @@
         "tools/resource_budget_smoke.py": "9266a01470812752947a3331b598f7e8f873a5c36934b0e80cbb89128f4522ce",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "ae68b51b7959e4cbc34efa226e137b7f49a85c00fe00ae4da3b407c2561042fe",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658"
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7262,7 +7262,7 @@
         "tests/test_support_bundle.py": "49cb1dd280bea4ece3219f6ea874cd18e51579318576c4781638f10049ac3c31",
         "docs/SUPPORT_BUNDLE.md": "05f51e86b163bb2c82e10be05e7a79777ccf48f50bcabea2b31bab1c7f9ea8d4",
         "docs/CLI.md": "d2315367d61fd4acdb0e44dabe3b3bb30a2a7a01bc58bcd11af072d1de9eeb70",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658"
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7319,7 +7319,7 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "8cda9f6876f7c461ae8efd7b5739fe6f2870c9fe4e56ce20a9ca198bfdb1d39c",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658",
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
@@ -7494,7 +7494,7 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "70f813fa9dcde68a595ac5e06d60ad298adbabb694594bf05869b0f75f57dada",
-        "docs/README.md": "8e793df0bb3aa80e81305b40133048b7def7556d11335cacc53fed68f434e658",
+        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
         "docs/research/results/l1-long-running.md": "1d3606fad24dd2ab2d01c294903803d70a8fc52fd7ea1534549b5a0a26522e71",
         "docs/research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "docs/research/results/master-checklist-http-capacity-v1.md": "f2f279fe44d5c3df15bfd01988dfb548d698e1a6054f08f554d6bb5996872ccf",

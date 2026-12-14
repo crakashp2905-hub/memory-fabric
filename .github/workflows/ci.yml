@@ -654,6 +654,32 @@ jobs:
       - run: python -m unittest tests.test_passport -v
       - run: python tools/gen_passport_vectors.py --check
 
+  browser:
+    # The Control Center in a real browser (keyboard, phone-width layout,
+    # redaction, server authorization). The test matrix has no Playwright, so
+    # the test skips there; MF_REQUIRE_BROWSER makes a missing browser a
+    # failure here instead.
+    runs-on: ubuntu-latest
+    env:
+      MF_REQUIRE_BROWSER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e .
+      - name: Install Playwright and Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          echo "MF_PLAYWRIGHT=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+      - run: python -m unittest tests.test_control_center_browser -v
+
   pdf-contract:
     # PDF import against pypdf (the [pdf] extra), which the document-formats job
     # does not exercise here; test_format_adapters skips when pypdf is absent.
