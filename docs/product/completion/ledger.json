@@ -924,253 +924,851 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP07-01": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "versioned bundle schema (memory-fabric.policy/1) for provenance, independent origins, source trust, validity, scope, retention, tools and approvals",
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-02": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/rulebook.py",
         "src/memory_fabric/presets.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "bundles compile to the existing ActionPolicy and store settings; the gate stays the one authorization engine; each preset template compiles to the hard-coded preset",
+      "tests": [
+        "tests/test_policy_code.py::Equivalence",
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
       ]
     },
     "CP07-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "unknown fields, wrong types, bad durations, duplicate keys and any attempt to weaken a hard invariant are refused with a machine-readable code; the loader runs no code",
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "deny-overrides precedence, grants intersect, a tenant bundle cannot loosen a global one; order-independent, explain names the deciding bundle",
+      "tests": [
+        "tests/test_policy_code.py::DenyOverrides"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "dry-run, directional diff, simulation replaying recorded gate decisions, and promotion only by an approver other than the proposer, with an explicit acknowledgement for loosening",
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::WithTheGate::test_simulation_replays_recorded_decisions_under_a_new_policy"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "gate decisions carry the policy id/digest; a policy change voids pending grants",
+      "tests": [
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "tenant-scoped bundles, revision history, rollback as a new approved revision, expiry that fails closed, HMAC-signed activations verified on read, migration of hand-built policies; no executable code",
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::Equivalence"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "CLI (template, validate, diff, propose, approve, reject, rollback, show, explain, history), simulation via the API, shipped template examples and machine-readable refusal codes are done. The dashboard tab is read-only: it shows the active policy, revisions and explanations but is not an editor. Editing is via CLI/API only",
+      "tests": [
+        "tests/test_policy_code.py::CommandLine",
+        "tests/test_policy_code.py::DashboardView",
+        "tests/test_policy_code.py::Examples"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP07-09": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "conflicting rules, stale grants, malformed input, privilege escalation (approver as actor, loosening), rollback, tamper, and equivalence to the existing presets",
+      "tests": [
+        "tests/test_policy_code.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/policy_code.py",
+        "src/memory_fabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
     },
     "CP08-01": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "benchmarks",
         "experiments"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reusable scenario runner with explicit seeds, frozen config digest, recorded versions and a bounded operation/time budget",
+      "tests": [
+        "tests/test_chaos.py::Reproducibility",
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
       ]
     },
     "CP08-02": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "runs only with --environment sandbox, synthetic identities and simulated tools; outbound connections are refused for the run",
+      "tests": [
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "12 fault scenarios plus a benign control: incorrect memory, delayed correction, copy amplification, conflicting sources, withdrawal, partition, restart, model change, stale context, source compromise, storage failure, provider timeout",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "each scenario has invariants checked by an outcome oracle independent of the arm under test, a benign control and a recovery path",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios",
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "ordinary retrieval, manual governance, fabric observe-only and fabric enforce run on the same seeded world, tools and budgets",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios::test_the_arms_see_the_same_world"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reports carry event traces, a reproduction recipe, correction completeness, false-block rate, stale-action rate, latency and time-to-recovery distributions",
+      "tests": [
+        "tests/test_chaos.py::Reproducibility::test_the_report_records_versions_and_a_trace"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "memory-fabric chaos run --scenario ... --environment sandbox; exit 0 pass, nonzero fail or inconclusive; JSON resilience report",
+      "tests": [
+        "tests/test_chaos.py::CommandLine"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "bounded declarative scenario schema with limits; no code in scenarios",
+      "tests": [
+        "tests/test_chaos.py::Authoring"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-09": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "every protection weakening (gate off, no propagation, no re-verify, audit optional) is detected; an insensitive oracle makes the run inconclusive (matrix at 9294c3e0)",
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP08-10": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "verdicts are pass/fail/inconclusive per scenario and arm; negative and inconclusive results are reported; no aggregate safety score exists",
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py",
+        "src/memory_fabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
     },
     "CP09-01": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/history.py",
         "src/memory_fabric/history_query.py",
         "src/memory_fabric/context_receipt.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reconstructs a context bundle or gated action from the event log, receipts and decision records at its log position",
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
       ]
     },
     "CP09-02": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "docs/BITEMPORAL_HISTORY.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "log sequence, event time and valid time are reported separately; late events and skew are reported, not reordered",
+      "tests": [
+        "tests/test_time_machine.py::Clocks"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
       ]
     },
     "CP09-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "evidence available, exposed and omitted (with reason codes), policy id, authorization and linked outcome",
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP09-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "compare names each recorded dependency that changed since (correction, withdrawal, policy)",
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP09-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "input digest over the replay inputs; erased or missing inputs mark the decision NON_REPLAYABLE and nothing is invented",
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP09-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "factual reconstruction is deterministic across reopen; counterfactual is labelled HYPOTHETICAL, writes nothing and calls no tool; CDM is not involved",
+      "tests": [
+        "tests/test_time_machine.py::AcrossReopen",
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP09-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "timeline, before/after compare and a redacted export; another tenant cannot learn a decision exists",
+      "tests": [
+        "tests/test_time_machine.py::Timeline",
+        "tests/test_time_machine.py::CommandLine",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP09-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "corrections, deletion/erasure, clock changes, missing artifacts and reopen tested; erased content is never restored and no live tool runs. Replay across a schema upgrade is covered only by reopen at the same schema version",
+      "tests": [
+        "tests/test_time_machine.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/time_machine.py",
+        "src/memory_fabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
     },
     "CP10-01": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/branching.py",
         "docs/BRANCHES.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "proposals over the existing branch/commit/merge: id, base revision, scope, changes, evidence",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
       ]
     },
     "CP10-02": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "one view with diff, merge preview, contradicting main memories, affected recorded decisions, authority and blockers",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
     },
     "CP10-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "only named reviewers approve; proposer and commit authors cannot; a branch without independent reviewers cannot be proposed",
+      "tests": [
+        "tests/test_memory_prs.py::SeparationOfDuties"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
     },
     "CP10-04": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/branching.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "approvals sign the preview digest and go stale when branch, main or resolutions change; content conflicts need explicit take_branch/keep_main",
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
       ]
     },
     "CP10-05": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/branching.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "an unmerged proposal changes neither retrieval nor action evidence",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
       ]
     },
     "CP10-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "merge goes through the normal branch merge write path once; a merge the registry missed is recovered on retry, not repeated",
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
     },
     "CP10-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "rejection, comments, requested changes, expiry and revert are appended hash-chained records; revert compensates with new events",
+      "tests": [
+        "tests/test_memory_prs.py::Lifecycle"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
     },
     "CP10-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "CLI (pr open/show/review/resolve/merge/close/revert/list) and SDK; concurrent proposals, stale approvals, unauthorized reviewers and erased dependencies are tested. Not done: no dashboard view, and notification is an in-process callback only (no webhook/email)",
+      "tests": [
+        "tests/test_memory_prs.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
     },
     "CP11-01": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/observability/static"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "the existing Control Center graph tab gains a tenant-scoped exposure and provenance panel (/api/agent-map); no separate graph engine",
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage::test_the_dashboard_route_is_tenant_scoped"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
       ]
     },
     "CP11-02": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "agents, sources, memories, decisions, peer stores and gateway provider namespaces from recorded events",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP11-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "views by memory/agent/source/decision with tenant, time, lifecycle and policy filters, search and bounded drill-down",
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP11-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "origin roots, copies, independent origins, stale, conflicting and withdrawn records, undecided decisions, and unknown paths after a memory left the store",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP11-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "edges carry basis recorded/permission/unknown; the map states it knows nothing of model state",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge::test_exposure_permission_and_model_state_stay_distinct"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP11-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "graph revision with incremental refresh from a revision, provenance links, filters, redacted export, and a keyboard-operable table view (native buttons, labelled form, live regions)",
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds",
+        "tests/test_knowledge_map.py::Leakage"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP11-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "no other tenant's ids, labels, counts, edges or search results in pages, drill-down or export; server-side paging (500/page) and bounded neighbours",
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage",
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "evidence": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
     },
     "CP12-01": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "mf-trust-passport/1 envelope: content digest, origin, issuer, tenant/scope, log revision, validity, derivation refs, policy digest, decision refs, correction status",
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP12-02": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/receipts.py",
         "src/memory_fabric/certificates.py",
         "docs/CRYPTOGRAPHY.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "canonical JSON (sorted, compact, no floats); Ed25519 via the cryptography package; HMAC receipts stay local and an HMAC algorithm is refused",
+      "tests": [
+        "tests/test_passport.py::Envelope",
+        "tests/test_passport.py::Verify"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
       ]
     },
     "CP12-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "trust store of issuer keys per tenant/scope, key windows for rotation, expiry, local and issuer-signed key revocation, signed passport revocation lists, audience binding, replay guard",
+      "tests": [
+        "tests/test_passport.py::Verify",
+        "tests/test_passport.py::Import",
+        "tests/test_passport.py::Files"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP12-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "no content or agent ids by default; content only under a named permission; restricted, withdrawn and erased content never exported",
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP12-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "integrity, issuer authorization, validity, audience, tenant/scope and revocation checked independently; offline verification returns valid_offline with the freshness disclosed",
+      "tests": [
+        "tests/test_passport.py::Verify"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP12-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "imports arrive quarantined as unverified claims; nothing is written on refusal; a signature confers no authority",
+      "tests": [
+        "tests/test_passport.py::Import"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP12-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "JSON schema, 14 test vectors, CLI keygen/issue/verify/import/revoke/trust, and a two-instance file-only example in separate processes. External interoperability is unqualified: only this implementation has verified the vectors",
+      "tests": [
+        "tests/test_passport.py::Vectors",
+        "tests/test_passport.py::Schema",
+        "tests/test_passport.py::Interop"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json",
+        "experiments/passport_interop.py",
+        "tools/gen_passport_vectors.py"
+      ]
     },
     "CP12-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "tampering, replay, expiry, revoked issuer key and passport, cross-tenant substitution, unsupported versions and erased content references",
+      "tests": [
+        "tests/test_passport.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
     },
     "CP13-01": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "one onboarding flow initialize, scan, import, inspect, preview correction, recover, verify, executed by its test. A scan that read no row was exiting 0; fixed. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_onboarding.py",
+        "tests/test_scanner.py::HostileImports::test_a_scan_that_read_no_record_is_not_clean"
+      ],
+      "evidence": [
+        "docs/ONBOARDING.md"
+      ]
     },
     "CP13-02": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/observability/control.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "Control Center has overview, findings, incidents, graph, decisions, policies, providers and audit views; new Audit log tab; research is not offered as product features (capabilities tab). CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
       ]
     },
     "CP13-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "header strip with tenant selector, gateway observe/enforce mode, provider coverage, outstanding corrections; unknown states stated; loading and error states per view. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ]
     },
     "CP13-04": {
       "status": "DONE",
@@ -1199,12 +1797,32 @@
       "class": "NEW"
     },
     "CP13-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "Chromium test covers 401/405 from the server, keyboard, accessible names, redaction and phone-width layout (it found and fixed real overflow bugs). Not tested: a real screen reader, browsers other than Chromium, and role-based restrictions (the server has no roles; the view selector unlocks nothing). CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ]
     },
     "CP13-08": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "first-incident tutorial docs/FIRST_INCIDENT.md; every command on it is executed in order by its test; migration, provider table, deployment and troubleshooting docs already existed. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "evidence": [
+        "docs/FIRST_INCIDENT.md",
+        "docs/MIGRATION.md",
+        "docs/GATEWAY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/TROUBLESHOOTING.md"
+      ]
     },
     "CP13-09": {
       "status": "BLOCKED_EXTERNAL",
