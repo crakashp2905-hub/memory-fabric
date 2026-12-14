@@ -287,6 +287,25 @@ jobs:
           if grep -q "skipped" mem0.log; then echo "a Mem0 test was skipped" >&2; exit 1; fi
           grep -q "^OK" mem0.log
 
+  graphiti:
+    # The Graphiti connector against the real `graphiti-core` library at the
+    # qualified version, on a real FalkorDB server (run embedded by
+    # falkordblite). No LLM or embedding API is called.
+    runs-on: ubuntu-latest
+    env:
+      GRAPHITI_TELEMETRY_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[test]" "graphiti-core[falkordblite]==0.32.1"
+      - name: Gateway contract on Graphiti (no skips allowed)
+        run: |
+          python -m unittest tests.test_gateway_graphiti -v 2>&1 | tee graphiti.log
+          if grep -q "skipped" graphiti.log; then echo "a Graphiti test was skipped" >&2; exit 1; fi
+          grep -q "^OK" graphiti.log
+
   faults:
     # The deterministic integrity fault matrix. Not a benchmark: it replays
     # exact fault schedules and asserts six invariants after every step, so a

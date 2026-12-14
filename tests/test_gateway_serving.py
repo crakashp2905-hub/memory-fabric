@@ -209,6 +209,7 @@ class Snapshot(unittest.TestCase):
             before = hashlib.sha256(Path(path).read_bytes()).hexdigest()
             snap = snapshot(path)
             after = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+            gateway.close()
             fabric.close()
         self.assertEqual(before, after, "reading the snapshot changed the database")
         self.assertTrue(snap["read_only"])
@@ -224,7 +225,7 @@ class Snapshot(unittest.TestCase):
         fabric, bot, _ = _fabric()
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "gw.db")
-            MemoryGateway(fabric, LocalSQLiteProvider(), path=path)
+            MemoryGateway(fabric, LocalSQLiteProvider(), path=path).close()
             import sqlite3
             db = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro", uri=True)
             with self.assertRaises(sqlite3.OperationalError):
@@ -240,8 +241,9 @@ class Snapshot(unittest.TestCase):
         fabric, bot, _ = _fabric()
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "gw.db")
-            MemoryGateway(fabric, LocalSQLiteProvider(), path=path).write(
-                bot, "a fact", idempotency_key="a")
+            gateway = MemoryGateway(fabric, LocalSQLiteProvider(), path=path)
+            gateway.write(bot, "a fact", idempotency_key="a")
+            gateway.close()
             api = Api(fabric)
             saved = os.environ.pop("MEMORY_FABRIC_GATEWAY_DB", None)
             try:

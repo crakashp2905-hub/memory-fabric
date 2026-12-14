@@ -195,6 +195,10 @@ class MemoryGateway:
             self._set_meta("mode", initial.value)
         self._namespaces: set[str] = set()
 
+    def close(self) -> None:
+        """Close the gateway's database. The provider is the caller's to close."""
+        self._db.close()
+
     # --- small helpers --------------------------------------------------
 
     def now(self) -> int:
