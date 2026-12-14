@@ -64,6 +64,9 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md) | Scanner throughput and memory at 10k / 100k / 1M records, measured |
 | [CONTROL_PLANE.md](CONTROL_PLANE.md) | How the control plane fits around the store: every read, write and action path, deployment profiles, which record is authoritative, boundary contracts, delivery semantics and transaction states |
 | [GATEWAY.md](GATEWAY.md) | The Memory Security Gateway in front of a provider: modes, failures, coverage, provider compatibility |
+| [PASSPORT.md](PASSPORT.md) | Memory trust passports: envelope, canonical form, trust roots, rotation, revocation, quarantined import, test vectors |
+| [KNOWLEDGE_MAP.md](KNOWLEDGE_MAP.md) | Agent knowledge map: recorded exposure vs permission, provenance, decisions, leakage rules |
+| [MEMORY_PRS.md](MEMORY_PRS.md) | Memory pull requests: proposals, reviewers, separation of duties, stale approvals, conflict resolution, revert |
 | [TIME_MACHINE.md](TIME_MACHINE.md) | Decision time machine: reconstruct a recorded decision, compare with now, counterfactual, export |
 | [CHAOS.md](CHAOS.md) | Seeded sandbox chaos scenarios: arms, faults, invariants, weakened controls, report format |
 | [POLICY_AS_CODE.md](POLICY_AS_CODE.md) | Memory policy as code: the bundle schema, refusal codes, deny-overrides precedence, registry lifecycle, grant binding |

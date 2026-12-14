@@ -358,6 +358,31 @@ class Api:
                 from .control import knowledge_map
 
                 return knowledge_map(f, per_topic=min(_int(params, "per_topic", 4) or 4, 8))
+            case ["agent-map"]:
+                from .. import knowledge_map as km
+
+                tenant = _one(params, "tenant") or DEFAULT_TENANT
+                try:
+                    built = km.build(f, tenant,
+                                     since_revision=_int(params, "since_revision", None))
+                    node = _one(params, "node")
+                    if node:
+                        return km.neighbours(built, node,
+                                             depth=_int(params, "depth", 1) or 1,
+                                             limit=_int(params, "limit", 100) or 100)
+                    memory = _one(params, "memory")
+                    if memory:
+                        return km.answer(built, memory)
+                    if _one(params, "export"):
+                        return km.export(built)
+                    return km.page(built, view=_one(params, "view") or "memory",
+                                   page_no=_int(params, "page", 1) or 1,
+                                   page_size=_int(params, "page_size", 100) or 100,
+                                   query=_one(params, "q") or "",
+                                   lifecycle=_one(params, "lifecycle"),
+                                   policy_id=_one(params, "policy"))
+                except km.MapRefused as exc:
+                    return {"error": str(exc)}
             case ["graph"]:
                 from .control import graph
 

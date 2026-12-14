@@ -74,7 +74,7 @@ Erased content is never returned, by `show` or by `export --include-content`.
 erasure) and the events after the decision that changed it. It also reports
 whether the policy id changed, if you pass the current one.
 
-`counterfactual` asks one question: with today's lifecycle and versions,
+`counterfactual` asks one question: with the store's current lifecycle and versions,
 which of the same exposed evidence would still be admissible? Its output is
 labelled `HYPOTHETICAL`. It runs on recorded state, writes no event, calls no
 tool and runs no decision model, because CDM stays advisory.

@@ -179,7 +179,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.user_catalog`
 - `memory_fabric.validation`
 
-## Experimental (39)
+## Experimental (44)
 
 - `memory_fabric.chaos`
 - `memory_fabric.chaos_cli`
@@ -202,11 +202,16 @@ and the owner's decision (AGENTS.md principle 9).
 - `memory_fabric.history`
 - `memory_fabric.history_query`
 - `memory_fabric.integrity_archive`
+- `memory_fabric.knowledge_map`
+- `memory_fabric.memory_prs`
+- `memory_fabric.memory_prs_cli`
 - `memory_fabric.mental_models`
 - `memory_fabric.objective`
 - `memory_fabric.objective_v2`
 - `memory_fabric.observability.incident_view`
 - `memory_fabric.observability.scan_view`
+- `memory_fabric.passport`
+- `memory_fabric.passport_cli`
 - `memory_fabric.policy_cli`
 - `memory_fabric.policy_code`
 - `memory_fabric.receipts`

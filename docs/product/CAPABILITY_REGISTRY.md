@@ -284,6 +284,40 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 - **Limitation:** The model's reasoning is never reconstructed; reports say so in `unknown`.
 - **Limitation:** Replay walks the whole log for each decision; no index by decision yet.
 
+### Reviewed proposals to merge a memory branch, with separation of duties and digest-bound approvals
+
+`memory.pull_requests` — A correction to shared memory should be proposed, reviewed by someone other than its author, and merged only as reviewed, with a record of who approved what.
+
+- **Surfaces:** sdk: `memory_prs.ProposalLedger`, cli: `pr`
+- **Code:** `src/memory_fabric/memory_prs.py`, `src/memory_fabric/memory_prs_cli.py`, `src/memory_fabric/branching.py`
+- **Tests:** `tests/test_memory_prs.py`, `tests/test_branching.py`
+- **Limitation:** Notifications are an in-process callback; no webhook or email delivery is built in.
+- **Limitation:** Proposal records live in a separate SQLite registry beside the store, not in the store's event log.
+- **Limitation:** Only branches of main are supported, as in branching.
+
+### Per-tenant map of recorded exposure, permission, provenance, decisions and what left the store
+
+`knowledge.map` — I need to answer who was exposed to a memory, where it came from, which decisions used it, and what needs review, without guessing what a model knows.
+
+- **Surfaces:** sdk: `knowledge_map.build`, dashboard: `agent-map`
+- **Code:** `src/memory_fabric/knowledge_map.py`, `src/memory_fabric/observability/server.py`
+- **Tests:** `tests/test_knowledge_map.py`
+- **Limitation:** Exposure means placed in an agent's context; the map never describes what a model holds internally.
+- **Limitation:** The map is rebuilt from the log on each request and paginated afterwards; very large stores pay the full build per request.
+- **Limitation:** What happens after a memory leaves for a peer store or provider is not observed and is marked unknown.
+
+### Signed, portable statements about one memory that another instance verifies with the issuer's public key
+
+`memory.trust_passport` — An organisation receiving a memory from another needs to check who issued it, that it is unaltered, current and not revoked, without trusting the sender's store, and without the signature itself conferring authority.
+
+- **Surfaces:** sdk: `passport.Issuer`, cli: `passport`
+- **Code:** `src/memory_fabric/passport.py`, `src/memory_fabric/passport_cli.py`
+- **Tests:** `tests/test_passport.py`
+- **Limitation:** Interoperability is shown between two instances of this implementation only; external interoperability is unqualified until another implementation passes docs/passport/test-vectors.json.
+- **Limitation:** Trust roots are a local JSON file the operator maintains; there is no key discovery or directory service.
+- **Limitation:** Revocation freshness depends on the recipient obtaining the issuer's latest signed list; without it a passport is only valid_offline.
+- **Limitation:** Imports arrive quarantined; activating one is the recipient's normal review, not part of the passport.
+
 
 ## Unsupported
 

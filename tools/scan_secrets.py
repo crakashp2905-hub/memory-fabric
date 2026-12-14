@@ -125,6 +125,9 @@ ALLOWED_LINES = {
     ("tools/scan_secrets.py", "credit_card"),
     ("tools/scan_secrets.py", "aws_access_key"),
     ("tools/scan_secrets.py", "ssn_us"),
+    # Generated passport test vectors: 13-digit epoch-millisecond timestamps,
+    # some of which happen to satisfy the Luhn check. No card data exists here.
+    ("docs/passport/test-vectors.json", "credit_card"),
 }
 
 

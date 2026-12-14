@@ -22,7 +22,8 @@ DATA = json.loads((ROOT / "product" / "capabilities.json").read_text(encoding="u
 # Subcommands registered by their own modules (`add_parsers`) count too.
 CLI = "\n".join((ROOT / "src" / "memory_fabric" / rel).read_text(encoding="utf-8") for rel in (
     "cli.py", "scanner/cli.py", "incidents_cli.py", "gateway/cli.py",
-    "policy_cli.py", "chaos_cli.py", "time_machine_cli.py"))
+    "policy_cli.py", "chaos_cli.py", "time_machine_cli.py", "memory_prs_cli.py",
+    "passport_cli.py"))
 MCP = (ROOT / "src" / "memory_fabric" / "adapters" / "mcp.py").read_text(encoding="utf-8")
 SERVER = (ROOT / "src" / "memory_fabric" / "observability" / "server.py").read_text(encoding="utf-8")
 

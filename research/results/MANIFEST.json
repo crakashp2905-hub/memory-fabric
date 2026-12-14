@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 334,
+ "results": 335,
  "missing_field_counts": {
   "git_sha": 186,
-  "prereg": 174,
-  "dataset_digest": 329,
-  "model_id": 295,
-  "prompt_hash": 334,
-  "seed": 237,
-  "cost": 308,
-  "verdict": 249
+  "prereg": 175,
+  "dataset_digest": 330,
+  "model_id": 296,
+  "prompt_hash": 335,
+  "seed": 238,
+  "cost": 309,
+  "verdict": 250
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 319
+  "unclassified": 320
  },
  "rows": [
   {
@@ -394,6 +394,24 @@
     },
     "ceiling_ok": true
    },
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp02-09-api-load",
+   "file": "research/results/cp02-09-api-load.json",
+   "file_sha256": "1603fca06df2814544d0e8f85c737f093c3913b85b458ade961443618d87e88d",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "3f0302d9",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
    "parsable": true
   },
   {

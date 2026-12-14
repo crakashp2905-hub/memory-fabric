@@ -606,6 +606,23 @@ main button:not(.link):not(.copy):hover, .drawer button:not(.link):not(.copy):ho
         </div>
       </aside>
     </div>
+    <h3>Exposure and provenance, by tenant</h3>
+    <div class="note">Who was exposed to which memory, where each came from, which decisions used it
+      and what left this store, from recorded events only. <b>Exposed</b> means placed in an
+      agent's context; <b>may read</b> means permitted, not seen; nothing here describes what a
+      model holds internally.</div>
+    <div class="cap-limits" data-capability="knowledge.map"></div>
+    <form id="amap-form" class="row" aria-label="Exposure map filters">
+      <label>Tenant <input id="amap-tenant" value="tn_default" size="14"></label>
+      <label>View <select id="amap-view">
+        <option value="memory">Memories</option><option value="agent">Agents</option>
+        <option value="source">Sources</option><option value="decision">Decisions</option></select></label>
+      <label>Search ids, authors <input id="amap-q" size="16"></label>
+      <button type="submit">Show</button>
+    </form>
+    <div id="amap-summary" class="sub" aria-live="polite"></div>
+    <div id="amap-body"></div>
+    <div id="amap-detail" aria-live="polite"></div>
   </section>
 
   <section id="tab-agents" hidden>
@@ -2180,6 +2197,46 @@ async function loadCapabilities() {
     <div class="sub">What to do: ${esc(l.what_to_do)}</div></td></tr>`).join("")}</tbody></table>`;
 }
 
+/* ---------- exposure map (knowledge_map.py) ---------- */
+
+const AMAP = { page: 1 };
+async function loadAgentMap(pageNo) {
+  AMAP.page = pageNo || 1;
+  const t = ($("amap-tenant").value || "tn_default").trim();
+  const q = new URLSearchParams({ tenant: t, view: $("amap-view").value, page: String(AMAP.page),
+    page_size: "50", q: $("amap-q").value || "" });
+  const r = await api("/api/agent-map?" + q.toString());
+  if (r.error) { $("amap-body").innerHTML = `<div class="sub">${esc(r.error)}</div>`; return; }
+  const s = r.summary;
+  $("amap-summary").textContent = `Revision ${r.revision}: ${s.memories} memories, ${s.agents} agents, ` +
+    `${s.decisions} decisions, ${s.copies} copies, ${s.stale} stale, ${s.in_conflict} in conflict, ` +
+    `${s.left_this_store} destinations outside this store. Showing ${r.nodes.length} of ${r.total}.`;
+  const rows = r.nodes.map((n) => `<tr><td><button type="button" class="linkish" data-amap="${esc(n.id)}"
+      aria-label="Details for ${esc(n.id)}">${esc(n.id)}</button></td>
+      <td>${esc(n.lifecycle || n.decision_kind || n.kind)}</td>
+      <td>${esc(n.author || n.label || "")}</td>
+      <td>${n.kind === "memory" ? `${n.is_copy ? "copy" : "original"} · ${n.independent_origins} independent origin(s)${n.stale ? " · stale" : ""}${(n.conflicts || []).length ? " · in conflict" : ""}` : esc(n.policy_id || "")}</td></tr>`).join("");
+  const more = r.total > AMAP.page * r.page_size;
+  $("amap-body").innerHTML = `<table><caption class="sub">${esc(r.view)} view, page ${r.page}</caption>
+    <thead><tr><th scope="col">Id</th><th scope="col">State</th><th scope="col">Author / label</th><th scope="col">Provenance</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="4">Nothing recorded for this tenant.</td></tr>`}</tbody></table>
+    <div class="row">${AMAP.page > 1 ? `<button type="button" id="amap-prev">Previous page</button>` : ""}
+    ${more ? `<button type="button" id="amap-next">Next page</button>` : ""}</div>`;
+  if ($("amap-prev")) $("amap-prev").onclick = () => loadAgentMap(AMAP.page - 1);
+  if ($("amap-next")) $("amap-next").onclick = () => loadAgentMap(AMAP.page + 1);
+  for (const b of $("amap-body").querySelectorAll("button[data-amap]")) b.onclick = () => showAgentMapNode(b.dataset.amap);
+}
+async function showAgentMapNode(id) {
+  const t = ($("amap-tenant").value || "tn_default").trim();
+  const r = await api("/api/agent-map?" + new URLSearchParams({ tenant: t, node: id, depth: "1" }).toString());
+  if (r.error) { $("amap-detail").innerHTML = `<div class="sub">${esc(r.error)}</div>`; return; }
+  const edges = r.edges.map((e) => `<li><code>${esc(e.from)}</code> <b>${esc(e.kind.replaceAll("_", " "))}</b> <code>${esc(e.to)}</code>
+    <span class="sub">(${esc(e.basis)}${e.count > 1 ? ", " + e.count + " times" : ""})</span></li>`).join("");
+  $("amap-detail").innerHTML = `<h4>Around <code>${esc(id)}</code>${r.truncated ? " (truncated)" : ""}</h4><ul>${edges || "<li>No recorded edges.</li>"}</ul>`;
+  $("amap-detail").focus?.();
+}
+$("amap-form").addEventListener("submit", (ev) => { ev.preventDefault(); loadAgentMap(1); });
+
 /* ---------- wiring ---------- */
 
 const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents",
@@ -2205,7 +2262,7 @@ const LOADERS = {
   context: loadContext,
   capabilities: loadCapabilities,
   replay: loadReplay,
-  graph: loadGraph,
+  graph: async () => { await loadGraph(); await loadAgentMap(1); },
   agents: loadAgents,
   gateway: loadGateway,
   policies: loadPolicies,

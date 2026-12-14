@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 143
+  "RECORDED_WITH_COMMIT": 144
  },
  "results": [
   {
@@ -282,6 +282,19 @@
    "missing": [
     "dataset_digest",
     "model_id",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp02-09-api-load.json",
+   "git_sha": "3f0302d9",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
     "prompt_hash",
     "seed"
    ],

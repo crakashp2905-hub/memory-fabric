@@ -443,6 +443,34 @@ WRITES: offer one memory to a peer store over HTTP. It lands there as a candidat
 Store health and what it can and cannot tell you
 
 
+### `passport`
+
+Trust passports: signed, portable statements about one memory, verified with the issuer's public key; imports arrive quarantined
+
+- `action`: what to do
+- `target`: issue: memory id; verify/import: passport file; revoke: comma-separated passport ids
+- `--key`: issuer key file written by `passport keygen`
+- `--issuer`: keygen/trust-add/trust-revoke: issuer id
+- `--key-id`: keygen/trust-add/trust-revoke: key id
+- `--public-key`: trust-add: base64 Ed25519 public key
+- `--tenants`: trust-add: comma-separated tenants the issuer may speak for
+- `--scopes`: trust-add: comma-separated scopes accepted from the issuer
+- `--not-before-ms`: trust-add: key window start
+- `--not-after-ms`: trust-add: key window end
+- `--trust`: trust store JSON file (verify/import/trust-*)
+- `--audience`: issue: recipient store id; verify: this store's id (default: the open store's id)
+- `--ttl-hours`: issue: lifetime in hours
+- `--include-content`: issue: include the memory's content (needs --permission)
+- `--permission`: issue: the permission under which content may leave
+- `--policy-digest`: issue: digest of the policy in force
+- `--revocations`: verify/import: a revocation list file (repeatable)
+- `--revoke-key`: revoke: also declare this key id of the issuer revoked
+- `--sequence`: revoke: list sequence number (increasing)
+- `--replay-db`: import: replay guard file (default $MEMORY_FABRIC_PASSPORT_REPLAY or <db>.passports)
+- `--agent`: import: recipient agent id
+- `--require-fresh`: import: refuse unless a current revocation list verified
+- `--out`: write the passport / list / key here instead of stdout
+
 ### `pilot-report`
 
 Outcome numbers for a pilot, from the log: no content, agents pseudonymised
@@ -472,6 +500,25 @@ Memory policy as code: validate, diff, propose, approve, roll back and explain v
 
 Which security controls are on in this store, and the accepted gaps
 
+
+### `pr`
+
+Memory pull requests: open, show, review, resolve, merge, close, revert, list (WRITES except list/show)
+
+- `action`: what to do
+- `target`: branch name for open; proposal id otherwise
+- `--registry`: proposal registry file (default $MEMORY_FABRIC_PR_REGISTRY or <db>.prs)
+- `--tenant`: tenant (default tn_default)
+- `--actor`: who is acting; recorded with every step
+- `--title`: open: one-line title
+- `--evidence`: open: memory ids cited as evidence
+- `--approvals`: open: approvals required
+- `--ttl-hours`: open: expiry in hours
+- `--verdict`: review: the verdict
+- `--comment`: review/close/revert: text recorded with it
+- `--resolve`: resolve: INDEX=take_branch|keep_main for each content conflict
+- `--key`: merge: idempotency key
+- `--state`: list: only proposals in this state
 
 ### `quarantine`
 

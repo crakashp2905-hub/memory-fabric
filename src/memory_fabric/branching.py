@@ -449,6 +449,9 @@ class Branches:
             if cand.lifecycle_state is not LifecycleState.CANDIDATE:
                 return cls("governance_conflict",
                            f"the branch's memory is {cand.lifecycle_state.value}")
+            if cand.id in self.fabric.state.erased:
+                return cls("governance_conflict",
+                           "the branch's content was erased; erased text is never merged")
         if change.op in ("revise", "withdraw"):
             if target is None or target.tenant_id != branch.tenant_id:
                 return cls("governance_conflict", "target is not in this tenant")

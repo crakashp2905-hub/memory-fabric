@@ -75,6 +75,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- **Agent knowledge map** (checklist §11, `knowledge_map.py`, dashboard Knowledge map tab and
+  `/api/agent-map`, [KNOWLEDGE_MAP.md](docs/KNOWLEDGE_MAP.md)). Per tenant: agents, sources,
+  memories, decisions, peer stores and provider namespaces. Edges are labelled `recorded`,
+  `permission` or `unknown`, so recorded exposure, permission to read and what happened
+  after a memory left the store are never conflated, and nothing claims to describe model
+  state. Each memory shows its origin root, copies, independent origins, staleness and
+  conflicts. Supports server-side paging, bounded drill-down, incremental refresh from a
+  revision, redacted export and an accessible table view. Other tenants' ids, labels and
+  counts never appear.
+- **Memory trust passports** (checklist §12, `passport.py`, `memory-fabric passport`,
+  [PASSPORT.md](docs/PASSPORT.md)). A versioned, Ed25519-signed statement about one memory
+  for one named recipient: content digest, origin, tenant and scope, log revision, valid
+  time, derivation references (erased parents stay referenced, never digested), policy
+  digest, decision references and correction status. Content and agent ids are withheld
+  unless the issuer names the permission content leaves under. Recipients keep their own
+  trust roots per tenant and scope, with key windows for rotation, local and issuer-signed
+  key revocation, signed passport revocation lists, and a replay guard. Verification reports
+  every check and says when freshness is unknown (`valid_offline`). Imports arrive
+  quarantined; a signature proves issuer and integrity, never truth or authority. Schema and
+  14 test vectors in docs/passport/; a two-instance example in
+  `experiments/passport_interop.py`.
+- **Memory pull requests** (checklist §10, `memory_prs.py`, `memory-fabric pr`,
+  [MEMORY_PRS.md](docs/MEMORY_PRS.md)). A reviewed proposal to merge a branch: diff, merge
+  preview, contradicting main memories, affected recorded decisions and authority in one view.
+  Only the branch's named reviewers approve, and never the proposer or a commit author.
+  Approvals sign the preview digest and go stale when the branch, main or a resolution
+  changes. Content conflicts need an explicit `take_branch` or `keep_main`. Expiry,
+  comments, requested changes, rejection and revert are appended records in a hash-chained
+  registry. A merge the store committed but the registry missed is recovered on retry.
+- **Fixed: an erased branch change could be merged.** Branch merge now classes a candidate
+  whose content was crypto-erased as a governance conflict.
 - **Decision time machine** (checklist §9, `time_machine.py`, `memory-fabric timemachine`,
   [TIME_MACHINE.md](docs/TIME_MACHINE.md)). Rebuilds a recorded context bundle or gated
   action from the event log: evidence available, exposed and omitted (with reason codes),

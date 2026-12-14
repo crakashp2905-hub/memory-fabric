@@ -3468,6 +3468,12 @@ def build_parser() -> argparse.ArgumentParser:
     from .time_machine_cli import add_parsers as add_time_machine_parsers
 
     add_time_machine_parsers(add)
+    from .memory_prs_cli import add_parsers as add_pr_parsers
+
+    add_pr_parsers(add)
+    from .passport_cli import add_parsers as add_passport_parsers
+
+    add_passport_parsers(add)
 
     p = add("receipt-verify", cmd_receipt_verify,
             "Verify a signed action receipt (exit 0 valid, 5 invalid); needs no store")

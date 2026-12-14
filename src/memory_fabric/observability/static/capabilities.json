@@ -493,7 +493,7 @@
       "id": "chaos.sandbox",
       "title": "Seeded sandbox chaos scenarios with matched baseline arms and an independent oracle",
       "status": "experimental",
-      "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory — and see the check fail when a protection is removed.",
+      "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory \u2014 and see the check fail when a protection is removed.",
       "modules": [
         "src/memory_fabric/chaos.py",
         "src/memory_fabric/chaos_cli.py"
@@ -535,6 +535,56 @@
         "The query is stored only as a digest, so why an available memory was not a candidate cannot be reconstructed.",
         "The model's reasoning is never reconstructed; reports say so in `unknown`.",
         "Replay walks the whole log for each decision; no index by decision yet."
+      ]
+    },
+    {
+      "id": "memory.pull_requests",
+      "title": "Reviewed proposals to merge a memory branch, with separation of duties and digest-bound approvals",
+      "status": "experimental",
+      "user_problem": "A correction to shared memory should be proposed, reviewed by someone other than its author, and merged only as reviewed, with a record of who approved what.",
+      "modules": [
+        "src/memory_fabric/memory_prs.py",
+        "src/memory_fabric/memory_prs_cli.py",
+        "src/memory_fabric/branching.py"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py",
+        "tests/test_branching.py"
+      ],
+      "surfaces": {
+        "sdk": "memory_prs.ProposalLedger",
+        "mcp": null,
+        "cli": "pr",
+        "dashboard": null
+      },
+      "limitations": [
+        "Notifications are an in-process callback; no webhook or email delivery is built in.",
+        "Proposal records live in a separate SQLite registry beside the store, not in the store's event log.",
+        "Only branches of main are supported, as in branching."
+      ]
+    },
+    {
+      "id": "knowledge.map",
+      "title": "Per-tenant map of recorded exposure, permission, provenance, decisions and what left the store",
+      "status": "experimental",
+      "user_problem": "I need to answer who was exposed to a memory, where it came from, which decisions used it, and what needs review, without guessing what a model knows.",
+      "modules": [
+        "src/memory_fabric/knowledge_map.py",
+        "src/memory_fabric/observability/server.py"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py"
+      ],
+      "surfaces": {
+        "sdk": "knowledge_map.build",
+        "mcp": null,
+        "cli": null,
+        "dashboard": "agent-map"
+      },
+      "limitations": [
+        "Exposure means placed in an agent's context; the map never describes what a model holds internally.",
+        "The map is rebuilt from the log on each request and paginated afterwards; very large stores pay the full build per request.",
+        "What happens after a memory leaves for a peer store or provider is not observed and is marked unknown."
       ]
     },
     {
@@ -695,6 +745,31 @@
       },
       "limitations": [
         "No external audit has been done (docs/SECURITY_REVIEW.md O7). No legal review of deletion semantics."
+      ]
+    },
+    {
+      "id": "memory.trust_passport",
+      "title": "Signed, portable statements about one memory that another instance verifies with the issuer's public key",
+      "status": "experimental",
+      "user_problem": "An organisation receiving a memory from another needs to check who issued it, that it is unaltered, current and not revoked, without trusting the sender's store, and without the signature itself conferring authority.",
+      "modules": [
+        "src/memory_fabric/passport.py",
+        "src/memory_fabric/passport_cli.py"
+      ],
+      "tests": [
+        "tests/test_passport.py"
+      ],
+      "surfaces": {
+        "sdk": "passport.Issuer",
+        "mcp": null,
+        "cli": "passport",
+        "dashboard": null
+      },
+      "limitations": [
+        "Interoperability is shown between two instances of this implementation only; external interoperability is unqualified until another implementation passes docs/passport/test-vectors.json.",
+        "Trust roots are a local JSON file the operator maintains; there is no key discovery or directory service.",
+        "Revocation freshness depends on the recipient obtaining the issuer's latest signed list; without it a passport is only valid_offline.",
+        "Imports arrive quarantined; activating one is the recipient's normal review, not part of the passport."
       ]
     }
   ]
