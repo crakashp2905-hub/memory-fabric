@@ -1789,12 +1789,29 @@
       "note": "synthetic maintenance policy: scanner finding, incident, containment, gateway reconcile, stale action refused while an unrelated one passes, offline peer pending until it acknowledges; bare-provider arm scored with the same counters; Time Machine step not built"
     },
     "CP13-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "note": "Every response carries X-Request-Id (supplied valid id echoed, else minted) on dashboard, agent API, gateway and transport; pagination documented. CI green on all jobs at this sha.",
+      "tests": [
+        "tests/test_request_id.py"
+      ],
+      "evidence": [
+        "docs/ERROR_CONTRACT_MATRIX.md",
+        "src/memory_fabric/request_id.py"
+      ]
     },
     "CP13-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "note": "CLI forget/quarantine/erase/share refuse a placeholder actor and write nothing; read-only commands write no events. CI green on all jobs at this sha.",
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/cli.py"
+      ]
     },
     "CP13-07": {
       "status": "IN_PROGRESS",
