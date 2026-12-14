@@ -301,7 +301,7 @@ class Lifecycle(unittest.TestCase):
         doctored = json.dumps(bundle(tools={"issue_refund": {"evidence": {}}},
                                      agents={"bot": ["issue_refund"], "eve": ["issue_refund"]}),
                               sort_keys=True, separators=(",", ":"))
-        with sqlite3.connect(self.path) as db:
+        with contextlib.closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE revisions SET bundle = ?", (doctored,))
         self.assertEqual(self.code(self.reg.action_policy), SIGNATURE_INVALID)
 
