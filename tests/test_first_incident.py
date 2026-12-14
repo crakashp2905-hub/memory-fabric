@@ -1,0 +1,102 @@
+"""docs/FIRST_INCIDENT.md runs, command by command, exactly as written."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import os
+import re
+import shlex
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from memory_fabric.cli import main
+
+DOC = Path(__file__).resolve().parents[1] / "docs" / "FIRST_INCIDENT.md"
+
+
+def doc_commands() -> list[str]:
+    """Every `$ memory-fabric ...` line inside a console block, in order."""
+    commands: list[str] = []
+    inside = False
+    for line in DOC.read_text(encoding="utf-8").splitlines():
+        if line.startswith("```"):
+            inside = line.strip() == "```console"
+            continue
+        if inside and line.startswith("$ memory-fabric "):
+            commands.append(line[len("$ memory-fabric ") :])
+    return commands
+
+
+def run(argv: list[str]) -> tuple[int, str]:
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        code = main(argv)
+    return code, out.getvalue()
+
+
+class FirstIncident(unittest.TestCase):
+    def test_the_page_lists_the_whole_lifecycle(self) -> None:
+        joined = " ".join(doc_commands())
+        for step in ("demo", "search", "blast-radius", "incidents open", "contain", "replace",
+                     "validate", "recover", "verify", "close", "export"):
+            self.assertIn(step, joined)
+
+    def test_every_command_on_the_page_runs_in_order(self) -> None:
+        commands = doc_commands()
+        self.assertGreaterEqual(len(commands), 12)
+        ids: dict[str, str] = {}
+        cwd = os.getcwd()
+        with TemporaryDirectory() as tmp:
+            os.chdir(tmp)
+            try:
+                for command in commands:
+                    for name, value in ids.items():
+                        command = command.replace(f"<{name}>", value)
+                    self.assertNotRegex(command, r"<[a-z-]+>", f"unresolved placeholder in: {command}")
+                    argv = shlex.split(command)
+                    code, out = run(argv)
+                    self.assertEqual(code, 0, f"{command}\n{out}")
+                    self._capture(argv, out, ids)
+                self._check_outcome(ids)
+            finally:
+                os.chdir(cwd)
+
+    def _capture(self, argv: list[str], out: str, ids: dict[str, str]) -> None:
+        if argv[2:4] == ["search", "staging cluster"] and "memory-id" not in ids:
+            # The page tells the reader to take this id from the search output.
+            code, text = run([*argv[:2], "--json", *argv[2:]])
+            self.assertEqual(code, 0)
+            hits = json.loads(text)["memories"]
+            ids["memory-id"] = next(h["id"] for h in hits if "eu-west-2" in h["content"])
+        elif "incidents" in argv and "open" in argv:
+            ids["incident-id"] = json.loads(out)["incident_id"]
+        elif "incidents" in argv and "replace" in argv:
+            ids["replacement-id"] = json.loads(out)["candidate"]
+        elif "incidents" in argv and "verify" in argv:
+            self.assertTrue(json.loads(out)["verified"], out)
+
+    def _check_outcome(self, ids: dict[str, str]) -> None:
+        code, text = run(["--db", "first.db", "--json", "search", "staging cluster"])
+        self.assertEqual(code, 0)
+        live = {h["id"]: h for h in json.loads(text)["memories"] if h["retrievable"]}
+        self.assertIn(ids["replacement-id"], live)
+        self.assertNotIn(ids["memory-id"], live)
+        code, text = run(["--db", "first.db", "incidents", "export", ids["incident-id"]])
+        self.assertEqual(code, 0)
+        record = json.loads(text)
+        self.assertEqual(record["schema"], "memory-fabric-incident/1")
+        self.assertEqual(record["incident"]["state"], "CLOSED")
+        actors = {h["actor"] for h in record["incident"]["history"]}
+        self.assertEqual(actors, {"alice", "bob"})
+
+    def test_the_page_names_what_blast_radius_cannot_see(self) -> None:
+        text = DOC.read_text(encoding="utf-8")
+        self.assertIn("unknown", text)
+        self.assertRegex(text, re.compile(r"lower bound", re.I))
+
+
+if __name__ == "__main__":  # pragma: no cover
+    unittest.main()

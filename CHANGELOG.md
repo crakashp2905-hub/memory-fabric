@@ -75,6 +75,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- docs/FIRST_INCIDENT.md: a first-incident tutorial on the command line,
+  from finding a wrong memory to a closed, exported incident. Every command
+  on the page is executed in order by `tests/test_first_incident.py`.
 - **Agent knowledge map** (checklist §11, `knowledge_map.py`, dashboard Knowledge map tab and
   `/api/agent-map`, [KNOWLEDGE_MAP.md](docs/KNOWLEDGE_MAP.md)). Per tenant: agents, sources,
   memories, decisions, peer stores and provider namespaces. Edges are labelled `recorded`,
