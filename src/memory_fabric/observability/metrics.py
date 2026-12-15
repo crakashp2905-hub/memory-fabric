@@ -13,6 +13,7 @@ unbounded cardinality.
     mf_actions_total{tool="open_valve",allowed="false"} 3
     mf_refusals_total{reason="blocked_lifecycle"} 17
     mf_withdrawals_total{to="quarantined"} 4
+    mf_operations_total{kind="memory_versioned"} 12
 """
 
 from __future__ import annotations
@@ -21,12 +22,24 @@ __stability__ = "beta"
 
 import threading
 from collections import Counter
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:  # pragma: no cover
     from ..fabric import MemoryFabric
 
+def _operations() -> dict[Any, str]:
+    from ..events import EventType as E
+    return {E.MEMORY_VERSIONED: "memory_versioned", E.SUPPORT_RECOMPUTED: "support_recomputed",
+            E.RETRACTION_APPLIED: "retraction_applied", E.INCIDENT_OPENED: "incident_opened",
+            E.INCIDENT_CHANGED: "incident_changed", E.GRANT_ISSUED: "grant_issued",
+            E.AUTHORITY_ELEVATED: "authority_elevated", E.SOURCE_DISCREDITED: "source_discredited",
+            E.CONTENT_ERASED: "content_erased"}
+
+
 CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
+
+
+_OPERATIONS: dict[Any, str] = {}
 
 
 class StoreMetrics:
@@ -38,10 +51,13 @@ class StoreMetrics:
         self.actions: Counter[tuple[str, str]] = Counter()
         self.refusals: Counter[str] = Counter()
         self.withdrawals: Counter[str] = Counter()
+        self.operations: Counter[str] = Counter()
 
     def _fold(self, fabric: "MemoryFabric") -> None:
         from ..events import EventType
 
+        if not _OPERATIONS:
+            _OPERATIONS.update(_operations())
         for e in fabric.log.read(since_seq=self._seq):
             if e.seq is not None:
                 self._seq = max(self._seq, e.seq)
@@ -54,6 +70,8 @@ class StoreMetrics:
                 self.actions[(str(p.get("tool")), str(bool(p.get("allowed"))).lower())] += 1
             elif e.type == EventType.ACCESS_DENIED:
                 self.refusals[str(p.get("reason_code"))] += 1
+            elif e.type in _OPERATIONS:
+                self.operations[_OPERATIONS[e.type]] += 1
             elif e.type == EventType.LIFECYCLE_CHANGED and p.get("to") in (
                     "quarantined", "deprecated", "contested", "deleted"):
                 self.withdrawals[str(p.get("to"))] += 1
@@ -81,6 +99,11 @@ class StoreMetrics:
                 "# TYPE mf_refusals_total counter",
                 *(f'mf_refusals_total{{reason="{_esc(r)}"}} {n}'
                   for r, n in sorted(self.refusals.items())),
+                "# HELP mf_operations_total Governance operations by kind: corrections of a"
+                " memory, support recomputations, incidents, grants, elevations, discredits.",
+                "# TYPE mf_operations_total counter",
+                *(f'mf_operations_total{{kind="{_esc(k)}"}} {n}'
+                  for k, n in sorted(self.operations.items())),
                 "# TYPE mf_withdrawals_total counter",
                 *(f'mf_withdrawals_total{{to="{_esc(t)}"}} {n}'
                   for t, n in sorted(self.withdrawals.items())),

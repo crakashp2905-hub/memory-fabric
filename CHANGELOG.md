@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Added
+- `/metrics` exposes `mf_operations_total{kind}`: corrections (new versions), support
+  recomputations, retractions, incidents opened and changed, grants, authority
+  elevations, discredited sources and erasures. Labels are fixed kinds; no memory
+  text or ids (CP14-07, partly: queue, provider health, coverage and latency are not yet exported).
+
 ### Security
 - A request body of a few thousand open brackets raised `RecursionError` in the agent
   API, the gateway and the federation transport, which only caught `ValueError`:

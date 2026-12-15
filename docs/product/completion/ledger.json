@@ -2051,9 +2051,16 @@
       "class": "NEW"
     },
     "CP14-07": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "class": "EXTEND",
       "reuses": [
+        "src/memory_fabric/observability/metrics.py"
+      ],
+      "note": "store metrics now cover operations, corrections, refusals, actions and withdrawals without content or ids (tests/test_metrics.py); gateway queue depth, provider health, scan coverage and request latency are not yet exported",
+      "tests": [
+        "tests/test_metrics.py"
+      ],
+      "evidence": [
         "src/memory_fabric/observability/metrics.py"
       ]
     },
