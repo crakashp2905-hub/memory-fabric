@@ -639,11 +639,17 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP04-07": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "affected / potentially affected / unknown and offline peers done; gateway provider coverage not yet joined into the blast radius",
+      "note": "Affected (recorded dependency), potentially affected (observed) and unknown are separate lists; with a gateway store, copies delivered to an external provider join the radius and provider paths the gateway cannot observe are listed as unknown; offline peers are listed. Without a gateway store the result says provider copies were not checked. CI green on all jobs at this sha; code and tests unchanged since.",
       "tests": [
         "tests/test_blast_radius.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memory_fabric/blast_radius.py",
+        "docs/INCIDENTS.md",
+        "docs/GATEWAY.md"
       ]
     },
     "CP04-08": {
