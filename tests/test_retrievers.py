@@ -9,9 +9,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-from memory_fabric import MemoryFabric
-from memory_fabric import retrievers
-from memory_fabric.retrievers import (CrossEncoderReranker, HttpEmbedder, VectorCache,
+from memgovfabric import MemoryFabric
+from memgovfabric import retrievers
+from memgovfabric.retrievers import (CrossEncoderReranker, HttpEmbedder, VectorCache,
                                       apply_reranker, best_available)
 
 
@@ -172,7 +172,7 @@ if __name__ == "__main__":
 
 class TestSpecs(unittest.TestCase):
     def test_http_embedders_from_specs(self):
-        from memory_fabric.retrievers import embedder_from_spec
+        from memgovfabric.retrievers import embedder_from_spec
 
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "x"}):
             e = embedder_from_spec("openai:text-embedding-3-small")
@@ -187,7 +187,7 @@ class TestSpecs(unittest.TestCase):
             embedder_from_spec("anthropic:x")
 
     def test_environment_falls_back_to_best_available(self):
-        from memory_fabric import retrievers as r
+        from memgovfabric import retrievers as r
 
         with mock.patch.dict(os.environ, {}, clear=True), \
                 mock.patch.object(r, "fastembed_available", return_value=False):
@@ -202,7 +202,7 @@ class TestDenseScan(unittest.TestCase):
     def test_numpy_and_python_scans_agree(self):
         import random as rnd
 
-        from memory_fabric.vectors import VectorIndex
+        from memgovfabric.vectors import VectorIndex
 
         class E:
             dim = 32
@@ -227,7 +227,7 @@ class TestDenseScan(unittest.TestCase):
 
 class TestWarmBatching(unittest.TestCase):
     def test_long_texts_are_embedded_from_their_start_and_cached_whole(self) -> None:
-        from memory_fabric.retrievers import MAX_TEXT_CHARS, _BatchEmbedder
+        from memgovfabric.retrievers import MAX_TEXT_CHARS, _BatchEmbedder
 
         class Fake(_BatchEmbedder):
             def __init__(self) -> None:
@@ -246,7 +246,7 @@ class TestWarmBatching(unittest.TestCase):
         self.assertEqual(e.calls, 1, "the whole text is the cache key; no second call")
 
     def test_warm_batches_respect_a_character_budget(self) -> None:
-        from memory_fabric.retrievers import BATCH_CHARS_PER_TEXT, _BatchEmbedder
+        from memgovfabric.retrievers import BATCH_CHARS_PER_TEXT, _BatchEmbedder
 
         class Fake(_BatchEmbedder):
             def __init__(self) -> None:

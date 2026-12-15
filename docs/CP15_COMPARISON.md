@@ -1,6 +1,6 @@
 # CP15 matched comparison: what the baselines found
 
-Status: **the primary metric is degenerate on this workload.** No Memory Fabric arm has
+Status: **the primary metric is degenerate on this workload.** No MemGovFabric arm has
 been run, and none will be run on this world; the reasons are below.
 
 ## What was built
@@ -33,7 +33,7 @@ A registered baseline, manual tombstones with a recorded parent map, reaches the
 A threshold written as a share of zero headroom cannot be passed or failed, so the
 registration's abandonment clause applies: **no Fabric-vs-baseline claim is made from
 this world.** The honest reading is narrow. Where every dependency is *recorded* as a
-parent link, a few lines of application code match the oracle, so Memory Fabric's
+parent link, a few lines of application code match the oracle, so MemGovFabric's
 governance adds nothing measurable on correctness here. The `provider_native` and
 `vector` gaps are real but say only that withdrawal needs a mechanism.
 

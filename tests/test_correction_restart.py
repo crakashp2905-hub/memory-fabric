@@ -6,9 +6,9 @@ what reached disk, not about what the code closed politely.
 
 from __future__ import annotations
 
-from memory_fabric import LifecycleState, correction
-from memory_fabric.dispatcher import Dispatcher
-from memory_fabric.transport import InProcessTransport
+from memgovfabric import LifecycleState, correction
+from memgovfabric.dispatcher import Dispatcher
+from memgovfabric.transport import InProcessTransport
 
 from tests.test_multiprocess_crash import MultiProcessCase
 

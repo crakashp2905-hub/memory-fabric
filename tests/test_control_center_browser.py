@@ -18,7 +18,7 @@ import unittest
 import urllib.request
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 SCRIPT = Path(__file__).resolve().parent / "browser" / "control_center.mjs"
 SECRET = "AKIAIOSFODNN7EXAMPLE"
@@ -64,7 +64,7 @@ class ControlCenterInABrowser(unittest.TestCase):
         env = {**os.environ, "MEMORY_FABRIC_TOKEN": operator_key}
         env.pop("MEMORY_FABRIC_GATEWAY_DB", None)
         server = subprocess.Popen(
-            [sys.executable, "-m", "memory_fabric", "--db", db, "serve", "--port", str(port),
+            [sys.executable, "-m", "memgovfabric", "--db", db, "serve", "--port", str(port),
              "--quiet", "--no-maintain"],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         self.addCleanup(server.wait, 10)

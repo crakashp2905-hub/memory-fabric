@@ -16,8 +16,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from memory_fabric import chaos
-from memory_fabric.chaos import (FAIL, INCONCLUSIVE, KINDS, PASS, ScenarioError, builtin, parse,
+from memgovfabric import chaos
+from memgovfabric.chaos import (FAIL, INCONCLUSIVE, KINDS, PASS, ScenarioError, builtin, parse,
                                  run)
 
 
@@ -152,7 +152,7 @@ class Authoring(unittest.TestCase):
 
 class CommandLine(unittest.TestCase):
     def cli(self, *argv: str) -> tuple[int, str]:
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

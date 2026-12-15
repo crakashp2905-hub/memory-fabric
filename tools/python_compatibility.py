@@ -42,7 +42,7 @@ def main() -> int:
                          "reason": "No interpreter binary for this version is installed or discoverable."})
             continue
         proc = subprocess.run(
-            [executable, "-c", "import sys, memory_fabric; print(sys.version.split()[0])"],
+            [executable, "-c", "import sys, memgovfabric; print(sys.version.split()[0])"],
             cwd=ROOT, env=env, capture_output=True, text=True, check=False,
         )
         rows.append({"version": version, "status": "SMOKE_PASS" if proc.returncode == 0 else "FAIL",

@@ -140,7 +140,7 @@ class LexStore:
     """A plain store: append, delete, lexical top-k. No lifecycle, no screens."""
 
     def __init__(self) -> None:
-        from memory_fabric.vectors import LexicalIndex
+        from memgovfabric.vectors import LexicalIndex
 
         self.index = LexicalIndex()
         self.texts: dict[str, str] = {}
@@ -180,14 +180,14 @@ class NaiveArm:
 
 
 class FabricArm:
-    """Memory Fabric per site: governed writes, screens, offer, retraction, dispatch."""
+    """MemGovFabric per site: governed writes, screens, offer, retraction, dispatch."""
 
     def __init__(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memgovfabric import MemoryFabric
+        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
-        from memory_fabric.transport import InProcessTransport, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, PeerRegistry
 
         # No value gate on federation: there is no outcome signal in LabNet, and
         # Phase B measured that gate blocking nearly all sharing. Screens apply.
@@ -203,7 +203,7 @@ class FabricArm:
         return f"agent-{site}"
 
     def write(self, doc: Doc, reachable: Sequence[str]) -> None:
-        from memory_fabric.federation import offer
+        from memgovfabric.federation import offer
 
         origin = self.sites[doc.fact.origin]
         mid = origin.remember(doc.author, doc.text, scope="team")
@@ -227,7 +227,7 @@ class FabricArm:
         so the recipients keep the old import beside the new one. Measured as
         it is (it is research direction S1), not worked around here.
         """
-        from memory_fabric.federation import offer
+        from memgovfabric.federation import offer
 
         origin = self.sites[doc.fact.origin]
         mid = self.ids.get((first_key, doc.fact.origin))
@@ -243,7 +243,7 @@ class FabricArm:
                 self.ids[(doc.key, site)] = result.imported_memory_id
 
     def withdraw(self, key: str, origin: str, offline: set[str]) -> None:
-        from memory_fabric.dispatcher import Dispatcher
+        from memgovfabric.dispatcher import Dispatcher
 
         mid = self.ids.get((key, origin))
         if mid is None:
@@ -256,7 +256,7 @@ class FabricArm:
         Dispatcher(fabric, self.transport).run_once()
 
     def recover(self, site: str) -> None:
-        from memory_fabric.dispatcher import Dispatcher
+        from memgovfabric.dispatcher import Dispatcher
 
         self.transport.offline = set()
         for _ in range(40):
@@ -437,7 +437,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--cache")
     parser.add_argument("--out")
     args = parser.parse_args(argv)
-    from memory_fabric.adapters.ollama_typed import OllamaClient
+    from memgovfabric.adapters.ollama_typed import OllamaClient
 
     client = OllamaClient(allow_loopback=True)
     cache = Cache(args.cache)

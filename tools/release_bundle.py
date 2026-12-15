@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(ROOT))
-    from memory_fabric.model import SCHEMA_VERSION
+    from memgovfabric.model import SCHEMA_VERSION
 
     import sbom as bom  # tools/ is this script's directory
 

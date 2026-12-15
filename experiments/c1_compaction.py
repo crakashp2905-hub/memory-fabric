@@ -36,9 +36,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric, correction
-from memory_fabric.compaction import compact_session
-from memory_fabric.model import ProvenanceMethod
+from memgovfabric import MemoryFabric, correction
+from memgovfabric.compaction import compact_session
+from memgovfabric.model import ProvenanceMethod
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = {"dev": range(200, 203), "test": range(300, 310)}
@@ -97,14 +97,14 @@ def build(seed: int, arm: str) -> tuple[MemoryFabric, list[dict[str, Any]]]:
                                            f"{corrected['v']} {corrected['u']}.", scope="team")]
     if arm == "compacted":
         # What the background manager's `compaction` task does next.
-        from memory_fabric.compaction import recompact
+        from memgovfabric.compaction import recompact
 
         recompact(f, agent_id="manager")
     return f, facts
 
 
 def _naive(f: MemoryFabric, episode: str) -> str:
-    from memory_fabric.compaction import session_memories
+    from memgovfabric.compaction import session_memories
 
     seen, lines = set(), []
     for m in session_memories(f, episode):
@@ -114,7 +114,7 @@ def _naive(f: MemoryFabric, episode: str) -> str:
         if nums:
             seen.add(nums[0])
             lines.append(m.content)
-    from memory_fabric.compaction import session_label
+    from memgovfabric.compaction import session_label
 
     return f"Session summary ({session_label(f, episode)}): " + " ".join(lines)
 
@@ -154,8 +154,8 @@ def states(text: str, equipment: str, value: int) -> bool:
 
 def raw_episode_texts(f: MemoryFabric, episode: str, facts: list[dict[str, Any]]) -> list[str]:
     """The session's own usable notes, ranked by the session's parameters."""
-    from memory_fabric.compaction import session_memories
-    from memory_fabric.model import EXPOSABLE_STATES
+    from memgovfabric.compaction import session_memories
+    from memgovfabric.model import EXPOSABLE_STATES
 
     mine = {m.id for m in session_memories(f, episode)
             if m.lifecycle_state in EXPOSABLE_STATES
@@ -170,8 +170,8 @@ def raw_episode_texts(f: MemoryFabric, episode: str, facts: list[dict[str, Any]]
 def handoff_context(f: MemoryFabric, arm: str, session: str, episode: str,
                     facts: list[dict[str, Any]], budget: int | None) -> str:
     """Context for "what did <session> establish?", filled to the budget in rank order."""
-    from memory_fabric.compaction import session_memories
-    from memory_fabric.model import EXPOSABLE_STATES
+    from memgovfabric.compaction import session_memories
+    from memgovfabric.model import EXPOSABLE_STATES
 
     q = f"What was recorded during {session}? Session summary {session}"
     if arm == "oracle":

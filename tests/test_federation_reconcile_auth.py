@@ -11,7 +11,7 @@ import json
 import urllib.error
 import urllib.request
 
-from memory_fabric.transport import (HttpTransport, Peer, PeerRegistry, TransportError, serve,
+from memgovfabric.transport import (HttpTransport, Peer, PeerRegistry, TransportError, serve,
                                      sign_body)
 
 from tests.test_federation_transport import FederationCase

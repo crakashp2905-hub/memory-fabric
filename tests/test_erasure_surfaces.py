@@ -17,11 +17,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.cli import main
-from memory_fabric.decay import SUMMARY_KEY
-from memory_fabric.governance.erasure import ERASED_MARKER
-from memory_fabric.portable import export_events
+from memgovfabric import MemoryFabric
+from memgovfabric.cli import main
+from memgovfabric.decay import SUMMARY_KEY
+from memgovfabric.governance.erasure import ERASED_MARKER
+from memgovfabric.portable import export_events
 
 PRIVATE_TEXT = "Customer Mira Okafor lives at 14 Larch Lane and pays by card ending 4417."
 

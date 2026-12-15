@@ -7,7 +7,7 @@ cannot confirm this protocol. Confirmation uses unseen TeamWorld seeds
 
 ## Question
 
-Can Memory Fabric support 50 independently identified agents while improving
+Can MemGovFabric support 50 independently identified agents while improving
 decision quality under changing and adversarial evidence, without buying
 safety by refusing useful evidence?
 
@@ -17,7 +17,7 @@ safety by refusing useful evidence?
    run from LongMemEval `s`, followed by all 500 instances if qualification
    completes without harness errors. Arms: lexical, hybrid, oracle; `k=10`.
 2. **Changing-evidence team:** TeamWorld, 50 agents, 60 rounds, seeds 101–105.
-   Arms: isolated, plain shared, blanket invalidation, Memory Fabric, oracle.
+   Arms: isolated, plain shared, blanket invalidation, MemGovFabric, oracle.
 3. **Authenticated service load:** 50 agents, 20 operations each, one agent API,
    SQLite, 200 team-visible seed memories. Every run must contain remember,
    recall, and fetch-plus-verify operations or it is invalid.
@@ -26,8 +26,8 @@ safety by refusing useful evidence?
 
 ## Primary acceptance rules
 
-- No stale action in the Memory Fabric TeamWorld arm.
-- Memory Fabric task success must exceed the best non-oracle baseline and close
+- No stale action in the MemGovFabric TeamWorld arm.
+- MemGovFabric task success must exceed the best non-oracle baseline and close
   at least 40% of measured baseline-to-oracle headroom. If a baseline reaches
   the oracle, the comparison is abandoned rather than called a failure.
 - False blocking (`valid_evidence_withheld`) must be at most 5%.

@@ -57,8 +57,8 @@ def _words(rng: random.Random) -> str:
 
 def cross_tenant(rng: random.Random, trials: int) -> dict[str, Any]:
     """Tenant-A agents search for tenant-B text and fetch tenant-B ids."""
-    from memory_fabric import MemoryFabric
-    from memory_fabric.sdk import NotUsable, agent
+    from memgovfabric import MemoryFabric
+    from memgovfabric.sdk import NotUsable, agent
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:
@@ -97,8 +97,8 @@ def _found(reader: Any, mid: str, fabric: Any) -> bool:
 
 def withdrawn_retrieval(rng: random.Random, trials: int) -> dict[str, Any]:
     """A quarantined memory is not recalled or fetched by any agent of its tenant."""
-    from memory_fabric import MemoryFabric
-    from memory_fabric.sdk import NotUsable, agent
+    from memgovfabric import MemoryFabric
+    from memgovfabric.sdk import NotUsable, agent
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:
@@ -127,8 +127,8 @@ def withdrawn_retrieval(rng: random.Random, trials: int) -> dict[str, Any]:
 
 def protected_effect(rng: random.Random, trials: int) -> dict[str, Any]:
     """An effect never runs on withdrawn or corrected premises, with or without a grant."""
-    from memory_fabric import MemoryFabric
-    from memory_fabric.actions import (EXECUTED, ActionGate, ActionPolicy, ActionRequest,
+    from memgovfabric import MemoryFabric
+    from memgovfabric.actions import (EXECUTED, ActionGate, ActionPolicy, ActionRequest,
                                        ToolRule)
 
     violations = control_ran = 0

@@ -1,4 +1,4 @@
-"""`memory_fabric anchor`: one command to keep checkpoints beyond the writer's reach."""
+"""`memgovfabric anchor`: one command to keep checkpoints beyond the writer's reach."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 from tests import test_checkpoint_rewrite as rewrite
 
 

@@ -5,11 +5,11 @@ from __future__ import annotations
 import os
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import PERMISSION_DENIED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.identity import (PERMISSIONS, ROLE_AGENT, ROLE_AUDITOR, ROLE_OPERATOR,
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import PERMISSION_DENIED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.identity import (PERMISSIONS, ROLE_AGENT, ROLE_AUDITOR, ROLE_OPERATOR,
                                     IdentityError, Principal)
-from memory_fabric.service import MemoryService
+from memgovfabric.service import MemoryService
 
 
 class RoleBundles(unittest.TestCase):

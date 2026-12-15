@@ -12,9 +12,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric import mental_models as MM
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric import mental_models as MM
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 
 class Fixture(unittest.TestCase):

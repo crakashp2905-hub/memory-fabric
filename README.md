@@ -1,24 +1,35 @@
-# Memory Fabric
+# MemGovFabric
 
-### Your agents remember. Memory Fabric makes what they remember accountable.
+### The memory layer your agents can be held accountable for.
 
-The governed memory layer for AI agents. Every memory carries where it came
-from. A wrong one can be withdrawn everywhere it spread. No agent acts on
-evidence that is no longer true.
+MemGovFabric sits between your AI agents and what they remember. Every memory
+carries its source. A wrong one is withdrawn everywhere it spread. And no agent
+acts on evidence that stopped being true.
 
-[![CI](https://github.com/crakashp2905-hub/memory-fabric/actions/workflows/ci.yml/badge.svg)](https://github.com/crakashp2905-hub/memory-fabric/actions/workflows/ci.yml)
+[![CI](https://github.com/crakashp2905-hub/memgovfabric/actions/workflows/ci.yml/badge.svg)](https://github.com/crakashp2905-hub/memgovfabric/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
 ```bash
-pip install . && memory-fabric tour      # the whole idea in sixty seconds, nothing leaves your machine
+pip install . && memgovfabric tour      # the whole idea in sixty seconds, nothing leaves your machine
 ```
+
+**Why teams adopt it**
+
+| You need to | MemGovFabric gives you |
+|---|---|
+| Trust what an agent remembers | Provenance on every memory: source, author, parents, lifecycle |
+| Fix a mistake once | A withdrawal that reaches every store the memory travelled to, and re-checks every conclusion built on it |
+| Stop unsafe actions | Protected tools that run only on evidence re-verified at the moment of the side effect |
+| Pass an audit | An append-only, hash-chained log that replays every memory, exposure and action |
+| Keep tenants apart | Seven separate permissions, or a physical store per tenant, with encrypted content |
+| Adopt without a rewrite | Zero runtime dependencies, any MCP client, any model, any framework |
 
 ---
 
-## The problem
+## The problem it solves
 
 Giving an agent memory is easy. Any vector store will do it. Trouble starts
 when that memory is **shared**, kept for **months**, and **acted on**:
@@ -33,18 +44,7 @@ when that memory is **shared**, kept for **months**, and **acted on**:
   The agent still has the old value, and the tool call goes through.
 
 Most memory systems are built to *find* things, not to answer for what they
-found.
-
-## What changes
-
-| Without Memory Fabric | With Memory Fabric |
-|---|---|
-| A memory is a string with an embedding | A memory is a versioned record with its source, author, parents and lifecycle |
-| A correction fixes one copy | A correction is withdrawn in every store it reached, and the conclusions built on it are re-checked |
-| An injected note becomes "knowledge" after one rewrite | Trust is bound to the origin and survives every summary, copy and hop |
-| An agent acts on whatever it recalled | A protected tool runs only on evidence re-verified at the moment of the side effect |
-| Conflicting facts: last write wins, silently | Conflicts stay visible as competing versions, with dates, until someone resolves them |
-| "Why did the agent do that?" | An append-only, hash-chained log replays every memory, exposure and action |
+found. MemGovFabric is the governance layer that answers for them.
 
 ## See it
 
@@ -68,7 +68,7 @@ One fact, four agents, one correction, and the unsafe action stopped. Then open
 the **Memory Control Center** and replay everything that happened:
 
 ```bash
-memory-fabric sandbox          # opens the dashboard on localhost
+memgovfabric sandbox          # opens the dashboard on localhost
 ```
 
 ![The Memory Control Center](docs/images/control-center-home.png)
@@ -77,7 +77,23 @@ memory-fabric sandbox          # opens the dashboard on localhost
 |---|---|
 | ![The story of one fact](docs/images/control-center.png) | ![The knowledge map](docs/images/knowledge-map.png) |
 
-## What you get
+## Where it fits
+
+- **Operations and field agents.** A shift lead corrects a pump setting once.
+  Every agent that learned it stops using it, and the action gate blocks the
+  stale instruction until someone re-certifies it.
+- **Customer support and refunds.** Agents share policy knowledge. When a
+  policy changes, the old version stays visible with its dates instead of being
+  overwritten silently, and refunds cannot run on a withdrawn rule.
+- **Research and coding teams.** Agents hand notes to each other. Every
+  conclusion can be traced to the notes it came from, and a bad source is
+  withheld wherever its notes travelled.
+- **Regulated environments.** Show what an agent knew, where it came from and
+  why it acted, from a log that cannot be edited without detection.
+- **Long-lived assistants.** A user's facts change. Both "what did we believe
+  on Tuesday" and "what is true now" are one query.
+
+## Capabilities
 
 **🧾 Provenance on everything.** Every memory knows its source, its author and
 what it was derived from. Ask any conclusion where it came from and get an
@@ -106,25 +122,14 @@ permissions or a physical store per tenant. Content encrypted with AES-256-GCM.
 Erasure that destroys content and keeps the audit trail. Backup,
 restore and a `doctor` that tells you whether to trust an installation.
 
-## Who it is for
-
-- **Teams running several agents on shared knowledge**: operations,
-  support, research and coding agents that hand work to each other.
-- **Agents that take real actions**: changing configurations, issuing
-  refunds, touching infrastructure, where acting on a stale fact has a cost.
-- **Regulated or audited environments** that must show what an agent knew,
-  where it came from and why it acted.
-- **Long-lived assistants** whose memory of a user has to stay correct as
-  that user's facts change.
-
 ## Works with your stack
 
-Memory Fabric is a governance layer. It sits beside your retriever and your
+MemGovFabric is a governance layer. It sits beside your retriever and your
 models; it does not replace them.
 
 - **Any MCP client**: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code,
   Cline, Gemini CLI, Zed, Codex and Continue. One command:
-  `memory-fabric connect <tool> --write`.
+  `memgovfabric connect <tool> --write`.
 - **Any model**: Anthropic, OpenAI, Azure, Gemini, Groq, OpenRouter, and local
   models through Ollama, vLLM or any OpenAI-compatible server. Small open models
   on a laptop CPU work: [running live agents locally](docs/LIVE_AGENTS.md).
@@ -136,20 +141,28 @@ models; it does not replace them.
   SQLite on a laptop, PostgreSQL for many writers, Docker and Helm for
   clusters.
 
-## Quick start
+## Get started in three steps
+
+**1. Install and initialise**
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memory-fabric.git
-cd memory-fabric
+git clone https://github.com/crakashp2905-hub/memgovfabric.git
+cd memgovfabric
 pip install .
-memory-fabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
+memgovfabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
 ```
 
-Store, recall, trace, correct, verify:
+**2. Connect an agent.** Paste the MCP configuration that `init` printed, or run
+`memgovfabric connect <tool> --write`. The agent gets four tools: `recall`,
+`fetch`, `verify` and `remember`. Each recalled memory comes with a one-line
+trust summary. Its identity is fixed at launch, and it cannot read withdrawn
+memories, widen who sees a memory, or grade its own work.
+
+**3. Store, recall, trace, correct, verify** from Python:
 
 ```python
-from memory_fabric import MemoryFabric, correction
-from memory_fabric.response import verify_recovery
+from memgovfabric import MemoryFabric, correction
+from memgovfabric.response import verify_recovery
 
 fabric = MemoryFabric("memory.db", auto_activate=True)
 
@@ -166,12 +179,6 @@ print([m.content for m in fabric.retrieve("assistant", "P1 purge time").exposed]
 print(verify_recovery(fabric, wrong)["status"])     # contained: the plan was withdrawn too
 fabric.close()
 ```
-
-To connect an agent over MCP, paste the configuration that `init` printed. The
-agent gets four tools: `recall`, `fetch`, `verify` and `remember`. Each
-recalled memory comes with a one-line trust summary. Its identity is fixed at
-launch, and it cannot read withdrawn memories, widen who sees a memory, or
-grade its own work.
 
 Next: the [ten-minute quickstart](docs/QUICKSTART.md), the
 [cookbook](docs/COOKBOOK.md), and [any agent, any model](docs/guides/any-agent-any-model.md).
@@ -215,7 +222,7 @@ and [schema](docs/SPEC.md).
   multi-session chat histories with local open models, its governance
   guarantees held: no withdrawn memory was recalled and no action ran on
   withdrawn evidence.
-- **Honest about its edges.** Memory Fabric governs what agents remember; it
+- **Honest about its edges.** MemGovFabric governs what agents remember; it
   does not make a model answer more accurately than a good vector store.
   [What it does not do](docs/LIMITATIONS.md) is written down, starting with:
   - A plain false claim from a source with a clean record looks true until
@@ -231,7 +238,7 @@ and [schema](docs/SPEC.md).
 
 > **Alpha (source version 0.20.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.20.0.md).** The latest Git tag is v0.11.0; not on PyPI.
 > Publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
-> independent review, a real pilot and name clearance. Which parts are
+> independent review, a real pilot and clearance of the MemGovFabric name. Which parts are
 > stable and which are experimental: [stability](docs/STABILITY.md). Upgrading
 > from v0.11.0: [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
 
@@ -240,9 +247,9 @@ Interested in a pilot? Start with the [pilot kit](docs/PILOT_KIT.md).
 ## Run it in production
 
 ```bash
-docker build -t memory-fabric .
+docker build -t memgovfabric .
 docker run -p 8765:8765 -v mf-data:/data -v mf-keys:/keys \
-  -e MEMORY_FABRIC_TOKEN=<token> memory-fabric
+  -e MEMORY_FABRIC_TOKEN=<token> memgovfabric
 ```
 
 [Deployment](docs/DEPLOYMENT.md) · [operations](docs/OPERATIONS.md) ·

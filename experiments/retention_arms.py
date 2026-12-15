@@ -12,8 +12,8 @@ import random
 from dataclasses import dataclass
 from typing import Callable, Mapping
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.estimators import build_estimator
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.estimators import build_estimator
 
 Scorer = Callable[[MemoryFabric, random.Random], dict[str, float]]
 

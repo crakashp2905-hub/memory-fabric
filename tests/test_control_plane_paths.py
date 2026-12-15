@@ -22,7 +22,7 @@ def _ops(source: str, pattern: str) -> set[str]:
 
 class Surfaces(unittest.TestCase):
     def test_agent_api_operations(self) -> None:
-        from memory_fabric.agent_api import AgentApi
+        from memgovfabric.agent_api import AgentApi
 
         ops = _ops(inspect.getsource(AgentApi.handle), r'operation == "([a-z_]+)"')
         self.assertEqual(ops, {"recall", "fetch", "verify", "remember"})
@@ -30,7 +30,7 @@ class Surfaces(unittest.TestCase):
             self.assertIn(f"`{op}`", DOC)
 
     def test_gateway_http_operations_include_no_action(self) -> None:
-        from memory_fabric.gateway.serving import GatewayApi
+        from memgovfabric.gateway.serving import GatewayApi
 
         ops = _ops(inspect.getsource(GatewayApi._dispatch), r'op == "([a-z_]+)"')
         self.assertEqual(ops, {"write", "update", "correct", "search", "reconcile", "retry",
@@ -40,13 +40,13 @@ class Surfaces(unittest.TestCase):
             self.assertIn(f"`{op}`", DOC)
 
     def test_gateway_mcp_tools_include_no_action(self) -> None:
-        from memory_fabric.gateway.serving import GATEWAY_TOOLS
+        from memgovfabric.gateway.serving import GATEWAY_TOOLS
 
         names = {t["name"] for t in GATEWAY_TOOLS}
         self.assertFalse(any("action" in n for n in names), names)
 
     def test_memory_mcp_tools_include_no_action(self) -> None:
-        from memory_fabric.mcp.tools import TOOLS
+        from memgovfabric.mcp.tools import TOOLS
 
         names = {t["name"] for t in TOOLS}
         self.assertFalse(any("action" in n or "authorize" in n for n in names), names)
@@ -55,7 +55,7 @@ class Surfaces(unittest.TestCase):
             self.assertIn(f"`{name}`", DOC)
 
     def test_dashboard_refuses_every_mutating_method(self) -> None:
-        from memory_fabric.observability import server
+        from memgovfabric.observability import server
 
         handler = next(c for _, c in inspect.getmembers(server, inspect.isclass)
                        if hasattr(c, "_refuse_write"))
@@ -63,7 +63,7 @@ class Surfaces(unittest.TestCase):
             self.assertIs(getattr(handler, method), handler._refuse_write, method)
 
     def test_federation_endpoints(self) -> None:
-        from memory_fabric import transport
+        from memgovfabric import transport
 
         paths = _ops(inspect.getsource(transport), r'"(/federation/[a-z]+)"')
         self.assertEqual(paths, {"/federation/offer", "/federation/notice",
@@ -77,7 +77,7 @@ class Surfaces(unittest.TestCase):
         named = set(re.findall(r"`((?:[a-z_]+/)?[a-z_]+\.py)`", DOC.split("## 2.")[0]))
         named = {n for n in named if not n.startswith("tests/")}
         self.assertGreater(len(named), 15)
-        src = ROOT / "src" / "memory_fabric"
+        src = ROOT / "src" / "memgovfabric"
         for name in sorted(named):
             with self.subTest(module=name):
                 self.assertTrue((src / name).exists() or any(src.glob(f"*/{name}")), name)
@@ -98,7 +98,7 @@ class ActivePackages(unittest.TestCase):
         config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         find = config["tool"]["setuptools"]["packages"]["find"]
         self.assertEqual(find["where"], ["src"])
-        self.assertEqual(find["include"], ["memory_fabric", "memory_fabric.*"])
+        self.assertEqual(find["include"], ["memgovfabric", "memgovfabric.*"])
         self.assertFalse((ROOT / "src" / "memory_fabric_neural").exists())
 
 

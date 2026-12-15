@@ -1,6 +1,6 @@
 # Memory trust passports
 
-A **trust passport** (`mf-trust-passport/1`) is a signed statement one Memory Fabric
+A **trust passport** (`mf-trust-passport/1`) is a signed statement one MemGovFabric
 instance makes about one memory, for one named recipient. The recipient can check it
 with the issuer's public key alone, without trusting or reaching the issuer's store.
 
@@ -83,7 +83,7 @@ a key the store holds. Only the key holder can check them, so they never cross a
 organisational boundary.
 
 Passports are signed with Ed25519, using the reviewed `cryptography` package
-(`pip install memory-fabric[crypto]`). A passport whose `algorithm` names anything
+(`pip install memgovfabric[crypto]`). A passport whose `algorithm` names anything
 else, including `hmac-sha256`, is refused with `ALGORITHM_NOT_ACCEPTED`. Without
 `cryptography`, signing and verifying raise `PassportUnavailable`. Neither ever falls
 back to an unsigned passport.
@@ -164,14 +164,14 @@ operator activates it through the normal lifecycle.
 ## CLI
 
 ```
-memory-fabric passport keygen --issuer plant-a --out issuer.key          # 0600 key file
-memory-fabric passport trust-add --trust trust.json --issuer plant-a \
+memgovfabric passport keygen --issuer plant-a --out issuer.key          # 0600 key file
+memgovfabric passport trust-add --trust trust.json --issuer plant-a \
     --public-key <base64> --tenants tn_default
-memory-fabric --db a.db passport issue <memory-id> --key issuer.key --audience <store-id> \
+memgovfabric --db a.db passport issue <memory-id> --key issuer.key --audience <store-id> \
     [--include-content --permission dpa-2026-07] [--ttl-hours 24] [--policy-digest ...]
-memory-fabric passport revoke [pp_...,pp_...] --key issuer.key --sequence 2 [--revoke-key k1]
-memory-fabric --db b.db passport verify passport.json --trust trust.json [--revocations rl.json]
-memory-fabric --db b.db passport import passport.json --trust trust.json [--require-fresh]
+memgovfabric passport revoke [pp_...,pp_...] --key issuer.key --sequence 2 [--revoke-key k1]
+memgovfabric --db b.db passport verify passport.json --trust trust.json [--revocations rl.json]
+memgovfabric --db b.db passport import passport.json --trust trust.json [--require-fresh]
 ```
 
 The CLI exits with one of these codes:

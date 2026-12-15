@@ -19,9 +19,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric
-from memory_fabric import passport as pp
-from memory_fabric.identity import DEFAULT_TENANT
+from memgovfabric import MemoryFabric
+from memgovfabric import passport as pp
+from memgovfabric.identity import DEFAULT_TENANT
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "passport" / "test-vectors.json"

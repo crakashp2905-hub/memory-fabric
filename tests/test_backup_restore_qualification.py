@@ -11,12 +11,12 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.actions import (GRANT_REPLAYED, ActionGate, ActionPolicy,
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.actions import (GRANT_REPLAYED, ActionGate, ActionPolicy,
                                    ActionRequest, ToolRule)
-from memory_fabric.cli import main
-from memory_fabric.events import EventType
-from memory_fabric.model import SCHEMA_VERSION
+from memgovfabric.cli import main
+from memgovfabric.events import EventType
+from memgovfabric.model import SCHEMA_VERSION
 
 
 ROOT = Path(__file__).resolve().parents[1]

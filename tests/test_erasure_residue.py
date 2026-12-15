@@ -23,11 +23,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.branching import Branches
-from memory_fabric.governance.erasure import ERASED_MARKER
-from memory_fabric.navigation import _words
-from memory_fabric.retrievers import VectorCache
+from memgovfabric import MemoryFabric
+from memgovfabric.branching import Branches
+from memgovfabric.governance.erasure import ERASED_MARKER
+from memgovfabric.navigation import _words
+from memgovfabric.retrievers import VectorCache
 
 TEXT = "Pump seven bypass valve torque procedure for the coastal depot requires two people"
 

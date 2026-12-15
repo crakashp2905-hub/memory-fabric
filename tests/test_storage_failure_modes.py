@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.eventlog import EventLog
+from memgovfabric import MemoryFabric
+from memgovfabric.eventlog import EventLog
 
 
 class StorageFailureModes(unittest.TestCase):
@@ -23,7 +23,7 @@ class StorageFailureModes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "store.db"
             seed = EventLog(path)
-            from memory_fabric.events import Event
+            from memgovfabric.events import Event
             seed.append(Event(type="Seed", ts=1, payload={"ok": True}))
             seed.close()
 

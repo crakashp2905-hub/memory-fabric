@@ -1,15 +1,15 @@
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.compaction import compact_session
-from memory_fabric.lossless_compaction import encode_records, decode_records, dictionary_summary
-from memory_fabric.summary_dependencies import verify_stored_dependency_map
+from memgovfabric import MemoryFabric
+from memgovfabric.compaction import compact_session
+from memgovfabric.lossless_compaction import encode_records, decode_records, dictionary_summary
+from memgovfabric.summary_dependencies import verify_stored_dependency_map
 
 
 class LosslessCompaction(unittest.TestCase):
     def test_summarizer_cannot_commit_stale_source_text_after_revocation(self):
-        from memory_fabric.compaction import CompactionRefused
+        from memgovfabric.compaction import CompactionRefused
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)
         episode = f.start_episode("writer", "revoked inspection")
@@ -25,7 +25,7 @@ class LosslessCompaction(unittest.TestCase):
         self.assertFalse(any("compaction_of" in m.context for m in f.state.memories.values()))
 
     def test_summary_cannot_widen_private_visibility(self):
-        from memory_fabric.compaction import CompactionRefused
+        from memgovfabric.compaction import CompactionRefused
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)
         episode = f.start_episode("writer", "private inspection")
@@ -57,7 +57,7 @@ class LosslessCompaction(unittest.TestCase):
         self.assertLess(len(payload.encode()), len(" ".join(source).encode()))
         # Prefix-like numeric values must remain directly visible to the
         # existing compaction fact guard, not split into dictionary fragments.
-        from memory_fabric.conflicts import claim
+        from memgovfabric.conflicts import claim
         edge = [f"Unit P{i} limit is {value} bar. It must not be restarted before verification."
                 for i, value in enumerate([5, 50, 51, 6, 60, 61] * 3)]
         packed = encode_records(edge)
@@ -100,6 +100,6 @@ class LosslessCompaction(unittest.TestCase):
         episode = f.start_episode("owner", "private inspection")
         f.remember("owner", "Private limit is 11 bar.", source_episodes=[episode.id],
                    auto_activate=True, scope="private")
-        from memory_fabric.compaction import CompactionRefused
+        from memgovfabric.compaction import CompactionRefused
         with self.assertRaises(CompactionRefused):
             compact_session(f, episode.id, "other", summarise=dictionary_summary)

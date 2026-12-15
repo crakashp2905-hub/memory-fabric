@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.observability.metrics import StoreMetrics
-from memory_fabric.observability.server import Api
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.observability.metrics import StoreMetrics
+from memgovfabric.observability.server import Api
 
 
 class TestMetrics(unittest.TestCase):
@@ -91,9 +91,9 @@ if __name__ == "__main__":
 
 class GovernanceOperations(unittest.TestCase):
     def test_corrections_and_incidents_are_counted_without_content(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric.observability.metrics import StoreMetrics
-        from memory_fabric.sdk import agent
+        from memgovfabric import MemoryFabric
+        from memgovfabric.observability.metrics import StoreMetrics
+        from memgovfabric.sdk import agent
 
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)

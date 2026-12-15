@@ -14,7 +14,7 @@ from unittest import mock
 
 import benchmarks.outcome_arms as arms
 from benchmarks.outcome_episode import grade_episode
-from memory_fabric_labs.outcome_typed.episode import TerminalStatus
+from memgovfabric_labs.outcome_typed.episode import TerminalStatus
 
 
 def violations() -> list[str]:

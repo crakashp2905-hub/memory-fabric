@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule, reconciliation_ledger
-from memory_fabric import events
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule, reconciliation_ledger
+from memgovfabric import events
 
 
 class ActionReconciliationLedger(unittest.TestCase):

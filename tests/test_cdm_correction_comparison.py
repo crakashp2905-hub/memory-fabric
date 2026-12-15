@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric import dependence, events as ev
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric_labs.causal_replay.api import CausalReplayAPI
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric import dependence, events as ev
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric_labs.causal_replay.api import CausalReplayAPI
+from memgovfabric.service import MemoryService
 
 
 class TestCorrectionComparison(unittest.TestCase):

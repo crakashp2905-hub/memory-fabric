@@ -1,6 +1,6 @@
 # Cryptography and key management: the decisions, for review
 
-Every cryptographic decision in Memory Fabric, with where it lives and what
+Every cryptographic decision in MemGovFabric, with where it lives and what
 it is meant to guarantee. Written as a brief for an **independent
 cryptographic review, which has not yet taken place**. Nothing here has been
 reviewed by anyone outside the project.
@@ -65,7 +65,7 @@ hashes the previous chain digest with the event digest). Tampering with any
 event breaks the chain. **An attacker who can write the database can
 recompute the whole chain**; detection then depends on a checkpoint
 `(seq, chain digest)` stored independently: the manager writes one per cycle
-to `--checkpoint-dir`, and `memory-fabric checkpoint --verify <file>` checks
+to `--checkpoint-dir`, and `memgovfabric checkpoint --verify <file>` checks
 the store against it (`tests/test_checkpoint_rewrite.py`).
 
 ## 6. Randomness

@@ -25,10 +25,10 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric, NotFound
-from memory_fabric.enforcement import WRONG_TENANT, RiskLevel, Verdict
-from memory_fabric.federation import offer
-from memory_fabric.identity import (
+from memgovfabric import LifecycleState, MemoryFabric, NotFound
+from memgovfabric.enforcement import WRONG_TENANT, RiskLevel, Verdict
+from memgovfabric.federation import offer
+from memgovfabric.identity import (
     DEFAULT_TENANT,
     ROLE_AGENT,
     ROLE_OPERATOR,
@@ -37,7 +37,7 @@ from memory_fabric.identity import (
     Principal,
     PrincipalRegistry,
 )
-from memory_fabric.model import MemoryType
+from memgovfabric.model import MemoryType
 
 
 class CredentialTests(unittest.TestCase):
@@ -271,7 +271,7 @@ class TenantIsolationTests(unittest.TestCase):
 
 
 def _permissive():
-    from memory_fabric.governance.firewall import (
+    from memgovfabric.governance.firewall import (
         Firewall,
         rule_capabilities_must_be_granted,
         rule_must_be_active,
@@ -308,7 +308,7 @@ class SdkTenancyTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_a_verified_client_is_bound_to_its_principals_tenant(self) -> None:
-        from memory_fabric.sdk import agent_for
+        from memgovfabric.sdk import agent_for
 
         client_a = agent_for(
             self.fabric, self.fabric.principals.issue("a", now=self.fabric.now())
@@ -323,7 +323,7 @@ class SdkTenancyTests(unittest.TestCase):
         self.assertEqual(client_b.recall("valve"), [])
 
     def test_a_verified_client_cannot_fetch_across_a_tenant(self) -> None:
-        from memory_fabric.sdk import NotUsable, agent_for
+        from memgovfabric.sdk import NotUsable, agent_for
 
         client_a = agent_for(
             self.fabric, self.fabric.principals.issue("a", now=self.fabric.now())
@@ -336,7 +336,7 @@ class SdkTenancyTests(unittest.TestCase):
             client_b.fetch(memory_id)
 
     def test_an_unverifiable_credential_raises_rather_than_scoping_to_nothing(self) -> None:
-        from memory_fabric.sdk import agent_for
+        from memgovfabric.sdk import agent_for
 
         issued = self.fabric.principals.issue("a", now=self.fabric.now())
         with self.assertRaises(IdentityError):
@@ -345,7 +345,7 @@ class SdkTenancyTests(unittest.TestCase):
     def test_the_default_client_is_single_tenant_and_unchanged(self) -> None:
         """Every existing caller keeps working, which is the only acceptable
         answer for a boundary added to a shipped API."""
-        from memory_fabric.sdk import agent
+        from memgovfabric.sdk import agent
 
         client = agent(self.fabric, "legacy")
         self.assertEqual(client.tenant_id, DEFAULT_TENANT)
@@ -409,7 +409,7 @@ class LegacyStoreTests(unittest.TestCase):
     def test_a_store_written_before_tenancy_replays_into_the_default(self) -> None:
         """Simulated by stripping the field from the payload, which is exactly
         what an older writer produced."""
-        from memory_fabric.model import Memory
+        from memgovfabric.model import Memory
 
         payload = {
             "id": "01OLD",

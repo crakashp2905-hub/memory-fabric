@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 from research.bench.retrieval_errors_v1.build import LABELS, SEEDS, build
 
 ROOT = Path(__file__).resolve().parents[1]

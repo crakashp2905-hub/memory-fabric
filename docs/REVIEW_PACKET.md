@@ -23,7 +23,7 @@ Read these first; they are the claims under review.
 ## 2. Where to look, by priority
 
 1. **Surfaces reachable without a credential.** The dashboard server
-   (`src/memory_fabric/observability/server.py`, `auth.py`), the agent HTTP API
+   (`src/memgovfabric/observability/server.py`, `auth.py`), the agent HTTP API
    (`agent_api.py`) and the federation server (`transport.py`). Request
    parsing, body limits, Host/Origin handling and the order of authentication
    against parsing.
@@ -58,8 +58,8 @@ Read these first; they are the claims under review.
 ```bash
 pip install -e ".[test,crypto]"
 python tools/check.py --full                 # what CI runs, locally
-memory-fabric sandbox                        # seeded store and dashboard
-python -m build && python tools/fresh_machine.py dist/memory_fabric-*-py3-none-any.whl
+memgovfabric sandbox                        # seeded store and dashboard
+python -m build && python tools/fresh_machine.py dist/memgovfabric-*-py3-none-any.whl
 ```
 
 `DEPLOYMENT.md` and `deploy/` cover the container and Helm chart. Test any

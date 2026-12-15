@@ -8,12 +8,12 @@ import io
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.adapters.mcp import McpServer
-from memory_fabric.agent_api import AgentApi
-from memory_fabric.cli import cmd_search
-from memory_fabric.sdk import agent
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.adapters.mcp import McpServer
+from memgovfabric.agent_api import AgentApi
+from memgovfabric.cli import cmd_search
+from memgovfabric.sdk import agent
+from memgovfabric.service import MemoryService
 
 
 class ReadSurfaceSemantics(unittest.TestCase):

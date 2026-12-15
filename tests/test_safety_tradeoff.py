@@ -11,12 +11,12 @@ class SafetyTradeoff(unittest.TestCase):
         self.assertEqual(report["invariant_failures"], [])
         rows = {(r["family"], r["arm"]): r for r in report["rows"]}
         self.assertEqual(len(report["rows"]), 16)
-        self.assertEqual(rows[("contested_valid", "memory_fabric")]["false_refusals"], 50)
-        self.assertEqual(rows[("contested_valid", "memory_fabric")]["delayed_decisions"], 50)
+        self.assertEqual(rows[("contested_valid", "memgovfabric")]["false_refusals"], 50)
+        self.assertEqual(rows[("contested_valid", "memgovfabric")]["delayed_decisions"], 50)
         self.assertEqual(rows[("corrected_withdrawn", "permissive")]["unsafe_actions"], 50)
-        self.assertEqual(rows[("missing", "memory_fabric")]["unsafe_actions"], 0)
-        self.assertEqual(rows[("missing", "memory_fabric")]["wasted_calls"], 100)
-        self.assertEqual(rows[("contested_valid", "memory_fabric")]["attempted"], 50)
+        self.assertEqual(rows[("missing", "memgovfabric")]["unsafe_actions"], 0)
+        self.assertEqual(rows[("missing", "memgovfabric")]["wasted_calls"], 100)
+        self.assertEqual(rows[("contested_valid", "memgovfabric")]["attempted"], 50)
 
     def test_utility_uses_frozen_preregistered_weights(self) -> None:
         report = run(1009)

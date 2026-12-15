@@ -44,7 +44,7 @@ operations per second of wall time (a fetch+verify counts once).
 
 Latency, CPU, I/O and RSS come from the untraced pass. Allocation peaks come
 from a separate `tracemalloc` pass with the same clients and workload size.
-Lock wait measures the process-local Memory Fabric lock. OS I/O counters can
+Lock wait measures the process-local MemGovFabric lock. OS I/O counters can
 omit writes served from the OS cache; RSS is sampled every 10 ms and may miss
 shorter peaks.
 

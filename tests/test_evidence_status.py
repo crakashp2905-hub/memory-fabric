@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import (
+from memgovfabric import (
     DecisionReadiness,
     EvidenceValidity,
     MemoryFabric,

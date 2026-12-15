@@ -3,9 +3,9 @@ from __future__ import annotations
 import math
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import CERTIFICATE_REQUIRED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.decision_models import (
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import CERTIFICATE_REQUIRED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.decision_models import (
     DecisionContext,
     DecisionModelError,
     DecisionOption,

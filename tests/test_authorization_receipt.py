@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import unittest
 
-from memory_fabric import MemoryFabric, parse_requirement_graph
-from memory_fabric.actions import ActionGate, ActionPolicy, ActionRequest, ClaimPredicate, ToolRule
-from memory_fabric.authorization_receipt import (
+from memgovfabric import MemoryFabric, parse_requirement_graph
+from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ClaimPredicate, ToolRule
+from memgovfabric.authorization_receipt import (
     AuthorizationProofReceipt,
     issue_authorization_receipt,
     verify_authorization_receipt,
 )
-from memory_fabric.events import EventType
+from memgovfabric.events import EventType
 
 
 def _gate(fabric: MemoryFabric, *, maximum: int = 40, audit: bool = True,

@@ -87,7 +87,7 @@ Agent Host / one canonical typed outcome runtime
              -> only frozen, same-SHA evidence may qualify changes
 ```
 
-**Canonical runtime choice:** provisionally prefer `labs/src/memory_fabric_labs/outcome_typed/` because it contains the richer typed contracts and CDM dispatch; an ADR must verify that against `outcome_protocol` and `agent_outcomes` before consolidation. A new fourth outcome package is prohibited.
+**Canonical runtime choice:** provisionally prefer `labs/src/memgovfabric_labs/outcome_typed/` because it contains the richer typed contracts and CDM dispatch; an ADR must verify that against `outcome_protocol` and `agent_outcomes` before consolidation. A new fourth outcome package is prohibited.
 
 **Decision mechanism:** `RETRIEVE → DIAGNOSE → PLAN → VERIFY → [ACT or RECOVER] → FRESH VERIFY → EFFECT → EVALUATE`. CDM is a conditional read-only advisory, not an always-on component.
 
@@ -171,7 +171,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 02. Consolidate the three experimental outcome packages — W02 (1 · Canonical architecture, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/agent_outcomes/`, `labs/src/memory_fabric_labs/outcome_protocol/`, `labs/src/memory_fabric_labs/outcome_typed/`
+**Existing code anchors:** `labs/src/memgovfabric_labs/agent_outcomes/`, `labs/src/memgovfabric_labs/outcome_protocol/`, `labs/src/memgovfabric_labs/outcome_typed/`
 
 - [ ] **W02-01 [P0]** Inventory and diff public classes, enums, schemas, evaluator boundaries, error vocabularies and recovery semantics across all three packages.  
   **Acceptance:** A generated mapping lists identical, conflicting, incompatible and missing interfaces.
@@ -206,7 +206,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 03. One genuine end-to-end agent execution loop — W03 (1 · Canonical architecture, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/outcome_typed/runtime.py`, `src/memory_fabric/agent_api.py`, `benchmarks/outcome_agents.py`
+**Existing code anchors:** `labs/src/memgovfabric_labs/outcome_typed/runtime.py`, `src/memgovfabric/agent_api.py`, `benchmarks/outcome_agents.py`
 
 - [ ] **W03-01 [P0]** Formalize the episode state machine `OBSERVE→RETRIEVE→PLAN→VERIFY→EXECUTE/RECOVER→TERMINAL` with bounded transitions.  
   **Acceptance:** A transition table and property tests exclude cycles without consumed budget.
@@ -241,7 +241,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 04. Independent outcomes and hidden-world evaluation — W04 (1 · Canonical architecture, P0)
 
-**Existing code anchors:** `benchmarks/outcome_worlds.py`, `benchmarks/outcome_worlds_typed.py`, `labs/src/memory_fabric_labs/outcome_typed/outcomes.py`
+**Existing code anchors:** `benchmarks/outcome_worlds.py`, `benchmarks/outcome_worlds_typed.py`, `labs/src/memgovfabric_labs/outcome_typed/outcomes.py`
 
 - [ ] **W04-01 [P0]** Specify evaluator-owned `WorldState`, task legality, hidden ground truth and terminal objective separately from agent observations.  
   **Acceptance:** Actor object graph does not include evaluator capability, truth digest or mutable state references.
@@ -311,7 +311,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 06. Evidence diagnosis before refusal — W06 (2 · Outcome usefulness, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/outcome_typed/eligibility.py`, `src/memory_fabric/answerability.py`, `src/memory_fabric/dependence.py`
+**Existing code anchors:** `labs/src/memgovfabric_labs/outcome_typed/eligibility.py`, `src/memgovfabric/answerability.py`, `src/memgovfabric/dependence.py`
 
 - [ ] **W06-01 [P0]** Normalize failure reasons into retrieval miss, no evidence, withdrawn, superseded, contested, untrusted, no permission, stale lease and malformed assertion.  
   **Acceptance:** Each case maps to a distinct typed code without conflating relevance and authority.
@@ -346,7 +346,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 07. Safe recovery orchestration, not blanket refusal — W07 (2 · Outcome usefulness, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/outcome_typed/recovery.py`, `labs/src/memory_fabric_labs/outcome_typed/runtime.py`, `examples/outcome_recovery_demo_typed.py`
+**Existing code anchors:** `labs/src/memgovfabric_labs/outcome_typed/recovery.py`, `labs/src/memgovfabric_labs/outcome_typed/runtime.py`, `examples/outcome_recovery_demo_typed.py`
 
 - [ ] **W07-01 [P0]** Define typed recovery actions `RE_RETRIEVE`, `CHECK_VERSION`, `FIND_INDEPENDENT_SOURCE`, `REQUEST_OBSERVATION`, `REPLAN`, `ABSTAIN`.  
   **Acceptance:** Every action is in a closed first-party catalog and is non-authorizing.
@@ -381,7 +381,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 08. Action-time safety, idempotency and terminal effects — W08 (2 · Outcome usefulness, P0)
 
-**Existing code anchors:** `src/memory_fabric/actions.py`, `src/memory_fabric/actions_typed.py`, `tests/test_action_fence.py`
+**Existing code anchors:** `src/memgovfabric/actions.py`, `src/memgovfabric/actions_typed.py`, `tests/test_action_fence.py`
 
 - [ ] **W08-01 [P0]** Require fresh current evidence certificate and exact-action grant immediately before every protected effect.  
   **Acceptance:** Withdrawn or moved evidence refuses with no external callback.
@@ -416,7 +416,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 09. Counterfactual Decision Memory used only where beneficial — W09 (3 · Conditional intelligence, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/causal_replay/`, `labs/src/memory_fabric_labs/outcome_typed/runtime.py`, `src/memory_fabric/dependence.py`
+**Existing code anchors:** `labs/src/memgovfabric_labs/causal_replay/`, `labs/src/memgovfabric_labs/outcome_typed/runtime.py`, `src/memgovfabric/dependence.py`
 
 - [ ] **W09-01 [P0]** Build a dependence-first CDM dispatcher that skips replay for unaffected decisions and missing material alternatives.  
   **Acceptance:** Skip reasons are explicit and no model call occurs for independent decisions.
@@ -451,7 +451,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 10. Multi-agent knowledge and coordination under changing truth — W10 (3 · Conditional intelligence, P1)
 
-**Existing code anchors:** `experiments/teamworld.py`, `experiments/live_multi_agent.py`, `src/memory_fabric/federation.py`
+**Existing code anchors:** `experiments/teamworld.py`, `experiments/live_multi_agent.py`, `src/memgovfabric/federation.py`
 
 - [ ] **W10-01 [P1]** Implement canonical observer, planner, executor and independent evaluator roles with explicit permissions.  
   **Acceptance:** No role shares evaluator capability; action execution restricted to executor grant.
@@ -521,7 +521,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 12. Actual local model agents, no hosted service requirement — W12 (4 · Real-agent testing, P0)
 
-**Existing code anchors:** `src/memory_fabric/adapters/ollama.py`, `benchmarks/outcome_agents.py`, `benchmarks/real_agent_*manifest.json`
+**Existing code anchors:** `src/memgovfabric/adapters/ollama.py`, `benchmarks/outcome_agents.py`, `benchmarks/real_agent_*manifest.json`
 
 - [ ] **W12-01 [P0]** Add preflight to enumerate already installed localhost models and their digests without downloading anything.  
   **Acceptance:** Missing model yields `REAL_AGENT_NOT_RUN` and does not silently substitute a scripted adapter.
@@ -556,7 +556,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 13. Strict evaluator metrics and operator-relevant benefits — W13 (4 · Real-agent testing, P0)
 
-**Existing code anchors:** `labs/src/memory_fabric_labs/outcome_typed/outcomes.py`, `benchmarks/outcome_report_typed.py`, `memeval/`
+**Existing code anchors:** `labs/src/memgovfabric_labs/outcome_typed/outcomes.py`, `benchmarks/outcome_report_typed.py`, `memeval/`
 
 - [ ] **W13-01 [P0]** Define completion as terminal-world objective satisfied by authorized observed effects; score every scheduled eligible task.  
   **Acceptance:** Agent text assertions or accepted proposal alone cannot score a completion.
@@ -661,7 +661,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 16. Defend learned agents against contaminated memory and unsafe prompts — W16 (5 · Reliability/security, P0)
 
-**Existing code anchors:** `src/memory_fabric/governance/`, `tests/test_outcome_oracle_isolation_typed.py`, `.github/workflows/model-attacks.yml`
+**Existing code anchors:** `src/memgovfabric/governance/`, `tests/test_outcome_oracle_isolation_typed.py`, `.github/workflows/model-attacks.yml`
 
 - [ ] **W16-01 [P0]** Enumerate injection points in retrieved memory, summary, federation payload, tool output, model response and recovery diagnosis.  
   **Acceptance:** Threat matrix names attacker, trust boundary, goal, mitigations and tests.
@@ -696,7 +696,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 17. Persistence, recovery, and transactional consistency — W17 (5 · Reliability/security, P1)
 
-**Existing code anchors:** `src/memory_fabric/eventlog.py`, `src/memory_fabric/pgcompat.py`, `src/memory_fabric/outbox.py`, `labs/src/memory_fabric_labs/causal_replay/checkpoints.py`
+**Existing code anchors:** `src/memgovfabric/eventlog.py`, `src/memgovfabric/pgcompat.py`, `src/memgovfabric/outbox.py`, `labs/src/memgovfabric_labs/causal_replay/checkpoints.py`
 
 - [ ] **W17-01 [P1]** Specify durable episode state transitions, event sequence references and canonical task IDs with unique constraints.  
   **Acceptance:** Restart reconstructs last verified state without inventing completed side effects.
@@ -766,7 +766,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 19. Governance privacy, consent, erasure, operator trust — W19 (5 · Reliability/security, P1)
 
-**Existing code anchors:** `src/memory_fabric/governance/erasure.py`, `src/memory_fabric/identity.py`, `src/memory_fabric/observability/`
+**Existing code anchors:** `src/memgovfabric/governance/erasure.py`, `src/memgovfabric/identity.py`, `src/memgovfabric/observability/`
 
 - [ ] **W19-01 [P1]** Document security principals for actor, evaluator, operator, integration service and auditor.  
   **Acceptance:** Every endpoint has a least-privilege permission matrix and separate secret custody.
@@ -801,7 +801,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 20. Developer-facing APIs, SDK and usability — W20 (6 · Productization, P1)
 
-**Existing code anchors:** `src/memory_fabric/sdk.py`, `src/memory_fabric/agent_api.py`, `examples/outcome_recovery_demo.py`
+**Existing code anchors:** `src/memgovfabric/sdk.py`, `src/memgovfabric/agent_api.py`, `examples/outcome_recovery_demo.py`
 
 - [ ] **W20-01 [P1]** Define one public opt-in high-level API `run_task`, `inspect_failure`, `resume_recovery`, `get_evidence`, `get_outcome` using existing service sessions.  
   **Acceptance:** API has complete typed schemas and end-to-end contract tests.
@@ -836,7 +836,7 @@ For each item, **definition of done** means code + a negative test + a positive 
 
 ### 21. Control Center and operator outcome observability — W21 (6 · Productization, P1)
 
-**Existing code anchors:** `src/memory_fabric/observability/`, `src/memory_fabric/observability/static/`, `docs/AGENT_OUTCOME_EVALUATION.md`
+**Existing code anchors:** `src/memgovfabric/observability/`, `src/memgovfabric/observability/static/`, `docs/AGENT_OUTCOME_EVALUATION.md`
 
 - [ ] **W21-01 [P1]** Add a task-level outcome summary for completion, failures, false withholding, unsafe attempts and resource use.  
   **Acceptance:** UI fetches only authorized aggregates from read-only observability surface.

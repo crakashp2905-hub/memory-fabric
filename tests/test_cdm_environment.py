@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric_labs.causal_replay.environment import (DeterministicEnvironment,
+from memgovfabric_labs.causal_replay.environment import (DeterministicEnvironment,
     WorldTransition, battery_sensor_environment, continue_counterfactual)
-from memory_fabric_labs.causal_replay.certificates import ExplanationStatus
-from memory_fabric_labs.causal_replay.types import CDMError
+from memgovfabric_labs.causal_replay.certificates import ExplanationStatus
+from memgovfabric_labs.causal_replay.types import CDMError
 
 
 class TestDeterministicEnvironment(unittest.TestCase):

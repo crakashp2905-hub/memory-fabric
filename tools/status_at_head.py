@@ -36,7 +36,7 @@ def _read(rel: str) -> str:
 
 def versions() -> dict[str, str]:
     package = re.search(r'(?m)^version = "([^"]+)"', _read("pyproject.toml"))
-    schema = re.search(r'(?m)^SCHEMA_VERSION = "([^"]+)"', _read("src/memory_fabric/model.py"))
+    schema = re.search(r'(?m)^SCHEMA_VERSION = "([^"]+)"', _read("src/memgovfabric/model.py"))
     spec = re.search(r"Schema version:\*\* `([^`]+)`", _read("docs/SPEC.md"))
     spec_latest = re.search(r"(?m)^### (\d+\.\d+\.\d+) ", _read("docs/SPEC.md"))
     notes = sorted((ROOT / "docs").glob("RELEASE_NOTES_*.md"),
@@ -62,7 +62,7 @@ def tags() -> list[str]:
 
 def tiers() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
-    for path in sorted((ROOT / "src" / "memory_fabric").rglob("*.py"), key=lambda p: p.as_posix()):
+    for path in sorted((ROOT / "src" / "memgovfabric").rglob("*.py"), key=lambda p: p.as_posix()):
         if "__pycache__" in path.parts:
             continue
         match = re.search(r'(?m)^__stability__ = "(\w+)"', path.read_text(encoding="utf-8"))
@@ -74,8 +74,8 @@ def tiers() -> dict[str, list[str]]:
 
 def preset_experimental(experimental: list[str]) -> list[str]:
     """Experimental modules a preset imports, i.e. turns on by default in that mode."""
-    tree = ast.parse(_read("src/memory_fabric/presets.py"))
-    used = {f"memory_fabric.{n.module.lstrip('.')}" for n in ast.walk(tree)
+    tree = ast.parse(_read("src/memgovfabric/presets.py"))
+    used = {f"memgovfabric.{n.module.lstrip('.')}" for n in ast.walk(tree)
             if isinstance(n, ast.ImportFrom) and n.module}
     return sorted(used & set(experimental))
 
@@ -120,7 +120,7 @@ CURRENT_STATE = (
     ("docs/AGENT_OUTCOME_EVALUATION.md", r"package is version `(\d+\.\d+\.\d+)`", "package"),
     ("docs/AGENT_OUTCOME_EVALUATION.md",
      r"event schema\s+and `SPEC\.md` (?:remain at|are at) `(\d+\.\d+\.\d+)`", "schema"),
-    ("deploy/helm/memory-fabric/Chart.yaml", r'(?m)^appVersion:\s*"?(\d+\.\d+\.\d+)', "package"),
+    ("deploy/helm/memgovfabric/Chart.yaml", r'(?m)^appVersion:\s*"?(\d+\.\d+\.\d+)', "package"),
     ("docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md",
      r"memory[-_]fabric-(\d+\.\d+\.\d+)-py3-none-any\.whl", "package"),
 )
@@ -187,7 +187,7 @@ def render(sha: str | None = None) -> str:
         "",
         "## Experimental modules on by default",
         "",
-        "Turned on by a preset in `src/memory_fabric/presets.py`; every other experimental module is opt-in.",
+        "Turned on by a preset in `src/memgovfabric/presets.py`; every other experimental module is opt-in.",
         "",
         *([f"- `{m}`" for m in defaults] or ["- none"]),
         "",

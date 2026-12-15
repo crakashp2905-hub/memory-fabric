@@ -1,4 +1,4 @@
-"""`memory_fabric doctor` — and whether it can tell a broken store from a sound one.
+"""`memgovfabric doctor` — and whether it can tell a broken store from a sound one.
 
 A health check that only ever reports health is worse than no health check,
 because it is read as evidence. So every test here breaks something specific
@@ -23,9 +23,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
-from memory_fabric import MemoryFabric
-from memory_fabric.cli import main
-from memory_fabric.model import MemoryType, WithdrawalBasis
+from memgovfabric import MemoryFabric
+from memgovfabric.cli import main
+from memgovfabric.model import MemoryType, WithdrawalBasis
 
 
 
@@ -33,7 +33,7 @@ def _host_warnings() -> list[str]:
     """Warnings that describe this host rather than the store. A host with
     `cryptography` installed but broken gets a content-cipher warning on every
     store (tests/test_cipher.py::BrokenCryptography). Everywhere else, none."""
-    from memory_fabric.governance.cipher import aead_status
+    from memgovfabric.governance.cipher import aead_status
 
     available, reason = aead_status()
     return [] if available or reason == "not installed" else ["content cipher"]
@@ -110,7 +110,7 @@ class DoctorTests(unittest.TestCase):
 
         before = self._events()
         usage = SimpleNamespace(free=8 * 1024 * 1024)
-        with patch("memory_fabric.cli.shutil.disk_usage", return_value=usage):
+        with patch("memgovfabric.cli.shutil.disk_usage", return_value=usage):
             _, report = self._run_with("--min-free-mb", "64")
         finding = self._finding(report, "disk capacity")
         self.assertEqual(finding["status"], "fail")
@@ -124,7 +124,7 @@ class DoctorTests(unittest.TestCase):
         probe = MagicMock()
         probe.__enter__.return_value = probe
         with patch("socket.socket", return_value=probe), \
-                patch("memory_fabric.cli.shutil.disk_usage",
+                patch("memgovfabric.cli.shutil.disk_usage",
                       return_value=SimpleNamespace(free=256 * 1024 * 1024)):
             _, report = self._run_with("--port", "8765", "--min-free-mb", "64")
         self.assertEqual(self._status(report, "setup port"), "ok")
@@ -196,7 +196,7 @@ class DoctorTests(unittest.TestCase):
         something other than this code, and an untested branch in a health
         check is a branch that reports the wrong thing when it finally fires.
         """
-        from memory_fabric.cli import _check_append_only
+        from memgovfabric.cli import _check_append_only
 
         fabric = MemoryFabric(self.path)
         try:
@@ -295,8 +295,8 @@ class DoctorTests(unittest.TestCase):
         in it reached the line. So the fixture has to be populated; an empty
         store exercises almost none of these branches.
         """
-        from memory_fabric import cli
-        from memory_fabric.demo import seed
+        from memgovfabric import cli
+        from memgovfabric.demo import seed
 
         fabric = MemoryFabric(self.path)
         try:
@@ -342,8 +342,8 @@ class DoctorTests(unittest.TestCase):
         thing when it finally fires. The same reasoning as the missing-trigger
         case.
         """
-        from memory_fabric.cli import _check_tenant_isolation
-        from memory_fabric.enforcement import ACTIVE, AccessDecision, RiskLevel, Verdict
+        from memgovfabric.cli import _check_tenant_isolation
+        from memgovfabric.enforcement import ACTIVE, AccessDecision, RiskLevel, Verdict
 
         fabric = MemoryFabric(self.path, auto_activate=True)
         try:
@@ -389,7 +389,7 @@ class DoctorTests(unittest.TestCase):
 
     def test_a_check_that_cannot_run_is_never_reported_as_ok(self) -> None:
         """The honest outcome of "I could not tell" is a warning with the reason."""
-        from memory_fabric import cli
+        from memgovfabric import cli
 
         def exploding(fabric):
             raise RuntimeError("no idea")

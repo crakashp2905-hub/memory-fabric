@@ -1,6 +1,6 @@
 # Running live agents for days
 
-How to put real language-model agents on a Memory Fabric store and keep them
+How to put real language-model agents on a MemGovFabric store and keep them
 working for days, on your own hardware, with open-weight models. It covers the
 model server, the store, the agents, the operator loop that keeps the memory
 correct, and what to check while it runs.
@@ -80,8 +80,8 @@ per line in the agents file (`agent_id:tenant:secret`); issue each agent a
 short-lived credential:
 
 ```bash
-memory-fabric --db /srv/mf/live.db agent-api --agents-file /srv/mf/agents --port 8766
-memory-fabric --db /srv/mf/live.db agent-api-issue --agents-file /srv/mf/agents \
+memgovfabric --db /srv/mf/live.db agent-api --agents-file /srv/mf/agents --port 8766
+memgovfabric --db /srv/mf/live.db agent-api-issue --agents-file /srv/mf/agents \
   --agent api_llama31 --ttl 86400
 ```
 
@@ -90,7 +90,7 @@ with `Authorization: Bearer <credential>`. A new memory is a **private
 candidate**. Nobody else sees it until it is reviewed (§4).
 
 For agents in the same process as the store, the SDK and
-`memory_fabric.adapters.ollama.OllamaMemoryAgent` do the same over a function
+`memgovfabric.adapters.ollama.OllamaMemoryAgent` do the same over a function
 call, and `ActionGate` adds the action-time evidence check
 ([COOKBOOK.md](COOKBOOK.md)).
 
@@ -129,10 +129,10 @@ matter of course. Plan for a reviewer from the start:
 
 | when | do |
 |---|---|
-| continuously | `memory-fabric --db live.db review`: validate what is right (`validate ID --actor you`), then `share ID --scope team` |
+| continuously | `memgovfabric --db live.db review`: validate what is right (`validate ID --actor you`), then `share ID --scope team` |
 | a fact changes | `quarantine ID --basis contradicted --reason "..."` for every memory it made wrong. Descendants are contested automatically |
-| daily | `memory-fabric --db live.db pilot-report --check`, and keep the JSON |
-| daily | `memory-fabric --db live.db backup /srv/mf/backups/` |
+| daily | `memgovfabric --db live.db pilot-report --check`, and keep the JSON |
+| daily | `memgovfabric --db live.db backup /srv/mf/backups/` |
 | weekly, or by RSS | restart `agent-api` (see "Growth under sustained load" in DEPLOYMENT.md) |
 
 Withdraw on evidence about the memory itself. Never withdraw a memory because
@@ -148,7 +148,7 @@ memories, because actions are shared between situations.
 - Keep the store and keys on persistent disks, never on a container's
   writable layer or a scratch directory. A cloud development container that is
   reclaimed when idle is fine for a smoke test and wrong for a multi-day run.
-- Watch `memory-fabric serve` (the read-only dashboard) for attention items,
+- Watch `memgovfabric serve` (the read-only dashboard) for attention items,
   and the agent-api process RSS. Read-heavy agents grow the log by design,
   because every exposure decision is logged with its propensity.
 - Expect model errors (timeouts, malformed JSON, a model that refuses the
@@ -163,7 +163,7 @@ From the final `pilot-report`, against [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md
 - The report contains no memory text.
 - If any agent retried withdrawn evidence through the action gate,
   `blocked_on_evidence` is at least 1.
-- The store reopens (`memory-fabric --db live.db doctor`) and nothing was lost.
+- The store reopens (`memgovfabric --db live.db doctor`) and nothing was lost.
 
 Success rates over time from a single run are descriptive. Without a
 comparison run on the same tasks, they say how the agents did, not what the

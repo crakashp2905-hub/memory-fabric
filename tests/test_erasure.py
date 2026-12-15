@@ -23,12 +23,12 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.governance.cipher import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.governance.cipher import (
     IntegrityError,
     associated_data,
 )
-from memory_fabric.governance.erasure import (
+from memgovfabric.governance.erasure import (
     ERASED_MARKER,
     ContentVault,
     is_sealed,
@@ -271,7 +271,7 @@ class TestAccountabilitySurvivesErasure(ErasureCase):
         restored backup is erased too — which is the right behaviour and worth
         pinning, because the opposite would make erasure defeatable by holding
         an old copy."""
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         self.fabric.erase_content(self.memory_id, reason="request", actor="dpo")
         target = str(Path(self.tmp.name) / "copy.db")
@@ -287,7 +287,7 @@ class TestBackupTakenBeforeErasure(ErasureCase):
         before the key was destroyed. Retention of backups is an operational
         control, and docs/DEPLOYMENT.md says so.
         """
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         target = str(Path(self.tmp.name) / "before.db")
         self.assertEqual(main(["--db", self.path, "backup", target]), 0)
@@ -310,7 +310,7 @@ class TestEraseFromTheCommandLine(unittest.TestCase):
         import os
         import tempfile
 
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         with tempfile.TemporaryDirectory() as tmp:
             db = os.path.join(tmp, "s.db")

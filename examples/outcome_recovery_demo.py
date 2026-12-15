@@ -6,26 +6,26 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import memory_fabric
+import memgovfabric
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(REPOSITORY_ROOT))
 
 try:
-    import memory_fabric_labs  # noqa: F401
+    import memgovfabric_labs  # noqa: F401
 except ModuleNotFoundError:
     sys.exit("This demo needs the research package: run `pip install ./labs` from the repository root.")
 from benchmarks.outcome_worlds import correction_after_plan_world  # noqa: E402
 from benchmarks.outcome_agents import (  # noqa: E402
     ActorRole, ExecutorActor, ObserverActor, PlannerActor, ToolDeclaration,
 )
-from memory_fabric.actions import (  # noqa: E402
+from memgovfabric.actions import (  # noqa: E402
     EXECUTED, REFUSED, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memory_fabric_labs.outcome_protocol.outcomes import TerminalResult  # noqa: E402
-from memory_fabric_labs.outcome_protocol.boundary import EvaluatorPort  # noqa: E402
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.service import MemoryService  # noqa: E402
+from memgovfabric_labs.outcome_protocol.outcomes import TerminalResult  # noqa: E402
+from memgovfabric_labs.outcome_protocol.boundary import EvaluatorPort  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.service import MemoryService  # noqa: E402
 
 
 def run_demo() -> int:
@@ -98,7 +98,7 @@ def run_demo() -> int:
         # the prepared certificate stale; the executor's gate must refuse it.
         world.observe(step=1, permitted_tools=permitted_tools, budget={"steps": 3})
         # The simulated source system publishes the correction through the
-        # host-owned Memory Fabric write path; actor sessions stay read-only.
+        # host-owned MemGovFabric write path; actor sessions stay read-only.
         service._fabric.revise(
             memory_id,
             "Correction: overheating is confirmed; shut down Valve V-8 safely.",
@@ -168,7 +168,7 @@ def run_demo() -> int:
                 or any(step.evidence_versions == () for step in (old_plan, new_plan))):
             raise RuntimeError("three-role corrected episode did not satisfy its evidence contract")
 
-        print(f"Package: {memory_fabric.__file__}")
+        print(f"Package: {memgovfabric.__file__}")
         print(f"Observer: {len(observer.steps)} retrievals; planner: {len(planner.steps)} proposals.")
         print("Correction arrives after planning; stale proposal refused by ActionGate.")
         print("ActionGate blocks the stale continue action; Observer re-retrieves current evidence.")

@@ -60,14 +60,14 @@ def _note(rng: random.Random, label: str) -> str:
 
 def _scenario(family: str, rng: random.Random) -> dict[str, Any]:
     """Build one store and return it with the generator's ground truth."""
-    from memory_fabric import MemoryFabric
-    from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-    from memory_fabric.federation import offer
-    from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+    from memgovfabric import MemoryFabric
+    from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+    from memgovfabric.federation import offer
+    from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                    rule_must_be_active,
                                                    rule_restricted_stays_private)
-    from memory_fabric.justification import JustificationKind, justification_context
-    from memory_fabric.model import Scope
+    from memgovfabric.justification import JustificationKind, justification_context
+    from memgovfabric.model import Scope
 
     permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                  rule_capabilities_must_be_granted))
@@ -123,17 +123,17 @@ def _scenario(family: str, rng: random.Random) -> dict[str, Any]:
 
 
 def _deliver(f: Any, peer: Any) -> None:
-    from memory_fabric.dispatcher import Dispatcher
-    from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+    from memgovfabric.dispatcher import Dispatcher
+    from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
     registry = PeerRegistry({f.store_id: Peer(f.store_id, "x", b"k")})
     Dispatcher(f, InProcessTransport({peer.store_id: peer}, registry=registry)).run_once()
 
 
 def run_one(family: str, seed: int) -> dict[str, Any]:
-    from memory_fabric.events import EventType
-    from memory_fabric.incidents import CLOSED, CONTAINED, IncidentLedger
-    from memory_fabric.model import LifecycleState
+    from memgovfabric.events import EventType
+    from memgovfabric.incidents import CLOSED, CONTAINED, IncidentLedger
+    from memgovfabric.model import LifecycleState
 
     rng = random.Random(seed)
     sc = _scenario(family, rng)

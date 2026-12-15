@@ -30,8 +30,8 @@ from benchmarks.agent_scale import outcome_task_manifest  # noqa: E402
 from benchmarks.matched_agent_arms_protocol import ARMS as LEGACY_ARMS  # noqa: E402
 from benchmarks.matched_agent_arms_protocol import run as run_legacy_arm  # noqa: E402
 from benchmarks.manifest import capture_environment, head  # noqa: E402
-from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep  # noqa: E402
-from memory_fabric_labs.outcome_protocol.runtime import AgentRuntime, ToolOutput  # noqa: E402
+from memgovfabric_labs.outcome_protocol.observations import AgentObservation, AgentStep  # noqa: E402
+from memgovfabric_labs.outcome_protocol.runtime import AgentRuntime, ToolOutput  # noqa: E402
 
 OUTCOME_ARMS = (
     {"id": "A0", "name": "no_memory", "legacy_arm": "no_memory", "status": "RUN"},
@@ -39,7 +39,7 @@ OUTCOME_ARMS = (
     {"id": "A2", "name": "pooled_shared", "legacy_arm": "pooled_shared", "status": "RUN"},
     {"id": "A3", "name": "pooled_shared_plus_recovery",
      "legacy_arm": "pooled_shared_plus_recovery", "status": "RUN"},
-    {"id": "A4", "name": "memory_fabric", "legacy_arm": "memory_fabric", "status": "RUN"},
+    {"id": "A4", "name": "memgovfabric", "legacy_arm": "memgovfabric", "status": "RUN"},
     {"id": "A5", "name": "memory_fabric_recovery",
      "legacy_arm": "memory_fabric_recovery", "status": "RUN"},
     {"id": "A6", "name": "memory_fabric_recovery_cdm", "legacy_arm": None,

@@ -11,9 +11,9 @@ pip install crewai
 from crewai import Agent, Crew, Task
 from crewai.tools import tool
 
-from memory_fabric import MemoryFabric
-from memory_fabric.integrations.tools import FabricTools
-from memory_fabric.sdk import agent
+from memgovfabric import MemoryFabric
+from memgovfabric.integrations.tools import FabricTools
+from memgovfabric.sdk import agent
 
 fabric = MemoryFabric("memory/store.db")
 researcher_mem = FabricTools(agent(fabric, "researcher"))
@@ -45,7 +45,7 @@ crew.kickoff()
 ```
 
 The researcher's findings are candidates until reviewed
-(`memory-fabric review`, then `validate` and share to the team), so the
+(`memgovfabric review`, then `validate` and share to the team), so the
 writer only builds on what a person accepted. For tools that change
 something, wrap them with `FabricTools.guarded` as in the
 [LangGraph guide](langgraph.md).

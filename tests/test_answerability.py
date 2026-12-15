@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.answerability import (ANSWERABLE, CONFLICTING, INSUFFICIENT, UNDETERMINED,
+from memgovfabric import MemoryFabric
+from memgovfabric.answerability import (ANSWERABLE, CONFLICTING, INSUFFICIENT, UNDETERMINED,
                                          ParameterEquivalences, assess, covers)
 
 

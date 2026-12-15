@@ -10,10 +10,10 @@ from dataclasses import asdict, dataclass
 from enum import StrEnum
 from typing import Any, Iterable, cast
 
-from memory_fabric_labs.outcome_protocol import (
+from memgovfabric_labs.outcome_protocol import (
     EpisodeOutcome,
 )
-from memory_fabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memgovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
 
 
 class OutcomeFailureCode(StrEnum):

@@ -18,7 +18,7 @@ infrastructure).
 | Independent AI security red team | EXTERNAL | Internal corpus and remediation exist; independence requires a separately controlled evaluator |
 | External human security review | EXTERNAL | Reviewer packet: `docs/SECURITY_TEST_PLAN.md`, `docs/SECURITY_REVIEW.md`, `SECURITY.md` |
 | Authorization/retraction race safety | COMPLETE | `tests/test_action_fence.py`, `tests/test_visibility_at_action.py`, `tests/test_properties_authz.py` |
-| Crash/retry-safe action execution | COMPLETE | `tests/test_action_crash.py`, `tests/test_action_receipt.py`, `src/memory_fabric/actions.py` |
+| Crash/retry-safe action execution | COMPLETE | `tests/test_action_crash.py`, `tests/test_action_receipt.py`, `src/memgovfabric/actions.py` |
 | Schema/protocol upgrade qualification | COMPLETE | `tests/test_version_skew.py`, `tests/test_key_migration.py`, `experiments/rollback_drill.py` |
 | PyPI Trusted Publishing | GATED | Workflow and fresh-machine gates exist; publishing requires repository-owner approval and PyPI configuration |
 
@@ -27,12 +27,12 @@ infrastructure).
 | Item | State | Evidence / next gate |
 |---|---|---|
 | Decision-aware retrieval benchmark | COMPLETE | D1, Phase A, and `docs/research/results/d1-downstream.md` measure downstream action success |
-| Separate evidence sufficiency | COMPLETE | `src/memory_fabric/answerability.py`, `tests/test_answerability.py`, P2/P2b |
+| Separate evidence sufficiency | COMPLETE | `src/memgovfabric/answerability.py`, `tests/test_answerability.py`, P2/P2b |
 | Abstention calibration | COMPLETE | A1/A1-h registrations and risk/false-abstention results |
 | Query-type routing | PARTIAL | lexical/vector/hybrid and chain arms exist; a single held-out router comparison remains research work |
-| Summary dependency preservation | COMPLETE | `src/memory_fabric/lossless_compaction.py`, correction invalidation tests |
+| Summary dependency preservation | COMPLETE | `src/memgovfabric/lossless_compaction.py`, correction invalidation tests |
 | Contradiction-aware rendering | COMPLETE | `tests/test_conflicts.py`, G4b results, context package reason codes |
-| Claim-level independent corroboration | COMPLETE | `src/memory_fabric/independence.py`, `tests/test_independence.py` |
+| Claim-level independent corroboration | COMPLETE | `src/memgovfabric/independence.py`, `tests/test_independence.py` |
 | Opt-in budgeted model checks | COMPLETE | model wrapper/cost manifests; deterministic core makes no model calls |
 
 ## Distributed engineering
@@ -42,7 +42,7 @@ infrastructure).
 | Real three-host testbed | EXTERNAL | CI uses distinct OS hosts and real networking; three owner-controlled physical hosts remain required |
 | Partitions, crashes, clock skew | COMPLETE | `experiments/faultsim.py`, multihost CI, crash tests |
 | Durable correction delivery | COMPLETE | outbox/inbox, dead-letter and retry tests |
-| Evidence freshness contracts | COMPLETE | signed leases and action rules in `src/memory_fabric/freshness.py` |
+| Evidence freshness contracts | COMPLETE | signed leases and action rules in `src/memgovfabric/freshness.py` |
 | Concurrent tenant isolation | COMPLETE | tenancy, access-matrix, and stateful authorization tests |
 | End-to-end authorization latency | PARTIAL | component/load distributions exist; a physical federated p50/p95/p99 run depends on the three-host testbed |
 | Backup/restore/disaster recovery | COMPLETE | backup custody and restore drills; RPO/RTO documented |
@@ -65,7 +65,7 @@ infrastructure).
 
 | Item | State | Evidence / next gate |
 |---|---|---|
-| Typed probabilities and abstention API | COMPLETE | `src/memory_fabric/decision_models.py`, `tests/test_decision_models.py` |
+| Typed probabilities and abstention API | COMPLETE | `src/memgovfabric/decision_models.py`, `tests/test_decision_models.py` |
 | Laya/Jev/encoder/deterministic comparison | GATED | callable adapters and deterministic contract arm exist; model packages, checkpoints, dataset, and compute approval are required |
 | Provenance-conditioned features | PARTIAL | evidence IDs and constraints are typed; trained ablation is not yet run |
 | Calibration/order/shift measurement | PARTIAL | Brier scoring exists; registered multi-model data is required |
@@ -78,7 +78,7 @@ infrastructure).
 | Item | State | Evidence / next gate |
 |---|---|---|
 | Pin current UTCP and Code Mode | COMPLETE | `docs/DECISION_MODELS_AND_UTCP.md`, official UTCP 1.0.x sources checked 2026-10-31 |
-| Optional discovery/native adapters | COMPLETE | strict UTCP manual parser in `src/memory_fabric/tool_protocol.py` |
+| Optional discovery/native adapters | COMPLETE | strict UTCP manual parser in `src/memgovfabric/tool_protocol.py` |
 | Equivalent MCP/UTCP/Code Mode workflows | PARTIAL | shared descriptor/runtime contracts exist; external transport latency comparison remains |
 | Capability-scoped sandbox | COMPLETE | literal-call plan rejects imports, loops, dynamic arguments, file/network/arbitrary execution |
 | Per-effect execution authorization | COMPLETE | every generated call creates an exact `ActionRequest` and invokes `ActionGate.execute` |

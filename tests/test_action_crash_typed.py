@@ -16,16 +16,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions_typed import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions_typed import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
 
 ROOT = Path(__file__).resolve().parents[1]
 
 CRASHER = textwrap.dedent("""
     import os, sys
     sys.path.insert(0, {root!r})
-    from memory_fabric import MemoryFabric
-    from memory_fabric.actions_typed import ActionGate, ActionPolicy, ToolRule
+    from memgovfabric import MemoryFabric
+    from memgovfabric.actions_typed import ActionGate, ActionPolicy, ToolRule
     f = MemoryFabric({db!r})
     gate = ActionGate(f, ActionPolicy(tools={{"open": ToolRule("open")}},
                                       grants={{"ops": frozenset({{"open"}})}}))

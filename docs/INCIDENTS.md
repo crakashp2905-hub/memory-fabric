@@ -7,8 +7,8 @@ Stability: **beta** (`blast_radius`, `incidents`, `incidents_cli`). Schema: inci
 ## Blast radius
 
 ```bash
-memory-fabric --db store.db blast-radius MEMORY_ID          # summary
-memory-fabric --db store.db --json blast-radius MEMORY_ID   # the full impact, with its digest
+memgovfabric --db store.db blast-radius MEMORY_ID          # summary
+memgovfabric --db store.db --json blast-radius MEMORY_ID   # the full impact, with its digest
 ```
 
 The graph is built from records the store already keeps. Every edge is labelled with how it is known, and the three kinds are never merged:
@@ -39,7 +39,7 @@ The impact carries a digest. `check_fresh(fabric, memory_id, digest)` recomputes
 Without a gateway database, the unknown part says that copies at external memory providers were not checked. With one, the provider copies join the potentially affected part:
 
 ```bash
-memory-fabric --db store.db blast-radius MEMORY_ID --gateway-db gateway.db
+memgovfabric --db store.db blast-radius MEMORY_ID --gateway-db gateway.db
 ```
 
 `gateway.serving.provider_coverage` reads the gateway's outbox and reconcile records, read-only. A provider holds a copy when the last acknowledged operation for that memory version was a `put`. The unknown part then adds:
@@ -87,7 +87,7 @@ The other transitions:
 Escalation raises severity without changing state. An illegal transition appends nothing.
 
 ```bash
-mf="memory-fabric --db store.db"
+mf="memgovfabric --db store.db"
 $mf incidents open MEMORY_ID --reporter ana --severity high      # or: from scanner findings (API)
 $mf incidents investigate INC --actor ana                        # records the blast radius
 $mf incidents contain INC --actor ana --reason "wrong policy" [--approved-by lead]
@@ -178,7 +178,7 @@ a real incident, and it is not a pilot.
 
 ## Control Center views
 
-`memory-fabric --db store.db serve` has three tabs for this work, visible to the security role (and Incidents to the lead role):
+`memgovfabric --db store.db serve` has three tabs for this work, visible to the security role (and Incidents to the lead role):
 
 | Tab | API | Shows |
 |---|---|---|

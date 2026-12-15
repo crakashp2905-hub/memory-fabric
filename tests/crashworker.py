@@ -34,16 +34,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import MemoryFabric, WithdrawalBasis  # noqa: E402
-from memory_fabric.branching import Branches  # noqa: E402
-from memory_fabric.federation import offer  # noqa: E402
-from memory_fabric.governance.firewall import (  # noqa: E402
+from memgovfabric import MemoryFabric, WithdrawalBasis  # noqa: E402
+from memgovfabric.branching import Branches  # noqa: E402
+from memgovfabric.federation import offer  # noqa: E402
+from memgovfabric.governance.firewall import (  # noqa: E402
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.outbox import now_ms  # noqa: E402
+from memgovfabric.outbox import now_ms  # noqa: E402
 
 CRASHED = 70
 
@@ -163,7 +163,7 @@ def crash_mid_correction(path: str, recipient: str, *_: str) -> int:
     A correction is the operator-facing form of a withdrawal: quarantine plus the
     obligation to every store that received the memory. Nothing of it may survive.
     """
-    from memory_fabric import correction
+    from memgovfabric import correction
 
     fabric = open_store(path)
     memory_id = next(iter(fabric.state.memories))
@@ -175,7 +175,7 @@ def crash_mid_correction(path: str, recipient: str, *_: str) -> int:
 
 def crash_after_correction(path: str, recipient: str, *_: str) -> int:
     """Commit a correction through `correction.apply`, then die before any dispatch."""
-    from memory_fabric import correction
+    from memgovfabric import correction
 
     fabric = open_store(path)
     memory_id = next(iter(fabric.state.memories))
@@ -301,7 +301,7 @@ def dispatch_then_crash(path: str, *_: str) -> int:
     outcome. Its outbox row must still be owed, so a restart re-delivers rather
     than assuming the worst or the best.
     """
-    from memory_fabric.transport import InProcessTransport
+    from memgovfabric.transport import InProcessTransport
 
     fabric = open_store(path)
     rows = fabric.outbox.due(now_ms())

@@ -32,7 +32,7 @@ def main() -> int:
             continue
         if retired.search(text):
             violations.append(name)
-    print(f"Memory Fabric branding: {len(set(violations))} files with retired spellings")
+    print(f"MemGovFabric branding: {len(set(violations))} files with retired spellings")
     for name in sorted(set(violations)):
         print(f"  {name}")
     return int(bool(violations))

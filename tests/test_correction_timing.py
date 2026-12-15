@@ -12,7 +12,7 @@ class CorrectionTiming(unittest.TestCase):
         self.assertEqual(corrected["before_planning"]["arms"]["cached_local"]["stale_actions"], 50)
         self.assertEqual(corrected["before_action"]["arms"]["pooled_recheck"]["stale_actions"], 50)
         for phase in PHASES:
-            self.assertEqual(corrected[phase]["arms"]["memory_fabric"]["stale_actions"], 0)
+            self.assertEqual(corrected[phase]["arms"]["memgovfabric"]["stale_actions"], 0)
             self.assertEqual(set(corrected[phase]["coordination_disagreements"]), set(ARMS))
             self.assertFalse(any(corrected[phase]["coordination_disagreements"].values()))
 

@@ -10,7 +10,7 @@ DOC = ROOT / "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md"
 class TestProductFitGuidance(unittest.TestCase):
     def test_ordinary_vector_fit_and_tradeoffs_are_explicit(self):
         text = DOC.read_text(encoding="utf-8")
-        for phrase in ("Prefer ordinary vector retrieval", "Consider Memory Fabric",
+        for phrase in ("Prefer ordinary vector retrieval", "Consider MemGovFabric",
                        "not a universal result", "4.3–4.8 operations per second",
                        "24.2-second mean p99", "No buyer demand or revenue conclusion"):
             self.assertIn(phrase, text)

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "memory-fabric"
+name = "memgovfabric"
 version = "0.20.0"
 description = "Trust infrastructure for collective intelligence."
 readme = "README.md"
@@ -42,7 +42,7 @@ claude = ["anthropic>=0.40"]
 # Optional storage backend for writers on more than one machine. The core and
 # SQLite, the default, need nothing.
 postgres = ["psycopg>=3.1"]
-# A LangChain retriever (memory_fabric.integrations.langchain).
+# A LangChain retriever (memgovfabric.integrations.langchain).
 langchain = ["langchain-core>=0.3"]
 # AES-256-GCM from a maintained library; required by the production crypto
 # profile (MEMORY_FABRIC_CRYPTO_PROFILE=production).
@@ -51,38 +51,40 @@ crypto = ["cryptography>=42"]
 oauth = ["PyJWT[crypto]>=2.10,<3"]
 # PDF import (knowledge_compiler.compile_pdf): the text layer, no OCR.
 pdf = ["pypdf>=4"]
-# Trained retrieval (memory_fabric.retrievers): ONNX models on CPU, no PyTorch.
+# Trained retrieval (memgovfabric.retrievers): ONNX models on CPU, no PyTorch.
 retrieval = ["fastembed>=0.5"]
 # The same with sentence-transformers, for teams already on PyTorch or a GPU.
 retrieval-torch = ["sentence-transformers>=3"]
 
 [project.scripts]
-memory-fabric = "memory_fabric.cli:main"
+memgovfabric = "memgovfabric.cli:main"
+# Deprecated alias for the previous name; same entry point.
+memory-fabric = "memgovfabric.cli:main"
 
 [project.urls]
-Repository = "https://github.com/crakashp2905-hub/memory-fabric"
-Documentation = "https://github.com/crakashp2905-hub/memory-fabric/blob/main/docs/README.md"
-Changelog = "https://github.com/crakashp2905-hub/memory-fabric/blob/main/CHANGELOG.md"
-Issues = "https://github.com/crakashp2905-hub/memory-fabric/issues"
-Security = "https://github.com/crakashp2905-hub/memory-fabric/blob/main/SECURITY.md"
+Repository = "https://github.com/crakashp2905-hub/memgovfabric"
+Documentation = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/docs/README.md"
+Changelog = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/CHANGELOG.md"
+Issues = "https://github.com/crakashp2905-hub/memgovfabric/issues"
+Security = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/SECURITY.md"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-# memory_fabric only: research code is the memory-fabric-labs distribution (labs/).
-include = ["memory_fabric", "memory_fabric.*"]
+# memgovfabric only: research code is the memgovfabric-labs distribution (labs/).
+include = ["memgovfabric", "memgovfabric.*"]
 
 [tool.setuptools.package-data]
 # The dashboard is served from disk at runtime, so it has to ship inside the
 # wheel; without this the web UI 500s on a pip-installed copy. `doctor` checks
 # for it, because that failure only shows up when an operator opens the page.
-"memory_fabric.observability" = ["static/*.html", "static/*.json"]
+"memgovfabric.observability" = ["static/*.html", "static/*.json"]
 # PEP 561. The public APIs carry type hints (AGENTS.md requires it), and
 # without this marker no type checker in a consuming project reads them: the
 # hints exist and are invisible, which is the worst of both.
-"memory_fabric" = ["py.typed"]
+"memgovfabric" = ["py.typed"]
 
 # Lint and type checking, enforced by the `lint` CI job. Scoped to the shipped
 # packages: experiments and tests are research code and are compiled, not
@@ -93,14 +95,14 @@ include = ["memory_fabric", "memory_fabric.*"]
 # archive/ holds retired code and documents; it is kept for history, not maintained.
 extend-exclude = ["archive"]
 line-length = 100
-include = ["src/memory_fabric/**/*.py", "memeval/**/*.py"]
+include = ["src/memgovfabric/**/*.py", "memeval/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/memory_fabric", "labs/src/memory_fabric_labs", "memeval", "benchmarks"]
+files = ["src/memgovfabric", "labs/src/memgovfabric_labs", "memeval", "benchmarks"]
 mypy_path = "src:labs/src"
 # psycopg, anthropic and cryptography are optional; their absence must not
 # fail a check of the zero-dependency core.

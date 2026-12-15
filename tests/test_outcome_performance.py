@@ -55,8 +55,8 @@ class Measurements(unittest.TestCase):
 
 class RetrievalReuse(unittest.TestCase):
     def setUp(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric_labs.outcome_typed.retrieval_cache import RetrievalCache
+        from memgovfabric import MemoryFabric
+        from memgovfabric_labs.outcome_typed.retrieval_cache import RetrievalCache
 
         self.f = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(self.f.close)
@@ -81,7 +81,7 @@ class RetrievalReuse(unittest.TestCase):
         self.assertEqual(self.cache.hits, 0)
 
     def test_policy_is_part_of_the_key_and_entries_hold_no_content(self) -> None:
-        from memory_fabric_labs.outcome_typed.retrieval_cache import RetrievalCache
+        from memgovfabric_labs.outcome_typed.retrieval_cache import RetrievalCache
 
         self.ask()
         other = RetrievalCache(self.f, "policy-2")
@@ -94,9 +94,9 @@ class RetrievalReuse(unittest.TestCase):
 
 class Overload(unittest.TestCase):
     def test_a_full_spool_abstains_and_the_gate_stays_correct(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric.actions_typed import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
-        from memory_fabric_labs.outcome_typed.spool import JobSpool, SpoolFull
+        from memgovfabric import MemoryFabric
+        from memgovfabric.actions_typed import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
+        from memgovfabric_labs.outcome_typed.spool import JobSpool, SpoolFull
 
         spool = JobSpool(max_depth=2)
         self.addCleanup(spool.close)

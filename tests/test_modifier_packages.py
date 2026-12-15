@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.chains import tokens
-from memory_fabric.relations import RelationKind
+from memgovfabric import MemoryFabric
+from memgovfabric.chains import tokens
+from memgovfabric.relations import RelationKind
 
 
 class MultiHopModifierPackages(unittest.TestCase):

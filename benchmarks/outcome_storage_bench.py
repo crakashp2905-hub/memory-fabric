@@ -29,7 +29,7 @@ SCHEMA_ID = "memory-fabric.storage-transaction-bench.v1"
 
 
 def _event(thread: int, index: int) -> Any:
-    from memory_fabric.events import Event
+    from memgovfabric.events import Event
 
     return Event(type="memory_created", ts=int(time.time() * 1000),
                  payload={"thread": thread, "n": index}, agent_id=f"w{thread}", episode_id=None,
@@ -85,7 +85,7 @@ def scenario(opener: Callable[[], Any], threads: int, per_thread: int) -> dict[s
 
 
 def run(threads: int = 4, per_thread: int = 50) -> dict[str, Any]:
-    from memory_fabric.eventlog import EventLog
+    from memgovfabric.eventlog import EventLog
 
     rows: dict[str, Any] = {}
     with tempfile.TemporaryDirectory() as directory:

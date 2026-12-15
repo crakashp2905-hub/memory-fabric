@@ -33,7 +33,7 @@ versus 16.13 ms). Do not generalize the compact-split win.
 
 ## What held and what did not
 
-Memory Fabric prevented acting on withdrawn knowledge in the 50-agent world,
+MemGovFabric prevented acting on withdrawn knowledge in the 50-agent world,
 while the plain shared baseline acted on it in 8.2% of tasks. It achieved that
 safety with too much refusal: 16.8% of valid evidence was withheld and task
 success fell below the shared baseline. The next engineering target is therefore

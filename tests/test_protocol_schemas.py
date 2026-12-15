@@ -16,7 +16,7 @@ import json
 import unittest
 from pathlib import Path
 
-from memory_fabric.model import SCHEMA_VERSION, WithdrawalBasis
+from memgovfabric.model import SCHEMA_VERSION, WithdrawalBasis
 
 PROTOCOL_DIR = Path(__file__).resolve().parent.parent / "docs" / "protocol"
 
@@ -174,7 +174,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
     """
 
     def test_the_outbox_now_exists_and_is_durable(self) -> None:
-        from memory_fabric.outbox import Outbox
+        from memgovfabric.outbox import Outbox
 
         self.assertTrue(hasattr(Outbox, "enqueue"))
         self.assertTrue(hasattr(Outbox, "due"))
@@ -187,7 +187,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
         documented for what they are in docs/AUDIT.md §3."""
         import inspect
 
-        from memory_fabric.federation import propagate_retraction
+        from memgovfabric.federation import propagate_retraction
 
         self.assertIn("targets", inspect.signature(propagate_retraction).parameters)
 
@@ -196,7 +196,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
         opaque store id, so it cannot require them to be in this process."""
         import inspect
 
-        from memory_fabric.fabric import MemoryFabric
+        from memgovfabric.fabric import MemoryFabric
 
         signature = inspect.signature(MemoryFabric.request_retraction)
         self.assertIn("recipients", signature.parameters)

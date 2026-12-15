@@ -3,9 +3,9 @@ from __future__ import annotations
 import threading
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.events import EventType
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import EXECUTED, REFUSED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.events import EventType
 
 
 def gate_for(fabric: MemoryFabric) -> ActionGate:

@@ -35,7 +35,7 @@ REPEATS = 3
 def _child(edges_n: int, seed: int, repeats: int) -> None:
     import resource
 
-    from memory_fabric.blast_radius import (DEFAULT_MAX_NODES, HARD_MAX_NODES, PROVEN,
+    from memgovfabric.blast_radius import (DEFAULT_MAX_NODES, HARD_MAX_NODES, PROVEN,
                                             BlastGraph, Edge, NodeRef, TraversalRefused)
 
     rng = random.Random(seed)

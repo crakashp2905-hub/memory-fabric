@@ -1,4 +1,4 @@
-"""PUB-02 (tau-knowledge) pilot: tau2-bench banking_knowledge with Memory Fabric behind `KB_search` (local model, descriptive).
+"""PUB-02 (tau-knowledge) pilot: tau2-bench banking_knowledge with MemGovFabric behind `KB_search` (local model, descriptive).
 
     python -m benchmarks.tau2_knowledge --tau2 DIR --arm fabric --model ollama/qwen2.5:3b --num-tasks 15
     python -m benchmarks.tau2_knowledge --summarise RESULTS_DIR
@@ -45,7 +45,7 @@ def document_texts(docs_dir: Path) -> Iterator[tuple[str, str]]:
 
 
 def install_fabric(docs_dir: Path) -> int:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
     from tau2.domains.banking_knowledge import retrieval_mixins
 
     fabric = MemoryFabric(":memory:", auto_activate=True, encrypt_content=False, recognise_copies=False,

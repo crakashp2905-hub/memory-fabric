@@ -4,11 +4,11 @@ import statistics
 import time
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import AgentApi, _ApiError, encode_credential
-from memory_fabric.navigation import topics
-from memory_fabric.sdk import NotUsable, agent
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import AgentApi, _ApiError, encode_credential
+from memgovfabric.navigation import topics
+from memgovfabric.sdk import NotUsable, agent
+from memgovfabric.service import MemoryService
 
 
 FOREIGN_MARKER = "SAPPHIRE-MARKER-7419 acquisition timetable"

@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.support_bundle import build_support_bundle, write_support_bundle
-from memory_fabric.cli import main
+from memgovfabric import MemoryFabric
+from memgovfabric.support_bundle import build_support_bundle, write_support_bundle
+from memgovfabric.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 

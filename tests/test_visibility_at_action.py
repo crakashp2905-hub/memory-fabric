@@ -11,9 +11,9 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric, sdk
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.enforcement import RiskLevel
+from memgovfabric import MemoryFabric, sdk
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.enforcement import RiskLevel
 
 
 class VisibilityChanges(unittest.TestCase):

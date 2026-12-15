@@ -7,8 +7,8 @@ import unittest
 from dataclasses import dataclass, replace
 from typing import Callable, Literal
 
-from memory_fabric.actions_typed import ActionRequest
-from memory_fabric_labs.outcome_typed import AgentObservation
+from memgovfabric.actions_typed import ActionRequest
+from memgovfabric_labs.outcome_typed import AgentObservation
 from benchmarks.outcome_matched_arms_typed import (
     CANONICAL_AGENT_ARM_SPECS,
     MatchedAgentArm,
@@ -591,7 +591,7 @@ class TestMatchedAgentArmPairing(unittest.TestCase):
         self.assertEqual(
             [arm["name"] for arm in manifest["arms"]],
             ["no_memory", "local_only", "pooled_shared", "pooled_shared_plus_recovery",
-             "memory_fabric", "memory_fabric_recovery", "memory_fabric_recovery_cdm",
+             "memgovfabric", "memory_fabric_recovery", "memory_fabric_recovery_cdm",
              "oracle"],
         )
         self.assertTrue(manifest["arms"][-1]["evaluator_only"])

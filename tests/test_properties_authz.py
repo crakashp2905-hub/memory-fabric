@@ -23,8 +23,8 @@ import random
 import unittest
 from dataclasses import dataclass, field
 
-from memory_fabric import MemoryFabric
-from memory_fabric.model import EXPOSABLE_STATES
+from memgovfabric import MemoryFabric
+from memgovfabric.model import EXPOSABLE_STATES
 
 AGENTS = {"a1": "tn_a", "a2": "tn_a", "b1": "tn_b"}
 

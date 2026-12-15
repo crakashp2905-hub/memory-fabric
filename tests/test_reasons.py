@@ -7,9 +7,9 @@ import sys
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.reasons import REASONS, badge, describe, say
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.reasons import REASONS, badge, describe, say
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_troubleshooting import codes  # noqa: E402
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class TestCoverage(unittest.TestCase):
     def test_every_gate_and_enforcer_code_has_a_sentence(self):
         enforcer = set(re.findall(r'^[A-Z_]+ = "([a-z_]+)"$',
-                                  (ROOT / "src/memory_fabric/enforcement.py").read_text(), re.M))
+                                  (ROOT / "src/memgovfabric/enforcement.py").read_text(), re.M))
         enforcer -= {"low", "medium", "high", "usable", "revalidate", "unknown", "blocked"}
         missing = sorted((codes() | enforcer) - set(REASONS))
         self.assertEqual(missing, [])

@@ -14,7 +14,7 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 
-from memory_fabric.agent_api import (AgentApi, RateLimit, RateLimiter, WorkerBudget,
+from memgovfabric.agent_api import (AgentApi, RateLimit, RateLimiter, WorkerBudget,
                                      build_agent_server)
 
 from tests.test_agent_api import ApiCase

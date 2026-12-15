@@ -30,7 +30,7 @@ import random
 from dataclasses import dataclass, field
 from typing import Any
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 TENANT = "tn_plant"
 REVISION = "vega-next-worlds-v2"

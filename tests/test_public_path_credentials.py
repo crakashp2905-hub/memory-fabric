@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric.agent_api import encode_credential
+from memgovfabric.agent_api import encode_credential
 
 from tests.test_agent_api import ApiCase
 from tests.test_gateway_serving import Http

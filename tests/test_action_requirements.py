@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric, parse_requirement_graph
-from memory_fabric.actions import (
+from memgovfabric import MemoryFabric, parse_requirement_graph
+from memgovfabric.actions import (
     CLAIM_EVIDENCE_DISPUTED,
     ALLOWED, REQUIREMENT_EVIDENCE_MISSING, REQUIREMENT_EXPLANATION_LIMIT,
     ActionGate, ActionPolicy, ClaimPredicate, ToolRule,
 )
-from memory_fabric.events import EventType
+from memgovfabric.events import EventType
 
 
 def graph(root: dict[str, object]):

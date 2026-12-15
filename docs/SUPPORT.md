@@ -1,6 +1,6 @@
 # Support, issue reporting and end of life
 
-What a user of Memory Fabric can expect, and what they cannot. This is alpha
+What a user of MemGovFabric can expect, and what they cannot. This is alpha
 software maintained by one person; nothing below is a service-level agreement.
 
 ## Who is supported
@@ -14,7 +14,7 @@ software maintained by one person; nothing below is a service-level agreement.
   not claimed to.
 - **Supported capabilities** are those in [SUPPORTED_SCOPE.md](SUPPORTED_SCOPE.md).
   Experimental modules (`__stability__ = "experimental"`), research code in
-  `memory_fabric_labs`, and capabilities marked "not built" (for example the
+  `memgovfabric_labs`, and capabilities marked "not built" (for example the
   Mem0, Zep and Letta gateway connectors in [GATEWAY.md](GATEWAY.md)) carry
   no support commitment.
 
@@ -24,7 +24,7 @@ The repository is private. Report a bug as an issue in the repository if you
 have access to it, otherwise by email to the maintainer listed in
 `pyproject.toml`. Include:
 
-1. `memory-fabric --version` and the output of `memory-fabric doctor`;
+1. `memgovfabric --version` and the output of `memgovfabric doctor`;
 2. a support bundle where it helps ([SUPPORT_BUNDLE.md](SUPPORT_BUNDLE.md)):
    it is redacted by construction, and you should still read it before
    sending it;

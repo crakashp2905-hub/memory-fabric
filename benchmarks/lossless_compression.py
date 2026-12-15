@@ -7,16 +7,16 @@ import random
 import time
 
 from benchmarks.manifest import head
-from memory_fabric import MemoryFabric
-from memory_fabric.compaction import compact_session
-from memory_fabric.lossless_compaction import dictionary_summary
+from memgovfabric import MemoryFabric
+from memgovfabric.compaction import compact_session
+from memgovfabric.lossless_compaction import dictionary_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (503, 509, 521, 523, 541)
 
 
 def run_seed(seed: int) -> dict:
-    from memory_fabric.lossless_compaction import decode_records
+    from memgovfabric.lossless_compaction import decode_records
 
     rng = random.Random(seed)
     f = MemoryFabric(":memory:", recognise_copies=False)

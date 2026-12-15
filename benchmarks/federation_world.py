@@ -22,15 +22,15 @@ def run_seed(seed: int, topology: str = "chain", *, clock_offsets_ms: Sequence[i
              max_passes: int = 10, on_pass: Callable[[], None] | None = None) -> dict[str, Any]:
     """One seeded world. The keyword arguments are fault hooks (benchmarks.federation_faults);
     their defaults reproduce the INT-02 run exactly."""
-    from memory_fabric import MemoryFabric, LifecycleState
-    from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-    from memory_fabric.dispatcher import Dispatcher
-    from memory_fabric.federation import offer
-    from memory_fabric.governance.firewall import (
+    from memgovfabric import MemoryFabric, LifecycleState
+    from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+    from memgovfabric.dispatcher import Dispatcher
+    from memgovfabric.federation import offer
+    from memgovfabric.governance.firewall import (
         Firewall, rule_must_be_active, rule_restricted_stays_private,
         rule_capabilities_must_be_granted,
     )
-    from memory_fabric.transport import InProcessTransport
+    from memgovfabric.transport import InProcessTransport
 
     if topology not in {"chain", "star"}:
         raise ValueError("topology must be chain or star")

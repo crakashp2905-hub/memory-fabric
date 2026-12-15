@@ -11,7 +11,7 @@ for maintainers deciding whether the gate is passed.
 The gate establishes that the product **operates safely and as documented with
 real agents and real users**: withdrawn knowledge stops being used, secrets
 stay out, nothing breaks, and the report leaks nothing. It does **not**
-establish that Memory Fabric improves agents' outcomes. That is a value claim,
+establish that MemGovFabric improves agents' outcomes. That is a value claim,
 and AGENTS.md principles 8 and 8a–8d require a comparison arm, a measured
 baseline, an oracle and at least five seeds, which a single uncontrolled pilot
 cannot provide. A pilot that passes this gate may not be cited as evidence of
@@ -20,7 +20,7 @@ benefit.
 ## Eligibility
 
 A pilot counts only if all of these hold. Each is read from the content-free
-report (`memory-fabric pilot-report`) unless stated otherwise.
+report (`memgovfabric pilot-report`) unless stated otherwise.
 
 | # | requirement | read from |
 |---|---|---|

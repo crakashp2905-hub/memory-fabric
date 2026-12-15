@@ -14,7 +14,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from memory_fabric_labs.outcome_typed import AgentObservation
+from memgovfabric_labs.outcome_typed import AgentObservation
 
 from .outcome_agents_typed import OLLAMA_AGENT_SYSTEM_SHA256
 
@@ -54,7 +54,7 @@ CANONICAL_AGENT_ARM_SPECS: tuple[AgentArmSpecification, ...] = (
         "A3", "pooled_shared_plus_recovery", "pooled", "matched_recovery_budget", False,
     ),
     AgentArmSpecification(
-        "A4", "memory_fabric", "governed", "current_abstention_policy", False,
+        "A4", "memgovfabric", "governed", "current_abstention_policy", False,
     ),
     AgentArmSpecification(
         "A5", "memory_fabric_recovery", "governed", "explicit_recovery_replan", False,

@@ -4,12 +4,12 @@ Status: **experimental** (`time_machine.py`, `time_machine_cli.py`; capability
 `decision.time_machine`).
 
 ```
-memory-fabric --db store.db timemachine list
-memory-fabric --db store.db timemachine show ctx_01J...          # or action:<seq>
-memory-fabric --db store.db timemachine compare ctx_01J... --policy-id <current>
-memory-fabric --db store.db timemachine counterfactual action:42
-memory-fabric --db store.db timemachine export ctx_01J... --viewer auditor [--include-content]
-memory-fabric --db store.db timemachine timeline [memory-id]
+memgovfabric --db store.db timemachine list
+memgovfabric --db store.db timemachine show ctx_01J...          # or action:<seq>
+memgovfabric --db store.db timemachine compare ctx_01J... --policy-id <current>
+memgovfabric --db store.db timemachine counterfactual action:42
+memgovfabric --db store.db timemachine export ctx_01J... --viewer auditor [--include-content]
+memgovfabric --db store.db timemachine timeline [memory-id]
 ```
 
 Every subcommand is read-only and takes `--tenant`. A decision in another

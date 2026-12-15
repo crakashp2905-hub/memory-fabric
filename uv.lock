@@ -1069,7 +1069,7 @@ wheels = [
 ]
 
 [[package]]
-name = "memory-fabric"
+name = "memgovfabric"
 version = "0.20.0"
 source = { editable = "." }
 

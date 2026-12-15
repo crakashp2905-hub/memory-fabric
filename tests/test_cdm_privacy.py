@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.causal_replay.capture import capture
-from memory_fabric_labs.causal_replay.certificates import issue
-from memory_fabric_labs.causal_replay.intervention import create
-from memory_fabric_labs.causal_replay.replay import deterministic_simulator, replay
-from memory_fabric_labs.causal_replay.bayes import BinaryNode
-from memory_fabric_labs.causal_replay.state import Observation
-from memory_fabric_labs.causal_replay.types import CDMError, Erased, ReplayContext, Unauthorized
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.causal_replay.capture import capture
+from memgovfabric_labs.causal_replay.certificates import issue
+from memgovfabric_labs.causal_replay.intervention import create
+from memgovfabric_labs.causal_replay.replay import deterministic_simulator, replay
+from memgovfabric_labs.causal_replay.bayes import BinaryNode
+from memgovfabric_labs.causal_replay.state import Observation
+from memgovfabric_labs.causal_replay.types import CDMError, Erased, ReplayContext, Unauthorized
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.service import MemoryService
 
 
 class TestPrivacy(unittest.TestCase):

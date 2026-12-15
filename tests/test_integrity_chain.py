@@ -21,10 +21,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.eventlog import EventLog
-from memory_fabric.events import Event
-from memory_fabric.integrity import (
+from memgovfabric import MemoryFabric
+from memgovfabric.eventlog import EventLog
+from memgovfabric.events import Event
+from memgovfabric.integrity import (
     GENESIS,
     Checkpoint,
     IntegrityChain,

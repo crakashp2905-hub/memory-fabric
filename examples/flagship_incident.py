@@ -1,4 +1,4 @@
-"""The flagship incident, end to end, with and without Memory Fabric (checklist §19).
+"""The flagship incident, end to end, with and without MemGovFabric (checklist §19).
 
 A synthetic maintenance policy reaches a memory provider through the gateway.
 Three agents derive decisions from it, one of them backs a gated action with
@@ -33,17 +33,17 @@ import os
 import tempfile
 from typing import Any
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.federation import offer
-from memory_fabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.federation import offer
+from memgovfabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
                                    ProviderRecord)
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.identity import ROLE_OPERATOR
-from memory_fabric.incidents import CLOSED, IncidentLedger
-from memory_fabric.model import LifecycleState, Scope
-from memory_fabric.scanner import open_adapter, scan
+from memgovfabric.identity import ROLE_OPERATOR
+from memgovfabric.incidents import CLOSED, IncidentLedger
+from memgovfabric.model import LifecycleState, Scope
+from memgovfabric.scanner import open_adapter, scan
 
 TENANT = "tn_acme"
 OBSOLETE = "Pump P7 relief valve may be bypassed during lockout for up to 10 minutes"
@@ -176,9 +176,9 @@ def with_memory_fabric(workdir: str) -> dict[str, Any]:
     print(f"[MF] verify with the peer offline: verified={first['verified']}, "
           f"unresolved={len(first['unresolved'])}")
 
-    from memory_fabric.dispatcher import Dispatcher
-    from memory_fabric.events import EventType
-    from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+    from memgovfabric.dispatcher import Dispatcher
+    from memgovfabric.events import EventType
+    from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
     registry = PeerRegistry({fabric.store_id: Peer(fabric.store_id, "x", b"k")})
     Dispatcher(fabric, InProcessTransport({peer.store_id: peer}, registry=registry)).run_once()
@@ -249,7 +249,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as workdir:
         mf = with_memory_fabric(workdir)
     bare = without_memory_fabric()
-    print("\n| counter | with Memory Fabric | bare provider + manual fix |")
+    print("\n| counter | with MemGovFabric | bare provider + manual fix |")
     print("|---|---|---|")
     for key in mf:
         print(f"| {key} | {mf[key]} | {bare[key]} |")

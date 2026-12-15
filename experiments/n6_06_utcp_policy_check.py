@@ -12,7 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.tool_protocol import ToolProtocolError, discover_utcp  # noqa: E402
+from memgovfabric.tool_protocol import ToolProtocolError, discover_utcp  # noqa: E402
 
 CORPUS = ROOT / "tests" / "data" / "utcp_malicious_manuals.json"
 SAFE_MANUAL = {

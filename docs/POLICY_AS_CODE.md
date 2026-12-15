@@ -9,13 +9,13 @@ no second rule engine. A gate built from a compiled policy is the same gate,
 and it checks in the same fail-closed order.
 
 ```
-memory-fabric policy template team --tool issue_refund --grant support-bot:issue_refund > team.json
-memory-fabric policy validate team.json                     # exit 0, or 2 with {"refused": {code, path, message}}
-memory-fabric policy diff team.json --registry pol.db --against store.db
-memory-fabric policy propose team.json --registry pol.db --actor ana
-memory-fabric policy approve team-preset 1 --registry pol.db --actor lead
-memory-fabric policy explain --registry pol.db --tool issue_refund
-memory-fabric policy rollback team-preset 1 --registry pol.db --actor ana   # a new revision; still needs approval
+memgovfabric policy template team --tool issue_refund --grant support-bot:issue_refund > team.json
+memgovfabric policy validate team.json                     # exit 0, or 2 with {"refused": {code, path, message}}
+memgovfabric policy diff team.json --registry pol.db --against store.db
+memgovfabric policy propose team.json --registry pol.db --actor ana
+memgovfabric policy approve team-preset 1 --registry pol.db --actor lead
+memgovfabric policy explain --registry pol.db --tool issue_refund
+memgovfabric policy rollback team-preset 1 --registry pol.db --actor ana   # a new revision; still needs approval
 ```
 
 The registry commands read the signing key from `--key-file` or

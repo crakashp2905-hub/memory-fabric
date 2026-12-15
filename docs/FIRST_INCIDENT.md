@@ -20,16 +20,16 @@ generated per store, so yours will differ.
 ## 1. Get a store with something in it
 
 ```console
-$ memory-fabric --db first.db demo
+$ memgovfabric --db first.db demo
 ```
 
 `demo` seeds ten memories and 42 episodes. On your own deployment you would
-skip this and point `--db` at your store (or use `memory-fabric init`).
+skip this and point `--db` at your store (or use `memgovfabric init`).
 
 ## 2. Find the memory
 
 ```console
-$ memory-fabric --db first.db search "staging cluster"
+$ memgovfabric --db first.db search "staging cluster"
 ```
 
 `search` reads the index directly and logs nothing, so looking cannot change
@@ -40,8 +40,8 @@ at `memories[0].id`.
 ## 3. Assess it before acting
 
 ```console
-$ memory-fabric --db first.db incident <memory-id>
-$ memory-fabric --db first.db blast-radius <memory-id>
+$ memgovfabric --db first.db incident <memory-id>
+$ memgovfabric --db first.db blast-radius <memory-id>
 ```
 
 `incident` shows who wrote it, who has seen it, and whether other memories
@@ -59,7 +59,7 @@ no recorded decision, so it lands under "potentially affected".
 ## 4. Open an incident
 
 ```console
-$ memory-fabric --db first.db --json incidents open <memory-id> --actor alice --reporter bob --severity high --reason "staging moved to eu-central-1"
+$ memgovfabric --db first.db --json incidents open <memory-id> --actor alice --reporter bob --severity high --reason "staging moved to eu-central-1"
 ```
 
 This prints `incident_id`; that is `<incident-id>`. Opening changes nothing
@@ -69,8 +69,8 @@ step appends to with the actor and reason.
 ## 5. Investigate and contain
 
 ```console
-$ memory-fabric --db first.db incidents investigate <incident-id> --actor alice --reason "confirmed in the cloud console"
-$ memory-fabric --db first.db incidents contain <incident-id> --actor alice --reason "wrong region"
+$ memgovfabric --db first.db incidents investigate <incident-id> --actor alice --reason "confirmed in the cloud console"
+$ memgovfabric --db first.db incidents contain <incident-id> --actor alice --reason "wrong region"
 ```
 
 `investigate` freezes a blast-radius snapshot into the incident, so the
@@ -78,7 +78,7 @@ record shows what was known when the decision was taken. `contain` withdraws
 the memory: it is no longer retrieved, memories that rest on it are
 contested, and retractions are owed to any peer store that holds a copy.
 Nothing is deleted; the memory and its history stay inspectable with
-`memory-fabric show` and `memory-fabric audit`.
+`memgovfabric show` and `memgovfabric audit`.
 
 A containment that would withdraw many memories at once needs a second
 person: pass `--approved-by`.
@@ -86,8 +86,8 @@ person: pass `--approved-by`.
 ## 6. Put the right fact in its place
 
 ```console
-$ memory-fabric --db first.db --json incidents replace <incident-id> --actor alice --replaces <memory-id> --content "The staging cluster runs in eu-central-1." --reason "region moved"
-$ memory-fabric --db first.db validate <replacement-id> --actor alice --reason "checked against the cloud console"
+$ memgovfabric --db first.db --json incidents replace <incident-id> --actor alice --replaces <memory-id> --content "The staging cluster runs in eu-central-1." --reason "region moved"
+$ memgovfabric --db first.db validate <replacement-id> --actor alice --reason "checked against the cloud console"
 ```
 
 `replace` prints the new memory's id as `candidate`; that is
@@ -98,9 +98,9 @@ That keeps an incident from being "fixed" by an unreviewed guess.
 ## 7. Recover, verify, close
 
 ```console
-$ memory-fabric --db first.db incidents recover <incident-id> --actor alice --reason "replacement validated"
-$ memory-fabric --db first.db incidents verify <incident-id> --actor alice --reason "checked"
-$ memory-fabric --db first.db incidents close <incident-id> --actor alice --reason "resolved"
+$ memgovfabric --db first.db incidents recover <incident-id> --actor alice --reason "replacement validated"
+$ memgovfabric --db first.db incidents verify <incident-id> --actor alice --reason "checked"
+$ memgovfabric --db first.db incidents close <incident-id> --actor alice --reason "resolved"
 ```
 
 `verify` re-checks containment from the store's state rather than trusting
@@ -112,11 +112,11 @@ If verification finds an action that still needs review, use
 ## 8. Check the result and keep the record
 
 ```console
-$ memory-fabric --db first.db search "staging cluster"
-$ memory-fabric --db first.db incidents export <incident-id>
+$ memgovfabric --db first.db search "staging cluster"
+$ memgovfabric --db first.db incidents export <incident-id>
 ```
 
-The search no longer returns the withdrawn memory, and `memory-fabric list` shows the replacement as active (how high the replacement ranks depends on the query).
+The search no longer returns the withdrawn memory, and `memgovfabric list` shows the replacement as active (how high the replacement ranks depends on the query).
 `export` prints the whole incident as JSON (format
 `memory-fabric-incident/1`): who reported it, every transition with its actor
 and reason, the frozen blast-radius snapshot, and the replacement. Attach it
@@ -128,9 +128,9 @@ to your ticket.
   provider through the gateway, pass `--gateway-db` to `blast-radius` so the
   provider's copies are checked. Without it the report says they were not.
 - **Secrets in memory.** For a leaked credential, start from
-  `memory-fabric scan` and `memory-fabric erase` instead; containment alone
+  `memgovfabric scan` and `memgovfabric erase` instead; containment alone
   leaves the content stored. See [SECURITY.md](../SECURITY.md).
-- **Several memories from one bad source.** `memory-fabric incident` with no
+- **Several memories from one bad source.** `memgovfabric incident` with no
   id lists candidates the store already suspects, and an incident can hold
   more than one affected memory.
 

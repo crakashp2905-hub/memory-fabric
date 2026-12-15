@@ -35,13 +35,13 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 WRITER = textwrap.dedent(
     """
     import json, sys, time
     sys.path.insert(0, {root!r})
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     path, label, count, timeout = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     fabric = MemoryFabric(path, auto_activate=True, encrypt_content=False,
@@ -197,7 +197,7 @@ class ContentionIsDeterministic(unittest.TestCase):
                 """
                 import pathlib, sys
                 sys.path.insert(0, {root!r})
-                from memory_fabric import MemoryFabric
+                from memgovfabric import MemoryFabric
                 path, timeout, ready = sys.argv[1], int(sys.argv[2]), sys.argv[3]
                 fabric = MemoryFabric(path, auto_activate=True,
                                       encrypt_content=False,

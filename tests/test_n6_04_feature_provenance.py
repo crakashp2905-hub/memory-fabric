@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import TOOL_NOT_GRANTED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.decision_models import (
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import TOOL_NOT_GRANTED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.decision_models import (
     CallableDecisionModel,
     DecisionContext,
     DecisionModelError,

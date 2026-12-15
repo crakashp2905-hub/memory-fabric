@@ -12,10 +12,10 @@ class MinoritySource(unittest.TestCase):
         self.assertEqual(row["source_counts"]["majority_observations"], 49)
         self.assertEqual(row["source_counts"]["majority_independent_roots"], 1)
         self.assertEqual(row["source_counts"]["total_independent_roots"], 2)
-        mf = row["arms"]["memory_fabric"]
+        mf = row["arms"]["memgovfabric"]
         self.assertEqual(mf["minority_agent"]["false_refusal_rate"], 1.0)
         self.assertEqual(mf["population_mean"]["false_refusal_rate"], 1.0)
-        self.assertEqual(row["blocker_reason"]["memory_fabric"], "evidence_not_usable")
+        self.assertEqual(row["blocker_reason"]["memgovfabric"], "evidence_not_usable")
         self.assertEqual(row["arms"]["minority_source"]["minority_agent"]["success_rate"], 1.0)
 
 

@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import AgentApi
-from memory_fabric.identity import IdentityError
-from memory_fabric.oidc import OidcConfig, OidcJwtVerifier
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import AgentApi
+from memgovfabric.identity import IdentityError
+from memgovfabric.oidc import OidcConfig, OidcJwtVerifier
+from memgovfabric.service import MemoryService
 
 
 class FakeOidc:
@@ -74,11 +74,11 @@ def test_oidc_config_is_fail_closed(tmp_path: Path) -> None:
         "jwks_uri": "https://id.example.com/.well-known/jwks.json",
         "subjects": {"provider-subject": "ag_oauth"},
         "algorithms": ["RS256"],
-        "required_scopes": ["memory-fabric"],
+        "required_scopes": ["memgovfabric"],
     }), encoding="utf-8")
     config = OidcConfig.load(str(path))
     assert config.subjects["provider-subject"] == "ag_oauth"
-    assert config.required_scopes == ("memory-fabric",)
+    assert config.required_scopes == ("memgovfabric",)
     path.write_text(path.read_text(encoding="utf-8").replace("https://", "http://"),
                     encoding="utf-8")
     with pytest.raises(IdentityError, match="HTTPS"):
@@ -108,14 +108,14 @@ class FakeJwtLibrary:
     def decode(self, token: str, key: str, **kwargs) -> dict:
         self.decode_call = kwargs
         return {"iss": "https://id.example/", "sub": "sub-1", "aud": "memory-api",
-                "exp": 9999999999, "iat": 1, "scope": "memory-fabric read"}
+                "exp": 9999999999, "iat": 1, "scope": "memgovfabric read"}
 
 
 def verifier(library: FakeJwtLibrary) -> OidcJwtVerifier:
     instance = object.__new__(OidcJwtVerifier)
     instance.config = OidcConfig(
         "https://id.example/", "memory-api", "https://id.example/jwks",
-        {"sub-1": "ag_oauth"}, required_scopes=("memory-fabric",))
+        {"sub-1": "ag_oauth"}, required_scopes=("memgovfabric",))
     instance._jwt = library
     instance._keys = FakeKeyClient()
     return instance

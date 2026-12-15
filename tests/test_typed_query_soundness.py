@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric import typed_query as query
+from memgovfabric import MemoryFabric
+from memgovfabric import typed_query as query
 
 
 class QuerySoundness(unittest.TestCase):

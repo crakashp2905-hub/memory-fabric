@@ -17,9 +17,9 @@ import sys
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memory_fabric import MemoryFabric
-from memory_fabric.cli import configure_output
-from memory_fabric.exposure import EpsilonGreedyPolicy, TopKPolicy
+from memgovfabric import MemoryFabric
+from memgovfabric.cli import configure_output
+from memgovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
 
 from . import stats
 from .retention_arms import ARMS, BASELINES, CHALLENGER, make_oracle, prune

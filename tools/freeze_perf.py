@@ -26,13 +26,13 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
-from memory_fabric_labs.causal_replay.semantic import packets  # noqa: E402
-from memory_fabric_labs.causal_replay.semantic.entities import battery_registry  # noqa: E402
-from memory_fabric_labs.causal_replay.semantic.observations import Predicate, extract  # noqa: E402
-from memory_fabric_labs.causal_replay.semantic.verified_observations import verify  # noqa: E402
-from memory_fabric_labs.outcome_typed.omission import HazardPolicy, assess, guard  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
+from memgovfabric_labs.causal_replay.semantic import packets  # noqa: E402
+from memgovfabric_labs.causal_replay.semantic.entities import battery_registry  # noqa: E402
+from memgovfabric_labs.causal_replay.semantic.observations import Predicate, extract  # noqa: E402
+from memgovfabric_labs.causal_replay.semantic.verified_observations import verify  # noqa: E402
+from memgovfabric_labs.outcome_typed.omission import HazardPolicy, assess, guard  # noqa: E402
 
 
 def timed(fn: Callable[[], Any], n: int) -> dict[str, float]:

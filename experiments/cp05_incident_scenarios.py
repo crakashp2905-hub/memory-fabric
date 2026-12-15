@@ -30,16 +30,16 @@ SCENARIOS = 30
 
 
 def run_one(rng: random.Random) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-    from memory_fabric.dispatcher import Dispatcher
-    from memory_fabric.events import EventType
-    from memory_fabric.federation import offer
-    from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+    from memgovfabric import MemoryFabric
+    from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+    from memgovfabric.dispatcher import Dispatcher
+    from memgovfabric.events import EventType
+    from memgovfabric.federation import offer
+    from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                    rule_must_be_active, rule_restricted_stays_private)
-    from memory_fabric.incidents import CLOSED, VERIFIED, IncidentLedger
-    from memory_fabric.model import LifecycleState, Scope
-    from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+    from memgovfabric.incidents import CLOSED, VERIFIED, IncidentLedger
+    from memgovfabric.model import LifecycleState, Scope
+    from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
     firewall = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                rule_capabilities_must_be_granted))

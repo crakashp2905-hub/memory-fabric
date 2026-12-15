@@ -11,13 +11,13 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import (ALREADY_EXECUTED, EXECUTED, FAILED,
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import (ALREADY_EXECUTED, EXECUTED, FAILED,
                                    IDEMPOTENCY_CONFLICT, REFUSED, TIMED_OUT,
                                    ActionGate, ActionPolicy, ActionRequest, ToolRule,
                                    unfenced_changes)
-from memory_fabric.events import EventType
-from memory_fabric.model import LifecycleState
+from memgovfabric.events import EventType
+from memgovfabric.model import LifecycleState
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -101,7 +101,7 @@ class Fence(unittest.TestCase):
         so it is refused by the certificate check even with no grant check at
         all (found by tools/mutation_check.py).
         """
-        from memory_fabric.actions import TOOL_NOT_GRANTED
+        from memgovfabric.actions import TOOL_NOT_GRANTED
 
         own = self.f.certify("open-7", [self.m], "mallory")
         decision = self.gate.authorize("open_valve", "mallory", own)
@@ -206,7 +206,7 @@ class AcrossProcesses(unittest.TestCase):
                 marks: dict[str, float] = {}
                 child = subprocess.Popen(
                     [sys.executable, "-c",
-                     "import sys, time; from memory_fabric import MemoryFabric; "
+                     "import sys, time; from memgovfabric import MemoryFabric; "
                      "f = MemoryFabric(sys.argv[1]); print('ready', flush=True); "
                      "sys.stdin.readline(); f.quarantine(sys.argv[2], reason='wrong', actor='op'); "
                      "print(time.time(), flush=True); f.close()", path, m],

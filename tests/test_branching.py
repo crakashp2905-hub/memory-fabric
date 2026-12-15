@@ -14,8 +14,8 @@ import tempfile
 import threading
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.branching import (
+from memgovfabric import MemoryFabric
+from memgovfabric.branching import (
     BranchError, BranchPermission, Branches, HeadMoved, IdempotencyConflict, StalePreview)
 
 

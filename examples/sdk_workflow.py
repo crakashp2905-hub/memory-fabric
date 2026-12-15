@@ -15,14 +15,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import MemoryFabric, correction  # noqa: E402
-from memory_fabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
-from memory_fabric.decision_models import (  # noqa: E402
+from memgovfabric import MemoryFabric, correction  # noqa: E402
+from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
+from memgovfabric.decision_models import (  # noqa: E402
     DecisionContext,
     DecisionOption,
     DeterministicDecisionModel,
 )
-from memory_fabric.sdk import agent, operator  # noqa: E402
+from memgovfabric.sdk import agent, operator  # noqa: E402
 
 
 def main() -> int:

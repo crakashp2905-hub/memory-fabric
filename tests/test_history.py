@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.history import believed_at, seq_at
+from memgovfabric import MemoryFabric
+from memgovfabric.history import believed_at, seq_at
 
 
 class BelievedAt(unittest.TestCase):

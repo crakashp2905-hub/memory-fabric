@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.model import LifecycleState, Scope
-from memory_fabric.review import ReviewError, decide, queue
-from memory_fabric.status import labels
+from memgovfabric import MemoryFabric
+from memgovfabric.model import LifecycleState, Scope
+from memgovfabric.review import ReviewError, decide, queue
+from memgovfabric.status import labels
 
 
 class Queue(unittest.TestCase):
@@ -90,7 +90,7 @@ class Decisions(unittest.TestCase):
 
 class TheDashboardShowsTheQueue(unittest.TestCase):
     def test_the_review_route_lists_it_and_writes_nothing(self) -> None:
-        from memory_fabric.observability.server import Api
+        from memgovfabric.observability.server import Api
 
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)

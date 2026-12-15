@@ -1,18 +1,18 @@
-"""Opt-in CDM API preserves normal Memory Fabric behavior and boundaries."""
+"""Opt-in CDM API preserves normal MemGovFabric behavior and boundaries."""
 
 from __future__ import annotations
 
 import unittest
 import json
 
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.causal_replay.api import CausalReplayAPI
-from memory_fabric.service import MemoryService
-from memory_fabric_labs.causal_replay.types import CDMError, Unauthorized
-from memory_fabric_labs.causal_replay.certificates import issue, verify
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.sdk import agent, operator
-from memory_fabric.adapters.mcp import McpServer
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.causal_replay.api import CausalReplayAPI
+from memgovfabric.service import MemoryService
+from memgovfabric_labs.causal_replay.types import CDMError, Unauthorized
+from memgovfabric_labs.causal_replay.certificates import issue, verify
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.sdk import agent, operator
+from memgovfabric.adapters.mcp import McpServer
 
 
 class TestFacade(unittest.TestCase):
@@ -90,7 +90,7 @@ class TestFacade(unittest.TestCase):
     def test_bad_budget_refuses(self):
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)
-        from memory_fabric_labs.causal_replay.types import ReplayContext
+        from memgovfabric_labs.causal_replay.types import ReplayContext
         with self.assertRaises(ValueError):
             ReplayContext(0, max_events=0)
 

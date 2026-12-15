@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from experiments import stats
-from memory_fabric import LifecycleState, MemoryFabric
+from memgovfabric import LifecycleState, MemoryFabric
 
 ROOT = Path(__file__).resolve().parent.parent
 K = 5

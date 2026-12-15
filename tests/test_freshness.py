@@ -6,15 +6,15 @@ import os
 import tempfile
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import EVIDENCE_NOT_FRESH, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import EVIDENCE_NOT_FRESH, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.freshness import (BAD_SIGNATURE, CLOCK_INVALID, CLOCK_SKEW, EXPIRED, FRESH, LOCAL, NO_LEASE,
+from memgovfabric.freshness import (BAD_SIGNATURE, CLOCK_INVALID, CLOCK_SKEW, EXPIRED, FRESH, LOCAL, NO_LEASE,
                                      UNKNOWN_KEY, VERSION_MISMATCH, WITHDRAWN, FreshnessLease,
                                      LeaseBook, freshness_of, issue_lease)
-from memory_fabric.protocol import PropagationState
+from memgovfabric.protocol import PropagationState
 
 KEY, OLD_KEY, ROGUE = b"k" * 32, b"o" * 32, b"r" * 32
 

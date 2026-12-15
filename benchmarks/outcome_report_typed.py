@@ -11,9 +11,9 @@ from datetime import datetime, timezone
 from enum import StrEnum
 from typing import Any, Hashable, Iterable, Mapping, Protocol, Sequence, cast
 
-from memory_fabric.adapters.ollama_typed import CallRecord, OllamaError
-from memory_fabric_labs.outcome_typed import AgentObservation, AgentStep, EpisodeOutcome, FailureCode
-from memory_fabric_labs.outcome_typed.privacy import scrub_public_json
+from memgovfabric.adapters.ollama_typed import CallRecord, OllamaError
+from memgovfabric_labs.outcome_typed import AgentObservation, AgentStep, EpisodeOutcome, FailureCode
+from memgovfabric_labs.outcome_typed.privacy import scrub_public_json
 from .outcome_agents_typed import ActorToolDenied, AgentOutputFailure
 from .stats_typed import paired_bootstrap, sign_test_p
 

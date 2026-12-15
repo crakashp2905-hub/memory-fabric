@@ -9,10 +9,10 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric
-from memory_fabric.observability import scan_view
-from memory_fabric.scanner import open_adapter, scan, triage
-from memory_fabric.scanner.fixtures import MAPPING, NOW_MS, write
+from memgovfabric import MemoryFabric
+from memgovfabric.observability import scan_view
+from memgovfabric.scanner import open_adapter, scan, triage
+from memgovfabric.scanner.fixtures import MAPPING, NOW_MS, write
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,7 +94,7 @@ class ScanView(unittest.TestCase):
                 scan_view.summary(path)
 
     def test_the_control_center_route_and_tab(self) -> None:
-        from memory_fabric.observability.server import Api, ApiError
+        from memgovfabric.observability.server import Api, ApiError
 
         saved = {k: os.environ.pop(k, None) for k in ("MEMORY_FABRIC_SCAN_REPORT",
                                                       "MEMORY_FABRIC_SCAN_TRIAGE")}
@@ -118,7 +118,7 @@ class ScanView(unittest.TestCase):
         self.assertTrue(view["configured"])
         self.assertTrue(all(f["rule"] == "MF-LIFE-001" for f in view["findings"]))
         self.assertEqual(detail["finding"]["id"], self.target["id"])
-        html = (ROOT / "src/memory_fabric/observability/static/dashboard.html").read_text(
+        html = (ROOT / "src/memgovfabric/observability/static/dashboard.html").read_text(
             encoding="utf-8")
         self.assertIn('data-tab="scan"', html)
         self.assertIn('id="tab-scan"', html)

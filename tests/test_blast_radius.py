@@ -12,16 +12,16 @@ from __future__ import annotations
 import random
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.blast_radius import (HARD_MAX_NODES, INFERRED, OBSERVED, PROVEN, BlastGraph,
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.blast_radius import (HARD_MAX_NODES, INFERRED, OBSERVED, PROVEN, BlastGraph,
                                         Edge, NodeRef, TraversalRefused, build, check_fresh,
                                         compare, impact)
-from memory_fabric.correction import StalePreview
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric.correction import StalePreview
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.justification import JustificationKind, justification_context
-from memory_fabric.model import LifecycleState, Scope
+from memgovfabric.justification import JustificationKind, justification_context
+from memgovfabric.model import LifecycleState, Scope
 
 
 def m(i: str, tenant: str = "t", store: str = "s") -> NodeRef:
@@ -156,7 +156,7 @@ class Identity(unittest.TestCase):
 
 class Impact(unittest.TestCase):
     def setUp(self) -> None:
-        from memory_fabric.federation import offer
+        from memgovfabric.federation import offer
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))
@@ -205,7 +205,7 @@ class Impact(unittest.TestCase):
         self.assertTrue(any(self.other.store_id in u for u in got["unknown"]))
 
     def test_the_affected_records_are_what_the_correction_does(self) -> None:
-        from memory_fabric.correction import apply
+        from memgovfabric.correction import apply
 
         got = impact(self.fabric, self.bad)
         apply(self.fabric, self.bad, reason="fabricated", actor="sec-lead",
@@ -260,8 +260,8 @@ class ProviderCoverage(unittest.TestCase):
         import os
         import tempfile
 
-        from memory_fabric.gateway import FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway
-        from memory_fabric.identity import ROLE_OPERATOR
+        from memgovfabric.gateway import FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway
+        from memgovfabric.identity import ROLE_OPERATOR
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)
@@ -284,8 +284,8 @@ class ProviderCoverage(unittest.TestCase):
             before = [e.seq for e in fabric.log.read()]
             got = impact(fabric, bad, gateway_db=path)
             without = impact(fabric, bad)
-            from memory_fabric.gateway.contract import parse_contract
-            from memory_fabric.gateway.serving import provider_coverage
+            from memgovfabric.gateway.contract import parse_contract
+            from memgovfabric.gateway.serving import provider_coverage
 
             coverage = parse_contract(provider_coverage(path, [bad])["coverage"])
             self.assertEqual([e.seq for e in fabric.log.read()], before)  # read-only

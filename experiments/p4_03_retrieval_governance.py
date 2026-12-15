@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric, correction
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric, correction
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 ROOT = Path(__file__).resolve().parents[1]
 

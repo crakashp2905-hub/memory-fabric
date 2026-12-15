@@ -30,7 +30,7 @@ What the evidence does and does not show. Results are in
 
 - Any improvement in safe completion from the advisor (development only, and negative on
   safety).
-- Calibration on Memory Fabric tasks: the publisher's calibration was used as is; no
+- Calibration on MemGovFabric tasks: the publisher's calibration was used as is; no
   local fit exists (`semantic.calibration` is ready, the labels are not).
 - Behaviour of the 4B reader, other model families, GPU or Apple Silicon. Nothing here
   was measured there.

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.compaction import (
+from memgovfabric import MemoryFabric
+from memgovfabric.compaction import (
     CompactionBudgetExceeded,
     compact_session,
     summary_for,
 )
-from memory_fabric.summary_dependencies import verify_stored_dependency_map
+from memgovfabric.summary_dependencies import verify_stored_dependency_map
 
 
 class CompactionTokenBudget(unittest.TestCase):

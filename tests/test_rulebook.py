@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.model import LifecycleState
-from memory_fabric.objective import MemoryObjective, Rule
-from memory_fabric.rulebook import Rulebook
+from memgovfabric import MemoryFabric
+from memgovfabric.model import LifecycleState
+from memgovfabric.objective import MemoryObjective, Rule
+from memgovfabric.rulebook import Rulebook
 
 DRAFTS_OUT = MemoryObjective("ignore drafts", exclude=(Rule("status", "eq", "draft"),))
 

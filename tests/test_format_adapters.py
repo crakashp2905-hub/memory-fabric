@@ -11,9 +11,9 @@ import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.docsource import import_document
-from memory_fabric.knowledge_compiler import MAX_BYTES, compile_csv, compile_docx, compile_html
+from memgovfabric import MemoryFabric
+from memgovfabric.docsource import import_document
+from memgovfabric.knowledge_compiler import MAX_BYTES, compile_csv, compile_docx, compile_html
 
 ID = {"doc_id": "d", "version": "1"}
 
@@ -105,7 +105,7 @@ class Cli(unittest.TestCase):
             db = str(Path(d) / "s.db")
             for fmt, (name, data) in files.items():
                 (Path(d) / name).write_bytes(data)
-                cmd = [sys.executable, "-m", "memory_fabric", "--db", db, "--create", "--json", "import-docs",
+                cmd = [sys.executable, "-m", "memgovfabric", "--db", db, "--create", "--json", "import-docs",
                        str(Path(d) / name), "--format", fmt, "--doc-id", fmt, "--source-version", "1"]
                 done = subprocess.run(cmd + (["--key", "id"] if fmt == "csv" else []), capture_output=True, text=True)
                 self.assertEqual(done.returncode, 0, done.stderr)
@@ -155,7 +155,7 @@ except ImportError:  # pragma: no cover
 @unittest.skipUnless(HAVE_PYPDF, "pypdf not installed (the [pdf] extra)")
 class Pdf(unittest.TestCase):
     def test_pages_become_sections_and_empty_pages_are_reported(self) -> None:
-        from memory_fabric.knowledge_compiler import compile_pdf
+        from memgovfabric.knowledge_compiler import compile_pdf
 
         t = compile_pdf(pdf(["Relief valve set to 12 bar.", "", "Inspect seals monthly."]), **ID)
         self.assertEqual([s["path"] for s in t["sections"]], ["page:1", "page:3"])
@@ -164,7 +164,7 @@ class Pdf(unittest.TestCase):
         self.assertEqual(t["mime"], "application/pdf")
 
     def test_an_outline_gives_named_sections_spanning_pages(self) -> None:
-        from memory_fabric.knowledge_compiler import compile_pdf
+        from memgovfabric.knowledge_compiler import compile_pdf
 
         t = compile_pdf(pdf(["Intro text.", "Valves part one.", "Valves part two.", "Seals text."],
                             outline=[("Introduction", 0), ("Valves", 1), ("Seals", 3)]), **ID)
@@ -174,7 +174,7 @@ class Pdf(unittest.TestCase):
         self.assertIn("part two", valves["text"])
 
     def test_garbage_is_refused_and_imports_through_the_governed_path(self) -> None:
-        from memory_fabric.knowledge_compiler import compile_pdf
+        from memgovfabric.knowledge_compiler import compile_pdf
 
         with self.assertRaises(ValueError):
             compile_pdf(b"%PDF-1.4 not really", **ID)

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric, hindsight
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric import MemoryFabric, hindsight
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.manager import MemoryManager
-from memory_fabric.model import LifecycleState, Scope
-from memory_fabric.protocol import SourceNotice
-from memory_fabric.transport import (HttpTransport, InProcessTransport, Peer, PeerRegistry,
+from memgovfabric.manager import MemoryManager
+from memgovfabric.model import LifecycleState, Scope
+from memgovfabric.protocol import SourceNotice
+from memgovfabric.transport import (HttpTransport, InProcessTransport, Peer, PeerRegistry,
                                      serve)
 
 KEY = b"shared-key-origin-peer"

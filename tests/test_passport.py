@@ -9,9 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric import passport as pp
-from memory_fabric.identity import DEFAULT_TENANT
+from memgovfabric import MemoryFabric
+from memgovfabric import passport as pp
+from memgovfabric.identity import DEFAULT_TENANT
 
 try:
     import cryptography  # noqa: F401

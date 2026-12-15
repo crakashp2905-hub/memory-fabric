@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from memory_fabric import (
+from memgovfabric import (
     DecisionEdge, DecisionEdgeError, DecisionLedger, DecisionOption, DecisionRecord,
     DecisionAlternativeAssessment, DecisionImpact, DecisionTransitionError,
     DecisionReevaluationReceipt, Event, EventLog, EventType, EvidenceVersion,

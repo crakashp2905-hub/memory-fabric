@@ -16,12 +16,12 @@ import sys
 import time
 from dataclasses import dataclass, replace
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memory_fabric_labs.outcome_typed import (
+from memgovfabric import MemoryFabric
+from memgovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memgovfabric_labs.outcome_typed import (
     AgentObservation, EpisodeOutcome, RecoveryAction, RecoveryFeatureFlag,
 )
-from memory_fabric.model import WithdrawalBasis
+from memgovfabric.model import WithdrawalBasis
 
 
 @dataclass(frozen=True)

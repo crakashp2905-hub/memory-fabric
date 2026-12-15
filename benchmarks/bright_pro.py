@@ -4,7 +4,7 @@
 
 DIR holds `documents/<domain>.parquet` and `examples/<domain>.parquet` from
 yale-nlp/BRIGHT-Pro (MIT). Arms: `bm25` (a standard Okapi BM25 written here,
-k1=0.9 b=0.4, independent of Memory Fabric: the strong cheap baseline) and
+k1=0.9 b=0.4, independent of MemGovFabric: the strong cheap baseline) and
 `fabric` (every document written to a MemoryFabric, `retrieve(query, k)`).
 Scored against `gold_ids`: nDCG@10, recall@10, recall@100. BRIGHT is
 reasoning-intensive retrieval, where lexical methods are known to be weak; the
@@ -94,7 +94,7 @@ def load(data: Path, domain: str, max_docs: int | None) -> tuple[dict[str, str],
 
 
 def run_domain(data: Path, domain: str, max_docs: int | None) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     docs, examples = load(data, domain, max_docs)
     started = time.time()

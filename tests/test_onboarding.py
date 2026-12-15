@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric.cli import main
+from memgovfabric.cli import main
 
 DOC = Path(__file__).resolve().parents[1] / "docs" / "ONBOARDING.md"
 EXPECTED_EXIT = {"scan": 1}
@@ -36,8 +36,8 @@ def doc_commands() -> list[str]:
         if line.startswith("```"):
             inside = line.strip() == "```console"
             continue
-        if inside and line.startswith("$ memory-fabric "):
-            commands.append(line[len("$ memory-fabric "):])
+        if inside and line.startswith("$ memgovfabric "):
+            commands.append(line[len("$ memgovfabric "):])
     return commands
 
 

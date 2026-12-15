@@ -24,11 +24,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.cli import main
-from memory_fabric.incidents import IncidentLedger
-from memory_fabric.observability import report
-from memory_fabric.observability.server import Api
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.cli import main
+from memgovfabric.incidents import IncidentLedger
+from memgovfabric.observability import report
+from memgovfabric.observability.server import Api
 
 # Synthetic credentials in the detectors' formats; none of them is real.
 SECRETS = {

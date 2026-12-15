@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memory_fabric import MemoryFabric
-from memory_fabric.governance import cipher
-from memory_fabric.governance.cipher import IntegrityError
+from memgovfabric import MemoryFabric
+from memgovfabric.governance import cipher
+from memgovfabric.governance.cipher import IntegrityError
 
 
 def sealed(f: MemoryFabric) -> str:

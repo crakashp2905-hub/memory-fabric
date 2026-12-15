@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric.gateway.serving import RequestStats, render_gateway_metrics
+from memgovfabric.gateway.serving import RequestStats, render_gateway_metrics
 
 from tests.test_gateway_serving import Http
 
@@ -41,7 +41,7 @@ class GatewayMetrics(Http):
 
     def test_provider_down_is_visible_and_text_renders(self) -> None:
         def broken() -> dict:
-            from memory_fabric.gateway.contract import ProviderError
+            from memgovfabric.gateway.contract import ProviderError
             raise ProviderError("unavailable", "down", applied=False)
         self.gateway.provider.health = broken  # type: ignore[method-assign]
         self.call("search", {"query": "x"}, self.bot)

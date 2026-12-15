@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.branching import Branches
-from memory_fabric.context_receipt import build_context
-from memory_fabric.observability.server import Api, ApiError
+from memgovfabric import MemoryFabric
+from memgovfabric.branching import Branches
+from memgovfabric.context_receipt import build_context
+from memgovfabric.observability.server import Api, ApiError
 
 
 class Routes(unittest.TestCase):

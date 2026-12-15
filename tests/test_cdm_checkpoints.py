@@ -6,14 +6,14 @@ import unittest
 import random
 from dataclasses import replace
 
-from memory_fabric_labs.causal_replay.checkpoints import (CacheKey, CheckpointCache, create,
+from memgovfabric_labs.causal_replay.checkpoints import (CacheKey, CheckpointCache, create,
     restore_rng, verify, verify_exact_ready)
-from memory_fabric_labs.causal_replay.capture import capture_rng_state
-from memory_fabric_labs.causal_replay.attribution import assess_fabric_source_roots
-from memory_fabric_labs.causal_replay.state import Observation
-from memory_fabric_labs.causal_replay.types import BeliefReference, CDMError, digest_json
-from memory_fabric import MemoryFabric
-from memory_fabric.service import MemoryService
+from memgovfabric_labs.causal_replay.capture import capture_rng_state
+from memgovfabric_labs.causal_replay.attribution import assess_fabric_source_roots
+from memgovfabric_labs.causal_replay.state import Observation
+from memgovfabric_labs.causal_replay.types import BeliefReference, CDMError, digest_json
+from memgovfabric import MemoryFabric
+from memgovfabric.service import MemoryService
 
 
 class TestCheckpoints(unittest.TestCase):
@@ -40,7 +40,7 @@ class TestCheckpoints(unittest.TestCase):
         self.assertFalse(verify(self.checkpoint, fabric=self.fabric, session=self.session))
 
     def test_stale_checkpoint_refuses_after_source_version_changes(self):
-        from memory_fabric import events as ev
+        from memgovfabric import events as ev
         current = self.fabric.state.memories[self.memory_id]
         updated = replace(current, version=current.version + 1,
                           content="checkpoint evidence corrected")
@@ -69,7 +69,7 @@ class TestCheckpoints(unittest.TestCase):
         self.fabric.erase_content(self.memory_id, actor="privacy-operator",
                                   reason="current erasure dominates cached replay")
         self.assertIsNone(cache.get(key, fabric=self.fabric, session=self.session))
-        from memory_fabric_labs.causal_replay.types import Erased
+        from memgovfabric_labs.causal_replay.types import Erased
         with self.assertRaises(Erased):
             assess_fabric_source_roots(self.fabric, self.session, (self.memory_id,))
 

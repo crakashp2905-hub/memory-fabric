@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from memory_fabric_labs.outcome_protocol import (
+from memgovfabric_labs.outcome_protocol import (
     EvidenceFailureKind,
     READ_ONLY_RECOVERY_CATALOG,
     RecoveryDisposition,

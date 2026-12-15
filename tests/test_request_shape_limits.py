@@ -13,7 +13,7 @@ import unittest
 import urllib.error
 import urllib.request
 
-from memory_fabric.limits import MAX_JSON_DEPTH, loads_bounded
+from memgovfabric.limits import MAX_JSON_DEPTH, loads_bounded
 
 DEEP = b"[" * 20000 + b"]" * 20000
 JUST_OVER = (b"[" * (MAX_JSON_DEPTH + 1)) + (b"]" * (MAX_JSON_DEPTH + 1))
@@ -63,8 +63,8 @@ class AgentApi(unittest.TestCase):
 class Gateway(unittest.TestCase):
     def test_deep_nesting_is_a_400(self) -> None:
         from tests.test_gateway_serving import _fabric
-        from memory_fabric.gateway import LocalSQLiteProvider, MemoryGateway
-        from memory_fabric.gateway.serving import GatewayApi, build_gateway_server
+        from memgovfabric.gateway import LocalSQLiteProvider, MemoryGateway
+        from memgovfabric.gateway.serving import GatewayApi, build_gateway_server
 
         fabric, _bot, _ops = _fabric()
         self.addCleanup(fabric.close)

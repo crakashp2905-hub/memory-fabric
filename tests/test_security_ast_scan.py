@@ -25,9 +25,9 @@ def test_exception_requires_rationale_and_exact_match() -> None:
 
 def test_the_0_20_surfaces_are_scanned_and_clean() -> None:
     scanned = {path.resolve().relative_to(scanner.ROOT).as_posix() for path in scanner.production_paths()}
-    for module in ("src/memory_fabric/gateway/qdrant.py", "src/memory_fabric/gateway/gateway.py",
-                   "src/memory_fabric/scanner/adapters.py", "src/memory_fabric/incidents.py",
-                   "src/memory_fabric/blast_radius.py"):
+    for module in ("src/memgovfabric/gateway/qdrant.py", "src/memgovfabric/gateway/gateway.py",
+                   "src/memgovfabric/scanner/adapters.py", "src/memgovfabric/incidents.py",
+                   "src/memgovfabric/blast_radius.py"):
         assert module in scanned, module
     assert scanner.scan(scanner.production_paths(),
                         scanner.json.loads(scanner.EXCEPTIONS.read_text(encoding="utf-8"))) == []

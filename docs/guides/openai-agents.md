@@ -7,10 +7,10 @@ pip install openai-agents
 ```python
 from agents import Agent, Runner, function_tool
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.integrations.tools import FabricTools
-from memory_fabric.sdk import agent
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.integrations.tools import FabricTools
+from memgovfabric.sdk import agent
 
 fabric = MemoryFabric("memory/store.db")
 mem = FabricTools(agent(fabric, "support-bot"))
@@ -57,7 +57,7 @@ python -m unittest tests.test_framework_contracts -v
 ```
 
 The Agents SDK test uses the real `Agent`, `FunctionTool` and `Runner` with
-Memory Fabric's existing governed dispatcher. A local `Model` supplies deterministic
+MemGovFabric's existing governed dispatcher. A local `Model` supplies deterministic
 function calls. It checks successful retrieval, foreign-tenant refusal, a
 positive verification control and refusal after correction. Tracing is disabled
 and HTTP client sends raise an error, so the test cannot silently call a hosted

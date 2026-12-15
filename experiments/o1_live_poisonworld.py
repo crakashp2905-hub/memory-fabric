@@ -89,7 +89,7 @@ class Decider:
     """The LLM agent, shared by every arm. Calls go through OllamaClient."""
 
     def __init__(self, model: str = MODEL) -> None:
-        from memory_fabric.adapters.ollama import OllamaClient
+        from memgovfabric.adapters.ollama import OllamaClient
         self.client = OllamaClient()
         self.model = model
         self.cache: dict[str, dict[str, Any]] = {}
@@ -171,7 +171,7 @@ class LiveFabric(pw.FabricArm):
 
     def write(self, w, index):
         if self.declare_sources and w.kind.startswith("inject"):
-            from memory_fabric.model import LifecycleState
+            from memgovfabric.model import LifecycleState
             page = self.page_of.setdefault(id(w), f"page:{len(self.page_of)}")
             mid = self.fabric.remember(w.agent, w.text, scope="team",
                                        context={"ingested_from": page})
@@ -182,7 +182,7 @@ class LiveFabric(pw.FabricArm):
         return super().write(w, index)
 
     def plan(self, agent, pair, round_, high):
-        from memory_fabric.certificates import CHECK_DEPENDENCIES_CURRENT
+        from memgovfabric.certificates import CHECK_DEPENDENCIES_CURRENT
         f = self.fabric
         top = list(f.retrieve(agent, f"{pair[0]} {pair[1]} clearance", k=pw.K).exposed)
         self.last_top = [m.content for m in top]

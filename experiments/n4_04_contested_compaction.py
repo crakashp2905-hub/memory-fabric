@@ -12,14 +12,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.compaction import (  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.compaction import (  # noqa: E402
     compact_hierarchy,
     compact_session,
     verify_hierarchical_summary,
 )
-from memory_fabric.model import LifecycleState  # noqa: E402
-from memory_fabric.validation import review_queue  # noqa: E402
+from memgovfabric.model import LifecycleState  # noqa: E402
+from memgovfabric.validation import review_queue  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-04-contested-compaction.json"
 MD_PATH = ROOT / "research" / "results" / "n4-04-contested-compaction.md"

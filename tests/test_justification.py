@@ -20,8 +20,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.justification import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.justification import (
     CONTESTED,
     JUSTIFIED,
     UNSUPPORTED,
@@ -199,8 +199,8 @@ class TestCopiesAreNotCorroboration(JustificationCase):
     def test_an_import_is_a_copy_whatever_the_caller_said(self) -> None:
         """An import is a copy of its origin by construction, so it can never be
         independent corroboration even if a caller claims otherwise."""
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
@@ -380,15 +380,15 @@ class TestRegressions(JustificationCase):
         The guard is the provenance method. `descendants_of` has carried it
         since Phase B; `_imports_of` was added in Phase 1 without it.
         """
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
             rule_restricted_stays_private,
         )
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(
             rules=(

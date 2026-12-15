@@ -24,8 +24,8 @@ Sandbox chaos runner --> resilience report (no production access)
 
 | path | what | shipped | tested in CI |
 |---|---|---|---|
-| `src/memory_fabric/` | the product: store, governance, scanner, blast radius, incidents, gateway, dashboard, CLI | yes, the `memory-fabric` wheel | yes |
-| `labs/` | `memory_fabric_labs`: research modules the product does not import | separately, as `memory-fabric-labs` | yes |
+| `src/memgovfabric/` | the product: store, governance, scanner, blast radius, incidents, gateway, dashboard, CLI | yes, the `memgovfabric` wheel | yes |
+| `labs/` | `memgovfabric_labs`: research modules the product does not import | separately, as `memgovfabric-labs` | yes |
 | `memeval/` | the evaluation harness | no | yes |
 | `benchmarks/`, `experiments/`, `research/` | measurements and their results | no | the benchmarks' own tests |
 | `archive/` | superseded documents and the Neural Memory Observatory (`memory-fabric-neural`) | no | no: nothing there is built or tested |
@@ -42,16 +42,16 @@ is not in this table is not supported.
 | surface | entry point | reads | writes | actions | authenticated by | enforced by |
 |---|---|---|---|---|---|---|
 | SDK | `MemoryFabric` (`fabric.py`); `fabric.as_principal(...)` | `retrieve`, `use`, `history_query` | `remember`, `derive`, `revise`, `quarantine`, `erase`, `share` | `ActionGate.authorize` (`actions.py`) | the caller's process; a `PrincipalRegistry` credential when bound | ingest screen, lifecycle, tenant checks on every read, the gate |
-| MCP (stdio) | `memory-fabric mcp` (`mcp/stdio.py`, `mcp/tools.py`) | `memory_recall`, `memory_explain` | `memory_remember`, `memory_challenge`, `memory_retract` | none: MCP tools cannot execute protected actions | the stdio parent process | the same SDK calls |
-| Agent HTTP API | `memory-fabric agent-api` (`agent_api.py`) | `recall`, `fetch`, `verify` | `remember` | none | signed, expiring per-agent bearer credential; revocation checked under the store lock | rate limit, body budget, then the SDK |
-| Gateway HTTP / MCP / CLI | `memory-fabric gateway ...` (`gateway/serving.py`, `gateway/cli.py`) | `search`, `coverage`, `metrics`, `outbox` | `write`, `update`, `correct`, `reconcile`, `retry`, `mode` | Python API only: `MemoryGateway.guard_action`, `authorize_action`. The HTTP, MCP and CLI surfaces expose none | gateway credential with permissions (`correct`, `administer` for operators) | gateway modes, then the SDK and `ActionGate` |
-| Dashboard | `memory-fabric serve` (`observability/server.py`) | every `/api/*` view | none: `POST`/`PUT`/`PATCH`/`DELETE` answer 405 | none | shared token or per-operator tokens (`--operators-file`) | read-only by construction; access log |
-| CLI | `memory-fabric ...` (`cli.py`, `incidents_cli.py`) | `list`, `show`, `search`, `audit`, `lineage`, `scan`, `blast-radius` | `remember`, `correct`, `quarantine`, `erase`, `import`, `incidents ...` | none directly | local file access; operator actions name an `--actor` | the SDK; incidents check digests and approvals |
-| Federation | `memory-fabric federate` (`transport.py`, `federation.py`, `dispatcher.py`) | `/federation/health` | inbound `/federation/offer`, `/notice`, `/retraction`, `/reconcile` | none | peer registry with per-peer keys | firewall policy on export; imports enter as candidates |
+| MCP (stdio) | `memgovfabric mcp` (`mcp/stdio.py`, `mcp/tools.py`) | `memory_recall`, `memory_explain` | `memory_remember`, `memory_challenge`, `memory_retract` | none: MCP tools cannot execute protected actions | the stdio parent process | the same SDK calls |
+| Agent HTTP API | `memgovfabric agent-api` (`agent_api.py`) | `recall`, `fetch`, `verify` | `remember` | none | signed, expiring per-agent bearer credential; revocation checked under the store lock | rate limit, body budget, then the SDK |
+| Gateway HTTP / MCP / CLI | `memgovfabric gateway ...` (`gateway/serving.py`, `gateway/cli.py`) | `search`, `coverage`, `metrics`, `outbox` | `write`, `update`, `correct`, `reconcile`, `retry`, `mode` | Python API only: `MemoryGateway.guard_action`, `authorize_action`. The HTTP, MCP and CLI surfaces expose none | gateway credential with permissions (`correct`, `administer` for operators) | gateway modes, then the SDK and `ActionGate` |
+| Dashboard | `memgovfabric serve` (`observability/server.py`) | every `/api/*` view | none: `POST`/`PUT`/`PATCH`/`DELETE` answer 405 | none | shared token or per-operator tokens (`--operators-file`) | read-only by construction; access log |
+| CLI | `memgovfabric ...` (`cli.py`, `incidents_cli.py`) | `list`, `show`, `search`, `audit`, `lineage`, `scan`, `blast-radius` | `remember`, `correct`, `quarantine`, `erase`, `import`, `incidents ...` | none directly | local file access; operator actions name an `--actor` | the SDK; incidents check digests and approvals |
+| Federation | `memgovfabric federate` (`transport.py`, `federation.py`, `dispatcher.py`) | `/federation/health` | inbound `/federation/offer`, `/notice`, `/retraction`, `/reconcile` | none | peer registry with per-peer keys | firewall policy on export; imports enter as candidates |
 | Imports | `import`, `import-docs`, `import-events`, `adapters/transcripts.py` | none | new memories with their own origin | none | local operator | ingest screen; per-transcript origin (F24) |
 | Background workers | `Dispatcher.run_once` (outbox to peers), gateway delivery (`gateway/gateway.py`), `manager.run_once` (maintenance) | the outbox | provider copies, peer offers, lifecycle maintenance | none | the process that owns the store | idempotent delivery; supersession; dead-letter |
 | Provider adapters | `gateway/providers.py`, `qdrant.py`, `mem0_provider.py`, `graphiti_provider.py`, `letta_provider.py` | provider search and list | provider upsert and delete | none | provider credentials per tenant (`gateway/tenants.py`) | the gateway; a provider never raises authority |
-| Scanner | `memory-fabric scan` (`scanner/`) | the source store, read-only | report, checkpoint and spill files only | none | read-only open modes; PostgreSQL credential checks | the fingerprint tripwire and credential refusals |
+| Scanner | `memgovfabric scan` (`scanner/`) | the source store, read-only | report, checkpoint and spill files only | none | read-only open modes; PostgreSQL credential checks | the fingerprint tripwire and credential refusals |
 
 Not observed by any of these: a client that calls a provider directly, a
 provider's own replicas and caches, and a tool call an agent makes without
@@ -62,10 +62,10 @@ and the blast radius name those as unknown (docs/GATEWAY.md, docs/INCIDENTS.md).
 
 | profile | shape | supported | how |
 |---|---|---|---|
-| **Local single-user** | one process, SQLite file, SDK or CLI, dashboard on loopback | yes | `pip install memory-fabric`; `memory-fabric init`; `serve` refuses a non-loopback bind unless TLS terminates in front (`--behind-tls`) |
+| **Local single-user** | one process, SQLite file, SDK or CLI, dashboard on loopback | yes | `pip install memgovfabric`; `memgovfabric init`; `serve` refuses a non-loopback bind unless TLS terminates in front (`--behind-tls`) |
 | **Supervised team** | one store, several agents over the agent API or gateway, named operators on the dashboard, optional PostgreSQL | yes | `agent-api` with an agents file; `serve --operators-file`; `[postgres]` extra for writers on several hosts |
 | **Isolated multi-tenant** | tenants isolated by store, process or host (patterns B to D in docs/DEPLOYMENT.md §6) | yes, by pattern; pattern A (shared store) is for teams in one trust boundary | `tenancy.TenantRouter`, a process per tenant, or `deploy/multihost/` |
-| **Federated** | stores on separate hosts exchanging validated memories | yes, between Memory Fabric stores, with a firewall policy | `federate` with a peer registry; retractions are owed and tracked |
+| **Federated** | stores on separate hosts exchanging validated memories | yes, between MemGovFabric stores, with a firewall policy | `federate` with a peer registry; retractions are owed and tracked |
 
 Unsupported, stated so nobody assumes otherwise:
 
@@ -73,13 +73,13 @@ Unsupported, stated so nobody assumes otherwise:
 - A shared store as the isolation boundary between mutually distrusting tenants.
 - The dashboard as a multi-tenant authorisation front end: it has operator tokens, not roles or expiry.
 - Atomic effects across a provider and the ledger, or across two providers.
-- Federation with a store that is not Memory Fabric: providers are linked stores, not peers.
+- Federation with a store that is not MemGovFabric: providers are linked stores, not peers.
 - Vega in any mode but shadow or off; CDM as anything but advisory; anything from the archived NMO package.
 - The chaos runner against anything but an isolated sandbox.
 
 ## 3. Which record is authoritative
 
-The Memory Fabric event log is the governance ledger. A memory's lifecycle,
+The MemGovFabric event log is the governance ledger. A memory's lifecycle,
 provenance, authority, tenant and version come from it and nowhere else.
 
 - A provider (Qdrant, Mem0, Graphiti, Letta, SQL, a vector index) holds a

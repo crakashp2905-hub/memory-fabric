@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric_labs.outcome_typed import (
+from memgovfabric_labs.outcome_typed import (
     OutcomeBenefitLabel, PolicyFlipLabel, ReplayContractStatus,
     ReplayFidelityLabel, build_authorized_replay_contract,
     dispatch_counterfactual_replay, label_counterfactual_evidence,
 )
-from memory_fabric import MemoryFabric
-from memory_fabric.actions_typed import REFUSED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions_typed import REFUSED, ActionGate, ActionPolicy, ToolRule
 
 
 def _complete_trace() -> dict[str, object]:

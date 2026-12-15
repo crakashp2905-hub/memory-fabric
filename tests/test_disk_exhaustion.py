@@ -14,8 +14,8 @@ import sqlite3
 import tempfile
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.sdk import agent
+from memgovfabric import MemoryFabric
+from memgovfabric.sdk import agent
 
 
 class DiskFull(unittest.TestCase):

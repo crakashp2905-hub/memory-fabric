@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Sequence
 
-from memory_fabric.adapters.ollama import OllamaClient
+from memgovfabric.adapters.ollama import OllamaClient
 
 from .vega_next_cdm_value import world
 

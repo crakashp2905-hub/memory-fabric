@@ -12,8 +12,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.context_receipt import build_context  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.context_receipt import build_context  # noqa: E402
 
 RESULT_PATH = ROOT / "research" / "results" / "n5-05-disagreement-budget.json"
 MARKDOWN_PATH = ROOT / "research" / "results" / "n5-05-disagreement-budget.md"

@@ -6,10 +6,10 @@ import hashlib
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.migrate import import_records, read_records
-from memory_fabric.model import LifecycleState
-from memory_fabric.review import decide
+from memgovfabric import MemoryFabric
+from memgovfabric.migrate import import_records, read_records
+from memgovfabric.model import LifecycleState
+from memgovfabric.review import decide
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples" / "fixtures" / "basic-memory-export.jsonl"

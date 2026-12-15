@@ -36,16 +36,16 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Sequence
 
-from memory_fabric import (
+from memgovfabric import (
     EpsilonGreedyPolicy,
     LifecycleState,
     MemoryFabric,
     TopKPolicy,
 )
-from memory_fabric.adapters.context import build_context
-from memory_fabric.adapters.ollama import OllamaClient, OllamaEmbedder, OllamaError
-from memory_fabric.cli import configure_output
-from memory_fabric.vectors import VectorIndex
+from memgovfabric.adapters.context import build_context
+from memgovfabric.adapters.ollama import OllamaClient, OllamaEmbedder, OllamaError
+from memgovfabric.cli import configure_output
+from memgovfabric.vectors import VectorIndex
 
 from . import depotworld as W
 from . import stats

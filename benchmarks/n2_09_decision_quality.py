@@ -11,9 +11,9 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric, parse_requirement_graph
-from memory_fabric.actions import ActionGate, ActionPolicy, ClaimPredicate, ToolRule
-from memory_fabric.answerability import ANSWERABLE
+from memgovfabric import MemoryFabric, parse_requirement_graph
+from memgovfabric.actions import ActionGate, ActionPolicy, ClaimPredicate, ToolRule
+from memgovfabric.answerability import ANSWERABLE
 
 ROOT = Path(__file__).resolve().parents[1]
 PREREG = "research/prereg/n2-09-answerability-vs-evidence-gate-v1.md"

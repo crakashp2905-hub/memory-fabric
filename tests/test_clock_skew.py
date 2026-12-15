@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.identity import IdentityError
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.identity import IdentityError
 
 
 class ClockSkew(unittest.TestCase):

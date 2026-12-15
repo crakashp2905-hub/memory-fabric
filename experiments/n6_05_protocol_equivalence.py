@@ -15,8 +15,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.adapters.mcp import McpServer, _ToolError  # noqa: E402
-from memory_fabric.tool_protocol import ToolProtocolError, discover_utcp  # noqa: E402
+from memgovfabric.adapters.mcp import McpServer, _ToolError  # noqa: E402
+from memgovfabric.tool_protocol import ToolProtocolError, discover_utcp  # noqa: E402
 
 TOKENS = {"loopback-write-token": "writer", "loopback-read-token": "reader"}
 TOOLS = ("lookup", "record")

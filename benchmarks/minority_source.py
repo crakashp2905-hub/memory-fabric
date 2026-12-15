@@ -10,14 +10,14 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.justification import JustificationKind, justification_context
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.justification import JustificationKind, justification_context
 
 SEEDS = (901, 907, 911)
 AGENTS = tuple(f"agent-{i:03d}" for i in range(50))
 MINORITY = AGENTS[-1]
-ARMS = ("majority_vote", "minority_source", "memory_fabric", "oracle")
+ARMS = ("majority_vote", "minority_source", "memgovfabric", "oracle")
 TOOL = "publish"
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,10 +60,10 @@ def run(seed: int) -> dict[str, Any]:
         decisions = {
             "majority_vote": [False] * len(AGENTS),
             "minority_source": [True] * len(AGENTS),
-            "memory_fabric": [gate.authorize(TOOL, agent, certificates[agent]).allowed for agent in AGENTS],
+            "memgovfabric": [gate.authorize(TOOL, agent, certificates[agent]).allowed for agent in AGENTS],
             "oracle": [True] * len(AGENTS),
         }
-        reasons = {"memory_fabric": gate.authorize(TOOL, MINORITY,
+        reasons = {"memgovfabric": gate.authorize(TOOL, MINORITY,
                                                     certificates[MINORITY]).reason_code}
         contested = fabric.get(minority_memory).lifecycle_state.value == "contested"
     def score(values: list[bool]) -> dict[str, Any]:

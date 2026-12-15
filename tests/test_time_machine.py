@@ -7,13 +7,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric import time_machine as tm
-from memory_fabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memory_fabric.cli import main
-from memory_fabric.context_receipt import build_context
-from memory_fabric.events import Event
-from memory_fabric.identity import DEFAULT_TENANT
+from memgovfabric import MemoryFabric
+from memgovfabric import time_machine as tm
+from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memgovfabric.cli import main
+from memgovfabric.context_receipt import build_context
+from memgovfabric.events import Event
+from memgovfabric.identity import DEFAULT_TENANT
 
 TEXT = "Valve 7 is safe below 4 bar."
 REQ = ActionRequest("valve-7", {"bar": 3})

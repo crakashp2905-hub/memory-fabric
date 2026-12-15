@@ -1,4 +1,4 @@
-"""Two isolated Memory Fabric instances exchange a trust passport, through files only.
+"""Two isolated MemGovFabric instances exchange a trust passport, through files only.
 
 Instance A (issuer) and instance B (recipient) each have their own directory,
 store and keys, and every step runs in a separate process. Nothing passes
@@ -50,23 +50,23 @@ def _run(cwd: Path, *argv: str) -> tuple[int, Any]:
 
 
 def _cli(cwd: Path, *argv: str) -> tuple[int, Any]:
-    return _run(cwd, "-m", "memory_fabric", "--db", "store.db", *argv)
+    return _run(cwd, "-m", "memgovfabric", "--db", "store.db", *argv)
 
 
 SETUP_A = """
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 f = MemoryFabric("store.db", auto_activate=True)
 print(__import__("json").dumps({"memory_id": f.remember("ana",
       "Pump P-4 runs safely below 30 bar.", scope="team")}))
 f.close()
 """
 STORE_ID = """
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 f = MemoryFabric("store.db"); print(__import__("json").dumps(f.store_id)); f.close()
 """
 LIFECYCLE = """
 import sys
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 f = MemoryFabric("store.db"); print(__import__("json").dumps(f.lifecycle_of(sys.argv[1]).value))
 f.close()
 """

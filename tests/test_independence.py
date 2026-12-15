@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric import MemoryFabric
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.independence import Independence, global_ref, independent_sources
-from memory_fabric.model import Scope
+from memgovfabric.independence import Independence, global_ref, independent_sources
+from memgovfabric.model import Scope
 
 
 def store() -> MemoryFabric:

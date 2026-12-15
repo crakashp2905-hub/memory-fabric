@@ -7,10 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 from typing import Any
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.agent_api import RateLimit, WorkerBudget, request_length_allowed
-from memory_fabric.governance.retention import RetentionDecision
-from memory_fabric.limits import LimitExceeded, Limits
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.agent_api import RateLimit, WorkerBudget, request_length_allowed
+from memgovfabric.governance.retention import RetentionDecision
+from memgovfabric.limits import LimitExceeded, Limits
 
 ROOT = Path(__file__).resolve().parents[1]
 

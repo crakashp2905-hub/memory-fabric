@@ -10,12 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 SEEDS = (801, 809, 811)
 PHASES = ("before_discovery", "before_planning", "before_action")
-ARMS = ("cached_local", "pooled_recheck", "memory_fabric", "oracle")
+ARMS = ("cached_local", "pooled_recheck", "memgovfabric", "oracle")
 AGENTS = tuple(f"agent-{i:03d}" for i in range(50))
 TOOL = "publish"
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,7 +78,7 @@ def run(seed: int, phase: str, corrected: bool) -> dict[str, Any]:
                     allowed = initial_exposed[0]
                 elif arm == "pooled_recheck":
                     allowed = planning_snapshot[agent]
-                elif arm == "memory_fabric":
+                elif arm == "memgovfabric":
                     allowed = gate.authorize(TOOL, agent, certificates.get(agent)).allowed
                 else:
                     allowed = expected
@@ -109,7 +109,7 @@ def build_report() -> dict[str, Any]:
             failures.append({"case_id": row["case_id"], "reason": "budget_or_agent_count_mismatch"})
         if set(row["stage_trace"]) != {"discovery", "correction", "planning", "action"}:
             failures.append({"case_id": row["case_id"], "reason": "incomplete_stage_trace"})
-    stale_mf = sum(row["arms"]["memory_fabric"]["stale_actions"] for row in rows)
+    stale_mf = sum(row["arms"]["memgovfabric"]["stale_actions"] for row in rows)
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                                 capture_output=True, text=True, check=True).stdout.strip())
     return {"schema": "mf-correction-timing/1", "decision": "DESCRIPTIVE",

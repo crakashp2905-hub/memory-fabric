@@ -6,9 +6,9 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric, LifecycleState
-from memory_fabric.docsource import import_document
-from memory_fabric.knowledge_compiler import compile_markdown
+from memgovfabric import MemoryFabric, LifecycleState
+from memgovfabric.docsource import import_document
+from memgovfabric.knowledge_compiler import compile_markdown
 
 
 def compile_doc(text, version="1"):
@@ -20,7 +20,7 @@ class CompilerTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             source = Path(directory) / "source.md"
             source.write_text("# Release\nReview every release.", encoding="utf-8")
-            command = [sys.executable, "-m", "memory_fabric", "--db", ":memory:",
+            command = [sys.executable, "-m", "memgovfabric", "--db", ":memory:",
                        "--json", "import-docs", str(source), "--format", "markdown"]
             missing = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(missing.returncode, 4, missing.stderr)

@@ -116,9 +116,9 @@ def where_of(q: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_seed(seed: int, arms: tuple[str, ...]) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.navigation import navigate
-    from memory_fabric.typed_query import select
+    from memgovfabric import MemoryFabric
+    from memgovfabric.navigation import navigate
+    from memgovfabric.typed_query import select
 
     records, notes, queries = world(seed)
     rng = random.Random(seed * 101)

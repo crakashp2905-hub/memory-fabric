@@ -13,7 +13,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from memory_fabric import chaos
+from memgovfabric import chaos
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "research" / "results"
@@ -77,7 +77,7 @@ def main() -> None:
     lines += ["", "Every removed protection fails at least one scenario on every seed, so",
               "the matrix as a whole detects each removal; each scenario alone detects",
               "only the removals its fault exercises. The stale actions under the",
-              "Memory Fabric arms come from `withdrawal` (the truth changes before anyone",
+              "MemGovFabric arms come from `withdrawal` (the truth changes before anyone",
               "records it) and from the fault window before a correction: no arm can",
               "know a fact nobody has written down. The observe arm acts on cached",
               "context in `stale_context`, which only the enforce arm's action-time",

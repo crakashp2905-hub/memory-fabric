@@ -40,7 +40,7 @@ def _visible(read: Any) -> dict[str, Any]:
 
 
 def run(trials: int = 200) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:

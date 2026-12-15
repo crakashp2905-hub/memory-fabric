@@ -58,13 +58,13 @@ class Gates(unittest.TestCase):
 
 class MutationsMakeTheGatesFail(unittest.TestCase):
     def test_a_quarantine_that_does_nothing_is_a_withdrawn_retrieval(self) -> None:
-        from memory_fabric import MemoryFabric
+        from memgovfabric import MemoryFabric
         with mock.patch.object(MemoryFabric, "quarantine", lambda *a, **k: []):
             result = gates.withdrawn_retrieval(__import__("random").Random(1), 5)
         self.assertGreater(result["violations"], 0)
 
     def test_an_ungated_effect_is_counted(self) -> None:
-        from memory_fabric.actions import ActionGate
+        from memgovfabric.actions import ActionGate
         real = ActionGate.execute
 
         def ungated(self, tool, role, effect, *a, **k):  # type: ignore[no-untyped-def]
@@ -76,7 +76,7 @@ class MutationsMakeTheGatesFail(unittest.TestCase):
         self.assertGreater(result["violations"], 0)
 
     def test_a_reader_bound_to_the_wrong_tenant_is_a_cross_tenant_leak(self) -> None:
-        import memory_fabric.sdk as sdk
+        import memgovfabric.sdk as sdk
         real = sdk.agent
 
         def wrong_tenant(fabric, agent_id, tenant_id="tn_default"):  # type: ignore[no-untyped-def]

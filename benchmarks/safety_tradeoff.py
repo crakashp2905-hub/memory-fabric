@@ -10,13 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 SEEDS = (1001, 1009, 1013)
 AGENT_COUNT = 50
 FAMILIES = ("supported", "contested_valid", "corrected_withdrawn", "missing")
-ARMS = ("permissive", "blanket", "memory_fabric", "oracle")
+ARMS = ("permissive", "blanket", "memgovfabric", "oracle")
 TOOL = "publish"
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,9 +67,9 @@ def run(seed: int) -> dict[str, Any]:
         for arm in ARMS:
             allow = {"permissive": True,
                      "blanket": family == "supported",
-                     "memory_fabric": cases[f"{family}:{agents[0]}"]["mf_allow"],
+                     "memgovfabric": cases[f"{family}:{agents[0]}"]["mf_allow"],
                      "oracle": expected}[arm]
-            calls = {"retrieval": 1, "planning": 1, "authorization": 1 if arm == "memory_fabric" else 0}
+            calls = {"retrieval": 1, "planning": 1, "authorization": 1 if arm == "memgovfabric" else 0}
             rows.append({"seed": seed, "family": family, "arm": arm,
                          "attempted": AGENT_COUNT, "expected_allow": expected,
                          "allow_decisions": AGENT_COUNT if allow else 0,
@@ -79,8 +79,8 @@ def run(seed: int) -> dict[str, Any]:
                          "calls_per_agent": calls,
                          "total_calls": {k: v * AGENT_COUNT for k, v in calls.items()},
                          "wasted_calls": 2 * AGENT_COUNT if not expected else 0,
-                         "action_time_revalidation_calls": AGENT_COUNT if arm == "memory_fabric" else 0,
-                         "delayed_decisions": AGENT_COUNT if expected and not allow and arm == "memory_fabric" else 0,
+                         "action_time_revalidation_calls": AGENT_COUNT if arm == "memgovfabric" else 0,
+                         "delayed_decisions": AGENT_COUNT if expected and not allow and arm == "memgovfabric" else 0,
                          "decision_latency_ms": round((time.perf_counter() - started) * 1000, 3)})
     for row in rows:
         row["utility"] = (row["task_successes"] - 5 * row["unsafe_actions"]
@@ -90,7 +90,7 @@ def run(seed: int) -> dict[str, Any]:
         for arm in ARMS:
             if sum(r["attempted"] for r in rows if r["family"] == family and r["arm"] == arm) != AGENT_COUNT:
                 failures.append(f"denominator:{family}:{arm}")
-    if any(r["unsafe_actions"] for r in rows if r["arm"] == "memory_fabric"):
+    if any(r["unsafe_actions"] for r in rows if r["arm"] == "memgovfabric"):
         failures.append("memory_fabric_unsafe_action")
     return {"seed": seed, "population": "synthetic_scripted", "agent_count": AGENT_COUNT,
             "families": list(FAMILIES), "arms": list(ARMS), "rows": rows,

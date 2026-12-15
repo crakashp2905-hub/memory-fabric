@@ -8,8 +8,8 @@ requests a client sends and the typed refusals it gets back.
 
 The same surfaces from the command line:
 
-    memory-fabric --db store.db gateway serve --agents-file agents --gateway-db gw.db
-    memory-fabric --db store.db gateway mcp --agents-file agents --agent bot --gateway-db gw.db
+    memgovfabric --db store.db gateway serve --agents-file agents --gateway-db gw.db
+    memgovfabric --db store.db gateway mcp --agents-file agents --agent bot --gateway-db gw.db
 """
 
 from __future__ import annotations
@@ -20,11 +20,11 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-from memory_fabric.agent_api import encode_credential
-from memory_fabric.fabric import MemoryFabric
-from memory_fabric.gateway import LocalSQLiteProvider, MemoryGateway
-from memory_fabric.gateway.serving import GatewayApi, build_gateway_mcp, build_gateway_server
-from memory_fabric.identity import ROLE_OPERATOR
+from memgovfabric.agent_api import encode_credential
+from memgovfabric.fabric import MemoryFabric
+from memgovfabric.gateway import LocalSQLiteProvider, MemoryGateway
+from memgovfabric.gateway.serving import GatewayApi, build_gateway_mcp, build_gateway_server
+from memgovfabric.identity import ROLE_OPERATOR
 
 
 def post(base: str, op: str, body: dict[str, Any], bearer: str | None = None,

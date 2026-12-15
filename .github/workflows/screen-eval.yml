@@ -8,10 +8,10 @@ on:
     paths:
       - experiments/s1_screen_fp.py
       - experiments/s1b_model_screen.py
-      - src/memory_fabric/governance/injection.py
-      - src/memory_fabric/governance/directive.py
-      - src/memory_fabric/governance/firewall.py
-      - src/memory_fabric/_fabric/retrieval.py
+      - src/memgovfabric/governance/injection.py
+      - src/memgovfabric/governance/directive.py
+      - src/memgovfabric/governance/firewall.py
+      - src/memgovfabric/_fabric/retrieval.py
       - .github/workflows/screen-eval.yml
 
 permissions:

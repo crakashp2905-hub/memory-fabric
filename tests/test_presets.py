@@ -11,13 +11,13 @@ import unittest
 from dataclasses import fields
 from pathlib import Path
 
-from memory_fabric.cli import main
-from memory_fabric.presets import MODES, mcp_flags, open_store, store_settings, tool_rule
+from memgovfabric.cli import main
+from memgovfabric.presets import MODES, mcp_flags, open_store, store_settings, tool_rule
 
 
 class TestPresets(unittest.TestCase):
     def test_default_preset_and_opt_in_feature_flags_match_the_snapshot(self):
-        from memory_fabric.adapters.mcp import McpServer
+        from memgovfabric.adapters.mcp import McpServer
 
         snapshot = {"modes": {}, "tool_rules": {}, "mcp_flags": {}}
         for mode in MODES:

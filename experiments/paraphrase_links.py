@@ -17,7 +17,7 @@ import random
 import subprocess
 from pathlib import Path
 
-from memory_fabric import MemoryFabric, influence
+from memgovfabric import MemoryFabric, influence
 
 ROOT = Path(__file__).resolve().parents[1]
 PARAMS = [("rated pressure", "bar"), ("purge time", "s"), ("setpoint", "C"), ("trip current", "A")]

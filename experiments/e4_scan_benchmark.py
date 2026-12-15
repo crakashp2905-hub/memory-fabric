@@ -4,7 +4,7 @@ The fixture writes one complete MemoryCreated event per synthetic memory. A
 keyset cursor (`seq > cursor LIMIT page_size`) scans the append-only source of
 truth in bounded pages. Setup, integrity verification, scan time and measured
 Python peak allocation are reported separately. This does not claim to benchmark
-the in-memory operator `memory-fabric list`, which currently materializes and
+the in-memory operator `memgovfabric list`, which currently materializes and
 sorts the full projection before applying its output limit.
 
     python -m experiments.e4_scan_benchmark
@@ -24,9 +24,9 @@ import tracemalloc
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.eventlog import EventLog
-from memory_fabric.events import memory_created
-from memory_fabric.model import Memory, MemoryType, Provenance, Scope
+from memgovfabric.eventlog import EventLog
+from memgovfabric.events import memory_created
+from memgovfabric.model import Memory, MemoryType, Provenance, Scope
 
 
 SIZES = (1_000, 10_000, 100_000)
@@ -265,7 +265,7 @@ Measured at source commit `{commit}` on {machine}. The fixture contains one comp
 
 Every dataset's chain verified before scans; every scan returned exactly the expected ordered IDs with matching hashes across repeats. Per-page result size never exceeded the configured bound. WAL mode and checkpoint result are recorded per dataset in the JSON artifact. Database setup and scan time are separate.
 
-The benchmark demonstrates O(N) full-scan work and bounded per-page Python allocation for the event-log cursor. It does not establish bounds for `memory-fabric list`: that operator path currently materializes all projected memories and sorts them before applying its output limit. That failing regime is recorded for follow-up rather than conflated with event-log pagination.
+The benchmark demonstrates O(N) full-scan work and bounded per-page Python allocation for the event-log cursor. It does not establish bounds for `memgovfabric list`: that operator path currently materializes all projected memories and sorts them before applying its output limit. That failing regime is recorded for follow-up rather than conflated with event-log pagination.
 
 Synthetic fixtures, warm SQLite cache, and one local host limit generalization. Raw measurements and all configuration are in [e4-06-page-scan.json](e4-06-page-scan.json).
 """

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.adapters.mcp import McpServer
-from memory_fabric.events import EventType
-from memory_fabric.navigation import members, navigate, open_topic, topics
-from memory_fabric.sdk import AgentClient
+from memgovfabric import MemoryFabric
+from memgovfabric.adapters.mcp import McpServer
+from memgovfabric.events import EventType
+from memgovfabric.navigation import members, navigate, open_topic, topics
+from memgovfabric.sdk import AgentClient
 
 
 class Navigation(unittest.TestCase):

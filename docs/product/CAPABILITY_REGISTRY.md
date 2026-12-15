@@ -16,7 +16,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.write.screened` — I need memories stored with provenance, and secrets or injections kept out.
 
 - **Surfaces:** sdk: `MemoryFabric.remember`, mcp: `remember`
-- **Code:** `src/memory_fabric/_fabric/writes.py`, `src/memory_fabric/governance/firewall.py`, `src/memory_fabric/governance/sensitive.py`
+- **Code:** `src/memgovfabric/_fabric/writes.py`, `src/memgovfabric/governance/firewall.py`, `src/memgovfabric/governance/sensitive.py`
 - **Tests:** `tests/test_fabric.py`, `tests/test_governance.py`, `tests/test_sensitive_patterns.py`
 - **Limitation:** Screens catch known patterns only; a novel injection can pass.
 - **Limitation:** A plausible first claim about something the store has never seen cannot be checked (staging run).
@@ -26,7 +26,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.retrieve.governed` — An agent must only see memories it may use now.
 
 - **Surfaces:** sdk: `MemoryFabric.retrieve`, mcp: `recall`, cli: `search`, dashboard: `search`
-- **Code:** `src/memory_fabric/_fabric/retrieval.py`, `src/memory_fabric/model.py`
+- **Code:** `src/memgovfabric/_fabric/retrieval.py`, `src/memgovfabric/model.py`
 - **Tests:** `tests/test_scope_visibility.py`, `tests/test_access_matrix.py`, `tests/test_properties_authz.py`
 - **Limitation:** Lexical ranking by default; recall@1 is low when many notes share a tag (research/results/product-bench.md).
 
@@ -35,7 +35,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.provenance.inspect` — I need to know why the system remembers this.
 
 - **Surfaces:** sdk: `MemoryFabric.explain`, mcp: `trace_provenance`, cli: `show`, dashboard: `memories/{id}`
-- **Code:** `src/memory_fabric/explain.py`, `src/memory_fabric/lineage.py`
+- **Code:** `src/memgovfabric/explain.py`, `src/memgovfabric/lineage.py`
 - **Tests:** `tests/test_observability.py`, `tests/test_transitive_retraction.py`
 - **Limitation:** Only provenance the system recorded can be shown.
 
@@ -44,7 +44,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.lineage.graph` — I need to see what was derived from a memory.
 
 - **Surfaces:** sdk: `MemoryFabric.lineage`, cli: `lineage`, dashboard: `memories/{id}/lineage`
-- **Code:** `src/memory_fabric/lineage.py`, `src/memory_fabric/observability/report.py`
+- **Code:** `src/memgovfabric/lineage.py`, `src/memgovfabric/observability/report.py`
 - **Tests:** `tests/test_observability.py`
 - **Limitation:** Depth-bounded; lineage recorded by callers through parents only.
 
@@ -53,7 +53,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.history.audit` — I need to see how a memory changed and who changed it.
 
 - **Surfaces:** cli: `audit`, dashboard: `memories/{id}/audit`
-- **Code:** `src/memory_fabric/observability/report.py`, `src/memory_fabric/eventlog.py`
+- **Code:** `src/memgovfabric/observability/report.py`, `src/memgovfabric/eventlog.py`
 - **Tests:** `tests/test_observability.py`, `tests/test_integrity_chain.py`
 
 ### Preview and apply a withdrawal, with stale-preview protection
@@ -61,7 +61,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `governance.correction.preview` — Before withdrawing a memory I need to see what it touches, and the preview must still hold when applied.
 
 - **Surfaces:** sdk: `correction.preview`, mcp: `preview_correction`, cli: `correct`, dashboard: `memories/{id}/correction`
-- **Code:** `src/memory_fabric/correction.py`, `src/memory_fabric/incident.py`
+- **Code:** `src/memgovfabric/correction.py`, `src/memgovfabric/incident.py`
 - **Tests:** `tests/test_correction.py`
 - **Limitation:** Recipients outside this store report on themselves; delivery is verified only by their acknowledgement.
 
@@ -70,7 +70,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `governance.retraction.propagation` — A withdrawn memory must not survive in copies or conclusions.
 
 - **Surfaces:** sdk: `MemoryFabric.request_retraction`, cli: `correct`, dashboard: `propagation`
-- **Code:** `src/memory_fabric/lineage.py`, `src/memory_fabric/justification.py`, `src/memory_fabric/outbox.py`, `src/memory_fabric/transport.py`
+- **Code:** `src/memgovfabric/lineage.py`, `src/memgovfabric/justification.py`, `src/memgovfabric/outbox.py`, `src/memgovfabric/transport.py`
 - **Tests:** `tests/test_retraction.py`, `tests/test_transitive_retraction.py`, `tests/test_retraction_protocol.py`, `tests/test_multihop_http.py`, `tests/test_restatements.py`
 - **Limitation:** A peer that never acknowledges stays pending; it is shown, not forced.
 - **Limitation:** Restatements of a value (notes not linked by lineage) are contested only on a revision or a withdrawal recorded as contradicted.
@@ -80,7 +80,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `governance.status.labels` — I need to know what the store has and has not established about a memory.
 
 - **Surfaces:** sdk: `status.labels`, cli: `show`, dashboard: `memories/{id}`
-- **Code:** `src/memory_fabric/status.py`
+- **Code:** `src/memgovfabric/status.py`
 - **Tests:** `tests/test_status.py`
 - **Limitation:** No label says a memory is true.
 
@@ -89,7 +89,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `governance.conflicts.preserved` — When sources disagree I need both claims, not a silent overwrite.
 
 - **Surfaces:** sdk: `adapters.context.build_context`, mcp: `recall`
-- **Code:** `src/memory_fabric/conflicts.py`, `src/memory_fabric/adapters/context.py`
+- **Code:** `src/memgovfabric/conflicts.py`, `src/memgovfabric/adapters/context.py`
 - **Tests:** `tests/test_conflicts.py`
 - **Limitation:** Detected for structured claims and value statements; free-text disagreement can be missed.
 
@@ -98,7 +98,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `governance.action.fence` — A memory withdrawn after it was read must not drive an action.
 
 - **Surfaces:** sdk: `actions.ActionGate`, mcp: `verify`
-- **Code:** `src/memory_fabric/actions.py`, `src/memory_fabric/enforcement.py`, `src/memory_fabric/certificates.py`
+- **Code:** `src/memgovfabric/actions.py`, `src/memgovfabric/enforcement.py`, `src/memgovfabric/certificates.py`
 - **Tests:** `tests/test_action_fence.py`, `tests/test_visibility_at_action.py`, `tests/test_action_crash.py`
 - **Limitation:** Covers tools run through the gate only.
 - **Limitation:** A second source counts towards min_independent_sources only when its independence is established; a report by an author shown the other evidence, or an import with no exposure record, is unknown and not counted.
@@ -108,7 +108,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `tenancy.isolation` — One tenant must never read or infer another's memories.
 
 - **Surfaces:** sdk: `MemoryFabric.for_tenant`, cli: `tenants`
-- **Code:** `src/memory_fabric/tenancy.py`, `src/memory_fabric/identity.py`
+- **Code:** `src/memgovfabric/tenancy.py`, `src/memgovfabric/identity.py`
 - **Tests:** `tests/test_tenancy.py`, `tests/test_access_matrix.py`, `tests/test_metadata_leakage.py`
 - **Limitation:** Single store; tenants share a process and its keys.
 
@@ -117,7 +117,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `health.scan.readonly` — Before trusting an existing memory store I need to know what in it is stale, duplicated, contradicted, secret-bearing or unattributed, without changing it.
 
 - **Surfaces:** sdk: `scanner.run.scan`, cli: `scan`, dashboard: `scan`
-- **Code:** `src/memory_fabric/scanner/run.py`, `src/memory_fabric/scanner/detectors.py`, `src/memory_fabric/scanner/report.py`
+- **Code:** `src/memgovfabric/scanner/run.py`, `src/memgovfabric/scanner/detectors.py`, `src/memgovfabric/scanner/report.py`
 - **Tests:** `tests/test_scanner.py`, `tests/test_scan_view.py`
 - **Limitation:** Findings are suspected unless the source records what verifies them; the scanner never infers truth.
 - **Limitation:** Detectors cover the documented finding kinds only; precision and recall are measured on fixtures, not on customer data.
@@ -128,7 +128,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `incident.blast_radius` — When a memory turns out to be wrong I need to know what rests on it and who was shown it.
 
 - **Surfaces:** sdk: `blast_radius.impact`, cli: `blast-radius`, dashboard: `blast`
-- **Code:** `src/memory_fabric/blast_radius.py`, `src/memory_fabric/incidents_cli.py`
+- **Code:** `src/memgovfabric/blast_radius.py`, `src/memgovfabric/incidents_cli.py`
 - **Tests:** `tests/test_blast_radius.py`, `tests/test_incident_view.py`
 - **Limitation:** Only recorded paths: lineage, recognised copies, exposures, decisions and gateway deliveries. Unobserved paths are listed as unknown, never as clear.
 - **Limitation:** Depth and node counts are bounded; a truncated result says so.
@@ -138,7 +138,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `incident.lifecycle` — I need to take a wrong memory out of circulation, fix what rested on it, and show what is and is not recovered.
 
 - **Surfaces:** cli: `incidents`, dashboard: `incidents`
-- **Code:** `src/memory_fabric/incidents.py`, `src/memory_fabric/incident.py`, `src/memory_fabric/observability/incident_view.py`
+- **Code:** `src/memgovfabric/incidents.py`, `src/memgovfabric/incident.py`, `src/memgovfabric/observability/incident_view.py`
 - **Tests:** `tests/test_incidents.py`, `tests/test_incident_scenarios.py`, `tests/test_flagship_incident.py`
 - **Limitation:** Recovery is verified only for covered dependencies; an offline peer stays pending until it acknowledges.
 - **Limitation:** Valid actions resting on an untrusted or imported premise are refused until elevated (docs/INCIDENTS.md, measured scenario set).
@@ -148,7 +148,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `context.receipt` — I need to reproduce and explain exactly what context an agent received.
 
 - **Surfaces:** sdk: `context_receipt.build_context`, mcp: `build_context`, cli: `context`, dashboard: `receipts`
-- **Code:** `src/memory_fabric/context_receipt.py`
+- **Code:** `src/memgovfabric/context_receipt.py`
 - **Tests:** `tests/test_cli_versioning.py`, `tests/test_context_map.py`, `tests/test_dashboard_versioning.py`, `tests/test_mcp_extended.py`
 - **Limitation:** Token counts are estimates (characters / 4), not a tokenizer.
 - **Limitation:** Exclusions list candidates retrieval returned; memories below the relevance floor are not listed.
@@ -158,7 +158,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `versioning.branches` — I need to try memory changes in isolation and merge them with conflicts surfaced.
 
 - **Surfaces:** sdk: `branching.Branches`, mcp: `branch_create`, cli: `branch`, dashboard: `branches`
-- **Code:** `src/memory_fabric/branching.py`
+- **Code:** `src/memgovfabric/branching.py`
 - **Tests:** `tests/test_branching.py`, `tests/test_cli_versioning.py`, `tests/test_dashboard_versioning.py`, `tests/test_mcp_extended.py`
 - **Limitation:** No branch of a branch; merges go into main only.
 - **Limitation:** Branch retrieval is the overlay view; it is not ranked by the store's retrieval arms.
@@ -168,7 +168,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `federation.signed` — Stores on different machines must share validated memories and retractions safely.
 
 - **Surfaces:** sdk: `MemoryFabric.share`, cli: `federate`
-- **Code:** `src/memory_fabric/federation.py`, `src/memory_fabric/transport.py`, `src/memory_fabric/protocol.py`
+- **Code:** `src/memgovfabric/federation.py`, `src/memgovfabric/transport.py`, `src/memgovfabric/protocol.py`
 - **Tests:** `tests/test_federation.py`, `tests/test_federation_transport.py`, `tests/test_remote_offer.py`, `tests/test_key_rotation_drill.py`
 - **Limitation:** No consensus; each store decides for itself.
 
@@ -177,7 +177,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `privacy.erasure` — Deleted personal data must not be recoverable from history.
 
 - **Surfaces:** sdk: `MemoryFabric.erase_content`, cli: `erase`
-- **Code:** `src/memory_fabric/governance/erasure.py`, `src/memory_fabric/governance/cipher.py`
+- **Code:** `src/memgovfabric/governance/erasure.py`, `src/memgovfabric/governance/cipher.py`
 - **Tests:** `tests/test_erasure.py`, `tests/test_erasure_residue.py`
 - **Limitation:** Backups taken before erasure hold their own copy until they expire (docs/LIMITATIONS.md).
 
@@ -186,7 +186,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `integrity.chain` — I need to detect a rewritten or truncated history.
 
 - **Surfaces:** cli: `checkpoint`, dashboard: `posture`
-- **Code:** `src/memory_fabric/integrity.py`, `src/memory_fabric/eventlog.py`
+- **Code:** `src/memgovfabric/integrity.py`, `src/memgovfabric/eventlog.py`
 - **Tests:** `tests/test_integrity_chain.py`, `tests/test_checkpoint_rewrite.py`
 - **Limitation:** Detects rewrites against a checkpoint held elsewhere; does not prevent them.
 
@@ -195,7 +195,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `operations.dashboard` — An operator needs to see the store without changing it.
 
 - **Surfaces:** cli: `serve`, dashboard: `overview`
-- **Code:** `src/memory_fabric/observability/server.py`, `src/memory_fabric/observability/report.py`
+- **Code:** `src/memgovfabric/observability/server.py`, `src/memgovfabric/observability/report.py`
 - **Tests:** `tests/test_observability.py`, `tests/test_auth.py`
 - **Limitation:** Read-only by design; changes go through the CLI or SDK.
 
@@ -215,7 +215,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `context.compaction.session` — A later session cannot read every turn of an earlier one.
 
 - **Surfaces:** sdk: `compaction.compact_session`
-- **Code:** `src/memory_fabric/compaction.py`
+- **Code:** `src/memgovfabric/compaction.py`
 - **Tests:** `tests/test_compaction.py`, `tests/test_context_compact.py`
 - **Limitation:** One summary per episode; no hierarchy.
 
@@ -224,7 +224,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `context.map` — Long histories must fit a token budget without losing their sources or using stale summaries.
 
 - **Surfaces:** sdk: `context_map.ContextMap`
-- **Code:** `src/memory_fabric/context_map.py`
+- **Code:** `src/memgovfabric/context_map.py`
 - **Tests:** `tests/test_context_map.py`
 - **Limitation:** extractive-v1 keeps every distinct fact verbatim, so it saves tokens only on restatements and chatter.
 - **Limitation:** Summary nodes live in process memory and are rebuilt per process.
@@ -234,7 +234,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `context.decay` — A session needs what is currently known within a fixed budget, without withdrawn or superseded values.
 
 - **Surfaces:** sdk: `decay.DecayView`, mcp: `wake`, cli: `context`
-- **Code:** `src/memory_fabric/decay.py`
+- **Code:** `src/memgovfabric/decay.py`
 - **Tests:** `tests/test_decay.py`, `tests/test_mcp_extended.py`, `tests/test_cli_versioning.py`
 - **Limitation:** Pre-registered bars narrowly not met (research/results/decay-view.md), though the view beat recency on every seed.
 - **Limitation:** Inspired by OptMem's published design; no OptMem code is used (upstream has no licence).
@@ -245,7 +245,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `gateway.provider` — Agents already use a memory provider; I need writes screened, corrections delivered and reconciled, and protected actions checked against the ledger.
 
 - **Surfaces:** cli: `gateway`, dashboard: `gateway`
-- **Code:** `src/memory_fabric/gateway/gateway.py`, `src/memory_fabric/gateway/serving.py`, `src/memory_fabric/gateway/contract.py`
+- **Code:** `src/memgovfabric/gateway/gateway.py`, `src/memgovfabric/gateway/serving.py`, `src/memgovfabric/gateway/contract.py`
 - **Tests:** `tests/test_gateway.py`, `tests/test_gateway_serving.py`, `tests/test_gateway_qdrant.py`, `tests/test_contracts.py`
 - **Limitation:** Writes that bypass the gateway are invisible until reconcile reports them as out of band; coverage() lists the unobserved paths.
 - **Limitation:** enforce mode is refused unless the provider is qualified; see the provider compatibility table in docs/GATEWAY.md.
@@ -255,7 +255,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `policy.code` — I need the rules for trusting and acting on memory reviewed, versioned and rolled back like code, without a second rule engine that could disagree with the gate.
 
 - **Surfaces:** sdk: `policy_code.PolicyRegistry`, cli: `policy`, dashboard: `policies`
-- **Code:** `src/memory_fabric/policy_code.py`, `src/memory_fabric/policy_cli.py`
+- **Code:** `src/memgovfabric/policy_code.py`, `src/memgovfabric/policy_cli.py`
 - **Tests:** `tests/test_policy_code.py`
 - **Limitation:** The dashboard view is read-only; proposing, approving and rolling back are CLI/SDK operations.
 - **Limitation:** Requirement graphs and claim predicates are not expressible in policy/1; tools that use them stay configured in code.
@@ -267,7 +267,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `chaos.sandbox` — Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory — and see the check fail when a protection is removed.
 
 - **Surfaces:** sdk: `chaos.run`, cli: `chaos`
-- **Code:** `src/memory_fabric/chaos.py`, `src/memory_fabric/chaos_cli.py`
+- **Code:** `src/memgovfabric/chaos.py`, `src/memgovfabric/chaos_cli.py`
 - **Tests:** `tests/test_chaos.py`
 - **Limitation:** One simulated world with a rule-based agent; no language model or real provider is exercised.
 - **Limitation:** partition models a delayed correction, not two stores; storage_failure fails event writes in-process, not at the OS level.
@@ -278,7 +278,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `decision.time_machine` — After an agent acted, I need to see exactly what it was given, what was left out and why, what authorised it, and which recorded dependency has changed since.
 
 - **Surfaces:** sdk: `time_machine.reconstruct`, cli: `timemachine`
-- **Code:** `src/memory_fabric/time_machine.py`, `src/memory_fabric/time_machine_cli.py`
+- **Code:** `src/memgovfabric/time_machine.py`, `src/memgovfabric/time_machine_cli.py`
 - **Tests:** `tests/test_time_machine.py`
 - **Limitation:** The query is stored only as a digest, so why an available memory was not a candidate cannot be reconstructed.
 - **Limitation:** The model's reasoning is never reconstructed; reports say so in `unknown`.
@@ -289,7 +289,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.pull_requests` — A correction to shared memory should be proposed, reviewed by someone other than its author, and merged only as reviewed, with a record of who approved what.
 
 - **Surfaces:** sdk: `memory_prs.ProposalLedger`, cli: `pr`
-- **Code:** `src/memory_fabric/memory_prs.py`, `src/memory_fabric/memory_prs_cli.py`, `src/memory_fabric/branching.py`
+- **Code:** `src/memgovfabric/memory_prs.py`, `src/memgovfabric/memory_prs_cli.py`, `src/memgovfabric/branching.py`
 - **Tests:** `tests/test_memory_prs.py`, `tests/test_branching.py`
 - **Limitation:** Notifications are an in-process callback; no webhook or email delivery is built in.
 - **Limitation:** Proposal records live in a separate SQLite registry beside the store, not in the store's event log.
@@ -300,7 +300,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `knowledge.map` — I need to answer who was exposed to a memory, where it came from, which decisions used it, and what needs review, without guessing what a model knows.
 
 - **Surfaces:** sdk: `knowledge_map.build`, dashboard: `agent-map`
-- **Code:** `src/memory_fabric/knowledge_map.py`, `src/memory_fabric/observability/server.py`
+- **Code:** `src/memgovfabric/knowledge_map.py`, `src/memgovfabric/observability/server.py`
 - **Tests:** `tests/test_knowledge_map.py`
 - **Limitation:** Exposure means placed in an agent's context; the map never describes what a model holds internally.
 - **Limitation:** The map is rebuilt from the log on each request and paginated afterwards; very large stores pay the full build per request.
@@ -311,7 +311,7 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 `memory.trust_passport` — An organisation receiving a memory from another needs to check who issued it, that it is unaltered, current and not revoked, without trusting the sender's store, and without the signature itself conferring authority.
 
 - **Surfaces:** sdk: `passport.Issuer`, cli: `passport`
-- **Code:** `src/memory_fabric/passport.py`, `src/memory_fabric/passport_cli.py`
+- **Code:** `src/memgovfabric/passport.py`, `src/memgovfabric/passport_cli.py`
 - **Tests:** `tests/test_passport.py`
 - **Limitation:** Interoperability is shown between two instances of this implementation only; external interoperability is unqualified until another implementation passes docs/passport/test-vectors.json.
 - **Limitation:** Trust roots are a local JSON file the operator maintains; there is no key discovery or directory service.

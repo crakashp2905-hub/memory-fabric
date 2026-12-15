@@ -18,8 +18,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.cli import main
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.cli import main
 
 # Synthetic credentials in the detectors' formats; none of them is real.
 SECRETS = {

@@ -9,8 +9,8 @@ import os
 import tempfile
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.cli import main
+from memgovfabric import MemoryFabric
+from memgovfabric.cli import main
 
 
 class Commands(unittest.TestCase):

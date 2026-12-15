@@ -20,7 +20,7 @@ must already have the declared build backend (`setuptools>=77`).
 60 seconds.
 
 The longer `examples/quickstart.py` walkthrough runs inside the public
-`memory_fabric.offline.offline_mode()` context. While active, it refuses Python
+`memgovfabric.offline.offline_mode()` context. While active, it refuses Python
 DNS lookups and socket connection or send calls, so an accidental networking
 dependency fails immediately. This is a process-local guard; use an OS sandbox
 as well when untrusted native code or child processes must also be contained.
@@ -34,10 +34,10 @@ Windows with Python 3.11 to 3.13.
 ## 1. Install (1 minute)
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memory-fabric.git
-cd memory-fabric
+git clone https://github.com/crakashp2905-hub/memgovfabric.git
+cd memgovfabric
 pip install .
-memory-fabric init ./memory --mode personal     # or team (default), or regulated
+memgovfabric init ./memory --mode personal     # or team (default), or regulated
 ```
 
 `init` creates a store, keeps its keys outside it, registers one agent,
@@ -54,7 +54,7 @@ sources and fresh evidence. In Python: `presets.open_store(path, "team")` and
 name:
 
 ```bash
-pip uninstall memory-fabric
+pip uninstall memgovfabric
 ```
 
 Then delete `./memory` (the store and its keys) if you no longer want the
@@ -83,7 +83,7 @@ python -m examples.quickstart
   grant for the exact action, executes through the fence and records the verified outcome.
 - **Anything else:** see [INTEGRATIONS.md](INTEGRATIONS.md).
 
-If something fails, `memory-fabric --db ./memory/store.db doctor` names the
+If something fails, `memgovfabric --db ./memory/store.db doctor` names the
 failing check and the next command, and [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 lists every error message. Add `--log-format json` for structured logs.
 
@@ -100,9 +100,9 @@ proposed on a branch that main never sees until a reviewer merges it. From
 the command line:
 
 ```bash
-memory-fabric --db demo.db context build --agent support-bot --query "refund window"
-memory-fabric --db demo.db branch create trial --actor you --reviewer lead
-memory-fabric --db demo.db merge preview trial --actor lead
+memgovfabric --db demo.db context build --agent support-bot --query "refund window"
+memgovfabric --db demo.db branch create trial --actor you --reviewer lead
+memgovfabric --db demo.db merge preview trial --actor lead
 ```
 
 Context receipts, the context planner and branches are **experimental**; the

@@ -44,7 +44,7 @@ import tracemalloc
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results" / "product-bench.json"

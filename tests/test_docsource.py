@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric import certificates as C
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.docsource import current_sections, import_document
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric import certificates as C
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.docsource import current_sections, import_document
 
 
 def doc(version: str, **sections: str) -> dict:
@@ -92,7 +92,7 @@ class DocumentSource(unittest.TestCase):
         f = Path(self.tmp.name) / "doc.json"
         f.write_text(json.dumps(doc("v1", s1="Doors lock at 8 pm.")), encoding="utf-8")
         db = str(Path(self.tmp.name) / "cli.db")
-        out = subprocess.run([sys.executable, "-m", "memory_fabric", "--db", db, "--create", "--json",
+        out = subprocess.run([sys.executable, "-m", "memgovfabric", "--db", db, "--create", "--json",
                               "import-docs", str(f), "--activate"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(len(json.loads(out.stdout)["added"]), 1)

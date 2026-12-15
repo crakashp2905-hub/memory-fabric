@@ -88,8 +88,8 @@ def sbom(lock_path: Path | None = None, pyproject: Path | None = None, *,
             "name": name, "version": pkg["version"], "purl": f"pkg:pypi/{name}@{pkg['version']}",
             "scope": "required" if name in required else "optional",
             "hashes": hashes,
-            "properties": [{"name": "memory-fabric:extra", "value": e} for e in extras]
-            + [{"name": "memory-fabric:locked-wheels",
+            "properties": [{"name": "memgovfabric:extra", "value": e} for e in extras]
+            + [{"name": "memgovfabric:locked-wheels",
                 "value": str(len(pkg.get("wheels", [])))}],
         })
     main_component: dict[str, Any] = {
@@ -101,7 +101,7 @@ def sbom(lock_path: Path | None = None, pyproject: Path | None = None, *,
     return {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
             "metadata": {"timestamp": timestamp or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                          "component": main_component,
-                         "properties": [{"name": "memory-fabric:source", "value": "uv.lock"}]},
+                         "properties": [{"name": "memgovfabric:source", "value": "uv.lock"}]},
             "components": components}
 
 
@@ -128,7 +128,7 @@ def provenance(wheels: list[Path], *, command: str, commit: str | None = None,
         "predicateType": "https://slsa.dev/provenance/v1",
         "predicate": {
             "buildDefinition": {
-                "buildType": "https://github.com/crakashp2905-hub/memory-fabric/tools/sbom.py@v1",
+                "buildType": "https://github.com/crakashp2905-hub/memgovfabric/tools/sbom.py@v1",
                 "externalParameters": {"command": command},
                 "internalParameters": {"python": platform.python_version(),
                                        "platform": platform.platform()},
@@ -139,8 +139,8 @@ def provenance(wheels: list[Path], *, command: str, commit: str | None = None,
             "runDetails": {"builder": {"id": "unsigned-local-or-ci"},
                            "metadata": {"startedOn": started or time.strftime(
                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                        "memory-fabric:tree-dirty": dirty,
-                                        "memory-fabric:signed": False}},
+                                        "memgovfabric:tree-dirty": dirty,
+                                        "memgovfabric:signed": False}},
         },
     }
 

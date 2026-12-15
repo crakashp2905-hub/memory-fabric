@@ -1,7 +1,7 @@
 """C2 — which decisions genuinely depended on a corrected memory?
 
 Registered in `docs/research/prereg/c2-decision-dependence.md` before this file
-and `memory_fabric/dependence.py` existed. Deterministic, known answers.
+and `memgovfabric/dependence.py` existed. Deterministic, known answers.
 
     python -m experiments.c2_dependence
 """
@@ -16,9 +16,9 @@ from pathlib import Path
 from typing import Any
 
 from experiments import stats
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.dependence import decisions_depending_on
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.dependence import decisions_depending_on
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEDS = tuple(int(x) for x in sys.argv[1:]) or (1, 2, 3, 4, 5)

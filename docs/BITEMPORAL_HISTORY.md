@@ -1,6 +1,6 @@
 # Bitemporal historical-read contract
 
-Memory Fabric keeps two independent notions of time for historical reads:
+MemGovFabric keeps two independent notions of time for historical reads:
 
 - **Transaction time** (`known_at`) is an inclusive event-log sequence. It
   answers: “What version had this store recorded by this sequence?” Events

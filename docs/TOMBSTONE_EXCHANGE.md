@@ -1,10 +1,10 @@
 # Portable tombstone exchange
 
-`memory_fabric.tombstones` provides an offline, content-free transfer format
+`memgovfabric.tombstones` provides an offline, content-free transfer format
 for exact-version federation retractions.
 
 ```python
-from memory_fabric.tombstones import export_bundle, import_bundle
+from memgovfabric.tombstones import export_bundle, import_bundle
 
 export_bundle(origin, "tombstones.json", since_sequence=0)
 report = import_bundle(

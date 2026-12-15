@@ -40,7 +40,7 @@ The scanner expects its own field names (`external_id`, `content`,
 ## 1. Initialize a store
 
 ```console
-$ memory-fabric init mf --agent assistant
+$ memgovfabric init mf --agent assistant
 ```
 
 `init` creates `mf/store.db`, keeps the content keys in `mf/keys` outside
@@ -50,7 +50,7 @@ running `doctor`. It never overwrites an existing store.
 ## 2. Scan the export before anything is imported
 
 ```console
-$ memory-fabric scan --provider jsonl --source export.jsonl --mapping mapping.json --report scan.json
+$ memgovfabric scan --provider jsonl --source export.jsonl --mapping mapping.json --report scan.json
 ```
 
 The scan is read-only and needs no store. It exits **1** here because it
@@ -76,7 +76,7 @@ stale revisions in that case, map `revision` and `state` as well.
 ## 3. Import
 
 ```console
-$ memory-fabric --db mf/store.db import export.jsonl --source mem0-export
+$ memgovfabric --db mf/store.db import export.jsonl --source mem0-export
 ```
 
 Imported records land as private **candidates**: nothing is retrievable by
@@ -86,8 +86,8 @@ password record on the way in, so it never becomes a candidate.
 ## 4. Inspect the findings in the review queue
 
 ```console
-$ memory-fabric --db mf/store.db review
-$ memory-fabric --db mf/store.db show <secret-id>
+$ memgovfabric --db mf/store.db review
+$ memgovfabric --db mf/store.db show <secret-id>
 ```
 
 The queue lists the three candidates and the screened record. `show` gives
@@ -98,9 +98,9 @@ The reviewer, not yet knowing which torque value is right, approves all
 three candidates so the agents can work:
 
 ```console
-$ memory-fabric --db mf/store.db review <old-id> --approve --actor alice --reason "matches the March manual"
-$ memory-fabric --db mf/store.db review <new-id> --approve --actor alice --reason "matches the September inspection"
-$ memory-fabric --db mf/store.db review <escalate-id> --approve --actor alice --reason "standing procedure"
+$ memgovfabric --db mf/store.db review <old-id> --approve --actor alice --reason "matches the March manual"
+$ memgovfabric --db mf/store.db review <new-id> --approve --actor alice --reason "matches the September inspection"
+$ memgovfabric --db mf/store.db review <escalate-id> --approve --actor alice --reason "standing procedure"
 ```
 
 ## 5. Preview the correction
@@ -108,7 +108,7 @@ $ memory-fabric --db mf/store.db review <escalate-id> --approve --actor alice --
 The September manual settles it: 55 Nm. The 40 Nm memory has to go.
 
 ```console
-$ memory-fabric --db mf/store.db --json correct <old-id>
+$ memgovfabric --db mf/store.db --json correct <old-id>
 ```
 
 Without `--apply`, `correct` changes nothing. It shows what withdrawing the
@@ -119,8 +119,8 @@ that. That is `<preview-digest>`.
 ## 6. Recover
 
 ```console
-$ memory-fabric --db mf/store.db correct <old-id> --apply --preview <preview-digest> --basis contradicted --actor alice --reason "superseded by the September manual: 55 Nm"
-$ memory-fabric --db mf/store.db erase <secret-id> --actor alice --reason "SEC-1: password in an imported memory"
+$ memgovfabric --db mf/store.db correct <old-id> --apply --preview <preview-digest> --basis contradicted --actor alice --reason "superseded by the September manual: 55 Nm"
+$ memgovfabric --db mf/store.db erase <secret-id> --actor alice --reason "SEC-1: password in an imported memory"
 ```
 
 `--preview` makes the apply refuse (exit 5) if anything the preview showed
@@ -135,9 +135,9 @@ left the store, are reported as unknown rather than as erased.
 ## 7. Verify and keep the report
 
 ```console
-$ memory-fabric --db mf/store.db incident <old-id> --verify
-$ memory-fabric --db mf/store.db incident <old-id> --record onboarding-report.md
-$ memory-fabric --db mf/store.db doctor
+$ memgovfabric --db mf/store.db incident <old-id> --verify
+$ memgovfabric --db mf/store.db incident <old-id> --record onboarding-report.md
+$ memgovfabric --db mf/store.db doctor
 ```
 
 `--verify` checks containment from the store's state, not from what the

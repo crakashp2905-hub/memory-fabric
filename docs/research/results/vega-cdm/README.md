@@ -52,4 +52,4 @@ reader Qwen3.5-0.8B, engine sha256 `78f96be7c6a0...`, CPU, one thread).
 - A learned-agent team (observer/planner/executor) with Vega as advisor: no local
   agent model is installed here. `AGENT_NOT_RUN`.
 - The 4B reader, and a second model family: not downloaded; no cross-model claim.
-- Calibration on Memory Fabric labels, confirmatory holdout, independent review.
+- Calibration on MemGovFabric labels, confirmatory holdout, independent review.

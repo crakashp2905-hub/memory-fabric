@@ -9,9 +9,9 @@
       "evidence_paths": [
         "docs/SPEC.md",
         "pyproject.toml",
-        "src/memory_fabric/model.py",
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/model.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/__init__.py",
         "docs/DECISION_RECORD_SCHEMA.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
@@ -28,10 +28,10 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/events.py",
         "tools/gen_reference.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/__init__.py",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "tests/test_protocol_schemas.py",
@@ -47,8 +47,8 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/__init__.py",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
         "research/results/n1-03-decision-impact-tests.xml"
@@ -63,7 +63,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/decision_records.py",
+        "src/memgovfabric/decision_records.py",
         "tests/test_decision_records.py",
         "tools/n1_04_dependency_index.py",
         "research/results/n1-04-dependency-index.json"
@@ -78,9 +78,9 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/events.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/events.py",
+        "src/memgovfabric/__init__.py",
         "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
@@ -97,9 +97,9 @@
       "evidence_level": "CONTRACT",
       "evidence_paths": [
         "docs/SPEC.md",
-        "src/memory_fabric/events.py",
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/model.py",
+        "src/memgovfabric/events.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/model.py",
         "tests/test_decision_records.py",
         "tests/test_protocol_schemas.py",
         "research/results/n1-06-status-transition-tests.xml"
@@ -114,8 +114,8 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_records.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/__init__.py",
         "docs/SPEC.md",
         "docs/DECISION_RECORD_SCHEMA.md",
         "tests/test_decision_records.py",
@@ -133,10 +133,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/_fabric/writes.py",
-        "src/memory_fabric/_fabric/common.py",
-        "src/memory_fabric/fabric.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/_fabric/writes.py",
+        "src/memgovfabric/_fabric/common.py",
+        "src/memgovfabric/fabric.py",
+        "src/memgovfabric/__init__.py",
         "docs/SPEC.md",
         "CHANGELOG.md",
         "tools/gen_reference.py",
@@ -189,10 +189,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/requirement_graph.py",
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/requirement_graph.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
+        "src/memgovfabric/__init__.py",
         "tools/gen_reference.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
@@ -219,8 +219,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
@@ -246,8 +246,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
         "tools/gen_reference.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
@@ -276,8 +276,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
         "tools/gen_reference.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
@@ -302,8 +302,8 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/requirement_graph.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/requirement_graph.py",
+        "src/memgovfabric/__init__.py",
         "tools/gen_reference.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "docs/API.md",
@@ -325,7 +325,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/chains.py",
+        "src/memgovfabric/chains.py",
         "tests/test_chains.py",
         "docs/EVIDENCE_PACKAGE_BUDGETS.md",
         "research/results/n2-06-graph-evidence-tests.xml"
@@ -342,8 +342,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/certificates.py",
-        "src/memory_fabric/duplicates.py",
+        "src/memgovfabric/certificates.py",
+        "src/memgovfabric/duplicates.py",
         "docs/EVIDENCE_REQUIREMENT_GRAPHS.md",
         "tests/test_certificates.py",
         "tests/test_duplicates.py",
@@ -361,10 +361,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/advisory.py",
-        "src/memory_fabric/evidence_status.py",
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/advisory.py",
+        "src/memgovfabric/evidence_status.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/__init__.py",
         "docs/READ_ONLY_ADVISORIES.md",
         "docs/API.md",
         "docs/API_INVENTORY.json",
@@ -409,11 +409,11 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/authorization_receipt.py",
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/certificates.py",
-        "src/memory_fabric/requirement_graph.py",
-        "src/memory_fabric/__init__.py",
+        "src/memgovfabric/authorization_receipt.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/certificates.py",
+        "src/memgovfabric/requirement_graph.py",
+        "src/memgovfabric/__init__.py",
         "tools/gen_reference.py",
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md",
         "docs/API.md",
@@ -775,7 +775,7 @@
       "evidence_paths": [
         "tests/test_duplicates.py",
         "tests/test_supersede.py",
-        "src/memory_fabric/duplicates.py"
+        "src/memgovfabric/duplicates.py"
       ],
       "limitations": [
         "Copy semantics are exact/subset and canonicalized variants; semantic paraphrase identity is deliberately not claimed"
@@ -788,7 +788,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "docs/BITEMPORAL_HISTORY.md",
-        "src/memory_fabric/history_query.py",
+        "src/memgovfabric/history_query.py",
         "tests/test_history_query.py",
         "tests/test_bitemporal.py"
       ],
@@ -819,9 +819,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tombstones.py",
-        "src/memory_fabric/outbox.py",
-        "src/memory_fabric/federation.py",
+        "src/memgovfabric/tombstones.py",
+        "src/memgovfabric/outbox.py",
+        "src/memgovfabric/federation.py",
         "tests/test_tombstone_exchange.py",
         "docs/TOMBSTONE_EXCHANGE.md"
       ],
@@ -835,7 +835,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/eventlog.py",
+        "src/memgovfabric/eventlog.py",
         "tests/test_event_schema_hardening.py",
         "tests/test_version_skew.py",
         "docs/EVENT_SCHEMA_COMPATIBILITY.md",
@@ -868,7 +868,7 @@
         "tests/test_action_race_barriers.py",
         "tests/test_action_fence.py",
         "tests/test_visibility_at_action.py",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/actions.py",
         "docs/ACTION_RACE_SERIALIZATION.md"
       ],
       "limitations": [
@@ -911,9 +911,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/retrieval_routing.py",
-        "src/memory_fabric/_fabric/retrieval.py",
-        "src/memory_fabric/retrieval_profiles.py",
+        "src/memgovfabric/retrieval_routing.py",
+        "src/memgovfabric/_fabric/retrieval.py",
+        "src/memgovfabric/retrieval_profiles.py",
         "tests/test_retrieval_routing.py",
         "docs/QUERY_ROUTING.md"
       ],
@@ -927,7 +927,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/chains.py",
+        "src/memgovfabric/chains.py",
         "tests/test_chains.py",
         "docs/EVIDENCE_CHAIN_SELECTION.md"
       ],
@@ -941,8 +941,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/relations.py",
-        "src/memory_fabric/_fabric/retrieval.py",
+        "src/memgovfabric/relations.py",
+        "src/memgovfabric/_fabric/retrieval.py",
         "tests/test_modifier_packages.py",
         "tests/test_extraction.py",
         "docs/MODIFIER_EVIDENCE_PACKAGES.md"
@@ -957,8 +957,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/evidence_status.py",
-        "src/memory_fabric/_fabric/common.py",
+        "src/memgovfabric/evidence_status.py",
+        "src/memgovfabric/_fabric/common.py",
         "tests/test_evidence_status.py",
         "tests/test_answerability.py",
         "docs/EVIDENCE_STATUS_API.md"
@@ -973,8 +973,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/answerability.py",
-        "src/memory_fabric/_fabric/common.py",
+        "src/memgovfabric/answerability.py",
+        "src/memgovfabric/_fabric/common.py",
         "tests/test_answerability.py",
         "docs/PARAMETER_EQUIVALENCES.md"
       ],
@@ -988,11 +988,11 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/answerability.py",
-        "src/memory_fabric/sdk.py",
-        "src/memory_fabric/adapters/mcp.py",
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/answerability.py",
+        "src/memgovfabric/sdk.py",
+        "src/memgovfabric/adapters/mcp.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/cli.py",
         "tests/test_read_surface_semantics.py",
         "docs/READ_SURFACE_SEMANTICS.md"
       ],
@@ -1006,7 +1006,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/chains.py",
+        "src/memgovfabric/chains.py",
         "tests/test_chains.py",
         "docs/EVIDENCE_PACKAGE_BUDGETS.md"
       ],
@@ -1020,9 +1020,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/_fabric/core.py",
-        "src/memory_fabric/_fabric/writes.py",
-        "src/memory_fabric/_fabric/retrieval.py",
+        "src/memgovfabric/_fabric/core.py",
+        "src/memgovfabric/_fabric/writes.py",
+        "src/memgovfabric/_fabric/retrieval.py",
         "tests/test_retrieval_index_invalidation.py",
         "tests/test_cross_process_freshness.py",
         "tests/test_erasure_residue.py",
@@ -1052,10 +1052,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/stage_trace.py",
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/_fabric/core.py",
-        "src/memory_fabric/_fabric/writes.py",
+        "src/memgovfabric/stage_trace.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/_fabric/core.py",
+        "src/memgovfabric/_fabric/writes.py",
         "tests/test_stage_trace.py",
         "docs/STAGE_TRACING.md"
       ],
@@ -1070,9 +1070,9 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "experiments/p12b_api_load.py",
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/_fabric/core.py",
-        "src/memory_fabric/stage_trace.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/_fabric/core.py",
+        "src/memgovfabric/stage_trace.py",
         "tests/test_agent_api.py",
         "tests/test_p12b_api_load.py",
         "tests/test_p12b_harness.py",
@@ -1093,7 +1093,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/integrity.py",
+        "src/memgovfabric/integrity.py",
         "tests/test_integrity_chain.py",
         "tests/test_eventlog.py",
         "tests/test_multiprocess_crash.py",
@@ -1177,7 +1177,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/outbox.py",
+        "src/memgovfabric/outbox.py",
         "tests/test_federation_transport.py",
         "tests/test_retraction_protocol.py",
         "docs/OPERATIONS.md",
@@ -1194,7 +1194,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/freshness.py",
+        "src/memgovfabric/freshness.py",
         "tests/test_freshness.py",
         "docs/FRESHNESS_LEASES.md",
         "research/results/e4-09-freshness-clock-skew.json",
@@ -1251,7 +1251,7 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "pyproject.toml",
-        "src/memory_fabric/py.typed",
+        "src/memgovfabric/py.typed",
         "tools/check_typed_consumer.py",
         "research/results/e5-02-typed-wheel.json"
       ],
@@ -1266,10 +1266,10 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "docs/ERROR_CONTRACT_MATRIX.md",
-        "src/memory_fabric/sdk.py",
-        "src/memory_fabric/adapters/mcp.py",
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/sdk.py",
+        "src/memgovfabric/adapters/mcp.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/cli.py",
         "tests/test_sdk.py",
         "tests/test_mcp.py",
         "tests/test_agent_api.py",
@@ -1304,7 +1304,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/test_tool_protocol.py",
         "docs/DECISION_MODELS_AND_UTCP.md",
         "research/results/e5-05-tool-schema.json",
@@ -1320,7 +1320,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/test_tool_protocol.py",
         "tests/data/utcp_malicious_manuals.json",
         "docs/DECISION_MODELS_AND_UTCP.md",
@@ -1370,7 +1370,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/agent_api.py",
+        "src/memgovfabric/agent_api.py",
         "tests/test_agent_api.py",
         "tests/data/agent_api_behavior.json",
         "tools/agent_api_metrics.py",
@@ -1391,7 +1391,7 @@
       "acceptance_passed": false,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/freshness.py",
+        "src/memgovfabric/freshness.py",
         "tests/test_portable_paths.py",
         "docs/PORTABLE_PATHS.md",
         "research/results/e5-10-portable-paths.xml",
@@ -1560,7 +1560,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/actions.py",
         "tests/test_action_race_barriers.py",
         "docs/ACTION_RACE_SERIALIZATION.md",
         "research/results/h2-01-authorize-execute-race-tests.xml",
@@ -1576,7 +1576,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/actions.py",
         "tests/test_authority.py",
         "docs/ACTION_GRANT_BINDING.md",
         "research/results/h2-02-action-binding-tests.xml"
@@ -1591,8 +1591,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
         "tests/test_action_fence.py",
         "tests/test_action_crash.py",
         "docs/ACTION_IDEMPOTENCY.md",
@@ -1611,7 +1611,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/actions.py",
         "tests/test_action_reconciliation.py",
         "tests/test_action_crash.py",
         "docs/ACTION_RECONCILIATION.md",
@@ -1629,7 +1629,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/data/code_mode_malicious_plans.json",
         "tests/test_code_mode_fuzz.py",
         "tests/test_tool_protocol.py",
@@ -1647,7 +1647,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/test_code_mode_fuzz.py",
         "tests/test_tool_protocol.py",
         "tools/code_mode_parser_qualification.py",
@@ -1681,7 +1681,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/data/utcp_malicious_manuals.json",
         "tests/test_tool_protocol.py",
         "docs/DECISION_MODELS_AND_UTCP.md",
@@ -1698,8 +1698,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/events.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/events.py",
         "tests/test_action_execution_receipt.py",
         "docs/ACTION_RECONCILIATION.md",
         "research/results/h2-09-execution-receipt.json",
@@ -1715,8 +1715,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/test_confused_deputy.py",
         "docs/DECISION_MODELS_AND_UTCP.md",
         "research/results/h2-10-confused-deputy.json",
@@ -1732,8 +1732,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/_fabric/core.py",
-        "src/memory_fabric/observability/control.py",
+        "src/memgovfabric/_fabric/core.py",
+        "src/memgovfabric/observability/control.py",
         "tests/test_cross_tenant_surface_matrix.py",
         "tests/test_privacy_federation.py",
         "docs/SAFETY_AND_SECURITY.md",
@@ -1766,7 +1766,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tenancy.py",
+        "src/memgovfabric/tenancy.py",
         "tests/test_tenancy.py",
         "tests/test_backup_custody.py",
         "research/results/h3-03-physical-tenancy.json",
@@ -1813,7 +1813,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/governance/retention.py",
+        "src/memgovfabric/governance/retention.py",
         "tests/test_retention_boundaries.py",
         "docs/RETENTION_AND_AUDIT_PRESERVATION.md",
         "research/results/h3-06-retention-boundaries.json",
@@ -1829,10 +1829,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/events.py",
-        "src/memory_fabric/_fabric/retrieval.py",
-        "src/memory_fabric/_fabric/sealing.py",
-        "src/memory_fabric/retrievers.py",
+        "src/memgovfabric/events.py",
+        "src/memgovfabric/_fabric/retrieval.py",
+        "src/memgovfabric/_fabric/sealing.py",
+        "src/memgovfabric/retrievers.py",
         "tests/test_erasure_residue.py",
         "tests/test_retrievers.py",
         "tests/test_lossless_compaction.py",
@@ -1852,8 +1852,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/cli.py",
-        "src/memory_fabric/tombstones.py",
+        "src/memgovfabric/cli.py",
+        "src/memgovfabric/tombstones.py",
         "tests/test_tombstone_exchange.py",
         "tests/test_restore_erasure_reconciliation.py",
         "tests/test_backup_custody.py",
@@ -1874,7 +1874,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/metrics.py",
+        "src/memgovfabric/observability/metrics.py",
         "tests/test_metrics.py",
         "tests/test_control_center.py",
         "docs/OPERATIONS.md",
@@ -1940,7 +1940,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/eventlog.py",
+        "src/memgovfabric/eventlog.py",
         "tests/test_storage_failure_modes.py",
         "research/results/h4-03-storage-failure.json",
         "research/results/h4-03-storage-failure-tests.xml"
@@ -1955,7 +1955,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/freshness.py",
+        "src/memgovfabric/freshness.py",
         "docs/FRESHNESS_LEASES.md",
         "tests/test_freshness.py",
         "tests/test_tombstone_exchange.py",
@@ -1987,7 +1987,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/outbox.py",
+        "src/memgovfabric/outbox.py",
         "tests/test_federation_transport.py",
         "tests/test_retraction_protocol.py",
         "research/results/h4-06-retry-deadletter.json",
@@ -2037,7 +2037,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/freshness.py",
+        "src/memgovfabric/freshness.py",
         "docs/FRESHNESS_LEASES.md",
         "tests/test_freshness.py",
         "tests/test_certificates.py",
@@ -2055,9 +2055,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/incident.py",
-        "src/memory_fabric/response.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/incident.py",
+        "src/memgovfabric/response.py",
+        "src/memgovfabric/cli.py",
         "tests/test_incident.py",
         "tests/test_response.py",
         "research/results/h4-10-incident-replay.json",
@@ -2198,8 +2198,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/limits.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/limits.py",
         "tests/test_agent_api_rate_limit.py",
         "tools/rate_limit_qualification.py",
         ".github/workflows/ci.yml",
@@ -2318,10 +2318,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/sdk.py",
-        "src/memory_fabric/decision_models.py",
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/correction.py",
+        "src/memgovfabric/sdk.py",
+        "src/memgovfabric/decision_models.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/correction.py",
         "examples/sdk_workflow.py",
         "docs/SDK_WORKFLOW.md",
         "tests/test_sdk.py",
@@ -2339,7 +2339,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/cli.py",
         "tests/test_doctor.py",
         "tests/test_first_run.py",
         "docs/OPERATIONS.md",
@@ -2394,7 +2394,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/offline.py",
+        "src/memgovfabric/offline.py",
         "examples/quickstart.py",
         "tests/test_quickstart.py",
         "docs/QUICKSTART.md",
@@ -2434,7 +2434,7 @@
         "docs/MIGRATION.md",
         "examples/fixtures/basic-memory-export.jsonl",
         "tests/test_migration_guide.py",
-        "src/memory_fabric/migrate.py",
+        "src/memgovfabric/migrate.py",
         "research/results/p1-10-migration-guide.json",
         "research/results/p1-10-migration-guide.txt"
       ],
@@ -2448,8 +2448,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/control.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/control.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center_ui.py",
         "tests/test_control_center.py",
         "research/results/p2-01-decision-detail.json",
@@ -2465,9 +2465,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/control.py",
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/control.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center_ui.py",
         "research/results/p2-02-event-links.json",
         "research/results/p2-02-event-links.txt"
@@ -2482,8 +2482,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/control.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/control.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center_ui.py",
         "tests/test_control_center.py",
         "research/results/p2-03-block-reasons.json",
@@ -2499,8 +2499,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/static/dashboard.html",
-        "src/memory_fabric/correction.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "src/memgovfabric/correction.py",
         "tests/test_control_center_ui.py",
         "tests/test_correction.py",
         "research/results/p2-04-correction-preview.json",
@@ -2516,9 +2516,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
-        "src/memory_fabric/observability/static/withholding-benchmark.json",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/static/withholding-benchmark.json",
         "research/results/r2-false-withholding-ablation.json",
         "tests/test_control_center_ui.py",
         "tests/test_false_withholding.py",
@@ -2535,10 +2535,10 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/control.py",
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/observability/control.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "src/memgovfabric/actions.py",
         "tests/test_control_center_ui.py",
         "tests/test_action_reconciliation.py",
         "tests/test_action_execution_receipt.py",
@@ -2556,7 +2556,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center_ui.py",
         "research/results/p2-07-accessibility.json",
         "research/results/p2-07-accessibility.txt"
@@ -2572,9 +2572,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/report.py",
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/report.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center.py",
         "tests/test_control_center_ui.py",
         "tests/test_observability.py",
@@ -2592,8 +2592,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_observability.py",
         "tests/test_control_center.py",
         "research/results/p2-09-read-only-dashboard.json",
@@ -2609,9 +2609,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/incident_export.py",
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/incident_export.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_control_center_ui.py",
         "tests/test_incident.py",
         "research/results/p2-10-incident-export.json",
@@ -2628,8 +2628,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/cli.py",
-        "src/memory_fabric/reasons.py",
+        "src/memgovfabric/cli.py",
+        "src/memgovfabric/reasons.py",
         "tests/test_cli_explain.py",
         "tests/test_reasons.py",
         "tests/test_troubleshooting.py",
@@ -2652,7 +2652,7 @@
         "docs/RUNBOOKS.md",
         "docs/OPERATIONS.md",
         "docs/CLI.md",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/cli.py",
         "tests/test_backup_runbook.py",
         "tests/test_backup_custody.py",
         "tests/test_backup.py",
@@ -2891,8 +2891,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/support_bundle.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/support_bundle.py",
+        "src/memgovfabric/cli.py",
         "tests/test_support_bundle.py",
         "docs/SUPPORT_BUNDLE.md",
         "docs/CLI.md",
@@ -2909,8 +2909,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/upgrade_preview.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/upgrade_preview.py",
+        "src/memgovfabric/cli.py",
         "tests/test_upgrade_preview.py",
         "docs/UPGRADE_PREVIEW.md",
         "docs/CLI.md",
@@ -3369,7 +3369,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/evidence_state.py",
+        "src/memgovfabric/evidence_state.py",
         "tests/test_evidence_state.py",
         "research/results/r2-05-evidence-state.xml"
       ],
@@ -3383,8 +3383,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/certificates.py",
-        "src/memory_fabric/justification.py",
+        "src/memgovfabric/certificates.py",
+        "src/memgovfabric/justification.py",
         "tests/test_certificates.py",
         "research/results/r2-06-07-support-tests.xml"
       ],
@@ -3398,8 +3398,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/justification.py",
-        "src/memory_fabric/certificates.py",
+        "src/memgovfabric/justification.py",
+        "src/memgovfabric/certificates.py",
         "tests/test_justification.py",
         "tests/test_certificates.py",
         "research/results/r2-06-07-support-tests.xml"
@@ -3414,9 +3414,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/enforcement.py",
-        "src/memory_fabric/sdk.py",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/enforcement.py",
+        "src/memgovfabric/sdk.py",
+        "src/memgovfabric/actions.py",
         "tests/test_sdk.py",
         "tests/test_action_fence.py",
         "docs/EVIDENCE_OPERATION_RISK.md",
@@ -3835,8 +3835,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_slo_dashboard.py",
         "tools/slo_dashboard_smoke.py",
         "research/results/p3-01-slo-dashboard.json",
@@ -3854,9 +3854,9 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/health.py",
-        "src/memory_fabric/observability/server.py",
-        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/health.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
         "tests/test_service_health.py",
         "tools/service_health_smoke.py",
         "research/results/p3-02-health-fault-matrix.json",
@@ -3875,7 +3875,7 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/observability/incident_export.py",
+        "src/memgovfabric/observability/incident_export.py",
         "tools/replay_redacted_incident.py",
         "tools/incident_replay_smoke.py",
         "tests/test_incident_replay.py",
@@ -3896,11 +3896,11 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/limits.py",
-        "src/memory_fabric/agent_api.py",
-        "src/memory_fabric/_fabric/writes.py",
-        "src/memory_fabric/_fabric/lifecycle.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/limits.py",
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/_fabric/writes.py",
+        "src/memgovfabric/_fabric/lifecycle.py",
+        "src/memgovfabric/cli.py",
         "tests/test_operational_budgets.py",
         "tools/resource_budget_smoke.py",
         "research/results/p3-07-resource-budgets.json",
@@ -3937,8 +3937,8 @@
       "evidence_level": "CONTRACT",
       "evidence_paths": [
         "docs/research/prereg/n3-09-off-policy-support-v1.md",
-        "src/memory_fabric/model.py",
-        "src/memory_fabric/estimators.py",
+        "src/memgovfabric/model.py",
+        "src/memgovfabric/estimators.py",
         "tests/test_estimators.py",
         "research/results/n3-09-off-policy-support.json",
         "docs/research/results/n3-09-off-policy-support.md",
@@ -3976,15 +3976,15 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/summary_dependencies.py",
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/summary_dependencies.py",
+        "src/memgovfabric/compaction.py",
         "tests/test_summary_dependencies.py",
         "tests/test_compaction.py",
         "tests/test_lossless_compaction.py",
         "research/results/n4-01-summary-dependencies.json",
         "docs/research/results/n4-01-summary-dependencies.md",
         "research/results/n4-01-dependency-map-tests.xml",
-        "src/memory_fabric/_fabric/writes.py",
+        "src/memgovfabric/_fabric/writes.py",
         "tests/test_hierarchical_compaction.py",
         "research/results/n4-02-hierarchy-tests.xml"
       ],
@@ -3999,9 +3999,9 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/compaction.py",
-        "src/memory_fabric/summary_dependencies.py",
-        "src/memory_fabric/_fabric/writes.py",
+        "src/memgovfabric/compaction.py",
+        "src/memgovfabric/summary_dependencies.py",
+        "src/memgovfabric/_fabric/writes.py",
         "tests/test_hierarchical_compaction.py",
         "tests/test_summary_dependencies.py",
         "tests/test_compaction.py",
@@ -4025,7 +4025,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/compaction.py",
         "experiments/n4_03_compaction_size.py",
         "tests/test_compaction.py",
         "tests/test_hierarchical_compaction.py",
@@ -4064,7 +4064,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/compaction.py",
         "tests/test_compaction_temporal.py",
         "experiments/n4_05_temporal_compaction.py",
         "docs/API.md",
@@ -4084,7 +4084,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/compaction.py",
         "tests/test_compaction_budget.py",
         "experiments/n4_06_budgeted_compaction.py",
         "docs/API.md",
@@ -4124,7 +4124,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/compaction.py",
         "tests/test_compaction_certificate.py",
         "experiments/n4_08_lossy_compaction.py",
         "docs/API.md",
@@ -4146,7 +4146,7 @@
       "evidence_level": "CONTRACT",
       "evidence_paths": [
         "research/prereg/n4-09-summary-refresh-v1.md",
-        "src/memory_fabric/compaction.py",
+        "src/memgovfabric/compaction.py",
         "experiments/n4_09_summary_refresh.py",
         "tests/test_n4_09_summary_refresh.py",
         "research/results/n4-09-summary-refresh.json",
@@ -4182,7 +4182,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/consensus.py",
+        "src/memgovfabric/consensus.py",
         "tests/test_consensus.py",
         "experiments/n5_01_origin_clusters.py",
         "docs/API.md",
@@ -4259,10 +4259,10 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/context_map.py",
-        "src/memory_fabric/context_receipt.py",
-        "src/memory_fabric/adapters/mcp.py",
-        "src/memory_fabric/cli.py",
+        "src/memgovfabric/context_map.py",
+        "src/memgovfabric/context_receipt.py",
+        "src/memgovfabric/adapters/mcp.py",
+        "src/memgovfabric/cli.py",
         "tests/test_n5_05_disagreement_budget.py",
         "experiments/n5_05_disagreement_budget.py",
         "research/results/n5-05-disagreement-budget.json",
@@ -4305,9 +4305,9 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/federation.py",
-        "src/memory_fabric/independence.py",
-        "src/memory_fabric/protocol.py",
+        "src/memgovfabric/federation.py",
+        "src/memgovfabric/independence.py",
+        "src/memgovfabric/protocol.py",
         "tests/test_independence.py",
         "tests/test_federation.py",
         "tests/test_consensus.py",
@@ -4325,10 +4325,10 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/_fabric/retrieval.py",
-        "src/memory_fabric/duplicates.py",
-        "src/memory_fabric/consensus.py",
-        "src/memory_fabric/evidence_status.py",
+        "src/memgovfabric/_fabric/retrieval.py",
+        "src/memgovfabric/duplicates.py",
+        "src/memgovfabric/consensus.py",
+        "src/memgovfabric/evidence_status.py",
         "experiments/n5_08_minority_origin.py",
         "tests/test_n5_08_minority_origin.py",
         "research/results/n5-08-minority-origin-tests.xml",
@@ -4349,9 +4349,9 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/freshness.py",
-        "src/memory_fabric/actions.py",
-        "src/memory_fabric/federation.py",
+        "src/memgovfabric/freshness.py",
+        "src/memgovfabric/actions.py",
+        "src/memgovfabric/federation.py",
         "experiments/n5_09_partition_freshness.py",
         "tests/test_n5_09_partition_freshness.py",
         "tests/test_freshness.py",
@@ -4396,7 +4396,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_models.py",
+        "src/memgovfabric/decision_models.py",
         "research/bench/n6_01_decision_tasks/cases.json",
         "experiments/n6_01_typed_decision_tasks.py",
         "tests/test_n6_01_decision_contract.py",
@@ -4415,7 +4415,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_router.py",
+        "src/memgovfabric/decision_router.py",
         "tests/test_decision_router.py",
         "research/results/n6-02-router-tests.xml",
         "docs/SYSTEM1_ROUTING.md"
@@ -4449,8 +4449,8 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/decision_models.py",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/decision_models.py",
+        "src/memgovfabric/actions.py",
         "tests/test_n6_04_feature_provenance.py",
         "tests/test_decision_models.py",
         "tests/test_n6_01_decision_contract.py",
@@ -4476,8 +4476,8 @@
         "research/results/n6-05-protocol-tests.xml",
         "research/results/n6-05-protocol-equivalence.json",
         "docs/LOCAL_PROTOCOL_EQUIVALENCE.md",
-        "src/memory_fabric/adapters/mcp.py",
-        "src/memory_fabric/tool_protocol.py"
+        "src/memgovfabric/adapters/mcp.py",
+        "src/memgovfabric/tool_protocol.py"
       ],
       "limitations": [
         "All tool invocations go through one loopback mock provider; this is not public production interoperability evidence.",
@@ -4492,7 +4492,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/data/utcp_malicious_manuals.json",
         "experiments/n6_06_utcp_policy_check.py",
         "tests/test_n6_06_utcp_policy_check.py",
@@ -4512,7 +4512,7 @@
       "acceptance_passed": true,
       "evidence_level": "CONTRACT",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
+        "src/memgovfabric/tool_protocol.py",
         "tests/data/code_mode_malicious_plans.json",
         "tests/test_code_mode_fuzz.py",
         "experiments/n6_07_code_mode_static_bounds.py",
@@ -4532,8 +4532,8 @@
       "acceptance_passed": true,
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
-        "src/memory_fabric/tool_protocol.py",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/tool_protocol.py",
+        "src/memgovfabric/actions.py",
         "tests/test_n6_08_code_mode_effect_authorization.py",
         "tests/test_action_fence.py",
         "tests/test_action_crash.py",
@@ -4559,8 +4559,8 @@
         "research/results/n6-09-orchestration-cost-benchmark.json",
         "docs/LOCAL_PROTOCOL_EQUIVALENCE.md",
         "experiments/n6_05_protocol_equivalence.py",
-        "src/memory_fabric/adapters/mcp.py",
-        "src/memory_fabric/tool_protocol.py"
+        "src/memgovfabric/adapters/mcp.py",
+        "src/memgovfabric/tool_protocol.py"
       ],
       "limitations": [
         "The direct SDK path is an in-process callable mock, not a language-model provider SDK or production remote service.",
@@ -4575,8 +4575,8 @@
       "evidence_level": "INTERNAL_INTEGRATION",
       "evidence_paths": [
         "docs/research/preregistrations/N6-10-generated-program-provenance.md",
-        "src/memory_fabric/tool_protocol.py",
-        "src/memory_fabric/actions.py",
+        "src/memgovfabric/tool_protocol.py",
+        "src/memgovfabric/actions.py",
         "experiments/n6_10_generated_program_provenance.py",
         "tests/test_n6_10_generated_program_provenance.py",
         "tests/test_action_fence.py",
@@ -4604,7 +4604,7 @@
         "research/results/r5-03-component-removal.json",
         "experiments/n4_07_compaction_comparison.py",
         "experiments/n6_03_router_comparison.py",
-        "src/memory_fabric/summary_dependencies.py",
+        "src/memgovfabric/summary_dependencies.py",
         "docs/COMPONENT_REMOVAL_ABLATIONS.md"
       ],
       "limitations": [

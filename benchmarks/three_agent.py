@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 SEEDS = (601, 607, 613, 617, 619)
 ARMS = ("shared_cached", "shared_recheck", "governed", "oracle")

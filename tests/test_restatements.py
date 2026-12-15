@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 
 class Restatements(unittest.TestCase):

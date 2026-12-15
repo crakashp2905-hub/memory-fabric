@@ -16,8 +16,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from experiments import c3_free_text as c3  # noqa: E402
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.typedclaims import TypedClaimChecker  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.typedclaims import TypedClaimChecker  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEDS = (1, 2, 3, 4, 5)

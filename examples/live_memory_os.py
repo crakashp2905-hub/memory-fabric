@@ -31,28 +31,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import (
+from memgovfabric import (
     EpsilonGreedyPolicy,
     LifecycleState,
     MemoryFabric,
     WithdrawalBasis,
 )
-from memory_fabric.adapters.ollama import (
+from memgovfabric.adapters.ollama import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
     OllamaMemoryAgent,
 )
-from memory_fabric.cli import configure_output
-from memory_fabric.cli import main as cli_main
-from memory_fabric.observability import report
-from memory_fabric.federation import (
+from memgovfabric.cli import configure_output
+from memgovfabric.cli import main as cli_main
+from memgovfabric.observability import report
+from memgovfabric.federation import (
     descendants_of,
     imported_from,
     offer,
     propagate_retraction,
 )
-from memory_fabric.governance.firewall import (
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
@@ -313,7 +313,7 @@ def main() -> int:
             # an explanation instead.
             #
             # The lesson the example should teach: **replaying events into
-            # another store is not a backup.** `memory_fabric backup` copies
+            # another store is not a backup.** `memgovfabric backup` copies
             # the file, and therefore the identity and the keys with it.
             on_disk_path = str(Path(tmp) / "depot-on-disk.db")
             on_disk = MemoryFabric(on_disk_path)

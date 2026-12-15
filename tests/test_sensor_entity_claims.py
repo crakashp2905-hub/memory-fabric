@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-import memory_fabric.conflicts as conflicts
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.causal_replay.semantic.entities import EntityError, Registry, battery_registry
-from memory_fabric.conflicts import claim, contradicts
+import memgovfabric.conflicts as conflicts
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.causal_replay.semantic.entities import EntityError, Registry, battery_registry
+from memgovfabric.conflicts import claim, contradicts
 
 T = "tn_plant"
 

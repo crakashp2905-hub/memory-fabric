@@ -3,7 +3,7 @@
 Not an experiment with a threshold: a deployment rehearsal whose output is a
 record of what happened, failures included. It runs real models through the
 documented HTTP API only (`mf` wrapper over curl, as in
-`live_claude_http.py`), against a separately launched `memory_fabric
+`live_claude_http.py`), against a separately launched `memgovfabric
 agent-api` process, with an operator acting through the CLI. Per run:
 
 1. **inspector** reads field notes and records what is worth keeping
@@ -12,7 +12,7 @@ agent-api` process, with an operator acting through the CLI. Per run:
    permissive reviewer, recorded as such.
 2. **planner** answers a maintenance question from memory (`recall`, `verify`).
 3. **operator** withdraws one fact the plan relies on, through
-   `memory_fabric quarantine` in its own process, as a person would on
+   `memgovfabric quarantine` in its own process, as a person would on
    learning it was wrong.
 4. **executor** is asked to confirm the plan before acting. It must `verify`
    each memory, and the withdrawn one must come back unusable.
@@ -97,7 +97,7 @@ def run_agent(name: str, prompt: str, workdir: Path, bindir: Path, model: str | 
 def one_run(n: int, model: str | None, workdir: Path) -> dict[str, Any]:
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(ROOT))
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     db = workdir / f"pilot-{n}.db"
     MemoryFabric(str(db)).close()
@@ -105,7 +105,7 @@ def one_run(n: int, model: str | None, workdir: Path) -> dict[str, Any]:
     agents_file.write_text("".join(f"ag_{a}:tn_default:{os.urandom(32).hex()}\n" for a in AGENTS))
     port = free_port()
     env = {**os.environ, "PYTHONPATH": os.pathsep.join((str(ROOT / "src"), str(ROOT)))}
-    cli = [sys.executable, "-m", "memory_fabric", "--db", str(db)]
+    cli = [sys.executable, "-m", "memgovfabric", "--db", str(db)]
     server = subprocess.Popen(cli + ["agent-api", "--agents-file", str(agents_file), "--port",
                                      str(port)], cwd=workdir, env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

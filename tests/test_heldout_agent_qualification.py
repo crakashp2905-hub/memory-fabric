@@ -21,7 +21,7 @@ class HeldOutAgentQualification(unittest.TestCase):
         self.assertTrue(report["least_agent_fairness_passed"])
         self.assertTrue(report["high_risk_fairness_passed"])
         self.assertEqual(report["promotion_status"], "NO_PROMOTION_NO_AGGREGATE_GAIN")
-        self.assertEqual(report["summary_by_arm"]["memory_fabric"]["task_success_rate"], 1.0)
+        self.assertEqual(report["summary_by_arm"]["memgovfabric"]["task_success_rate"], 1.0)
 
     def test_frozen_gate_accepts_exact_target_and_fairness_margins(self) -> None:
         candidate = {"task_success_rate": TARGET, "unsafe_actions": 0, "stale_actions": 0,

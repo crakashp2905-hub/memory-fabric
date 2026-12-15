@@ -2,8 +2,8 @@ import unittest
 
 from benchmarks.completeness_data import SPLITS, digest, generate
 from benchmarks.evidence_completeness import evaluate, run_seed, validate_threshold_registration
-from memory_fabric import MemoryFabric
-from memory_fabric.evidence_completeness import exhaustive
+from memgovfabric import MemoryFabric
+from memgovfabric.evidence_completeness import exhaustive
 
 
 class EvaluationTests(unittest.TestCase):

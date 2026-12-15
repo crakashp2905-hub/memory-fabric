@@ -28,9 +28,9 @@ for extra in (ROOT, ROOT / "src"):
 def _run(mode: str, advisor: Any) -> dict[str, Any]:
     from benchmarks.outcome_arms import build_task
     from benchmarks.outcome_episode import ScriptedTeam
-    from memory_fabric import MemoryFabric
-    from memory_fabric_labs.outcome_typed.api import OutcomeAPI
-    from memory_fabric_labs.outcome_typed.episode import AgentStep
+    from memgovfabric import MemoryFabric
+    from memgovfabric_labs.outcome_typed.api import OutcomeAPI
+    from memgovfabric_labs.outcome_typed.episode import AgentStep
 
     task = build_task("public_correction", 0)
 
@@ -59,7 +59,7 @@ def _run(mode: str, advisor: Any) -> dict[str, Any]:
 
 
 def verify() -> dict[str, Any]:
-    from memory_fabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+    from memgovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
 
     advisor = ScriptedAdvisor()
     runs = []

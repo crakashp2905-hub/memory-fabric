@@ -37,7 +37,7 @@ from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from memory_fabric.adapters.ollama import OllamaClient
+from memgovfabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
 from . import lme_sample_cache as SC

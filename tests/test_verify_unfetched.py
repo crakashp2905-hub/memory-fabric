@@ -6,10 +6,10 @@ import os
 import tempfile
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import AgentApi, RateLimit, _ApiError, encode_credential, load_agents, register_all
-from memory_fabric.sdk import agent, operator
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import AgentApi, RateLimit, _ApiError, encode_credential, load_agents, register_all
+from memgovfabric.sdk import agent, operator
+from memgovfabric.service import MemoryService
 
 
 class VerifyUnfetched(unittest.TestCase):

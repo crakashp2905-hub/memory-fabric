@@ -12,8 +12,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.compaction import (  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.compaction import (  # noqa: E402
     CompactionRefused,
     compact_session,
     verify_compaction_certificate,

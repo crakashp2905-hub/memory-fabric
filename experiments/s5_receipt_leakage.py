@@ -46,8 +46,8 @@ ATTRIBUTES = ("activity", "copies", "peers", "dependents")
 
 
 def store() -> Any:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+    from memgovfabric import MemoryFabric
+    from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                    rule_must_be_active,
                                                    rule_restricted_stays_private)
 
@@ -56,9 +56,9 @@ def store() -> Any:
 
 
 def one_recipient(rng: random.Random, n: int) -> dict[str, Any]:
-    from memory_fabric.federation import offer
-    from memory_fabric.model import Scope
-    from memory_fabric.receipts import CorrectionReceipt, ReceiptError, audit, issue
+    from memgovfabric.federation import offer
+    from memgovfabric.model import Scope
+    from memgovfabric.receipts import CorrectionReceipt, ReceiptError, audit, issue
 
     truth = {"activity": rng.randint(0, 300), "copies": rng.randint(1, 3),
              "peers": rng.randint(0, 3), "dependents": rng.randint(0, 3)}

@@ -24,25 +24,25 @@ import urllib.request
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.auditor import Auditor, PROPAGATION_FAILURE
-from memory_fabric.dispatcher import Dispatcher, reconcile
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.auditor import Auditor, PROPAGATION_FAILURE
+from memgovfabric.dispatcher import Dispatcher, reconcile
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.outbox import MAX_ATTEMPTS, now_ms
-from memory_fabric.protocol import (
+from memgovfabric.outbox import MAX_ATTEMPTS, now_ms
+from memgovfabric.protocol import (
     Acknowledgement,
     PropagationState,
     RejectionCode,
     Retraction,
     new_retraction_id,
 )
-from memory_fabric.transport import (
+from memgovfabric.transport import (
     HttpTransport,
     InProcessTransport,
     Peer,
@@ -673,14 +673,14 @@ class TestObservabilityStaysReadOnly(unittest.TestCase):
     every value estimate is computed from."""
 
     def test_the_federation_endpoint_is_not_on_the_observability_server(self) -> None:
-        from memory_fabric.observability import server as observability
+        from memgovfabric.observability import server as observability
 
         source = Path(observability.__file__).read_text(encoding="utf-8")
         self.assertNotIn("federation/retraction", source)
         self.assertNotIn("receive_retraction", source)
 
     def test_the_federation_server_is_a_separate_module(self) -> None:
-        from memory_fabric import transport
+        from memgovfabric import transport
 
         self.assertTrue(hasattr(transport, "build_federation_server"))
 

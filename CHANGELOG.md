@@ -5,6 +5,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Changed
+- **Renamed the project to MemGovFabric.** The Python package is `memgovfabric`
+  (was `memory_fabric`), the research package is `memgovfabric_labs` and the
+  distributions are `memgovfabric` and `memgovfabric-labs`. The command is
+  `memgovfabric`; `memory-fabric` remains as a deprecated alias for the same
+  entry point. The repository moves to `crakashp2905-hub/memgovfabric`, the Helm
+  chart to `deploy/helm/memgovfabric` and the MCP server name to `memgovfabric`.
+  Update imports (`from memgovfabric import MemoryFabric`) and any MCP client
+  configuration that names the server.
+- **Unchanged on purpose:** data and wire identifiers (schema ids such as
+  `memory-fabric-erasure-ledger/1`, the backup format, receipt and incident
+  schemas, the default store file name `memory-fabric.db`, `MEMORY_FABRIC_*`
+  environment variables and the `MemoryFabric` class name). Changing them would
+  invalidate existing stores, backups, receipts and pre-registered results, so
+  they change only with a schema version bump and a migration. The `archive/`
+  directory and recorded results keep their original names.
+- README rewritten around what the product does for a team and how to adopt it.
+
 ### Added
 - Gateway `GET /v1/gateway/metrics`: provider health, outbox depth by state, stale
   namespaces, instrumented agents, and request counts and latency per operation, with
