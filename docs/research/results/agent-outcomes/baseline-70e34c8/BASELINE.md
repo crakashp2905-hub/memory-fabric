@@ -56,7 +56,7 @@ Each is reported at its own evidence type and never pooled with another populati
 | Real-agent execution | `NOT_RUN` | No local model runtime in this environment: `REAL_AGENT_NOT_RUN` / `LOCAL_RUNTIME_UNAVAILABLE` | [preflight](../../../../../research/results/agent-outcomes/baseline-70e34c8/model-preflight.json) |
 | Confirmatory study | `NOT_RUN` | The registration is `DRAFT`, with no confirmatory seeds and sample size 0 | [registration](../../../../../research/prereg/agent-outcome-confirmatory-v1.json) |
 | A6 (CDM) matched arm | `NOT_RUN` | Not run in the matched development comparison | [json](../../../../../research/results/agent-outcome-a5-matched-development.json) |
-| Independent review and pilot | `NOT_RUN` | None exists; the release checklist is NO-GO for external publication | [checklist](../../../../MEMGOVFABRIC_RELEASE_CHECKLIST.md) |
+| Independent review and pilot | `NOT_RUN` | None exists; the release checklist is NO-GO for external publication | [checklist](../../../../MEMORY_FABRIC_RELEASE_CHECKLIST.md) |
 
 ## Non-extrapolation rules
 

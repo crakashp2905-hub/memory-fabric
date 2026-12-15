@@ -121,7 +121,7 @@ CURRENT_STATE = (
     ("docs/AGENT_OUTCOME_EVALUATION.md",
      r"event schema\s+and `SPEC\.md` (?:remain at|are at) `(\d+\.\d+\.\d+)`", "schema"),
     ("deploy/helm/memgovfabric/Chart.yaml", r'(?m)^appVersion:\s*"?(\d+\.\d+\.\d+)', "package"),
-    ("docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md",
+    ("docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md",
      r"memory[-_]fabric-(\d+\.\d+\.\d+)-py3-none-any\.whl", "package"),
 )
 

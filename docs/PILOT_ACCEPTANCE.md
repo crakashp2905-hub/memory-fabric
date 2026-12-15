@@ -1,6 +1,6 @@
 # Pilot acceptance: when a pilot closes the release gate
 
-The release checklist ([MEMGOVFABRIC_RELEASE_CHECKLIST.md](MEMGOVFABRIC_RELEASE_CHECKLIST.md))
+The release checklist ([MEMORY_FABRIC_RELEASE_CHECKLIST.md](MEMORY_FABRIC_RELEASE_CHECKLIST.md))
 asks for "a real pilot" before external publication. This page fixes what that
 means **before** any pilot runs, so the bar cannot move once numbers arrive.
 The operator-facing instructions are [PILOT_KIT.md](PILOT_KIT.md); this page is

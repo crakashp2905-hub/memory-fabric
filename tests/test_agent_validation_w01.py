@@ -198,7 +198,7 @@ class CurrentStateVersions(unittest.TestCase):
         stale = {"docs/AGENT_OUTCOME_EVALUATION.md":
                  "package is version `0.20.0`; the event schema\nand `SPEC.md` remain at `0.14.0`.",
                  "deploy/helm/memgovfabric/Chart.yaml": 'appVersion: "0.14.0"',
-                 "docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md": "dist/memory-fabric-0.14.0-py3-none-any.whl"}
+                 "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md": "dist/memory-fabric-0.14.0-py3-none-any.whl"}
 
         def read(rel: str) -> str:
             return stale.get(rel) or (ROOT / rel).read_text(encoding="utf-8")

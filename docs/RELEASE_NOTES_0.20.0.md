@@ -6,7 +6,7 @@ exact commit, `twine check --strict`, fresh-machine acceptance of the wheel)
 has **not** been run yet; until it has, treat 0.20.0 as unqualified source.
 The latest tagged release is still `v0.11.0`, and nothing is on PyPI.
 Publication still waits on the gates in
-[MEMGOVFABRIC_RELEASE_CHECKLIST.md](MEMGOVFABRIC_RELEASE_CHECKLIST.md).
+[MEMORY_FABRIC_RELEASE_CHECKLIST.md](MEMORY_FABRIC_RELEASE_CHECKLIST.md).
 
 ## Upgrading from 0.19.0
 
