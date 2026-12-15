@@ -226,35 +226,73 @@
       "note": "stdout, JSON and record files covered with a mutation check; stderr, exceptions, dashboard and telemetry not yet"
     },
     "CP02-04": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/independence.py",
         "src/memory_fabric/dependence.py"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_laundering.py",
+        "tests/test_independence.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/independence.py",
+        "CHANGELOG.md"
+      ],
+      "note": "Rewording, untrusted exposure and imports cannot raise authority or corroboration; unrecognised equivalence is unknown and not counted. One policy question (authors exposed to a withdrawn premise) is open for the owner; it does not change this behaviour. CI green on all 43 jobs at this sha."
     },
     "CP02-05": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/actions.py",
         "docs/ACTION_GRANT_BINDING.md"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_action_contract.py"
+      ],
+      "evidence": [
+        "docs/ACTION_GRANT_BINDING.md"
+      ],
+      "note": "Exact-action grants, voiding by a corrected premise, use-once across restarts, approval scope and ambiguity of external effects are tested. CI green on all 43 jobs at this sha."
     },
     "CP02-06": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/outbox.py",
         "src/memory_fabric/correction.py"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_correction_paths.py",
+        "tests/test_restore_erasure_reconciliation.py"
+      ],
+      "evidence": [
+        "docs/RUNBOOKS.md",
+        "CHANGELOG.md"
+      ],
+      "note": "Correction survives restore from a pre-correction backup (erasure ledger format 2) and concurrent or cross-process corrections. CI green on all 43 jobs at this sha."
     },
     "CP02-07": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/governance/erasure.py"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_erasure_surfaces.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "evidence": [
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md",
+        "CHANGELOG.md"
+      ],
+      "note": "Erasure checked across exports, show, lineage, search and the ledger; derived conclusions are listed for review, not silently erased; backups only within documented custody limits. CI green on all 43 jobs at this sha."
     },
     "CP02-08": {
       "status": "NOT_STARTED",
@@ -272,20 +310,38 @@
       ]
     },
     "CP02-10": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "class": "REUSE",
       "reuses": [
         ".github/workflows/ci.yml",
         "deploy/helm"
-      ]
+      ],
+      "verified_sha": "",
+      "tests": [
+        "tests/test_capability_registry.py"
+      ],
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "note": "CI builds the wheel and sdist, installs both into fresh environments and runs Python 3.11-3.13 on Linux, macOS and Windows with Postgres and crypto jobs; a tag-to-tag migration, Docker/Helm install and rollback run are not recorded as executed"
     },
     "CP02-11": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/product/CAPABILITY_REGISTRY.md",
         "README.md"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_capability_registry.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "evidence": [
+        "product/capabilities.json",
+        "docs/CONTROL_CENTER.md"
+      ],
+      "note": "README, claims, registry and Control Center limits reconciled by tools/check_product_claims.py and tests. CI green on all 43 jobs at this sha."
     },
     "CP02-12": {
       "status": "BLOCKED_EXTERNAL",
