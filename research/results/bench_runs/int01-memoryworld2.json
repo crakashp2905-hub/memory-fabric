@@ -26,7 +26,7 @@
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/memoryworld2.py": "affaaf4c4b255a1c947a5b80449104c5c0d27c3a10b4c846c8680838dbcd939d"
+  "benchmarks/memoryworld2.py": "6bdd9ff4e09ed4aff4cc6e69780616adfc2ce773d55665ad062daaec135c2865"
  },
  "model": {
   "id": null,
@@ -34,7 +34,7 @@
  },
  "prereg": null,
  "reason": "descriptive: functional check of bitemporal answers, no improvement claim",
- "repo_commit": "242c4f0d8eb0",
+ "repo_commit": "133fee09717c",
  "results": {
   "accuracy": {
    "believed:bitemporal": 1.0,
@@ -58,7 +58,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "242c4f0d8eb0630296d0cb2ab7e747b4442ebb79",
+  "commit": "133fee09717cb4c5bd79d53d5329c16f850b3a61",
   "dirty": false
  },
  "suite": "INT-01",
