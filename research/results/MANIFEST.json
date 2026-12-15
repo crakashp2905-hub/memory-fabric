@@ -2929,10 +2929,10 @@
   {
    "experiment_id": "int01-memoryworld2",
    "file": "research/results/int01-memoryworld2.json",
-   "file_sha256": "4db086a792b2871bbf85f3cf8e8f7bdb3c3168ac54db9b5a6d0acb836e8df882",
+   "file_sha256": "263f9db8b6abf70757c1bb278f59fa2558e0b9073cee3ba0a3f7d3457df8e808",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "242c4f0d8eb0",
+   "git_sha": "133fee09717c",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
