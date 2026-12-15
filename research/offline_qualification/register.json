@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "92f91997dd412db2cc2056bece07caa505ee977e",
+    "commit": "39fa9a0dfb676dfc51fdc94008678bb38a8a3ee7",
     "dirty": true
   },
   "summary": {
@@ -1200,7 +1200,7 @@
         "research/results/e5-02-typed-wheel.json"
       ],
       "evidence_digests": {
-        "pyproject.toml": "7286f59dbdddb02ce6d3cd57bbe7705c94babfbe50b9fe2aad2533455d1e4514",
+        "pyproject.toml": "e5ed1bc607b4698962a1af91881ec50a337a7a48eccac1226ecd49368aaca39c",
         "src/memgovfabric/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tools/check_typed_consumer.py": "2dae83fccf2bdeac4ca6f4d4a0a5ec80560b8e140039ed27e3b6236678d0115b",
         "research/results/e5-02-typed-wheel.json": "3febfdbc6836f95ffabe218180755ca618f787ba012dfd89153d34925b15da8c"
@@ -1377,7 +1377,7 @@
       ],
       "evidence_digests": {
         "docs/HISTORICAL_COMPATIBILITY_FIXTURES.md": "4e402388348c88ccc29b807cc56eb098e67c12ce0eea9f74e0ab48c17d0beb5f",
-        "tests/data/historical/manifest.json": "78c1a5a1c52b45b08ea9f1fb01ef378c8c586a79def70adcd6cfafe1b5ee4bed",
+        "tests/data/historical/manifest.json": "aafa444e19b85563365f04b54030bb212894710b1bd986f0fd304ba024d2484c",
         "tests/data/historical/v0.11.0.db.gz": "035b498977fa342b7cb64963d636fafe7e173f4f709f0b0c582cebd95cb8c9db",
         "tests/test_historical_fixtures.py": "c4ff15071e801a84ed6b7f2a2f35bb9ca7be2a399740cc6158c7163722c45950",
         "tests/test_version_skew.py": "2c9377624766cad9510f419105cb3e2dd93925529e2f85e749d0cc1ef6a5a3d3",
@@ -2858,7 +2858,7 @@
       ],
       "evidence_digests": {
         "docs/SPEC.md": "5bfca3c724cd261739f6f8c98defab20a4712154ad30cf0cd49284cf32b23348",
-        "pyproject.toml": "7286f59dbdddb02ce6d3cd57bbe7705c94babfbe50b9fe2aad2533455d1e4514",
+        "pyproject.toml": "e5ed1bc607b4698962a1af91881ec50a337a7a48eccac1226ecd49368aaca39c",
         "src/memgovfabric/model.py": "6e23bade8cb549468f54b42861c4d600d5815b4a3817ce720b3a67f8ba43cf13",
         "src/memgovfabric/decision_records.py": "90755864ebb3a726c0bb86bfeeb420e187307ebe75b3e8f1ea4585de584d7b49",
         "src/memgovfabric/__init__.py": "b2dc1f2a763a3225071402b1bee8e40c75853d607fe0ef78c8735ce25cf43e55",
@@ -6042,7 +6042,7 @@
         "research/results/h5-01-normalize-sdist-tests.xml"
       ],
       "evidence_digests": {
-        "pyproject.toml": "7286f59dbdddb02ce6d3cd57bbe7705c94babfbe50b9fe2aad2533455d1e4514",
+        "pyproject.toml": "e5ed1bc607b4698962a1af91881ec50a337a7a48eccac1226ecd49368aaca39c",
         "uv.lock": "e4a60635358a1e93eb2c42210548240acd5d2cc2ee430a03ff7d1aa53d1db18d",
         "tools/dependency_provenance.py": "a143477498db38cc084b783a8804d3cbf08bc499169af1e1a2f47c1a6f7a0780",
         "tools/normalize_sdist.py": "ff228e405c35dc192fc2e06fe263dda738b676fe4d6abc0d34b65e4ec882033f",
@@ -6345,7 +6345,7 @@
       ],
       "evidence_digests": {
         "examples/getting_started.py": "0ef34bdc18c23c00e486a2e9ef8f1bcf456776837559be43aecaec109854af71",
-        "docs/QUICKSTART.md": "c08da92ae99d53259b4088773f287e6bf9153cb609e2e745f0db0f1e13e4930b",
+        "docs/QUICKSTART.md": "c6380908eb3d2287c7c3d19fd49ca37348a1d9e17ef2fad87f79cd5bf21547e6",
         "tests/test_examples_run.py": "afcf679a7cfecb6ab099135ee5520188e0698f82fb7a30c34c3500bf3e0aac30",
         "research/results/p1-01-example-tests.json": "a321bef3b32ef5af52307b31945751b51707109a58420970d3253fa389315333",
         "research/results/p1-01-example-tests.txt": "720ab82165d56986c2b99b4dd8982d0cf1954531477da94526094238c1797e7f",
@@ -6597,7 +6597,7 @@
         "src/memgovfabric/offline.py": "9d4de6fd6339ea2a50e494e3d3f33e142461f2f682d1167051f01ce08908337d",
         "examples/quickstart.py": "44564434e5e8fec1f6ab0b62e02c53dbc33312810c3de3b6f230149c894d375a",
         "tests/test_quickstart.py": "ee150875f76b9e425d95719b02d1f8baced7a7af0d169dafdcc540d6c563227d",
-        "docs/QUICKSTART.md": "c08da92ae99d53259b4088773f287e6bf9153cb609e2e745f0db0f1e13e4930b",
+        "docs/QUICKSTART.md": "c6380908eb3d2287c7c3d19fd49ca37348a1d9e17ef2fad87f79cd5bf21547e6",
         "docs/API.md": "ef81ae0ad1a6cffbbff9214e520d50324186ae79bb8117931143fe2604c16653",
         "docs/API_INVENTORY.json": "ddde30d48a87063f6156f48ef9a0cb8615c982824f50499d0caf7b3c59a3e353",
         "research/results/p1-08-offline-mode.json": "38e09bfff04575eb39bcc32c678766f53dde4037318d4a28ebd1e2cc26ce68b1",

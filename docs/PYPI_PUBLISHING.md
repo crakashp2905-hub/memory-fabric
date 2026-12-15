@@ -1,7 +1,7 @@
 # MemGovFabric publishing
 
 **NO-GO for publication.** Nothing has been uploaded, no release tag has been
-created. The owner approved the GitHub rename to `crakashp2905-hub/memgovfabric`;
+created. The owner approved the GitHub rename to `crakashp2905-hub/memorygovfabric`;
 that rename and the About update are complete. Index accounts remain unchanged.
 
 ## Name investigation — 29 October 2026

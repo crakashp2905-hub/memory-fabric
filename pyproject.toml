@@ -62,11 +62,11 @@ memgovfabric = "memgovfabric.cli:main"
 memory-fabric = "memgovfabric.cli:main"
 
 [project.urls]
-Repository = "https://github.com/crakashp2905-hub/memgovfabric"
-Documentation = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/docs/README.md"
-Changelog = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/CHANGELOG.md"
-Issues = "https://github.com/crakashp2905-hub/memgovfabric/issues"
-Security = "https://github.com/crakashp2905-hub/memgovfabric/blob/main/SECURITY.md"
+Repository = "https://github.com/crakashp2905-hub/memorygovfabric"
+Documentation = "https://github.com/crakashp2905-hub/memorygovfabric/blob/main/docs/README.md"
+Changelog = "https://github.com/crakashp2905-hub/memorygovfabric/blob/main/CHANGELOG.md"
+Issues = "https://github.com/crakashp2905-hub/memorygovfabric/issues"
+Security = "https://github.com/crakashp2905-hub/memorygovfabric/blob/main/SECURITY.md"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

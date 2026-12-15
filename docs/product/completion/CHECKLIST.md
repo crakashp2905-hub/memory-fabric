@@ -301,8 +301,8 @@ A synthetic maintenance policy is imported into an existing memory provider. Thr
 ### Source anchors
 
 - User-supplied product vision: `Pasted markdown.md` (ten capabilities and provider-neutral control plane).
-- Repository baseline: https://github.com/crakashp2905-hub/memgovfabric/tree/338e759864c70320b8cf4d60ac40ac722e75321c
-- Existing release checklist: https://github.com/crakashp2905-hub/memgovfabric/blob/main/docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md
-- Supported scope: https://github.com/crakashp2905-hub/memgovfabric/blob/main/docs/SUPPORTED_SCOPE.md
-- Product fit: https://github.com/crakashp2905-hub/memgovfabric/blob/main/docs/product/WHEN_TO_USE_MEMORY_FABRIC.md
-- LV2/LV3: https://github.com/crakashp2905-hub/memgovfabric/tree/main/docs/research/results
+- Repository baseline: https://github.com/crakashp2905-hub/memorygovfabric/tree/338e759864c70320b8cf4d60ac40ac722e75321c
+- Existing release checklist: https://github.com/crakashp2905-hub/memorygovfabric/blob/main/docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md
+- Supported scope: https://github.com/crakashp2905-hub/memorygovfabric/blob/main/docs/SUPPORTED_SCOPE.md
+- Product fit: https://github.com/crakashp2905-hub/memorygovfabric/blob/main/docs/product/WHEN_TO_USE_MEMORY_FABRIC.md
+- LV2/LV3: https://github.com/crakashp2905-hub/memorygovfabric/tree/main/docs/research/results

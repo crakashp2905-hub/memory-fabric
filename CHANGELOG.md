@@ -10,7 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (was `memory_fabric`), the research package is `memgovfabric_labs` and the
   distributions are `memgovfabric` and `memgovfabric-labs`. The command is
   `memgovfabric`; `memory-fabric` remains as a deprecated alias for the same
-  entry point. The repository moves to `crakashp2905-hub/memgovfabric`, the Helm
+  entry point. The repository moves to `crakashp2905-hub/memorygovfabric`, the Helm
   chart to `deploy/helm/memgovfabric` and the MCP server name to `memgovfabric`.
   Update imports (`from memgovfabric import MemoryFabric`) and any MCP client
   configuration that names the server.

@@ -6,7 +6,7 @@ MemGovFabric sits between your AI agents and what they remember. Every memory
 carries its source. A wrong one is withdrawn everywhere it spread. And no agent
 acts on evidence that stopped being true.
 
-[![CI](https://github.com/crakashp2905-hub/memgovfabric/actions/workflows/ci.yml/badge.svg)](https://github.com/crakashp2905-hub/memgovfabric/actions/workflows/ci.yml)
+[![CI](https://github.com/crakashp2905-hub/memorygovfabric/actions/workflows/ci.yml/badge.svg)](https://github.com/crakashp2905-hub/memorygovfabric/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
@@ -146,8 +146,8 @@ models; it does not replace them.
 **1. Install and initialise**
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memgovfabric.git
-cd memgovfabric
+git clone https://github.com/crakashp2905-hub/memorygovfabric.git
+cd memorygovfabric
 pip install .
 memgovfabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
 ```

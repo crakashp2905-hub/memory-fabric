@@ -128,7 +128,7 @@ def provenance(wheels: list[Path], *, command: str, commit: str | None = None,
         "predicateType": "https://slsa.dev/provenance/v1",
         "predicate": {
             "buildDefinition": {
-                "buildType": "https://github.com/crakashp2905-hub/memgovfabric/tools/sbom.py@v1",
+                "buildType": "https://github.com/crakashp2905-hub/memorygovfabric/tools/sbom.py@v1",
                 "externalParameters": {"command": command},
                 "internalParameters": {"python": platform.python_version(),
                                        "platform": platform.platform()},

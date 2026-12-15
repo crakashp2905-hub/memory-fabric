@@ -34,8 +34,8 @@ Windows with Python 3.11 to 3.13.
 ## 1. Install (1 minute)
 
 ```bash
-git clone https://github.com/crakashp2905-hub/memgovfabric.git
-cd memgovfabric
+git clone https://github.com/crakashp2905-hub/memorygovfabric.git
+cd memorygovfabric
 pip install .
 memgovfabric init ./memory --mode personal     # or team (default), or regulated
 ```
