@@ -11,8 +11,8 @@ from tests.test_gateway_serving import Http
 
 class GatewayMetrics(Http):
     def test_metrics_report_requests_latency_health_and_queue(self) -> None:
-        secret = "refund limit is 500 for account 4417"
-        self.call("write", {"content": secret, "idempotency_key": "k1"}, self.bot)
+        text = "refund limit is 500 for account 4417"
+        self.call("write", {"content": text, "idempotency_key": "k1"}, self.bot)
         self.call("search", {"query": "refund"}, self.bot)
         self.call("search", {"query": "refund"})  # unauthenticated: counted as 401
         status, m, text = self.call("metrics", cred=self.bot, method="GET")
