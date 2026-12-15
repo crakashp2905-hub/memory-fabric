@@ -209,21 +209,40 @@
       "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW §7"
     },
     "CP02-02": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/adapters/transcripts.py",
         "tests/test_adapters.py"
       ],
-      "note": "F24 fixed for transcripts; repeated imports, cross-tenant ids and rotation not yet tested"
+      "note": "Repeated imports, explicit origins, the same external ids in two tenants, source rotation and ordinary role prompts are each tested: a flagged transcript discredits its own origin in its own tenant only and unaffected history stays retrievable and trusted. CI green on all jobs at this sha; tests unchanged since.",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_f24_isolation.py",
+        "tests/test_adapters.py"
+      ],
+      "evidence": [
+        "src/memory_fabric/adapters/transcripts.py",
+        "docs/SECURITY_REVIEW.md"
+      ]
     },
     "CP02-03": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "tests/test_cli_redaction.py"
       ],
-      "note": "stdout, JSON and record files covered with a mutation check; stderr, exceptions, dashboard and telemetry not yet"
+      "note": "A stored secret is absent from CLI stdout and record files, error paths and exceptions, dashboard API views, incident and blast-radius exports and DEBUG telemetry; controls show the secret is really stored and that the check fails with the scrubber disabled. CI green on all jobs at this sha; tests unchanged since.",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_redaction_surfaces.py",
+        "tests/test_cli_redaction.py",
+        "tests/test_personal_data_redaction.py"
+      ],
+      "evidence": [
+        "docs/SECURITY_REVIEW.md",
+        "docs/CLI.md"
+      ]
     },
     "CP02-04": {
       "status": "DONE",
