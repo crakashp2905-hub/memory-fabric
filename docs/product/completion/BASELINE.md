@@ -30,3 +30,7 @@ jobs run the whole check.
 
 This page records where the baseline inputs are. It makes no claim about their
 contents beyond the two hashes above.
+
+## Commit ids cited before the history rewrite
+
+The repository history was rewritten once to change authorship (see the changelog). Trees are identical for every rewritten commit, but the commit ids differ. Ids cited in the ledger, recorded results and this page are the pre-rewrite ids; `COMMIT_MAP.json` in this directory maps each to its replacement, and the checks that resolve a cited id (`tools/completion_ledger.py`, `tools/checklist_ledger.py`, `tools/vega_ledger.py`, `tools/validate_nmo_evidence.py`, `benchmarks/provenance.py`) go through `benchmarks/commit_map.py`.

@@ -36,6 +36,14 @@ executable evidence.
 
 from __future__ import annotations
 
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+from benchmarks.commit_map import resolve as _resolve  # noqa: E402
+
 import argparse
 import json
 import re
@@ -97,7 +105,7 @@ def init(spec: dict[str, Any]) -> dict[str, Any]:
 
 
 def _is_ancestor(sha: str) -> bool:
-    result = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], cwd=ROOT,
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", _resolve(sha), "HEAD"], cwd=ROOT,
                             capture_output=True, check=False)
     return result.returncode == 0
 

@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   invalidate existing stores, backups, receipts and pre-registered results, so
   they change only with a schema version bump and a migration. The `archive/`
   directory and recorded results keep their original names.
+- **History rewritten** to remove the AI assistant as author, committer and co-author. Only author, committer and message trailers changed; every rewritten commit has a tree identical to the commit it replaced, so every commit id cited before the rewrite is now mapped to its replacement in `docs/product/completion/COMMIT_MAP.json`, and the ledger, benchmark and evidence checks resolve cited ids through it. Clones made before the rewrite must be re-cloned.
 - README rewritten around what the product does for a team and how to adopt it.
 
 ### Added

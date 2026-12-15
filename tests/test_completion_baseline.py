@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from benchmarks.commit_map import resolve
+
 import hashlib
 import re
 import subprocess
@@ -32,7 +34,7 @@ class Baseline(unittest.TestCase):
             self.assertTrue((ROOT / path).exists(), path)
 
     def test_the_pin_is_an_ancestor_and_the_lockfile_hash_matches(self) -> None:
-        pin = self.pin()
+        pin = resolve(self.pin())
         if _git("cat-file", "-e", f"{pin}^{{commit}}").returncode != 0:
             self.skipTest("shallow clone: the pinned commit is not present")
         self.assertEqual(_git("merge-base", "--is-ancestor", pin, "HEAD").returncode, 0)

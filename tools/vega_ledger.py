@@ -20,6 +20,14 @@ is refused.
 
 from __future__ import annotations
 
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+from benchmarks.commit_map import resolve as _resolve  # noqa: E402
+
 import hashlib
 import json
 import re
@@ -134,10 +142,10 @@ def validate(ledger: dict[str, Any], spec: dict[str, Any], history: bool = False
             if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
                 problems.append(f"{tid}: {status} needs a 40-hex verified_sha")
             elif history:
-                if _git("merge-base", "--is-ancestor", sha, "HEAD").returncode != 0:
+                if _git("merge-base", "--is-ancestor", _resolve(sha), "HEAD").returncode != 0:
                     problems.append(f"{tid}: {sha[:7]} is not an ancestor of HEAD")
                 for rel in [*evidence, *{t.split('::')[0] for t in tests}]:
-                    if _git("cat-file", "-e", f"{sha}:{rel}").returncode != 0:
+                    if _git("cat-file", "-e", f"{_resolve(sha)}:{rel}").returncode != 0:
                         problems.append(f"{tid}: {rel} is not in {sha[:7]}")
         if status == "MODEL_VALIDATED":
             result = entry.get("model_result", "")
