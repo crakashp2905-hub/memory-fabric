@@ -541,10 +541,10 @@
   {
    "experiment_id": "cp05-incident-scenarios",
    "file": "research/results/cp05-incident-scenarios.json",
-   "file_sha256": "1e36e02e98093fd57d4950fd550c50575f30497ae4ed9c8a405e32bfe5d0c495",
+   "file_sha256": "72dae1607f3b21c98abc07a150ca2e7b537b19e7b3c836d4b8aad213b865b009",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "70f49a4eb82702408fc5e967ea30822062b490a2",
+   "git_sha": "7491c89a36d83e76c4bb8e4f91653a1acadda797",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
@@ -552,20 +552,8 @@
    "prompt_hash": null,
    "seed": null,
    "config": {
-    "families": [
-     "chain",
-     "fanout",
-     "diamond",
-     "offline_peer",
-     "multi_author"
-    ],
-    "seeds": [
-     11,
-     12,
-     13,
-     14,
-     15
-    ]
+    "seed": 20261401,
+    "scenarios": 30
    },
    "cost": null,
    "verdict": null,

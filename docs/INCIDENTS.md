@@ -194,3 +194,17 @@ The blast tab reads the gateway database named by `MEMORY_FABRIC_GATEWAY_DB`, if
 - An exposure means a memory was placed in context. It does not prove the memory was used.
 - Neither workflow decides what is true. They follow the store's recorded dependencies and its correction rules.
 - The Control Center views below read the same functions. They add no edges of their own and change nothing.
+
+## Metrics across a scenario set
+
+`experiments/cp05_incident_scenarios.py` takes 30 seeded incidents (seed 20261401) from open
+to CLOSED: one wrong policy derived by 1 to 5 agents, 0 to 3 gated actions, an optional peer
+that is offline until delivery, and an independent correct branch of 2 to 4 records. The run is
+`research/results/cp05-incident-scenarios.json` (config, seed and commit inside it).
+
+What it measures: scenarios closed, unresolved dependencies at the end, independent records
+withdrawn (false blocks), correction completeness, stale actions refused and valid actions still
+allowed after containment, operator steps, and store time to detect, contain and recover.
+What it does not: store time is time the store spends on this machine with no human think time,
+and operator steps count commands, not effort. It is a scenario set, not a pilot, so it says
+nothing about how long real operators take or how much work they find it.
