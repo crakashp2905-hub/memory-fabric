@@ -1785,7 +1785,7 @@
   },
   {
    "file": "research/results/int01-memoryworld2.json",
-   "git_sha": "9260e482e058",
+   "git_sha": "242c4f0d8eb0",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1797,7 +1797,7 @@
   },
   {
    "file": "research/results/int02-federation-world.json",
-   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
+   "git_sha": "75ac6740dab165ac949d3d8df4633104bd126a79",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1810,7 +1810,7 @@
   },
   {
    "file": "research/results/int04-compaction-drilldown.json",
-   "git_sha": "9260e482e058",
+   "git_sha": "46eda16ae82a",
    "missing": [
     "dataset_digest",
     "model_id",
