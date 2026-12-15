@@ -421,11 +421,17 @@
       ]
     },
     "CP03-04": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "checkpoint/resume, incremental reuse, stable ids, rate limit, cancel and deadline done; memory grows with record count (compact index, no content) -- see SCANNER_THROUGHPUT.md, not bounded",
+      "note": "checkpoint/resume, incremental reuse, stable ids, rate limit, cancel and deadline done; memory is bounded in --spill mode (peak RSS 224 MB at both 100k and 1M records, versus 349 MB and 1816 MB in memory) and a spilled scan finds exactly the findings an in-memory scan finds (tests/test_scanner.py). Spill is opt-in: the default mode's memory still grows with record count",
       "tests": [
         "tests/test_scanner.py"
+      ],
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668",
+      "evidence": [
+        "docs/SCANNER_THROUGHPUT.md",
+        "research/results/cp03-scanner-throughput-spill.json",
+        "research/results/cp03-scanner-throughput-memory.json"
       ]
     },
     "CP03-05": {
