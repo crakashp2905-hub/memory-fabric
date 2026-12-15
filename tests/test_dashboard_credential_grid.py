@@ -28,7 +28,7 @@ def _routes() -> list[str]:
 
 
 class DashboardGrid(ServerCase):
-    AUTH = AuthConfig(token=TOKEN, allowed_hosts=default_allowed_hosts("127.0.0.1"))
+    AUTH = AuthConfig(TOKEN, allowed_hosts=default_allowed_hosts("127.0.0.1"))
 
     def test_the_grid_is_not_empty(self) -> None:
         self.assertGreaterEqual(len(_routes()), 30)
