@@ -17,6 +17,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   text or ids (CP14-07, partly: queue, provider health, coverage and latency are not yet exported).
 
 ### Security
+- `/federation/reconcile` authorised a caller by a claimed `store_id` in the body with no
+  signature, so an unsigned request naming a registered peer received retraction metadata
+  (ids, versions, sequence, requester). It now requires a body signature over the asker and
+  `since_sequence`; unknown, unsigned and wrong-key callers get the same 401. The client
+  gains `HttpTransport.fetch_retractions` (CP14-05).
 - A request body of a few thousand open brackets raised `RecursionError` in the agent
   API, the gateway and the federation transport, which only caught `ValueError`:
   the connection dropped with no answer. Bodies now go through

@@ -293,6 +293,32 @@ class HttpTransport:
         except (urllib.error.URLError, OSError) as exc:
             raise TransportError(f"cannot reach {recipient_store_id}: {exc}") from exc
 
+    def fetch_retractions(self, peer_store_id: str, since_sequence: int = -1) -> list[Retraction]:
+        """Ask a peer which retractions it has issued since `since_sequence`.
+
+        The request is signed with the peer's key, so the peer can tell this is
+        the store it is configured to answer. A signed request can be replayed
+        by anyone who captured it; the answer is retraction metadata only, and
+        transport confidentiality is the deployment's TLS.
+        """
+        peer = self.registry.get(peer_store_id)
+        if peer is None:
+            raise TransportError(f"no peer configured for {peer_store_id}", permanent=True)
+        asked = {"store_id": self.origin_store_id, "since_sequence": since_sequence}
+        body = json.dumps({**asked, "signature": sign_body(asked, peer.key, peer.key_id)}
+                          ).encode("utf-8")
+        request = urllib.request.Request(_peer_url(peer, "/federation/reconcile"), data=body,
+                                         headers={"Content-Type": "application/json"},
+                                         method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:  # scheme checked by require_http_url  # nosec B310
+                payload = json.load(response)
+        except urllib.error.HTTPError as exc:
+            raise TransportError(f"reconcile refused: {exc.code}", permanent=exc.code < 500) from exc
+        except (urllib.error.URLError, OSError) as exc:
+            raise TransportError(f"cannot reach {peer_store_id}: {exc}") from exc
+        return [Retraction.from_json(r) for r in payload.get("retractions", [])]
+
     def send(self, recipient_store_id: str, retraction: Retraction) -> Acknowledgement:
         peer = self.registry.get(recipient_store_id)
         if peer is None:
@@ -570,18 +596,29 @@ def build_federation_server(
                 return
 
             asker = str(body.get("store_id", ""))
-            if registry.get(asker) is None:
+            asked = {"store_id": asker, "since_sequence": body.get("since_sequence", -1)}
+            signature = body.get("signature") or {}
+            key = registry.key_for(asker, signature.get("key_id")
+                                   if isinstance(signature, Mapping) else None)
+            if key is None or not isinstance(signature, Mapping) or not verify_body(
+                    asked, signature, key):
                 # A code and nothing else, which is also what the retraction
-                # path now returns. An unknown peer must not be able to tell
-                # "no such store here" from "that store exists but you are not
-                # it" — the registry is the authorisation boundary, and a
-                # distinguishable refusal would make it an enumeration oracle.
+                # path returns. An unknown peer, a known peer that did not sign
+                # and a known peer with the wrong key all get this one answer:
+                # naming a registered store is not authentication (a store id is
+                # not a secret), and a distinguishable refusal would make the
+                # registry an enumeration oracle.
                 self._reply(
                     HTTPStatus.UNAUTHORIZED,
                     {"rejection_code": RejectionCode.UNAUTHORIZED.value},
                 )
                 return
-            since = int(body.get("since_sequence", -1))
+            try:
+                since = int(asked["since_sequence"])
+            except (TypeError, ValueError):
+                self._reply(HTTPStatus.BAD_REQUEST,
+                            {"rejection_code": RejectionCode.MALFORMED.value})
+                return
             with _store_lock(fabric):
                 payload = {
                     "store_id": fabric.store_id,
