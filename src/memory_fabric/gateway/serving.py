@@ -28,6 +28,9 @@ __stability__ = "experimental"
 
 import json
 import sqlite3
+import threading
+import time
+from collections import Counter
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,7 +46,7 @@ MAX_BODY = 64 * 1024
 """Largest request body accepted, in bytes."""
 
 POST_OPS = ("write", "update", "correct", "search", "reconcile", "retry", "mode")
-GET_OPS = ("coverage", "outbox")
+GET_OPS = ("coverage", "outbox", "metrics")
 
 _REFUSAL_STATUS = {
     "unauthenticated": HTTPStatus.UNAUTHORIZED,
@@ -82,27 +85,67 @@ def _int(body: Mapping[str, Any], key: str, default: int | None = None) -> int:
     return value
 
 
+class RequestStats:
+    """Request counts and latency per operation. Holds no content, id or credential.
+
+    Operation names outside the served set are folded into ``unknown`` so a
+    caller cannot grow the label set.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.requests: Counter[tuple[str, int]] = Counter()
+        self.seconds_sum: dict[str, float] = {}
+        self.seconds_max: dict[str, float] = {}
+
+    def record(self, op: str, status: int, seconds: float) -> None:
+        label = op if op in POST_OPS + GET_OPS else "unknown"
+        with self._lock:
+            self.requests[(label, int(status))] += 1
+            self.seconds_sum[label] = self.seconds_sum.get(label, 0.0) + seconds
+            self.seconds_max[label] = max(self.seconds_max.get(label, 0.0), seconds)
+
+    def snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "requests": [{"op": o, "status": s, "count": n}
+                             for (o, s), n in sorted(self.requests.items())],
+                "latency_seconds_sum": {k: round(v, 6) for k, v in sorted(self.seconds_sum.items())},
+                "latency_seconds_max": {k: round(v, 6) for k, v in sorted(self.seconds_max.items())},
+            }
+
+
 class GatewayApi:
     """Maps one authenticated request to one gateway operation."""
 
     def __init__(self, gateway: MemoryGateway) -> None:
         self.gateway = gateway
+        self.stats = RequestStats()
 
     def handle(self, op: str, bearer: str | None,
                body: Mapping[str, Any]) -> tuple[HTTPStatus, dict[str, Any]]:
         from ..agent_api import decode_credential
 
+        started = time.monotonic()
         try:
             if not bearer:
                 raise IdentityError("no credential")
             credential = decode_credential(bearer)
         except IdentityError:
+            self.stats.record(op, int(HTTPStatus.UNAUTHORIZED), time.monotonic() - started)
             return HTTPStatus.UNAUTHORIZED, _unauthenticated()
         return self.call(op, credential, body)
 
     def call(self, op: str, credential: Any,
              body: Mapping[str, Any]) -> tuple[HTTPStatus, dict[str, Any]]:
         """`handle` for a caller that already holds a decoded credential."""
+        started = time.monotonic()
+        status, payload = self._call(op, credential, body)
+        self.stats.record(op, int(status), time.monotonic() - started)
+        return status, payload
+
+    def _call(self, op: str, credential: Any,
+              body: Mapping[str, Any]) -> tuple[HTTPStatus, dict[str, Any]]:
         try:
             return HTTPStatus.OK, self._dispatch(op, credential, body)
         except IdentityError:
@@ -160,11 +203,55 @@ class GatewayApi:
         if op == "coverage":
             g.authenticate(credential, "read")
             return g.coverage()
+        if op == "metrics":
+            g.authenticate(credential, "read")
+            return gateway_metrics(g, self.stats)
         if op == "outbox":
             g.authenticate(credential, "administer")
             return {"contract": CONTRACT_VERSION, "rows": g.outbox()}
         raise RequestError(HTTPStatus.NOT_FOUND, {"contract": CONTRACT_VERSION,
                                                   "error": "unknown_operation", "detail": op})
+
+
+def gateway_metrics(gateway: MemoryGateway, stats: RequestStats) -> dict[str, Any]:
+    """Queue depth, provider health, coverage and request latency; no content or ids."""
+    cov = gateway.coverage()
+    return {
+        "contract": CONTRACT_VERSION,
+        "mode": cov["mode"],
+        "provider_healthy": bool(cov["provider_healthy"]),
+        "outbox_depth": {k: int(v) for k, v in sorted(cov["outbox"].items())},
+        "instrumented_agents": len(cov["instrumented_agents"]),
+        "never_synced": bool(cov["never_synced"]),
+        "stale_namespaces": sum(1 for v in cov["stale"].values() if v),
+        "unknown_external_records": sum(cov["unknown_external_records"].values()),
+        **stats.snapshot(),
+    }
+
+
+def render_gateway_metrics(m: Mapping[str, Any]) -> str:
+    """The `gateway_metrics` snapshot as Prometheus text exposition."""
+    lines = [
+        "# TYPE mf_gateway_provider_healthy gauge",
+        f"mf_gateway_provider_healthy {1 if m['provider_healthy'] else 0}",
+        "# HELP mf_gateway_outbox_depth Provider deliveries by state.",
+        "# TYPE mf_gateway_outbox_depth gauge",
+        *(f'mf_gateway_outbox_depth{{state="{k}"}} {v}' for k, v in m["outbox_depth"].items()),
+        "# TYPE mf_gateway_stale_namespaces gauge",
+        f"mf_gateway_stale_namespaces {m['stale_namespaces']}",
+        "# TYPE mf_gateway_instrumented_agents gauge",
+        f"mf_gateway_instrumented_agents {m['instrumented_agents']}",
+        "# TYPE mf_gateway_requests_total counter",
+        *(f'mf_gateway_requests_total{{op="{r["op"]}",status="{r["status"]}"}} {r["count"]}'
+          for r in m["requests"]),
+        "# TYPE mf_gateway_request_seconds_sum counter",
+        *(f'mf_gateway_request_seconds_sum{{op="{k}"}} {v}'
+          for k, v in m["latency_seconds_sum"].items()),
+        "# TYPE mf_gateway_request_seconds_max gauge",
+        *(f'mf_gateway_request_seconds_max{{op="{k}"}} {v}'
+          for k, v in m["latency_seconds_max"].items()),
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def _unauthenticated() -> dict[str, Any]:

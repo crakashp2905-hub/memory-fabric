@@ -2163,12 +2163,14 @@
       "reuses": [
         "src/memory_fabric/observability/metrics.py"
       ],
-      "note": "store metrics now cover operations, corrections, refusals, actions and withdrawals without content or ids (tests/test_metrics.py); gateway queue depth, provider health, scan coverage and request latency are not yet exported",
+      "note": "store metrics cover operations, corrections, refusals, actions and withdrawals (tests/test_metrics.py); the gateway now exports provider health, outbox depth, staleness, coverage counts and per-operation request latency without content or ids (tests/test_gateway_metrics.py); agent-API request latency and scanner coverage are not yet exported",
       "tests": [
-        "tests/test_metrics.py"
+        "tests/test_metrics.py",
+        "tests/test_gateway_metrics.py"
       ],
       "evidence": [
-        "src/memory_fabric/observability/metrics.py"
+        "src/memory_fabric/observability/metrics.py",
+        "src/memory_fabric/gateway/serving.py"
       ]
     },
     "CP14-08": {

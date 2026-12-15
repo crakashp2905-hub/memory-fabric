@@ -6,6 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 ## [Unreleased]
 
 ### Added
+- Gateway `GET /v1/gateway/metrics`: provider health, outbox depth by state, stale
+  namespaces, instrumented agents, and request counts and latency per operation, with
+  no content, ids or credentials; `render_gateway_metrics` gives Prometheus text.
+  Unknown operation names fold into one label (CP14-07, partly: agent-API latency and
+  scanner coverage are not yet exported).
 - `/metrics` exposes `mf_operations_total{kind}`: corrections (new versions), support
   recomputations, retractions, incidents opened and changed, grants, authority
   elevations, discredited sources and erasures. Labels are fixed kinds; no memory
