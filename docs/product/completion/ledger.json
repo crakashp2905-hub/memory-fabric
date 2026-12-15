@@ -70,12 +70,30 @@
       "reuses": [
         "uv.lock",
         "docs/STATUS_AT_HEAD.md"
+      ],
+      "note": "The baseline pins the main commit the programme started from and the lockfile's hash at that commit; a test checks the pin is an ancestor of HEAD and the hash matches (it is skipped in a shallow clone, and CI's full-history jobs run it). The other inputs are located, not re-audited here",
+      "tests": [
+        "tests/test_completion_baseline.py"
+      ],
+      "evidence": [
+        "docs/product/completion/BASELINE.md",
+        "uv.lock",
+        "docs/STATUS_AT_HEAD.md"
       ]
     },
     "CP01-02": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "this ledger's class/reuses fields are the inventory"
+      "note": "All 175 tasks carry a class (REUSE 35, EXTEND 27, NEW 112, DEFER 1); every REUSE and EXTEND names existing code and tools/completion_ledger.py --check fails if a named path or test does not exist. The public API surface is inventoried in docs/API_INVENTORY.json. NEW tasks name no existing code by definition",
+      "verified_sha": "074e0a20286b03d11392ea701d4e187ec48e4cbf",
+      "tests": [
+        "tests/test_completion_ledger.py"
+      ],
+      "evidence": [
+        "docs/product/completion/ledger.json",
+        "tools/completion_ledger.py",
+        "docs/API_INVENTORY.json"
+      ]
     },
     "CP01-03": {
       "status": "DONE",
