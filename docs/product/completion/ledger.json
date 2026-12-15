@@ -2142,11 +2142,13 @@
     "CP14-05": {
       "status": "IN_PROGRESS",
       "class": "NEW",
-      "note": "every agent-API and gateway operation is tested with no, forged and revoked credentials (one refusal, log unchanged, control write moves it) in tests/test_public_path_credentials.py, on top of the cross-tenant and access matrices; the dashboard, federation and MCP paths are not yet in the same operation-by-credential grid",
+      "note": "every agent-API and gateway operation is tested with no, forged and revoked credentials (tests/test_public_path_credentials.py), and every dashboard route (read from the server's source) with no credential, a wrong bearer, a wrong cookie, a foreign Host and a foreign Origin, plus write methods (tests/test_dashboard_credential_grid.py); each leaves the log unchanged and has a good-credential control. Federation transport auth is in tests/test_transport_auth.py and MCP is bound to one agent at launch (tests/test_mcp*.py); neither is in the same operation-by-credential grid yet",
       "tests": [
         "tests/test_public_path_credentials.py",
+        "tests/test_dashboard_credential_grid.py",
         "tests/test_cross_tenant_surface_matrix.py",
-        "tests/test_access_matrix.py"
+        "tests/test_access_matrix.py",
+        "tests/test_transport_auth.py"
       ],
       "evidence": [
         "docs/API_INVENTORY.json"
