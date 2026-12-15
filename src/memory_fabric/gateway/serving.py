@@ -126,22 +126,22 @@ class GatewayApi:
                body: Mapping[str, Any]) -> tuple[HTTPStatus, dict[str, Any]]:
         from ..agent_api import decode_credential
 
-        started = time.monotonic()
+        started = time.perf_counter()
         try:
             if not bearer:
                 raise IdentityError("no credential")
             credential = decode_credential(bearer)
         except IdentityError:
-            self.stats.record(op, int(HTTPStatus.UNAUTHORIZED), time.monotonic() - started)
+            self.stats.record(op, int(HTTPStatus.UNAUTHORIZED), time.perf_counter() - started)
             return HTTPStatus.UNAUTHORIZED, _unauthenticated()
         return self.call(op, credential, body)
 
     def call(self, op: str, credential: Any,
              body: Mapping[str, Any]) -> tuple[HTTPStatus, dict[str, Any]]:
         """`handle` for a caller that already holds a decoded credential."""
-        started = time.monotonic()
+        started = time.perf_counter()
         status, payload = self._call(op, credential, body)
-        self.stats.record(op, int(status), time.monotonic() - started)
+        self.stats.record(op, int(status), time.perf_counter() - started)
         return status, payload
 
     def _call(self, op: str, credential: Any,

@@ -22,7 +22,7 @@ class GatewayMetrics(Http):
         self.assertEqual(counts[("write", 200)], 1)
         self.assertEqual(counts[("search", 200)], 1)
         self.assertEqual(counts[("search", 401)], 1)
-        self.assertGreater(m["latency_seconds_sum"]["search"], 0)
+        self.assertGreaterEqual(m["latency_seconds_sum"]["search"], 0)  # coarse clocks (Windows) can read 0
         self.assertIn("outbox_depth", m)
         self.assertGreaterEqual(m["instrumented_agents"], 1)
         # No content, memory id or credential appears in the export.
