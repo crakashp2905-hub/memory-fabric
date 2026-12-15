@@ -6,8 +6,8 @@
     "tasks": 260
   },
   "source": {
-    "commit": "7491c89a36d83e76c4bb8e4f91653a1acadda797",
-    "dirty": true
+    "commit": "e4f1b2cb999ea1c777588113fb952886d6f3b8ca",
+    "dirty": false
   },
   "summary": {
     "counts": {
@@ -7031,7 +7031,7 @@
         "tools/service_health_smoke.py": "30697ff61e53ca9160ee432af67e2f6fb76642d5fad51323983275f4c9d24eb6",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7099,7 +7099,7 @@
         "tests/test_upgrade_preview.py": "90a5d715f66b9a7ec3abf5778815d4077b4582b29c373e6403d15420f2beabfc",
         "docs/UPGRADE_PREVIEW.md": "f70ddff7e01967493918d021f2ecdc8e5e3ceb450e9fbcc03dc54b90bd4b0bb6",
         "docs/CLI.md": "d2315367d61fd4acdb0e44dabe3b3bb30a2a7a01bc58bcd11af072d1de9eeb70",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7167,7 +7167,7 @@
         "tests/test_incident_replay.py": "bab1345b0fdf9590ba93ef84c8bab6510dd773cfde6c9cde7011bf813c6fa7a3",
         "tests/test_control_center_ui.py": "2e1c4c4e359eaaa8d4aaa51f598369b325616a435307a3d4b72648843617ec6a",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {},
@@ -7207,7 +7207,7 @@
         "tools/resource_budget_smoke.py": "9266a01470812752947a3331b598f7e8f873a5c36934b0e80cbb89128f4522ce",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "ae68b51b7959e4cbc34efa226e137b7f49a85c00fe00ae4da3b407c2561042fe",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7262,7 +7262,7 @@
         "tests/test_support_bundle.py": "49cb1dd280bea4ece3219f6ea874cd18e51579318576c4781638f10049ac3c31",
         "docs/SUPPORT_BUNDLE.md": "05f51e86b163bb2c82e10be05e7a79777ccf48f50bcabea2b31bab1c7f9ea8d4",
         "docs/CLI.md": "d2315367d61fd4acdb0e44dabe3b3bb30a2a7a01bc58bcd11af072d1de9eeb70",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897"
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7319,7 +7319,7 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "8cda9f6876f7c461ae8efd7b5739fe6f2870c9fe4e56ce20a9ca198bfdb1d39c",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "examples/poisoning_and_rollback.py": "989dd3faf8c7b4d054d2577d0e7eec5af15eb268c1c5ef4a1e5e6706c4dc9c96",
@@ -7494,7 +7494,7 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "70f813fa9dcde68a595ac5e06d60ad298adbabb694594bf05869b0f75f57dada",
-        "docs/README.md": "3f8ae8cd93179297118270ccbb5359bff2ad308d97b4eaf1205be90a050ec897",
+        "docs/README.md": "6569069590c81eab44d766886f56bc2324f1cefc5d5e1bd39e31cef277042f59",
         "docs/research/results/l1-long-running.md": "1d3606fad24dd2ab2d01c294903803d70a8fc52fd7ea1534549b5a0a26522e71",
         "docs/research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "docs/research/results/master-checklist-http-capacity-v1.md": "f2f279fe44d5c3df15bfd01988dfb548d698e1a6054f08f554d6bb5996872ccf",
