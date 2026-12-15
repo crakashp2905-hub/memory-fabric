@@ -52,12 +52,24 @@
       ]
     },
     "CP00-04": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/decision_router.py"
       ],
-      "note": "standing constraint: Vega shadow/off, CDM advisory"
+      "note": "Vega's advisory modes accept OFF, SHADOW and ADVISORY and refuse QUALIFIED, ON and auto (none is registered as efficacious); a SHADOW run gives the same inspection result as OFF; advice never rewrites the runtime's cause. CDM defaults to shadow, cannot be promoted without its registered evidence, and its dispatch reports are advisory and authorize no effect. Verifying an authorization receipt writes no event and changes no decision",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_vega_recovery.py",
+        "tests/test_outcome_cdm_dispatch.py",
+        "tests/test_authorization_receipt.py",
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "evidence": [
+        "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
+        "labs/src/memory_fabric_labs/outcome_typed/rollout.py",
+        "docs/CONTROL_PLANE.md"
+      ]
     },
     "CP00-05": {
       "status": "IN_PROGRESS",
