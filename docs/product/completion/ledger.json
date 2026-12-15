@@ -2135,8 +2135,17 @@
       "class": "NEW"
     },
     "CP15-07": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_hard_fixture_gates.py"
+      ],
+      "evidence": [
+        "tools/hard_fixture_gates.py",
+        "research/results/hard-fixture-gates.json"
+      ],
+      "note": "300 seeded trials per gate (seed 20261215, run at 6388f262): cross-tenant leaks 0/300, withdrawn retrievals 0/300, unauthorized protected effects 0/300; one-sided 95% upper bound 0.00994 each, not a zero-risk claim. Each gate has a positive control and a mutation that makes it fail. Covers the SDK recall/fetch and the action gate only; HTTP, gateway and MCP paths are covered by other tests, not by this fixture. CI green on all jobs at this sha."
     },
     "CP15-08": {
       "status": "BLOCKED_EXTERNAL",
