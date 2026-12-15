@@ -891,11 +891,19 @@
       ]
     },
     "CP05-13": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "metrics() computed and asserted on one scripted scenario; not measured across a scenario set or a pilot",
+      "note": "Incident metrics measured across a seeded scenario set of 30 incidents (seed 20261401): 30/30 closed, 0 independent memories withdrawn, 30/30 stale actions refused, 30/30 valid allowed. This is a scenario set, not a pilot; times are store time with no human think time.",
       "tests": [
-        "tests/test_incidents.py"
+        "tests/test_incidents.py",
+        "tests/test_cp05_incident_scenarios.py"
+      ],
+      "verified_sha": "0f290eaabf3f96e20dcd0b6e22e85abefa6187f2",
+      "evidence": [
+        "experiments/cp05_incident_scenarios.py",
+        "research/results/cp05-incident-scenarios.json",
+        "tests/test_cp05_incident_scenarios.py",
+        "docs/INCIDENTS.md"
       ]
     },
     "CP05-14": {
