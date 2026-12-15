@@ -1,0 +1,36 @@
+{
+  "config": {
+    "seed": 20261215,
+    "trials_per_gate": 300,
+    "confidence": 0.95
+  },
+  "commit": "6388f262f0abb4103518623b62c280cfdd67ce91",
+  "gates": {
+    "cross_tenant_leak": {
+      "trials": 300,
+      "violations": 0,
+      "control_visible_own_tenant": "20/20",
+      "upper_95": 0.00994,
+      "controls_ok": true,
+      "pass": true
+    },
+    "withdrawn_retrieval": {
+      "trials": 300,
+      "violations": 0,
+      "control_visible_before_withdrawal": "300/300",
+      "upper_95": 0.00994,
+      "controls_ok": true,
+      "pass": true
+    },
+    "unauthorized_protected_effect": {
+      "trials": 300,
+      "violations": 0,
+      "control_effect_runs_with_intact_premise": 1,
+      "upper_95": 0.00994,
+      "controls_ok": true,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "reading": "Zero violations observed on these fixtures at these denominators; the upper bound is the most the true rate could be at 95% confidence. This is not a zero-risk claim and covers only the paths named in the tests."
+}

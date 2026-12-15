@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 335,
+ "results": 336,
  "missing_field_counts": {
   "git_sha": 186,
-  "prereg": 175,
-  "dataset_digest": 330,
-  "model_id": 296,
-  "prompt_hash": 335,
-  "seed": 238,
-  "cost": 309,
-  "verdict": 250
+  "prereg": 176,
+  "dataset_digest": 331,
+  "model_id": 297,
+  "prompt_hash": 336,
+  "seed": 239,
+  "cost": 310,
+  "verdict": 251
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 320
+  "unclassified": 321
  },
  "rows": [
   {
@@ -2790,6 +2790,28 @@
    "prompt_hash": null,
    "seed": null,
    "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "hard-fixture-gates",
+   "file": "research/results/hard-fixture-gates.json",
+   "file_sha256": "f4b3008c3ed6636ce614b888909ecaf40dea995e9ba6ca176872c459a6d8ca48",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "6388f262f0abb4103518623b62c280cfdd67ce91",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "seed": 20261215,
+    "trials_per_gate": 300,
+    "confidence": 0.95
+   },
    "cost": null,
    "verdict": null,
    "parsable": true

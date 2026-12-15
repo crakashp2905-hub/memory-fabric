@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 144
+  "RECORDED_WITH_COMMIT": 145
  },
  "results": [
   {
@@ -1707,6 +1707,19 @@
    ],
    "population": "unclassified",
    "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/hard-fixture-gates.json",
+   "git_sha": "6388f262f0abb4103518623b62c280cfdd67ce91",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
   },
   {
    "file": "research/results/historical-read-qualification.json",
