@@ -4,28 +4,52 @@
   "baseline_sha": "338e759864c70320b8cf4d60ac40ac722e75321c",
   "tasks": {
     "CP00-01": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/governance/model_screen.py"
       ],
-      "note": "standing constraint: held by every batch; semantic screens stay optional"
+      "note": "The core declares no runtime dependencies and runs with every third-party import blocked; provider SDKs are optional extras and no core module imports a paid SDK at module level; semantic screens stay optional. A test cannot prove a future dependency will not be added, only that none is now",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore",
+        "tests/test_offline_qualification.py"
+      ],
+      "evidence": [
+        "pyproject.toml",
+        "docs/SUPPORTED_SCOPE.md"
+      ]
     },
     "CP00-02": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "pyproject.toml"
       ],
-      "note": "standing constraint: core has no runtime dependencies; extras stay optional"
+      "note": "dependencies = [] and the core runs with every third-party import blocked; the provider SDK, Postgres driver and cryptography are optional extras",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore"
+      ],
+      "evidence": [
+        "pyproject.toml"
+      ]
     },
     "CP00-03": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "archive"
       ],
-      "note": "standing constraint: NMO stays archived"
+      "note": "NMO is not packaged (the wheel includes only memory_fabric), no product module imports archive, research or experiments, and archive/ is excluded from lint; it is a retired subsystem, not a release prerequisite",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "evidence": [
+        "pyproject.toml",
+        "archive/README.md"
+      ]
     },
     "CP00-04": {
       "status": "IN_PROGRESS",
@@ -52,26 +76,43 @@
       "note": "standing constraint: coverage/unknown reporting added per surface"
     },
     "CP00-07": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "standing constraint: chaos runner (§8) is sandbox-only"
+      "note": "chaos.run refuses any environment but 'sandbox' (tested for production, staging, empty and wrong-case values) and refuses outbound connections during a run",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_chaos.py",
+        "tests/test_standing_constraints.py::ChaosIsSandboxOnly"
+      ],
+      "evidence": [
+        "src/memory_fabric/chaos.py"
+      ]
     },
     "CP00-08": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "AGENTS.md"
       ],
-      "note": "standing constraint: the ledger validator refuses DONE without evidence"
+      "note": "The ledger validator refuses DONE without evidence that exists, a test that exists and a verified commit that is an ancestor of HEAD. It cannot detect fabricated evidence content, which is a review matter",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "evidence": [
+        "tools/completion_ledger.py",
+        "docs/product/completion/ledger.json"
+      ]
     },
     "CP01-01": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "uv.lock",
         "docs/STATUS_AT_HEAD.md"
       ],
-      "note": "The baseline pins the main commit the programme started from and the lockfile's hash at that commit; a test checks the pin is an ancestor of HEAD and the hash matches (it is skipped in a shallow clone, and CI's full-history jobs run it). The other inputs are located, not re-audited here",
+      "note": "The baseline pins the main commit the programme started from and the lockfile's hash at that commit; a test checks the pin is an ancestor of HEAD and the hash matches (skipped in a shallow clone; CI's full-history jobs run it). The other inputs are located, not re-audited",
       "tests": [
         "tests/test_completion_baseline.py"
       ],
@@ -79,7 +120,8 @@
         "docs/product/completion/BASELINE.md",
         "uv.lock",
         "docs/STATUS_AT_HEAD.md"
-      ]
+      ],
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724"
     },
     "CP01-02": {
       "status": "DONE",
@@ -2386,8 +2428,17 @@
       "class": "NEW"
     },
     "CP18-02": {
-      "status": "IN_PROGRESS",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "note": "The allowed statuses are exactly the eight the checklist names, every ledger entry uses one, and DONE requires evidence, a test and an ancestor commit",
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "evidence": [
+        "tools/completion_ledger.py"
+      ]
     },
     "CP18-03": {
       "status": "IN_PROGRESS",
