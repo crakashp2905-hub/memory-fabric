@@ -2220,20 +2220,22 @@
       "note": "Encrypted storage and its production profile, key storage kept outside the database, backup integrity and restore (checkpoint comparison), retention boundaries, erasure by key destruction, and reconciliation after a crash at the post-commit eviction boundary are each tested. Keys live in files or the environment; no external KMS or HSM is exercised. CI green on all jobs at this sha; tests unchanged since."
     },
     "CP14-05": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "every agent-API and gateway operation is tested with no, forged and revoked credentials (tests/test_public_path_credentials.py), and every dashboard route (read from the server's source) with no credential, a wrong bearer, a wrong cookie, a foreign Host and a foreign Origin, plus write methods (tests/test_dashboard_credential_grid.py); each leaves the log unchanged and has a good-credential control. Federation transport auth is in tests/test_transport_auth.py, and its reconcile endpoint now requires a body signature (a gap found by probe: it had trusted a claimed store_id; tests/test_federation_reconcile_auth.py), and MCP is bound to one agent at launch (tests/test_mcp*.py); neither is in the same operation-by-credential grid yet",
+      "note": "every agent-API and gateway operation is tested with no, forged and revoked credentials (tests/test_public_path_credentials.py); every dashboard route (read from the server's source) with no credential, a wrong bearer, a wrong cookie, a foreign Host and a foreign Origin, plus write methods (tests/test_dashboard_credential_grid.py); the federation transport requires a body signature on every endpoint, including reconcile, which had trusted a claimed store id until a probe found it (tests/test_transport_auth.py, tests/test_federation_reconcile_auth.py); MCP binds one agent at launch, so its grid is identity-shaped arguments: none changes an outcome, and every write is by the bound agent and private (tests/test_mcp_identity_grid.py, with a mutation that honours agent_id caught). Each has a good-credential control and leaves the log unchanged on refusal. Limits: the federation grid is per endpoint, not a generated operation-by-credential matrix, and a signed federation request can be replayed by whoever captured it (metadata only; TLS gives confidentiality)",
       "tests": [
         "tests/test_public_path_credentials.py",
         "tests/test_dashboard_credential_grid.py",
         "tests/test_cross_tenant_surface_matrix.py",
         "tests/test_access_matrix.py",
         "tests/test_transport_auth.py",
-        "tests/test_federation_reconcile_auth.py"
+        "tests/test_federation_reconcile_auth.py",
+        "tests/test_mcp_identity_grid.py"
       ],
       "evidence": [
         "docs/API_INVENTORY.json"
-      ]
+      ],
+      "verified_sha": "9c7a536fd69df0607e3f46a5b1e7e08b3468ec01"
     },
     "CP14-06": {
       "status": "DONE",
