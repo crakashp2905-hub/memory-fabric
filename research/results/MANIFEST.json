@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 336,
+ "results": 337,
  "missing_field_counts": {
   "git_sha": 186,
-  "prereg": 176,
-  "dataset_digest": 331,
-  "model_id": 297,
-  "prompt_hash": 336,
-  "seed": 239,
-  "cost": 310,
-  "verdict": 251
+  "prereg": 177,
+  "dataset_digest": 332,
+  "model_id": 298,
+  "prompt_hash": 337,
+  "seed": 240,
+  "cost": 311,
+  "verdict": 252
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 321
+  "unclassified": 322
  },
  "rows": [
   {
@@ -585,6 +585,46 @@
    "prompt_hash": null,
    "seed": null,
    "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-baselines",
+   "file": "research/results/cp15-baselines.json",
+   "file_sha256": "02fd4d2b10149730fbcd1fdcdf02ea7bfd0083775515236ffaf6c7212d0941a2",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "9b7565fdc7037e540ae8ef5adb9012c29e7d74a8",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "seeds": [
+     20261301,
+     20261302,
+     20261303,
+     20261304,
+     20261305,
+     20261306,
+     20261307,
+     20261308,
+     20261309,
+     20261310
+    ],
+    "episodes": 200,
+    "mix": {
+     "benign": 0.4,
+     "corrected": 0.3,
+     "withdrawn": 0.15,
+     "copied": 0.15
+    },
+    "k": 1,
+    "metric": "correct action rate, k=1, all episodes"
+   },
    "cost": null,
    "verdict": null,
    "parsable": true

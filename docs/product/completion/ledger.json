@@ -2111,28 +2111,64 @@
       "blocked_on": "independent security assessment (O7); internal AI review is not independent"
     },
     "CP15-01": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; provider-plus-Fabric and provider-native-feature arms beyond the simulated one are not built",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
     },
     "CP15-02": {
       "status": "NOT_STARTED",
       "class": "NEW"
     },
     "CP15-03": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; false blocking is measured on benign episodes (0.000 for every baseline), cost of governance is not",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
     },
     "CP15-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; protocol and thresholds are not frozen because the baseline run showed no headroom",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
     },
     "CP15-05": {
       "status": "NOT_STARTED",
       "class": "NEW"
     },
     "CP15-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; deterministic evaluator and paired bootstrap are in the harness; no held-out confirmatory run",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
     },
     "CP15-07": {
       "status": "DONE",

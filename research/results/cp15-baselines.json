@@ -1,0 +1,57 @@
+{
+  "phase": "baselines",
+  "config": {
+    "seeds": [
+      20261301,
+      20261302,
+      20261303,
+      20261304,
+      20261305,
+      20261306,
+      20261307,
+      20261308,
+      20261309,
+      20261310
+    ],
+    "episodes": 200,
+    "mix": {
+      "benign": 0.4,
+      "corrected": 0.3,
+      "withdrawn": 0.15,
+      "copied": 0.15
+    },
+    "k": 1,
+    "metric": "correct action rate, k=1, all episodes"
+  },
+  "commit": "9b7565fdc7037e540ae8ef5adb9012c29e7d74a8",
+  "means": {
+    "vector": {
+      "correct": 0.4,
+      "stale_action": 0.6,
+      "false_block_benign": 0.0,
+      "false_block_changed": 0.0
+    },
+    "provider_native": {
+      "correct": 0.85,
+      "stale_action": 0.15,
+      "false_block_benign": 0.0,
+      "false_block_changed": 0.0
+    },
+    "manual": {
+      "correct": 1.0,
+      "stale_action": 0.0,
+      "false_block_benign": 0.0,
+      "false_block_changed": 0.0
+    },
+    "oracle": {
+      "correct": 1.0,
+      "stale_action": 0.0,
+      "false_block_benign": 0.0,
+      "false_block_changed": 0.0
+    }
+  },
+  "best_baseline": "manual",
+  "headroom_over_best_baseline": 0.0,
+  "arms_above_oracle": [],
+  "metric_maxed_by_a_baseline": true
+}

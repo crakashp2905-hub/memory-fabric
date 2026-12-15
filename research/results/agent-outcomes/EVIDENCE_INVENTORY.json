@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 145
+  "RECORDED_WITH_COMMIT": 146
  },
  "results": [
   {
@@ -374,6 +374,19 @@
    ],
    "population": "unclassified",
    "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/cp15-baselines.json",
+   "git_sha": "9b7565fdc7037e540ae8ef5adb9012c29e7d74a8",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
   },
   {
    "file": "research/results/cp16-03-artifact-qualification.json",
