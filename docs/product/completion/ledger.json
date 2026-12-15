@@ -497,14 +497,24 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP03-10": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/observability/server.py"
       ],
-      "note": "HTML, JSON, text and SARIF reports done and redacted by test; dashboard drill-down view not built",
+      "note": "HTML, JSON, text and SARIF reports (redacted by test) plus a Health scan view with severity, kind, rule and status filters, a completeness header, and per-finding evidence, related findings and triage history; the view is read-only and shows the command that changes a status. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
       "tests": [
-        "tests/test_scanner.py"
+        "tests/test_scanner.py",
+        "tests/test_scan_view.py",
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memory_fabric/observability/scan_view.py",
+        "src/memory_fabric/observability/static/dashboard.html",
+        "docs/SCANNER.md",
+        "docs/CONTROL_CENTER.md"
       ]
     },
     "CP03-11": {
@@ -652,13 +662,24 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP04-09": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/observability/static"
       ],
-      "note": "JSON via `memory-fabric blast-radius`; no Control Center graph view yet",
-      "tests": []
+      "note": "Blast radius view: SVG graph (solid proven, dashed observed, dotted inferred; red ring for not active), confidence filters, keyboard-operable node click for evidence and re-rooting, a prioritized review queue and a redacted JSON export; the CLI `blast-radius` gives the same JSON. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
+      "tests": [
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py",
+        "tests/test_redaction_surfaces.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memory_fabric/observability/static/dashboard.html",
+        "src/memory_fabric/observability/control.py",
+        "docs/CONTROL_CENTER.md",
+        "docs/INCIDENTS.md"
+      ]
     },
     "CP04-10": {
       "status": "DONE",
@@ -838,14 +859,23 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP05-12": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memory_fabric/observability/incident_export.py"
       ],
-      "note": "optional webhook, operator notes and redacted export done; dashboard timeline and approval queue not built",
+      "note": "Incident view with a timeline from the log, a waiting-on-a-person approval queue, a downloadable redacted evidence report and an optional webhook; operator notes are recorded with `incidents note` (the dashboard is read-only by design and shows the command, so notes are not typed into the page) and appear in the timeline. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
       "tests": [
-        "tests/test_incidents.py"
+        "tests/test_incidents.py",
+        "tests/test_incident_view.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memory_fabric/observability/incident_view.py",
+        "src/memory_fabric/observability/incident_export.py",
+        "docs/INCIDENTS.md",
+        "docs/CONTROL_CENTER.md"
       ]
     },
     "CP05-13": {
