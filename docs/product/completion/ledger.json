@@ -410,10 +410,18 @@
       "note": "Tenant binding (wrong tenant refused, foreign ids opaque), least privilege by role, revocation at the next call and during an action retry, key rotation and drill, per-tenant file and key isolation, and fail-closed protected actions are each tested. CI green on all 43 jobs at this sha; tests unchanged since."
     },
     "CP02-09": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "class": "EXTEND",
       "reuses": [
         "docs/AGENT_SCALE_BENCHMARK.md"
+      ],
+      "note": "Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered",
+      "tests": [
+        "tests/test_p12b_api_load.py"
+      ],
+      "evidence": [
+        "research/results/cp02-09-api-load.md",
+        "research/results/cp02-09-api-load.json"
       ]
     },
     "CP02-10": {
