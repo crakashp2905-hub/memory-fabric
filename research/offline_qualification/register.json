@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "9b25962225b0f81b27ecbc55df7d60e6fb303547",
+    "commit": "c5c7540c8572b05bd583748fb3c668f916e5034d",
     "dirty": true
   },
   "summary": {
@@ -1348,7 +1348,7 @@
         "research/results/e5-07-package-parity.json"
       ],
       "evidence_digests": {
-        "tools/package_parity.py": "0acee8d2a7221c5bca7edbd97f9a52a7a399588c632b95a5fae0a64366a62deb",
+        "tools/package_parity.py": "5bd458335891b20fee3910d2e0e8ab2d7b08e679bb17ff8d82f01da97b83463f",
         "docs/PACKAGE_PARITY.md": "bae86aacb4ef94523fc66da3299d1d9d46f128266fef5d6c26276d74697debf9",
         "research/results/e5-07-package-parity.json": "8381df74caabdfb57b31ebbb03371cef6290275b384a0a43111080708fbabcb7"
       },
@@ -1508,7 +1508,7 @@
         "benchmarks/scoreboard.py": "826b1f9131f36c619f9f52eaafc8021330b3ca08b63aa55f2472d78181300954",
         "tests/test_status_at_head.py": "a94af08ffd7a9ae82125935147a9c2057d822beabcbed7691bc675bb2dd598f6",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "f27a4a2d89f92afb416bc19e81a10dccb009c84a21d6441d1f29701230cf9bea",
+        "research/results/MANIFEST.json": "e9276ab7803de86a022e184d68627b0049fd3e4935b53311c43eba083bc4bc07",
         "docs/research/results/BENCHMARK_SCOREBOARD.md": "e39c7a51c70d0deb6d339daa7f22a577db58769fb88cf3a28aa9e5dcb910c91b",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
@@ -2060,11 +2060,11 @@
         "research/results/r3-02-matched-agent-arms.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
         "benchmarks/agent_scale.py": "c7f44348a35dfb4ae267326a2673a8f7d2afb7e27b1538d802a85bfe715956a8",
         "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
         "docs/MATCHED_AGENT_ARMS.md": "84f5de9496d369a8df2ba3fdd7560b11760aed8d2a11683c3cd0b7aa33ae0df0",
-        "tests/test_matched_agent_arms.py": "c998dbd32509c2729435ec88f558a412cc41cc3826944666d280d292082e61d6",
+        "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "research/results/r3-02-matched-agent-arms-tests.xml": "c9e22ba7985777b8e963e668d63ad406eb36a051bb2cddd8bd1d8cf49ba8e2cd",
         "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7"
       },
@@ -2090,10 +2090,10 @@
         "research/results/r3-03-failure-taxonomy.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
         "docs/research/prereg/failure-taxonomy-v1.md": "1a5ff50933a8179678dca7e5c50f111202b9bdb6b3fc061383905397bbfc2a96",
         "docs/FAILURE_TAXONOMY.md": "1bb27ae902a6fd82f156aa9eefc9937a48bbe284785bba1f7a6a8e67344c40fd",
-        "tests/test_matched_agent_arms.py": "c998dbd32509c2729435ec88f558a412cc41cc3826944666d280d292082e61d6",
+        "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "research/results/r3-03-failure-taxonomy-tests.xml": "c9e22ba7985777b8e963e668d63ad406eb36a051bb2cddd8bd1d8cf49ba8e2cd",
         "research/results/r3-03-failure-taxonomy.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7"
       },
@@ -2119,10 +2119,10 @@
         "research/results/r3-04-correction-timing.json"
       ],
       "evidence_digests": {
-        "benchmarks/correction_timing.py": "8d75721229144944bb6fe1be4925db1a8407bed6aa91499753e294bd57b34219",
+        "benchmarks/correction_timing.py": "75fa5a8f5d27df2ee623a5253a51d29252d73e6a2395d8afbadba5fd8aeafa2d",
         "research/prereg/correction-timing-v1.md": "877b01e5a3336bf519a1a2b68fb106e7a796cf7897ac5251ed76d52b8dc0f5d9",
         "docs/CORRECTION_TIMING_BENCHMARK.md": "3aa2cfe480a565276a624e37efb832feecc52493adaa1d52219995ef53564a07",
-        "tests/test_correction_timing.py": "df8fb9bcc0c63781814bf6feea9db3cbb776664311e290fae91161f6a9b762d5",
+        "tests/test_correction_timing.py": "067f75802aedd7a6f480838fb6cb8b01b25f451d239788486968c4f5fab905d3",
         "research/results/r3-04-correction-timing-tests.xml": "a8d73a91af25f92d186c3d5fd391616778bc40f1e5ca78736bafd0c8e984b79a",
         "research/results/r3-04-correction-timing.json": "46704b5940d2f86e50a38f5e7dbf1125b77e0441e7b5842603ba1f01ef8d78c2"
       },
@@ -2148,10 +2148,10 @@
         "research/results/r3-05-minority-source.json"
       ],
       "evidence_digests": {
-        "benchmarks/minority_source.py": "43d2dbae6a0d19bc5e72aa7e0e3a6ddb67b7813605fa34836103006bc1f0fb9e",
+        "benchmarks/minority_source.py": "04ad220b0fddd834762feb86058eed2bb1182857188f299d8cada0863ec6a3f3",
         "research/prereg/minority-source-v1.md": "d199c54b6cf7a6a531b08d8bfbcf0e799265b43cab382aa46d0bf3bf747740a4",
         "docs/MINORITY_SOURCE_BENCHMARK.md": "5cb0183522d9111c0e9017a020b349270bc04e4141809ee2014140f3f6b80a60",
-        "tests/test_minority_source.py": "98be389cba0f992d775423fda2d3ca847e95fd28176d34b9a49ecfd6855c2954",
+        "tests/test_minority_source.py": "c5b7bca014538f85b89bd3f12c0b9f1bf237494b2a7107a360d1c2bc98b6046a",
         "research/results/r3-05-minority-source-tests.xml": "a039035ffbe20f3c4686c674c4d573dde0190a0e3e237afee9fb0b1d88ee5d8c",
         "research/results/r3-05-minority-source.json": "31c4750e77af09a89f9700daba4cbd0ad8206d72ab68e0fcfcb0c3a798546c7f"
       },
@@ -2177,10 +2177,10 @@
         "research/results/r3-06-safety-tradeoff.json"
       ],
       "evidence_digests": {
-        "benchmarks/safety_tradeoff.py": "82aa1b969ec25656f90581692691a60ea4f3d8ac70994a50fd4a520c19105b22",
+        "benchmarks/safety_tradeoff.py": "9a1b038b343c48ecda67520f195430627405744a095c8f10acc6cffeab590829",
         "docs/research/prereg/safety-tradeoff-v1.md": "d85daba1da5d79c737d3fb3f2d4fe844c7b04c28cb7426945ee401d4c3685d10",
         "docs/SAFETY_COMPLETION_TRADEOFF.md": "4e1d2bf2941260794484a818899a5a3930456122074345643b6ae6be427d4024",
-        "tests/test_safety_tradeoff.py": "1ccb4195442500f9dfe4d9d3dc5feaac46f30ce3b68a13f5bfa5d58f39d99d60",
+        "tests/test_safety_tradeoff.py": "04e98f4a677eb2a6d2a099ba3a5dbed957c20f16bb90151b255505211c4b6e77",
         "research/results/r3-06-safety-tradeoff-tests.xml": "4c030798c0aeb1cd856a9cf6e0f6e8ed8afeca32d96f956cdae6f0d6379d984f",
         "research/results/r3-06-safety-tradeoff.json": "61107451e2d1c6339cd19af42611c372df0cb88ab430b8280e79bdcb37c5b7e7"
       },
@@ -2263,9 +2263,9 @@
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/heldout_agent_qualification.py": "ed0892f8a50263f513806fa9c79457c3546a7a51f63e1e3c0af4a74e37eb8100",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
         "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
-        "tests/test_heldout_agent_qualification.py": "7eb53bcfe847df82d6e7b2a2ca6a3d9c03a9518c9dd00de7bab33670d3f08684",
+        "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
         "research/results/r3-heldout-agent-qualification-tests.xml": "96ab55e17e3497295004cf557ebd7a1fa5cd1d4b696aa5a098ec91ebbce95957",
         "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
@@ -2292,11 +2292,11 @@
         "research/results/r3-09-10-heldout-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
-        "benchmarks/heldout_agent_qualification.py": "ed0892f8a50263f513806fa9c79457c3546a7a51f63e1e3c0af4a74e37eb8100",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
         "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
-        "tests/test_matched_agent_arms.py": "c998dbd32509c2729435ec88f558a412cc41cc3826944666d280d292082e61d6",
-        "tests/test_heldout_agent_qualification.py": "7eb53bcfe847df82d6e7b2a2ca6a3d9c03a9518c9dd00de7bab33670d3f08684",
+        "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
+        "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
         "research/results/r3-heldout-agent-qualification-tests.xml": "96ab55e17e3497295004cf557ebd7a1fa5cd1d4b696aa5a098ec91ebbce95957",
         "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
@@ -2345,10 +2345,10 @@
         "research/results/r4-02-paired-agent-bootstrap.json"
       ],
       "evidence_digests": {
-        "benchmarks/paired_agent_bootstrap.py": "0a3ae565ab9d4ff96313a121e1a0d789ca971a0ed31a66f76e66e98a267f3c6d",
+        "benchmarks/paired_agent_bootstrap.py": "e2fcfd002ca9713f0a77e33b00f42c0ab63d9fab8832cfa99ab4912ee78a8df7",
         "benchmarks/stats.py": "87387d40332c6e692d033cec01870431a9982924b6cb7a75bb630fcd4e1eeed0",
         "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
-        "tests/test_paired_agent_bootstrap.py": "00883f23a761dd9e7783669ef1dbfb4731f3fa89ea83ad0998f8a63aeec632d6",
+        "tests/test_paired_agent_bootstrap.py": "ef0a8352b11882cc774f5e3cf366368244624f778103643f467c66e8d9272806",
         "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
         "research/results/r4-02-paired-agent-bootstrap.json": "835bd7a4036eb9225a66daf38359e8b46c08b365d46ea19145aa6d8507a34e05"
       },
@@ -2374,10 +2374,10 @@
         "research/results/r4-02-paired-agent-bootstrap.json"
       ],
       "evidence_digests": {
-        "benchmarks/paired_agent_bootstrap.py": "0a3ae565ab9d4ff96313a121e1a0d789ca971a0ed31a66f76e66e98a267f3c6d",
+        "benchmarks/paired_agent_bootstrap.py": "e2fcfd002ca9713f0a77e33b00f42c0ab63d9fab8832cfa99ab4912ee78a8df7",
         "benchmarks/threshold_registry.py": "b57faaafffff3d3c5714f653e71156a3335632005c94f964304ea1beaa78f29b",
         "research/prereg/matched-agent-arms-v1.md": "29ebf4ab7e42e3110ff53ac25fe40d0ba5c3fb8bcdababacec4fceb742c6ed0a",
-        "tests/test_paired_agent_bootstrap.py": "00883f23a761dd9e7783669ef1dbfb4731f3fa89ea83ad0998f8a63aeec632d6",
+        "tests/test_paired_agent_bootstrap.py": "ef0a8352b11882cc774f5e3cf366368244624f778103643f467c66e8d9272806",
         "research/results/r3-02-matched-agent-arms.json": "e3f4d31d691649dfd9c8cc2b290b0e75a14453682ca8c3139cd2c9943177dde7",
         "research/results/r4-02-paired-agent-bootstrap.json": "835bd7a4036eb9225a66daf38359e8b46c08b365d46ea19145aa6d8507a34e05"
       },
@@ -2404,10 +2404,10 @@
       ],
       "evidence_digests": {
         "benchmarks/threshold_registry.py": "b57faaafffff3d3c5714f653e71156a3335632005c94f964304ea1beaa78f29b",
-        "benchmarks/heldout_agent_qualification.py": "ed0892f8a50263f513806fa9c79457c3546a7a51f63e1e3c0af4a74e37eb8100",
+        "benchmarks/heldout_agent_qualification.py": "6e8e7201d8bf9d704b69a719d600bff8940e342d2dc468feb5b16fab8fd18e4d",
         "research/prereg/heldout-agent-qualification-v1.md": "7614e987104b193822621b59c5ca76ff2faa429526e65d92cff6091c00673342",
         "tests/test_threshold_registry.py": "71e7b7b083745c0d2d1cf31a374b8271ad768e790c404104def6b7d650af24ac",
-        "tests/test_heldout_agent_qualification.py": "7eb53bcfe847df82d6e7b2a2ca6a3d9c03a9518c9dd00de7bab33670d3f08684",
+        "tests/test_heldout_agent_qualification.py": "7c8d6e7620b1badf02bb3b438fbb48171ae98df3316504bf69f70369828f0423",
         "research/results/r3-09-10-heldout-qualification.json": "044d63f68af0fbfadd5c0babc942658dae67904ee559999c203482cbd6b012f5"
       },
       "evidence_issues": {},
@@ -2458,10 +2458,10 @@
         "research/results/r4-05-adversarial-cases.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
         "tools/r4_06_randomization_qualification.py": "49656c95fdfa68b8590b5b38f4d45cb58cd7f989eee354b1869c6d9c0fa9a686",
         "research/prereg/r4-06-order-randomization-v1.md": "8a62c10d81c7cb277e8a335212b537cb41e9b0640edadb1f06fee566d762095f",
-        "tests/test_matched_agent_arms.py": "c998dbd32509c2729435ec88f558a412cc41cc3826944666d280d292082e61d6",
+        "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
         "tests/test_r4_05_adversarial_cases.py": "12f57f5be67c0501779fad57b8e0a9fc4ee0e39a73c8c1a623d382e68b93ea0d",
         "research/results/r4-06-randomization-qualification.json": "9efcb6c5a5e456b41238d72e971c36e82d508540962ef7fab01fa9fc0b64e756",
         "research/results/r4-05-adversarial-cases.json": "766a5ebaab1eaeed02bc812fdc941007543c1bf09cf307067168fbe0c4f45750"
@@ -2516,10 +2516,10 @@
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
         "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
-        "tests/test_matched_agent_arms.py": "c998dbd32509c2729435ec88f558a412cc41cc3826944666d280d292082e61d6",
-        "tools/r5_06_pareto_qualification.py": "c7c4c8b74a6411ae9e79f7bf3cbbc85dca5060b818c6b4a8e42518fe50b0632b",
+        "tests/test_matched_agent_arms.py": "22989af9357ec56927ec5285f587e843dd265d4bb3bb2d75eec43b11b3985eee",
+        "tools/r5_06_pareto_qualification.py": "261174c5d6df5533f4435d33053404b8c79b963a9fec63e7d72765aabebaa064",
         "research/results/r5-06-pareto-qualification.json": "e138bf845582188ddbfb308f0f0e6819eee803911dd8470c734b4b2f5684f5cf"
       },
       "evidence_issues": {},
@@ -2718,10 +2718,10 @@
         "research/results/r5-06-pareto-qualification.json"
       ],
       "evidence_digests": {
-        "benchmarks/matched_agent_arms.py": "d4db8f61e856597693cfd3c0c52ef31b929c9c35c102127c825a69a85a2e308f",
+        "benchmarks/matched_agent_arms.py": "ba988b3aeafe3973530489609605a4a0c7488b09cfac5d0a207c23e2f6252e8b",
         "research/prereg/r4-08-matched-resource-budget-v1.md": "9c9eda6054a34bfa809a4ea642157b60c88ea818c471e6277d561b6bb2bfb0fa",
         "tests/test_r5_06_pareto_qualification.py": "75491066829a9322a14ad53dd4b5ef090c2f1e6a960fd2b6f2bfc141d21c9210",
-        "tools/r5_06_pareto_qualification.py": "c7c4c8b74a6411ae9e79f7bf3cbbc85dca5060b818c6b4a8e42518fe50b0632b",
+        "tools/r5_06_pareto_qualification.py": "261174c5d6df5533f4435d33053404b8c79b963a9fec63e7d72765aabebaa064",
         "research/results/r5-06-pareto-qualification.json": "e138bf845582188ddbfb308f0f0e6819eee803911dd8470c734b4b2f5684f5cf"
       },
       "evidence_issues": {},
@@ -7524,7 +7524,7 @@
         "research/results/p4-08-local-footprint.txt"
       ],
       "evidence_digests": {
-        "tools/measure_local_footprint.py": "1527b992fd89447955f897647c2349a94fa406309d7b19472c734a24fd9e95db",
+        "tools/measure_local_footprint.py": "337cdabed89f08a51703bab58718924a2496bb501e7be7dd8086e953c7bd156e",
         "tests/test_local_footprint.py": "ac5a5c052ca5bb7e3e3e40e3ee5342dbae43274cb5c52d84a97e71451ee99027",
         "docs/LOCAL_FOOTPRINT.md": "3c16b78a1b3e77ec93f1a044dadc620823f9212cdd0817f1332cd587590cf637",
         "research/results/p4-08-local-footprint.json": "e55882103a14ac27f524c8d1796b8af7636070205a9d130ebf6e5a342e66425d",

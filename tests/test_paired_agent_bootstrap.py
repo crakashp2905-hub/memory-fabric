@@ -14,7 +14,7 @@ class PairedAgentBootstrap(unittest.TestCase):
         self.assertEqual(len(report["split_identity"]["task_cases"]), 24)
         self.assertEqual(report["inferential_status"], "EXPLORATORY_POST_OUTCOME_HIERARCHY_AMENDMENT")
         self.assertEqual(report["outcome_hierarchy"]["primary"], ["overall_task_success"])
-        self.assertEqual(set(report["family_outcomes"]["memgovfabric"]),
+        self.assertEqual(set(report["family_outcomes"]["memory_fabric"]),
                          {"supported", "corrected", "contested", "missing"})
         self.assertFalse(report["method"]["multiplicity"]["current_report_confirmatory"])
         self.assertEqual(set(report["method"]["multiplicity"]["adjusted_p_values"]),

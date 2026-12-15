@@ -94,7 +94,7 @@ def build_report() -> dict[str, Any]:
                                            "mean_memory_storage_bytes"]},
         "frontier": frontier, "dominated_by": dominance,
         "comparative_conclusion": {
-            "memory_fabric_dominated_by": dominance["memgovfabric"],
+            "memory_fabric_dominated_by": dominance["memory_fabric"],
             "universal_superiority_claim": False,
             "interpretation": "The fixed scripted benchmark exposes trade-offs; the oracle dominates MemGovFabric on measured objectives and no general superiority is claimed."},
         "points": points, "runs": len(rows),

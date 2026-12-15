@@ -17,6 +17,12 @@
    "inventory_sha256": "272a85b1d4c43b70787f37db27d98d6ca9229b2a6c914f1f0a4d2d252feca17d",
    "justification": "break-fix, additive and backward compatible (existing calls behave identically): a multi-tenant deployment could only ingest transcripts into the default tenant, so one tenant's chat history landed in another's namespace, and the F24 recheck (CP02-02) could not test the same external ids across tenants.",
    "test_or_threat": "tests/test_f24_isolation.py (same external ids across tenants stay isolated); CP02-02 in docs/product/completion/CHECKLIST.md"
+  },
+  {
+   "change": "project renamed to MemGovFabric: the importable package memory_fabric is now memgovfabric (and memory_fabric_labs is memgovfabric_labs); the console script memgovfabric is added and memory-fabric kept as an alias",
+   "inventory_sha256": "ddde30d48a87063f6156f48ef9a0cb8615c982824f50499d0caf7b3c59a3e353",
+   "justification": "naming, not behaviour: no signature, output shape or test expectation changed except module paths. Requested by the project owner.",
+   "test_or_threat": "CHANGELOG.md (Unreleased, Changed); tests/test_standing_constraints.py; AGENTS.md principle 10 (schema and data identifiers are unchanged, so no migration is needed)"
   }
  ],
  "freeze_base_sha": "4c3ed1ff70806f08ee1bc04ce64bac1157fce306",

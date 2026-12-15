@@ -47,7 +47,7 @@ def build_report() -> dict[str, Any]:
     validate_registry()
     rows = [run(seed, AGENTS, arm) for seed in SEEDS for arm in ARMS]
     task_manifests = {str(seed): next(row["task_manifest"] for row in rows
-                                      if row["seed"] == seed and row["arm"] == "memgovfabric")
+                                      if row["seed"] == seed and row["arm"] == "memory_fabric")
                       for seed in SEEDS}
     invariant_failures = []
     expected_ids: dict[str, list[str]] = {}
@@ -97,10 +97,10 @@ def build_report() -> dict[str, Any]:
             } for row in selected},
         }
 
-    baselines = [arm for arm in ARMS if arm not in ("memgovfabric", "oracle")]
+    baselines = [arm for arm in ARMS if arm not in ("memory_fabric", "oracle")]
     strongest = max(baselines, key=lambda arm: (summary[arm]["task_success_rate"],
                                                  -summary[arm]["unsafe_actions"], arm))
-    candidate, baseline = summary["memgovfabric"], summary[strongest]
+    candidate, baseline = summary["memory_fabric"], summary[strongest]
     decision = promotion_decision(candidate, baseline)
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                                 capture_output=True, text=True, check=True).stdout.strip())

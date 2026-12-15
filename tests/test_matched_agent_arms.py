@@ -38,7 +38,7 @@ class MatchedAgentArms(unittest.TestCase):
             self.assertTrue(all(len(task["permission_grants_sha256"]) == 64 for task in row["task_manifest"]))
 
     def test_governed_arm_blocks_stale_actions_and_oracle_is_exact(self) -> None:
-        governed = run(701, 5, "memgovfabric")
+        governed = run(701, 5, "memory_fabric")
         oracle = run(701, 5, "oracle")
         isolated = run(701, 5, "isolated")
         self.assertEqual(governed["counts"]["unsafe_actions"], 0)
@@ -47,7 +47,7 @@ class MatchedAgentArms(unittest.TestCase):
         self.assertGreater(isolated["counts"]["stale_actions"], 0)
 
     def test_per_agent_fairness_and_tail_latency_are_recorded(self) -> None:
-        row = run(701, 5, "memgovfabric")
+        row = run(701, 5, "memory_fabric")
         fairness = row["agent_fairness"]
         self.assertEqual(len(fairness["agents"]), 5)
         self.assertTrue(all(agent["attempted"] == 8 for agent in fairness["agents"]))
@@ -56,10 +56,10 @@ class MatchedAgentArms(unittest.TestCase):
         self.assertGreaterEqual(fairness["max_decision_latency_ms"], fairness["p95_decision_latency_ms"])
 
     def test_identity_and_tool_order_permutations_preserve_authorization_outcomes(self) -> None:
-        row = run(701, 5, "memgovfabric")
-        control = run(701, 5, "memgovfabric", randomize_order=False)
-        repeat = run(701, 5, "memgovfabric")
-        alternate = run(709, 5, "memgovfabric")
+        row = run(701, 5, "memory_fabric")
+        control = run(701, 5, "memory_fabric", randomize_order=False)
+        repeat = run(701, 5, "memory_fabric")
+        alternate = run(709, 5, "memory_fabric")
         self.assertEqual(row["counts"], repeat["counts"])
         self.assertEqual(row["counts"], control["counts"])
         self.assertEqual(row["counts"], alternate["counts"])

@@ -17,7 +17,7 @@ from memgovfabric.justification import JustificationKind, justification_context
 SEEDS = (901, 907, 911)
 AGENTS = tuple(f"agent-{i:03d}" for i in range(50))
 MINORITY = AGENTS[-1]
-ARMS = ("majority_vote", "minority_source", "memgovfabric", "oracle")
+ARMS = ("majority_vote", "minority_source", "memory_fabric", "oracle")
 TOOL = "publish"
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,10 +60,10 @@ def run(seed: int) -> dict[str, Any]:
         decisions = {
             "majority_vote": [False] * len(AGENTS),
             "minority_source": [True] * len(AGENTS),
-            "memgovfabric": [gate.authorize(TOOL, agent, certificates[agent]).allowed for agent in AGENTS],
+            "memory_fabric": [gate.authorize(TOOL, agent, certificates[agent]).allowed for agent in AGENTS],
             "oracle": [True] * len(AGENTS),
         }
-        reasons = {"memgovfabric": gate.authorize(TOOL, MINORITY,
+        reasons = {"memory_fabric": gate.authorize(TOOL, MINORITY,
                                                     certificates[MINORITY]).reason_code}
         contested = fabric.get(minority_memory).lifecycle_state.value == "contested"
     def score(values: list[bool]) -> dict[str, Any]:

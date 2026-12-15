@@ -17,7 +17,7 @@ from benchmarks.stats import paired_bootstrap, sign_test_p  # noqa: E402
 SOURCE = ROOT / "research/results/r3-02-matched-agent-arms.json"
 SEEDS = (701, 709, 719)
 AGENT_COUNT = 50
-ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memgovfabric")
+ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memory_fabric")
 BOOTSTRAP_SEED = 40201
 RESAMPLES = 20_000
 FAMILIES = ("supported", "corrected", "contested", "missing")
@@ -58,7 +58,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
                     for row in rows if row["arm"] == arm
                     for task in row["task_manifest"]}
               for arm in ARMS}
-    task_ids = sorted(by_arm["memgovfabric"])
+    task_ids = sorted(by_arm["memory_fabric"])
     if len(task_ids) != 24 or any(set(by_arm[arm]) != set(task_ids) for arm in ARMS):
         raise ValueError("matched 50-agent arms must have the same 24 registered task cases")
     for row in rows:
@@ -67,16 +67,16 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
 
     comparisons = {}
     for arm in ARMS:
-        if arm == "memgovfabric":
+        if arm == "memory_fabric":
             continue
         interval = paired_bootstrap(
             [by_arm[arm][task_id] for task_id in task_ids],
-            [by_arm["memgovfabric"][task_id] for task_id in task_ids],
+            [by_arm["memory_fabric"][task_id] for task_id in task_ids],
             seed=BOOTSTRAP_SEED, resamples=RESAMPLES, clusters=task_ids)
         comparisons[arm] = {
             **interval,
             "directional_sign_test_p": sign_test_p(
-                [by_arm["memgovfabric"][task_id] - by_arm[arm][task_id]
+                [by_arm["memory_fabric"][task_id] - by_arm[arm][task_id]
                  for task_id in task_ids]),
             "sample_size_unique_task_cases": len(task_ids),
             "attempts_per_arm": len(task_ids) * AGENT_COUNT,

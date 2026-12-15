@@ -37,7 +37,7 @@ def test_outcome_matrix_preserves_task_ids_and_implemented_legacy_totals() -> No
         arm["legacy_arm"] for arm in OUTCOME_ARMS
         if arm["legacy_arm"] in ARMS
     )
-    assert mapped_legacy == ("isolated", "pooled_shared", "memgovfabric", "oracle")
+    assert mapped_legacy == ("isolated", "pooled_shared", "memory_fabric", "oracle")
     assert OUTCOME_ARMS[3]["legacy_arm"] == "pooled_shared_plus_recovery"
     assert "blanket_retraction" in ARMS
     by_id = {arm["id"]: arm for arm in report["arms"]}

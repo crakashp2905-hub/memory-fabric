@@ -53,7 +53,7 @@ def _smoke(artifact: Path, kind: str, work: Path,
     venv.EnvBuilder(with_pip=True, system_site_packages=True).create(envdir)
     bindir = envdir / ("Scripts" if os.name == "nt" else "bin")
     python = bindir / ("python.exe" if os.name == "nt" else "python")
-    cli = bindir / ("memory-fabric.exe" if os.name == "nt" else "memgovfabric")
+    cli = bindir / ("memgovfabric.exe" if os.name == "nt" else "memgovfabric")
     _run([str(python), "-m", "pip", "install", "--quiet", "--no-deps",
           "--no-build-isolation", str(artifact)], cwd=root, record=commands)
     probe = _run([str(python), "-c",

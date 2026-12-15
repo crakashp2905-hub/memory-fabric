@@ -38,7 +38,7 @@ def main(wheel: str) -> int:
     run(sys.executable, "-m", "venv", str(venv), cwd=work)
     bindir = venv / ("Scripts" if os.name == "nt" else "bin")
     py = str(bindir / ("python.exe" if os.name == "nt" else "python"))
-    cli = str(bindir / ("memory-fabric.exe" if os.name == "nt" else "memgovfabric"))
+    cli = str(bindir / ("memgovfabric.exe" if os.name == "nt" else "memgovfabric"))
     run(py, "-m", "pip", "install", "--quiet", str(Path(wheel).resolve()), cwd=work)
     for example in ("quickstart.py", "reference_agent.py", "gateway_http_mcp.py"):
         shutil.copy(ROOT / "examples" / example, work / example)

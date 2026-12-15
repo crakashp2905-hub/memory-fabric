@@ -52,7 +52,7 @@ def measure(wheel: Path, *, output: Path, starts: int = 15,
          "--upgrade", "--target", str(site), str(wheel)],
         check=True, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
-    cli = site / "bin" / "memory-fabric.exe" if os.name == "nt" else site / "bin" / "memgovfabric"
+    cli = site / "bin" / "memgovfabric.exe" if os.name == "nt" else site / "bin" / "memgovfabric"
     if not cli.is_file():
         raise RuntimeError(f"wheel did not install the CLI at {cli}")
 

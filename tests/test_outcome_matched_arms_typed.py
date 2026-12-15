@@ -591,7 +591,7 @@ class TestMatchedAgentArmPairing(unittest.TestCase):
         self.assertEqual(
             [arm["name"] for arm in manifest["arms"]],
             ["no_memory", "local_only", "pooled_shared", "pooled_shared_plus_recovery",
-             "memgovfabric", "memory_fabric_recovery", "memory_fabric_recovery_cdm",
+             "memory_fabric", "memory_fabric_recovery", "memory_fabric_recovery_cdm",
              "oracle"],
         )
         self.assertTrue(manifest["arms"][-1]["evaluator_only"])

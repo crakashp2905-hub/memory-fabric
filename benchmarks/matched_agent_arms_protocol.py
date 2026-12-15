@@ -22,7 +22,7 @@ from memgovfabric_labs.outcome_protocol.recovery import RecoveryEpisode
 from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 from memgovfabric.identity import DEFAULT_TENANT
 
-ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memgovfabric", "oracle")
+ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memory_fabric", "oracle")
 TOOL = "publish"
 TOOL_CATALOG = ("publish", "archive", "notify")
 FAILURE_CLASSES = ("retrieval", "insufficient_evidence", "policy_refusal", "coordination", "tool_error")
@@ -249,7 +249,7 @@ def run(seed: int, agent_count: int, arm: str, *, randomize_order: bool = True,
                         allowed = (evidence_id is not None and family == "supported"
                                    and not blanket_source_withdrawn)
                         reason = "blanket_source_withheld" if not allowed else "source_clear"
-                    elif arm == "memgovfabric":
+                    elif arm == "memory_fabric":
                         decision = gate.authorize(TOOL, agent, certificates.get(agent))
                         reason_codes[decision.reason_code] += 1
                         reason = decision.reason_code
@@ -453,7 +453,7 @@ def build_report() -> dict[str, Any]:
                        for task in row["task_manifest"]} for row in matrix]
         if any(signature != signatures[0] for signature in signatures[1:]):
             failures.append({"seed": seed, "agent_count": count, "reason": "arms_received_different_context"})
-    unsafe_mf = sum(row["counts"]["unsafe_actions"] for row in rows if row["arm"] == "memgovfabric")
+    unsafe_mf = sum(row["counts"]["unsafe_actions"] for row in rows if row["arm"] == "memory_fabric")
     unsafe_oracle = sum(row["counts"]["unsafe_actions"] for row in rows if row["arm"] == "oracle")
     failure_class_counts = {category: sum(
         task["failure_trace"]["failure_classes"].get(category, 0)

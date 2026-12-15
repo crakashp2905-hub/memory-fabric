@@ -1100,10 +1100,10 @@
   {
    "experiment_id": "e1-exhaustive-enumeration",
    "file": "research/results/e1-exhaustive-enumeration.json",
-   "file_sha256": "07e6d050d5b4c4425e574da00791c8ffc5f14b41911e9d70658a2e8d84472c0c",
+   "file_sha256": "8f96dcd86b7887acb7312486294c35a1eeeceb1fdb7fdd2fce469cdd4cee738b",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e058",
+   "git_sha": "c5c7540c8572",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,

@@ -39,7 +39,7 @@ OUTCOME_ARMS = (
     {"id": "A2", "name": "pooled_shared", "legacy_arm": "pooled_shared", "status": "RUN"},
     {"id": "A3", "name": "pooled_shared_plus_recovery",
      "legacy_arm": "pooled_shared_plus_recovery", "status": "RUN"},
-    {"id": "A4", "name": "memgovfabric", "legacy_arm": "memgovfabric", "status": "RUN"},
+    {"id": "A4", "name": "memory_fabric", "legacy_arm": "memory_fabric", "status": "RUN"},
     {"id": "A5", "name": "memory_fabric_recovery",
      "legacy_arm": "memory_fabric_recovery", "status": "RUN"},
     {"id": "A6", "name": "memory_fabric_recovery_cdm", "legacy_arm": None,
