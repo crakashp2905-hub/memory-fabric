@@ -237,7 +237,7 @@ and [schema](docs/SPEC.md).
 ## Status
 
 > **Alpha (source version 0.20.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.20.0.md).** The latest Git tag is v0.11.0; not on PyPI.
-> Publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
+> Publication waits on [the release checklist](docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md):
 > independent review, a real pilot and clearance of the MemGovFabric name. Which parts are
 > stable and which are experimental: [stability](docs/STABILITY.md). Upgrading
 > from v0.11.0: [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).

@@ -178,7 +178,7 @@ use the product.
 - [Product readiness assessment](PRODUCT_READINESS.md)
 - [Failure policies and external effects](FAILURE_POLICIES.md)
 - [MemGovFabric migration guide](MIGRATING_TO_MEMORY_FABRIC.md)
-- [MemGovFabric release checklist](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
+- [MemGovFabric release checklist](MEMGOVFABRIC_RELEASE_CHECKLIST.md)
 - [Package publishing](PYPI_PUBLISHING.md)
 - [Experimental evidence completeness](EVIDENCE_COMPLETENESS.md)
 - [Experimental historical reads](HISTORICAL_READS.md)

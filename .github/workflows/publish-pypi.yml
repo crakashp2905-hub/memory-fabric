@@ -15,7 +15,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: memory-fabric-publish-${{ inputs.index }}-${{ github.ref }}
+  group: memgovfabric-publish-${{ inputs.index }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -54,13 +54,13 @@ jobs:
           python tools/audit_package_assets.py dist/*.whl dist/*.tar.gz
           python -m twine check --strict dist/*
           python tools/fresh_machine.py dist/memgovfabric-*.whl
-          python -m venv /tmp/memory-fabric-sdist
-          /tmp/memory-fabric-sdist/bin/pip install dist/memgovfabric-*.tar.gz
+          python -m venv /tmp/memgovfabric-sdist
+          /tmp/memgovfabric-sdist/bin/pip install dist/memgovfabric-*.tar.gz
           cd /tmp
-          /tmp/memory-fabric-sdist/bin/memgovfabric --help
+          /tmp/memgovfabric-sdist/bin/memgovfabric --help
       - uses: actions/upload-artifact@v4
         with:
-          name: approved-memory-fabric-distributions
+          name: approved-memgovfabric-distributions
           path: dist/*
           if-no-files-found: error
 
@@ -75,7 +75,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: approved-memory-fabric-distributions
+          name: approved-memgovfabric-distributions
           path: dist/
       - name: Publish to TestPyPI
         if: inputs.index == 'testpypi'

@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "ee2accd7c6ec422f48b31c05a7198f6fe3b291d8",
+    "commit": "92f91997dd412db2cc2056bece07caa505ee977e",
     "dirty": true
   },
   "summary": {
@@ -298,7 +298,7 @@
       ],
       "evidence_digests": {
         "tools/count_tests.py": "d35a88dd0f087584868fbf8e0dd7dc48bbfd52270f2838bcaf837bb0f8a7fe58",
-        "tools/status_at_head.py": "ee7ad0c0ad27a02120794c9ef62de31f464c1c3ae777cb206887dc0cc7ceb40d",
+        "tools/status_at_head.py": "5007f7364b2ff5e7bd2c66cf1dd97e0fbdc7bca4a6aaa9ee1849e7879373efe2",
         "tools/gen_capabilities.py": "030c219c6a1fe15d1f23eb88c22342f6528cca303022ea9fad628f59f9afae65",
         "tests/test_status_at_head.py": "a94af08ffd7a9ae82125935147a9c2057d822beabcbed7691bc675bb2dd598f6",
         "tests/test_suite_hygiene.py": "6e32d4093c06e9e7dfd242c04704abf72851580642207cd309c068d6f469b0a2",
@@ -6140,7 +6140,7 @@
         "tests/test_package_asset_audit.py": "ee9b1100a17396ad1525daba77d01a6185dcd4245f1ccf4456ed8700c92fe19a",
         ".github/workflows/ci.yml": "713a65308fdd1ff50398e32050bcefd95755492b436ce425a73bdb4c60016a3a",
         ".github/workflows/release.yml": "32bf3a26079c1fd2f0b7ccd7736f8b456ccb8daf3fb062733c5f7b0de4629ca9",
-        ".github/workflows/publish-pypi.yml": "f23fd052ae02d906d9b78ec9873446f4954067323fdf69aac163ab7529d2055d",
+        ".github/workflows/publish-pypi.yml": "7b8f9899b2cfe524e9d5232b508acb390ca143610def1e27a0dea25d2aafa088",
         "research/results/h5-04-package-asset-audit.json": "c3e3f671b1269a6c83b8eda0110e437c7ce97a6ecad05ee127b47f5e07f79d31",
         "research/results/h5-04-package-asset-tests.xml": "5876e67d176704b565859e576be0c63fa5794150585e0e6249f06c6d7a8be9da"
       },
@@ -7031,7 +7031,7 @@
         "tools/service_health_smoke.py": "7beef2a6266b717377e9e01cf4a416eef774f20a376753aa3eeaab3f715f1b21",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39"
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7099,7 +7099,7 @@
         "tests/test_upgrade_preview.py": "e3d065cabcf614f5e3b70e28ccaa8417af7c5d4c8e245317186707ae36b3cebe",
         "docs/UPGRADE_PREVIEW.md": "1b6787e865706930c248aff2254e088f3ff101195164a4222cba9c7c49b1f59e",
         "docs/CLI.md": "62aada896a8168253f353da62c518cd7cc5fb9ec7ca322afbd1f0dcb2c27d002",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39"
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7167,7 +7167,7 @@
         "tests/test_incident_replay.py": "a19c2c7e71ea68cc447223eeeaf77ba669164acbc3d8ccc472223398413219fd",
         "tests/test_control_center_ui.py": "9e39de09495174058c1e8a162ac48967c9bcd60aec1b0c87886beeaf1dac863a",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39",
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {},
@@ -7207,7 +7207,7 @@
         "tools/resource_budget_smoke.py": "b3dd374cc2bd02b537664909b3b578b571a25b2653844b2d532730285317dfb5",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "3a62bac2f50c59393ec1aeffa2c9bfc4253d4b9c23f571bb59ad48153068ea50",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39"
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7262,7 +7262,7 @@
         "tests/test_support_bundle.py": "3a8568473bf368611503ceb65a74f5dcca8313ab87b5587ac1898905b989f9bd",
         "docs/SUPPORT_BUNDLE.md": "884eada7d71b47cc91da77ae0266ca3c31b806196feaf2237e03a8ae517b3cda",
         "docs/CLI.md": "62aada896a8168253f353da62c518cd7cc5fb9ec7ca322afbd1f0dcb2c27d002",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39"
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596"
       },
       "evidence_issues": {},
       "limitations": [
@@ -7319,7 +7319,7 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "99b4ea2547d64ff3b83799084af96bb70fe505090953057ca9a646e086e03940",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39",
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "examples/poisoning_and_rollback.py": "3438914b99da5e018e0f7cdeac9b68a8cb8299757a27015bc62adae0e93c6646",
@@ -7494,7 +7494,7 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "ede5ca8377cf3b72b9229df979274fc1b19f7a4b1fabbb54587c5a0b7314ff41",
-        "docs/README.md": "9f289b6937ce11b24955d5b302530e329af71f84b633d141c17583a3d921be39",
+        "docs/README.md": "114877a85ab571236abef2f2bb6e5032f5d8641d76afa6649d107c2e17b7d596",
         "docs/research/results/l1-long-running.md": "c7fc696ff579fdb663e89caea1cf7763b66de9f7d5a322e4e726eb7f8aea312d",
         "docs/research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "docs/research/results/master-checklist-http-capacity-v1.md": "f2f279fe44d5c3df15bfd01988dfb548d698e1a6054f08f554d6bb5996872ccf",

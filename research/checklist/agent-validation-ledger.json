@@ -33,7 +33,7 @@
    "evidence": [
     "tools/status_at_head.py",
     "docs/AGENT_OUTCOME_EVALUATION.md",
-    "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+    "docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md"
    ],
    "tests": [
     "tests/test_agent_validation_w01.py::CurrentStateVersions",

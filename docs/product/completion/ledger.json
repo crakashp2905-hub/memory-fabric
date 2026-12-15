@@ -462,7 +462,7 @@
       "status": "BLOCKED_EXTERNAL",
       "class": "REUSE",
       "reuses": [
-        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+        "docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md"
       ],
       "blocked_on": "package name, license and publisher ownership need the owner's decision"
     },
@@ -2429,7 +2429,7 @@
       "status": "BLOCKED_EXTERNAL",
       "class": "REUSE",
       "reuses": [
-        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+        "docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md"
       ],
       "blocked_on": "publication follows CP16-05 and the release gates"
     },

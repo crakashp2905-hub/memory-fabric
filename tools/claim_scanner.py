@@ -36,7 +36,7 @@ TARGETS = (
     "docs/OUTCOME_PROTOCOL_EVALUATION.md",
     "archive/docs/CDM_INTERNAL_GO_NO_GO.md",
     "docs/CDM_KNOWN_FINDINGS.md",
-    "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md",
+    "docs/MEMGOVFABRIC_RELEASE_CHECKLIST.md",
 )
 TARGET_GLOBS = ("research/results/agent-outcomes/**/*.md",)
 
