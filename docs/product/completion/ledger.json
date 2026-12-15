@@ -2056,8 +2056,19 @@
       ]
     },
     "CP14-06": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "disk exhaustion now tested (refused write, no divergence between live state and replayed log, chain verifies, writes resume); provider faults, duplicate deliveries, federation partitions, stale approvals and crashes are covered by existing tests (test_gateway, test_federation_faults, test_action_fence_typed, test_multiprocess_crash); clock skew and restart during a correction are not yet asserted as such",
+      "tests": [
+        "tests/test_disk_exhaustion.py",
+        "tests/test_gateway.py",
+        "tests/test_federation_faults.py",
+        "tests/test_action_fence_typed.py",
+        "tests/test_multiprocess_crash.py"
+      ],
+      "evidence": [
+        "docs/CRASH_BOUNDARY_MATRIX.md"
+      ]
     },
     "CP14-07": {
       "status": "IN_PROGRESS",
