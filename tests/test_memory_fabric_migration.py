@@ -70,7 +70,9 @@ class Migration(unittest.TestCase):
 
         project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
         self.assertEqual(project["name"], "memgovfabric")
-        self.assertEqual(project["scripts"], {"memgovfabric": "memgovfabric.cli:main"})
+        # `memory-fabric` is the deprecated alias for the previous name: same entry point.
+        self.assertEqual(project["scripts"], {"memgovfabric": "memgovfabric.cli:main",
+                                              "memory-fabric": "memgovfabric.cli:main"})
         self.assertEqual(project["dependencies"], [])
         packaging = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["setuptools"]
         self.assertEqual(packaging["packages"]["find"]["where"], ["src"])
