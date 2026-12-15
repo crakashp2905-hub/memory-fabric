@@ -8,6 +8,7 @@ log, the hash chain still verifies, and writes resume once space returns.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import sqlite3
 import tempfile
@@ -48,14 +49,13 @@ class DiskFull(unittest.TestCase):
             live = set(fabric.state.memories)
             fabric.close()
 
-            reopened = MemoryFabric(db)
-            self.addCleanup(reopened.close)
-            self.assertEqual(live, set(reopened.state.memories),
-                             "the live projection diverged from the log")
-            self.assertEqual(len(live), 2 + written)
-            contents = {m.content for m in reopened.state.memories.values()}
-            self.assertIn("the first memory survives", contents)
-            self.assertTrue(reopened.log.chain.verify(reopened.log.read()).ok)
+            with contextlib.closing(MemoryFabric(db)) as reopened:
+                self.assertEqual(live, set(reopened.state.memories),
+                                 "the live projection diverged from the log")
+                self.assertEqual(len(live), 2 + written)
+                contents = {m.content for m in reopened.state.memories.values()}
+                self.assertIn("the first memory survives", contents)
+                self.assertTrue(reopened.log.chain.verify(reopened.log.read()).ok)
 
 
 if __name__ == "__main__":  # pragma: no cover
