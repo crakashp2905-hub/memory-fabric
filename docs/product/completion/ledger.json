@@ -463,15 +463,21 @@
       "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
     },
     "CP03-07": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/decision_records.py",
         "src/memory_fabric/context_receipt.py"
       ],
-      "note": "MF-COV-002 reports uninstrumented sources; native exposures feed MF-DEP-001; decision-record dependencies (decision_records.py) not yet read",
+      "note": "Decision records and reliance edges are read from the log; MF-DEP-001 reports recorded exposures and a reliance edge names the decision; where a source records no decisions the scanner reports 'reliance unknown, not safe' (MF-COV-002) instead of treating absence as safety. Tested with and without decision records. CI green on all jobs at this sha; unchanged since.",
       "tests": [
         "tests/test_scanner.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memory_fabric/scanner/adapters.py",
+        "src/memory_fabric/scanner/detectors.py",
+        "docs/SCANNER.md"
       ]
     },
     "CP03-08": {
