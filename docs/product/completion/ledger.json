@@ -2039,8 +2039,26 @@
       ]
     },
     "CP14-04": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_cipher.py",
+        "tests/test_crypto_profile.py",
+        "tests/test_backup_custody.py",
+        "tests/test_backup_restore_qualification.py",
+        "tests/test_backup_runbook.py",
+        "tests/test_erasure_key_destroy.py",
+        "tests/test_restore_erasure_reconciliation.py",
+        "tests/test_retention_boundaries.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "evidence": [
+        "docs/CRYPTOGRAPHY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md"
+      ],
+      "note": "Encrypted storage and its production profile, key storage kept outside the database, backup integrity and restore (checkpoint comparison), retention boundaries, erasure by key destruction, and reconciliation after a crash at the post-commit eviction boundary are each tested. Keys live in files or the environment; no external KMS or HSM is exercised. CI green on all jobs at this sha; tests unchanged since."
     },
     "CP14-05": {
       "status": "IN_PROGRESS",
