@@ -295,12 +295,28 @@
       "note": "Erasure checked across exports, show, lineage, search and the ledger; derived conclusions are listed for review, not silently erased; backups only within documented custody limits. CI green on all 43 jobs at this sha."
     },
     "CP02-08": {
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "src/memory_fabric/tenancy.py",
         "src/memory_fabric/oidc.py"
-      ]
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_tenancy.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_permissions.py",
+        "tests/test_access_matrix.py",
+        "tests/test_credential_rotation_actions.py",
+        "tests/test_key_rotation_drill.py",
+        "tests/test_enforcement_tenant.py",
+        "tests/test_fail_closed.py"
+      ],
+      "evidence": [
+        "docs/DEPLOYMENT.md",
+        "docs/SECURITY_REVIEW.md"
+      ],
+      "note": "Tenant binding (wrong tenant refused, foreign ids opaque), least privilege by role, revocation at the next call and during an action retry, key rotation and drill, per-tenant file and key isolation, and fail-closed protected actions are each tested. CI green on all 43 jobs at this sha; tests unchanged since."
     },
     "CP02-09": {
       "status": "NOT_STARTED",
