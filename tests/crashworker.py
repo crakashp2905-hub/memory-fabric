@@ -157,6 +157,33 @@ def crash_after_retraction_commit(path: str, recipient: str, *_: str) -> int:
     return 0  # pragma: no cover
 
 
+def crash_mid_correction(path: str, recipient: str, *_: str) -> int:
+    """Die inside the transaction `correction.apply` opens, after it has done its work.
+
+    A correction is the operator-facing form of a withdrawal: quarantine plus the
+    obligation to every store that received the memory. Nothing of it may survive.
+    """
+    from memory_fabric import correction
+
+    fabric = open_store(path)
+    memory_id = next(iter(fabric.state.memories))
+    open_transaction(fabric)
+    correction.apply(fabric, memory_id, reason="contradicted", actor="ops")
+    die()
+    return 0  # pragma: no cover
+
+
+def crash_after_correction(path: str, recipient: str, *_: str) -> int:
+    """Commit a correction through `correction.apply`, then die before any dispatch."""
+    from memory_fabric import correction
+
+    fabric = open_store(path)
+    memory_id = next(iter(fabric.state.memories))
+    correction.apply(fabric, memory_id, reason="contradicted", actor="ops")
+    die()
+    return 0  # pragma: no cover
+
+
 def crash_after_recipient_applies(path: str, origin_path: str, *_: str) -> int:
     """Apply an arriving retraction, commit, then die before acknowledging.
 
@@ -296,6 +323,8 @@ SCENARIOS = {
     "share": share,
     "crash_mid_retraction_transaction": crash_mid_retraction_transaction,
     "crash_after_retraction_commit": crash_after_retraction_commit,
+    "crash_mid_correction": crash_mid_correction,
+    "crash_after_correction": crash_after_correction,
     "crash_after_recipient_applies": crash_after_recipient_applies,
     "crash_mid_forwarding_commit": crash_mid_forwarding_commit,
     "crash_mid_write": crash_mid_write,

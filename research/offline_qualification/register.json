@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "dafe641b6e80d064a1e0c2ce6ece4296f2dabb82",
+    "commit": "d305643743b666a3305186fc067859e4626e6a88",
     "dirty": true
   },
   "summary": {
@@ -524,9 +524,9 @@
         "docs/CRASH_BOUNDARY_MATRIX.md"
       ],
       "evidence_digests": {
-        "tests/crashworker.py": "b79c9e1c13b0d55dbea46bebdbc1d6a1ede77de92575514747d2236b51be9c1f",
+        "tests/crashworker.py": "f60edf66c92c518535fdab4214a55474ea0ef93081662915d093fa5c25b8cb61",
         "tests/test_multiprocess_crash.py": "266bbfe7a4057092b8996f10b3803c02129da0180c85d770e4f1e172914494dd",
-        "docs/CRASH_BOUNDARY_MATRIX.md": "53f9a64c8e7c8a2237de245556196916da14ddefcb024dc168415fd001822267"
+        "docs/CRASH_BOUNDARY_MATRIX.md": "c05181836cffdf600b0e83e7fe600edcc7dbc91dbb63bfb6fcf13ead4ba7663d"
       },
       "evidence_issues": {},
       "limitations": [
@@ -5785,7 +5785,7 @@
       ],
       "evidence_digests": {
         "tests/test_multiprocess_crash.py": "266bbfe7a4057092b8996f10b3803c02129da0180c85d770e4f1e172914494dd",
-        "tests/crashworker.py": "b79c9e1c13b0d55dbea46bebdbc1d6a1ede77de92575514747d2236b51be9c1f",
+        "tests/crashworker.py": "f60edf66c92c518535fdab4214a55474ea0ef93081662915d093fa5c25b8cb61",
         "tests/test_cipher.py": "856d7683f87352b257e7423dc8cb73d51f3e72e0442d1754e7bb5089c46a1200",
         "tests/test_event_schema_hardening.py": "8fd05676d99e4776b88a248057b671fcca8838e164313f2641025b9475deb7c6",
         "research/results/h4-02-power-loss.json": "cc5fa191b547417d3fa7f2bfc6fd0abca02726cb4615cbc5abda79f7a920dc6c",
