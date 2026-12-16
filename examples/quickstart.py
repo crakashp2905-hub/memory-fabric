@@ -15,9 +15,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import MemoryFabric, correction, influence  # noqa: E402
-from memory_fabric.offline import offline_mode  # noqa: E402
-from memory_fabric.response import verify_recovery  # noqa: E402
+from memgovfabric import MemoryFabric, correction, influence  # noqa: E402
+from memgovfabric.offline import offline_mode  # noqa: E402
+from memgovfabric.response import verify_recovery  # noqa: E402
 
 
 def main(path: str) -> dict[str, object]:

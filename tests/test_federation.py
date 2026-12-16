@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import (
+from memgovfabric import (
     FirewallDecision,
     LifecycleState,
     MemoryFabric,
@@ -16,7 +16,7 @@ from memory_fabric import (
     Scope,
     SecurityClass,
 )
-from memory_fabric.federation import (
+from memgovfabric.federation import (
     describe,
     descendants_of,
     imported_from,
@@ -25,7 +25,7 @@ from memory_fabric.federation import (
     offer_many,
     propagate_retraction,
 )
-from memory_fabric.governance.firewall import (
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,

@@ -16,7 +16,7 @@ import json
 import unittest
 from pathlib import Path
 
-from memory_fabric.model import SCHEMA_VERSION, WithdrawalBasis
+from memgovfabric.model import SCHEMA_VERSION, WithdrawalBasis
 
 PROTOCOL_DIR = Path(__file__).resolve().parent.parent / "docs" / "protocol"
 
@@ -155,11 +155,11 @@ class TestSchemaMatchesTheCode(unittest.TestCase):
         # context receipts and branches, 0.14.0 tenant-scoped copy links and
         # 0.15.0 decision evidence links, 0.16.0 alternatives, 0.17.0 status events,
         # and 0.18.0 deterministic re-evaluation receipts, and 0.19.0
-        # budgeted disagreement context receipts
+        # budgeted disagreement context receipts, and 0.20.0 incident events
         # additive. The protocol
         # version did not move, which is the point this test makes -- an
         # additive log change must not force a wire break.
-        self.assertEqual(SCHEMA_VERSION, "0.19.0")
+        self.assertEqual(SCHEMA_VERSION, "0.20.0")
         self.assertEqual(
             load("retraction-v1.schema.json")["properties"]["protocol_version"]["const"], 1
         )
@@ -174,7 +174,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
     """
 
     def test_the_outbox_now_exists_and_is_durable(self) -> None:
-        from memory_fabric.outbox import Outbox
+        from memgovfabric.outbox import Outbox
 
         self.assertTrue(hasattr(Outbox, "enqueue"))
         self.assertTrue(hasattr(Outbox, "due"))
@@ -187,7 +187,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
         documented for what they are in docs/AUDIT.md §3."""
         import inspect
 
-        from memory_fabric.federation import propagate_retraction
+        from memgovfabric.federation import propagate_retraction
 
         self.assertIn("targets", inspect.signature(propagate_retraction).parameters)
 
@@ -196,7 +196,7 @@ class TestTheAuditTellsTheTruth(unittest.TestCase):
         opaque store id, so it cannot require them to be in this process."""
         import inspect
 
-        from memory_fabric.fabric import MemoryFabric
+        from memgovfabric.fabric import MemoryFabric
 
         signature = inspect.signature(MemoryFabric.request_retraction)
         self.assertIn("recipients", signature.parameters)

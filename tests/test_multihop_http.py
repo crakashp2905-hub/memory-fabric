@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import LifecycleState, MemoryFabric, correction
-from memory_fabric.dispatcher import Dispatcher
-from memory_fabric.federation import offer_remote
-from memory_fabric.governance.firewall import SHARE_POLICIES, Firewall
-from memory_fabric.transport import HttpTransport, Peer, PeerRegistry, serve
+from memgovfabric import LifecycleState, MemoryFabric, correction
+from memgovfabric.dispatcher import Dispatcher
+from memgovfabric.federation import offer_remote
+from memgovfabric.governance.firewall import SHARE_POLICIES, Firewall
+from memgovfabric.transport import HttpTransport, Peer, PeerRegistry, serve
 
 AB, BC = b"key-shared-by-a-and-b-0000000000", b"key-shared-by-b-and-c-0000000000"
 

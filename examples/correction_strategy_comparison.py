@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule  # noqa: E402
 
 
 def main() -> int:

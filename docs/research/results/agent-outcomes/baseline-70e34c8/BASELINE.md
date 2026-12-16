@@ -61,6 +61,6 @@ Each is reported at its own evidence type and never pooled with another populati
 ## Non-extrapolation rules
 
 - Scripted, contract and green-CI evidence never qualifies a learned-agent efficacy claim.
-- Results from different populations, seeds or commits are reported side by side and never pooled; `memory_fabric.outcome_typed.evidence.validate_paired_comparison` refuses unpaired comparisons.
+- Results from different populations, seeds or commits are reported side by side and never pooled; `memgovfabric.outcome_typed.evidence.validate_paired_comparison` refuses unpaired comparisons.
 - Zero observed unsafe actions is not proof of zero risk.
 - Nothing here is a production qualification.

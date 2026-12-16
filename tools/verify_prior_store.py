@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 
 def main() -> int:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path)

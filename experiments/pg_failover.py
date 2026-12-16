@@ -108,7 +108,7 @@ class Cluster:
 def run_mode(sync: bool, user: str, writes: int) -> dict[str, Any]:
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(ROOT))
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     base = Path(tempfile.mkdtemp(prefix=f"mffo-{'sync' if sync else 'async'}-", dir="/var/tmp"))
     cluster = Cluster(base, user, sync)
@@ -169,7 +169,7 @@ def run_mode(sync: bool, user: str, writes: int) -> dict[str, Any]:
             })
         finally:
             check.close()
-        doctor = subprocess.run([sys.executable, "-m", "memory_fabric", "--db",
+        doctor = subprocess.run([sys.executable, "-m", "memgovfabric", "--db",
                                  cluster.promoted_url(), "--json", "doctor"],
                                 capture_output=True, text=True, cwd=ROOT)
         try:

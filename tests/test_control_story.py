@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.observability.control import action_detail, action_rows, if_wrong, story, timeline
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.observability.control import action_detail, action_rows, if_wrong, story, timeline
 
 
 class StoryCase(unittest.TestCase):

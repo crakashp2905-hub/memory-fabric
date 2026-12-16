@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.enforcement import NOT_VISIBLE, RiskLevel
-from memory_fabric.fabric import PolicyViolation
-from memory_fabric.model import FirewallDecision, Scope
-from memory_fabric.sdk import agent, operator
+from memgovfabric import MemoryFabric
+from memgovfabric.enforcement import NOT_VISIBLE, RiskLevel
+from memgovfabric.fabric import PolicyViolation
+from memgovfabric.model import FirewallDecision, Scope
+from memgovfabric.sdk import agent, operator
 
 
 class PrivateMeansTheWriter(unittest.TestCase):
@@ -108,7 +108,7 @@ class TheUpgradeCommand(unittest.TestCase):
         import os
         import tempfile
 
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         with tempfile.TemporaryDirectory() as tmp:
             db = os.path.join(tmp, "s.db")

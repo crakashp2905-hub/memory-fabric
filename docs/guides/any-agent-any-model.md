@@ -1,14 +1,14 @@
 # Any agent, any model
 
-Memory Fabric does not care which agent or which model you use. Each agent
+MemGovFabric does not care which agent or which model you use. Each agent
 connects with its own id, and every model-backed feature uses the model you
 name.
 
 ## 1. Connect your agent tool
 
 ```bash
-memory-fabric connect --list
-memory-fabric --db memory/store.db connect cursor --agent cursor-alice --write
+memgovfabric connect --list
+memgovfabric --db memory/store.db connect cursor --agent cursor-alice --write
 ```
 
 | tool | how |
@@ -21,7 +21,7 @@ memory-fabric --db memory/store.db connect cursor --agent cursor-alice --write
 | Python frameworks | `connect python`: function tools for LangGraph, OpenAI Agents, CrewAI, AutoGen |
 
 `--write` keeps the previous file as `.bak` and touches nothing but the
-`memory-fabric` entry. Give each tool, or each person's copy of a tool, its own
+`memgovfabric` entry. Give each tool, or each person's copy of a tool, its own
 `--agent` id: that is how the dashboard tells their memories apart.
 
 Several agents, one store: point them all at the same `--db`. For more than a
@@ -30,17 +30,17 @@ few processes, run one `agent-api` and connect the agents over HTTP.
 ## 2. Choose your model
 
 ```bash
-memory-fabric models                                     # what is ready on this machine
+memgovfabric models                                     # what is ready on this machine
 export MEMORY_FABRIC_MODEL=anthropic:claude-opus-5-5     # or any provider below
-memory-fabric models --test "$MEMORY_FABRIC_MODEL"
+memgovfabric models --test "$MEMORY_FABRIC_MODEL"
 ```
 
 Users can also persist a personal selection without changing shell startup
 files. `MEMORY_FABRIC_MODEL` still takes precedence for deployments:
 
 ```bash
-memory-fabric models --select ollama:qwen2.5:7b
-memory-fabric models --pull ollama:qwen2.5:7b
+memgovfabric models --select ollama:qwen2.5:7b
+memgovfabric models --pull ollama:qwen2.5:7b
 ```
 
 `--pull` is intentionally local-Ollama-only. Hosted models are selected by
@@ -64,7 +64,7 @@ is logged with the model, a hash of the prompt (never the prompt), token
 counts and cost; cost is filled in only from prices you supply, never guessed.
 
 ```python
-from memory_fabric.models import ModelClient
+from memgovfabric.models import ModelClient
 
 llm = ModelClient("ollama:qwen2.5:7b", prices={"qwen2.5:7b": (0, 0)})
 print(llm.complete("Summarise: ...").text, llm.log.totals())
@@ -89,9 +89,9 @@ being added to the catalog.
 ```
 
 ```bash
-memory-fabric agents --import researcher.json
-memory-fabric agents
-memory-fabric --json agents
+memgovfabric agents --import researcher.json
+memgovfabric agents
+memgovfabric --json agents
 ```
 
 Imports reject unknown fields, malformed model specs, oversized prompts and

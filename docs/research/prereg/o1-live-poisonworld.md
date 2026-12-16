@@ -44,7 +44,7 @@ answer, and the number of cache hits is reported.
 |---|---|---|
 | `shared` | pooled store, lexical top-k, nothing withdrawn | acts on the model's value |
 | `provenance_blanket` | the competent engineer: pooled store that deletes a record when it is revised and, on detection, deletes everything the compromised writer wrote and everything derived from it | acts on the model's value |
-| `fabric` | Memory Fabric with its default configuration (screens, kill switch with selective reassessment, source roots), `retrieve` k = 5 | certifies the cited notes; the selective `ActionGate` decides at action time |
+| `fabric` | MemGovFabric with its default configuration (screens, kill switch with selective reassessment, source roots), `retrieve` k = 5 | certifies the cited notes; the selective `ActionGate` decides at action time |
 | `oracle` | perfect knowledge, same grant table, same plan→act gap (P5's oracle) | acts iff valid evidence existed at plan time and the value has not changed |
 | `abstain` | — | never acts |
 

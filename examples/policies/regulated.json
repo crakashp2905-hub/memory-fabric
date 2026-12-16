@@ -1,0 +1,38 @@
+{
+  "schema": "memory-fabric.policy/1",
+  "name": "regulated-preset",
+  "description": "The regulated preset (presets.py) as a policy bundle.",
+  "tools": {
+    "issue_refund": {
+      "evidence": {
+        "min_independent_sources": 2,
+        "refuse_suspicious": true,
+        "refuse_provisional": true,
+        "require_fresh": true
+      },
+      "approval": {
+        "required": true
+      },
+      "grant": {
+        "required": true
+      }
+    }
+  },
+  "agents": {
+    "support-bot": [
+      "issue_refund"
+    ]
+  },
+  "store": {
+    "review_new_memories": true,
+    "hold_suspicious": true,
+    "withhold_hostile_sources": true,
+    "encryption_profile": "production"
+  },
+  "approvers": [
+    "team-lead"
+  ],
+  "retention": {
+    "quarantine_grace": "180d"
+  }
+}

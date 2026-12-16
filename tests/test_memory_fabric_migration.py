@@ -10,8 +10,8 @@ import io
 from unittest import mock
 from pathlib import Path
 
-import memory_fabric
-from memory_fabric.governance.cipher import associated_data, suite_for, aead_available
+import memgovfabric
+from memgovfabric.governance.cipher import associated_data, suite_for, aead_available
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +30,7 @@ class Migration(unittest.TestCase):
                  mock.patch.object(check_branding.subprocess, "check_output", return_value=b"sample.md\0"), \
                  mock.patch("sys.stdout", new_callable=io.StringIO):
                 self.assertEqual(check_branding.main(), 1)
-                document.write_text("Memory Fabric", encoding="utf-8")
+                document.write_text("MemGovFabric", encoding="utf-8")
                 self.assertEqual(check_branding.main(), 0)
 
     def test_tracked_tree_uses_canonical_branding(self):
@@ -39,11 +39,11 @@ class Migration(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
     def test_canonical_class_and_cli(self):
-        self.assertEqual(memory_fabric.MemoryFabric.__module__, "memory_fabric.fabric")
-        done = subprocess.run([sys.executable, "-m", "memory_fabric", "--help"],
+        self.assertEqual(memgovfabric.MemoryFabric.__module__, "memgovfabric.fabric")
+        done = subprocess.run([sys.executable, "-m", "memgovfabric", "--help"],
                               capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertIn("memory-fabric", done.stdout)
+        self.assertIn("memgovfabric", done.stdout)
         self.assertIn("MEMORY_FABRIC_", done.stdout)
 
     def test_pre_migration_content_vectors_still_authenticate(self):
@@ -61,17 +61,19 @@ class Migration(unittest.TestCase):
         self.assertGreaterEqual(checked, 1)
 
     def test_runtime_resources_remain_in_canonical_package(self):
-        self.assertTrue(importlib.resources.files("memory_fabric").joinpath("py.typed").is_file())
-        assets = importlib.resources.files("memory_fabric.observability").joinpath("static")
+        self.assertTrue(importlib.resources.files("memgovfabric").joinpath("py.typed").is_file())
+        assets = importlib.resources.files("memgovfabric.observability").joinpath("static")
         self.assertTrue(assets.joinpath("dashboard.html").is_file())
 
     def test_namespace_is_consistent_in_packaging(self):
         import tomllib
 
         project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-        self.assertEqual(project["name"], "memory-fabric")
-        self.assertEqual(project["scripts"], {"memory-fabric": "memory_fabric.cli:main"})
+        self.assertEqual(project["name"], "memgovfabric")
+        # `memory-fabric` is the deprecated alias for the previous name: same entry point.
+        self.assertEqual(project["scripts"], {"memgovfabric": "memgovfabric.cli:main",
+                                              "memory-fabric": "memgovfabric.cli:main"})
         self.assertEqual(project["dependencies"], [])
         packaging = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["setuptools"]
         self.assertEqual(packaging["packages"]["find"]["where"], ["src"])
-        self.assertTrue(Path(memory_fabric.__file__).resolve().is_relative_to(ROOT / "src"))
+        self.assertTrue(Path(memgovfabric.__file__).resolve().is_relative_to(ROOT / "src"))

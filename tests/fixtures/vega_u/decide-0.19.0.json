@@ -32,7 +32,7 @@
   "quantized": null,
   "threads": 1
  },
- "provenance": "real local inference on a 4-CPU Linux container; not a calibration on Memory Fabric tasks",
+ "provenance": "real local inference on a 4-CPU Linux container; not a calibration on MemGovFabric tasks",
  "recorded": "2026-11-24",
  "request": {
   "questions": {

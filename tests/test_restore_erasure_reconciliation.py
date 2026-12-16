@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.cli import main
-from memory_fabric.governance.erasure import ERASED_MARKER
+from memgovfabric import MemoryFabric
+from memgovfabric.cli import main
+from memgovfabric.governance.erasure import ERASED_MARKER
 
 
 class TestRestoreErasureReconciliation(unittest.TestCase):

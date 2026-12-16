@@ -39,16 +39,16 @@ import time
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.adapters.ollama import (
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.adapters.ollama import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
     OllamaMemoryAgent,
 )
-from memory_fabric.cli import configure_output
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric.cli import configure_output
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,

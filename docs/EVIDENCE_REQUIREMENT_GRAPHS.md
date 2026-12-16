@@ -1,6 +1,6 @@
 # Evidence requirement graph v1
 
-`memory_fabric.parse_requirement_graph` parses a versioned static policy graph
+`memgovfabric.parse_requirement_graph` parses a versioned static policy graph
 used to describe evidence that a consequential action will require. Parsing is
 structural only: it does not evaluate a claim, count source independence,
 interpret timestamps, or authorize an action. The action gate remains the
@@ -68,7 +68,7 @@ policy tooling report a descriptive error without treating malformed policy as
 an empty requirement.
 
 ```python
-from memory_fabric import RequirementGraphError, parse_requirement_graph
+from memgovfabric import RequirementGraphError, parse_requirement_graph
 
 try:
     graph = parse_requirement_graph(policy_document)

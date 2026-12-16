@@ -32,7 +32,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric, correction, validation
+from memgovfabric import MemoryFabric, correction, validation
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = {"dev": range(400, 403), "test": range(500, 510)}

@@ -35,8 +35,8 @@ class StatusAtHead(unittest.TestCase):
 
     def test_latest_release_notes_status_is_read_from_the_newest_notes(self) -> None:
         versions = status_at_head.versions()
-        self.assertEqual(versions["package"], "0.19.0")
-        self.assertEqual(versions["latest_release_notes"], "0.19.0")
+        self.assertEqual(versions["package"], "0.20.0")
+        self.assertEqual(versions["latest_release_notes"], "0.20.0")
         self.assertEqual(versions["latest_release_notes_status"], "untagged qualification notes")
         self.assertIn("not evidence that the source version was released", status_at_head.render())
 
@@ -44,8 +44,8 @@ class StatusAtHead(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         versioning = (ROOT / "docs/VERSIONING.md").read_text(encoding="utf-8")
         docs_index = (ROOT / "archive" / "README.md").read_text(encoding="utf-8")
-        self.assertIn("(source version 0.19.0)", readme)
-        self.assertIn("(source version 0.19.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.19.0.md)", readme)
+        self.assertIn("(source version 0.20.0)", readme)
+        self.assertIn("(source version 0.20.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.20.0.md)", readme)
         self.assertIn("0.13.0 qualification baseline (untagged, unpublished)", docs_index)
         self.assertNotIn("0.14.0", versioning)
         self.assertNotIn("latest minor (0.12.x, once tagged)", versioning)

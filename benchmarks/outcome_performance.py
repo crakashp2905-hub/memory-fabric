@@ -70,8 +70,8 @@ class _Timer:
 
 
 def latency_breakdown(seed: int = 0) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric_labs.outcome_typed.episode import GovernedMemoryPort, run_episode
+    from memgovfabric import MemoryFabric
+    from memgovfabric_labs.outcome_typed.episode import GovernedMemoryPort, run_episode
 
     from .outcome_arms import ARMS, build_task, cdm_advice
     from .outcome_episode import ScriptedTeam
@@ -180,7 +180,7 @@ def bottleneck(row: Mapping[str, Any]) -> list[str]:
 
 
 def cdm_cost(seeds: int = 2) -> dict[str, Any]:
-    from memory_fabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, always_on, dispatch
+    from memgovfabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, always_on, dispatch
 
     from .outcome_arms import ARMS, FAMILIES, build_task, run_arm
 
@@ -216,9 +216,9 @@ def replay_profile(sizes: Sequence[int] = (10_000, 100_000)) -> dict[str, Any]:
     import tempfile
     import uuid
 
-    from memory_fabric.eventlog import EventLog
-    from memory_fabric.events import Event
-    from memory_fabric.projections import Projection
+    from memgovfabric.eventlog import EventLog
+    from memgovfabric.events import Event
+    from memgovfabric.projections import Projection
 
     rows: dict[str, Any] = {}
     for size in sizes:
@@ -249,7 +249,7 @@ def replay_profile(sizes: Sequence[int] = (10_000, 100_000)) -> dict[str, Any]:
 
 def agent_stress(agent_counts: Sequence[int] = (1, 5, 10, 25, 50), ops: int = 400,
                  seed: int = 0) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     rows: dict[str, Any] = {}
     for count in agent_counts:
@@ -300,7 +300,7 @@ def agent_stress(agent_counts: Sequence[int] = (1, 5, 10, 25, 50), ops: int = 40
 
 
 def batched_verification(principals: int = 4, per_principal: int = 10) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:

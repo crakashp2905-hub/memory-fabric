@@ -1,0 +1,1136 @@
+{
+  "schema": "memory-fabric-http-capacity/1",
+  "commit": "3f0302d9",
+  "machine": "Linux x86_64, 4 CPUs, Python 3.13.18",
+  "configuration": {
+    "agents": [
+      1,
+      10,
+      50,
+      100,
+      200
+    ],
+    "ops_per_agent": 20,
+    "warmup_ops": 5,
+    "repeats": 3
+  },
+  "results": [
+    {
+      "agents": 1,
+      "trial": 0,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 20,
+      "ok": 20,
+      "wall_s": 0.049656296001558076,
+      "ops_per_s": 402.76866400531475,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 5,
+        "recall": 9,
+        "fetch+verify": 6
+      },
+      "profile": {
+        "process_cpu_seconds": 0.03999999999999998,
+        "process_cpu_percent_of_one_core": 80.55373280106292,
+        "server_read_bytes": 0,
+        "server_write_bytes": 827392,
+        "server_rss_start_bytes": 58400768,
+        "server_rss_end_bytes": 58490880,
+        "server_rss_peak_bytes": 58490880,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 30381,
+            "count": 26
+          },
+          "sqlite_append_ns": {
+            "total": 9877124,
+            "count": 14
+          },
+          "projection_events": {
+            "total": 177,
+            "count": 14
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 20,
+          "server_python_allocation_current_bytes": 136337,
+          "server_python_allocation_peak_bytes": 166570,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 2.435728998534614,
+          "p95": 3.2062629998108605,
+          "p99": 6.464931999289547
+        },
+        "remember": {
+          "p50": 2.268325000841287,
+          "p95": 6.464931999289547,
+          "p99": 6.464931999289547
+        },
+        "recall": {
+          "p50": 2.561171999332146,
+          "p95": 2.9415240005619125,
+          "p99": 2.9415240005619125
+        },
+        "fetch+verify": {
+          "p50": 1.581436001288239,
+          "p95": 2.0905199999106117,
+          "p99": 2.0905199999106117
+        }
+      }
+    },
+    {
+      "agents": 1,
+      "trial": 1,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 20,
+      "ok": 20,
+      "wall_s": 0.048460451000210014,
+      "ops_per_s": 412.7076737258043,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 5,
+        "recall": 12,
+        "fetch+verify": 3
+      },
+      "profile": {
+        "process_cpu_seconds": 0.04999999999999999,
+        "process_cpu_percent_of_one_core": 103.17691843145106,
+        "server_read_bytes": 0,
+        "server_write_bytes": 1028096,
+        "server_rss_start_bytes": 58503168,
+        "server_rss_end_bytes": 58646528,
+        "server_rss_peak_bytes": 58646528,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 21692,
+            "count": 23
+          },
+          "sqlite_append_ns": {
+            "total": 10601750,
+            "count": 17
+          },
+          "projection_events": {
+            "total": 237,
+            "count": 17
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 20,
+          "server_python_allocation_current_bytes": 155847,
+          "server_python_allocation_peak_bytes": 183478,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 2.3480399995605694,
+          "p95": 2.880703999835532,
+          "p99": 6.075949999285513
+        },
+        "remember": {
+          "p50": 1.8990749995282385,
+          "p95": 6.075949999285513,
+          "p99": 6.075949999285513
+        },
+        "recall": {
+          "p50": 2.512343999114819,
+          "p95": 2.8392029998940416,
+          "p99": 2.880703999835532
+        },
+        "fetch+verify": {
+          "p50": 1.563269999678596,
+          "p95": 1.6169289992831182,
+          "p99": 1.6169289992831182
+        }
+      }
+    },
+    {
+      "agents": 1,
+      "trial": 2,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 20,
+      "ok": 20,
+      "wall_s": 0.05514927399963199,
+      "ops_per_s": 362.65209946614095,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 9,
+        "recall": 8,
+        "fetch+verify": 3
+      },
+      "profile": {
+        "process_cpu_seconds": 0.02999999999999997,
+        "process_cpu_percent_of_one_core": 54.397814919921096,
+        "server_read_bytes": 0,
+        "server_write_bytes": 974848,
+        "server_rss_start_bytes": 58519552,
+        "server_rss_end_bytes": 58626048,
+        "server_rss_peak_bytes": 58626048,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 25271,
+            "count": 23
+          },
+          "sqlite_append_ns": {
+            "total": 9830676,
+            "count": 17
+          },
+          "projection_events": {
+            "total": 160,
+            "count": 17
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 20,
+          "server_python_allocation_current_bytes": 141881,
+          "server_python_allocation_peak_bytes": 171787,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 2.6812160012923414,
+          "p95": 3.9277870000660187,
+          "p99": 6.028285999491345
+        },
+        "remember": {
+          "p50": 2.439780000713654,
+          "p95": 6.028285999491345,
+          "p99": 6.028285999491345
+        },
+        "recall": {
+          "p50": 2.9436940003506606,
+          "p95": 3.5529140004655346,
+          "p99": 3.5529140004655346
+        },
+        "fetch+verify": {
+          "p50": 1.6463989995827433,
+          "p95": 2.3814659998606658,
+          "p99": 2.3814659998606658
+        }
+      }
+    },
+    {
+      "agents": 10,
+      "trial": 0,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 200,
+      "ok": 200,
+      "wall_s": 0.45973465499992017,
+      "ops_per_s": 435.03355212592083,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 65,
+        "recall": 87,
+        "fetch+verify": 48
+      },
+      "profile": {
+        "process_cpu_seconds": 0.45000000000000007,
+        "process_cpu_percent_of_one_core": 97.88254922833221,
+        "server_read_bytes": 0,
+        "server_write_bytes": 10747904,
+        "server_rss_start_bytes": 58576896,
+        "server_rss_end_bytes": 60817408,
+        "server_rss_peak_bytes": 60891136,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 3590469182,
+            "count": 248
+          },
+          "sqlite_append_ns": {
+            "total": 139518422,
+            "count": 152
+          },
+          "projection_events": {
+            "total": 1720,
+            "count": 152
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 200,
+          "server_python_allocation_current_bytes": 700299,
+          "server_python_allocation_peak_bytes": 818258,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 19.112945001324988,
+          "p95": 36.98954399987997,
+          "p99": 42.76411699902383
+        },
+        "remember": {
+          "p50": 16.927479000514722,
+          "p95": 24.18031399975007,
+          "p99": 25.57207199970435
+        },
+        "recall": {
+          "p50": 17.754935999619192,
+          "p95": 26.990839000063716,
+          "p99": 30.128024000077858
+        },
+        "fetch+verify": {
+          "p50": 33.430389001296135,
+          "p95": 42.76411699902383,
+          "p99": 44.27891100021952
+        }
+      }
+    },
+    {
+      "agents": 10,
+      "trial": 1,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 200,
+      "ok": 200,
+      "wall_s": 0.636817491000329,
+      "ops_per_s": 314.06172541811776,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 61,
+        "recall": 98,
+        "fetch+verify": 41
+      },
+      "profile": {
+        "process_cpu_seconds": 0.64,
+        "process_cpu_percent_of_one_core": 100.49975213379767,
+        "server_read_bytes": 0,
+        "server_write_bytes": 11227136,
+        "server_rss_start_bytes": 58445824,
+        "server_rss_end_bytes": 60866560,
+        "server_rss_peak_bytes": 60899328,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 5035759710,
+            "count": 241
+          },
+          "sqlite_append_ns": {
+            "total": 173513391,
+            "count": 159
+          },
+          "projection_events": {
+            "total": 1918,
+            "count": 159
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 200,
+          "server_python_allocation_current_bytes": 733859,
+          "server_python_allocation_peak_bytes": 864020,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 28.283575000386918,
+          "p95": 50.936954001372214,
+          "p99": 60.31427800007805
+        },
+        "remember": {
+          "p50": 26.75849399929575,
+          "p95": 32.11416699923575,
+          "p99": 32.884457999898586
+        },
+        "recall": {
+          "p50": 27.652894999846467,
+          "p95": 32.95383500153548,
+          "p99": 34.76097800012212
+        },
+        "fetch+verify": {
+          "p50": 46.263541998996516,
+          "p95": 60.31427800007805,
+          "p99": 63.89723700158356
+        }
+      }
+    },
+    {
+      "agents": 10,
+      "trial": 2,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 200,
+      "ok": 200,
+      "wall_s": 0.6044849370009615,
+      "ops_per_s": 330.8601881665777,
+      "errors": {},
+      "shed_retries": 0,
+      "operation_counts": {
+        "remember": 67,
+        "recall": 91,
+        "fetch+verify": 42
+      },
+      "profile": {
+        "process_cpu_seconds": 0.61,
+        "process_cpu_percent_of_one_core": 100.9123573908062,
+        "server_read_bytes": 0,
+        "server_write_bytes": 10997760,
+        "server_rss_start_bytes": 58548224,
+        "server_rss_end_bytes": 60960768,
+        "server_rss_peak_bytes": 60968960,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 4696400905,
+            "count": 242
+          },
+          "sqlite_append_ns": {
+            "total": 183439837,
+            "count": 158
+          },
+          "projection_events": {
+            "total": 1768,
+            "count": 158
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 200,
+          "server_python_allocation_current_bytes": 712540,
+          "server_python_allocation_peak_bytes": 810438,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 27.17668299919751,
+          "p95": 49.4541219995881,
+          "p99": 55.84965500020189
+        },
+        "remember": {
+          "p50": 24.977627999760443,
+          "p95": 33.81365200038999,
+          "p99": 34.3087530000048
+        },
+        "recall": {
+          "p50": 26.194148000286077,
+          "p95": 35.35597200061602,
+          "p99": 37.11986300004355
+        },
+        "fetch+verify": {
+          "p50": 42.82448999947519,
+          "p95": 55.84965500020189,
+          "p99": 63.96221199975116
+        }
+      }
+    },
+    {
+      "agents": 50,
+      "trial": 0,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 1000,
+      "ok": 1000,
+      "wall_s": 2.9307937390003644,
+      "ops_per_s": 341.20449579678717,
+      "errors": {},
+      "shed_retries": 36,
+      "operation_counts": {
+        "remember": 302,
+        "recall": 496,
+        "fetch+verify": 202
+      },
+      "profile": {
+        "process_cpu_seconds": 2.7800000000000002,
+        "process_cpu_percent_of_one_core": 94.85484983150684,
+        "server_read_bytes": 0,
+        "server_write_bytes": 58802176,
+        "server_rss_start_bytes": 58544128,
+        "server_rss_end_bytes": 65531904,
+        "server_rss_peak_bytes": 65540096,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 57435411211,
+            "count": 1202
+          },
+          "sqlite_append_ns": {
+            "total": 841501907,
+            "count": 798
+          },
+          "projection_events": {
+            "total": 9649,
+            "count": 798
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 1000,
+          "server_python_allocation_current_bytes": 3477934,
+          "server_python_allocation_peak_bytes": 3554358,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 71.97165500110714,
+          "p95": 160.43535599965253,
+          "p99": 2244.6483069998067
+        },
+        "remember": {
+          "p50": 69.1021839993482,
+          "p95": 148.85910100019828,
+          "p99": 2292.8789279994817
+        },
+        "recall": {
+          "p50": 71.95802300157084,
+          "p95": 150.12676900005317,
+          "p99": 2309.113303999766
+        },
+        "fetch+verify": {
+          "p50": 118.89558099937858,
+          "p95": 171.38578699996287,
+          "p99": 1212.3485140000412
+        }
+      }
+    },
+    {
+      "agents": 50,
+      "trial": 1,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 1000,
+      "ok": 1000,
+      "wall_s": 3.0741899840013502,
+      "ops_per_s": 325.28893959195227,
+      "errors": {},
+      "shed_retries": 36,
+      "operation_counts": {
+        "remember": 312,
+        "recall": 511,
+        "fetch+verify": 177
+      },
+      "profile": {
+        "process_cpu_seconds": 2.69,
+        "process_cpu_percent_of_one_core": 87.50272475023516,
+        "server_read_bytes": 0,
+        "server_write_bytes": 59961344,
+        "server_rss_start_bytes": 58531840,
+        "server_rss_end_bytes": 65650688,
+        "server_rss_peak_bytes": 65691648,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 54285626914,
+            "count": 1177
+          },
+          "sqlite_append_ns": {
+            "total": 849207824,
+            "count": 823
+          },
+          "projection_events": {
+            "total": 9946,
+            "count": 823
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 1000,
+          "server_python_allocation_current_bytes": 3547117,
+          "server_python_allocation_peak_bytes": 3632878,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 61.37878499976068,
+          "p95": 150.8366060006665,
+          "p99": 2340.4728030000115
+        },
+        "remember": {
+          "p50": 59.74612600039109,
+          "p95": 116.68343000019377,
+          "p99": 2606.8772920007177
+        },
+        "recall": {
+          "p50": 60.74479299968516,
+          "p95": 118.1273219990544,
+          "p99": 2340.4728030000115
+        },
+        "fetch+verify": {
+          "p50": 112.55233199881332,
+          "p95": 202.3061760010023,
+          "p99": 226.6249419990345
+        }
+      }
+    },
+    {
+      "agents": 50,
+      "trial": 2,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 1000,
+      "ok": 1000,
+      "wall_s": 3.1340675049996207,
+      "ops_per_s": 319.07417386662866,
+      "errors": {},
+      "shed_retries": 35,
+      "operation_counts": {
+        "remember": 326,
+        "recall": 488,
+        "fetch+verify": 186
+      },
+      "profile": {
+        "process_cpu_seconds": 2.9899999999999998,
+        "process_cpu_percent_of_one_core": 95.40317798612196,
+        "server_read_bytes": 0,
+        "server_write_bytes": 59043840,
+        "server_rss_start_bytes": 58486784,
+        "server_rss_end_bytes": 65536000,
+        "server_rss_peak_bytes": 65568768,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 57606922658,
+            "count": 1186
+          },
+          "sqlite_append_ns": {
+            "total": 877266024,
+            "count": 814
+          },
+          "projection_events": {
+            "total": 9483,
+            "count": 814
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 1000,
+          "server_python_allocation_current_bytes": 3508105,
+          "server_python_allocation_peak_bytes": 3599086,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 63.01010100105486,
+          "p95": 143.41065400003572,
+          "p99": 2256.7146500005038
+        },
+        "remember": {
+          "p50": 61.46366500070144,
+          "p95": 108.27750400130753,
+          "p99": 1423.9007710002625
+        },
+        "recall": {
+          "p50": 62.53517300137901,
+          "p95": 115.17494899999292,
+          "p99": 2459.1497509991314
+        },
+        "fetch+verify": {
+          "p50": 115.66506000053778,
+          "p95": 198.43104900064645,
+          "p99": 1176.1980489991402
+        }
+      }
+    },
+    {
+      "agents": 100,
+      "trial": 0,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 2000,
+      "ok": 2000,
+      "wall_s": 5.630425463999927,
+      "ops_per_s": 355.2129431048669,
+      "errors": {},
+      "shed_retries": 187,
+      "operation_counts": {
+        "remember": 631,
+        "recall": 973,
+        "fetch+verify": 396
+      },
+      "profile": {
+        "process_cpu_seconds": 5.61,
+        "process_cpu_percent_of_one_core": 99.63723054091517,
+        "server_read_bytes": 0,
+        "server_write_bytes": 117415936,
+        "server_rss_start_bytes": 58494976,
+        "server_rss_end_bytes": 68698112,
+        "server_rss_peak_bytes": 68706304,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 133047778079,
+            "count": 2396
+          },
+          "sqlite_append_ns": {
+            "total": 1602160412,
+            "count": 1604
+          },
+          "projection_events": {
+            "total": 18996,
+            "count": 1604
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 2000,
+          "server_python_allocation_current_bytes": 6537438,
+          "server_python_allocation_peak_bytes": 6649707,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 69.6005800000421,
+          "p95": 1046.85787499875,
+          "p99": 2977.594666999721
+        },
+        "remember": {
+          "p50": 62.407285999142914,
+          "p95": 140.08490600099321,
+          "p99": 2781.857903000855
+        },
+        "recall": {
+          "p50": 66.18754800001625,
+          "p95": 1260.3016209995985,
+          "p99": 3933.9207950015407
+        },
+        "fetch+verify": {
+          "p50": 124.690153001211,
+          "p95": 168.3264910006983,
+          "p99": 1558.418974000233
+        }
+      }
+    },
+    {
+      "agents": 100,
+      "trial": 1,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 2000,
+      "ok": 2000,
+      "wall_s": 6.09019310199983,
+      "ops_per_s": 328.3968121377403,
+      "errors": {},
+      "shed_retries": 200,
+      "operation_counts": {
+        "remember": 612,
+        "recall": 1041,
+        "fetch+verify": 347
+      },
+      "profile": {
+        "process_cpu_seconds": 5.99,
+        "process_cpu_percent_of_one_core": 98.35484523525322,
+        "server_read_bytes": 0,
+        "server_write_bytes": 122290176,
+        "server_rss_start_bytes": 58589184,
+        "server_rss_end_bytes": 69234688,
+        "server_rss_peak_bytes": 69357568,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 148273364846,
+            "count": 2347
+          },
+          "sqlite_append_ns": {
+            "total": 1815049782,
+            "count": 1653
+          },
+          "projection_events": {
+            "total": 20148,
+            "count": 1653
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 2000,
+          "server_python_allocation_current_bytes": 6780594,
+          "server_python_allocation_peak_bytes": 6822416,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 74.65647899880423,
+          "p95": 1203.266321999763,
+          "p99": 3701.0009820005507
+        },
+        "remember": {
+          "p50": 69.62749699960114,
+          "p95": 135.5238129999634,
+          "p99": 2671.052484000029
+        },
+        "recall": {
+          "p50": 71.76857400008885,
+          "p95": 1386.1317030005011,
+          "p99": 4007.295482999325
+        },
+        "fetch+verify": {
+          "p50": 132.62807699902623,
+          "p95": 209.51374100150133,
+          "p99": 2664.0584510005283
+        }
+      }
+    },
+    {
+      "agents": 100,
+      "trial": 2,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 2000,
+      "ok": 2000,
+      "wall_s": 5.3864849639994645,
+      "ops_per_s": 371.29965336708193,
+      "errors": {},
+      "shed_retries": 173,
+      "operation_counts": {
+        "remember": 622,
+        "recall": 1006,
+        "fetch+verify": 372
+      },
+      "profile": {
+        "process_cpu_seconds": 5.180000000000001,
+        "process_cpu_percent_of_one_core": 96.16661022207424,
+        "server_read_bytes": 0,
+        "server_write_bytes": 119459840,
+        "server_rss_start_bytes": 58499072,
+        "server_rss_end_bytes": 68788224,
+        "server_rss_peak_bytes": 68788224,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 126246897270,
+            "count": 2372
+          },
+          "sqlite_append_ns": {
+            "total": 1561020153,
+            "count": 1628
+          },
+          "projection_events": {
+            "total": 19523,
+            "count": 1628
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 2000,
+          "server_python_allocation_current_bytes": 6703297,
+          "server_python_allocation_peak_bytes": 6832681,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 65.83022300037555,
+          "p95": 1113.0267900007311,
+          "p99": 2802.916815999197
+        },
+        "remember": {
+          "p50": 59.862865000468446,
+          "p95": 147.91795199926128,
+          "p99": 2582.6015349994123
+        },
+        "recall": {
+          "p50": 62.91678200068418,
+          "p95": 1329.5729179990303,
+          "p99": 2900.395025999387
+        },
+        "fetch+verify": {
+          "p50": 119.23797399867908,
+          "p95": 197.7972660006344,
+          "p99": 1569.6240399993258
+        }
+      }
+    },
+    {
+      "agents": 200,
+      "trial": 0,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 4000,
+      "ok": 4000,
+      "wall_s": 12.389630573999966,
+      "ops_per_s": 322.8506270714905,
+      "errors": {},
+      "shed_retries": 1141,
+      "operation_counts": {
+        "remember": 1204,
+        "recall": 2015,
+        "fetch+verify": 781
+      },
+      "profile": {
+        "process_cpu_seconds": 12.53,
+        "process_cpu_percent_of_one_core": 101.1329589301444,
+        "server_read_bytes": 0,
+        "server_write_bytes": 238104576,
+        "server_rss_start_bytes": 58675200,
+        "server_rss_end_bytes": 75964416,
+        "server_rss_peak_bytes": 76070912,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 345827554499,
+            "count": 4781
+          },
+          "sqlite_append_ns": {
+            "total": 3610983634,
+            "count": 3219
+          },
+          "projection_events": {
+            "total": 39115,
+            "count": 3219
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 4000,
+          "server_python_allocation_current_bytes": 13347619,
+          "server_python_allocation_peak_bytes": 13412423,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 84.16646699879493,
+          "p95": 2778.6420630000066,
+          "p99": 6408.406566999474
+        },
+        "remember": {
+          "p50": 77.24335300008534,
+          "p95": 2769.043905998842,
+          "p99": 6645.18199899976
+        },
+        "recall": {
+          "p50": 77.77390699993703,
+          "p95": 2833.677319000344,
+          "p99": 6408.406566999474
+        },
+        "fetch+verify": {
+          "p50": 149.41737200024363,
+          "p95": 2756.841535001513,
+          "p99": 5342.372388000513
+        }
+      }
+    },
+    {
+      "agents": 200,
+      "trial": 1,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 4000,
+      "ok": 4000,
+      "wall_s": 10.609229547000723,
+      "ops_per_s": 377.030205848531,
+      "errors": {},
+      "shed_retries": 966,
+      "operation_counts": {
+        "remember": 1197,
+        "recall": 2085,
+        "fetch+verify": 718
+      },
+      "profile": {
+        "process_cpu_seconds": 10.51,
+        "process_cpu_percent_of_one_core": 99.06468658670153,
+        "server_read_bytes": 0,
+        "server_write_bytes": 244842496,
+        "server_rss_start_bytes": 58470400,
+        "server_rss_end_bytes": 76062720,
+        "server_rss_peak_bytes": 76091392,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 282665576814,
+            "count": 4718
+          },
+          "sqlite_append_ns": {
+            "total": 3147989882,
+            "count": 3282
+          },
+          "projection_events": {
+            "total": 40572,
+            "count": 3282
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 4000,
+          "server_python_allocation_current_bytes": 13519027,
+          "server_python_allocation_peak_bytes": 13611825,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 71.00971399995615,
+          "p95": 2621.057264999763,
+          "p99": 5926.063048000287
+        },
+        "remember": {
+          "p50": 64.00623999979871,
+          "p95": 2558.609563000573,
+          "p99": 5292.13613399952
+        },
+        "recall": {
+          "p50": 68.18423299955612,
+          "p95": 2680.289764000918,
+          "p99": 6204.286201000286
+        },
+        "fetch+verify": {
+          "p50": 126.0626269995555,
+          "p95": 2447.3689810001815,
+          "p99": 5066.4288610005315
+        }
+      }
+    },
+    {
+      "agents": 200,
+      "trial": 2,
+      "ops_per_agent": 20,
+      "warmup_ops": 5,
+      "ops": 4000,
+      "ok": 4000,
+      "wall_s": 12.148816435999834,
+      "ops_per_s": 329.25018013664675,
+      "errors": {},
+      "shed_retries": 1016,
+      "operation_counts": {
+        "remember": 1263,
+        "recall": 2028,
+        "fetch+verify": 709
+      },
+      "profile": {
+        "process_cpu_seconds": 11.979999999999999,
+        "process_cpu_percent_of_one_core": 98.61042895092568,
+        "server_read_bytes": 0,
+        "server_write_bytes": 243961856,
+        "server_rss_start_bytes": 58613760,
+        "server_rss_end_bytes": 76148736,
+        "server_rss_peak_bytes": 76230656,
+        "psutil_available": true,
+        "fabric_profile": {
+          "fabric_lock_wait": {
+            "total": 336257786828,
+            "count": 4709
+          },
+          "sqlite_append_ns": {
+            "total": 3561248332,
+            "count": 3291
+          },
+          "projection_events": {
+            "total": 39428,
+            "count": 3291
+          }
+        },
+        "python_allocation_pass": {
+          "ops": 4000,
+          "server_python_allocation_current_bytes": 13343528,
+          "server_python_allocation_peak_bytes": 13440894,
+          "note": "separate traced pass; excluded from reported latency and throughput"
+        }
+      },
+      "latency_ms": {
+        "all": {
+          "p50": 81.81679700101085,
+          "p95": 2667.7402690002054,
+          "p99": 6462.506652000229
+        },
+        "remember": {
+          "p50": 75.25822000025073,
+          "p95": 2642.5413619999745,
+          "p99": 6702.140480001617
+        },
+        "recall": {
+          "p50": 78.02802199876169,
+          "p95": 2876.6288089991576,
+          "p99": 6592.393056000219
+        },
+        "fetch+verify": {
+          "p50": 147.10008400106744,
+          "p95": 1643.9548919988738,
+          "p99": 5023.628085000382
+        }
+      }
+    }
+  ],
+  "capacity_curve": [
+    {
+      "agents": 1,
+      "trials": 3,
+      "successful_operations": 60,
+      "attempted_operations": 60,
+      "throughput_ops_s": {
+        "mean": 392.7094790657533,
+        "ci95_low": 362.72125424621817,
+        "ci95_high": 422.6977038852885
+      },
+      "p99_ms": {
+        "mean": 6.189722666022135,
+        "ci95_low": 5.91867255401638,
+        "ci95_high": 6.46077277802789
+      }
+    },
+    {
+      "agents": 10,
+      "trials": 3,
+      "successful_operations": 600,
+      "attempted_operations": 600,
+      "throughput_ops_s": {
+        "mean": 359.9851552368721,
+        "ci95_low": 285.826122053565,
+        "ci95_high": 434.14418842017926
+      },
+      "p99_ms": {
+        "mean": 52.97601666643459,
+        "ci95_low": 42.65446326460119,
+        "ci95_high": 63.29757006826799
+      }
+    },
+    {
+      "agents": 50,
+      "trials": 3,
+      "successful_operations": 3000,
+      "attempted_operations": 3000,
+      "throughput_ops_s": {
+        "mean": 328.522536418456,
+        "ci95_low": 315.6063546023834,
+        "ci95_high": 341.4387182345286
+      },
+      "p99_ms": {
+        "mean": 2280.611920000107,
+        "ci95_low": 2221.55232326352,
+        "ci95_high": 2339.6715167366942
+      }
+    },
+    {
+      "agents": 100,
+      "trials": 3,
+      "successful_operations": 6000,
+      "attempted_operations": 6000,
+      "throughput_ops_s": {
+        "mean": 351.636469536563,
+        "ci95_low": 327.110172119231,
+        "ci95_high": 376.1627669538951
+      },
+      "p99_ms": {
+        "mean": 3160.5041549998227,
+        "ci95_low": 2621.6755897203434,
+        "ci95_high": 3699.332720279302
+      }
+    },
+    {
+      "agents": 200,
+      "trials": 3,
+      "successful_operations": 12000,
+      "attempted_operations": 12000,
+      "throughput_ops_s": {
+        "mean": 343.0436710188894,
+        "ci95_low": 309.5406259103226,
+        "ci95_high": 376.54671612745625
+      },
+      "p99_ms": {
+        "mean": 6265.658755666664,
+        "ci95_low": 5931.4502318939985,
+        "ci95_high": 6599.867279439329
+      }
+    }
+  ]
+}

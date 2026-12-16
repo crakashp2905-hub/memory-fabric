@@ -26,7 +26,7 @@ erased and cross-tenant fixtures must refuse.
 
 Report valid-case false blocks; stale evidence accepts on revoked/erased cases;
 unauthorized metadata exposures on denied cases; and raw per-fixture outcomes.
-The comparison is deterministic, uses in-memory Memory Fabric stores, no network,
+The comparison is deterministic, uses in-memory MemGovFabric stores, no network,
 no model, no real tool, and no persistent external artifact beyond sanitized
 counts and booleans. No memory ID, digest or content is written to the report.
 

@@ -1,0 +1,126 @@
+{
+  "experiment_id": "cp03-scanner-throughput",
+  "commit": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+  "seed": 4242,
+  "config": {
+    "sizes": [
+      10000,
+      100000,
+      1000000
+    ],
+    "providers": [
+      "sqlite"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "spill": false,
+    "postgres": null
+  },
+  "environment": {
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "sqlite": "3.53.1",
+    "logical_cpus": 4,
+    "thread_count": 1,
+    "process_count": 1
+  },
+  "rows": [
+    {
+      "provider": "sqlite",
+      "records": 10000,
+      "dataset_digest": "312965771c7560a184e179340233c06d5b8a7dff0be9528ed08e776384920c1f",
+      "build_s": 0.06,
+      "source_bytes": 1249280,
+      "repeats": 3,
+      "wall_s": [
+        1.71,
+        1.43,
+        1.7
+      ],
+      "wall_s_median": 1.7,
+      "records_per_s_median": 5897,
+      "peak_rss_mb_max": 87.4,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        10000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 431,
+        "MF-LIFE-002": 68,
+        "MF-CONF-001": 3013,
+        "MF-PROV-001": 87,
+        "MF-DUP-001": 354,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1
+      }
+    },
+    {
+      "provider": "sqlite",
+      "records": 100000,
+      "dataset_digest": "db0f5edc52531121b9619a2fecd70f6df76d7a49528b7819180d8a15b8a7eb0f",
+      "build_s": 0.65,
+      "source_bytes": 12713984,
+      "repeats": 3,
+      "wall_s": [
+        17.87,
+        17.96,
+        18.3
+      ],
+      "wall_s_median": 17.96,
+      "records_per_s_median": 5569,
+      "peak_rss_mb_max": 349.0,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        100000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 4569,
+        "MF-LIFE-002": 697,
+        "MF-CONF-001": 8133,
+        "MF-PROV-001": 1012,
+        "MF-DUP-001": 3492,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "sqlite",
+      "records": 1000000,
+      "dataset_digest": "1c09aa1258fbe34a5f883e5cf694768c47d51c8c519cbbce6c7e81e37fc6405a",
+      "build_s": 6.82,
+      "source_bytes": 129204224,
+      "repeats": 3,
+      "wall_s": [
+        131.92,
+        148.08,
+        128.18
+      ],
+      "wall_s_median": 131.92,
+      "records_per_s_median": 7580,
+      "peak_rss_mb_max": 1815.6,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        1000000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 45916,
+        "MF-LIFE-002": 6920,
+        "MF-CONF-001": 752,
+        "MF-PROV-001": 9937,
+        "MF-DUP-001": 35435,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    }
+  ],
+  "caveat": "one host; a local measurement, not a capacity guarantee"
+}

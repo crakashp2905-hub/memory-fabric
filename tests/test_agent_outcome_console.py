@@ -14,9 +14,9 @@ from http import HTTPStatus
 from pathlib import Path
 from unittest import mock
 
-from memory_fabric import MemoryFabric
-from memory_fabric.observability import outcomes
-from memory_fabric.observability.server import build_server
+from memgovfabric import MemoryFabric
+from memgovfabric.observability import outcomes
+from memgovfabric.observability.server import build_server
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -163,7 +163,7 @@ class ServedReadOnly(unittest.TestCase):
         self.assertEqual(json.loads(lineage)[0]["memory_id"], self.memory)
 
     def test_the_page_has_no_control_that_could_write(self) -> None:
-        page = (ROOT / "src/memory_fabric/observability/static/agent-outcomes.html").read_text()
+        page = (ROOT / "src/memgovfabric/observability/static/agent-outcomes.html").read_text()
         self.assertNotRegex(page, r"(?i)<form|<button|method:\s*\"(POST|PUT|PATCH|DELETE)\"")
         self.assertEqual(re.findall(r'method:\s*"(\w+)"', page), ["GET"])
 

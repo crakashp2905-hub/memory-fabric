@@ -4,16 +4,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.federation import PreparedOffer, accept_offer, offer, prepare_offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import MemoryFabric
+from memgovfabric.federation import PreparedOffer, accept_offer, offer, prepare_offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.model import LifecycleState
-from memory_fabric.tombstones import export_bundle, import_bundle
+from memgovfabric.model import LifecycleState
+from memgovfabric.tombstones import export_bundle, import_bundle
 
 
 class PortableTombstoneExchange(unittest.TestCase):
@@ -115,7 +115,7 @@ class PortableTombstoneExchange(unittest.TestCase):
         later = origin.request_retraction(
             later_id, "withdraw second memory", [second.store_id])
 
-        from memory_fabric.protocol import PropagationState
+        from memgovfabric.protocol import PropagationState
 
         self.assertEqual(second.receive_retraction(later).state,
                          PropagationState.ENFORCED)

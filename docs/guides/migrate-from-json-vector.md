@@ -1,7 +1,7 @@
 # Move from JSON or vector recall in 15 minutes
 
 This is a small, reversible first migration. It copies text memories and their
-source IDs/authors into a new Memory Fabric store as **private candidates**.
+source IDs/authors into a new MemGovFabric store as **private candidates**.
 It does not modify the source export or import an embedding index. Keep the
 old system available until the migrated records and owner mapping are checked.
 
@@ -27,16 +27,16 @@ copy and record its hash before importing:
 python -c "import hashlib,pathlib; p=pathlib.Path('export.jsonl'); print(hashlib.sha256(p.read_bytes()).hexdigest())"
 ```
 
-Memory Fabric imports content and recognized identity/source fields. It does
-not use old vectors as Memory Fabric embeddings; preserve those files with the
+MemGovFabric imports content and recognized identity/source fields. It does
+not use old vectors as MemGovFabric embeddings; preserve those files with the
 source system and rebuild an index using your chosen retrieval adapter if
 needed.
 
 ## Minutes 3–6: create an isolated target
 
 ```console
-memory-fabric init ./memory-fabric-migration --agent migration-bot --mode team
-memory-fabric --db ./memory-fabric-migration/store.db doctor
+memgovfabric init ./memory-fabric-migration --agent migration-bot --mode team
+memgovfabric --db ./memory-fabric-migration/store.db doctor
 ```
 
 The new store has its own event log, external key directory, and server-only
@@ -47,14 +47,14 @@ with its explicit `--tenant` ID; do not merge owners across tenants.
 ## Minutes 6–9: import without trusting the records
 
 ```console
-memory-fabric --db ./memory-fabric-migration/store.db --json import export.jsonl --source legacy-json --agent migration-bot --tenant tn_default
+memgovfabric --db ./memory-fabric-migration/store.db --json import export.jsonl --source legacy-json --agent migration-bot --tenant tn_default
 ```
 
 The command reports imported, skipped, quarantined and duplicate records.
 Unknown record shapes are skipped with line numbers. Imports are private
 candidates, even if the source record says it was previously approved. An
 imported author string records attribution; it does not create an authenticated
-Memory Fabric identity or grant permissions. Review secrets or prompt
+MemGovFabric identity or grant permissions. Review secrets or prompt
 injection quarantines individually; do not use an override just to increase
 the import count.
 
@@ -63,15 +63,15 @@ the import count.
 Inspect the queue and check a sample against the original export:
 
 ```console
-memory-fabric --db ./memory-fabric-migration/store.db --json review
-memory-fabric --db ./memory-fabric-migration/store.db show <memory-id>
+memgovfabric --db ./memory-fabric-migration/store.db --json review
+memgovfabric --db ./memory-fabric-migration/store.db show <memory-id>
 ```
 
 Compare `source_id`, `imported_from`, `created_by`, tenant, and content. Approve
 only records with verified ownership and meaning:
 
 ```console
-memory-fabric --db ./memory-fabric-migration/store.db review <memory-id> --approve --actor <reviewer>
+memgovfabric --db ./memory-fabric-migration/store.db review <memory-id> --approve --actor <reviewer>
 ```
 
 Approval makes the memory team-visible. If it should remain limited to its

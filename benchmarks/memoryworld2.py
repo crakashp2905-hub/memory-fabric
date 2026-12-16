@@ -34,9 +34,9 @@ KEYS, PERIODS, WRONG_SHARE = 20, ((0, 100), (100, 200), (200, None)), 0.3
 
 
 def run_seed(seed: int) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.incident import replay_until
-    from memory_fabric.model import EXPOSABLE_STATES
+    from memgovfabric import MemoryFabric
+    from memgovfabric.incident import replay_until
+    from memgovfabric.model import EXPOSABLE_STATES
 
     rng = random.Random(seed)
     f = MemoryFabric(":memory:", auto_activate=True, recognise_copies=False, retrieval="lexical",
@@ -157,7 +157,7 @@ Raw numbers: [int01-memoryworld2.json](int01-memoryworld2.json).
 ## Reading
 
 Valid-time retrieval answers "what was true at t" from the product path. "What did the store
-believe at τ" needs the log replayed to τ, which only `incident.replay_until` does today; there is
+believe at τ" needs the log replayed to τ, which only `incident.replay_until` does at this commit; there is
 no `retrieve(known_at=τ)`. That API is the open RQ3 work item, and this harness is its acceptance
 test. Overwrite (one value per fact) is the baseline that loses both questions once facts change.
 """, encoding="utf-8")

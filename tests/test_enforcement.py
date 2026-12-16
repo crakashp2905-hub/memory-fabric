@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.enforcement import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.enforcement import (
     ACTIVE,
     BLOCKED_LIFECYCLE,
     CONTESTED,
@@ -314,15 +314,15 @@ class TestEndToEnd(unittest.TestCase):
     """
 
     def test_retraction_at_origin_blocks_a_stale_action_at_the_recipient(self) -> None:
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
             rule_restricted_stays_private,
         )
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(
             rules=(

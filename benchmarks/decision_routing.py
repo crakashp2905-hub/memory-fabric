@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from memory_fabric.decision_models import (
+from memgovfabric.decision_models import (
     DecisionContext,
     DecisionOption,
     DeterministicDecisionModel,

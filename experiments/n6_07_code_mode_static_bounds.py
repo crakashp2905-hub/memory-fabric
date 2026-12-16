@@ -11,7 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric.tool_protocol import (  # noqa: E402
+from memgovfabric.tool_protocol import (  # noqa: E402
     MAX_CODE_MODE_ARGUMENT_BYTES,
     MAX_CODE_MODE_ARGUMENT_DEPTH,
     MAX_CODE_MODE_CALLS,

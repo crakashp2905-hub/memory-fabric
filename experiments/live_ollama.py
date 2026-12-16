@@ -1,4 +1,4 @@
-"""Live run: does the memory_fabric actually change a real model's answers?
+"""Live run: does the memgovfabric actually change a real model's answers?
 
 Every result in `research/` was produced with a scripted agent. That made
 effects attributable and cheap, and it left one question open: whether a
@@ -32,14 +32,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memory_fabric import MemoryFabric
-from memory_fabric.adapters.ollama import (
+from memgovfabric import MemoryFabric
+from memgovfabric.adapters.ollama import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
     OllamaMemoryAgent,
 )
-from memory_fabric.cli import configure_output
+from memgovfabric.cli import configure_output
 
 from . import stats
 

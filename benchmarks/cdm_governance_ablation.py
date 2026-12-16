@@ -8,10 +8,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.causal_replay.capture import capture
-from memory_fabric_labs.causal_replay.types import Erased, ReplayContext, Unauthorized
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.causal_replay.capture import capture
+from memgovfabric_labs.causal_replay.types import Erased, ReplayContext, Unauthorized
+from memgovfabric.service import MemoryService
 
 
 def _case(name: str) -> dict[str, Any]:

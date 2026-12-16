@@ -11,11 +11,11 @@ from types import MappingProxyType
 from typing import Any, Mapping
 from urllib.parse import urlsplit
 
-from memory_fabric.actions import ActionExecution, ActionGate, ActionRequest, Grant
-from memory_fabric_labs.outcome_protocol.boundary import AgentPort
-from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
-from memory_fabric.enforcement import RiskLevel
-from memory_fabric.service import Session
+from memgovfabric.actions import ActionExecution, ActionGate, ActionRequest, Grant
+from memgovfabric_labs.outcome_protocol.boundary import AgentPort
+from memgovfabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
+from memgovfabric.enforcement import RiskLevel
+from memgovfabric.service import Session
 
 
 class InvalidModelStep(ValueError):
@@ -216,7 +216,7 @@ class _Actor:
 
     def __post_init__(self) -> None:
         if not isinstance(self.session, Session):
-            raise TypeError("actors require a verified Memory Fabric Session")
+            raise TypeError("actors require a verified MemGovFabric Session")
         if any(not isinstance(item, ToolDeclaration) or item.role is not self.role
                for item in self.declarations):
             raise ValueError("each actor may hold declarations for its own role only")

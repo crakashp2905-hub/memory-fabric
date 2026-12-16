@@ -11,8 +11,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.actions import (  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.actions import (  # noqa: E402
     ALREADY_EXECUTED,
     EXECUTED,
     FAILED,
@@ -22,8 +22,8 @@ from memory_fabric.actions import (  # noqa: E402
     ActionPolicy,
     ToolRule,
 )
-from memory_fabric.service import MemoryService  # noqa: E402
-from memory_fabric.tool_protocol import (  # noqa: E402
+from memgovfabric.service import MemoryService  # noqa: E402
+from memgovfabric.tool_protocol import (  # noqa: E402
     CodeModePlan,
     GovernedToolCall,
     GovernedToolRuntime,

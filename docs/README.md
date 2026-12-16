@@ -2,11 +2,11 @@
 
 **New here? Three steps, in order:**
 
-1. `memory-fabric tour` â€” the idea in sixty seconds, in your terminal.
-2. [QUICKSTART.md](QUICKSTART.md) â€” ten minutes with your own store.
+1. `memgovfabric tour` — the idea in sixty seconds, in your terminal.
+2. [QUICKSTART.md](QUICKSTART.md) — ten minutes with your own store.
 3. [Any agent, any model](guides/any-agent-any-model.md): connect your tool and pick your
-   model in two commands. Or a guide for your stack: [Claude Code and Desktop](guides/claude.md) Â·
-   [LangGraph](guides/langgraph.md) Â· [OpenAI Agents SDK](guides/openai-agents.md) Â·
+   model in two commands. Or a guide for your stack: [Claude Code and Desktop](guides/claude.md) ·
+   [LangGraph](guides/langgraph.md) · [OpenAI Agents SDK](guides/openai-agents.md) ·
    [CrewAI](guides/crewai.md).
 
 Then [CONCEPTS.md](CONCEPTS.md) when you want the why, and
@@ -23,12 +23,12 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 |---|---|
 | [../README.md](../README.md) | What it is, why, and a first example |
 | [QUICKSTART.md](QUICKSTART.md) | Ten minutes: install, store, retrieve, inspect, correct, verify |
-| [HOW_TO_USE_MEMORY_FABRIC.md](HOW_TO_USE_MEMORY_FABRIC.md) | A practical memory loop, model/agent setup, correction, and next steps |
+| [HOW_TO_USE_MEMGOVFABRIC.md](HOW_TO_USE_MEMGOVFABRIC.md) | A practical memory loop, model/agent setup, correction, and next steps |
 | [CONCEPTS.md](CONCEPTS.md) | The ideas: memories, the log, lifecycle, scope, authority, correction |
 | [COOKBOOK.md](COOKBOOK.md) | Task-sized recipes, each run by a test |
 | [FAQ.md](FAQ.md) | Common questions, short answers |
 | [PIPELINE.md](PIPELINE.md) | One memory from write to erasure, with what is and is not measured |
-| [MCP.md](MCP.md) | Memory Fabric as an MCP server for any MCP host: recall, write, flag disagreements, retract, and ask why a memory exists |
+| [MCP.md](MCP.md) | MemGovFabric as an MCP server for any MCP host: recall, write, flag disagreements, retract, and ask why a memory exists |
 | [../examples/README.md](../examples/README.md) | Runnable examples |
 
 ## Reference
@@ -59,6 +59,22 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Every error message and what to do |
 | [MIGRATION.md](MIGRATION.md) | Moving between versions, and moving in from elsewhere |
 | [SCALE.md](SCALE.md) | How many agents, how far federated, what carries between sessions |
+| [INCIDENTS.md](INCIDENTS.md) | Blast radius of a bad memory, and the incident lifecycle from finding to verified recovery |
+| [CONTROL_CENTER.md](CONTROL_CENTER.md) | The web Control Center: where each view is, the header strip, access, what is tested |
+| [ONBOARDING.md](ONBOARDING.md) | One flow from an existing export: initialize, scan, import, inspect, preview a correction, recover, verify |
+| [FIRST_INCIDENT.md](FIRST_INCIDENT.md) | Tutorial: your first wrong memory, from report to closed incident, on the command line |
+| [CP15_COMPARISON.md](CP15_COMPARISON.md) | The matched comparison harness and why its baselines left no headroom, so no Fabric claim is made from it |
+| [SCANNER.md](SCANNER.md) | Read-only health scan of an existing memory store: rules, reports, exit codes |
+| [SCANNER_THROUGHPUT.md](SCANNER_THROUGHPUT.md) | Scanner throughput and memory at 10k / 100k / 1M records, measured |
+| [CONTROL_PLANE.md](CONTROL_PLANE.md) | How the control plane fits around the store: every read, write and action path, deployment profiles, which record is authoritative, boundary contracts, delivery semantics and transaction states |
+| [GATEWAY.md](GATEWAY.md) | The Memory Security Gateway in front of a provider: modes, failures, coverage, provider compatibility |
+| [PASSPORT.md](PASSPORT.md) | Memory trust passports: envelope, canonical form, trust roots, rotation, revocation, quarantined import, test vectors |
+| [KNOWLEDGE_MAP.md](KNOWLEDGE_MAP.md) | Agent knowledge map: recorded exposure vs permission, provenance, decisions, leakage rules |
+| [MEMORY_PRS.md](MEMORY_PRS.md) | Memory pull requests: proposals, reviewers, separation of duties, stale approvals, conflict resolution, revert |
+| [TIME_MACHINE.md](TIME_MACHINE.md) | Decision time machine: reconstruct a recorded decision, compare with now, counterfactual, export |
+| [CHAOS.md](CHAOS.md) | Seeded sandbox chaos scenarios: arms, faults, invariants, weakened controls, report format |
+| [POLICY_AS_CODE.md](POLICY_AS_CODE.md) | Memory policy as code: the bundle schema, refusal codes, deny-overrides precedence, registry lifecycle, grant binding |
+| [GATEWAY_LATENCY.md](GATEWAY_LATENCY.md) | Gateway latency over direct provider access and a hand-governed client, measured |
 | [PILOT_KIT.md](PILOT_KIT.md) | Try it with your own agents and send back only the numbers |
 | [LIVE_AGENTS.md](LIVE_AGENTS.md) | Run real open-weight model agents on a store for days, and what to check |
 | [PILOT_ACCEPTANCE.md](PILOT_ACCEPTANCE.md) | What a pilot must show to pass the release gate, fixed in advance |
@@ -82,7 +98,7 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 
 | document | for |
 |---|---|
-| [../SECURITY.md](../SECURITY.md) | The threat model, T1â€“T12, and how to report a vulnerability |
+| [../SECURITY.md](../SECURITY.md) | The threat model, T1–T12 and gateway GW1–GW13, and how to report a vulnerability |
 | [SAFETY_AND_SECURITY.md](SAFETY_AND_SECURITY.md) | The safety model |
 | [LIMITATIONS.md](LIMITATIONS.md) | What it does not do |
 | [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Every cryptographic and key-management decision, written for review |
@@ -118,11 +134,13 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | document | for |
 |---|---|
 | [../CHANGELOG.md](../CHANGELOG.md) | Every change |
-| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0, the current source version (not yet tagged) |
+| [RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md) | 0.20.0, the current source version (not yet tagged, not yet qualified) |
+| [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0 (not yet tagged) |
 | [RELEASE_EVALUATION.md](RELEASE_EVALUATION.md) | The release gate's evidence, per release |
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
-| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memory_fabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
+| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memgovfabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
 | [VERSIONING.md](VERSIONING.md) | What a version number promises; supported versions |
+| [SUPPORT.md](SUPPORT.md) | Support, issue reporting, vulnerability disclosure and end-of-life policy |
 
 ## For maintainers
 
@@ -148,7 +166,7 @@ use the product.
 | [BRANCHES.md](BRANCHES.md) | Branches and how they are protected |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md), [../AGENTS.md](../AGENTS.md) | How to change this repository |
 
-## Memory Fabric 2 roadmap
+## MemGovFabric 2 roadmap
 
 - [When ordinary vector retrieval is enough](product/WHEN_TO_USE_MEMORY_FABRIC.md)
 - [Capability maturity matrix and claim gate](product/CAPABILITY_MATURITY.md)
@@ -159,8 +177,8 @@ use the product.
 - [Zero-budget validation and handoff](NO_BUDGET_VALIDATION.md)
 - [Product readiness assessment](PRODUCT_READINESS.md)
 - [Failure policies and external effects](FAILURE_POLICIES.md)
-- [Memory Fabric migration guide](MIGRATING_TO_MEMORY_FABRIC.md)
-- [Memory Fabric release checklist](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
+- [MemGovFabric migration guide](MIGRATING_TO_MEMORY_FABRIC.md)
+- [MemGovFabric release checklist](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
 - [Package publishing](PYPI_PUBLISHING.md)
 - [Experimental evidence completeness](EVIDENCE_COMPLETENESS.md)
 - [Experimental historical reads](HISTORICAL_READS.md)

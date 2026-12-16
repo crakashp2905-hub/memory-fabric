@@ -11,7 +11,7 @@ import unittest
 from datetime import timedelta
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,13 +45,13 @@ class OfficialClient(unittest.IsolatedAsyncioTestCase):
                                          tenant_id="tn_other", auto_activate=True)
             params = StdioServerParameters(
                 command=sys.executable,
-                args=["-m", "memory_fabric", "--db", database, "mcp", "--agent", "client",
+                args=["-m", "memgovfabric", "--db", database, "mcp", "--agent", "client",
                       "--tenant", "tn_client"],
                 env=dict(os.environ, PYTHONPATH=str(ROOT / "src")), cwd=str(ROOT))
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write, read_timeout_seconds=_read_timeout(30)) as session:
                     initialized = await session.initialize()
-                    self.assertEqual(_field(initialized, "serverInfo").name, "memory-fabric")
+                    self.assertEqual(_field(initialized, "serverInfo").name, "memgovfabric")
                     self.assertIn(_field(initialized, "protocolVersion"),
                                   ("2025-06-18", "2025-03-26", "2024-11-05"))
                     tools = await session.list_tools()

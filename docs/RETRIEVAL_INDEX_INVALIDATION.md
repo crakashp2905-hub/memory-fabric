@@ -1,6 +1,6 @@
 # Retrieval index invalidation
 
-Memory Fabric does not cache retrieval result packages. Its derived query
+MemGovFabric does not cache retrieval result packages. Its derived query
 indexes now contain only active or explicitly requested contested evidence.
 Candidate, quarantined, deprecated, deleted, and content-erased memories are
 removed before they can be query candidates. Validation adds a candidate;

@@ -109,7 +109,7 @@
   },
   "F02-02": {
    "evidence": [
-    "src/memory_fabric/actions_typed.py"
+    "src/memgovfabric/actions_typed.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -120,7 +120,7 @@
   },
   "F02-03": {
    "evidence": [
-    "src/memory_fabric/actions_typed.py",
+    "src/memgovfabric/actions_typed.py",
     "docs/KNOWN_GAPS.md"
    ],
    "status": "VALIDATED",
@@ -131,7 +131,7 @@
   },
   "F02-04": {
    "evidence": [
-    "src/memory_fabric/actions_typed.py"
+    "src/memgovfabric/actions_typed.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -142,8 +142,8 @@
   },
   "F02-05": {
    "evidence": [
-    "src/memory_fabric/actions_typed.py",
-    "src/memory_fabric/actions.py"
+    "src/memgovfabric/actions_typed.py",
+    "src/memgovfabric/actions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -154,7 +154,7 @@
   },
   "F02-06": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -166,7 +166,7 @@
   },
   "F02-07": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/omission.py"
+    "labs/src/memgovfabric_labs/outcome_typed/omission.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -188,7 +188,7 @@
   },
   "F03-01": {
    "evidence": [
-    "src/memory_fabric/conflicts.py",
+    "src/memgovfabric/conflicts.py",
     "tests/fixtures/annotated/identities.json"
    ],
    "note": "Found and fixed nine punctuated or spelled designators that collapsed two instruments into one claim.",
@@ -212,7 +212,7 @@
   },
   "F03-03": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/observations.py",
+    "labs/src/memgovfabric_labs/causal_replay/semantic/observations.py",
     "tests/fixtures/annotated/quantities.json"
    ],
    "note": "Fixed 'no more/less than' inversion and whole-statement negation.",
@@ -224,7 +224,7 @@
   },
   "F03-04": {
    "evidence": [
-    "src/memory_fabric/validation.py"
+    "src/memgovfabric/validation.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -236,7 +236,7 @@
   },
   "F03-05": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/graph.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/graph.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -247,7 +247,7 @@
   },
   "F03-06": {
    "evidence": [
-    "src/memory_fabric/history_query.py"
+    "src/memgovfabric/history_query.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -258,7 +258,7 @@
   "F03-07": {
    "evidence": [
     "docs/RUNBOOKS.md",
-    "src/memory_fabric/cli.py"
+    "src/memgovfabric/cli.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -272,7 +272,7 @@
   "F03-08": {
    "evidence": [
     "docs/LIMITATIONS.md",
-    "src/memory_fabric/document_formats.py"
+    "src/memgovfabric/document_formats.py"
    ],
    "note": "Lossy content is reported; textless PDFs are refused; no OCR claim.",
    "status": "VALIDATED",
@@ -297,7 +297,7 @@
   "F04-02": {
    "evidence": [
     "benchmarks/vega_next_arms.py",
-    "labs/src/memory_fabric_labs/causal_replay/semantic/verified_observations.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/verified_observations.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -334,7 +334,7 @@
   },
   "F04-05": {
    "evidence": [
-    "labs/src/memory_fabric_labs/adapters/vega_u.py"
+    "labs/src/memgovfabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -345,7 +345,7 @@
   },
   "F04-06": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/packets.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/packets.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -464,7 +464,7 @@
   },
   "F05-08": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/semantic_advisory.py",
+    "labs/src/memgovfabric_labs/outcome_typed/semantic_advisory.py",
     "archive/docs/FREEZE_RELEASE_DECISION.md"
    ],
    "note": "Vega stays OFF/SHADOW; QUALIFIED refused by code.",
@@ -488,7 +488,7 @@
   },
   "F06-02": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/replay.py"
+    "labs/src/memgovfabric_labs/causal_replay/replay.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -499,7 +499,7 @@
   },
   "F06-03": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/beliefs.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/beliefs.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -510,7 +510,7 @@
   },
   "F06-04": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/verifier.py",
+    "labs/src/memgovfabric_labs/causal_replay/verifier.py",
     "tools/verify_cdm_certificate.py"
    ],
    "status": "VALIDATED",
@@ -522,7 +522,7 @@
   },
   "F06-05": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
+    "labs/src/memgovfabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -533,7 +533,7 @@
   },
   "F06-06": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/interventions.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/interventions.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -555,7 +555,7 @@
   },
   "F06-08": {
    "evidence": [
-    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py",
+    "labs/src/memgovfabric_labs/causal_replay/semantic/taxonomy.py",
     "docs/SUPPORTED_SCOPE.md"
    ],
    "status": "VALIDATED",
@@ -596,7 +596,7 @@
   },
   "F07-04": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
+    "labs/src/memgovfabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -633,7 +633,7 @@
   },
   "F07-07": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/cdm_dispatch.py"
+    "labs/src/memgovfabric_labs/outcome_typed/cdm_dispatch.py"
    ],
    "note": "Utility ledger keeps flips, completion, safety and cost apart; no canary deployment exists.",
    "status": "IMPLEMENTED"
@@ -641,7 +641,7 @@
   "F07-08": {
    "evidence": [
     "docs/SUPPORTED_SCOPE.md",
-    "labs/src/memory_fabric_labs/causal_replay/semantic/taxonomy.py"
+    "labs/src/memgovfabric_labs/causal_replay/semantic/taxonomy.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -741,7 +741,7 @@
    "evidence": [
     "docs/VEGA_CDM_THREAT_MODEL.md",
     "docs/AGENT_THREAT_MATRIX.md",
-    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
+    "labs/src/memgovfabric_labs/outcome_typed/limited_process.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -752,7 +752,7 @@
   },
   "F09-02": {
    "evidence": [
-    "labs/src/memory_fabric_labs/outcome_typed/limited_process.py"
+    "labs/src/memgovfabric_labs/outcome_typed/limited_process.py"
    ],
    "note": "No seccomp filter or network namespace.",
    "status": "VALIDATED",
@@ -773,7 +773,7 @@
   },
   "F09-04": {
    "evidence": [
-    "labs/src/memory_fabric_labs/adapters/vega_u.py"
+    "labs/src/memgovfabric_labs/adapters/vega_u.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -798,7 +798,7 @@
   },
   "F09-06": {
    "evidence": [
-    "src/memory_fabric/tool_protocol.py"
+    "src/memgovfabric/tool_protocol.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -811,7 +811,7 @@
   "F09-07": {
    "evidence": [
     "docs/RUNBOOKS.md",
-    "src/memory_fabric/cli.py"
+    "src/memgovfabric/cli.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -863,7 +863,7 @@
   "F10-04": {
    "evidence": [
     "docs/RUNBOOKS.md",
-    "src/memory_fabric/cli.py"
+    "src/memgovfabric/cli.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -876,7 +876,7 @@
   "F10-05": {
    "evidence": [
     "docs/OPERATIONS.md",
-    "src/memory_fabric/cli.py"
+    "src/memgovfabric/cli.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -887,7 +887,7 @@
   },
   "F10-06": {
    "evidence": [
-    "src/memory_fabric/actions_typed.py"
+    "src/memgovfabric/actions_typed.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -902,7 +902,7 @@
   },
   "F10-08": {
    "evidence": [
-    "src/memory_fabric/agent_api.py"
+    "src/memgovfabric/agent_api.py"
    ],
    "status": "VALIDATED",
    "tests": [
@@ -940,7 +940,7 @@
   },
   "F11-04": {
    "evidence": [
-    "labs/src/memory_fabric_labs/adapters/vega_u.py",
+    "labs/src/memgovfabric_labs/adapters/vega_u.py",
     "benchmarks/vega_next_arms.py"
    ],
    "status": "VALIDATED",
@@ -1026,7 +1026,7 @@
    "evidence": [
     "docs/RUNBOOKS.md",
     "docs/OPERATIONS.md",
-    "src/memory_fabric/cli.py"
+    "src/memgovfabric/cli.py"
    ],
    "status": "VALIDATED",
    "tests": [

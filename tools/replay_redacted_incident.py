@@ -1,11 +1,11 @@
-"""Verify and replay a redacted Memory Fabric incident artifact offline."""
+"""Verify and replay a redacted MemGovFabric incident artifact offline."""
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
 
-from memory_fabric.observability.incident_export import replay_redacted_incident
+from memgovfabric.observability.incident_export import replay_redacted_incident
 
 
 def main() -> int:

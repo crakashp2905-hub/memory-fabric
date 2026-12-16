@@ -44,12 +44,12 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Sequence
 
-from memory_fabric import EpsilonGreedyPolicy, LifecycleState, MemoryFabric
-from memory_fabric.adapters.context import build_context
-from memory_fabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder, OllamaError
-from memory_fabric.cli import configure_output
-from memory_fabric.federation import imported_from, offer, propagate_retraction
-from memory_fabric.governance.firewall import (
+from memgovfabric import EpsilonGreedyPolicy, LifecycleState, MemoryFabric
+from memgovfabric.adapters.context import build_context
+from memgovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder, OllamaError
+from memgovfabric.cli import configure_output
+from memgovfabric.federation import imported_from, offer, propagate_retraction
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,

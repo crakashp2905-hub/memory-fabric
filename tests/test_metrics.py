@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.observability.metrics import StoreMetrics
-from memory_fabric.observability.server import Api
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.observability.metrics import StoreMetrics
+from memgovfabric.observability.server import Api
 
 
 class TestMetrics(unittest.TestCase):
@@ -87,3 +87,19 @@ class TestMetrics(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GovernanceOperations(unittest.TestCase):
+    def test_corrections_and_incidents_are_counted_without_content(self) -> None:
+        from memgovfabric import MemoryFabric
+        from memgovfabric.observability.metrics import StoreMetrics
+        from memgovfabric.sdk import agent
+
+        fabric = MemoryFabric(":memory:")
+        self.addCleanup(fabric.close)
+        mid = agent(fabric, "ag_a").remember("SECRETWORD valve 7 is downstream")
+        fabric.revise(mid, "SECRETWORD valve 7 is upstream", "alice", "corrected")
+        text = StoreMetrics().render(fabric)
+        self.assertIn('mf_operations_total{kind="memory_versioned"} 1', text)
+        self.assertNotIn("SECRETWORD", text)
+        self.assertNotIn(mid, text)

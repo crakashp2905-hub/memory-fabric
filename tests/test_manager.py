@@ -8,14 +8,14 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric import MemoryFabric
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.governance.retention import RetentionPolicy
-from memory_fabric.manager import MemoryManager, findings, last_run
-from memory_fabric.model import LifecycleState, Scope
-from memory_fabric.transport import InProcessTransport, PeerRegistry
+from memgovfabric.governance.retention import RetentionPolicy
+from memgovfabric.manager import MemoryManager, findings, last_run
+from memgovfabric.model import LifecycleState, Scope
+from memgovfabric.transport import InProcessTransport, PeerRegistry
 
 DAY_S = 86_400.0
 
@@ -118,7 +118,7 @@ class Findings(unittest.TestCase):
 
 class Doctor(unittest.TestCase):
     def test_a_stopped_manager_is_reported(self) -> None:
-        from memory_fabric.cli import _check_manager
+        from memgovfabric.cli import _check_manager
 
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)

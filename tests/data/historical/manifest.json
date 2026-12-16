@@ -1,7 +1,7 @@
 {
   "schema": "memory-fabric-historical-fixture/1",
   "fixture": "v0.11.0.db.gz",
-  "source_release": "https://github.com/crakashp2905-hub/memory-fabric/releases/tag/v0.11.0",
+  "source_release": "https://github.com/crakashp2905-hub/memorygovfabric/releases/tag/v0.11.0",
   "source_tag": "v0.11.0",
   "source_commit": "ef436296575db82f303e2e4ad00e5b064b6f6445",
   "source_schema_version": "0.11.0",

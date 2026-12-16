@@ -12,9 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from memory_fabric_labs.causal_replay.bayes import BinaryNode
-from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
-from memory_fabric_labs.causal_replay.state import Observation, update
+from memgovfabric_labs.causal_replay.bayes import BinaryNode
+from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memgovfabric_labs.causal_replay.state import Observation, update
 
 TRAIN_SEEDS = tuple(range(20261201, 20261211))
 HELDOUT_SEEDS = tuple(range(20261211, 20261221))
@@ -110,7 +110,7 @@ def run(train_seeds: tuple[int, ...] = TRAIN_SEEDS,
                     if arm in selected else None,
                 "outcome_revealed_after_proposal": True, "complete": True})
         # Evaluator feedback updates only diagnostic baseline state after all
-        # proposals for this episode; it never changes Memory Fabric authority.
+        # proposals for this episode; it never changes MemGovFabric authority.
         if learn:
             chosen = selected["tame_inspired"]
             normalized_reward = (_utility(proposals["tame_inspired"], truth) + 1.0) / 2.0

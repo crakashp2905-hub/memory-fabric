@@ -1,6 +1,6 @@
 import unittest
 
-from memory_fabric.decision_models import (
+from memgovfabric.decision_models import (
     DecisionContext,
     DecisionModelError,
     DecisionOption,

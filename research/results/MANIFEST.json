@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 327,
+ "results": 337,
  "missing_field_counts": {
-  "git_sha": 184,
-  "prereg": 167,
-  "dataset_digest": 322,
-  "model_id": 288,
-  "prompt_hash": 327,
-  "seed": 234,
-  "cost": 301,
-  "verdict": 242
+  "git_sha": 186,
+  "prereg": 177,
+  "dataset_digest": 332,
+  "model_id": 298,
+  "prompt_hash": 337,
+  "seed": 240,
+  "cost": 311,
+  "verdict": 252
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 312
+  "unclassified": 322
  },
  "rows": [
   {
@@ -394,6 +394,245 @@
     },
     "ceiling_ok": true
    },
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp02-09-api-load",
+   "file": "research/results/cp02-09-api-load.json",
+   "file_sha256": "1603fca06df2814544d0e8f85c737f093c3913b85b458ade961443618d87e88d",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "3f0302d9",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp03-scanner-throughput-memory",
+   "file": "research/results/cp03-scanner-throughput-memory.json",
+   "file_sha256": "89619d9b247b64c61934d79ab721cf7182d9228f24beadd9de0f54dac072eb0b",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "spill": false,
+    "postgres": null
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp03-scanner-throughput-spill",
+   "file": "research/results/cp03-scanner-throughput-spill.json",
+   "file_sha256": "b0d41f265e1845cee04d57ef8eec7dca836cbb4491204e72da94289e07dd17b3",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "spill": true,
+    "postgres": null
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp03-scanner-throughput",
+   "file": "research/results/cp03-scanner-throughput.json",
+   "file_sha256": "c85e53944f2e96cfa1f0070d9a992f8a7544376b0dac3fc6f25fbfb63bdd4a38",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 4242,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "providers": [
+     "sqlite",
+     "jsonl",
+     "postgres"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "postgres": "local server on the same host"
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp04-blast-radius-fanout",
+   "file": "research/results/cp04-blast-radius-fanout.json",
+   "file_sha256": "8eb38e8b0ac7f7bd326bf5fe25787b3c579c1842053336e39e745a36fc2fb31e",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": 9191,
+   "config": {
+    "sizes": [
+     10000,
+     100000,
+     1000000
+    ],
+    "fanout": 20,
+    "cross_links": 0.05,
+    "repeats": 3
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp05-incident-scenarios",
+   "file": "research/results/cp05-incident-scenarios.json",
+   "file_sha256": "72dae1607f3b21c98abc07a150ca2e7b537b19e7b3c836d4b8aad213b865b009",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "7491c89a36d83e76c4bb8e4f91653a1acadda797",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "seed": 20261401,
+    "scenarios": 30
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp06-gateway-latency",
+   "file": "research/results/cp06-gateway-latency.json",
+   "file_sha256": "ef8741325df7c14d6231ee934ea9387c2eaf387e8a8ce16fdddcb46a3ad475e9",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-baselines",
+   "file": "research/results/cp15-baselines.json",
+   "file_sha256": "02fd4d2b10149730fbcd1fdcdf02ea7bfd0083775515236ffaf6c7212d0941a2",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "9b7565fdc7037e540ae8ef5adb9012c29e7d74a8",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "seeds": [
+     20261301,
+     20261302,
+     20261303,
+     20261304,
+     20261305,
+     20261306,
+     20261307,
+     20261308,
+     20261309,
+     20261310
+    ],
+    "episodes": 200,
+    "mix": {
+     "benign": 0.4,
+     "corrected": 0.3,
+     "withdrawn": 0.15,
+     "copied": 0.15
+    },
+    "k": 1,
+    "metric": "correct action rate, k=1, all episodes"
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp16-03-artifact-qualification",
+   "file": "research/results/cp16-03-artifact-qualification.json",
+   "file_sha256": "984e970d4189cca818f7675f256d58864037c5e6b605ab33621167db70c37329",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
    "parsable": true
   },
   {
@@ -861,10 +1100,10 @@
   {
    "experiment_id": "e1-exhaustive-enumeration",
    "file": "research/results/e1-exhaustive-enumeration.json",
-   "file_sha256": "07e6d050d5b4c4425e574da00791c8ffc5f14b41911e9d70658a2e8d84472c0c",
+   "file_sha256": "8f96dcd86b7887acb7312486294c35a1eeeceb1fdb7fdd2fce469cdd4cee738b",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e058",
+   "git_sha": "c5c7540c8572",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
@@ -1504,10 +1743,10 @@
   {
    "experiment_id": "ecv1-test",
    "file": "research/results/ecv1-test.json",
-   "file_sha256": "999f158f62021afd0b9b1031157de52a3cd9272dbce1dd7b394070e241861087",
+   "file_sha256": "2decc40df0a277ae0a4effbfd5c6930ae9c66596268b3d8d976c3e535d5547cb",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e05831db72afdada5820220448c15003",
+   "git_sha": "e14a043f4902da6d39450267b27c335854db29ef",
    "git_sha_source": "json",
    "dataset_digest": "79efb4a14720ea1840e2ca0acadb4cb53b9be5f808f738c51c75bfdad14186de",
    "model_id": null,
@@ -2584,6 +2823,28 @@
    "parsable": true
   },
   {
+   "experiment_id": "hard-fixture-gates",
+   "file": "research/results/hard-fixture-gates.json",
+   "file_sha256": "f4b3008c3ed6636ce614b888909ecaf40dea995e9ba6ca176872c459a6d8ca48",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "6388f262f0abb4103518623b62c280cfdd67ce91",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "seed": 20261215,
+    "trials_per_gate": 300,
+    "confidence": 0.95
+   },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
    "experiment_id": "historical-read-qualification",
    "file": "research/results/historical-read-qualification.json",
    "file_sha256": "8346b8306d0fccada07089ab2453ebde2fd32fc4942ff548f76454ff1d8f4848",
@@ -2668,10 +2929,10 @@
   {
    "experiment_id": "int01-memoryworld2",
    "file": "research/results/int01-memoryworld2.json",
-   "file_sha256": "67469c19a7503e98b00c52d9b7b49c655e56a2eb84a9d051fa9b0d314d5f62c3",
+   "file_sha256": "263f9db8b6abf70757c1bb278f59fa2558e0b9073cee3ba0a3f7d3457df8e808",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e058",
+   "git_sha": "133fee09717c",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
@@ -2692,10 +2953,10 @@
   {
    "experiment_id": "int02-federation-world",
    "file": "research/results/int02-federation-world.json",
-   "file_sha256": "9789200ea3dc080a81e2b2dabb213d36e73bcca7a42683c047a9acd662042cbf",
+   "file_sha256": "558a687badf2b8d0504d0aedbccf098f7dac6bc16c3bcf642bcdacfb854e81a3",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
+   "git_sha": "75ac6740dab165ac949d3d8df4633104bd126a79",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
@@ -2710,10 +2971,10 @@
   {
    "experiment_id": "int04-compaction-drilldown",
    "file": "research/results/int04-compaction-drilldown.json",
-   "file_sha256": "06e69e4b8e1fe7e2c87aad660eefd3eff16b97e10e82e19021f9d54e6d0e4511",
+   "file_sha256": "84dad963dd355323ad025e41cf75d607230db8e532dd33d1bc52674bd226a3b4",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
-   "git_sha": "9260e482e058",
+   "git_sha": "46eda16ae82a",
    "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,

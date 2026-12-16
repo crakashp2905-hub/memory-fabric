@@ -10,9 +10,9 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.certificates import EvidenceCertificate
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.certificates import EvidenceCertificate
 
 
 def _wait_for(path: Path, timeout: float = 10.0) -> None:

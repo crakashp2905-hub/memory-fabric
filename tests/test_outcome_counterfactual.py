@@ -2,21 +2,21 @@ from __future__ import annotations
 
 import time
 
-from memory_fabric import MemoryFabric
-from memory_fabric import events as ev
-from memory_fabric.actions import REFUSED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
-from memory_fabric_labs.outcome_protocol.runtime import schedule_counterfactual_replays
-from memory_fabric_labs.causal_replay.bayes import BinaryNode
-from memory_fabric_labs.causal_replay.capture import capture, record_decision
-from memory_fabric_labs.causal_replay.certificates import issue as issue_replay_certificate
-from memory_fabric_labs.causal_replay.executor import execute_recorded
-from memory_fabric_labs.causal_replay.policy import ThresholdPolicy
-from memory_fabric_labs.causal_replay.replay import deterministic_simulator
-from memory_fabric_labs.causal_replay.types import (
+from memgovfabric import MemoryFabric
+from memgovfabric import events as ev
+from memgovfabric.actions import REFUSED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memgovfabric_labs.outcome_protocol.runtime import schedule_counterfactual_replays
+from memgovfabric_labs.causal_replay.bayes import BinaryNode
+from memgovfabric_labs.causal_replay.capture import capture, record_decision
+from memgovfabric_labs.causal_replay.certificates import issue as issue_replay_certificate
+from memgovfabric_labs.causal_replay.executor import execute_recorded
+from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memgovfabric_labs.causal_replay.replay import deterministic_simulator
+from memgovfabric_labs.causal_replay.types import (
     ModelProvenance, NonReplayable, ReplayContext,
 )
-from memory_fabric.service import MemoryService
+from memgovfabric.service import MemoryService
 
 
 def _verified_cdm_certificate():
@@ -58,7 +58,7 @@ def test_cdm_runs_only_after_dependence_check_and_material_alternative(monkeypat
         }
 
     monkeypatch.setattr(
-        "memory_fabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
+        "memgovfabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
         dependence_check,
     )
 
@@ -112,7 +112,7 @@ def test_cdm_runs_only_after_dependence_check_and_material_alternative(monkeypat
 
 def test_unaffected_correction_never_invokes_cdm(monkeypatch) -> None:
     monkeypatch.setattr(
-        "memory_fabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
+        "memgovfabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
         lambda *_args: {"depended": [], "would_stand": [], "exposed_only": []},
     )
     calls: list[object] = []
@@ -129,7 +129,7 @@ def test_unaffected_correction_never_invokes_cdm(monkeypatch) -> None:
 
 def test_untrusted_reward_or_authority_claim_is_not_returned_as_cdm_result(monkeypatch) -> None:
     monkeypatch.setattr(
-        "memory_fabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
+        "memgovfabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
         lambda *_args: {
             "depended": [],
             "would_stand": [{"seq": 5, "remaining": ["backup-source"]}],
@@ -150,7 +150,7 @@ def test_untrusted_reward_or_authority_claim_is_not_returned_as_cdm_result(monke
 
 def test_nonimportable_callback_is_not_run_inline(monkeypatch) -> None:
     monkeypatch.setattr(
-        "memory_fabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
+        "memgovfabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
         lambda *_args: {
             "depended": [],
             "would_stand": [{"seq": 7, "remaining": ["backup-source"]}],
@@ -174,10 +174,10 @@ def test_nonimportable_callback_is_not_run_inline(monkeypatch) -> None:
 
 
 def test_long_running_replay_worker_is_terminated_by_wall_budget(monkeypatch) -> None:
-    from memory_fabric_labs.causal_replay.scheduler import ReplayBudget
+    from memgovfabric_labs.causal_replay.scheduler import ReplayBudget
 
     monkeypatch.setattr(
-        "memory_fabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
+        "memgovfabric_labs.outcome_protocol.runtime.dependence.decisions_depending_on",
         lambda *_args: {
             "depended": [],
             "would_stand": [{"seq": 8, "remaining": ["backup-source"]}],

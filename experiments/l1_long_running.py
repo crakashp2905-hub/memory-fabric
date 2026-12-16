@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from memory_fabric import MemoryFabric, correction
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.vectors import LexicalIndex
+from memgovfabric import MemoryFabric, correction
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.vectors import LexicalIndex
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEDS = (1, 2, 3, 4, 5)

@@ -1,4 +1,4 @@
-"""`memory-fabric` with no command at all: a getting-started message, not an argparse error."""
+"""`memgovfabric` with no command at all: a getting-started message, not an argparse error."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import contextlib
 import io
 import unittest
 
-from memory_fabric.cli import main
+from memgovfabric.cli import main
 
 
 class TestGettingStarted(unittest.TestCase):
@@ -40,7 +40,7 @@ class TestGettingStarted(unittest.TestCase):
         with contextlib.redirect_stdout(buf), self.assertRaises(SystemExit) as caught:
             main(["--help"])
         self.assertEqual(caught.exception.code, 0)
-        self.assertIn("usage: memory-fabric", buf.getvalue())
+        self.assertIn("usage: memgovfabric", buf.getvalue())
 
         err = io.StringIO()
         with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as caught:

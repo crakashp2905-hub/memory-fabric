@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.justification import JustificationKind, justification_context
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.justification import JustificationKind, justification_context
 
 SEEDS = (901, 907, 911)
 AGENTS = tuple(f"agent-{i:03d}" for i in range(50))

@@ -3,7 +3,7 @@
 P12 measured agents as separate processes, each opening the store, and found
 throughput collapses (214 → 4 ops/s from 1 to 100 agents). Its recommendation
 was to serve many agents from one process, but that was not measured. This
-measures it. One `memory_fabric agent-api` server runs in its own process. N
+measures it. One `memgovfabric agent-api` server runs in its own process. N
 agents, each with its own credential, are client threads in another process.
 They wait at a barrier, then each runs the same mix over HTTP:
 
@@ -52,7 +52,7 @@ from typing import Any
 from experiments.p12_load import SEED_MEMORIES, _pct
 
 ROOT = Path(__file__).resolve().parent.parent
-CLI = [sys.executable, "-m", "memory_fabric"]
+CLI = [sys.executable, "-m", "memgovfabric"]
 AGENT_COUNTS = (1, 10, 50, 100)
 OPS_PER_AGENT = 20
 TOPICS = ("pump", "valve", "hoist", "compressor", "conveyor", "generator")
@@ -98,9 +98,36 @@ def get_json(port: int, path: str, profile_token: str) -> tuple[int, dict]:
         return exc.code, json.loads(exc.read() or b"{}")
 
 
+MAX_SHED_RETRIES = 30
+
+
+def post_retrying(port: int, op: str, body: dict, bearer: str, rng: random.Random,
+                  shed: list[int]) -> tuple[int, dict]:
+    """`post`, honouring the server's load shedding as a well-behaved client would.
+
+    The server caps concurrent requests (`--max-workers`, default 32) and answers
+    the excess with 503 and `Retry-After: 1`. Each shed response is counted in
+    `shed`; the request is retried after the advised delay plus jitter, at most
+    `MAX_SHED_RETRIES` times, and its latency includes the waits.
+    """
+    for _ in range(MAX_SHED_RETRIES):
+        status, reply = post(port, op, body, bearer)
+        if status != 503 or reply.get("error") != "worker_budget_exhausted":
+            return status, reply
+        shed.append(1)
+        time.sleep(1.0 + rng.uniform(0.0, 0.5))
+    return post(port, op, body, bearer)
+
+
 def agent_loop(port: int, bearer: str, seed: int, barrier: threading.Barrier,
-               out: list[tuple[str, float, int]], ops_per_agent: int = OPS_PER_AGENT) -> None:
+               out: list[tuple[str, float, int]], ops_per_agent: int = OPS_PER_AGENT,
+               shed: list[int] | None = None) -> None:
     rng = random.Random(seed)
+    shed = shed if shed is not None else []
+
+    def post(port: int, op: str, body: dict, bearer: str) -> tuple[int, dict]:
+        return post_retrying(port, op, body, bearer, rng, shed)
+
     barrier.wait()
     seen: list[str] = []
     for i in range(ops_per_agent):
@@ -126,7 +153,7 @@ def agent_loop(port: int, bearer: str, seed: int, barrier: threading.Barrier,
 
 
 def create_seed_database(path: str) -> None:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     seed = MemoryFabric(path, auto_activate=True)
     rng = random.Random(0)
@@ -219,9 +246,10 @@ def run_one(agents: int, ops_per_agent: int = OPS_PER_AGENT,
                 monitor.start()
             barrier = threading.Barrier(agents + 1)
             records: list[tuple[str, float, int]] = []
+            shed: list[int] = []
             threads = [threading.Thread(target=agent_loop,
                                         args=(port, bearers[n], n + trial * 100_000, barrier,
-                                              records, ops_per_agent))
+                                              records, ops_per_agent, shed))
                        for n in range(agents)]
             for t in threads:
                 t.start()
@@ -266,6 +294,7 @@ def run_one(agents: int, ops_per_agent: int = OPS_PER_AGENT,
         "agents": agents, "trial": trial, "ops_per_agent": ops_per_agent,
         "warmup_ops": warmup_ops, "ops": len(records), "ok": ok, "wall_s": wall,
         "ops_per_s": ok / wall if wall else 0.0, "errors": errors,
+        "shed_retries": len(shed),
         "operation_counts": operation_counts,
         "profile": {
             "process_cpu_seconds": ((process_cpu_end.user + process_cpu_end.system)
@@ -330,7 +359,8 @@ def to_markdown(results: list[dict[str, Any]], commit: str, machine: str,
         f"| {r['agents']} | {r['ops_per_agent']} | {r['ok']}/{r['ops']} "
         f"| {r['ops_per_s']:.0f} | {cell(r['latency_ms']['all'])} "
         f"| {cell(r['latency_ms']['remember'])} | {cell(r['latency_ms']['recall'])} "
-        f"| {cell(r['latency_ms']['fetch+verify'])} | {r['errors'] or 'none'} |" for r in results)
+        f"| {cell(r['latency_ms']['fetch+verify'])} | {r.get('shed_retries', 0)} "
+        f"| {r['errors'] or 'none'} |" for r in results)
     capacity = capacity or summarise_trials(results)
     curves = "\n".join(
         f"| {r['agents']} | {r['trials']} | {r['successful_operations']}/{r['attempted_operations']} "
@@ -365,11 +395,14 @@ off. N agents with their own credentials are client threads; the operation count
 agent is shown for each scenario (30% remember, 50% recall, 20% fetch then verify).
 An operational measurement, not pre-registered.
 
-Latencies in ms as the client sees them, p50 / p95 / p99. Throughput is successful
-operations per second of wall time (a fetch+verify counts once).
+Latencies in ms as the client sees them, p50 / p95 / p99, including any wait after
+a shed response. Throughput is successful operations per second of wall time (a
+fetch+verify counts once). The server admits at most 32 requests at once and
+answers the rest with 503 and `Retry-After: 1`; clients honour it and retry, and
+the shed column counts those responses.
 
-| agents | ops / agent | ok / ops | ops/s | all ops | remember | recall | fetch+verify | errors |
-|---:|---:|---:|---:|---|---|---|---|---|
+| agents | ops / agent | ok / ops | ops/s | all ops | remember | recall | fetch+verify | shed (503, retried) | errors |
+|---:|---:|---:|---:|---|---|---|---|---:|---|
 {rows}
 
 ## Resource profile
@@ -380,7 +413,7 @@ operations per second of wall time (a fetch+verify counts once).
 
 Latency, CPU, I/O and RSS come from the untraced pass. Allocation peaks come
 from a separate `tracemalloc` pass with the same clients and workload size.
-Lock wait measures the process-local Memory Fabric lock. OS I/O counters can
+Lock wait measures the process-local MemGovFabric lock. OS I/O counters can
 omit writes served from the OS cache; RSS is sampled every 10 ms and may miss
 shorter peaks.
 
@@ -393,7 +426,7 @@ trials; a one-trial point has a zero-width interval and is descriptive only.
 |---|---:|---:|---:|---:|
 {curves}
 
-Compare [P12](p12-load.md), where each agent was its own process opening the
+Compare [P12](../../docs/research/results/p12-load.md), where each agent was its own process opening the
 store: 214 → 31 → 9 → 4 ops/s at 1, 10, 50 and 100 agents on SQLite.
 """
 

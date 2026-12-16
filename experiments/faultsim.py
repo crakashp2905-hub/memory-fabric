@@ -25,18 +25,18 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Callable, Sequence
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.dispatcher import Dispatcher, reconcile
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.dispatcher import Dispatcher, reconcile
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.justification import JustificationKind, justification_context
-from memory_fabric.protocol import PropagationState, Retraction, new_retraction_id
-from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+from memgovfabric.justification import JustificationKind, justification_context
+from memgovfabric.protocol import PropagationState, Retraction, new_retraction_id
+from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
 
 def permissive() -> Firewall:

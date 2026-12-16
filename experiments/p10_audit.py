@@ -10,7 +10,7 @@ problems, plus benign look-alikes that a naive trigger also fires on:
 | a retraction that a peer never acknowledges | (none) |
 | an unresolved contradiction | a contradiction resolved quickly |
 
-The three policies get the same auditor (`memory_fabric/auditor.py`, read-only)
+The three policies get the same auditor (`memgovfabric/auditor.py`, read-only)
 and differ only in which subjects they audit, and when. A problem counts as
 detected when an audit of its subject returns a finding.
 
@@ -31,11 +31,11 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.auditor import SAMPLE, Auditor, Trigger
-from memory_fabric.certificates import CHECK_INDEPENDENT_SUPPORT
-from memory_fabric.outbox import MAX_ATTEMPTS, now_ms
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.auditor import SAMPLE, Auditor, Trigger
+from memgovfabric.certificates import CHECK_INDEPENDENT_SUPPORT
+from memgovfabric.outbox import MAX_ATTEMPTS, now_ms
 
 STEPS = 200
 WINDOW = 20

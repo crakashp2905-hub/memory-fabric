@@ -66,8 +66,8 @@ def task_log(rng: random.Random, task: int) -> list[tuple[str, str, str]]:
 
 
 def run_seed(seed: int) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.compaction import compact_session
+    from memgovfabric import MemoryFabric
+    from memgovfabric.compaction import compact_session
 
     rng = random.Random(seed)
     f = MemoryFabric(":memory:", auto_activate=True, recognise_copies=False, retrieval="lexical")
@@ -106,7 +106,7 @@ def run_seed(seed: int) -> dict[str, Any]:
                     invariants["withdrawn_resurrected"] += 1
                 if mid == erased and any(m.id == erased and m.content for m in got):
                     invariants["erased_returned_text"] += 1
-            from memory_fabric.model import EXPOSABLE_STATES
+            from memgovfabric.model import EXPOSABLE_STATES
 
             invariants["checks"] += 1
             if f.state.memories[report.summary_id].lifecycle_state in EXPOSABLE_STATES:

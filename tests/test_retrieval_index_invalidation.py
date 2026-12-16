@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 
 
 class RetrievalIndexInvalidation(unittest.TestCase):

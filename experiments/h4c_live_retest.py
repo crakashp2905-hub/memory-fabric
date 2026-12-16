@@ -28,16 +28,16 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
-from memory_fabric import MemoryFabric
-from memory_fabric.adapters.context import build_context
-from memory_fabric.adapters.ollama import (
+from memgovfabric import MemoryFabric
+from memgovfabric.adapters.context import build_context
+from memgovfabric.adapters.ollama import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
     OllamaMemoryAgent,
 )
-from memory_fabric.cli import configure_output
-from memory_fabric.federation import offer
+from memgovfabric.cli import configure_output
+from memgovfabric.federation import offer
 
 from . import stats
 from .live_multi_agent import ACTIONS, HEDGE, LEADS, federating_firewall, observe_prompt, parse

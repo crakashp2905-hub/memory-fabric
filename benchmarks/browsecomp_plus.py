@@ -3,7 +3,7 @@
     python -m benchmarks.browsecomp_plus --queries DIR_Q --corpus DIR_C [--max-docs 30000]
 
 Tevatron/browsecomp-plus (queries, MIT) and Tevatron/browsecomp-plus-corpus
-(MIT). Arms as in PUB-08: an independent BM25 and Memory Fabric's lexical
+(MIT). Arms as in PUB-08: an independent BM25 and MemGovFabric's lexical
 retrieval. Scored on `evidence_docs` (documents that support the answer) and
 `gold_docs`: recall@10, recall@100, nDCG@10. The corpus is subsampled for a CI
 runner -- every evidence and gold document, plus seeded distractors up to
@@ -96,7 +96,7 @@ def load(qdir: Path, cdir: Path, max_docs: int) -> tuple[list[dict[str, Any]], d
 
 
 def main(argv: list[str]) -> int:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
     from benchmarks.manifest import Manifest, head
     from benchmarks.manifest import write as write_manifest
     from benchmarks.stats import paired_bootstrap

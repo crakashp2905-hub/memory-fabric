@@ -20,8 +20,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.justification import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.justification import (
     CONTESTED,
     JUSTIFIED,
     UNSUPPORTED,
@@ -199,8 +199,8 @@ class TestCopiesAreNotCorroboration(JustificationCase):
     def test_an_import_is_a_copy_whatever_the_caller_said(self) -> None:
         """An import is a copy of its origin by construction, so it can never be
         independent corroboration even if a caller claims otherwise."""
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
@@ -380,15 +380,15 @@ class TestRegressions(JustificationCase):
         The guard is the provenance method. `descendants_of` has carried it
         since Phase B; `_imports_of` was added in Phase 1 without it.
         """
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
             rule_restricted_stays_private,
         )
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(
             rules=(
@@ -443,3 +443,66 @@ class TestRegressions(JustificationCase):
             LifecycleState.ACTIVE,
             "unrelated knowledge must be untouched",
         )
+
+
+class TestAlternativesAreIndependentByOrigin(JustificationCase):
+    """Alternative support must be independent by *origin*, not only by lineage.
+
+    A recognised re-ingestion has no parent edge, so lineage alone counted a
+    copy of a premise as a second independent justification, and a copy of a
+    revised premise's old text kept a conclusion justified by itself.
+    """
+
+    TEXT = "Pump P-4 is rated to 40 bar at the north site."
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.a = self.observe("ag1", self.TEXT)
+        self.copy = self.observe("ag2", self.TEXT)  # recognised copy, no parent edge
+        self.assertEqual(self.fabric.source_root(self.copy), self.fabric.source_root(self.a))
+
+    def test_a_copy_is_not_a_second_independent_justification(self) -> None:
+        conclusion = self.conclude(
+            "ag3", "P-4 needs a relief valve review.",
+            {self.a: JustificationKind.ALTERNATIVE, self.copy: JustificationKind.ALTERNATIVE},
+        )
+        verdict = self.fabric.justifications.recompute(conclusion)
+        self.assertEqual(verdict.verdict, JUSTIFIED)
+        self.assertEqual(verdict.independent_count, 1)
+
+    def test_revising_a_premise_does_not_leave_its_copy_carrying_the_conclusion(self) -> None:
+        conclusion = self.conclude(
+            "ag3", "P-4 needs a relief valve review.",
+            {self.a: JustificationKind.ALTERNATIVE, self.copy: JustificationKind.ALTERNATIVE},
+        )
+        self.fabric.revise(self.a, "Pump P-4 is rated to 35 bar at the north site.",
+                           agent_id="op", reason="datasheet")
+        # The stored state and a fresh recomputation must agree.
+        self.assertEqual(self.fabric.get(conclusion).lifecycle_state, LifecycleState.CONTESTED)
+        self.assertEqual(self.fabric.justifications.recompute(conclusion).verdict, CONTESTED)
+
+    def test_a_restatement_contested_by_a_revision_stops_carrying_support(self) -> None:
+        """Not a copy: a paraphrase restating the old value, by another author.
+        `revise` contests it; the conclusion resting on it must be recomputed
+        after that, not before."""
+        para = self.observe("ag4", "North-site pump P-4: rated 40 bar per the walkround.")
+        conclusion = self.conclude(
+            "ag3", "P-4 needs a relief valve review.",
+            {self.a: JustificationKind.ALTERNATIVE, para: JustificationKind.ALTERNATIVE},
+        )
+        self.fabric.revise(self.a, "Pump P-4 is rated to 35 bar at the north site.",
+                           agent_id="op", reason="datasheet")
+        self.assertEqual(self.fabric.get(para).lifecycle_state, LifecycleState.CONTESTED)
+        self.assertEqual(self.fabric.get(conclusion).lifecycle_state, LifecycleState.CONTESTED)
+        self.assertEqual(self.fabric.justifications.recompute(conclusion).verdict, CONTESTED)
+
+    def test_an_independent_alternative_still_survives(self) -> None:
+        other = self.observe("ag5", "Valve V-2 tripped twice on the north header.")
+        conclusion = self.conclude(
+            "ag3", "The north header needs a review.",
+            {self.a: JustificationKind.ALTERNATIVE, other: JustificationKind.ALTERNATIVE},
+        )
+        self.retract(self.a)
+        self.assertEqual(self.fabric.get(conclusion).lifecycle_state, LifecycleState.ACTIVE)
+        verdict = self.fabric.justifications.recompute(conclusion)
+        self.assertEqual((verdict.verdict, verdict.independent_count), (JUSTIFIED, 1))

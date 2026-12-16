@@ -7,13 +7,13 @@ a service SLO.
 ## Result
 
 Run: `research/results/p4-08-local-footprint.json`  
-Source wheel: `dist/candidate-2ef5273/memory_fabric-0.14.0-py3-none-any.whl`
+Source wheel: `dist/candidate-2ef5273/memgovfabric-0.14.0-py3-none-any.whl`
 
 | Measure | Observed | Threshold | Result |
 |---|---:|---:|---|
 | Wheel file | 655,185 bytes | ≤ 2,000,000 bytes | PASS |
 | Fresh target install | 4,393,074 bytes | ≤ 5,000,000 bytes | PASS |
-| Cold `memory-fabric --version` median (15 starts) | 2,738 ms | ≤ 1,500 ms | FAIL |
+| Cold `memgovfabric --version` median (15 starts) | 2,738 ms | ≤ 1,500 ms | FAIL |
 | Cold CLI p95 (nearest-rank sample) | 2,940 ms | ≤ 2,000 ms | FAIL |
 | SQLite file after 200 unique records | 323,584 bytes / 200 = 1,618 bytes per record | ≤ 100,000 bytes per record | PASS |
 | Idle CPU, one 30-second sample | 1.2% | ≤ 5% | PASS |
@@ -32,7 +32,7 @@ backups, encryption key custody, concurrent writers, or federation.
 ## Reproduce
 
 ```powershell
-python tools/measure_local_footprint.py dist/candidate-2ef5273/memory_fabric-0.14.0-py3-none-any.whl `
+python tools/measure_local_footprint.py dist/candidate-2ef5273/memgovfabric-0.14.0-py3-none-any.whl `
   --output .task-tmp/p4-08-rerun --json research/results/p4-08-local-footprint.json
 ```
 

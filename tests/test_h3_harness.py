@@ -13,8 +13,8 @@ import unittest
 from experiments.contexts import build_contexts, true_value_in
 from experiments.h3 import ARMS, H3_WORLD, Cell, experiment_firewall, run_cell, verdict
 from experiments.ruleworld import WorldConfig
-from memory_fabric import LifecycleState, MemoryFabric, Scope
-from memory_fabric.federation import offer_many
+from memgovfabric import LifecycleState, MemoryFabric, Scope
+from memgovfabric.federation import offer_many
 
 
 class TestContexts(unittest.TestCase):

@@ -84,7 +84,7 @@ class ContractMutations(unittest.TestCase):
     """Each manipulation of evidence is rejected by the evaluator or a gate (W23-06)."""
 
     def test_a_flipped_hidden_outcome_breaks_the_seal(self) -> None:
-        from memory_fabric_labs.outcome_typed.observations import OracleTask
+        from memgovfabric_labs.outcome_typed.observations import OracleTask
 
         oracle, capability = OracleTask.seal_for_evaluator(
             "task-m1", {"truth": {"value": 4}, "eligibility": {}, "reward": {}})
@@ -105,8 +105,8 @@ class ContractMutations(unittest.TestCase):
         self.assertIn("A2", card["arms_above_oracle"])
 
     def test_a_removed_source_root_or_stale_version_does_not_verify(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric.certificates import CertificateError, EvidenceCertificate
+        from memgovfabric import MemoryFabric
+        from memgovfabric.certificates import CertificateError, EvidenceCertificate
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)
@@ -165,8 +165,8 @@ class DependencyClosure(unittest.TestCase):
         import ast
 
         stdlib = set(sys.stdlib_module_names)
-        files = sorted((ROOT / "labs/src/memory_fabric_labs/outcome_typed").glob("*.py"))
-        files.append(ROOT / "src/memory_fabric/observability/outcomes.py")
+        files = sorted((ROOT / "labs/src/memgovfabric_labs/outcome_typed").glob("*.py"))
+        files.append(ROOT / "src/memgovfabric/observability/outcomes.py")
         for path in files:
             tree = ast.parse(path.read_text())
             for node in ast.walk(tree):
@@ -178,7 +178,7 @@ class DependencyClosure(unittest.TestCase):
                     continue
                 for name in names:
                     top = name.split(".")[0]
-                    self.assertTrue(top in stdlib or top in ("memory_fabric", "memory_fabric_labs"),
+                    self.assertTrue(top in stdlib or top in ("memgovfabric", "memgovfabric_labs"),
                                     f"{path.name} imports {name}")
 
     def test_the_scripted_demo_runs_with_site_packages_disabled(self) -> None:
@@ -193,7 +193,7 @@ class DependencyClosure(unittest.TestCase):
 class ReleaseSeparation(unittest.TestCase):
     """checklist 12 (NMO-267): 'separate core release, experimental observatory release and
     scientifically qualified capabilities.' The three are separate distributions
-    (memory-fabric, memory-fabric-neural, memory-fabric-labs) with a one-way dependency: the
+    (memgovfabric, memory-fabric-neural, memgovfabric-labs) with a one-way dependency: the
     core never statically imports either of the other two. ``_labs_redirect.py`` is the one
     deliberate exception -- a lazy, dynamic compatibility shim for pre-0.19.0 import paths, not
     a static coupling, and its own docstring says so ("The core never imports them")."""
@@ -201,7 +201,7 @@ class ReleaseSeparation(unittest.TestCase):
     def test_the_core_package_never_statically_imports_the_observatory_or_labs(self) -> None:
         import ast
 
-        for path in sorted((ROOT / "src" / "memory_fabric").rglob("*.py")):
+        for path in sorted((ROOT / "src" / "memgovfabric").rglob("*.py")):
             if path.name == "_labs_redirect.py":
                 continue
             tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -215,7 +215,7 @@ class ReleaseSeparation(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     self.assertNotIn(
-                        top, ("memory_fabric_neural", "memory_fabric_labs"),
+                        top, ("memory_fabric_neural", "memgovfabric_labs"),
                         f"{path.relative_to(ROOT)} statically imports {name}: the core release "
                         "must not depend on the experimental observatory or labs release")
 
@@ -226,7 +226,7 @@ class ReleaseSeparation(unittest.TestCase):
             tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))["project"]["name"]
             for rel in ("pyproject.toml", "labs/pyproject.toml")
         }
-        self.assertEqual(names, {"memory-fabric", "memory-fabric-labs"})
+        self.assertEqual(names, {"memgovfabric", "memgovfabric-labs"})
 
 
 class CiMatrix(unittest.TestCase):

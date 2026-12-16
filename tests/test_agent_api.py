@@ -20,14 +20,14 @@ import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import (
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import (
     AgentApi, ConfigurationError, build_agent_server, check_bind,
     _disagreements, decode_credential, encode_credential, load_agents, register_all,
 )
-from memory_fabric.service import MemoryService
-from memory_fabric.sdk import agent, operator
-from memory_fabric.identity import IdentityError
+from memgovfabric.service import MemoryService
+from memgovfabric.sdk import agent, operator
+from memgovfabric.identity import IdentityError
 
 KEY_A = "aa" * 32
 KEY_B = "bb" * 32
@@ -182,7 +182,7 @@ class TestTheSurface(ApiCase):
         operator(self.fabric, "op").retract(self.mid, reason="wrong", basis="contradicted")
         status, body = self.post("verify", {"memory_id": self.mid}, token)
         self.assertEqual((status, body["usable"]), (200, False))
-        from memory_fabric.sdk import NotUsable, agent
+        from memgovfabric.sdk import NotUsable, agent
         with self.assertRaises(NotUsable) as expected:
             agent(self.fabric, "ag_a", "tn_acme").fetch(self.mid)
         status, body = self.post("fetch", {"memory_id": self.mid}, token)
@@ -310,7 +310,7 @@ class TestCli(unittest.TestCase):
             with open(agents, "w") as fh:
                 fh.write(f"ag_a:tn_default:{KEY_A}\n")
             done = subprocess.run(
-                [sys.executable, "-m", "memory_fabric", "--db", db, "--create",
+                [sys.executable, "-m", "memgovfabric", "--db", db, "--create",
                  "agent-api-issue", "--agents-file", agents, "--agent", "ag_a"],
                 capture_output=True, text=True, timeout=60)
             self.assertEqual(done.returncode, 0, done.stderr)

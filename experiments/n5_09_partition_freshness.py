@@ -16,10 +16,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric, offer, propagate_retraction  # noqa: E402
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule  # noqa: E402
-from memory_fabric.freshness import LeaseBook, freshness_of, issue_lease  # noqa: E402
-from memory_fabric.governance.firewall import (  # noqa: E402
+from memgovfabric import MemoryFabric, offer, propagate_retraction  # noqa: E402
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule  # noqa: E402
+from memgovfabric.freshness import LeaseBook, freshness_of, issue_lease  # noqa: E402
+from memgovfabric.governance.firewall import (  # noqa: E402
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,

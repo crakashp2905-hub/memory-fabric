@@ -16,11 +16,11 @@ from benchmarks.agent_scale import (
     AGENT_COUNTS, FAMILIES, ROOT, SEEDS, task_manifest,
 )
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.outcome_protocol.eligibility import EvidenceFailure, EvidenceFailureKind
-from memory_fabric_labs.outcome_protocol.recovery import RecoveryEpisode
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.identity import DEFAULT_TENANT
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.outcome_protocol.eligibility import EvidenceFailure, EvidenceFailureKind
+from memgovfabric_labs.outcome_protocol.recovery import RecoveryEpisode
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.identity import DEFAULT_TENANT
 
 ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memory_fabric", "oracle")
 TOOL = "publish"

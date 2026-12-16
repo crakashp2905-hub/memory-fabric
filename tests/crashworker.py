@@ -34,16 +34,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memory_fabric import MemoryFabric, WithdrawalBasis  # noqa: E402
-from memory_fabric.branching import Branches  # noqa: E402
-from memory_fabric.federation import offer  # noqa: E402
-from memory_fabric.governance.firewall import (  # noqa: E402
+from memgovfabric import MemoryFabric, WithdrawalBasis  # noqa: E402
+from memgovfabric.branching import Branches  # noqa: E402
+from memgovfabric.federation import offer  # noqa: E402
+from memgovfabric.governance.firewall import (  # noqa: E402
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.outbox import now_ms  # noqa: E402
+from memgovfabric.outbox import now_ms  # noqa: E402
 
 CRASHED = 70
 
@@ -153,6 +153,33 @@ def crash_after_retraction_commit(path: str, recipient: str, *_: str) -> int:
         memory_id, reason="contradicted", recipients=[recipient],
         actor="ops", basis=WithdrawalBasis.CONTRADICTED,
     )
+    die()
+    return 0  # pragma: no cover
+
+
+def crash_mid_correction(path: str, recipient: str, *_: str) -> int:
+    """Die inside the transaction `correction.apply` opens, after it has done its work.
+
+    A correction is the operator-facing form of a withdrawal: quarantine plus the
+    obligation to every store that received the memory. Nothing of it may survive.
+    """
+    from memgovfabric import correction
+
+    fabric = open_store(path)
+    memory_id = next(iter(fabric.state.memories))
+    open_transaction(fabric)
+    correction.apply(fabric, memory_id, reason="contradicted", actor="ops")
+    die()
+    return 0  # pragma: no cover
+
+
+def crash_after_correction(path: str, recipient: str, *_: str) -> int:
+    """Commit a correction through `correction.apply`, then die before any dispatch."""
+    from memgovfabric import correction
+
+    fabric = open_store(path)
+    memory_id = next(iter(fabric.state.memories))
+    correction.apply(fabric, memory_id, reason="contradicted", actor="ops")
     die()
     return 0  # pragma: no cover
 
@@ -274,7 +301,7 @@ def dispatch_then_crash(path: str, *_: str) -> int:
     outcome. Its outbox row must still be owed, so a restart re-delivers rather
     than assuming the worst or the best.
     """
-    from memory_fabric.transport import InProcessTransport
+    from memgovfabric.transport import InProcessTransport
 
     fabric = open_store(path)
     rows = fabric.outbox.due(now_ms())
@@ -296,6 +323,8 @@ SCENARIOS = {
     "share": share,
     "crash_mid_retraction_transaction": crash_mid_retraction_transaction,
     "crash_after_retraction_commit": crash_after_retraction_commit,
+    "crash_mid_correction": crash_mid_correction,
+    "crash_after_correction": crash_after_correction,
     "crash_after_recipient_applies": crash_after_recipient_applies,
     "crash_mid_forwarding_commit": crash_mid_forwarding_commit,
     "crash_mid_write": crash_mid_write,

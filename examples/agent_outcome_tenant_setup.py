@@ -16,9 +16,9 @@ from __future__ import annotations
 
 import os
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
+from memgovfabric.service import MemoryService
 
 TENANT = "tn_plant_a"
 

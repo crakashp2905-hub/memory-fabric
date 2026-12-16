@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.pilot import content_free, readiness, report
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.pilot import content_free, readiness, report
 
 SECRET_NOTE = "valve 7 on the north manifold is safe to open below 4 bar"
 

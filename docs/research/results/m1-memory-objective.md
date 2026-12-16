@@ -2,7 +2,7 @@
 
 Registration: [prereg/m1-memory-objective.md](../prereg/m1-memory-objective.md)
 (`adaf615`, after a disclosed dev pilot). Mechanism:
-`memory-fabric/objective.py`. Harness: `experiments/m1_objective.py`.
+`memgovfabric/objective.py`. Harness: `experiments/m1_objective.py`.
 
 | run | status |
 |---|---|

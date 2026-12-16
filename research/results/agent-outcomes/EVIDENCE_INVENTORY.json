@@ -91,9 +91,9 @@
  ],
  "promoted_complete": true,
  "result_status_counts": {
-  "LEGACY_UNVERIFIED": 184,
+  "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 138
+  "RECORDED_WITH_COMMIT": 146
  },
  "results": [
   {
@@ -287,6 +287,119 @@
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp02-09-api-load.json",
+   "git_sha": "3f0302d9",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp03-scanner-throughput-memory.json",
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp03-scanner-throughput-spill.json",
+   "git_sha": "5b6518e7b8a81f91b94307418a0e9ffd1e30623d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp03-scanner-throughput.json",
+   "git_sha": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp04-blast-radius-fanout.json",
+   "git_sha": "47bceea88e6e1b12fed9a8ecaaaa0f307e95fc0d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp05-incident-scenarios.json",
+   "git_sha": "7491c89a36d83e76c4bb8e4f91653a1acadda797",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp06-gateway-latency.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/cp15-baselines.json",
+   "git_sha": "9b7565fdc7037e540ae8ef5adb9012c29e7d74a8",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp16-03-artifact-qualification.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
   },
   {
    "file": "research/results/d1-downstream.json",
@@ -526,7 +639,7 @@
   },
   {
    "file": "research/results/e1-exhaustive-enumeration.json",
-   "git_sha": "9260e482e058",
+   "git_sha": "c5c7540c8572",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -952,7 +1065,7 @@
   },
   {
    "file": "research/results/ecv1-test.json",
-   "git_sha": "9260e482e05831db72afdada5820220448c15003",
+   "git_sha": "e14a043f4902da6d39450267b27c335854db29ef",
    "missing": [
     "model_id",
     "prereg",
@@ -1609,6 +1722,19 @@
    "status": "LEGACY_UNVERIFIED"
   },
   {
+   "file": "research/results/hard-fixture-gates.json",
+   "git_sha": "6388f262f0abb4103518623b62c280cfdd67ce91",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
    "file": "research/results/historical-read-qualification.json",
    "git_sha": "cb36af428fe419b0566fed7ca78229473812f160",
    "missing": [
@@ -1659,7 +1785,7 @@
   },
   {
    "file": "research/results/int01-memoryworld2.json",
-   "git_sha": "9260e482e058",
+   "git_sha": "133fee09717c",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1671,7 +1797,7 @@
   },
   {
    "file": "research/results/int02-federation-world.json",
-   "git_sha": "8b22ec725ccb967c8acfec4614a9194b6ac91ec2",
+   "git_sha": "75ac6740dab165ac949d3d8df4633104bd126a79",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1684,7 +1810,7 @@
   },
   {
    "file": "research/results/int04-compaction-drilldown.json",
-   "git_sha": "9260e482e058",
+   "git_sha": "46eda16ae82a",
    "missing": [
     "dataset_digest",
     "model_id",

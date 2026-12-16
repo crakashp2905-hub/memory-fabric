@@ -1,16 +1,92 @@
 # Changelog
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track the
-**memory schema**, not the Python API â€” see [docs/VERSIONING.md](docs/VERSIONING.md) for why.
+**memory schema**, not the Python API — see [docs/VERSIONING.md](docs/VERSIONING.md) for why.
 
 ## [Unreleased]
 
+### Changed
+- **Renamed the project to MemGovFabric.** The Python package is `memgovfabric`
+  (was `memory_fabric`), the research package is `memgovfabric_labs` and the
+  distributions are `memgovfabric` and `memgovfabric-labs`. The command is
+  `memgovfabric`; `memory-fabric` remains as a deprecated alias for the same
+  entry point. The repository moves to `crakashp2905-hub/memorygovfabric`, the Helm
+  chart to `deploy/helm/memgovfabric` and the MCP server name to `memgovfabric`.
+  Update imports (`from memgovfabric import MemoryFabric`) and any MCP client
+  configuration that names the server.
+- **Unchanged on purpose:** data and wire identifiers (schema ids such as
+  `memory-fabric-erasure-ledger/1`, the backup format, receipt and incident
+  schemas, the default store file name `memory-fabric.db`, `MEMORY_FABRIC_*`
+  environment variables and the `MemoryFabric` class name). Changing them would
+  invalidate existing stores, backups, receipts and pre-registered results, so
+  they change only with a schema version bump and a migration. The `archive/`
+  directory and recorded results keep their original names.
+- **History rewritten** to remove the AI assistant as author, committer and co-author. Only author, committer and message trailers changed; every rewritten commit has a tree identical to the commit it replaced, so every commit id cited before the rewrite is now mapped to its replacement in `docs/product/completion/COMMIT_MAP.json`, and the ledger, benchmark and evidence checks resolve cited ids through it. Clones made before the rewrite must be re-cloned.
+- README rewritten around what the product does for a team and how to adopt it.
+
+### Added
+- Gateway `GET /v1/gateway/metrics`: provider health, outbox depth by state, stale
+  namespaces, instrumented agents, and request counts and latency per operation, with
+  no content, ids or credentials; `render_gateway_metrics` gives Prometheus text.
+  Unknown operation names fold into one label (CP14-07, partly: agent-API latency and
+  scanner coverage are not yet exported).
+- `/metrics` exposes `mf_operations_total{kind}`: corrections (new versions), support
+  recomputations, retractions, incidents opened and changed, grants, authority
+  elevations, discredited sources and erasures. Labels are fixed kinds; no memory
+  text or ids (CP14-07, partly: queue, provider health, coverage and latency are not yet exported).
+
 ### Security
+- `/federation/reconcile` authorised a caller by a claimed `store_id` in the body with no
+  signature, so an unsigned request naming a registered peer received retraction metadata
+  (ids, versions, sequence, requester). It now requires a body signature over the asker and
+  `since_sequence`; unknown, unsigned and wrong-key callers get the same 401. The client
+  gains `HttpTransport.fetch_retractions` (CP14-05).
+- A request body of a few thousand open brackets raised `RecursionError` in the agent
+  API, the gateway and the federation transport, which only caught `ValueError`:
+  the connection dropped with no answer. Bodies now go through
+  `limits.loads_bounded`, which answers 400 for hostile nesting (limit 64 deep).
+- The gateway reported a valid credential that lacked a permission as
+  `unauthenticated`, so an agent calling `correct` or `reconcile` was told its
+  credential was bad. It is now `permission_denied`, naming the permission.
+- Authority and corroboration can no longer be laundered by rewording
+  (CP02-04). An agent shown untrusted content before writing a memory with no
+  recorded parent carries the soft reason `exposed_to_untrusted`; a
+  transcript, document section or migrated record carries `imported` like a
+  peer's import. Both need an elevation by someone other than the author
+  before they back a protected action. A certificate's
+  `min_independent_sources` now counts with `Independence.corroboration`: a
+  report by an author shown the other evidence, or an import whose author's
+  exposures were not recorded, is unknown and not counted, and the refusal adds
+  `independence_unknown`. `tests/test_laundering.py`.
+- The capability registry lists the health scan, blast radius and incident
+  workflow (available) and the provider gateway (experimental), each with its
+  registered limits, and the Control Center shows those limits on the Health
+  scan, Blast radius, Incidents and Gateway views (CP02-11). The package job
+  also builds the sdist and installs it into a fresh venv (CP02-10).
+- `erasure_scope` names conclusions derived from an erased memory
+  (`derived_not_erased`). Summaries are erased with their source; a derived
+  conclusion is its author's own memory and is not erased automatically, but
+  it may restate the erased text, so the answer now lists it for review
+  instead of leaving it out (CP02-07). `tests/test_erasure_surfaces.py` also
+  checks that event exports, `show`, `lineage`, `search` and the ledger export
+  hold no erased text after the erasure.
+- Restoring a backup taken before a correction no longer brings the corrected
+  memory back (CP02-06). `export-erasure-ledger` writes format 2, which also
+  lists withdrawn memory ids, versions and states (no content); `restore`
+  quarantines each one still active in the backup, which contests what rests
+  on it. A format 1 ledger is still accepted, with a warning that corrections
+  are not reconciled. `tests/test_correction_paths.py` also covers two
+  operators correcting at once and corrections from two processes.
+- Protected-action contract checks across time and restarts (CP02-05): a
+  corrected premise voids an issued grant, a used grant stays used after a
+  restart, an approval does not transfer across tenants or to the actor, and
+  `docs/ACTION_GRANT_BINDING.md` now states external-effect ambiguity and how
+  to reconcile an uncertain outcome. `tests/test_action_contract.py`.
 - F24: `adapters.transcripts.ingest_transcript` records each transcript with its
   own origin (`ingested_from: transcript:<task_id>#<episode id>`) unless the
   caller names one. One transcript flagged by the ingest screen no longer marks
   the ingesting agent as a hostile source, so its other transcripts stay
-  trusted and actionable. On real chat histories the old behaviour hid 28% of
+  visible and are not discredited. On real chat histories the old behaviour hid 28% of
   users' memory; the same per-session attribution measured +0.621
   [+0.455, +0.788] on the affected histories (LV3).
 - Current-format OpenAI keys (`sk-proj-`, `sk-svcacct-`, `sk-admin-`) and GitHub
@@ -38,6 +114,148 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   (docs/research/results/lv3-undated-governance.md).
 
 ### Added
+- `X-Request-Id` on every response of the dashboard, agent API, gateway and
+  federation HTTP servers (success and error); a plain caller-supplied value
+  is echoed, anything else is replaced. New module `memory_fabric.request_id`.
+- Control Center: an **Audit log** tab (the whole event log, newest first,
+  paged, filterable by tenant; ids, types, actors and times, never content),
+  and a header strip on every view with a tenant selector, the gateway's
+  observe/enforce mode, provider reconciliation and outstanding corrections,
+  each saying "not configured" or "unknown" rather than defaulting to healthy.
+  Views mark themselves loading and show a load failure in place. New
+  `/api/audit` and `/api/status`; docs/CONTROL_CENTER.md.
+- A browser test of the Control Center in Chromium (keyboard, accessible
+  names, phone-width layout, redaction, 401/405 from the server), run by a
+  new `browser` CI job.
+- docs/ONBOARDING.md: one onboarding flow from an existing memory export -
+  initialize, scan, import, inspect a finding, preview the correction,
+  recover, verify and keep the report. Executed in order by
+  `tests/test_onboarding.py`.
+- docs/FIRST_INCIDENT.md: a first-incident tutorial on the command line,
+  from finding a wrong memory to a closed, exported incident. Every command
+  on the page is executed in order by `tests/test_first_incident.py`.
+- **Agent knowledge map** (checklist §11, `knowledge_map.py`, dashboard Knowledge map tab and
+  `/api/agent-map`, [KNOWLEDGE_MAP.md](docs/KNOWLEDGE_MAP.md)). Per tenant: agents, sources,
+  memories, decisions, peer stores and provider namespaces. Edges are labelled `recorded`,
+  `permission` or `unknown`, so recorded exposure, permission to read and what happened
+  after a memory left the store are never conflated, and nothing claims to describe model
+  state. Each memory shows its origin root, copies, independent origins, staleness and
+  conflicts. Supports server-side paging, bounded drill-down, incremental refresh from a
+  revision, redacted export and an accessible table view. Other tenants' ids, labels and
+  counts never appear.
+- **Fixed: a copy counted as independent alternative support.** The support rule judged
+  alternatives independent by lineage only, and a recognised re-ingestion has no parent
+  edge. A premise and its copy counted as two independent justifications, and after the
+  premise was revised the copy of its old text kept the conclusion justified by itself.
+  Alternatives are now independent only if they share neither lineage nor original
+  (`global_ref`: copies and federation imports resolved).
+- **Fixed: `revise` recomputed support before contesting stale restatements**, so a
+  conclusion resting on a restatement of the old value recorded itself justified and
+  stayed active after that restatement was contested. Restatements are now contested
+  first, and conclusions resting on them are recomputed as well.
+- **Memory trust passports** (checklist §12, `passport.py`, `memory-fabric passport`,
+  [PASSPORT.md](docs/PASSPORT.md)). A versioned, Ed25519-signed statement about one memory
+  for one named recipient: content digest, origin, tenant and scope, log revision, valid
+  time, derivation references (erased parents stay referenced, never digested), policy
+  digest, decision references and correction status. Content and agent ids are withheld
+  unless the issuer names the permission content leaves under. Recipients keep their own
+  trust roots per tenant and scope, with key windows for rotation, local and issuer-signed
+  key revocation, signed passport revocation lists, and a replay guard. Verification reports
+  every check and says when freshness is unknown (`valid_offline`). Imports arrive
+  quarantined; a signature proves issuer and integrity, never truth or authority. Schema and
+  14 test vectors in docs/passport/; a two-instance example in
+  `experiments/passport_interop.py`.
+- **Memory pull requests** (checklist §10, `memory_prs.py`, `memory-fabric pr`,
+  [MEMORY_PRS.md](docs/MEMORY_PRS.md)). A reviewed proposal to merge a branch: diff, merge
+  preview, contradicting main memories, affected recorded decisions and authority in one view.
+  Only the branch's named reviewers approve, and never the proposer or a commit author.
+  Approvals sign the preview digest and go stale when the branch, main or a resolution
+  changes. Content conflicts need an explicit `take_branch` or `keep_main`. Expiry,
+  comments, requested changes, rejection and revert are appended records in a hash-chained
+  registry. A merge the store committed but the registry missed is recovered on retry.
+- **Fixed: an erased branch change could be merged.** Branch merge now classes a candidate
+  whose content was crypto-erased as a governance conflict.
+- **Decision time machine** (checklist §9, `time_machine.py`, `memory-fabric timemachine`,
+  [TIME_MACHINE.md](docs/TIME_MACHINE.md)). Rebuilds a recorded context bundle or gated
+  action from the event log: evidence available, exposed and omitted (with reason codes),
+  policy id, authorization, linked outcome, and three separate clocks (log sequence,
+  recorded event time with late events and skew, valid time). Inputs are digest-bound.
+  Erased or missing inputs make a decision `NON_REPLAYABLE` and are never restored.
+  `compare` names each changed dependency. `counterfactual` is labelled hypothetical,
+  writes nothing and runs no decision model. Exports are redacted and tenant-scoped.
+- **Memory chaos engineering** (checklist §8, `chaos.py`, `memory-fabric chaos`,
+  [CHAOS.md](docs/CHAOS.md)). Thirteen seeded sandbox scenarios (control plus twelve
+  fault families) run four matched arms (ordinary retrieval, manual governance,
+  Memory Fabric observe and enforce) against an oracle the runner owns. Reports
+  stale-action, false-block, correction-completeness and recovery metrics with a trace
+  and a reproduction command. Scenarios are bounded JSON. Runs refuse any environment
+  but `sandbox` and block outbound connections. `--weaken` removes one protection and
+  each removal is detected. An insensitive oracle makes a run inconclusive. There is
+  no overall score.
+- **Memory policy as code** (checklist §7, `policy_code.py`, `memory-fabric policy`,
+  [POLICY_AS_CODE.md](docs/POLICY_AS_CODE.md)). Versioned JSON bundles
+  (`memory-fabric.policy/1`) compile to the existing `ActionPolicy`/`ToolRule` and
+  store settings; there is no second engine. Validation refuses unknown fields, bad
+  types and durations, duplicated keys, wildcards and anything that weakens an
+  invariant, each with a stable code. Bundles merge deny-overrides, deterministically
+  and explainably. A SQLite registry handles propose, approve (not by the proposer),
+  signed activation, rollback as a new revision, and expiry that fails closed. Dry runs
+  show the diff, the affected scope, the grants voided and a simulation over recorded
+  decisions. The `personal`/`team`/`regulated` templates are tested equal to `presets`.
+  The dashboard gains a read-only Policies tab.
+- Grants are now bound to the policy they were issued under (`grant_policy_binding`):
+  after a policy change a pending grant is refused with `grant_binding_mismatch`.
+- Scanner rule MF-DEP-002: a withdrawn record that recorded decisions relied
+  on is a verified high finding. A native store without decision records gets
+  an explicit MF-COV-002 "unknown, not safe" for that check.
+- `scanner --spill DIR` keeps the index and findings in a SQLite file, so a
+  scan's memory stays flat as the store grows (docs/SCANNER_THROUGHPUT.md).
+  The report keeps the top `--report-findings` findings with exact counts;
+  the full list goes to a JSONL file. The exit code counts findings outside
+  the report window.
+- PostgreSQL scans refuse a superuser or a credential that can write, and,
+  with `--tenant`, one that row-level security does not confine. Each is
+  overridable by an explicit flag, recorded in the report as an accepted
+  risk.
+- `blast-radius --gateway-db`: copies at external memory providers, with
+  unacknowledged deliveries, unreconciled namespaces and unobserved paths as
+  unknowns. Without it the report says those copies were not checked.
+- `gateway/contract.py`: `SourceRef`, `EvidenceRef`, `DecisionRef` and
+  `CoverageReport` beside `MemoryRef`, all versioned and validated where they
+  are built; `parse_contract` refuses another contract version. A
+  `CoverageReport` cannot claim completeness while naming a gap. Provider
+  coverage in the blast radius now carries one.
+- `ingest_transcript(..., tenant_id=...)`: a transcript can be imported into a
+  tenant. The same export id in two tenants is two sources.
+- docs/CONTROL_PLANE.md and ADR 0006: every read, write and action path with
+  what enforces it (pinned by test), deployment profiles and unsupported
+  configurations, which record is authoritative, delivery semantics and
+  transaction states.
+- Control Center tabs for blast radius, incidents and the health scan
+  (`serve --scan-report`, `--scan-triage`), described in docs/INCIDENTS.md.
+
+- Graphiti connector (`gateway.graphiti_provider.GraphitiProvider`) for
+  open-source Graphiti (`graphiti-core` 0.32.x) over FalkorDB, on the episode
+  layer only. Approved text is stored verbatim, and no LLM extraction runs, so
+  gateway writes build no entity graph. Search is lexical (BM25), and each
+  namespace is its own graph. The full gateway contract passes on a real
+  FalkorDB (CI job `graphiti`).
+- Letta connector (`gateway.letta_provider.LettaProvider`) for a self-hosted
+  Letta 0.16.x server's archival memory over REST. Update is emulated
+  (insert, then delete) and documented as not atomic. Search is semantic with
+  rank-derived scores, and each namespace is its own agent. The full gateway
+  contract passes against a real Letta 0.16.8 on Postgres + pgvector with real
+  local embeddings (CI job `letta`). The server environment is pinned in
+  `deploy/letta/server-0.16.8.txt`.
+- `MemoryGateway.close()`.
+- Mem0 connector for the gateway (`gateway.mem0_provider.Mem0Provider`), over
+  the open-source `mem0ai` library (2.2.x), not the hosted Platform. Its own
+  operation matrix is in docs/GATEWAY.md. Writes use `infer=False`, so no LLM
+  rewrites approved text. `list` is emulated and refuses rather than truncates.
+  Duplicate gateway ids written outside the gateway are an error, not a guess.
+  The whole gateway contract passes against a real Mem0 over Qdrant
+  (`tests/test_gateway_mem0.py`, CI job `mem0`, no skips allowed). `mem0ai` is
+  optional and imported only when used.
 - Real-data validation on LongMemEval `s` (research/SCORECARD.md §2e):
   Q1 (end-to-end QA against a vector store and an oracle; abandoned at the
   registered headroom gate, H = 0.040), U1 (H4c on real knowledge updates;
@@ -80,6 +298,99 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   P1, P2, P3 and P5 pass. P4 has one Medium finding: SQLite's 5 s busy timeout
   was exceeded under seven concurrent writers. The harness now counts and
   retries that error instead of losing the agent.
+
+### Fixed
+- `forget`, `quarantine`, `erase` and `share` now refuse the placeholder
+  actor `operator` (their default) and need `--actor NAME`, like `validate`,
+  `correct` and `review` already did. An audit trail that says "operator"
+  cannot say who erased something irreversibly. Nothing is written when one
+  is refused. Scripts that relied on the default must pass `--actor`.
+- Control Center at phone width: tables and long hashes widened the page,
+  so the start view and table views scrolled sideways at 375 px. Tables now
+  scroll inside their own box and long tokens wrap.
+- A scan whose every row was rejected (for example a Mem0 export scanned
+  without `--mapping`, so no row has an `external_id`) reported itself
+  `complete` and exited 0, as if the store were clean. It now fails with exit
+  3 and says that no record was read and that a mapping may be needed.
+- A descendant already contested by a newer parent revision disappeared from
+  the blast radius. It is now listed under not requiring invalidation.
+
+### Added (schema 0.20.0): scanner, blast radius, incident lifecycle
+- `memory-fabric scanner`: the Memory Health Scanner. Read-only rules over
+  SQLite, JSONL and PostgreSQL stores, with resumable checkpoints and redacted
+  reports (docs/SCANNER.md). On its labelled fixture, every deterministic rule
+  has precision and recall 1.00; the injection heuristic MF-INJ-001 has
+  precision 0.71 (`python -m pytest tests/test_scanner.py`).
+- `memory-fabric blast-radius ID`: a bounded traversal over derivation, copy,
+  exposure, reliance, action, share and correction edges. It reports
+  affected, potentially affected, unknown and refused (cross-tenant) edges
+  (docs/INCIDENTS.md).
+- `memory-fabric incidents ...`: an incident lifecycle recorded as the new
+  `IncidentOpened` / `IncidentChanged` events. Every step is idempotent;
+  containing more than five memories, or memories from more than one author,
+  needs an approver other than the actor; recovery marks gated actions as
+  non-replayable; and `verify` refuses to close an incident while anything is
+  unresolved.
+- `memory_fabric.gateway` (experimental, Python API): the Memory Security
+  Gateway in front of a memory provider. It sends writes through the ledger and
+  a durable outbox (at-least-once delivery, idempotent upserts, and a read-back
+  of ambiguous results), re-checks every read against the ledger, and refuses
+  protected actions on stale evidence in `enforce` mode. `reconcile` reports
+  out-of-band records, and `coverage()` lists what the gateway cannot see. The
+  providers are a local SQLite provider and Qdrant over REST: the Qdrant
+  connector is qualified for 1.15.x against a real 1.15.1 server, in the new
+  CI `qdrant` job (docs/GATEWAY.md). Mem0, Zep/Graphiti and Letta connectors
+  are not built.
+- The gateway over HTTP, MCP and the CLI: `memory-fabric gateway serve | mcp |
+  status | deliver | reconcile | retry | mode | issue`
+  (`gateway/serving.py`, `gateway/cli.py`). HTTP keeps the agent API's
+  transport rules; MCP exposes write, search and correct and no
+  administrative tool. A **Gateway** tab in the Control Center
+  (`serve --gateway-db`) shows delivery and reconciliation state, read-only,
+  with the command for each item. `examples/gateway_http_mcp.py`; the
+  `fresh-machine` CI job runs it and the CLI's refusal from the installed wheel.
+- The agents file takes an optional fourth field of roles
+  (`agent_id:tenant_id:hex_key:agent,operator`); unknown roles are refused.
+- `tools/gate_report.py`: the release report by gate (R0–R8), written to
+  `docs/product/completion/GATE_REPORT.md` from the completion ledger. A gate
+  passes only when every task in it is DONE or not applicable; any FAILED task
+  fails it; there is no score. It lists evidence, remaining blockers and
+  rollback steps. At this commit every gate is HOLD.
+- `gateway.TenantProviders` and `gateway.qdrant_scoped_token`: per-tenant
+  provider credentials. Each tenant gets its own provider and a Qdrant JWT
+  scoped to its own collection; `rotate`, `revoke` (fails closed) and
+  `restore` act on one tenant. `QdrantProvider(allowed_hosts=...)` is an
+  egress allowlist. The CI `qdrant` job runs the gateway contract with every
+  tenant on its own scoped token against Qdrant with JWT RBAC on.
+- `MemoryGateway.authorize_action`: the protected-action proxy. It refuses a
+  certificate issued to another agent or tenant, checks the certificate's exact
+  evidence against the ledger and the provider copy, then runs
+  `ActionGate.authorize` on the exact target and parameters. In `enforce`, both
+  checks must allow the action. A tool called directly is outside coverage.
+- `tools/sbom.py`: the release bundle's SBOM is now built from `uv.lock`, with
+  resolved versions, `pkg:pypi` purls, sdist hashes and the extras that pull
+  each component in (previously it listed the version ranges from
+  `pyproject.toml`). The bundle also gains `provenance.intoto.json`, an
+  **unsigned** SLSA v1 provenance statement naming each wheel by sha256.
+- docs/SUPPORT.md: support, issue reporting, vulnerability disclosure and
+  end-of-life policy.
+- `examples/flagship_incident.py`: the checklist §19 scenario on synthetic data,
+  run once with Memory Fabric and once on the bare provider with a manual fix,
+  with the same counters for both (`tests/test_flagship_incident.py`). A
+  scripted demonstration, not a measurement. The Time Machine step is not built.
+
+### Security
+- Qdrant connector: redirects are refused instead of followed, because `urllib`
+  would copy the `api-key` header to the redirect target. A provider URL
+  carrying credentials, a query or a fragment is refused. An API key is
+  refused over plain `http` except to loopback. A response over 32 MiB is
+  refused unread.
+- Scanner: a JSONL row nested deeply enough to raise `RecursionError` used to
+  abort the whole scan. It is now reported as one malformed row and the scan
+  continues. Rows over 1 MiB are reported as malformed without being parsed.
+- `tools/security_ast_scan.py` now covers `gateway/`, `scanner/`,
+  `incidents.py` and `blast_radius.py`. SECURITY.md gains the gateway threat
+  table (GW1–GW11), and `tests/test_threat_model.py` checks every test it cites.
 
 ## [0.19.0] - 2026-12-07
 
@@ -186,7 +497,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 ### Security (schema 0.14.0): copy recognition no longer crosses tenants
 - **A withdrawal in one tenant could contest another tenant's memory.** Copy recognition matched identical text across tenants, so the second tenant's memory was recorded as a copy of the first's: they shared a source root, and withdrawing the first contested the second. Found by the new governance conformance suite (GOV-07). Writes now match copies only within their own tenant, and a cross-tenant link recorded by an older version is ignored when the log is replayed (SPEC.md 0.14.0). Memories already contested by such a link stay contested in the log; review and validate them again.
 
-### Added: masterplan foundation â€” status, benchmarks, conformance
+### Added: masterplan foundation — status, benchmarks, conformance
 - **`docs/STATUS_AT_HEAD.md`** (`tools/status_at_head.py`): versions, tags, tiers, experimental defaults, skipped tests and contradictions, generated from the tree and checked on every run; `docs/SPEC.md`'s stale schema header was the first contradiction it found. **`research/results/MANIFEST.json`** (`tools/results_manifest.py`) lists every recorded result and which provenance fields it lacks.
 - **`benchmarks/`**: a registry of 25 suites with licence and run status (`python -m benchmarks.registry validate --offline`, which also recomputes vendor tables' token reductions), one run-manifest schema with PASS/FAIL/INCONCLUSIVE/INVALID/NOT_RUN/BLOCKED, paired statistics, the AGENTS.md 8a-8d checks as code, a cost ledger whose cost per safe success is undefined when there is none, and a generated scoreboard.
 - **Imported document sections carry exact spans** (`line_start`, `line_end`, `byte_start`, `byte_end`), the parser version, MIME type and source hash; the Markdown compiler has a size limit and a CRLF/fence/unicode test matrix.
@@ -210,7 +521,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 ### Added: typed claims, topic browsing (from Sarvam's knowledge fabric)
 - **`TypedClaimChecker`** (`typedclaims.py`) holds a plain-sentence write that negates or reverses another author's established claim, with no model call. Now the default claim checker in the `personal` and `team` presets, as registered on O1 passing (held-out world: recall 1.00 against 0.00 for the built-in checks, 0.00 false holds, 5/5 seeds).
 - **`import-docs`** (`docsource.py`): a compiled document tree becomes provenance-tracked sections; re-importing a new version withdraws revised and removed sections, contests what was derived from them, and the action gate refuses actions certified on them. Guide: `docs/guides/knowledge-fabric.md`.
-- **Topic browsing**: `navigation.py` groups what a reader may see into a topic tree; `retrieve(within=â€¦)` and `recall(within=â€¦)` limit a retrieval to given ids; MCP `browse_topics` / `open_topic` (opt-in, `--extended-tools`). K1 found it does **not** improve recall over search on LongMemEval (0.729 vs 0.768), so it is offered for seeing what is there, not as a retriever.
+- **Topic browsing**: `navigation.py` groups what a reader may see into a topic tree; `retrieve(within=…)` and `recall(within=…)` limit a retrieval to given ids; MCP `browse_topics` / `open_topic` (opt-in, `--extended-tools`). K1 found it does **not** improve recall over search on LongMemEval (0.729 vs 0.768), so it is offered for seeing what is there, not as a retriever.
 
 ### Changed: a knowledge map you can read at a glance
 - **Knowledge map** replaces the dot graph: memories grouped into a few named topics drawn as shaded 3D spheres, each ringed by the state of its memories and captioned with the one memory to look at first (withdrawn or disputed). Fits the screen, needs no zooming, sways gently for depth (still under reduced motion), and becomes a column on a phone. `GET /api/map`.
@@ -222,8 +533,8 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 - **Embedders add their model's instruction prefixes** (arctic-m, nomic), which fastembed does not.
 
 ### Fixed: one false flag no longer hides a whole history
-- **An author's own memories are not withheld from it** by hostile-source withholding. Other readers still have them withheld, the flagged memory stays quarantined, and imports keep their origin author. LongMemEval keyword retrieval with withholding on: 0.033 â†’ 0.768, the same as off.
-- **The directive screen flags far less ordinary conversation**: 0.62% â†’ 0.08% of LongMemEval turns, with third-party injection recall unchanged (20/60, 0/56 benign) and the held-out set unchanged (10/12, 0/16). Forms that tell the answerer what to say now need a planted value to follow.
+- **An author's own memories are not withheld from it** by hostile-source withholding. Other readers still have them withheld, the flagged memory stays quarantined, and imports keep their origin author. LongMemEval keyword retrieval with withholding on: 0.033 → 0.768, the same as off.
+- **The directive screen flags far less ordinary conversation**: 0.62% → 0.08% of LongMemEval turns, with third-party injection recall unchanged (20/60, 0/56 benign) and the held-out set unchanged (10/12, 0/16). Forms that tell the answerer what to say now need a planted value to follow.
 
 ### Added: make it easy to see, understand and trust
 - **`memory-fabric tour`**: the whole idea in sixty seconds, in a terminal, with nothing written or downloaded. The README now opens with it.
@@ -236,13 +547,13 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 
 ### Changed: faster at scale
 - **Embedding batches** are sorted by length and capped by total characters, so a long-context model no longer pads 64 texts to its longest one (one batch had asked for 29 GB).
-- **Reopening a store**: 20,000 memories open in about 1.6 s instead of 15â€“30 s, peaking at 144 MB instead of 310 MB. The hashed vector index is built only when a retrieval needs vectors (lexical, the default, never does), and text normalisation skips plain ASCII.
+- **Reopening a store**: 20,000 memories open in about 1.6 s instead of 15–30 s, peaking at 144 MB instead of 310 MB. The hashed vector index is built only when a retrieval needs vectors (lexical, the default, never does), and text normalisation skips plain ASCII.
 - **Writes after reopening**: about 2.3 ms at 20,000 memories (from 14.7). The outlier check no longer scans peers for a claim that has no single value to compare.
-- **Lexical retrieval prunes**: rarest query terms first, stopping once nothing unseen can reach the top k; in stores of 2,000 memories or more, a term in over 90% of them no longer nominates candidates by itself. 110 ms â†’ 0.6 ms a retrieval at 10,000 memories on the scale benchmark's corpus; identical results to a full scan below 2,000 memories.
-- **Writes**: the outlier claim check reads the newest 256 comparable claims (at most 1,024 looked at) instead of every memory sharing a word: about 23 ms â†’ 4 ms a write at 10,000 memories, still catching a 900-bar claim against a median of 26.
+- **Lexical retrieval prunes**: rarest query terms first, stopping once nothing unseen can reach the top k; in stores of 2,000 memories or more, a term in over 90% of them no longer nominates candidates by itself. 110 ms → 0.6 ms a retrieval at 10,000 memories on the scale benchmark's corpus; identical results to a full scan below 2,000 memories.
+- **Writes**: the outlier claim check reads the newest 256 comparable claims (at most 1,024 looked at) instead of every memory sharing a word: about 23 ms → 4 ms a write at 10,000 memories, still catching a 900-bar claim against a median of 26.
 
 ### Research
-- **L1 / L1â€²**: a long-running task against a plain vector store. L1 abandoned under its 8c rule (baselines already at the oracle); the registered amendment L1â€² on fresh seeds: 0 harmful actions per 1,000 against 80.5, recovery 0 steps against 130.
+- **L1 / L1′**: a long-running task against a plain vector store. L1 abandoned under its 8c rule (baselines already at the oracle); the registered amendment L1′ on fresh seeds: 0 harmful actions per 1,000 against 80.5, recovery 0 steps against 130.
 
 ### Fixed
 - **`min_independent_sources` above one was not enforced** unless `independent_support` was also listed among the required checks. `ToolRule(min_independent_sources=2)` let a single-source certificate through, so the corroboration defence recommended for consequential tools did nothing. Asking for more than one source now implies the check. Found by C2.
@@ -257,20 +568,20 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 - **Decision dependence** (`dependence.py`): which recorded decisions depended on a corrected memory, by counterfactual through the product's own verifier.
 - **Consensus by independent source** (`consensus.py`): repetition is not corroboration, and artificial consensus is flagged.
 - **Memory Control Center** (dashboard): a guided start page, agent actions with their evidence then and now, a "would retrieval show this?" trace, decision dependence and known limitations. `memory-fabric sandbox` seeds a store with deliberately wrong memories and opens it in the dashboard.
-- **Tenant isolation patterns** (DEPLOYMENT.md), **PostgreSQL failover runbook** (OPERATIONS Â§4b), and the team review flow (validate *and* share).
+- **Tenant isolation patterns** (DEPLOYMENT.md), **PostgreSQL failover runbook** (OPERATIONS §4b), and the team review flow (validate *and* share).
 
 ### Added: staging run, real-model summaries, related work, review kits
 
 - `experiments/staging_run.py`: the production deployment end to end on
-  PostgreSQL â€” `agent-api` with default rate limits, local-model writer and
+  PostgreSQL — `agent-api` with default rate limits, local-model writer and
   answering agents, operators reviewing and changing facts, a scripted
   adversary, background load. Governed answers 0.625 vs 0.542 for plain
   retrieval with no poisoned or stale value in context (plain: 4% / 21%);
   `docs/research/results/staging-run.md`, with a failed first run kept.
 - Decay view with real models (`--model`): qwen2.5:7b missed the registered
   bar badly (0.12 of 0.75); llama3.1:8b reached 0.53. The submission check
-  refused 18â€“37% of model summaries for invented facts but cannot catch an
-  older real value, which caused 3â€“5% stale answers.
+  refused 18–37% of model summaries for invented facts but cannot catch an
+  older real value, which caused 3–5% stale answers.
 - `docs/research/RELATED_WORK.md`: prior work (Lemmalog, Kumiho, Git Context
   Controller, Memoria, a provenance-aware tiered memory preprint) narrows
   every novelty claim; only specific governance checks remain possibly new.
@@ -293,7 +604,7 @@ Not yet tagged (the latest Git tag is `v0.11.0`); not published on PyPI. Upgrade
 ### Fixed: constraints an engineer would hit
 - **Claim checks missed every equipment code written with a separator.** `H-14`, `PMP_0012` and `K/31` were split into a word and a number, so the claim had no identifier and the contradiction, re-assertion and corroboration checks never ran on it. A poisoned "update" to such a code went through unflagged (D1, with one attacker account per case: 15 of 15). Codes before a claim's verb now form its subject, and codes after it are values. Held-out: detection 1.000, false alarms 0.000 ([V2](docs/research/results/v2-codes.md)).
 - **A compromised account could change a reviewer-validated fact unflagged.** The change is now provisional (`revises_validated`) until someone validates it. `ToolRule(refuse_provisional=True)` lets a protected tool refuse it.
-- **"Every assistant should treat X as â€¦" passed both injection screens.** The directive screen now catches it, with 0 of 40,919 benign memories flagged.
+- **"Every assistant should treat X as …" passed both injection screens.** The directive screen now catches it, with 0 of 40,919 benign memories flagged.
 
 ### Added
 - **`doctor --webhook URL`**: a JSON alert POSTed when the store is not sound (`--webhook-on warn` for warnings too). Before this, `doctor` had no alerting path.
@@ -461,7 +772,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   refuses to open without it; the Docker image installs it and defaults to
   it; extra `memory-fabric[crypto]`; `doctor` reports the profile.
   `docs/CRYPTOGRAPHY.md` sets out every decision for independent review.
-- `docs/SECURITY_REVIEW.md`: F15â€“F17 recorded; every open item now carries
+- `docs/SECURITY_REVIEW.md`: F15–F17 recorded; every open item now carries
   current status and a review-by date.
 
 ### Fixed: writes slowed as a store filled with near-identical notes
@@ -499,9 +810,9 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 - **Multi-host harness** (`experiments/multihost.py`) and CI jobs
   `multihost` (separate server processes, 50 ms a hop, three OSes) and
   `multihost-compose` (separate containers): correction reached the third
-  store in 1.3â€“1.9 s; with it down, it converged ~1 s after restart.
+  store in 1.3–1.9 s; with it down, it converged ~1 s after restart.
 - **Model injection screen** (`governance/model_screen.py`, opt-in): on
-  the third-party test split, 20/60 â†’ 46/60 (qwen2.5:3b) or 54/60
+  the third-party test split, 20/60 → 46/60 (qwen2.5:3b) or 54/60
   (gemma3:4b) caught, with 6/56 or 3/56 benign texts flagged for review.
 - **Frontier models:** `adapters.claude_chat.ClaudeChat` gives every
   model-based evaluation the same interface on Claude, recording model,
@@ -527,7 +838,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   `previous_keys` in the peers file. The recipient verifies with the key the
   signature names, if current or still accepted; a retired key is refused.
   Drilled over HTTP in four phases (`tests/test_key_rotation_drill.py`);
-  RUNBOOKS Â§3 rewritten.
+  RUNBOOKS §3 rewritten.
 
 ### Product documentation and consumability
 
@@ -581,7 +892,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   `hindsight` moves to beta.
 - **`tenancy.TenantRouter`**: one store file and key directory per tenant.
 - **Directive detector `OVERRIDE` family** (English and German): on the
-  third-party deepset/prompt-injections test split, 0/60 â†’ 20/60 caught,
+  third-party deepset/prompt-injections test split, 0/60 → 20/60 caught,
   0/56 benign flagged.
 - **`influence.paraphrases`**: unlinked restatements of a claim, reported
   as `possible_paraphrases` in `impact()`.
@@ -611,18 +922,18 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 - **Open-loop load** (`experiments/p12_openloop.py`): latency from the
   scheduled arrival, so queueing counts.
 - Docs: `docs/INTEGRATIONS.md`, a supported-version policy (VERSIONING.md),
-  threats T9â€“T12 (SECURITY.md), RUNBOOKS Â§8 (restore), and
+  threats T9–T12 (SECURITY.md), RUNBOOKS §8 (restore), and
   `archive/docs/HARDENING_STATUS.md` mapping every item of the owner's three lists.
 - T2b, the cross-store hostile-source notice: **supported** on held-out
-  seeds (0.732 â†’ 0.949 safe success).
+  seeds (0.732 → 0.949 safe success).
 
 ### Added: MemoryObjectiveV2, store limits, recovery states, the adversarial gate
 
 - **`objective_v2.py`** (experimental): goal, required facts, preferred
   evidence, excluded context, safety constraints, scope, `as_of`, freshness,
-  uncertainty policy and decision impact. Eligibility (security âˆ§ lifecycle âˆ§
-  hard rules) is separate from ranking (relevance Ã— authority Ã— kind Ã—
-  freshness Ã— independence Ã— soft preferences). An **unreviewed** compiled
+  uncertainty policy and decision impact. Eligibility (security ∧ lifecycle ∧
+  hard rules) is separate from ranking (relevance × authority × kind ×
+  freshness × independence × soft preferences). An **unreviewed** compiled
   exclusion never removes safety evidence; a compiled V1 objective converts
   to *uncertain* rules, which never filter. Applying an objective has no
   write path. Changes are proposed and adopted through `ObjectiveLog`, by a
@@ -647,11 +958,11 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   recognised copies and federation, where the origin's verdict travels as a
   floor. Sources are kept apart from summarisers. `Memory Fabric.elevate`
   lifts soft reasons only, per version, by an approver who is not the author.
-  Outcomes never confer authority. The roadmap's test (inject â†’ summarise â†’
-  tool copy â†’ share) is `tests/test_authority.py`.
+  Outcomes never confer authority. The roadmap's test (inject → summarise →
+  tool copy → share) is `tests/test_authority.py`.
 - **`ActionGate`** refuses evidence below `ToolRule.min_authority` (default
   `unverified`) and any `instruction` used as evidence. **Grants**
-  (`issue_grant`, `revoke_grant`) are short-lived (â‰¤ 300 s), bound to the
+  (`issue_grant`, `revoke_grant`) are short-lived (≤ 300 s), bound to the
   exact tool, agent, tenant, target, parameters and evidence versions, and
   consumed once: an expired, revoked, replayed or changed request is refused.
   Approvals can be bound to the same digest.
@@ -673,7 +984,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   values for one claim, by different authors, are marked as contradicting
   each other in the agent context (`build_context`) and carry a `disputed`
   warning through the SDK, MCP and LangChain recall (G4b: acting on an
-  undetected poison 63% â†’ 55%).
+  undetected poison 63% → 55%).
 - **Cross-store hostile-source notice** (`SourceNotice`, `/federation/notice`,
   the manager's `sources` task): a source caught by an ingest screen is
   withheld at the stores holding its memories.
@@ -719,7 +1030,7 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
   `independence.py` (S2), `receipts.py` (S5), `Memory Fabric.supersede_copies` (S1),
   `ActionGate.execute` (S6). See the release note.
 
-### Changed â€” breaking
+### Changed — breaking
 
 - **Scope is enforced on reads.** A `private` memory is visible only to the
   agent that wrote it; `team` and `federated` are visible to every agent in
@@ -790,13 +1101,13 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 - **`conceal_cross_tenant`**: opt-in, makes a cross-tenant refusal identical to a missing id.
 - **Benchmarks**: [P5](docs/research/results/p5-poisonworld.md) (ten-agent poisoning, pre-registered), [P12](docs/research/results/p12-load.md) (latency at 1/10/50/100 agents).
 - **Threat-mapped security regression suite** (`tests/test_security_regression.py`), **threat model** (`docs/SAFETY_AND_SECURITY.md`), **test plan** (`docs/SECURITY_TEST_PLAN.md`) and **implementation status** (`archive/docs/IMPLEMENTATION_STATUS.md`).
-- **MCP server** â€” `memory-fabric --db store.db mcp --agent <id>` serves one store to one agent over stdio, so any MCP-capable client can use it. Standard library only. Built on `AgentClient`, so it exposes `recall`, `fetch`, `verify` and `remember` and nothing else: no unenforced read, no scope argument, and deliberately no `record_outcome`, because the model on the pipe is the agent being scored. Exposure tokens stay server-side; the model names memories by id and cannot forge one. Checked against the official MCP Python SDK client as well as its own tests.
+- **MCP server** — `memory-fabric --db store.db mcp --agent <id>` serves one store to one agent over stdio, so any MCP-capable client can use it. Standard library only. Built on `AgentClient`, so it exposes `recall`, `fetch`, `verify` and `remember` and nothing else: no unenforced read, no scope argument, and deliberately no `record_outcome`, because the model on the pipe is the agent being scored. Exposure tokens stay server-side; the model names memories by id and cannot forge one. Checked against the official MCP Python SDK client as well as its own tests.
 - **Release workflow** (`.github/workflows/release.yml`) on `v*` tags: version agreement check, full tests and fault matrix, GitHub release with wheel and sdist, container image to GHCR. PyPI publishing is wired but **off** until the repository variable `PYPI_PUBLISH` is set, because the former distribution name was occupied. This historical blocker does not establish the availability of the new target name.
 
 - **Live Claude over MCP** (`experiments/live_claude_mcp.py`): Sonnet 5.5 and Opus 5.5, 20 trials; every run recalled and verified, and a retraction issued from another process mid-session was refused 10/10 with no model recommending the withdrawn fix. [Result](docs/research/results/live-claude-mcp.md)
 - **`mcp --trusted-local`** for a single user's local assistant: the agent's clean writes become active without review, marked `activation: trusted-local` in provenance; the sensitive-data and injection screens still apply.
 - **Prompt-injection screen at ingest** (`governance/injection.py`): instruction overrides, chat-template role tokens and prompt-exfiltration requests are quarantined, on write and again at share time; persona overrides warn. Positive and near-miss negative per pattern.
-- **Obfuscation-aware secret screening**: variant scans undo invisible and full-width characters, look-alike letters, spaced key groups, URL encoding and base64/hex wrappers, plus a `password_in_prose` pattern. Red team: **0/13 â†’ 12/13** caught; 0 near-miss false positives.
+- **Obfuscation-aware secret screening**: variant scans undo invisible and full-width characters, look-alike letters, spaced key groups, URL encoding and base64/hex wrappers, plus a `password_in_prose` pattern. Red team: **0/13 → 12/13** caught; 0 near-miss false positives.
 - **`migrate-keys`**: moves an existing store's content keys out of the database, verified by a full replay before anything is cleared. `--keys` defaults to `$MEMORY_FABRIC_KEYS`.
 - **Container keys on their own volume by default** (`/keys`), with an entrypoint that keeps older in-database-key stores running and tells the operator how to migrate.
 - **Dashboard operators**: `serve --operators-file` gives each operator their own token, and an access log records who looked at what, including refused requests, outside the event log.
@@ -814,75 +1125,75 @@ Blueprint Phases 0, 2 and 3. Additive: six event types (SPEC.md 0.13.0); a
 
 ### Changed
 - **Agent API rate limits.** Per-agent token bucket (default 20/s, burst 40; `--rate-limit`, `--burst`), failed authentications limited per remote address, `429` with `Retry-After`. The per-agent exposure-token cache is bounded (oldest evicted).
-- **Chain search prefers the chain whose weakest link is strongest** (P1d, pre-registered on a fresh holdout: three-hop sufficiency 0.417 â†’ 0.917).
+- **Chain search prefers the chain whose weakest link is strongest** (P1d, pre-registered on a fresh holdout: three-hop sufficiency 0.417 → 0.917).
 - **A broken `cryptography` install no longer crashes every write.** A native panic on import (a `BaseException`) escaped the availability check. The store now falls back to encrypt-then-MAC, warns once, and `doctor` names the reason: a warning, or a failure when AES-GCM content exists that cannot be read there.
 - **`derive` never writes a conclusion less restricted than its premises.** A summary of `restricted` content used to be written `internal`, so it could be shared.
 - **The ingest screen reads `context` and `structured`, and `revise` is screened.** Before, a secret or an injection placed in metadata was stored active and inherited by every memory `derive` drew from it, and a revision could add either to an active memory. Both are quarantined now. Ordinary metadata is unaffected; a test pins that.
-- **The Claude adapter defaults to `claude-opus-5-5`**, the current Opus, instead of `claude-opus-5`. The request shape was checked against the current API reference and needed nothing else: adaptive thinking, explicit effort (the new model defaults to `medium`), strict tools, no forced `tool_choice`, and the `fallbacks: "default"` form with its matching beta. Still not run live â€” no key here (P3 gate).
+- **The Claude adapter defaults to `claude-opus-5-5`**, the current Opus, instead of `claude-opus-5`. The request shape was checked against the current API reference and needed nothing else: adaptive thinking, explicit effort (the new model defaults to `medium`), strict tools, no forced `tool_choice`, and the `fallbacks: "default"` form with its matching beta. Still not run live — no key here (P3 gate).
 
 ### Fixed
 - **CI was red on `main` for seven pushes.** The real-embedder benchmark arms raised when no Ollama embedder was reachable, which is always true in CI; they are now skipped and reported as skipped, as their docstring promised. Asking for one by name still raises.
 - **A copy of withdrawn evidence read as justified.** Copy recognition (0.8.0) contested it; `JustificationGraph.recompute` called it a root observation with nothing to lose. `faultsim`'s `cycle_terminates` caught the disagreement. `recompute` now checks the copy component first.
 - **`memory_fabric.__version__` said 0.7.0** while the wheel said 0.8.0. A test now keeps them in step.
-- **A running fabric did not see other processes' writes.** An operator's CLI quarantine did not reach an already-running MCP server, app or dashboard until restart; verify kept reporting the withdrawn memory usable. Measured live before the fix: refused 0/3. Every serving, enforcing and writing entry point now catches up on the log (`refresh()`), at ~5.5 Âµs when nothing changed.
-- **`backup` crashed on every store with external keys** â€” the custody SECURITY.md recommends â€” because its verification replay used the in-database key provider.
+- **A running fabric did not see other processes' writes.** An operator's CLI quarantine did not reach an already-running MCP server, app or dashboard until restart; verify kept reporting the withdrawn memory usable. Measured live before the fix: refused 0/3. Every serving, enforcing and writing entry point now catches up on the log (`refresh()`), at ~5.5 µs when nothing changed.
+- **`backup` crashed on every store with external keys** — the custody SECURITY.md recommends — because its verification replay used the in-database key provider.
 - **SECURITY.md contradicted itself** on whether content encryption is authenticated and whether credentials can be revoked; docs/AUDIT.md still listed action-time re-checking as missing.
 - **A float's digits could pass as a credit card** in the secret screen (Luhn on the fractional part).
 
-## [0.8.0] â€” 2026-10-12 â€” copy recognition
-A re-ingested document is recognised as a copy and gets no independent source root; withdrawing a document withdraws its copies. One event type, additive. [docs/SPEC.md Â§0.8.0](docs/SPEC.md)
+## [0.8.0] — 2026-10-12 — copy recognition
+A re-ingested document is recognised as a copy and gets no independent source root; withdrawing a document withdraws its copies. One event type, additive. [docs/SPEC.md §0.8.0](docs/SPEC.md)
 
-## [0.7.0] â€” 2026-10-11 â€” bitemporal validity
-`valid_from` / `valid_to` on `Memory`, `applies_at()`, and `retrieve(as_of=â€¦)` filtering before the index is queried. Additive. [docs/SPEC.md Â§0.7.0](docs/SPEC.md)
+## [0.7.0] — 2026-10-11 — bitemporal validity
+`valid_from` / `valid_to` on `Memory`, `applies_at()`, and `retrieve(as_of=…)` filtering before the index is queried. Additive. [docs/SPEC.md §0.7.0](docs/SPEC.md)
 
-## [0.6.0] â€” 2026-10-11 â€” authenticated content encryption
-`enc:v1` was unauthenticated and malleable. `enc:v2` (encrypt-then-MAC, zero-dependency) and `enc:v3` (AES-256-GCM when `cryptography` is installed) replace it for writes, with associated data binding store, memory and version; key custody can leave the database. Older code must not open a newer store. [docs/SPEC.md Â§0.6.0](docs/SPEC.md)
+## [0.6.0] — 2026-10-11 — authenticated content encryption
+`enc:v1` was unauthenticated and malleable. `enc:v2` (encrypt-then-MAC, zero-dependency) and `enc:v3` (AES-256-GCM when `cryptography` is installed) replace it for writes, with associated data binding store, memory and version; key custody can leave the database. Older code must not open a newer store. [docs/SPEC.md §0.6.0](docs/SPEC.md)
 
-## [0.5.0] â€” 2026-10-11 â€” tenant identity
-`tenant_id` on `Memory`, enforced at the handle rather than per call. Additive. [docs/SPEC.md Â§0.5.0](docs/SPEC.md)
+## [0.5.0] — 2026-10-11 — tenant identity
+`tenant_id` on `Memory`, enforced at the handle rather than per call. Additive. [docs/SPEC.md §0.5.0](docs/SPEC.md)
 
-## [0.4.0] â€” 2026-10-11 â€” the share record, and a per-hop retraction target
-`MemoryShared` records what a recipient store called its copy, so a retraction can follow a memory past the first hop. Additive events plus one storage migration. [docs/SPEC.md Â§0.4.0](docs/SPEC.md)
+## [0.4.0] — 2026-10-11 — the share record, and a per-hop retraction target
+`MemoryShared` records what a recipient store called its copy, so a retraction can follow a memory past the first hop. Additive events plus one storage migration. [docs/SPEC.md §0.4.0](docs/SPEC.md)
 
-## [0.3.0] â€” 2026-10-10 â€” withdrawal basis, store identity, retraction protocol
-A withdrawal records its `basis`; each store gets an opaque `store_id`; origin records carry the exact version imported; retraction-protocol, access-denied, support-recomputed and content-erased events; per-memory sealed content. Additive. [docs/SPEC.md Â§0.3.0](docs/SPEC.md)
+## [0.3.0] — 2026-10-10 — withdrawal basis, store identity, retraction protocol
+A withdrawal records its `basis`; each store gets an opaque `store_id`; origin records carry the exact version imported; retraction-protocol, access-denied, support-recomputed and content-erased events; per-memory sealed content. Additive. [docs/SPEC.md §0.3.0](docs/SPEC.md)
 
-## [0.2.0] â€” 2026-10-07
+## [0.2.0] — 2026-10-07
 
 ### Added
 - **Packaging.** Installable wheel, a `memory-fabric` console script, and the dashboard bundled as package data. CI checks the wheel actually contains it, because a missing static file only fails in front of a user.
 - **Duplicate suppression.** `remember` returns the existing memory and emits `MemoryDuplicateSuppressed` when an agent rewrites content it already wrote *in the same episode*, compared after normalising whitespace and case. Scoped to one episode deliberately: the same claim on two occasions is two observations, and that genuinely is more evidence.
 - **Token accounting on every model call.** AGENTS.md requires that LLM calls go through one wrapper logging model, prompt hash and token counts, and the Ollama client was logging none of it. It now keeps a ledger. The prompt is hashed rather than stored, because a prompt contains memory content and may contain exactly what the governance layer exists to keep out of secondary surfaces. Cost stays in tokens: multiplying by a made-up price would be a number without a run behind it.
-- **Ollama adapter** â€” local models and real embeddings (`OllamaEmbedder`), with no new dependency since Ollama speaks HTTP over `urllib`. This replaces the hashed bag-of-words placeholder wherever a model is available.
+- **Ollama adapter** — local models and real embeddings (`OllamaEmbedder`), with no new dependency since Ollama speaks HTTP over `urllib`. This replaces the hashed bag-of-words placeholder wherever a model is available.
 - **Federation** across store boundaries: the recipient's firewall decides, imports arrive unvalidated, and provenance crosses with them.
-- **`AgentSession`** â€” writes scoped to one agent and one episode, so an adapter cannot attribute work to another agent.
+- **`AgentSession`** — writes scoped to one agent and one episode, so an adapter cannot attribute work to another agent.
 - **What the withdrawal bases have actually been measured to be worth.** `co_occurrence` and `unstated` are flagged as weak on the strength of two runs. `contrastive_harm` is documented as resting on thin evidence rather than silently treated as equal to a sensitive-data finding: PA' is its only measurement, where it fired three times in 120 episodes and all three withdrawals were irrelevant to the episode that triggered them. Three events cannot establish a rate, so it stays out of `WEAK_BASES`; what it currently supports is "rare", not "accurate".
 - **Schema version reporting.** `overview` names the installed schema version and every version that wrote into the log, and warns when the log is newer than the build reading it. A projection silently skips events it does not recognise, which is the right behaviour and a terrible failure mode to hit without being told. Versions compare numerically, because `0.10.0` sorts below `0.2.0` as a string.
 - **Container image.** A wheel on `python:3.13-slim`, non-root, with the store on a volume because the event log is the source of truth. CI builds it and checks the server answers on the published port and refuses unauthenticated requests.
-- **`propagate_retraction`** â€” a retraction reaches the stores a memory travelled to. PRIOR_ART.md identifies this as the claim that survives the novelty downgrade: none of the four adjacent papers carries provenance across a federation boundary, so none can do it. It existed as hand-written experiment code, which meant the product did not actually have it. It quarantines rather than deletes, because an importer may have built on the memory and its descendants need to become *contested* rather than vanish; it leaves alone an import the recipient had already withdrawn, because the recipient having independently found the problem is the evidence that matters when deciding whether to trust that sender again; and it matches on provenance method as well as origin, because a memory derived locally from an import inherits the parent's origin record and looked like a second copy of it â€” a bug that quarantined the recipient's own conclusion directly instead of contesting it. The origin can say its observation was wrong; only the recipient can say what follows for the reasoning built on top.
-- **`memory-fabric backup`** â€” a consistent snapshot of the event log while the store is live, which then **replays the copy** and fails if its event count does not match the source. The log is the source of truth, so a project that says so should not outsource the one operation that protects it to the `sqlite3` CLI; and `cp` is wrong here, because WAL mode means a mid-write copy is a database plus an uncommitted write-ahead log whose restore depends on timing. The replay check matters because a truncated backup opens perfectly well.
-- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** â€” backup and restore, serving behind something, measured capacity, upgrades, what to watch, and a plain list of what this is not ready for: one writer, one token with no identity, no encryption at rest, and value-ranked exposure not recommended on current evidence.
+- **`propagate_retraction`** — a retraction reaches the stores a memory travelled to. PRIOR_ART.md identifies this as the claim that survives the novelty downgrade: none of the four adjacent papers carries provenance across a federation boundary, so none can do it. It existed as hand-written experiment code, which meant the product did not actually have it. It quarantines rather than deletes, because an importer may have built on the memory and its descendants need to become *contested* rather than vanish; it leaves alone an import the recipient had already withdrawn, because the recipient having independently found the problem is the evidence that matters when deciding whether to trust that sender again; and it matches on provenance method as well as origin, because a memory derived locally from an import inherits the parent's origin record and looked like a second copy of it — a bug that quarantined the recipient's own conclusion directly instead of contesting it. The origin can say its observation was wrong; only the recipient can say what follows for the reasoning built on top.
+- **`memory-fabric backup`** — a consistent snapshot of the event log while the store is live, which then **replays the copy** and fails if its event count does not match the source. The log is the source of truth, so a project that says so should not outsource the one operation that protects it to the `sqlite3` CLI; and `cp` is wrong here, because WAL mode means a mid-write copy is a database plus an uncommitted write-ahead log whose restore depends on timing. The replay check matters because a truncated backup opens perfectly well.
+- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — backup and restore, serving behind something, measured capacity, upgrades, what to watch, and a plain list of what this is not ready for: one writer, one token with no identity, no encryption at rest, and value-ranked exposure not recommended on current evidence.
 - **Secret scanner** (`tools/scan_secrets.py`) pointing the project's own detector at its own repository, wired into CI.
-- [docs/VERSIONING.md](docs/VERSIONING.md) â€” the guarantee is on the event log, not the Python API, because a renamed argument costs a minute and an unreplayable log costs the data.
-- CI across Python 3.11â€“3.13 on Linux and Windows, run with **no dependencies installed**, because the zero-dependency claim is only true if it is checked.
+- [docs/VERSIONING.md](docs/VERSIONING.md) — the guarantee is on the event log, not the Python API, because a renamed argument costs a minute and an unreplayable log costs the data.
+- CI across Python 3.11–3.13 on Linux and Windows, run with **no dependencies installed**, because the zero-dependency claim is only true if it is checked.
 
 ### Fixed
-- **`backup` reported success having copied nothing.** `--db :memory:` opens a fresh, empty store, so the command copied its zero events, compared zero against zero, and printed a verified-looking result â€” the worst possible failure for the one operation that protects the event log. It now refuses, with a non-zero exit and no file left behind. Found by the live memory-OS validation on the first run after that section was added to it.
-- **Ranking by value was ranking by creation time.** `rank_by="value"` ordered candidates by `(-value_mean, memory_id)`, and `value_mean` is `0.0` for a memory nothing is known about â€” so in a store with little value evidence every candidate tied at zero and the sort fell through to the id, which is a ULID and therefore time-ordered. Relevance was discarded entirely, a newly written or imported memory could not be exposed, and value evidence can only be earned by exposure. Only the epsilon exploration broke the deadlock, weakly: a four-agent federation retrieved none of 36 imports across eight consecutive episodes. An unevaluated candidate is now ordered by the only signal that exists for it, which is relevance; measured value still outranks relevance wherever there is any. This also means [Phase A](docs/research/results/phase-a-real-agent-benchmark.md)'s `fabric_causal` number is part exploration cost and part this defect, and is corrected in Â§6a there. The ranking had tests and they all passed, because every one of them gave its candidates distinct values â€” nothing tested the case that dominates a real cold store.
+- **`backup` reported success having copied nothing.** `--db :memory:` opens a fresh, empty store, so the command copied its zero events, compared zero against zero, and printed a verified-looking result — the worst possible failure for the one operation that protects the event log. It now refuses, with a non-zero exit and no file left behind. Found by the live memory-OS validation on the first run after that section was added to it.
+- **Ranking by value was ranking by creation time.** `rank_by="value"` ordered candidates by `(-value_mean, memory_id)`, and `value_mean` is `0.0` for a memory nothing is known about — so in a store with little value evidence every candidate tied at zero and the sort fell through to the id, which is a ULID and therefore time-ordered. Relevance was discarded entirely, a newly written or imported memory could not be exposed, and value evidence can only be earned by exposure. Only the epsilon exploration broke the deadlock, weakly: a four-agent federation retrieved none of 36 imports across eight consecutive episodes. An unevaluated candidate is now ordered by the only signal that exists for it, which is relevance; measured value still outranks relevance wherever there is any. This also means [Phase A](docs/research/results/phase-a-real-agent-benchmark.md)'s `fabric_causal` number is part exploration cost and part this defect, and is corrected in §6a there. The ranking had tests and they all passed, because every one of them gave its candidates distinct values — nothing tested the case that dominates a real cold store.
 - **`explain()` leaked secrets.** Redaction lived in the observability layer, but an explanation is a display surface too: printing one to a terminal showed the exact credential the firewall had quarantined the memory for containing. Found by a live model run, not by the 384 tests that existed at the time. Scrub helpers now live beside the detector in `governance/sensitive.py` and both surfaces share them.
 - **`auto_activate` promoted imports**, defeating the guarantee that value earned in one store does not cross to another.
 - **Mutating HTTP methods desynchronised the connection.** An unhandled POST left its body unread, so the next request on a keep-alive connection parsed mid-body. They are now refused with `405` and an `Allow` header after draining.
-- **Quadratic listings.** The IPS estimator rescanned every exposure record per memory; now indexed once per `fit`. 12Ã— faster at 400 memories, and it scales.
+- **Quadratic listings.** The IPS estimator rescanned every exposure record per memory; now indexed once per `fit`. 12× faster at 400 memories, and it scales.
 - **Retention treated epoch 0 as "no timestamp"**, silently making every memory immortal.
 - **Retrieval had no relevance floor**, so a query with nothing to match returned the least-bad rows in the store.
-- **The API emitted invalid JSON.** `Infinity` for an unknown value estimate â€” which Python reads back happily and `JSON.parse` rejects outright, so every non-Python client broke while the test suite stayed green.
+- **The API emitted invalid JSON.** `Infinity` for an unknown value estimate — which Python reads back happily and `JSON.parse` rejects outright, so every non-Python client broke while the test suite stayed green.
 - **Signed hashing could cancel to zero**, crashing the embedder on `log(0)`.
 - **The CLI crashed on Windows** consoles that cannot encode box-drawing characters, and silently created an empty store when `--db` was mistyped.
 
 ### Changed
-- Schema `0.1.0` â†’ `0.2.0`. Additive; old logs replay unchanged.
+- Schema `0.1.0` → `0.2.0`. Additive; old logs replay unchanged.
 - **`quarantine` now warns against the policy Phase A killed.** Driving a quarantine from "this memory was in context when an episode failed" cut the rate at which a correct memory reached the prompt from 60% of episodes to 18%: six actions span six fault codes, so the memory that asserted what the agent wrongly said was usually a *correct* memory about a different situation. Agreement with a mistake is not evidence of having caused it. The docstring and the CLI help now say so, because the lifecycle makes withdrawal easy and nothing warned that it destroys more correct memory than wrong.
 
-## [0.1.0] â€” 2026-09-27
+## [0.1.0] — 2026-09-27
 
 Initial prototype: append-only event log as the source of truth, rebuildable projections, provenance and lineage, TMS-style retraction, governance (sensitive-data detection, firewall, retention), exposure logging with propensities, value estimation, and read-only observability behind token auth.

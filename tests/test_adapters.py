@@ -12,17 +12,17 @@ import unittest
 from dataclasses import dataclass, field
 from typing import Any
 
-from memory_fabric import LifecycleState, MemoryFabric, MemoryType, PolicyViolation, authority, hindsight
-from memory_fabric.adapters import Turn, build_context, ingest_transcript
-from memory_fabric.adapters.claude import (
+from memgovfabric import LifecycleState, MemoryFabric, MemoryType, PolicyViolation, authority, hindsight
+from memgovfabric.adapters import Turn, build_context, ingest_transcript
+from memgovfabric.adapters.claude import (
     DEFAULT_MODEL,
     AdapterError,
     ClaudeMemoryAgent,
     Refused,
 )
-from memory_fabric.adapters.context import CLOSE, OPEN, describe_evidence
-from memory_fabric.model import ValueEstimate
-from memory_fabric.session import AgentSession, SessionClosed
+from memgovfabric.adapters.context import CLOSE, OPEN, describe_evidence
+from memgovfabric.model import ValueEstimate
+from memgovfabric.session import AgentSession, SessionClosed
 
 
 # --- stub Claude client -----------------------------------------------------
@@ -581,7 +581,7 @@ class TheEmbedderBatchesAndCaches(unittest.TestCase):
             return [[float(len(text)), 1.0, 0.0] for text in inputs]
 
     def _embedder(self):
-        from memory_fabric.adapters.ollama import OllamaEmbedder
+        from memgovfabric.adapters.ollama import OllamaEmbedder
 
         client = self.StubClient()
         return OllamaEmbedder(client=client, model="stub"), client

@@ -23,11 +23,11 @@ import unittest
 import urllib.error
 import urllib.request
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import (AgentApi, build_agent_server, encode_credential,
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import (AgentApi, build_agent_server, encode_credential,
                                      load_agents, register_all)
-from memory_fabric.sdk import agent, operator
-from memory_fabric.service import MemoryService
+from memgovfabric.sdk import agent, operator
+from memgovfabric.service import MemoryService
 
 THREADS = 8
 REQUESTS = 25

@@ -17,11 +17,11 @@ import json
 import unittest
 from unittest import mock
 
-from memory_fabric import MemoryFabric
-from memory_fabric.enforcement import RiskLevel, Verdict
-from memory_fabric.fabric import NotFound, PolicyViolation
-from memory_fabric.identity import IdentityError
-from memory_fabric.sdk import AgentClient, agent, operator, public_error
+from memgovfabric import MemoryFabric
+from memgovfabric.enforcement import RiskLevel, Verdict
+from memgovfabric.fabric import NotFound, PolicyViolation
+from memgovfabric.identity import IdentityError
+from memgovfabric.sdk import AgentClient, agent, operator, public_error
 
 INTERNAL = "sqlite3.OperationalError at /srv/secret/store.db: row 41 tn_other"
 
@@ -44,13 +44,13 @@ class TestPublicErrors(unittest.TestCase):
 
 class TestMcpFault(unittest.TestCase):
     def test_an_internal_fault_is_a_generic_tool_error(self) -> None:
-        from memory_fabric.adapters.mcp import McpServer
+        from memgovfabric.adapters.mcp import McpServer
 
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)
         server = McpServer(agent(fabric, "ag"), fabric)
         with mock.patch.object(AgentClient, "recall", side_effect=RuntimeError(INTERNAL)), \
-                self.assertLogs("memory_fabric.adapters.mcp", level="WARNING"):
+                self.assertLogs("memgovfabric.adapters.mcp", level="WARNING"):
             response = server.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                                       "params": {"name": "recall",
                                                  "arguments": {"query": "x"}}})
@@ -67,9 +67,9 @@ class TestAgentApiFault(unittest.TestCase):
         import urllib.error
         import urllib.request
 
-        from memory_fabric.agent_api import (AgentApi, build_agent_server,
+        from memgovfabric.agent_api import (AgentApi, build_agent_server,
                                              encode_credential, load_agents, register_all)
-        from memory_fabric.service import MemoryService
+        from memgovfabric.service import MemoryService
 
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -90,7 +90,7 @@ class TestAgentApiFault(unittest.TestCase):
             data=json.dumps({"query": "x"}).encode(), method="POST",
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {bearer}"})
         with mock.patch.object(AgentClient, "recall", side_effect=RuntimeError(INTERNAL)), \
-                self.assertLogs("memory_fabric.agent_api", level="WARNING"):
+                self.assertLogs("memgovfabric.agent_api", level="WARNING"):
             with self.assertRaises(urllib.error.HTTPError) as caught:
                 urllib.request.urlopen(request, timeout=10)
         self.assertEqual(caught.exception.code, 422)

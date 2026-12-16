@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from memory_fabric import MemoryFabric
-from memory_fabric.exposure import AlwaysExposePolicy
-from memory_fabric_labs.outcome_protocol import search_alternate_sources
+from memgovfabric import MemoryFabric
+from memgovfabric.exposure import AlwaysExposePolicy
+from memgovfabric_labs.outcome_protocol import search_alternate_sources
 
 
 def _fabric() -> MemoryFabric:

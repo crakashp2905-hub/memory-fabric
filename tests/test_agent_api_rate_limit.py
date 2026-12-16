@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import AgentApi, RateLimit, _ApiError, encode_credential
-from memory_fabric.limits import LimitExceeded, Limits
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import AgentApi, RateLimit, _ApiError, encode_credential
+from memgovfabric.limits import LimitExceeded, Limits
+from memgovfabric.service import MemoryService
 
 OBSERVED: dict[str, dict[str, int | bool]] = {}
 

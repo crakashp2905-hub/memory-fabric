@@ -27,7 +27,7 @@ import time
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from memory_fabric.adapters.ollama import OllamaClient
+from memgovfabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
 from .x6_cross_model import diagonal_interaction, own_memory_bonus

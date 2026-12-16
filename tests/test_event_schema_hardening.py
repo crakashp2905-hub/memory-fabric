@@ -8,8 +8,8 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.events import Event
+from memgovfabric import MemoryFabric
+from memgovfabric.events import Event
 
 
 class EventSchemaHardening(unittest.TestCase):
@@ -94,7 +94,7 @@ class EventSchemaHardening(unittest.TestCase):
         # supported action gate that refuses the partial projection.
         from io import StringIO
         from unittest.mock import patch
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         with patch("sys.stdout", StringIO()):
             self.assertEqual(main(["--json", "--db", str(self.path), "doctor"]), 5)

@@ -27,7 +27,7 @@ from experiments.n6_05_protocol_equivalence import (  # noqa: E402
     _Handler,
     _MockMcpServer,
 )
-from memory_fabric.tool_protocol import discover_utcp  # noqa: E402
+from memgovfabric.tool_protocol import discover_utcp  # noqa: E402
 
 SAMPLES = 20
 TOKENS = {"write": "loopback-write-token", "read": "loopback-read-token",

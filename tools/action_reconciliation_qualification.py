@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "research/results/h2-04-action-reconciliation.json"
 JUNIT = ROOT / "research/results/h2-04-action-reconciliation-tests.xml"
 SOURCES = (
-    "src/memory_fabric/actions.py",
+    "src/memgovfabric/actions.py",
     "tests/test_action_reconciliation.py",
     "tests/test_action_crash.py",
     "docs/ACTION_RECONCILIATION.md",

@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric import certificates as C
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.docsource import current_sections, import_document
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric import certificates as C
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.docsource import current_sections, import_document
 
 
 def doc(version: str, **sections: str) -> dict:
@@ -60,6 +60,12 @@ class DocumentSource(unittest.TestCase):
             tools={"set_relief": ToolRule("set_relief")}, grants={"ag": frozenset({"set_relief"})},
             approvers=frozenset()))
         cert = self.fabric.certify("relief is 12 bar", [section], "ag")
+        # An imported section is an import: it carries no authority of its own
+        # until a reviewer other than its source elevates it.
+        refused = gate.authorize("set_relief", "ag", cert)
+        self.assertFalse(refused.allowed)
+        self.assertIn("authority_insufficient", refused.reason_codes)
+        self.fabric.elevate(section, approver="sup", reason="SOP 12 v1 reviewed")
         self.assertTrue(gate.authorize("set_relief", "ag", cert).allowed)
         import_document(self.fabric, doc("v2", s4_1="Set P-14 relief to 10 bar.",
                                          s4_2="Inspect the seals monthly."), activate=True)
@@ -86,7 +92,7 @@ class DocumentSource(unittest.TestCase):
         f = Path(self.tmp.name) / "doc.json"
         f.write_text(json.dumps(doc("v1", s1="Doors lock at 8 pm.")), encoding="utf-8")
         db = str(Path(self.tmp.name) / "cli.db")
-        out = subprocess.run([sys.executable, "-m", "memory_fabric", "--db", db, "--create", "--json",
+        out = subprocess.run([sys.executable, "-m", "memgovfabric", "--db", db, "--create", "--json",
                               "import-docs", str(f), "--activate"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(len(json.loads(out.stdout)["added"]), 1)

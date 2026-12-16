@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.support_bundle import build_support_bundle, write_support_bundle
-from memory_fabric.cli import main
+from memgovfabric import MemoryFabric
+from memgovfabric.support_bundle import build_support_bundle, write_support_bundle
+from memgovfabric.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +45,7 @@ class SupportBundle(unittest.TestCase):
                 write_support_bundle(fabric, output)
                 bundle = json.loads(output.read_text(encoding="utf-8"))
                 self.assertEqual(bundle["schema"], "memory-fabric-support-bundle/1")
-                self.assertEqual(bundle["product"]["store_schema_version"], "0.19.0")
+                self.assertEqual(bundle["product"]["store_schema_version"], "0.20.0")
                 self.assertIn("sqlite_allocated_bytes", bundle["metrics"])
             finally:
                 fabric.close()

@@ -39,9 +39,9 @@ import uuid
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from memory_fabric.eventlog import EventLog  # noqa: E402
-from memory_fabric.events import Event  # noqa: E402
-from memory_fabric.integrity_archive import event_digest  # noqa: E402
+from memgovfabric.eventlog import EventLog  # noqa: E402
+from memgovfabric.events import Event  # noqa: E402
+from memgovfabric.integrity_archive import event_digest  # noqa: E402
 
 PG_DSN = os.environ.get("MEMORY_FABRIC_TEST_PG")
 try:
@@ -306,7 +306,7 @@ class TestSQLiteContract(Contract, unittest.TestCase):
 
 class _PostgresBase(Contract):
     def setUp(self):
-        from memory_fabric.storage.postgres import PostgresEventLog
+        from memgovfabric.storage.postgres import PostgresEventLog
         self.cls = PostgresEventLog
         # A fresh schema per test, so tests cannot see each other's events.
         self.schema = "t_" + uuid.uuid4().hex[:12]

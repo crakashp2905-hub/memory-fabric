@@ -21,3 +21,17 @@ does not claim filesystem durability beyond SQLite's configured guarantees or
 equivalence on PostgreSQL; backend-specific crash qualification remains a
 separate deployment gate.
 
+
+## Restart during a correction, and clock skew
+
+`tests/test_correction_restart.py` kills a real child process inside the
+transaction `correction.apply` opens (nothing survives: the memory stays active,
+nothing is owed, the chain verifies) and after it commits (the memory is
+quarantined, every recipient is still owed, and the restart converges).
+
+`tests/test_clock_skew.py` asserts that a clock jumping an hour backward
+reorders nothing, because order is the sequence number and not the timestamp,
+and that a rebuild from the log gives the live state. It also asserts a limit:
+credential expiry is checked against the verifying store's clock and there is
+no not-before check, so a clock set back extends a credential's life. Revoking
+the credential closes that gap, because revocation does not read the clock.

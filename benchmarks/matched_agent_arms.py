@@ -14,8 +14,8 @@ from typing import Any
 
 from benchmarks.agent_scale import AGENT_COUNTS, FAMILIES, ROOT, SEEDS, task_manifest
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 ARMS = ("isolated", "pooled_shared", "blanket_retraction", "memory_fabric", "oracle")
 TOOL = "publish"

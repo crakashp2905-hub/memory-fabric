@@ -29,7 +29,7 @@ from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from memory_fabric.adapters.ollama import OllamaClient
+from memgovfabric.adapters.ollama import OllamaClient
 
 DATA = (pathlib.Path(__file__).resolve().parent.parent
         / "research" / "bench" / "longmemeval" / "data" / "longmemeval_s_cleaned.json")

@@ -1,4 +1,4 @@
-"""Measure one installed Memory Fabric wheel on the current local host.
+"""Measure one installed MemGovFabric wheel on the current local host.
 
 This is an engineering smoke measurement, not a cross-host benchmark.
 """
@@ -52,7 +52,7 @@ def measure(wheel: Path, *, output: Path, starts: int = 15,
          "--upgrade", "--target", str(site), str(wheel)],
         check=True, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
-    cli = site / "bin" / "memory-fabric.exe" if os.name == "nt" else site / "bin" / "memory-fabric"
+    cli = site / "bin" / "memgovfabric.exe" if os.name == "nt" else site / "bin" / "memgovfabric"
     if not cli.is_file():
         raise RuntimeError(f"wheel did not install the CLI at {cli}")
 
@@ -66,7 +66,7 @@ def measure(wheel: Path, *, output: Path, starts: int = 15,
     db = output / "growth.sqlite3"
     db.unlink(missing_ok=True)
     writer = (
-        "from memory_fabric import MemoryFabric\n"
+        "from memgovfabric import MemoryFabric\n"
         "import sys\n"
         "with MemoryFabric(sys.argv[1], seed=0) as fabric:\n"
         "    for i in range(int(sys.argv[2])):\n"
@@ -105,13 +105,13 @@ def measure(wheel: Path, *, output: Path, starts: int = 15,
     ))
     return {
         "schema": "memory-fabric-local-footprint/1",
-        "package": "memory-fabric",
+        "package": "memgovfabric",
         "version": "0.14.0",
         "wheel": str(wheel),
         "host": {"python": platform.python_version(), "platform": platform.platform(),
                  "processor": platform.processor(), "logical_cpus": psutil.cpu_count()},
         "method": {"install": "pip --no-index --no-deps --target from local wheel",
-                   "startup": "cold process memory-fabric --version wall time",
+                   "startup": "cold process memgovfabric --version wall time",
                    "startup_samples": starts,
                    "storage": "SQLite file size after sequential unique memory inserts",
                    "storage_records": records,

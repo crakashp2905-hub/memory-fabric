@@ -1,6 +1,6 @@
 """Fresh-machine acceptance: install the wheel into a new venv, use it, remove it.
 
-    python tools/fresh_machine.py dist/memory_fabric-*.whl
+    python tools/fresh_machine.py dist/memgovfabric-*.whl
 
 Runs outside the repository so nothing imports the source tree: the venv is
 created in a temporary directory, the quickstart and the reference agent
@@ -38,19 +38,31 @@ def main(wheel: str) -> int:
     run(sys.executable, "-m", "venv", str(venv), cwd=work)
     bindir = venv / ("Scripts" if os.name == "nt" else "bin")
     py = str(bindir / ("python.exe" if os.name == "nt" else "python"))
-    cli = str(bindir / ("memory-fabric.exe" if os.name == "nt" else "memory-fabric"))
+    cli = str(bindir / ("memgovfabric.exe" if os.name == "nt" else "memgovfabric"))
     run(py, "-m", "pip", "install", "--quiet", str(Path(wheel).resolve()), cwd=work)
-    for example in ("quickstart.py", "reference_agent.py"):
+    for example in ("quickstart.py", "reference_agent.py", "gateway_http_mcp.py"):
         shutil.copy(ROOT / "examples" / example, work / example)
     run(py, str(work / "quickstart.py"), str(work / "q.db"), cwd=work)
     run(py, str(work / "reference_agent.py"), cwd=work)
+    # The gateway's HTTP and MCP surfaces from the installed package, and its
+    # CLI's refusal message: the installed path, not the checkout's.
+    run(py, str(work / "gateway_http_mcp.py"), cwd=work)
+    agents = work / "agents"
+    agents.write_text("bot:acme:" + "ab" * 32 + "\n", encoding="utf-8")
+    gw = ["--db", str(work / "gw-store.db"), "--create", "gateway"]
+    run(cli, *gw, "issue", "--agents-file", str(agents), "--agent", "bot", cwd=work)
+    denied = run(cli, *gw, "reconcile", "--agents-file", str(agents), "--agent", "bot",
+                 "--gateway-db", str(work / "gw.db"), cwd=work, check=False)
+    if denied.returncode != 4 or "permission_denied" not in denied.stderr:
+        raise SystemExit("gateway reconcile by an agent did not report permission_denied: "
+                         f"{denied.returncode} {denied.stderr!r}")
     run(cli, "init", str(work / "memory"), cwd=work)
     doctor = run(cli, "--db", str(work / "memory" / "store.db"), "--keys",
                  str(work / "memory" / "keys"), "doctor", cwd=work, check=False)
     if doctor.returncode not in (0,):
         raise SystemExit("doctor did not report the fresh store sound")
-    run(py, "-m", "pip", "uninstall", "--yes", "memory-fabric", cwd=work)
-    left = run(py, "-c", "import memory_fabric", cwd=work, check=False)
+    run(py, "-m", "pip", "uninstall", "--yes", "memgovfabric", cwd=work)
+    left = run(py, "-c", "import memgovfabric", cwd=work, check=False)
     if left.returncode == 0 or Path(cli).exists():
         raise SystemExit("uninstall left the package or its console script behind")
     print("fresh-machine acceptance passed")

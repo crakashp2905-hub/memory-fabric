@@ -4,7 +4,7 @@
 
 **Factorial.** Two factors, each with two levels, every cell on the same tasks
 with the same scripted team: *memory* (pooled with a retraction recheck, or
-Memory Fabric with the action gate) and *recovery* (off or on). The pooled cell
+MemGovFabric with the action gate) and *recovery* (off or on). The pooled cell
 without recovery is not a registered arm; it exists here only so the design is
 complete. Main effects and the interaction are reported separately, per family,
 so no factor is credited with another's gain. Correction propagation, source
@@ -138,7 +138,7 @@ def _noisy_planner(rate: float, seed: int) -> Any:
     """A scripted planner that proposes a wrong value with probability ``rate`` (a proxy, not a model)."""
     import random as _random
 
-    from memory_fabric_labs.outcome_typed.observations import AgentStep
+    from memgovfabric_labs.outcome_typed.observations import AgentStep
 
     from .outcome_episode import ScriptedTeam
 

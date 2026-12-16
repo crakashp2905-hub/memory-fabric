@@ -8,12 +8,12 @@ import zipfile
 
 import pytest
 
-from memory_fabric import cli
-from memory_fabric.adapters.ollama import OllamaClient
-from memory_fabric_labs.adapters.systemone import SystemOneClient
-from memory_fabric.knowledge_compiler import compile_docx
-from memory_fabric.transport import Peer, TransportError, _peer_url
-from memory_fabric.urls import require_http_url
+from memgovfabric import cli
+from memgovfabric.adapters.ollama import OllamaClient
+from memgovfabric_labs.adapters.systemone import SystemOneClient
+from memgovfabric.knowledge_compiler import compile_docx
+from memgovfabric.transport import Peer, TransportError, _peer_url
+from memgovfabric.urls import require_http_url
 
 BAD = ["file:///etc/passwd", "ftp://example.com/x", "gopher://h/", "localhost:11434", "http://", ""]
 
@@ -83,7 +83,7 @@ def test_identifiers_match_the_original_regex_and_run_in_linear_time() -> None:
     import random
     import time
 
-    from memory_fabric_labs.causal_replay.semantic.support import identifiers
+    from memgovfabric_labs.causal_replay.semantic.support import identifiers
 
     rng = random.Random(7)
     for _ in range(20000):

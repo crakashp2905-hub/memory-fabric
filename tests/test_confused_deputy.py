@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule, TOOL_NOT_GRANTED
-from memory_fabric.events import EventType
-from memory_fabric.service import MemoryService
-from memory_fabric.tool_protocol import CodeModePlan, GovernedToolRuntime, ToolProtocolError
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule, TOOL_NOT_GRANTED
+from memgovfabric.events import EventType
+from memgovfabric.service import MemoryService
+from memgovfabric.tool_protocol import CodeModePlan, GovernedToolRuntime, ToolProtocolError
 
 
 class ConfusedDeputyTests(unittest.TestCase):

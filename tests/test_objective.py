@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.events import EventType
-from memory_fabric.objective import MemoryObjective, Rule, compile_objective, sanity, validate
+from memgovfabric import MemoryFabric
+from memgovfabric.events import EventType
+from memgovfabric.objective import MemoryObjective, Rule, compile_objective, sanity, validate
 
 OBJ = MemoryObjective(
     "Night shift at Brook: approved Brook procedures and plant-wide safety rules only.",

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from tests import test_agent_api_rate_limit as contracts  # noqa: E402
 
 RESULT = ROOT / "research/results/h5-08-rate-limit-qualification.json"
-SOURCES = ("src/memory_fabric/agent_api.py", "src/memory_fabric/limits.py",
+SOURCES = ("src/memgovfabric/agent_api.py", "src/memgovfabric/limits.py",
            "tests/test_agent_api_rate_limit.py", "tools/rate_limit_qualification.py")
 
 

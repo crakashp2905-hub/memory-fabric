@@ -14,9 +14,7 @@
     "recovery"
    ],
    "public_names": 8,
-   "schema_ids": [
-    "memory-fabric.agent-outcomes.v1"
-   ]
+   "schema_ids": []
   },
   "outcome_protocol": {
    "modules": [
@@ -30,16 +28,7 @@
     "runtime"
    ],
    "public_names": 50,
-   "schema_ids": [
-    "memory-fabric.agent-outcome-counterfactual-schedule.v1",
-    "memory-fabric.agent-outcome-operator-trace.v1",
-    "memory-fabric.agent-outcome-recovery-checkpoint.v1",
-    "memory-fabric.agent-outcome-user-explanation.v1",
-    "memory-fabric.agent-outcomes.audit.v1",
-    "memory-fabric.agent-outcomes.replay-interpretation.v1",
-    "memory-fabric.agent-outcomes.terminal.v1",
-    "memory-fabric.agent-outcomes.v1"
-   ]
+   "schema_ids": []
   },
   "outcome_typed": {
    "modules": [
@@ -68,26 +57,7 @@
     "spool"
    ],
    "public_names": 242,
-   "schema_ids": [
-    "memory-fabric.agent-episode-trace.v1",
-    "memory-fabric.agent-episode.v1",
-    "memory-fabric.agent-outcome-audit.v1",
-    "memory-fabric.agent-outcomes.v1",
-    "memory-fabric.agent-outcomes.v3",
-    "memory-fabric.audit-memory-links.v1",
-    "memory-fabric.authorized-replay.v1",
-    "memory-fabric.correction-reevaluation-advisories.v1",
-    "memory-fabric.counterfactual-evidence-labels.v1",
-    "memory-fabric.evidence-diagnosis.v1",
-    "memory-fabric.oracle-task.v1",
-    "memory-fabric.outcome-recovery-demo.v1",
-    "memory-fabric.recovery-audit.v3",
-    "memory-fabric.recovery-checkpoint.v1",
-    "memory-fabric.recovery-guidance.v1",
-    "memory-fabric.release-evidence-matrix.v1",
-    "memory-fabric.terminal-outcome.v1",
-    "memory-fabric.why-task-failed.v1"
-   ]
+   "schema_ids": []
   }
  },
  "schema_id": "memory-fabric.outcome-package-inventory.v1",
@@ -111,7 +81,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.agent_outcomes.observations"
+     "module": "memgovfabric_labs.agent_outcomes.observations"
     },
     "outcome_protocol": {
      "fields": [
@@ -123,7 +93,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.observations"
+     "module": "memgovfabric_labs.outcome_protocol.observations"
     },
     "outcome_typed": {
      "fields": [
@@ -135,7 +105,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.observations"
+     "module": "memgovfabric_labs.outcome_typed.observations"
     }
    }
   },
@@ -159,7 +129,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.agent_outcomes.observations"
+     "module": "memgovfabric_labs.agent_outcomes.observations"
     },
     "outcome_protocol": {
      "fields": [
@@ -172,7 +142,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.observations"
+     "module": "memgovfabric_labs.outcome_protocol.observations"
     },
     "outcome_typed": {
      "fields": [
@@ -185,7 +155,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.observations"
+     "module": "memgovfabric_labs.outcome_typed.observations"
     }
    }
   },
@@ -216,7 +186,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.agent_outcomes.observations"
+     "module": "memgovfabric_labs.agent_outcomes.observations"
     },
     "outcome_protocol": {
      "fields": [
@@ -236,7 +206,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.observations"
+     "module": "memgovfabric_labs.outcome_protocol.observations"
     },
     "outcome_typed": {
      "fields": [
@@ -260,7 +230,7 @@
       "agent_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.observations"
+     "module": "memgovfabric_labs.outcome_typed.observations"
     }
    }
   },
@@ -275,17 +245,17 @@
    "shapes": {
     "agent_outcomes": {
      "kind": "constant",
-     "module": "memory_fabric_labs.agent_outcomes.observations",
+     "module": "memgovfabric_labs.agent_outcomes.observations",
      "value": 64000
     },
     "outcome_protocol": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_protocol.observations",
+     "module": "memgovfabric_labs.outcome_protocol.observations",
      "value": 64000
     },
     "outcome_typed": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_typed.observations",
+     "module": "memgovfabric_labs.outcome_typed.observations",
      "value": 64000
     }
    }
@@ -302,12 +272,12 @@
    "shapes": {
     "outcome_protocol": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_protocol.runtime",
+     "module": "memgovfabric_labs.outcome_protocol.runtime",
      "value": 64
     },
     "outcome_typed": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_typed.runtime",
+     "module": "memgovfabric_labs.outcome_typed.runtime",
      "value": 128
     }
    }
@@ -331,7 +301,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.outcomes"
+     "module": "memgovfabric_labs.outcome_protocol.outcomes"
     },
     "outcome_typed": {
      "fields": [
@@ -340,7 +310,7 @@
       "schema_id"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.observations"
+     "module": "memgovfabric_labs.outcome_typed.observations"
     }
    }
   },
@@ -363,7 +333,7 @@
       "REQUEST_CURRENT_OBSERVATION",
       "RERETRIEVE"
      ],
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "kind": "enum",
@@ -375,7 +345,7 @@
       "REQUEST_OBSERVATION",
       "RE_RETRIEVE"
      ],
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -396,7 +366,7 @@
       "externally_effectful"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "fields": [
@@ -404,7 +374,7 @@
       "read_only"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -427,7 +397,7 @@
       "trace"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.agent_outcomes.recovery"
+     "module": "memgovfabric_labs.agent_outcomes.recovery"
     },
     "outcome_protocol": {
      "fields": [
@@ -442,7 +412,7 @@
       "authorization_requeries_suppressed"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "fields": [
@@ -454,7 +424,7 @@
       "trace"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -476,7 +446,7 @@
       "RETRIEVAL",
       "UNKNOWN"
      ],
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "kind": "enum",
@@ -487,7 +457,7 @@
       "RETRIEVAL",
       "UNKNOWN"
      ],
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -510,7 +480,7 @@
       "protected_effect_allowed"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "fields": [
@@ -520,7 +490,7 @@
       "requires_human"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -540,7 +510,7 @@
       "max_event_bytes"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.agent_outcomes.recovery"
+     "module": "memgovfabric_labs.agent_outcomes.recovery"
     },
     "outcome_protocol": {
      "fields": [
@@ -552,7 +522,7 @@
       "deadline_seconds"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "fields": [
@@ -562,7 +532,7 @@
       "deadline_s"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -585,7 +555,7 @@
       "READY",
       "RECOVERED"
      ],
-     "module": "memory_fabric_labs.agent_outcomes.recovery"
+     "module": "memgovfabric_labs.agent_outcomes.recovery"
     },
     "outcome_protocol": {
      "kind": "enum",
@@ -598,7 +568,7 @@
       "READY",
       "RECOVERED"
      ],
-     "module": "memory_fabric_labs.outcome_protocol.recovery"
+     "module": "memgovfabric_labs.outcome_protocol.recovery"
     },
     "outcome_typed": {
      "kind": "enum",
@@ -611,7 +581,7 @@
       "READY",
       "RECOVERED"
      ],
-     "module": "memory_fabric_labs.outcome_typed.recovery"
+     "module": "memgovfabric_labs.outcome_typed.recovery"
     }
    }
   },
@@ -626,17 +596,17 @@
    "shapes": {
     "agent_outcomes": {
      "kind": "constant",
-     "module": "memory_fabric_labs.agent_outcomes.observations",
+     "module": "memgovfabric_labs.agent_outcomes.observations",
      "value": "memory-fabric.agent-outcomes.v1"
     },
     "outcome_protocol": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_protocol.observations",
+     "module": "memgovfabric_labs.outcome_protocol.observations",
      "value": "memory-fabric.agent-outcomes.v1"
     },
     "outcome_typed": {
      "kind": "constant",
-     "module": "memory_fabric_labs.outcome_typed.observations",
+     "module": "memgovfabric_labs.outcome_typed.observations",
      "value": "memory-fabric.agent-outcomes.v3"
     }
    }
@@ -658,7 +628,7 @@
       "output"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_protocol.runtime"
+     "module": "memgovfabric_labs.outcome_protocol.runtime"
     },
     "outcome_typed": {
      "fields": [
@@ -668,7 +638,7 @@
       "output_sha256"
      ],
      "kind": "dataclass",
-     "module": "memory_fabric_labs.outcome_typed.runtime"
+     "module": "memgovfabric_labs.outcome_typed.runtime"
     }
    }
   }

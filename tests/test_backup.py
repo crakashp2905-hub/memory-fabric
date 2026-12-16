@@ -14,8 +14,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric, WithdrawalBasis
-from memory_fabric.cli import main
+from memgovfabric import MemoryFabric, WithdrawalBasis
+from memgovfabric.cli import main
 
 
 class TestBackup(unittest.TestCase):
@@ -108,7 +108,7 @@ class TestBackup(unittest.TestCase):
         """
         import sqlite3 as sqlite
 
-        import memory_fabric.cli as cli
+        import memgovfabric.cli as cli
 
         real_fabric = cli.MemoryFabric
         target = Path(self.target).resolve()
@@ -182,7 +182,7 @@ class TestExternalKeys(unittest.TestCase):
     provider, which holds nothing for such a store."""
 
     def setUp(self) -> None:
-        from memory_fabric.governance.erasure import DirectoryKeyProvider
+        from memgovfabric.governance.erasure import DirectoryKeyProvider
 
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -195,7 +195,7 @@ class TestExternalKeys(unittest.TestCase):
         fabric.close()
 
     def test_backup_verifies_with_the_same_keys(self) -> None:
-        from memory_fabric.governance.erasure import DirectoryKeyProvider
+        from memgovfabric.governance.erasure import DirectoryKeyProvider
 
         self.assertEqual(
             main(["--db", self.source, "--keys", self.keys, "backup", self.target]), 0)

@@ -10,8 +10,9 @@ from typing import Iterable
 ROOT = Path(__file__).resolve().parents[1]
 SECURITY_MODULES = (
     "actions.py", "agent_api.py", "eventlog.py", "identity.py", "integrity.py",
-    "tool_protocol.py", "transport.py",
+    "tool_protocol.py", "transport.py", "blast_radius.py", "incidents.py", "incidents_cli.py",
 )
+SECURITY_PACKAGES = ("governance", "gateway", "scanner")
 EXCEPTIONS = ROOT / "tools" / "security_ast_exceptions.json"
 
 
@@ -88,9 +89,10 @@ def scan(paths: Iterable[Path], exceptions: list[dict[str, str]] | None = None) 
 
 
 def production_paths() -> list[Path]:
-    base = ROOT / "src" / "memory_fabric"
+    base = ROOT / "src" / "memgovfabric"
     paths = [base / name for name in SECURITY_MODULES if (base / name).is_file()]
-    paths.extend(sorted(p for p in (base / "governance").rglob("*.py") if p.is_file()))
+    for package in SECURITY_PACKAGES:
+        paths.extend(sorted(p for p in (base / package).rglob("*.py") if p.is_file()))
     return paths
 
 

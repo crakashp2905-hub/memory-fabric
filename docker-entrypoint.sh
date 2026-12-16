@@ -12,13 +12,13 @@ db="${MEMORY_FABRIC_DB:-/data/store.db}"
 keys="${MEMORY_FABRIC_KEYS:-}"
 
 if [ -n "$keys" ] && [ -f "$db" ] && [ -z "$(ls -A "$keys" 2>/dev/null)" ]; then
-    echo "memory-fabric: $db keeps its content keys INSIDE the database." >&2
+    echo "memgovfabric: $db keeps its content keys INSIDE the database." >&2
     echo "  Move them to the key volume (verified before anything is removed):" >&2
-    echo "    docker exec -e MEMORY_FABRIC_KEYS= <container> memory-fabric --db $db migrate-keys $keys" >&2
+    echo "    docker exec -e MEMORY_FABRIC_KEYS= <container> memgovfabric --db $db migrate-keys $keys" >&2
     echo "  Starting with the in-database keys until then." >&2
     unset MEMORY_FABRIC_KEYS
 elif [ -n "$keys" ]; then
-    echo "memory-fabric: content keys in $keys. Mount it as its own volume and back it up separately." >&2
+    echo "memgovfabric: content keys in $keys. Mount it as its own volume and back it up separately." >&2
 fi
 
-exec memory-fabric --db "$db" --create serve --host 0.0.0.0 --port 8765 "$@"
+exec memgovfabric --db "$db" --create serve --host 0.0.0.0 --port 8765 "$@"

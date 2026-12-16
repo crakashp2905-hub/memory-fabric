@@ -31,7 +31,7 @@ MAX_HEAP_BYTES = 64 * 1024 * 1024
 PARENT_TIMEOUT_SECONDS = 12
 
 sys.path.insert(0, str(ROOT / "src"))
-from memory_fabric.tool_protocol import CodeModePlan, GovernedToolRuntime, ToolProtocolError  # noqa: E402
+from memgovfabric.tool_protocol import CodeModePlan, GovernedToolRuntime, ToolProtocolError  # noqa: E402
 
 
 class DenyGate:
@@ -151,7 +151,7 @@ def worker(report_path: Path) -> int:
     save_regressions(regression_rows)
     input_paths = ["tools/fuzz_security_boundaries.py", "tests/data/security_fuzz_seeds.json",
                    "tests/data/code_mode_malicious_plans.json",
-                   "src/memory_fabric/tool_protocol.py"]
+                   "src/memgovfabric/tool_protocol.py"]
     source_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                    capture_output=True, text=True, check=True).stdout.strip()
     source_dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,

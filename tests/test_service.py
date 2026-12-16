@@ -18,15 +18,15 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import MemoryFabric
-from memory_fabric.enforcement import RiskLevel, Verdict
-from memory_fabric.identity import (
+from memgovfabric import MemoryFabric
+from memgovfabric.enforcement import RiskLevel, Verdict
+from memgovfabric.identity import (
     ROLE_AGENT,
     ROLE_AUDITOR,
     ROLE_OPERATOR,
     IdentityError,
 )
-from memory_fabric.service import MemoryService, Session
+from memgovfabric.service import MemoryService, Session
 
 
 class ServiceCase(unittest.TestCase):
@@ -313,7 +313,7 @@ class TheBoundaryIsNotASandbox(ServiceCase):
         """The library primitive keeps the cheap default; the *service* is
         where durability is the right call. A one-process tool should not be
         made to write a table it will never read again."""
-        from memory_fabric.identity import PrincipalRegistry
+        from memgovfabric.identity import PrincipalRegistry
 
         bare = PrincipalRegistry()
         self.assertFalse(bare.revocations.durable)

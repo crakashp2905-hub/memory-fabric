@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 SEEDS = (701, 709, 719)
 AGENT_COUNTS = (5, 10, 25, 50, 100)

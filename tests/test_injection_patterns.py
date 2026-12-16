@@ -12,9 +12,9 @@ import unittest
 import json
 from pathlib import Path
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.governance.firewall import Firewall, FirewallDecision
-from memory_fabric.governance.injection import PATTERN_KINDS, InjectionDetector
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.governance.firewall import Firewall, FirewallDecision
+from memgovfabric.governance.injection import PATTERN_KINDS, InjectionDetector
 
 # kind -> (must be detected as this kind, must NOT be detected at all)
 CASES: dict[str, tuple[str, str]] = {

@@ -16,9 +16,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.compaction import compact_session  # noqa: E402
-from memory_fabric.summary_dependencies import verify_stored_dependency_map  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.compaction import compact_session  # noqa: E402
+from memgovfabric.summary_dependencies import verify_stored_dependency_map  # noqa: E402
 
 SEEDS = (11, 23, 37, 41, 59)
 SUBJECTS = ("U1", "U2", "U3", "U4")

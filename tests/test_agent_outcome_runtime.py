@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from memory_fabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
-from memory_fabric_labs.outcome_protocol.runtime import AgentRuntime, ToolOutput
+from memgovfabric_labs.outcome_protocol.observations import AgentObservation, AgentStep
+from memgovfabric_labs.outcome_protocol.runtime import AgentRuntime, ToolOutput
 
 
 def observation(events=(), tools=("inspect", "isolate")) -> AgentObservation:

@@ -7,14 +7,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memory_fabric import MemoryFabric
-from memory_fabric.agent_api import AgentApi, encode_credential
-from memory_fabric.governance.erasure import DirectoryKeyProvider
-from memory_fabric.observability.report import memory_detail
-from memory_fabric.posture import export_audit
-from memory_fabric.sdk import NotUsable, agent
-from memory_fabric.service import MemoryService
-from memory_fabric.stage_trace import StageTraceRecorder
+from memgovfabric import MemoryFabric
+from memgovfabric.agent_api import AgentApi, encode_credential
+from memgovfabric.governance.erasure import DirectoryKeyProvider
+from memgovfabric.observability.report import memory_detail
+from memgovfabric.posture import export_audit
+from memgovfabric.sdk import NotUsable, agent
+from memgovfabric.service import MemoryService
+from memgovfabric.stage_trace import StageTraceRecorder
 
 
 class PersonalDataRedaction(unittest.TestCase):

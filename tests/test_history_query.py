@@ -1,9 +1,9 @@
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.history_query import query
-from memory_fabric.incident import replay_until
-from memory_fabric.events import EventType
+from memgovfabric import MemoryFabric
+from memgovfabric.history_query import query
+from memgovfabric.incident import replay_until
+from memgovfabric.events import EventType
 
 
 class HistoricalReads(unittest.TestCase):

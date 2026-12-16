@@ -32,9 +32,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 HEX64 = re.compile(r"\b[0-9a-f]{64}\b")
 
-GUARDED_URLOPEN = ("src/memory_fabric/adapters/ollama.py", "labs/src/memory_fabric_labs/adapters/systemone.py",
-                   "src/memory_fabric/transport.py")
-GUARDED_XML = ("src/memory_fabric/document_formats.py", "src/memory_fabric/knowledge_compiler.py")
+GUARDED_URLOPEN = ("src/memgovfabric/adapters/ollama.py", "labs/src/memgovfabric_labs/adapters/systemone.py",
+                   "src/memgovfabric/transport.py")
+GUARDED_XML = ("src/memgovfabric/document_formats.py", "src/memgovfabric/knowledge_compiler.py")
 DETECTOR_FIXTURES = ("tests/test_sensitive_patterns.py", "tests/test_sensitive_redteam.py",
                      "tests/test_metadata_sidechannels.py", "tests/test_outcome_oracle_isolation.py",
                      "tests/test_outcome_oracle_isolation_typed.py", "tools/scan_secrets.py")
@@ -49,7 +49,7 @@ def bandit(rule: str, path: str, line: int) -> Disposition | None:
     if rule == "B310":
         if path.startswith(GUARDED_URLOPEN):
             return "mitigated", "endpoint passes urls.require_http_url before urlopen", "D1"
-        if path == "src/memory_fabric/cli.py":
+        if path == "src/memgovfabric/cli.py":
             return "mitigated", "anchor URL checks http(s) prefix; --webhook passes require_http_url", "D1"
     if rule in {"B314", "B405"} and path.startswith(GUARDED_XML):
         return "mitigated", "UTF-8 only and DOCTYPE/ENTITY declarations refused before ElementTree parses", "D3"
@@ -74,7 +74,7 @@ def semgrep(rule: str, path: str, line: int) -> Disposition | None:
     if rule in CORRECTNESS_LINTS:
         return "false_positive", "correctness lint, not a security weakness; matches checked (intentional continuations, lambdas, NaN tests)", None
     if rule == "dynamic-urllib-use-detected":
-        if path.startswith(GUARDED_URLOPEN) or path == "src/memory_fabric/cli.py":
+        if path.startswith(GUARDED_URLOPEN) or path == "src/memgovfabric/cli.py":
             return "mitigated", "URL passes urls.require_http_url (or an http(s) prefix check) first", "D1"
         if path.startswith("tools/"):
             return "accepted", "developer tool; host is its own command-line argument", None
@@ -83,7 +83,7 @@ def semgrep(rule: str, path: str, line: int) -> Disposition | None:
             return "mitigated", "DOCTYPE/ENTITY declarations refused before parsing", "D3"
         if path.startswith("tools/"):
             return "accepted", "parses JUnit XML the local test run itself wrote", None
-    if rule == "regex_dos" and path == "src/memory_fabric/conflicts.py":
+    if rule == "regex_dos" and path == "src/memgovfabric/conflicts.py":
         return "false_positive", "timed linear on 40-60 kB adversarial inputs (<5 ms); lookbehinds stop rescans", None
     if rule in {"formatted-sql-query", "asyncpg-sqli"}:
         return "false_positive", "interpolates int() casts, internal savepoint names (mf_sp_<depth>) or constants only", None
@@ -171,7 +171,7 @@ def build(scans: Path) -> dict[str, Any]:
     return {
         "schema_id": "memory-fabric.security-scan-triage.v1",
         "date": "2026-11-28",
-        "platform": "DefectDojo (open source, docker compose), product memory-fabric, engagement security-review-2026-11-28",
+        "platform": "DefectDojo (open source, docker compose), product memgovfabric, engagement security-review-2026-11-28",
         "scanners": {"bandit": "src/", "semgrep": "semgrep-rules python/{lang,cryptography,requests,jwt} + generic/secrets over src, tools, benchmarks",
                      "pip-audit": "uv.lock export (333 packages) and the installed extras",
                      "gitleaks": "full git history", "trivy": "fs: uv.lock, Dockerfile, helm (chart skipped: needs a token value)"},

@@ -5,13 +5,13 @@ from __future__ import annotations
 import time
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.dispatcher import Dispatcher
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memgovfabric import MemoryFabric
+from memgovfabric.dispatcher import Dispatcher
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memory_fabric.model import LifecycleState, Scope
-from memory_fabric.transport import InProcessTransport, PeerRegistry
+from memgovfabric.model import LifecycleState, Scope
+from memgovfabric.transport import InProcessTransport, PeerRegistry
 
 
 def permissive() -> Firewall:

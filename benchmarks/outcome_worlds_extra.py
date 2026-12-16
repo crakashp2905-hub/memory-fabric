@@ -19,7 +19,7 @@ old wiring is withdrawn). Policies:
 ``single_record``   answers from the one record that best matches the question
 ``exact_match``     answers from a record containing the unit id verbatim
 
-Everything runs on a real Memory Fabric store. The oracle answer is set by
+Everything runs on a real MemGovFabric store. The oracle answer is set by
 construction and never passed to a policy.
 """
 
@@ -45,7 +45,7 @@ def _value(text: str) -> int | None:
 
 
 def temporal_world(seed: int) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     switch = 100 + seed
@@ -114,7 +114,7 @@ def run_temporal(seeds: int) -> dict[str, Any]:
 
 
 def multihop_world(seed: int) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     unit, first, second = f"U-{seed:03d}", f"P-{100 + seed}", f"P-{200 + seed}"

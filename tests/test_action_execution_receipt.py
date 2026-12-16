@@ -4,8 +4,8 @@ import hashlib
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import (
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import (
     ALREADY_EXECUTED,
     ActionGate,
     ActionPolicy,
@@ -13,7 +13,7 @@ from memory_fabric.actions import (
     ToolRule,
     reconciliation_ledger,
 )
-from memory_fabric.events import EventType
+from memgovfabric.events import EventType
 
 
 class ActionExecutionReceiptTests(unittest.TestCase):

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.governance.firewall import Firewall
-from memory_fabric.lifecycle import DAY_MS, center
-from memory_fabric.model import Scope
+from memgovfabric import MemoryFabric
+from memgovfabric.governance.firewall import Firewall
+from memgovfabric.lifecycle import DAY_MS, center
+from memgovfabric.model import Scope
 
 T0 = 1_800_000_000_000
 
@@ -74,13 +74,13 @@ class Finders(Clocked):
 
 class Propagation(unittest.TestCase):
     def test_outstanding_until_the_store_confirms(self) -> None:
-        from memory_fabric.correction import apply
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (rule_capabilities_must_be_granted,
+        from memgovfabric.correction import apply
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))

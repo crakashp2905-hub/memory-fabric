@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
-from memory_fabric.observability.server import Api
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric.observability.server import Api
 
 ROOT = Path(__file__).resolve().parents[1]
 

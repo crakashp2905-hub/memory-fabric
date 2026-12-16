@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SEED = r'''
 import json, sys
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 fabric = MemoryFabric(sys.argv[1], auto_activate=True)
 corrected = fabric.remember("seed-agent", "Pump P1 purge is 10 seconds.")
 fabric.validate(corrected, actor="reviewer")
@@ -35,7 +35,7 @@ fabric.close()
 
 VERIFY = r'''
 import json, sys
-from memory_fabric import MemoryFabric
+from memgovfabric import MemoryFabric
 expected = json.loads(sys.argv[2])
 fabric = MemoryFabric(sys.argv[1])
 corrected, withdrawn = expected["ids"][:2]
@@ -64,8 +64,8 @@ fabric.close()
 
 POST_UPGRADE_WRITE = r'''
 import json, sys
-from memory_fabric import MemoryFabric
-from memory_fabric.actions import ActionGate, ActionPolicy, ToolRule
+from memgovfabric import MemoryFabric
+from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
 fabric = MemoryFabric(sys.argv[1])
 expected = json.loads(sys.argv[2])
 corrected, withdrawn = expected["ids"]
@@ -130,12 +130,12 @@ def main() -> int:
     baseline = args.baseline_wheel.resolve()
     candidate = args.candidate_wheel.resolve()
     run([str(python), "-m", "pip", "install", "--no-deps", str(baseline)], cwd=scratch, env=env)
-    baseline_meta = run([str(python), "-c", "import memory_fabric; print(memory_fabric.__version__)"],
+    baseline_meta = run([str(python), "-c", "import memgovfabric; print(memgovfabric.__version__)"],
                         cwd=scratch, env=env)
     seed = json.loads(run([str(python), str(seed_script), str(db)], cwd=scratch, env=env))
     run([str(python), "-m", "pip", "install", "--no-deps", "--upgrade", str(candidate)],
         cwd=scratch, env=env)
-    upgraded_meta = run([str(python), "-c", "import memory_fabric; print(memory_fabric.__version__)"],
+    upgraded_meta = run([str(python), "-c", "import memgovfabric; print(memgovfabric.__version__)"],
                         cwd=scratch, env=env)
     upgrade_state = json.loads(run([str(python), str(verify_script), str(db), json.dumps(seed)],
                                    cwd=scratch, env=env))
@@ -145,7 +145,7 @@ def main() -> int:
                                          json.dumps(post_upgrade)], cwd=scratch, env=env))
     run([str(python), "-m", "pip", "install", "--no-deps", "--force-reinstall", str(baseline)],
         cwd=scratch, env=env)
-    rollback_meta = run([str(python), "-c", "import memory_fabric; print(memory_fabric.__version__)"],
+    rollback_meta = run([str(python), "-c", "import memgovfabric; print(memgovfabric.__version__)"],
                         cwd=scratch, env=env)
     rollback_state = json.loads(run([str(python), str(verify_script), str(db), json.dumps(post_upgrade)],
                                     cwd=scratch, env=env))

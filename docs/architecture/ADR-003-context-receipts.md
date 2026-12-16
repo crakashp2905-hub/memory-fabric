@@ -1,6 +1,6 @@
 # ADR-003: Context receipts
 
-**Status:** accepted, implemented in `memory-fabric/context_receipt.py`.
+**Status:** accepted, implemented in `memgovfabric/context_receipt.py`.
 
 New receipts use `memory-fabric-context-receipt/2` (store schema 0.19.0).
 Receipts written before that version have no schema field and are treated as

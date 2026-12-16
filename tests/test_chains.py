@@ -16,8 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memory_fabric import chains  # noqa: E402
-from memory_fabric.relevance import ReasonCode  # noqa: E402
+from memgovfabric import chains  # noqa: E402
+from memgovfabric.relevance import ReasonCode  # noqa: E402
 
 # bay 7 -> tug-3 -> heavy axle set -> pressure. The query names the bay, the
 # site and the season; the middle memory names none of them.
@@ -296,7 +296,7 @@ class TestItNeverReadsLabels(unittest.TestCase):
     def test_the_module_does_not_reference_benchmark_labels(self):
         """Registered constraint: the mechanism may use content, edges and
         gates, and must not use `critical`, `requirements` or `stale`."""
-        source = (ROOT / "src" / "memory_fabric" / "chains.py").read_text(encoding="utf-8")
+        source = (ROOT / "src" / "memgovfabric" / "chains.py").read_text(encoding="utf-8")
         for forbidden in ('"critical"', '"requirements"', '"stale"', "labels"):
             self.assertNotIn(forbidden, source)
 
@@ -340,7 +340,7 @@ class TestInAStore(unittest.TestCase):
     """The chain runs inside the same gates as retrieval (plan Task 7)."""
 
     def setUp(self):
-        from memory_fabric import MemoryFabric
+        from memgovfabric import MemoryFabric
 
         self.fabric = MemoryFabric(auto_activate=True, seed=0)
         self.addCleanup(self.fabric.close)

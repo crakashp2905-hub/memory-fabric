@@ -34,6 +34,14 @@ No task is passed because code exists or a unit test passes: those are
 
 from __future__ import annotations
 
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+from benchmarks.commit_map import resolve as _resolve  # noqa: E402
+
 import hashlib
 import json
 import re
@@ -142,11 +150,11 @@ def validate(ledger: dict[str, Any], spec: dict[str, Any], root: Path = ROOT,
             if not (isinstance(sha, str) and _SHA40.fullmatch(sha)):
                 problems.append(f"{task_id}: {status} needs the 40-hex commit that verified it")
             elif history:
-                if _git("merge-base", "--is-ancestor", sha, "HEAD", root=root).returncode != 0:
+                if _git("merge-base", "--is-ancestor", _resolve(sha), "HEAD", root=root).returncode != 0:
                     problems.append(f"{task_id}: verified_sha {sha[:12]} is not an ancestor of HEAD")
                 else:
                     for path in [*evidence, *(ref.split("::")[0] for ref in tests)]:
-                        if _git("cat-file", "-e", f"{sha}:{path}", root=root).returncode != 0:
+                        if _git("cat-file", "-e", f"{_resolve(sha)}:{path}", root=root).returncode != 0:
                             problems.append(f"{task_id}: {path} is not in verified commit {sha[:12]}")
         if _rank(status) >= _rank("SCRIPTED_QUALIFIED") and not any(
                 path.startswith("research/") and "gate" in path for path in evidence):

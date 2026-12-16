@@ -46,12 +46,12 @@ universal SLO.
 | audited_decision_repair | counterfactual replays per task (`cdm.replays`) | above the registered budget |
 
 **Stop-switch:** set the feature back with
-`memory_fabric_labs.outcome_typed.rollout.Rollout.rollback(reason)`, which restores
+`memgovfabric_labs.outcome_typed.rollout.Rollout.rollback(reason)`, which restores
 the last qualified flags. Flags never touch the event log, so history stays
 consistent.
 
 **Rollback:** restore the previous release and check the store with
-`memory-fabric doctor` and `python tools/frozen_results.py --check`.
+`memgovfabric doctor` and `python tools/frozen_results.py --check`.
 
 **Stale-effect reconciliation:** list attempts that have no outcome on the
 observability server's action reconciliation view, check each against the
@@ -60,7 +60,7 @@ when the effect is confirmed absent.
 
 ## Feature flags and staged rollout
 
-Each feature moves `off -> shadow -> canary -> on` (`memory_fabric_labs.outcome_typed.rollout`):
+Each feature moves `off -> shadow -> canary -> on` (`memgovfabric_labs.outcome_typed.rollout`):
 
 | Feature | Default | Needs to advance |
 |---|---|---|

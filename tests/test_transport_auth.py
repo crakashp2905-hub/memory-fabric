@@ -1,7 +1,7 @@
 import unittest
 
-from memory_fabric.protocol import Retraction
-from memory_fabric.transport import retraction_signer, verify_retraction_signature
+from memgovfabric.protocol import Retraction
+from memgovfabric.transport import retraction_signer, verify_retraction_signature
 
 
 def make_retraction(**changes: object) -> Retraction:

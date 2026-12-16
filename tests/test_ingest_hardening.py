@@ -6,10 +6,10 @@ import random
 import unittest
 from unittest import mock
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.identity import DEFAULT_TENANT
-from memory_fabric.docsource import current_sections, import_document
-from memory_fabric.knowledge_compiler import MAX_BYTES, PARSER_VERSION, compile_markdown
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.identity import DEFAULT_TENANT
+from memgovfabric.docsource import current_sections, import_document
+from memgovfabric.knowledge_compiler import MAX_BYTES, PARSER_VERSION, compile_markdown
 
 
 def tree(text: str, version: str = "1", doc_id: str = "d") -> dict:

@@ -55,10 +55,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from memory_fabric import MemoryFabric
-from memory_fabric.branching import Branches
-from memory_fabric.context_map import ContextMap, build_l1, estimate_tokens, subject
-from memory_fabric.context_receipt import rendered_items
+from memgovfabric import MemoryFabric
+from memgovfabric.branching import Branches
+from memgovfabric.context_map import ContextMap, build_l1, estimate_tokens, subject
+from memgovfabric.context_receipt import rendered_items
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results" / "gme-matrix.json"

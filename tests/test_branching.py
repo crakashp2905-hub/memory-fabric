@@ -14,8 +14,8 @@ import tempfile
 import threading
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.branching import (
+from memgovfabric import MemoryFabric
+from memgovfabric.branching import (
     BranchError, BranchPermission, Branches, HeadMoved, IdempotencyConflict, StalePreview)
 
 
@@ -173,6 +173,18 @@ class Merge(Base):
         self.assertEqual(self.f.get(self.p1).content, "Pump P1 runs at 5 bar.")
         self.assertEqual(self.f.get(self.p1).version, 2)
         self.assertEqual(self.f.get(self.p2).lifecycle_state.value, "quarantined")
+
+    def test_an_erased_branch_change_is_never_merged(self) -> None:
+        with self.b.commit("trial", "ann", "x") as c:
+            new = c.add("Pump P3 runs at 9 bar.")
+            cand = c.revise(self.p1, "Pump P1 runs at 5 bar.")
+        self.f.erase_content(new, reason="subject request", actor="dpo")
+        self.f.erase_content(cand, reason="subject request", actor="dpo")
+        preview = self.b.preview_merge("trial", "lead")
+        self.assertEqual({ch.klass for ch in preview.changes}, {"governance_conflict"})
+        self.merge()
+        self.assertEqual(self.f.get(self.p1).version, 1)
+        self.assertEqual(self.f.get(new).lifecycle_state.value, "candidate")
 
     def test_identical_changes_are_deduplicated(self) -> None:
         with self.b.commit("trial", "ann", "x") as c:

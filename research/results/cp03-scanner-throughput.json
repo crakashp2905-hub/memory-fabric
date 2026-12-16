@@ -1,0 +1,317 @@
+{
+  "experiment_id": "cp03-scanner-throughput",
+  "commit": "91bcd5d5f3a5089dd4f13ee015cdb59ab23a3528",
+  "seed": 4242,
+  "config": {
+    "sizes": [
+      10000,
+      100000,
+      1000000
+    ],
+    "providers": [
+      "sqlite",
+      "jsonl",
+      "postgres"
+    ],
+    "repeats": 3,
+    "checkpoint": false,
+    "rules": "all",
+    "postgres": "local server on the same host"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "sqlite": "3.53.1",
+    "logical_cpus": 4,
+    "thread_count": 1,
+    "process_count": 1
+  },
+  "rows": [
+    {
+      "provider": "sqlite",
+      "records": 10000,
+      "dataset_digest": "312965771c7560a184e179340233c06d5b8a7dff0be9528ed08e776384920c1f",
+      "build_s": 0.08,
+      "source_bytes": 1249280,
+      "repeats": 3,
+      "wall_s": [
+        1.72,
+        1.7,
+        1.65
+      ],
+      "wall_s_median": 1.7,
+      "records_per_s_median": 5881,
+      "peak_rss_mb_max": 86.3,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        10000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 431,
+        "MF-LIFE-002": 68,
+        "MF-CONF-001": 3013,
+        "MF-PROV-001": 87,
+        "MF-DUP-001": 354,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1
+      }
+    },
+    {
+      "provider": "sqlite",
+      "records": 100000,
+      "dataset_digest": "db0f5edc52531121b9619a2fecd70f6df76d7a49528b7819180d8a15b8a7eb0f",
+      "build_s": 0.67,
+      "source_bytes": 12713984,
+      "repeats": 3,
+      "wall_s": [
+        16.3,
+        17.39,
+        16.78
+      ],
+      "wall_s_median": 16.78,
+      "records_per_s_median": 5959,
+      "peak_rss_mb_max": 350.1,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        100000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 4569,
+        "MF-LIFE-002": 697,
+        "MF-CONF-001": 8133,
+        "MF-PROV-001": 1012,
+        "MF-DUP-001": 3492,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "sqlite",
+      "records": 1000000,
+      "dataset_digest": "1c09aa1258fbe34a5f883e5cf694768c47d51c8c519cbbce6c7e81e37fc6405a",
+      "build_s": 7.9,
+      "source_bytes": 129204224,
+      "repeats": 3,
+      "wall_s": [
+        154.88,
+        148.29,
+        157.56
+      ],
+      "wall_s_median": 154.88,
+      "records_per_s_median": 6456,
+      "peak_rss_mb_max": 1926.2,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        1000000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 45916,
+        "MF-LIFE-002": 6920,
+        "MF-CONF-001": 752,
+        "MF-PROV-001": 9937,
+        "MF-DUP-001": 35435,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "jsonl",
+      "records": 10000,
+      "dataset_digest": "312965771c7560a184e179340233c06d5b8a7dff0be9528ed08e776384920c1f",
+      "build_s": 0.1,
+      "source_bytes": 2602955,
+      "repeats": 3,
+      "wall_s": [
+        1.83,
+        1.84,
+        1.73
+      ],
+      "wall_s_median": 1.83,
+      "records_per_s_median": 5471,
+      "peak_rss_mb_max": 84.9,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        10000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 431,
+        "MF-LIFE-002": 68,
+        "MF-CONF-001": 3013,
+        "MF-PROV-001": 87,
+        "MF-DUP-001": 354,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1
+      }
+    },
+    {
+      "provider": "jsonl",
+      "records": 100000,
+      "dataset_digest": "db0f5edc52531121b9619a2fecd70f6df76d7a49528b7819180d8a15b8a7eb0f",
+      "build_s": 0.88,
+      "source_bytes": 26205434,
+      "repeats": 3,
+      "wall_s": [
+        17.55,
+        17.68,
+        17.4
+      ],
+      "wall_s_median": 17.55,
+      "records_per_s_median": 5699,
+      "peak_rss_mb_max": 337.8,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        100000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 4569,
+        "MF-LIFE-002": 697,
+        "MF-CONF-001": 8133,
+        "MF-PROV-001": 1012,
+        "MF-DUP-001": 3492,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "jsonl",
+      "records": 1000000,
+      "dataset_digest": "1c09aa1258fbe34a5f883e5cf694768c47d51c8c519cbbce6c7e81e37fc6405a",
+      "build_s": 9.05,
+      "source_bytes": 263727214,
+      "repeats": 3,
+      "wall_s": [
+        306.39,
+        295.52,
+        303.92
+      ],
+      "wall_s_median": 303.92,
+      "records_per_s_median": 3290,
+      "peak_rss_mb_max": 1832.3,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        1000000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 45916,
+        "MF-LIFE-002": 6920,
+        "MF-CONF-001": 752,
+        "MF-PROV-001": 9937,
+        "MF-DUP-001": 35435,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "postgres",
+      "records": 10000,
+      "dataset_digest": "312965771c7560a184e179340233c06d5b8a7dff0be9528ed08e776384920c1f",
+      "build_s": 0.24,
+      "source_bytes": null,
+      "repeats": 3,
+      "wall_s": [
+        2.19,
+        2.02,
+        2.09
+      ],
+      "wall_s_median": 2.09,
+      "records_per_s_median": 4785,
+      "peak_rss_mb_max": 84.6,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        10000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 431,
+        "MF-LIFE-002": 68,
+        "MF-CONF-001": 3013,
+        "MF-PROV-001": 87,
+        "MF-DUP-001": 354,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1
+      }
+    },
+    {
+      "provider": "postgres",
+      "records": 100000,
+      "dataset_digest": "db0f5edc52531121b9619a2fecd70f6df76d7a49528b7819180d8a15b8a7eb0f",
+      "build_s": 0.75,
+      "source_bytes": null,
+      "repeats": 3,
+      "wall_s": [
+        27.33,
+        25.05,
+        25.44
+      ],
+      "wall_s_median": 25.44,
+      "records_per_s_median": 3931,
+      "peak_rss_mb_max": 339.4,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        100000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 4569,
+        "MF-LIFE-002": 697,
+        "MF-CONF-001": 8133,
+        "MF-PROV-001": 1012,
+        "MF-DUP-001": 3492,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    },
+    {
+      "provider": "postgres",
+      "records": 1000000,
+      "dataset_digest": "1c09aa1258fbe34a5f883e5cf694768c47d51c8c519cbbce6c7e81e37fc6405a",
+      "build_s": 7.64,
+      "source_bytes": null,
+      "repeats": 3,
+      "wall_s": [
+        481.67,
+        502.92,
+        516.23
+      ],
+      "wall_s_median": 502.92,
+      "records_per_s_median": 1988,
+      "peak_rss_mb_max": 1847.7,
+      "status": [
+        "complete"
+      ],
+      "records_read": [
+        1000000
+      ],
+      "findings_by_rule": {
+        "MF-POL-002": 45916,
+        "MF-LIFE-002": 6920,
+        "MF-CONF-001": 752,
+        "MF-PROV-001": 9937,
+        "MF-DUP-001": 35435,
+        "MF-COV-001": 1,
+        "MF-COV-002": 1,
+        "MF-COV-003": 1
+      }
+    }
+  ],
+  "caveat": "one host; a local measurement, not a capacity guarantee"
+}

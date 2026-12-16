@@ -1,7 +1,7 @@
-# SPEC.md — Memory Fabric Specification v0
+# SPEC.md — MemGovFabric Specification v0
 
-- **Schema version:** `0.19.0`
-- **Status:** implemented. Where this document and `memory-fabric/` disagree,
+- **Schema version:** `0.20.0`
+- **Status:** implemented. Where this document and `memgovfabric/` disagree,
   the code is authoritative and the disagreement is a bug in this file.
 
 Words in the glossary in [AGENTS.md](../AGENTS.md) are used with those meanings.
@@ -180,6 +180,24 @@ Default rules:
 6. Sensitive-data detector positive → QUARANTINE.
 
 ---
+
+### 0.20.0 — incident lifecycle events
+
+Adds `IncidentOpened` and `IncidentChanged` ([`incidents.py`](../src/memgovfabric/incidents.py),
+schema `memory-fabric-incident/1`). An incident is a projection of these two
+events: `IncidentOpened` carries the tenant, reporter, trigger, severity, owner,
+affected memory versions and the evidence that opened it; each `IncidentChanged`
+carries one change (`transition`, `escalate`, `assign`, `link`, `note`,
+`snapshot`, `step`, `reconcile`) and its actor. The legal transitions are
+DETECTED → INVESTIGATING → CONTAINED → CORRECTING → RECOVERING → VERIFIED →
+CLOSED, with false-alarm closure from DETECTED or INVESTIGATING, partial
+recovery back to CORRECTING, and reopen from CLOSED. A workflow step carries a
+key and its event id is derived from it, so a retried step lands once (the
+log's `event_id` is unique).
+
+Migration is additive: no existing event changes, the core projection ignores
+both types (§8), and `IncidentLedger` replays them from the log. Older readers
+skip them. New events are stamped with schema version `0.20.0`.
 
 ### 0.19.0 — budgeted disagreement context receipts
 
@@ -362,7 +380,7 @@ unchanged, and a 0.11.0 reader skips all seven.
   recipient.
 
 Behaviour: `serve`, `agent-api` and `mcp` start the manager unless
-`--no-maintain` is given. `memory-fabric maintain` runs it on its own.
+`--no-maintain` is given. `memgovfabric maintain` runs it on its own.
 Retention deletions are applied only with `--retention-delete`.
 
 ### 0.11.0 — the action fence, exposure records and the provenance chain

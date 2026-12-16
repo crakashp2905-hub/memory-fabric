@@ -3,7 +3,7 @@
 Generate an aggregate diagnostics file with:
 
 ```powershell
-memory-fabric --db project.db support-bundle --out support-bundle.json
+memgovfabric --db project.db support-bundle --out support-bundle.json
 ```
 
 The command writes schema/product versions, runtime versions, aggregate memory

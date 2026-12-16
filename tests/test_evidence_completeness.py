@@ -1,7 +1,7 @@
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.evidence_completeness import classify, exhaustive
+from memgovfabric import MemoryFabric
+from memgovfabric.evidence_completeness import classify, exhaustive
 
 
 class CompletenessTests(unittest.TestCase):

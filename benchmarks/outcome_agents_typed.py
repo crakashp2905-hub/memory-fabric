@@ -17,15 +17,15 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
-from memory_fabric.adapters.ollama_typed import DEFAULT_MODEL, CallRecord, OllamaClient, OllamaError
-from memory_fabric.actions_typed import EXECUTED, ActionExecution, ActionGate, ActionRequest, Grant
-from memory_fabric_labs.outcome_typed import AgentObservation, AgentStep
-from memory_fabric_labs.outcome_typed.observations import SCHEMA_ID
-from memory_fabric_labs.outcome_typed.privacy import scrub_public_json
-from memory_fabric.certificates import EvidenceCertificate
-from memory_fabric.enforcement import RiskLevel
-from memory_fabric.model import Memory
-from memory_fabric.service import MemoryService, Session
+from memgovfabric.adapters.ollama_typed import DEFAULT_MODEL, CallRecord, OllamaClient, OllamaError
+from memgovfabric.actions_typed import EXECUTED, ActionExecution, ActionGate, ActionRequest, Grant
+from memgovfabric_labs.outcome_typed import AgentObservation, AgentStep
+from memgovfabric_labs.outcome_typed.observations import SCHEMA_ID
+from memgovfabric_labs.outcome_typed.privacy import scrub_public_json
+from memgovfabric.certificates import EvidenceCertificate
+from memgovfabric.enforcement import RiskLevel
+from memgovfabric.model import Memory
+from memgovfabric.service import MemoryService, Session
 
 
 class ActorRole(StrEnum):

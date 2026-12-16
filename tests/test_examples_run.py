@@ -16,7 +16,8 @@ OFFLINE = ["getting_started", "quickstart", "wrong_memory_demo", "reference_agen
            "agent_on_the_fabric", "why_blocked", "memory_vs_json",
            "correction_spares_unrelated_action", "multi_agent_provenance_dispute",
            "correction_strategy_comparison", "outcome_recovery_demo", "outcome_recovery_demo_typed",
-           "agent_outcome_tenant_setup", "vega_cdm_demo", "vega_next_demo"]
+           "agent_outcome_tenant_setup", "vega_cdm_demo", "vega_next_demo", "gateway_provider", "gateway_http_mcp",
+           "flagship_incident"]
 
 
 class Examples(unittest.TestCase):
@@ -54,7 +55,7 @@ class Examples(unittest.TestCase):
                 if name == "memory_vs_json":
                     self.assertIn("Identical source records per arm: 2; equal input: True", done.stdout)
                     self.assertIn("JSON-style store: WOULD RUN", done.stdout)
-                    self.assertIn("Memory Fabric:   BLOCKED (evidence_withdrawn)", done.stdout)
+                    self.assertIn("MemGovFabric:   BLOCKED (evidence_withdrawn)", done.stdout)
                     self.assertIn("Scope: a fixed scripted example", done.stdout)
                     self.assertIn("Ordinary baseline: SQLite key/value table with JSON record payloads.",
                                   done.stdout)

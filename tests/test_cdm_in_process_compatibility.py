@@ -1,12 +1,12 @@
-"""Exercise ordinary Memory Fabric use and opt-in CDM in one interpreter."""
+"""Exercise ordinary MemGovFabric use and opt-in CDM in one interpreter."""
 
 from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric_labs.causal_replay import CausalReplayAPI
-from memory_fabric.service import MemoryService
+from memgovfabric import MemoryFabric
+from memgovfabric_labs.causal_replay import CausalReplayAPI
+from memgovfabric.service import MemoryService
 
 
 class InProcessCompatibilityTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class InProcessCompatibilityTests(unittest.TestCase):
         service.register_agent("compat-agent", b"compat-test-key", tenant_id="compat")
         session = service.session(service.issue("compat-agent"))
 
-        memory_id = session.remember("ordinary Memory Fabric content")
+        memory_id = session.remember("ordinary MemGovFabric content")
         before_capture = fabric.log.head_seq
         api = CausalReplayAPI(fabric, session)
         capture = api.capture([memory_id], known_at=before_capture)
@@ -25,7 +25,7 @@ class InProcessCompatibilityTests(unittest.TestCase):
         self.assertTrue(capture.archival_only)
         self.assertEqual(fabric.log.head_seq, before_capture)
         self.assertEqual(session.use(memory_id).memory.content,
-                         "ordinary Memory Fabric content")
+                         "ordinary MemGovFabric content")
         self.assertTrue(api.dispatch("capture", {
             "evidence_ids": [memory_id], "known_at": before_capture
         })["archival_only"])

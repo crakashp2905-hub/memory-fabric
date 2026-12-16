@@ -19,16 +19,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.outbox import MAX_ATTEMPTS, now_ms
-from memory_fabric.protocol import (
+from memgovfabric.outbox import MAX_ATTEMPTS, now_ms
+from memgovfabric.protocol import (
     Acknowledgement,
     PropagationState,
     ProtocolError,
@@ -104,7 +104,7 @@ class TestStoreIdentity(ProtocolCase):
         self.assertEqual(self.reopen_recipient().store_id, before)
 
     def test_an_import_records_the_origin_identity_and_version(self) -> None:
-        from memory_fabric.federation import imported_from
+        from memgovfabric.federation import imported_from
 
         origin = imported_from(self.recipient, self.imported_id)
         self.assertEqual(origin["store"], self.origin.store_id)
@@ -570,13 +570,13 @@ class ReorderedDeliveryAcrossMemories(unittest.TestCase):
     def test_a_delayed_retraction_of_another_memory_still_applies(self) -> None:
         import time
 
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall, rule_capabilities_must_be_granted, rule_must_be_active,
             rule_restricted_stays_private)
-        from memory_fabric.model import LifecycleState, Scope
-        from memory_fabric.transport import InProcessTransport, PeerRegistry
+        from memgovfabric.model import LifecycleState, Scope
+        from memgovfabric.transport import InProcessTransport, PeerRegistry
 
         def firewall() -> Firewall:
             return Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
@@ -615,11 +615,11 @@ class ReorderedDeliveryAcrossVersions(unittest.TestCase):
     """Copies of two versions are two memories; their retractions are independent."""
 
     def test_the_v1_copys_retraction_applies_after_the_v2_copys(self) -> None:
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (
             Firewall, rule_capabilities_must_be_granted, rule_must_be_active,
             rule_restricted_stays_private)
-        from memory_fabric.model import LifecycleState, Scope
+        from memgovfabric.model import LifecycleState, Scope
 
         def firewall() -> Firewall:
             return Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,

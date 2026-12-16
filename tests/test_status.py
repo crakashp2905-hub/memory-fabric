@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric, WithdrawalBasis
-from memory_fabric.status import labels, labels_for
+from memgovfabric import MemoryFabric, WithdrawalBasis
+from memgovfabric.status import labels, labels_for
 
 
 def by_key(fabric: MemoryFabric, memory_id: str) -> dict:
@@ -91,12 +91,12 @@ class Labels(unittest.TestCase):
 
 class VerifiedInDestination(unittest.TestCase):
     def test_it_holds_only_after_the_recipient_reports_enforcement(self) -> None:
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))

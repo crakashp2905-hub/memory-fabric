@@ -5,10 +5,10 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memory_fabric_labs.outcome_typed.diagnosis import (
+from memgovfabric_labs.outcome_typed.diagnosis import (
     AXIS, CODE_MAP, NOT_A_REFUSAL, Diagnosis, Rung, availability, classify, search_ladder,
 )
-from memory_fabric.reasons import REASONS
+from memgovfabric.reasons import REASONS
 
 
 class Taxonomy(unittest.TestCase):
@@ -50,8 +50,8 @@ class Availability(unittest.TestCase):
         self.assertEqual(private.to_actor()["diagnosis"], "not_available")
 
     def test_availability_is_advisory_and_the_gate_refuses_it_as_a_certificate(self) -> None:
-        from memory_fabric import MemoryFabric
-        from memory_fabric.actions_typed import REFUSED, ActionGate, ActionPolicy, ToolRule
+        from memgovfabric import MemoryFabric
+        from memgovfabric.actions_typed import REFUSED, ActionGate, ActionPolicy, ToolRule
 
         record = availability(exists=True, retrieved=True, authorized=True, answers=True,
                               reason_codes=["ok"], evidence=[("m1", 1)])

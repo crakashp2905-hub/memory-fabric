@@ -5,7 +5,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from memory_fabric.tool_protocol import (MAX_CODE_MODE_ARGUMENT_BYTES, MAX_CODE_MODE_ARGUMENT_DEPTH,
+from memgovfabric.tool_protocol import (MAX_CODE_MODE_ARGUMENT_BYTES, MAX_CODE_MODE_ARGUMENT_DEPTH,
                                          MAX_CODE_MODE_CALLS, MAX_CODE_MODE_SOURCE_BYTES,
                                          CodeModePlan, GovernedToolRuntime, ToolProtocolError)
 

@@ -31,6 +31,14 @@ own notes are themselves the evidence for those items, which this tool does not 
 
 from __future__ import annotations
 
+import sys as _sys
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+from benchmarks.commit_map import resolve as _resolve  # noqa: E402
+
 import argparse
 import json
 import os
@@ -68,7 +76,7 @@ def _is_shallow() -> bool:
 
 
 def _is_ancestor_of_head(sha: str) -> bool:
-    return subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
+    return subprocess.run(["git", "merge-base", "--is-ancestor", _resolve(sha), "HEAD"],
                            cwd=ROOT, capture_output=True, text=True).returncode == 0
 
 

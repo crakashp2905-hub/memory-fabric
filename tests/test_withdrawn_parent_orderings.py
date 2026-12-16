@@ -1,7 +1,7 @@
 """A required withdrawn premise never yields an actionable descendant."""
 from __future__ import annotations
 
-from memory_fabric import LifecycleState, MemoryFabric
+from memgovfabric import LifecycleState, MemoryFabric
 
 
 def fabric() -> MemoryFabric:

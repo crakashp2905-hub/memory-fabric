@@ -57,7 +57,7 @@ No TLS: the cookie carries no `Secure` flag because that would stop it being sto
 | An agent's own writes are not trusted | Tool-written memories land as `candidate` and are not retrievable until reviewed, **unless the store runs with `auto_activate`**, which an operator turns on deliberately (`mcp --trusted-local` does, and marks each write `activation: trusted-local`). The ingest screen applies either way. |
 | An agent cannot score itself | Unchanged from T2: the session refuses a verifier equal to the acting agent, including on imported transcripts. |
 
-This is still scoping inside one process, not authentication: anything holding the raw `Memory Fabric` can write as any agent, which is correct — that is the host.
+This is still scoping inside one process, not authentication: anything holding the raw `MemGovFabric` can write as any agent, which is correct — that is the host.
 
 ## Agent API (2026-10-16)
 
@@ -130,12 +130,12 @@ Four limits, stated rather than implied:
 - **This is not encryption at rest.** One destroyed key makes one memory unreadable. The rest of the file is still plaintext SQLite.
 - **Content encryption is authenticated, and was not always.** `enc:v1` had no authentication tag, so a ciphertext could be edited and the plaintext became whatever the editor chose. It is now read-only and never written again; new content is AES-256-GCM where `cryptography` is installed and HMAC-based encrypt-then-MAC otherwise. A failed tag raises rather than returning anything — the old code decoded with `errors="replace"` and let tampered bytes travel into an agent's context as remembered facts.
 - **A ciphertext is bound to its store, memory and version.** A tag alone would let authentic content be copied between memories, or an old version's bytes pasted over the current one to undo a correction by editing one column.
-- **Key custody is a deployment choice and the default is the weakest one.** `SqliteKeyProvider` keeps keys beside the ciphertext: that makes erasure possible and does nothing against someone holding the file. `DirectoryKeyProvider` or `CallbackKeyProvider` move them out; `memory-fabric --keys <dir>` opens such a store. A missing key store raises `KeyUnavailable` rather than reporting erasure, because telling an operator their data was deliberately destroyed is the one answer that stops them looking for the volume they did not mount.
+- **Key custody is a deployment choice and the default is the weakest one.** `SqliteKeyProvider` keeps keys beside the ciphertext: that makes erasure possible and does nothing against someone holding the file. `DirectoryKeyProvider` or `CallbackKeyProvider` move them out; `memgovfabric --keys <dir>` opens such a store. A missing key store raises `KeyUnavailable` rather than reporting erasure, because telling an operator their data was deliberately destroyed is the one answer that stops them looking for the volume they did not mount.
 
 ## Tamper evidence
 
 Every appended event is hashed and chained into its predecessor
-(`memory-fabric/integrity.py`). Editing, deleting or reordering any event
+(`memgovfabric/integrity.py`). Editing, deleting or reordering any event
 breaks every link after it, and verification names the first divergent sequence
 number.
 
@@ -145,24 +145,62 @@ authentication tag that way, and the federation handler claimed a refusal
 before parsing. Both sentences predated the mechanism they named.
 
 - **A chain is tamper-evident, not tamper-proof.** Anyone who can write both the log and the chain can rewrite both consistently, and `verify` cannot tell. A test drives exactly that attack.
-- **The defence is a checkpoint kept elsewhere.** `memory-fabric checkpoint` prints `(seq, chain_digest)`: small enough to commit to another repository, write to append-only storage, paste into a ticket or read aloud. Stored beside the database it buys nothing. `--verify FILE` compares one back.
+- **The defence is a checkpoint kept elsewhere.** `memgovfabric checkpoint` prints `(seq, chain_digest)`: small enough to commit to another repository, write to append-only storage, paste into a ticket or read aloud. Stored beside the database it buys nothing. `--verify FILE` compares one back.
 - **Coverage is explicit.** Chaining starts when the table first appears, so a store written earlier has an unchained prefix, reported as `unchained_before` rather than counted as verified. There is deliberately no backfill: hashing old events after the fact proves only that they agree with themselves.
 - **The chain's own table is append-only too**, by trigger — without that, a tamper could edit an event and fix its link in one transaction, which is the whole attack.
+
+## Memory Security Gateway, scanner and incidents (0.20.0)
+
+The gateway holds a credential for a memory provider and acts on behalf of
+many principals; the scanner reads exports nobody vetted; the incident graph
+joins records across tenants and stores. Each row names the test that
+exercises the control. `tests/test_threat_model.py` fails if a cited test
+disappears.
+
+| # | Threat | Mitigation | Evidence |
+|---|---|---|---|
+| GW1 | **Confused deputy**: the gateway's provider credential is used to read or change another tenant's records | The namespace comes from the verified principal, never from the request; `FORBIDDEN_REQUEST_FIELDS` refuses `tenant`, `agent_id`, `authority` and similar fields; switching to `enforce` needs `administer` | `tests/test_gateway.py::LocalProviderContract`, `tests/test_gateway_qdrant.py::QdrantContract` (`test_tenants_cannot_read_or_change_each_other`, `test_caller_cannot_set_authority_or_tenant`, `test_mode_change_needs_an_administrator_and_is_audited`) |
+| GW2 | **Provider credential leakage** through the audit or logs | A provider URL carrying `user:password@`, a query or a fragment is refused, because the instance id built from it is written to the audit; the API key is never in `repr` or the instance id | `tests/test_gateway_qdrant_transport.py::UrlAndKey` |
+| GW3 | **Credential sniffing** | An API key is refused over plain `http` to anything but loopback | `tests/test_gateway_qdrant_transport.py::UrlAndKey` |
+| GW4 | **SSRF and credential replay by redirect** | No request field chooses a URL: the provider URL is operator configuration. Redirects are refused rather than followed, since `urllib` copies the `api-key` header to the redirect target | `tests/test_gateway_qdrant_transport.py::Redirects` |
+| GW5 | **Hostile provider responses** | A response over `MAX_RESPONSE_BYTES` (32 MiB) is refused unread; bodies are parsed as JSON only | `tests/test_gateway_qdrant_transport.py::ResponseSize` |
+| GW6 | **Malicious imports**: a crafted export stops or exhausts the scanner | A row that is too deep, badly encoded or over `MAX_ROW_BYTES` (1 MiB) is reported as malformed by position and the scan continues; a JSON array too deep to parse fails the scan visibly; the scan is read-only and refuses any writable source | `tests/test_scanner.py::HostileImports`, `tests/test_scanner.py::ReadOnly` |
+| GW7 | **Unsafe deserialization** | The 0.20.0 modules read JSON only. `tools/security_ast_scan.py` now covers `gateway/`, `scanner/`, `incidents.py` and `blast_radius.py` (34 modules) for `pickle`, unsafe `yaml.load`, `eval`, `exec` and shell execution, with no exceptions | `tests/test_security_ast_scan.py::test_the_0_20_surfaces_are_scanned_and_clean` |
+| GW8 | **Source impersonation and out-of-band writes**: a record written to the provider directly poses as governed memory | The ledger is authoritative. A provider record with no ledger entry is `ungoverned`; one whose content differs from the ledger is `modified_out_of_band`; in `enforce` both are withheld, and `reconcile` reports and repairs them | `tests/test_gateway.py::LocalProviderContract` (`test_out_of_band_and_stale_copies_are_withheld_in_enforce`), `tests/test_gateway.py::FailureHandling` |
+| GW9 | **Stale cache**: a provider copy outlives a correction | Search results are judged against the ledger on every call (`stale_copy`, `withdrawn`); a protected action fails closed when the provider cannot be checked | `tests/test_gateway.py::FailureHandling` (`test_provider_down_fails_protected_actions_closed`), `tests/test_gateway.py::LocalProviderContract` |
+| GW10 | **Graph leakage**: blast radius reveals content or crosses tenants | The impact graph holds ids, kinds and digests only, never content; cross-tenant edges are refused and counted; traversal is read-only and budgeted | `tests/test_blast_radius.py::Identity` (`test_cross_tenant_edges_are_refused_and_counted`), `tests/test_blast_radius.py::Impact` (`test_the_graph_holds_no_content`, `test_impact_is_read_only`) |
+| GW11 | **Supply chain** | The core has no runtime dependencies (`dependencies = []`); extras are audited with `pip-audit` and the package with `bandit` in CI; `uv.lock` pins the resolved set; the release bundle carries a CycloneDX SBOM built from the lock (resolved versions, purls, sdist hashes) and an unsigned SLSA provenance statement (`tools/sbom.py`). Artifacts are **not signed** | `tests/test_sbom.py::Sbom`, CI jobs `security` and `release-evidence` |
+| GW12 | **One credential, every tenant**: a leaked provider key reads every tenant | `TenantProviders` gives each tenant its own provider credential; `qdrant_scoped_token` limits a Qdrant token to that tenant's collection, with an expiry; `rotate` and `revoke` act on one tenant, and a revoked tenant fails closed. `allowed_hosts` restricts where a provider may connect | `tests/test_gateway_tenants.py` (`Routing`, `Egress`, `ScopedToken`; `QdrantScopedTokens` and `QdrantTenantContract` against a real Qdrant with JWT RBAC) |
+| GW13 | **The gateway's own network surface**: a browser, an unauthenticated caller or an agent drives it beyond its role | `gateway serve` keeps the agent API's transport rules (no plain HTTP off loopback without `--behind-tls`, `Origin` refused, 64 KiB bodies, one identical 401). A valid credential without the permission gets `permission_denied`; MCP exposes no administrative tool; the Control Center's gateway view opens the database read-only and calls no provider | `tests/test_gateway_serving.py::Http`, `tests/test_gateway_serving.py::Mcp`, `tests/test_gateway_serving.py::Snapshot` |
+
+**Gaps in this layer, stated rather than implied:**
+
+- **Per-tenant credentials are opt-in.** A gateway built on one
+  `QdrantProvider` still uses one key for every tenant; use `TenantProviders`
+  (GW12) to change that. The JWT signing key is an administrator credential and
+  rotating it is the operator's job; `rotate` replaces tenant tokens, not it.
+- **Egress is restricted only by host.** `allowed_hosts` checks the configured
+  URL; DNS resolution and the network path remain deployment controls (network
+  policy, egress proxy).
+- **Out-of-band changes are found only by `reconcile`.** Qdrant has no change
+  feed, so a direct write stays unseen until the next reconcile or search hits it.
+- **Hostile-input limits cover the JSONL scanner and the Qdrant transport.**
+  The SQLite and PostgreSQL scan adapters trust their database's own limits.
 
 ## Known gaps
 
 - **Prompt injection carried by memory is screened at ingest, coarsely.** A memory whose content is an instruction to whatever model reads it later is a *persistent* injection: once validated and shared it reaches every agent that recalls it. `governance/injection.py` quarantines high-confidence cases (instruction overrides, chat-template role tokens, requests to reveal a system prompt) on write and again at share time, and warns on persona-override phrasing. Pattern-based like the secret screen, with a positive and a near-miss negative per pattern (`tests/test_injection_patterns.py`); paraphrased or encoded injections will get through. The read-side delimiting in `adapters/context.py` remains the main defence.
 - **The sensitive-data detector is pattern-based**, so it misses novel secret formats and flags some harmless strings. It has now been red-teamed once (2026-10-16, `tests/test_sensitive_redteam.py`): of 13 obfuscations — invisible characters, spacing, base64/hex, full-width and look-alike letters, URL encoding, a password in a sentence, a mangled PEM header — it caught **0** at high severity before and **12** after variant scanning. A reversed key is still missed, and anything a fixed transformation cannot undo will be. It is one control among several, never the only one protecting a restricted memory. Its false-positive classes are documented in `tools/scan_secrets.py`.
-- **Application code should hold a `MemoryService`, not a `Memory Fabric`.** The service owns the fabric, exposes no public route to it, and hands out only `Session` handles derived from a verified credential. A session re-verifies on **every** operation rather than once at creation — otherwise a credential revoked at 10:00 would still be acting at 11:00 through a handle minted at 09:00, which is revocation that does not revoke. Registering agents and issuing credentials are not reachable from a session: a session that could issue credentials could issue itself a better one.
+- **Application code should hold a `MemoryService`, not a `MemGovFabric`.** The service owns the fabric, exposes no public route to it, and hands out only `Session` handles derived from a verified credential. A session re-verifies on **every** operation rather than once at creation — otherwise a credential revoked at 10:00 would still be acting at 11:00 through a handle minted at 09:00, which is revocation that does not revoke. Registering agents and issuing credentials are not reachable from a session: a session that could issue credentials could issue itself a better one.
 - **That is an API boundary, not a sandbox.** Python has no private attributes and `service._fabric` is one underscore away. It makes the safe path the obvious one and the unsafe one visibly deliberate, which is all an in-process boundary can honestly offer. For a boundary that holds against the code on the other side, run the service in its own process; every operation already takes a credential and returns data, so that is a deployment change rather than a rewrite.
 - **Credentials can be revoked individually, and a `MemoryService` keeps revocations on disk.** Each credential carries a signed `credential_id`, so one leaked token is revoked without rotating the agent's key and taking every other credential offline with it. `revoke_agent` is the blunt instrument for a compromised agent and refuses credentials issued after it. The service stores revocations in the database by default (`SqliteRevocations`, sharing the event log's connection and transaction), so they survive a restart and are shared by every process on that file — `service.revocations_are_durable` says which you have. A bare `PrincipalRegistry` keeps the cheap in-memory default, because a one-process tool should not be made to write a table it will never read again. Short credential lifetimes remain the primary control either way: revocation is the fast remedy inside a lifetime, not a substitute for bounding one.
-- **Agent authentication exists at a handle, not inside the store.** `identity.PrincipalRegistry` issues HMAC-signed, expiring credentials and `fabric.as_principal` returns a handle bound to the verified principal. A caller holding the `Memory Fabric` itself can still act as anyone, and that is not a bug awaiting a patch: the check and the bypass would be on the same side of the boundary. Put the fabric behind a process that holds credentials, and hand agents views.
+- **Agent authentication exists at a handle, not inside the store.** `identity.PrincipalRegistry` issues HMAC-signed, expiring credentials and `fabric.as_principal` returns a handle bound to the verified principal. A caller holding the `MemGovFabric` itself can still act as anyone, and that is not a bug awaiting a patch: the check and the bypass would be on the same side of the boundary. Put the fabric behind a process that holds credentials, and hand agents views.
 - **Credentials are bearer tokens.** Anyone holding one can use it until it expires or is revoked, so lifetimes should be short and transport must be confidential. Revocation is per credential (above); rotating an agent's key remains available as the blunt instrument.
-- **Tenancy is an authorisation boundary, not a physical one.** Memories carry a `tenant_id` that the exposure path and the enforcement layer refuse to cross, which holds against a bug in a ranking policy, an index query or a federation import. It holds against nothing that can read the file: one SQLite database holding several tenants is one blast radius. Where isolation has to survive a compromised process, run one store per tenant — `memory-fabric tenants` and `doctor` both say which arrangement a store is actually in.
+- **Tenancy is an authorisation boundary, not a physical one.** Memories carry a `tenant_id` that the exposure path and the enforcement layer refuse to cross, which holds against a bug in a ranking policy, an index query or a federation import. It holds against nothing that can read the file: one SQLite database holding several tenants is one blast radius. Where isolation has to survive a compromised process, run one store per tenant — `memgovfabric tenants` and `doctor` both say which arrangement a store is actually in.
 - **A tenant id is local to a store.** Nothing in the federation protocol makes `tn_acme` at one store the same customer as `tn_acme` at another, so `offer` takes the recipient's tenant explicitly. Letting a matching string decide would turn a naming coincidence into a cross-customer disclosure.
 - **No encryption at rest for the database as a whole**, as above.
 - **Contradictions are flagged, not resolved.** `conflicts.py` finds memories giving different values for one claim, by different authors, and marks them in the agent's context and in recall (which measurably reduces acting on an undetected poison). Resolving one is still a person's decision (`challenge()`, review).
-- **Freshness across processes was not guaranteed until 2026-10-16.** A running fabric folded only its own writes, so a quarantine issued from the CLI did not reach an already-running MCP server, app or dashboard until restart. Every serving, enforcing and writing entry point now catches up on the log first (`Memory Fabric.refresh`, `tests/test_cross_process_freshness.py`). A deployment running a version before that should restart long-lived processes after any retraction.
+- **Freshness across processes was not guaranteed until 2026-10-16.** A running fabric folded only its own writes, so a quarantine issued from the CLI did not reach an already-running MCP server, app or dashboard until restart. Every serving, enforcing and writing entry point now catches up on the log first (`MemGovFabric.refresh`, `tests/test_cross_process_freshness.py`). A deployment running a version before that should restart long-lived processes after any retraction.
 
 ## Principles
 - Default-deny for cross-scope sharing.
@@ -172,7 +210,7 @@ before parsing. Both sentences predated the mechanism they named.
 ## Reporting
 Report a vulnerability **privately, by email to the maintainer** listed in
 `pyproject.toml`, never in an issue or a pull request. Include the version
-(`memory-fabric --version` or `__version__`), what you did, what happened,
+(`memgovfabric --version` or `__version__`), what you did, what happened,
 and whether memory content was exposed. Do not include real credentials or
 customer data.
 

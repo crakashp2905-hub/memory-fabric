@@ -48,7 +48,7 @@ class FaultyTransport:
         self.stats = {"sent": 0, "lost": 0, "replays": 0, "replay_changed_log": 0, "replay_changed_ack": 0}
 
     def send(self, recipient: str, retraction: Any) -> Any:
-        from memory_fabric.transport import TransportError
+        from memgovfabric.transport import TransportError
 
         key = (recipient, retraction.retraction_id)
         self.attempts[key] = self.attempts.get(key, 0) + 1
@@ -67,7 +67,7 @@ class FaultyTransport:
 
 
 def run(seed: int, topology: str, fault: str) -> dict[str, Any]:
-    import memory_fabric.dispatcher as dispatcher
+    import memgovfabric.dispatcher as dispatcher
 
     rng = random.Random(f"{seed}/{topology}/{fault}")
     skew = fault in {"skew", "combined"}

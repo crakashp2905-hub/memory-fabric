@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from memory_fabric import MemoryFabric  # noqa: E402
-from memory_fabric.actions import (  # noqa: E402
+from memgovfabric import MemoryFabric  # noqa: E402
+from memgovfabric.actions import (  # noqa: E402
     EXECUTED,
     REFUSED,
     ActionGate,
@@ -23,8 +23,8 @@ from memory_fabric.actions import (  # noqa: E402
     ToolRule,
     binding_digest,
 )
-from memory_fabric.service import MemoryService  # noqa: E402
-from memory_fabric.tool_protocol import CodeModePlan, GovernedToolRuntime  # noqa: E402
+from memgovfabric.service import MemoryService  # noqa: E402
+from memgovfabric.tool_protocol import CodeModePlan, GovernedToolRuntime  # noqa: E402
 
 APPROVED_SOURCE = 'dispatch(target="pump-7", setpoint=40)'
 MUTATIONS = {

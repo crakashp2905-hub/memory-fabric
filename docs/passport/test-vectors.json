@@ -1,0 +1,1156 @@
+{
+  "audience": "store-b-test-vector",
+  "format": "mf-trust-passport-vectors/1",
+  "note": "TEST KEY ONLY. The private key below is public; never trust it.",
+  "private_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "trust": {
+    "format": "mf-passport-trust/1",
+    "keys": [
+      {
+        "issuer_id": "example-issuer",
+        "key_id": "k1",
+        "not_after_ms": null,
+        "not_before_ms": 0,
+        "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+        "revoked_at_ms": null,
+        "scopes": [
+          "federated",
+          "team"
+        ],
+        "tenants": [
+          "tn_default"
+        ]
+      }
+    ]
+  },
+  "vectors": [
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "REVOCATION_UNAVAILABLE"
+        ],
+        "status": "valid_offline"
+      },
+      "name": "valid_offline_no_revocation_list",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [],
+        "status": "valid"
+      },
+      "name": "valid_with_current_revocation_list",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": [
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [],
+          "revoked_passports": [],
+          "sequence": 1,
+          "signature": "K9deGkPJBRgPy9kAqOgxXgMPZNFzlVjjyzKipCkki9HHrciwPJwQjzfyvcsoeeJZl+4MNgta40m1n8hAtF37CA=="
+        }
+      ]
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"content\":\"Pump P-4 runs safely below 30 bar.\",\"disclosure\":{\"content\":true,\"content_permission\":\"test-permission\",\"withheld\":[\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000001\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [],
+        "status": "valid"
+      },
+      "name": "valid_with_content",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "content": "Pump P-4 runs safely below 30 bar.",
+        "disclosure": {
+          "content": true,
+          "content_permission": "test-permission",
+          "withheld": [
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000001",
+        "signature": "FVSNk9HDhqqw6cmDCXlApOc9/iZK7hVt65d6yEGStdEOy0gLfpLhuKPB3nOxSJcmG435LgJxS3mjiAQc+h4ZAw==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": [
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [],
+          "revoked_passports": [],
+          "sequence": 1,
+          "signature": "K9deGkPJBRgPy9kAqOgxXgMPZNFzlVjjyzKipCkki9HHrciwPJwQjzfyvcsoeeJZl+4MNgta40m1n8hAtF37CA=="
+        }
+      ]
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "REVOCATION_STALE"
+        ],
+        "status": "valid_offline"
+      },
+      "name": "stale_revocation_list_is_offline",
+      "now_ms": 1800007200000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": [
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [],
+          "revoked_passports": [],
+          "sequence": 1,
+          "signature": "K9deGkPJBRgPy9kAqOgxXgMPZNFzlVjjyzKipCkki9HHrciwPJwQjzfyvcsoeeJZl+4MNgta40m1n8hAtF37CA=="
+        }
+      ]
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":2}}",
+      "expected": {
+        "reasons": [
+          "BAD_SIGNATURE"
+        ],
+        "status": "invalid"
+      },
+      "name": "tampered_subject",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 2
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "EXPIRED"
+        ],
+        "status": "invalid"
+      },
+      "name": "expired",
+      "now_ms": 1800090000000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "NOT_YET_VALID"
+        ],
+        "status": "invalid"
+      },
+      "name": "not_yet_valid",
+      "now_ms": 1799999400000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"some-other-store\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000003\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "WRONG_AUDIENCE"
+        ],
+        "status": "invalid"
+      },
+      "name": "wrong_audience",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "some-other-store",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000003",
+        "signature": "pL7BklMaU1dqqUR0eSbZZrMGypQdS+799KgRv5MwPjPex44oCJKUVCvoB/v4rF//V6He755jARRQUrB8KKNMAQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "PASSPORT_REVOKED"
+        ],
+        "status": "invalid"
+      },
+      "name": "passport_revoked",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": [
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [],
+          "revoked_passports": [],
+          "sequence": 1,
+          "signature": "K9deGkPJBRgPy9kAqOgxXgMPZNFzlVjjyzKipCkki9HHrciwPJwQjzfyvcsoeeJZl+4MNgta40m1n8hAtF37CA=="
+        },
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [],
+          "revoked_passports": [
+            "pp_00000000000000000000000000000000"
+          ],
+          "sequence": 2,
+          "signature": "y3nyyIzvbHQaCB4j1hvY9iS4nfs8gCfGJ2GwTZ/9PnGfZygZadhx/JNPF1sKaYh2VjFvMA1OG18hqL/yLx6eCQ=="
+        }
+      ]
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "KEY_REVOKED"
+        ],
+        "status": "invalid"
+      },
+      "name": "issuer_key_revoked",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": [
+        {
+          "algorithm": "ed25519",
+          "format": "mf-passport-revocations/1",
+          "issued_at_ms": 1800000000000,
+          "issuer_id": "example-issuer",
+          "key_id": "k1",
+          "revoked_keys": [
+            "k1"
+          ],
+          "revoked_passports": [],
+          "sequence": 3,
+          "signature": "A4yKHSzOeyAKlx01nUBD+xwM7mSVNObrJhUi1wS13U9AJ3eBWYjGk0gXYWLz7o5LUEe/F5W9odwHgJSzit6bBw=="
+        }
+      ]
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/2\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "UNSUPPORTED_VERSION"
+        ],
+        "status": "invalid"
+      },
+      "name": "unsupported_version",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/2",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"hmac-sha256\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000000\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "ALGORITHM_NOT_ACCEPTED"
+        ],
+        "status": "invalid"
+      },
+      "name": "hmac_algorithm_refused",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "hmac-sha256",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000000",
+        "signature": "wRlzGH32oOa6JiP1QB5tLo7hLJd9HKD6WsEUR+gmxkdIUXRs0wcPtSANnHUxcZxZ4qknUYJvs6OtyYQ9cokrBQ==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"disclosure\":{\"content\":false,\"content_permission\":null,\"withheld\":[\"content\",\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000002\",\"subject\":{\"content_sha256\":\"d3bf22f00101eb7f0a373598cccb2ed9fa4900b49ecd8b56199770c206e54a51\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[],\"memory_id\":\"mem_vector_other_tenant\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_other\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "TENANT_NOT_AUTHORIZED"
+        ],
+        "status": "invalid"
+      },
+      "name": "tenant_not_authorized",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "disclosure": {
+          "content": false,
+          "content_permission": null,
+          "withheld": [
+            "content",
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000002",
+        "signature": "ZbNNTAIbgjx7jkKb9jKHmQLwpxiftNpON4DnBLRbC4j0uzoJ9lONps0uhs7gYcsqhyLP8rrLR1d4ivvfDkvsBQ==",
+        "subject": {
+          "content_sha256": "d3bf22f00101eb7f0a373598cccb2ed9fa4900b49ecd8b56199770c206e54a51",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [],
+          "memory_id": "mem_vector_other_tenant",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_other",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    },
+    {
+      "canonical": "{\"audience\":\"store-b-test-vector\",\"content\":\"Pump P-4 runs safely below 90 bar.\",\"disclosure\":{\"content\":true,\"content_permission\":\"test-permission\",\"withheld\":[\"agent_ids\",\"context\",\"structured\"]},\"expires_at_ms\":1800086400000,\"format\":\"mf-trust-passport/1\",\"issued_at_ms\":1800000000000,\"issuer\":{\"algorithm\":\"ed25519\",\"issuer_id\":\"example-issuer\",\"key_id\":\"k1\"},\"not_before_ms\":1800000000000,\"passport_id\":\"pp_00000000000000000000000000000001\",\"subject\":{\"content_sha256\":\"d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5\",\"correction_status\":{\"erased\":false,\"latest_version\":1,\"lifecycle_state\":\"active\",\"withdrawn\":false},\"derivation\":[{\"content_sha256\":\"7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c\",\"memory_id\":\"mem_vector_parent\",\"status\":\"present\",\"version\":1}],\"memory_id\":\"mem_vector_subject\",\"origin\":{\"created_by_sha256\":\"636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2\",\"federation_root\":null,\"method\":\"observed\",\"store_id\":\"store-a-test-vector\"},\"policy_digest\":null,\"receipt_refs\":[],\"recorded_at_ms\":1799999999000,\"revision\":{\"chain_digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":4},\"scope\":\"team\",\"security_class\":\"internal\",\"tenant_id\":\"tn_default\",\"type\":\"semantic\",\"valid_time\":{\"valid_from\":null,\"valid_to\":null},\"version\":1}}",
+      "expected": {
+        "reasons": [
+          "CONTENT_DIGEST_MISMATCH"
+        ],
+        "status": "invalid"
+      },
+      "name": "content_digest_mismatch",
+      "now_ms": 1800000001000,
+      "passport": {
+        "audience": "store-b-test-vector",
+        "content": "Pump P-4 runs safely below 90 bar.",
+        "disclosure": {
+          "content": true,
+          "content_permission": "test-permission",
+          "withheld": [
+            "agent_ids",
+            "context",
+            "structured"
+          ]
+        },
+        "expires_at_ms": 1800086400000,
+        "format": "mf-trust-passport/1",
+        "issued_at_ms": 1800000000000,
+        "issuer": {
+          "algorithm": "ed25519",
+          "issuer_id": "example-issuer",
+          "key_id": "k1"
+        },
+        "not_before_ms": 1800000000000,
+        "passport_id": "pp_00000000000000000000000000000001",
+        "signature": "SB83AtL+sNL3ZnGmWJEjTazRPtFQUf1y9RZxIefyBIpqKMYKOjmIXtjcNWDF1ai+Qir4uq45HrICH1YrxgpADw==",
+        "subject": {
+          "content_sha256": "d5b6767213245f15ad8133100bf6036b2a92924ae35459ced73ad8d8c14bb9b5",
+          "correction_status": {
+            "erased": false,
+            "latest_version": 1,
+            "lifecycle_state": "active",
+            "withdrawn": false
+          },
+          "derivation": [
+            {
+              "content_sha256": "7a294097fac0fa672c313d381fea7d3bf93eeebe500d6b51954c7d8e06ac9d9c",
+              "memory_id": "mem_vector_parent",
+              "status": "present",
+              "version": 1
+            }
+          ],
+          "memory_id": "mem_vector_subject",
+          "origin": {
+            "created_by_sha256": "636485868971eac5aca33c4a0e1800a8a11d980bcf0e3776b31002e2c5db91b2",
+            "federation_root": null,
+            "method": "observed",
+            "store_id": "store-a-test-vector"
+          },
+          "policy_digest": null,
+          "receipt_refs": [],
+          "recorded_at_ms": 1799999999000,
+          "revision": {
+            "chain_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "seq": 4
+          },
+          "scope": "team",
+          "security_class": "internal",
+          "tenant_id": "tn_default",
+          "type": "semantic",
+          "valid_time": {
+            "valid_from": null,
+            "valid_to": null
+          },
+          "version": 1
+        }
+      },
+      "revocations": []
+    }
+  ]
+}

@@ -1,0 +1,2498 @@
+{
+  "schema": "memory-fabric.completion-ledger.v1",
+  "spec": "docs/product/completion/CHECKLIST.md",
+  "baseline_sha": "338e759864c70320b8cf4d60ac40ac722e75321c",
+  "tasks": {
+    "CP00-01": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/governance/model_screen.py"
+      ],
+      "note": "The core declares no runtime dependencies and runs with every third-party import blocked; provider SDKs are optional extras and no core module imports a paid SDK at module level; semantic screens stay optional. A test cannot prove a future dependency will not be added, only that none is now",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore",
+        "tests/test_offline_qualification.py"
+      ],
+      "evidence": [
+        "pyproject.toml",
+        "docs/SUPPORTED_SCOPE.md"
+      ]
+    },
+    "CP00-02": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "pyproject.toml"
+      ],
+      "note": "dependencies = [] and the core runs with every third-party import blocked; the provider SDK, Postgres driver and cryptography are optional extras",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore"
+      ],
+      "evidence": [
+        "pyproject.toml"
+      ]
+    },
+    "CP00-03": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "archive"
+      ],
+      "note": "NMO is not packaged (the wheel includes only memgovfabric), no product module imports archive, research or experiments, and archive/ is excluded from lint; it is a retired subsystem, not a release prerequisite",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "evidence": [
+        "pyproject.toml",
+        "archive/README.md"
+      ]
+    },
+    "CP00-04": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/decision_router.py"
+      ],
+      "note": "Vega's advisory modes accept OFF, SHADOW and ADVISORY and refuse QUALIFIED, ON and auto (none is registered as efficacious); a SHADOW run gives the same inspection result as OFF; advice never rewrites the runtime's cause. CDM defaults to shadow, cannot be promoted without its registered evidence, and its dispatch reports are advisory and authorize no effect. Verifying an authorization receipt writes no event and changes no decision",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_vega_recovery.py",
+        "tests/test_outcome_cdm_dispatch.py",
+        "tests/test_authorization_receipt.py",
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "evidence": [
+        "labs/src/memgovfabric_labs/outcome_typed/semantic_advisory.py",
+        "labs/src/memgovfabric_labs/outcome_typed/rollout.py",
+        "docs/CONTROL_PLANE.md"
+      ]
+    },
+    "CP00-05": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "docs/INVARIANTS.md"
+      ],
+      "note": "standing constraint: every new surface reuses the existing invariants"
+    },
+    "CP00-06": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/reach.py"
+      ],
+      "note": "standing constraint: coverage/unknown reporting added per surface"
+    },
+    "CP00-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "chaos.run refuses any environment but 'sandbox' (tested for production, staging, empty and wrong-case values) and refuses outbound connections during a run",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_chaos.py",
+        "tests/test_standing_constraints.py::ChaosIsSandboxOnly"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py"
+      ]
+    },
+    "CP00-08": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "AGENTS.md"
+      ],
+      "note": "The ledger validator refuses DONE without evidence that exists, a test that exists and a verified commit that is an ancestor of HEAD. It cannot detect fabricated evidence content, which is a review matter",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "evidence": [
+        "tools/completion_ledger.py",
+        "docs/product/completion/ledger.json"
+      ]
+    },
+    "CP01-01": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "uv.lock",
+        "docs/STATUS_AT_HEAD.md"
+      ],
+      "note": "The baseline pins the main commit the programme started from and the lockfile's hash at that commit; a test checks the pin is an ancestor of HEAD and the hash matches (skipped in a shallow clone; CI's full-history jobs run it). The other inputs are located, not re-audited",
+      "tests": [
+        "tests/test_completion_baseline.py"
+      ],
+      "evidence": [
+        "docs/product/completion/BASELINE.md",
+        "uv.lock",
+        "docs/STATUS_AT_HEAD.md"
+      ],
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724"
+    },
+    "CP01-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "All 175 tasks carry a class (REUSE 35, EXTEND 27, NEW 112, DEFER 1); every REUSE and EXTEND names existing code and tools/completion_ledger.py --check fails if a named path or test does not exist. The public API surface is inventoried in docs/API_INVENTORY.json. NEW tasks name no existing code by definition",
+      "verified_sha": "074e0a20286b03d11392ea701d4e187ec48e4cbf",
+      "tests": [
+        "tests/test_completion_ledger.py"
+      ],
+      "evidence": [
+        "docs/product/completion/ledger.json",
+        "tools/completion_ledger.py",
+        "docs/API_INVENTORY.json"
+      ]
+    },
+    "CP01-03": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "archive"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §0; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-04": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/API_INVENTORY.json"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §1; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-05": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/SUPPORTED_SCOPE.md",
+        "docs/DEPLOYMENT.md"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §2; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-06": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/eventlog.py"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §3; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "src/memgovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §4; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-08": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/outbox.py"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §5; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-09": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/ACTION_RECONCILIATION.md"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §6; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP01-10": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/architecture"
+      ],
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "note": "Documented in docs/CONTROL_PLANE.md §7; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+    },
+    "CP02-01": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml"
+      ],
+      "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW §7"
+    },
+    "CP02-02": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/adapters/transcripts.py",
+        "tests/test_adapters.py"
+      ],
+      "note": "Repeated imports, explicit origins, the same external ids in two tenants, source rotation and ordinary role prompts are each tested: a flagged transcript discredits its own origin in its own tenant only and unaffected history stays retrievable and trusted. CI green on all jobs at this sha; tests unchanged since.",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_f24_isolation.py",
+        "tests/test_adapters.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/adapters/transcripts.py",
+        "docs/SECURITY_REVIEW.md"
+      ]
+    },
+    "CP02-03": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "tests/test_cli_redaction.py"
+      ],
+      "note": "A stored secret is absent from CLI stdout and record files, error paths and exceptions, dashboard API views, incident and blast-radius exports and DEBUG telemetry; controls show the secret is really stored and that the check fails with the scrubber disabled. CI green on all jobs at this sha; tests unchanged since.",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_redaction_surfaces.py",
+        "tests/test_cli_redaction.py",
+        "tests/test_personal_data_redaction.py"
+      ],
+      "evidence": [
+        "docs/SECURITY_REVIEW.md",
+        "docs/CLI.md"
+      ]
+    },
+    "CP02-04": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/independence.py",
+        "src/memgovfabric/dependence.py"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_laundering.py",
+        "tests/test_independence.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/independence.py",
+        "CHANGELOG.md"
+      ],
+      "note": "Rewording, untrusted exposure and imports cannot raise authority or corroboration; unrecognised equivalence is unknown and not counted. One policy question (authors exposed to a withdrawn premise) is open for the owner; it does not change this behaviour. CI green on all 43 jobs at this sha."
+    },
+    "CP02-05": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/actions.py",
+        "docs/ACTION_GRANT_BINDING.md"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_action_contract.py"
+      ],
+      "evidence": [
+        "docs/ACTION_GRANT_BINDING.md"
+      ],
+      "note": "Exact-action grants, voiding by a corrected premise, use-once across restarts, approval scope and ambiguity of external effects are tested. CI green on all 43 jobs at this sha."
+    },
+    "CP02-06": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/outbox.py",
+        "src/memgovfabric/correction.py"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_correction_paths.py",
+        "tests/test_restore_erasure_reconciliation.py"
+      ],
+      "evidence": [
+        "docs/RUNBOOKS.md",
+        "CHANGELOG.md"
+      ],
+      "note": "Correction survives restore from a pre-correction backup (erasure ledger format 2) and concurrent or cross-process corrections. CI green on all 43 jobs at this sha."
+    },
+    "CP02-07": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/governance/erasure.py"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_erasure_surfaces.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "evidence": [
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md",
+        "CHANGELOG.md"
+      ],
+      "note": "Erasure checked across exports, show, lineage, search and the ledger; derived conclusions are listed for review, not silently erased; backups only within documented custody limits. CI green on all 43 jobs at this sha."
+    },
+    "CP02-08": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/tenancy.py",
+        "src/memgovfabric/oidc.py"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_tenancy.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_permissions.py",
+        "tests/test_access_matrix.py",
+        "tests/test_credential_rotation_actions.py",
+        "tests/test_key_rotation_drill.py",
+        "tests/test_enforcement_tenant.py",
+        "tests/test_fail_closed.py"
+      ],
+      "evidence": [
+        "docs/DEPLOYMENT.md",
+        "docs/SECURITY_REVIEW.md"
+      ],
+      "note": "Tenant binding (wrong tenant refused, foreign ids opaque), least privilege by role, revocation at the next call and during an action retry, key rotation and drill, per-tenant file and key isolation, and fail-closed protected actions are each tested. CI green on all 43 jobs at this sha; tests unchanged since."
+    },
+    "CP02-09": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/AGENT_SCALE_BENCHMARK.md"
+      ],
+      "note": "Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered",
+      "tests": [
+        "tests/test_p12b_api_load.py"
+      ],
+      "evidence": [
+        "research/results/cp02-09-api-load.md",
+        "research/results/cp02-09-api-load.json"
+      ]
+    },
+    "CP02-10": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        ".github/workflows/ci.yml",
+        "deploy/helm"
+      ],
+      "verified_sha": "",
+      "tests": [
+        "tests/test_capability_registry.py"
+      ],
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "note": "CI builds the wheel and sdist, installs both into fresh environments and runs Python 3.11-3.13 on Linux, macOS and Windows with Postgres and crypto jobs; a tag-to-tag migration, Docker/Helm install and rollback run are not recorded as executed"
+    },
+    "CP02-11": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/product/CAPABILITY_REGISTRY.md",
+        "README.md"
+      ],
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "tests": [
+        "tests/test_capability_registry.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "evidence": [
+        "product/capabilities.json",
+        "docs/CONTROL_CENTER.md"
+      ],
+      "note": "README, claims, registry and Control Center limits reconciled by tools/check_product_claims.py and tests. CI green on all 43 jobs at this sha."
+    },
+    "CP02-12": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+      ],
+      "blocked_on": "package name, license and publisher ownership need the owner's decision"
+    },
+    "CP03-01": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/contract.py",
+        "docs/SCANNER.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Coverage"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/adapters.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic_rules_are_exact_on_every_provider",
+        "tests/test_scanner.py::Native",
+        "tests/test_scanner.py::Postgres"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "jsonl, sqlite, postgres (tested live against PostgreSQL 16; CI postgres job runs it), native"
+    },
+    "CP03-03": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "read-only open modes and the fingerprint tripwire are done and tested; the scanner recommends, but cannot itself require, a tenant-scoped read-only credential",
+      "tests": [
+        "tests/test_scanner.py"
+      ]
+    },
+    "CP03-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "checkpoint/resume, incremental reuse, stable ids, rate limit, cancel and deadline done; memory is bounded in --spill mode (peak RSS 224 MB at both 100k and 1M records, versus 349 MB and 1816 MB in memory) and a spilled scan finds exactly the findings an in-memory scan finds (tests/test_scanner.py). Spill is opt-in: the default mode's memory still grows with record count",
+      "tests": [
+        "tests/test_scanner.py"
+      ],
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668",
+      "evidence": [
+        "docs/SCANNER_THROUGHPUT.md",
+        "research/results/cp03-scanner-throughput-spill.json",
+        "research/results/cp03-scanner-throughput-memory.json"
+      ]
+    },
+    "CP03-05": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/lifecycle.py",
+        "src/memgovfabric/auditor.py",
+        "src/memgovfabric/governance/sensitive.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/scanner/detectors.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic_rules_are_exact_on_every_provider"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-06": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/conflicts.py",
+        "src/memgovfabric/freshness.py",
+        "src/memgovfabric/governance/injection.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/scanner/detectors.py",
+        "src/memgovfabric/scanner/findings.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_heuristic_rules_at_their_measured_values",
+        "tests/test_scanner.py::KnownAnswers::test_heuristic_findings_are_never_verified"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-07": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/context_receipt.py"
+      ],
+      "note": "Decision records and reliance edges are read from the log; MF-DEP-001 reports recorded exposures and a reliance edge names the decision; where a source records no decisions the scanner reports 'reliance unknown, not safe' (MF-COV-002) instead of treating absence as safety. Tested with and without decision records. CI green on all jobs at this sha; unchanged since.",
+      "tests": [
+        "tests/test_scanner.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memgovfabric/scanner/adapters.py",
+        "src/memgovfabric/scanner/detectors.py",
+        "docs/SCANNER.md"
+      ]
+    },
+    "CP03-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/findings.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-09": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/triage.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Triage"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-10": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/observability/server.py"
+      ],
+      "note": "HTML, JSON, text and SARIF reports (redacted by test) plus a Health scan view with severity, kind, rule and status filters, a completeness header, and per-finding evidence, related findings and triage history; the view is read-only and shows the command that changes a status. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
+      "tests": [
+        "tests/test_scanner.py",
+        "tests/test_scan_view.py",
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memgovfabric/observability/scan_view.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/SCANNER.md",
+        "docs/CONTROL_CENTER.md"
+      ]
+    },
+    "CP03-11": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/cli.py",
+        "docs/CLI.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Cli::test_exit_codes"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP03-12": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/scanner/fixtures.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_negatives_are_not_flagged",
+        "tests/test_scanner.py::Cli::test_scan_fixture_is_the_no_setup_first_report"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "planted labels on jsonl and sqlite (and postgres in CI); MF-INJ-001 measured at precision 0.71"
+    },
+    "CP03-13": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "benchmarks/scanner_throughput.py",
+        "research/results/cp03-scanner-throughput.json",
+        "docs/SCANNER_THROUGHPUT.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::ResumeAndIncremental::test_cancel_then_resume_matches_a_full_scan"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-01": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/lineage.py",
+        "src/memgovfabric/context_receipt.py",
+        "src/memgovfabric/decision_records.py",
+        "src/memgovfabric/federation.py",
+        "src/memgovfabric/action_receipt.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity",
+        "tests/test_blast_radius.py::Impact::test_the_tiers"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "reads lineage parents, copies, exposure decisions, citations, action gate/execution, shares, retractions and decision edges from the event log; nodes are (store, tenant, kind, id)"
+    },
+    "CP04-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity::test_unknown_edge_kinds_are_rejected",
+        "tests/test_blast_radius.py::Impact::test_the_tiers"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_the_tiers",
+        "tests/test_blast_radius.py::Impact::test_unknown_is_never_empty_and_names_the_peer"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "revision snapshot = the impact digest, rechecked by check_fresh"
+    },
+    "CP04-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-06": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/correction.py",
+        "src/memgovfabric/reach.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_the_tiers",
+        "tests/test_blast_radius.py::Impact::test_the_affected_records_are_what_the_correction_does"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "Affected (recorded dependency), potentially affected (observed) and unknown are separate lists; with a gateway store, copies delivered to an external provider join the radius and provider paths the gateway cannot observe are listed as unknown; offline peers are listed. Without a gateway store the result says provider copies were not checked. CI green on all jobs at this sha; code and tests unchanged since.",
+      "tests": [
+        "tests/test_blast_radius.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py",
+        "docs/INCIDENTS.md",
+        "docs/GATEWAY.md"
+      ]
+    },
+    "CP04-08": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/correction.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_a_late_event_makes_the_preview_stale",
+        "tests/test_blast_radius.py::Impact::test_impact_is_read_only"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-09": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/observability/static"
+      ],
+      "note": "Blast radius view: SVG graph (solid proven, dashed observed, dotted inferred; red ring for not active), confidence filters, keyboard-operable node click for evidence and re-rooting, a prioritized review queue and a redacted JSON export; the CLI `blast-radius` gives the same JSON. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
+      "tests": [
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py",
+        "tests/test_redaction_surfaces.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memgovfabric/observability/static/dashboard.html",
+        "src/memgovfabric/observability/control.py",
+        "docs/CONTROL_CENTER.md",
+        "docs/INCIDENTS.md"
+      ]
+    },
+    "CP04-10": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal::test_matches_the_reference_on_random_graphs",
+        "tests/test_blast_radius.py::Traversal::test_diamond_visits_the_shared_child_once",
+        "tests/test_blast_radius.py::Traversal::test_a_cycle_terminates_and_is_reported",
+        "tests/test_blast_radius.py::Impact::test_a_deleted_descendant_is_not_counted_as_affected",
+        "tests/test_blast_radius.py::Impact::test_a_late_event_makes_the_preview_stale"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP04-11": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "benchmarks/blast_radius_fanout.py",
+        "research/results/cp04-blast-radius-fanout.json",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal::test_unbounded_traversal_is_refused"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-01": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/response.py",
+        "src/memgovfabric/incident.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py",
+        "docs/INCIDENTS.md",
+        "docs/SPEC.md"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Deduplication"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py",
+        "src/memgovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-05": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/correction.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Safety::test_a_stale_preview_is_refused_per_memory",
+        "tests/test_incidents.py::Safety::test_mass_quarantine_needs_a_second_principal"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-06": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/outbox.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "peer corrections go through the existing retraction outbox; the independent branch stays usable"
+    },
+    "CP05-07": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/actions.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "execution-time refusal is the existing ActionGate; executed actions are labelled, never reported as reversed"
+    },
+    "CP05-08": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/authority.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "replacement is a candidate with auto_activate=False"
+    },
+    "CP05-09": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/CAUSAL_REPLAY_API.md"
+      ],
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-10": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-11": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Safety::test_a_retried_step_is_recorded_once",
+        "tests/test_incidents.py::Safety::test_a_crash_mid_workflow_replays_from_the_log",
+        "tests/test_incidents.py::Lifecycle::test_false_alarm_close_and_reopen"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP05-12": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/observability/incident_export.py"
+      ],
+      "note": "Incident view with a timeline from the log, a waiting-on-a-person approval queue, a downloadable redacted evidence report and an optional webhook; operator notes are recorded with `incidents note` (the dashboard is read-only by design and shows the command, so notes are not typed into the page) and appear in the timeline. CI green on all jobs, including the browser job, at this sha; the dashboard code and tests are unchanged since.",
+      "tests": [
+        "tests/test_incidents.py",
+        "tests/test_incident_view.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "evidence": [
+        "src/memgovfabric/observability/incident_view.py",
+        "src/memgovfabric/observability/incident_export.py",
+        "docs/INCIDENTS.md",
+        "docs/CONTROL_CENTER.md"
+      ]
+    },
+    "CP05-13": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "Incident metrics measured across a seeded scenario set of 30 incidents (seed 20261401): 30/30 closed, 0 independent memories withdrawn, 30/30 stale actions refused, 30/30 valid allowed. This is a scenario set, not a pilot; times are store time with no human think time.",
+      "tests": [
+        "tests/test_incidents.py",
+        "tests/test_cp05_incident_scenarios.py"
+      ],
+      "verified_sha": "0f290eaabf3f96e20dcd0b6e22e85abefa6187f2",
+      "evidence": [
+        "experiments/cp05_incident_scenarios.py",
+        "research/results/cp05-incident-scenarios.json",
+        "tests/test_cp05_incident_scenarios.py",
+        "docs/INCIDENTS.md"
+      ]
+    },
+    "CP05-14": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP06-01": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/providers.py",
+        "src/memgovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::ContractObjects",
+        "tests/test_gateway_qdrant.py::QdrantAdapter"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP06-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py",
+        "src/memgovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_enforce_is_refused_without_required_capabilities",
+        "tests/test_gateway_qdrant.py::QdrantAdapter::test_declares_what_it_supports_and_not_cas"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP06-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "native local SQLite, Qdrant (1.15.x), then Mem0 (mem0ai 2.2.x over Qdrant), Zep/Graphiti (graphiti-core 0.32.x on FalkorDB, episode layer only: no LLM extraction, lexical search) and Letta (self-hosted server 0.16.x archival memory; update emulated, not atomic), each with its own version-pinned operation matrix in GATEWAY.md; the full gateway contract passes against each real provider in its own CI job (qdrant, mem0, graphiti, letta), and each job fails on any skip. Not covered: Zep Cloud, Mem0 Platform, Letta Cloud",
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract",
+        "tests/test_gateway_mem0.py::Mem0Contract",
+        "tests/test_gateway_graphiti.py::GraphitiContract",
+        "tests/test_gateway_letta.py::LettaContract"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memgovfabric/gateway/mem0_provider.py",
+        "src/memgovfabric/gateway/graphiti_provider.py",
+        "src/memgovfabric/gateway/letta_provider.py",
+        "deploy/letta/server-0.16.8.txt",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    "CP06-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "tests/gateway_contract.py",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway.py",
+        "tests/test_gateway_qdrant.py"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "real-provider run: Qdrant 1.15.1 server, CI job `qdrant` fails on any skip"
+    },
+    "CP06-05": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/agent_api.py",
+        "src/memgovfabric/observability/auth.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "contract tests: test_caller_cannot_set_authority_or_tenant, test_revoked_credentials_are_refused, test_tenants_cannot_read_or_change_each_other"
+    },
+    "CP06-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_screened_write_is_not_forwarded_in_enforce",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "contract tests: test_write_read_correct_reconcile_workflow"
+    },
+    "CP06-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_provider_down_fails_protected_actions_closed",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "no read cache: every hit is re-checked against the ledger; contract tests: test_out_of_band_and_stale_copies_are_withheld_in_enforce, test_protected_action_on_stale_evidence_refuses"
+    },
+    "CP06-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "update/delete, derived contest, duplicate requests, durable outbox, bounded retries and dead-letter; reconciliation view: dashboard gateway tab over a read-only snapshot (needs attention, per-namespace last reconcile, the command that acts on each), CLI/HTTP reconcile and retry with an operator credential",
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_serving.py::Snapshot",
+        "tests/test_gateway_serving.py::Cli"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memgovfabric/gateway/serving.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "src/memgovfabric/gateway/cli.py",
+        "docs/GATEWAY.md"
+      ]
+    },
+    "CP06-09": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "at-least-once with idempotent upserts; exactly-once is not claimed"
+    },
+    "CP06-10": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "contract tests: test_mode_change_needs_an_administrator_and_is_audited"
+    },
+    "CP06-11": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_incomplete_reconcile_says_so",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "note": "contract tests: test_mode_change_needs_an_administrator_and_is_audited"
+    },
+    "CP06-12": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/actions.py"
+      ],
+      "note": "MemoryGateway.authorize_action runs the gateway's exact-version check on the certificate's evidence, then ActionGate.authorize; refuses a gate over another fabric or a certificate from another agent/tenant; contract test passes on local providers and real Qdrant 1.15.1 (CI qdrant). Direct tool calls are documented as outside coverage (GATEWAY.md, Coverage)",
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "src/memgovfabric/gateway/gateway.py",
+        "docs/GATEWAY.md"
+      ]
+    },
+    "CP06-13": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/mcp",
+        "src/memgovfabric/integrations"
+      ],
+      "note": "HTTP API and MCP (stdio) surfaces for the gateway, the gateway CLI, and examples/gateway_http_mcp.py covering success and coded refusals; run from the installed wheel by tools/fresh_machine.py, which also checks a CLI refusal's exit code and message",
+      "tests": [
+        "tests/test_gateway_serving.py::Http",
+        "tests/test_gateway_serving.py::Mcp",
+        "tests/test_gateway_serving.py::Cli",
+        "tests/test_examples_run.py"
+      ],
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "evidence": [
+        "src/memgovfabric/gateway/serving.py",
+        "examples/gateway_http_mcp.py",
+        "tools/fresh_machine.py",
+        "docs/GATEWAY.md"
+      ]
+    },
+    "CP06-14": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "benchmarks/gateway_latency.py",
+        "research/results/cp06-gateway-latency.json",
+        "docs/GATEWAY_LATENCY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LatencyBenchmark"
+      ],
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf"
+    },
+    "CP07-01": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "versioned bundle schema (memory-fabric.policy/1) for provenance, independent origins, source trust, validity, scope, retention, tools and approvals",
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-02": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/rulebook.py",
+        "src/memgovfabric/presets.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "bundles compile to the existing ActionPolicy and store settings; the gate stays the one authorization engine; each preset template compiles to the hard-coded preset",
+      "tests": [
+        "tests/test_policy_code.py::Equivalence",
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "unknown fields, wrong types, bad durations, duplicate keys and any attempt to weaken a hard invariant are refused with a machine-readable code; the loader runs no code",
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "deny-overrides precedence, grants intersect, a tenant bundle cannot loosen a global one; order-independent, explain names the deciding bundle",
+      "tests": [
+        "tests/test_policy_code.py::DenyOverrides"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "dry-run, directional diff, simulation replaying recorded gate decisions, and promotion only by an approver other than the proposer, with an explicit acknowledgement for loosening",
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::WithTheGate::test_simulation_replays_recorded_decisions_under_a_new_policy"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "gate decisions carry the policy id/digest; a policy change voids pending grants",
+      "tests": [
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "tenant-scoped bundles, revision history, rollback as a new approved revision, expiry that fails closed, HMAC-signed activations verified on read, migration of hand-built policies; no executable code",
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::Equivalence"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-08": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "CLI (template, validate, diff, propose, approve, reject, rollback, show, explain, history), simulation via the API, shipped template examples and machine-readable refusal codes are done. The dashboard tab is read-only: it shows the active policy, revisions and explanations but is not an editor. Editing is via CLI/API only",
+      "tests": [
+        "tests/test_policy_code.py::CommandLine",
+        "tests/test_policy_code.py::DashboardView",
+        "tests/test_policy_code.py::Examples"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP07-09": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "conflicting rules, stale grants, malformed input, privilege escalation (approver as actor, loosening), rollback, tamper, and equivalence to the existing presets",
+      "tests": [
+        "tests/test_policy_code.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/policy_code.py",
+        "src/memgovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ]
+    },
+    "CP08-01": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "benchmarks",
+        "experiments"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reusable scenario runner with explicit seeds, frozen config digest, recorded versions and a bounded operation/time budget",
+      "tests": [
+        "tests/test_chaos.py::Reproducibility",
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "runs only with --environment sandbox, synthetic identities and simulated tools; outbound connections are refused for the run",
+      "tests": [
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "12 fault scenarios plus a benign control: incorrect memory, delayed correction, copy amplification, conflicting sources, withdrawal, partition, restart, model change, stale context, source compromise, storage failure, provider timeout",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "each scenario has invariants checked by an outcome oracle independent of the arm under test, a benign control and a recovery path",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios",
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "ordinary retrieval, manual governance, fabric observe-only and fabric enforce run on the same seeded world, tools and budgets",
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios::test_the_arms_see_the_same_world"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reports carry event traces, a reproduction recipe, correction completeness, false-block rate, stale-action rate, latency and time-to-recovery distributions",
+      "tests": [
+        "tests/test_chaos.py::Reproducibility::test_the_report_records_versions_and_a_trace"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "memgovfabric chaos run --scenario ... --environment sandbox; exit 0 pass, nonzero fail or inconclusive; JSON resilience report",
+      "tests": [
+        "tests/test_chaos.py::CommandLine"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "bounded declarative scenario schema with limits; no code in scenarios",
+      "tests": [
+        "tests/test_chaos.py::Authoring"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-09": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "every protection weakening (gate off, no propagation, no re-verify, audit optional) is detected; an insensitive oracle makes the run inconclusive (matrix at 9294c3e0)",
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP08-10": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "verdicts are pass/fail/inconclusive per scenario and arm; negative and inconclusive results are reported; no aggregate safety score exists",
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "evidence": [
+        "src/memgovfabric/chaos.py",
+        "src/memgovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ]
+    },
+    "CP09-01": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/history.py",
+        "src/memgovfabric/history_query.py",
+        "src/memgovfabric/context_receipt.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "reconstructs a context bundle or gated action from the event log, receipts and decision records at its log position",
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-02": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "docs/BITEMPORAL_HISTORY.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "log sequence, event time and valid time are reported separately; late events and skew are reported, not reordered",
+      "tests": [
+        "tests/test_time_machine.py::Clocks"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "evidence available, exposed and omitted (with reason codes), policy id, authorization and linked outcome",
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "compare names each recorded dependency that changed since (correction, withdrawal, policy)",
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "input digest over the replay inputs; erased or missing inputs mark the decision NON_REPLAYABLE and nothing is invented",
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "factual reconstruction is deterministic across reopen; counterfactual is labelled HYPOTHETICAL, writes nothing and calls no tool; CDM is not involved",
+      "tests": [
+        "tests/test_time_machine.py::AcrossReopen",
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "timeline, before/after compare and a redacted export; another tenant cannot learn a decision exists",
+      "tests": [
+        "tests/test_time_machine.py::Timeline",
+        "tests/test_time_machine.py::CommandLine",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP09-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "corrections, deletion/erasure, clock changes, missing artifacts and reopen tested; erased content is never restored and no live tool runs. Replay across a schema upgrade is covered only by reopen at the same schema version",
+      "tests": [
+        "tests/test_time_machine.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/time_machine.py",
+        "src/memgovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ]
+    },
+    "CP10-01": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/branching.py",
+        "docs/BRANCHES.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "proposals over the existing branch/commit/merge: id, base revision, scope, changes, evidence",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "one view with diff, merge preview, contradicting main memories, affected recorded decisions, authority and blockers",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "only named reviewers approve; proposer and commit authors cannot; a branch without independent reviewers cannot be proposed",
+      "tests": [
+        "tests/test_memory_prs.py::SeparationOfDuties"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-04": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/branching.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "approvals sign the preview digest and go stale when branch, main or resolutions change; content conflicts need explicit take_branch/keep_main",
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-05": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/branching.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "an unmerged proposal changes neither retrieval nor action evidence",
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "merge goes through the normal branch merge write path once; a merge the registry missed is recovered on retry, not repeated",
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "rejection, comments, requested changes, expiry and revert are appended hash-chained records; revert compensates with new events",
+      "tests": [
+        "tests/test_memory_prs.py::Lifecycle"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP10-08": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "CLI (pr open/show/review/resolve/merge/close/revert/list) and SDK; concurrent proposals, stale approvals, unauthorized reviewers and erased dependencies are tested. Not done: no dashboard view, and notification is an in-process callback only (no webhook/email)",
+      "tests": [
+        "tests/test_memory_prs.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/memory_prs.py",
+        "src/memgovfabric/memory_prs_cli.py",
+        "src/memgovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ]
+    },
+    "CP11-01": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/observability/static"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "the existing Control Center graph tab gains a tenant-scoped exposure and provenance panel (/api/agent-map); no separate graph engine",
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage::test_the_dashboard_route_is_tenant_scoped"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "agents, sources, memories, decisions, peer stores and gateway provider namespaces from recorded events",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "views by memory/agent/source/decision with tenant, time, lifecycle and policy filters, search and bounded drill-down",
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "origin roots, copies, independent origins, stale, conflicting and withdrawn records, undecided decisions, and unknown paths after a memory left the store",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "edges carry basis recorded/permission/unknown; the map states it knows nothing of model state",
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge::test_exposure_permission_and_model_state_stay_distinct"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "graph revision with incremental refresh from a revision, provenance links, filters, redacted export, and a keyboard-operable table view (native buttons, labelled form, live regions)",
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds",
+        "tests/test_knowledge_map.py::Leakage"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP11-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "no other tenant's ids, labels, counts, edges or search results in pages, drill-down or export; server-side paging (500/page) and bounded neighbours",
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage",
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "evidence": [
+        "src/memgovfabric/knowledge_map.py",
+        "src/memgovfabric/observability/server.py",
+        "src/memgovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ]
+    },
+    "CP12-01": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "mf-trust-passport/1 envelope: content digest, origin, issuer, tenant/scope, log revision, validity, derivation refs, policy digest, decision refs, correction status",
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-02": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/receipts.py",
+        "src/memgovfabric/certificates.py",
+        "docs/CRYPTOGRAPHY.md"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "canonical JSON (sorted, compact, no floats); Ed25519 via the cryptography package; HMAC receipts stay local and an HMAC algorithm is refused",
+      "tests": [
+        "tests/test_passport.py::Envelope",
+        "tests/test_passport.py::Verify"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "trust store of issuer keys per tenant/scope, key windows for rotation, expiry, local and issuer-signed key revocation, signed passport revocation lists, audience binding, replay guard",
+      "tests": [
+        "tests/test_passport.py::Verify",
+        "tests/test_passport.py::Import",
+        "tests/test_passport.py::Files"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "no content or agent ids by default; content only under a named permission; restricted, withdrawn and erased content never exported",
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "integrity, issuer authorization, validity, audience, tenant/scope and revocation checked independently; offline verification returns valid_offline with the freshness disclosed",
+      "tests": [
+        "tests/test_passport.py::Verify"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "imports arrive quarantined as unverified claims; nothing is written on refusal; a signature confers no authority",
+      "tests": [
+        "tests/test_passport.py::Import"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP12-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "JSON schema, 14 test vectors, CLI keygen/issue/verify/import/revoke/trust, and a two-instance file-only example in separate processes. External interoperability is unqualified: only this implementation has verified the vectors",
+      "tests": [
+        "tests/test_passport.py::Vectors",
+        "tests/test_passport.py::Schema",
+        "tests/test_passport.py::Interop"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json",
+        "experiments/passport_interop.py",
+        "tools/gen_passport_vectors.py"
+      ]
+    },
+    "CP12-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "tampering, replay, expiry, revoked issuer key and passport, cross-tenant substitution, unsupported versions and erased content references",
+      "tests": [
+        "tests/test_passport.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/passport.py",
+        "src/memgovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ]
+    },
+    "CP13-01": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "one onboarding flow initialize, scan, import, inspect, preview correction, recover, verify, executed by its test. A scan that read no row was exiting 0; fixed. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_onboarding.py",
+        "tests/test_scanner.py::HostileImports::test_a_scan_that_read_no_record_is_not_clean"
+      ],
+      "evidence": [
+        "docs/ONBOARDING.md"
+      ]
+    },
+    "CP13-02": {
+      "status": "DONE",
+      "class": "REUSE",
+      "reuses": [
+        "src/memgovfabric/observability/control.py"
+      ],
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "Control Center has overview, findings, incidents, graph, decisions, policies, providers and audit views; new Audit log tab; research is not offered as product features (capabilities tab). CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ]
+    },
+    "CP13-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "header strip with tenant selector, gateway observe/enforce mode, provider coverage, outstanding corrections; unknown states stated; loading and error states per view. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ]
+    },
+    "CP13-04": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/demo.py",
+        "src/memgovfabric/tour.py"
+      ],
+      "evidence": [
+        "examples/flagship_incident.py",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_flagship_incident.py::Flagship",
+        "tests/test_examples_run.py"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "note": "synthetic maintenance policy: scanner finding, incident, containment, gateway reconcile, stale action refused while an unrelated one passes, offline peer pending until it acknowledges; bare-provider arm scored with the same counters; Time Machine step not built"
+    },
+    "CP13-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "note": "Every response carries X-Request-Id (supplied valid id echoed, else minted) on dashboard, agent API, gateway and transport; pagination documented. CI green on all jobs at this sha.",
+      "tests": [
+        "tests/test_request_id.py"
+      ],
+      "evidence": [
+        "docs/ERROR_CONTRACT_MATRIX.md",
+        "src/memgovfabric/request_id.py"
+      ]
+    },
+    "CP13-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "note": "CLI forget/quarantine/erase/share refuse a placeholder actor and write nothing; read-only commands write no events. CI green on all jobs at this sha.",
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/cli.py"
+      ]
+    },
+    "CP13-07": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "Chromium test covers 401/405 from the server, keyboard, accessible names, redaction and phone-width layout (it found and fixed real overflow bugs). Not tested: a real screen reader, browsers other than Chromium, and role-based restrictions (the server has no roles; the view selector unlocks nothing). CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_control_center_browser.py"
+      ],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ]
+    },
+    "CP13-08": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "note": "first-incident tutorial docs/FIRST_INCIDENT.md; every command on it is executed in order by its test; migration, provider table, deployment and troubleshooting docs already existed. CI at 9dc5dee1: 42 of 43 jobs passed; fresh-machine (macos-latest) was never run (runner not acquired, capacity), and passed on the adjacent commits 0a2192de, be466758 and 11d1a798.",
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "evidence": [
+        "docs/FIRST_INCIDENT.md",
+        "docs/MIGRATION.md",
+        "docs/GATEWAY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/TROUBLESHOOTING.md"
+      ]
+    },
+    "CP13-09": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs unfamiliar external developers; AI walkthroughs do not count"
+    },
+    "CP14-01": {
+      "status": "DONE",
+      "class": "EXTEND",
+      "reuses": [
+        "SECURITY.md"
+      ],
+      "evidence": [
+        "SECURITY.md",
+        "tests/test_gateway_qdrant_transport.py",
+        "src/memgovfabric/scanner/adapters.py"
+      ],
+      "tests": [
+        "tests/test_threat_model.py::ThreatTable",
+        "tests/test_gateway_qdrant_transport.py::Redirects",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey",
+        "tests/test_scanner.py::HostileImports",
+        "tests/test_security_ast_scan.py"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "note": "SECURITY.md GW1-GW11; review found and fixed redirect key replay, URL credentials in the audit, plaintext key, unbounded responses, and a RecursionError that aborted scans; gaps (one provider credential for all tenants, egress not restricted, no change feed) stated"
+    },
+    "CP14-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "src/memgovfabric/gateway/tenants.py",
+        "src/memgovfabric/gateway/qdrant.py",
+        "SECURITY.md",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway_tenants.py::Routing",
+        "tests/test_gateway_tenants.py::QdrantTenantContract",
+        "tests/test_gateway_tenants.py::Egress",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey"
+      ],
+      "note": "TenantProviders: one provider and credential per tenant; Qdrant JWT scoped to the tenant's collection (403 elsewhere, measured on 1.15.1 with jwt_rbac); rotate/revoke (fails closed)/restore per tenant; no credential in repr, info, audit, coverage or outbox. A provider connects only to its configured host (redirects refused) and allowed_hosts is an egress allowlist; process-wide egress stays a deployment control. CI qdrant job runs the full contract on scoped tokens, 0 skips. SECURITY.md GW12"
+    },
+    "CP14-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "Payload, write-quota, federation-budget and JSON-nesting limits; per-agent rate buckets that a noisy agent cannot spend on another's behalf; an atomic non-blocking worker budget (never over-grants under 64 racing threads) that answers 503 at once and recovers; a client that disconnects mid-body gives its worker back. There is no queue by design: overload is refused, not queued",
+      "tests": [
+        "tests/test_limits.py",
+        "tests/test_request_shape_limits.py",
+        "tests/test_overload.py",
+        "tests/test_operational_budgets.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/limits.py",
+        "src/memgovfabric/agent_api.py"
+      ],
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668"
+    },
+    "CP14-04": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_cipher.py",
+        "tests/test_crypto_profile.py",
+        "tests/test_backup_custody.py",
+        "tests/test_backup_restore_qualification.py",
+        "tests/test_backup_runbook.py",
+        "tests/test_erasure_key_destroy.py",
+        "tests/test_restore_erasure_reconciliation.py",
+        "tests/test_retention_boundaries.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "evidence": [
+        "docs/CRYPTOGRAPHY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md"
+      ],
+      "note": "Encrypted storage and its production profile, key storage kept outside the database, backup integrity and restore (checkpoint comparison), retention boundaries, erasure by key destruction, and reconciliation after a crash at the post-commit eviction boundary are each tested. Keys live in files or the environment; no external KMS or HSM is exercised. CI green on all jobs at this sha; tests unchanged since."
+    },
+    "CP14-05": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "every agent-API and gateway operation is tested with no, forged and revoked credentials (tests/test_public_path_credentials.py); every dashboard route (read from the server's source) with no credential, a wrong bearer, a wrong cookie, a foreign Host and a foreign Origin, plus write methods (tests/test_dashboard_credential_grid.py); the federation transport requires a body signature on every endpoint, including reconcile, which had trusted a claimed store id until a probe found it (tests/test_transport_auth.py, tests/test_federation_reconcile_auth.py); MCP binds one agent at launch, so its grid is identity-shaped arguments: none changes an outcome, and every write is by the bound agent and private (tests/test_mcp_identity_grid.py, with a mutation that honours agent_id caught). Each has a good-credential control and leaves the log unchanged on refusal. Limits: the federation grid is per endpoint, not a generated operation-by-credential matrix, and a signed federation request can be replayed by whoever captured it (metadata only; TLS gives confidentiality)",
+      "tests": [
+        "tests/test_public_path_credentials.py",
+        "tests/test_dashboard_credential_grid.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_access_matrix.py",
+        "tests/test_transport_auth.py",
+        "tests/test_federation_reconcile_auth.py",
+        "tests/test_mcp_identity_grid.py"
+      ],
+      "evidence": [
+        "docs/API_INVENTORY.json"
+      ],
+      "verified_sha": "9c7a536fd69df0607e3f46a5b1e7e08b3468ec01"
+    },
+    "CP14-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "note": "Provider faults, duplicate deliveries, federation partitions, stale approvals and crashes covered by existing tests; disk exhaustion, restart during a correction (a real killed child, inside and after correction.apply) and clock skew (a backward jump reorders nothing; expiry follows the verifying clock, and a clock set back extends a credential's life, a stated limit closed by revocation) are now asserted",
+      "tests": [
+        "tests/test_disk_exhaustion.py",
+        "tests/test_gateway.py",
+        "tests/test_federation_faults.py",
+        "tests/test_action_fence_typed.py",
+        "tests/test_multiprocess_crash.py",
+        "tests/test_correction_restart.py",
+        "tests/test_clock_skew.py"
+      ],
+      "evidence": [
+        "docs/CRASH_BOUNDARY_MATRIX.md"
+      ],
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668"
+    },
+    "CP14-07": {
+      "status": "IN_PROGRESS",
+      "class": "EXTEND",
+      "reuses": [
+        "src/memgovfabric/observability/metrics.py"
+      ],
+      "note": "store metrics cover operations, corrections, refusals, actions and withdrawals (tests/test_metrics.py); the gateway now exports provider health, outbox depth, staleness, coverage counts and per-operation request latency without content or ids (tests/test_gateway_metrics.py); agent-API request latency and scanner coverage are not yet exported",
+      "tests": [
+        "tests/test_metrics.py",
+        "tests/test_gateway_metrics.py"
+      ],
+      "evidence": [
+        "src/memgovfabric/observability/metrics.py",
+        "src/memgovfabric/gateway/serving.py"
+      ]
+    },
+    "CP14-08": {
+      "status": "NOT_STARTED",
+      "class": "EXTEND",
+      "reuses": [
+        "docs/DEPLOYMENT.md"
+      ],
+      "note": "drills on actual staging infrastructure are external"
+    },
+    "CP14-09": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "evidence": [
+        "tools/sbom.py",
+        "research/results/cp16-03-artifact-qualification.json",
+        "uv.lock"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "note": "SBOM from uv.lock (106 components, 0 required), pinned lock, unsigned SLSA provenance in the release bundle, findings triage via tools/security_scan_triage.py and the CodeQL triage; artifact signing not done: needs a publisher signing identity from the owner"
+    },
+    "CP14-10": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "independent security assessment (O7); internal AI review is not independent"
+    },
+    "CP15-01": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; provider-plus-Fabric and provider-native-feature arms beyond the simulated one are not built",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-02": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-03": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; false blocking is measured on benign episodes (0.000 for every baseline), cost of governance is not",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-04": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; protocol and thresholds are not frozen because the baseline run showed no headroom",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-05": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-06": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; deterministic evaluator and paired bootstrap are in the harness; no held-out confirmatory run",
+      "tests": [
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "experiments/cp15_comparison.py",
+        "research/results/cp15-baselines.json",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "tests": [
+        "tests/test_hard_fixture_gates.py"
+      ],
+      "evidence": [
+        "tools/hard_fixture_gates.py",
+        "research/results/hard-fixture-gates.json"
+      ],
+      "note": "300 seeded trials per gate (seed 20261215, run at 6388f262): cross-tenant leaks 0/300, withdrawn retrievals 0/300, unauthorized protected effects 0/300; one-sided 95% upper bound 0.00994 each, not a zero-risk claim. Each gate has a positive control and a mutation that makes it fail. Covers the SDK recall/fetch and the action gate only; HTTP, gateway and MCP paths are covered by other tests, not by this fixture. CI green on all jobs at this sha."
+    },
+    "CP15-08": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "targets must be measured with external users"
+    },
+    "CP15-09": {
+      "status": "NOT_STARTED",
+      "class": "NEW"
+    },
+    "CP15-10": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs consenting design partners"
+    },
+    "CP15-11": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "needs real users and demand evidence"
+    },
+    "CP16-01": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "licensing, package names and publisher accounts need the owner's approval"
+    },
+    "CP16-02": {
+      "status": "DEFERRED",
+      "class": "DEFER",
+      "note": "packaging tiers wait for customer testing (CP15-11)"
+    },
+    "CP16-03": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "evidence": [
+        "research/results/cp16-03-artifact-qualification.json",
+        "tools/fresh_machine.py",
+        "tools/package_parity.py"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "note": "wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; CI at 32612c60 builds and runs the container image and passes the v0.11.0 upgrade/rollback drill; nothing is signed and the image is not published"
+    },
+    "CP16-04": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "deploy/multihost"
+      ],
+      "blocked_on": "real multi-host staging needs physical hosts"
+    },
+    "CP16-05": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "NEW",
+      "blocked_on": "authorized sign-off, independent review and pilot"
+    },
+    "CP16-06": {
+      "status": "BLOCKED_EXTERNAL",
+      "class": "REUSE",
+      "reuses": [
+        "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
+      ],
+      "blocked_on": "publication follows CP16-05 and the release gates"
+    },
+    "CP16-07": {
+      "status": "DONE",
+      "class": "NEW",
+      "evidence": [
+        "docs/SUPPORT.md",
+        "docs/VERSIONING.md",
+        "SECURITY.md"
+      ],
+      "tests": [
+        "tests/test_support_policy.py::SupportPolicy"
+      ],
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d"
+    },
+    "CP18-01": {
+      "status": "IN_PROGRESS",
+      "class": "NEW"
+    },
+    "CP18-02": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "note": "The allowed statuses are exactly the eight the checklist names, every ledger entry uses one, and DONE requires evidence, a test and an ancestor commit",
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "evidence": [
+        "tools/completion_ledger.py"
+      ]
+    },
+    "CP18-03": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "standing process rule"
+    },
+    "CP18-04": {
+      "status": "IN_PROGRESS",
+      "class": "NEW",
+      "note": "standing process rule"
+    },
+    "CP18-05": {
+      "status": "IN_PROGRESS",
+      "class": "REUSE",
+      "reuses": [
+        "tools/results_manifest.py"
+      ],
+      "note": "standing process rule"
+    },
+    "CP18-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "evidence": [
+        "tools/gate_report.py",
+        "docs/product/completion/GATE_REPORT.md"
+      ],
+      "tests": [
+        "tests/test_gate_report.py::GateReport"
+      ],
+      "note": "Verdict per gate R0-R8 from the ledger only: PASS needs every task DONE/NOT_APPLICABLE, any FAILED fails, no score; lists evidence, blockers and rollback; page goes stale with the ledger"
+    }
+  }
+}

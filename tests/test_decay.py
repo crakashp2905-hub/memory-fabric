@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.decay import DecayView, SummaryRejected, _cover
+from memgovfabric import MemoryFabric
+from memgovfabric.decay import DecayView, SummaryRejected, _cover
 
 
 def store(n: int = 16) -> tuple[MemoryFabric, list[str]]:

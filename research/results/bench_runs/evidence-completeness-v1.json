@@ -24,15 +24,15 @@
  },
  "decision": "INCONCLUSIVE",
  "environment": {
-  "logical_cpus": 8,
-  "os": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 4,
+  "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
   "process_count": 1,
-  "python": "3.13.5",
-  "sqlite": "3.49.1",
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/evidence_completeness.py": "72405347e6c454dcab58d05f6ef02b8da626eee776c4bf9d1551df3ae85f743d"
+  "benchmarks/evidence_completeness.py": "da619bf9c70d1d6fcb9506c303e89bfe816c2210ea4f0cd50f1441cef0a6104a"
  },
  "model": {
   "id": null,
@@ -40,7 +40,7 @@
  },
  "prereg": "research/prereg/ecv1-design.md",
  "reason": "development lexical baseline saturates oracle; no attainable threshold registered",
- "repo_commit": "9260e482e05831db72afdada5820220448c15003",
+ "repo_commit": "e14a043f4902da6d39450267b27c335854db29ef",
  "results": {
   "summary": {
    "lexical": {
@@ -48,7 +48,7 @@
     "coverage": 0.25,
     "exact": 0.9,
     "false_complete": 0.0,
-    "latency_ms": 2.2587,
+    "latency_ms": 1.3638,
     "per_seed_exact": {
      "101": 1.0,
      "127": 1.0,
@@ -65,7 +65,7 @@
     "coverage": 0.7833,
     "exact": 1.0,
     "false_complete": 0.0,
-    "latency_ms": 2.7981,
+    "latency_ms": 2.0964,
     "per_seed_exact": {
      "101": 1.0,
      "127": 1.0,
@@ -82,7 +82,7 @@
     "coverage": 0.7833,
     "exact": 0.2,
     "false_complete": 0.0,
-    "latency_ms": 3.4359,
+    "latency_ms": 2.4571,
     "per_seed_exact": {
      "101": 0.0,
      "127": 0.5,
@@ -99,7 +99,7 @@
     "coverage": 0.5333,
     "exact": 0.0,
     "false_complete": 0.0,
-    "latency_ms": 0.364,
+    "latency_ms": 0.2408,
     "per_seed_exact": {
      "101": 0.0,
      "127": 0.0,
@@ -116,7 +116,7 @@
     "coverage": 0.7833,
     "exact": 0.2,
     "false_complete": 0.0,
-    "latency_ms": 2.7303,
+    "latency_ms": 2.128,
     "per_seed_exact": {
      "101": 0.0,
      "127": 0.5,
@@ -142,7 +142,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "9260e482e05831db72afdada5820220448c15003",
+  "commit": "e14a043f4902da6d39450267b27c335854db29ef",
   "dirty": false
  },
  "suite": "INT-03",

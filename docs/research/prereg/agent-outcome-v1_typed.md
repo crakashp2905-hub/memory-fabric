@@ -141,7 +141,7 @@ only the preregistered memory/recovery/CDM intervention may differ. CDM is
 advisory and cannot authorize effects.
 
 Primary candidate A5 must be compared with every declared fair actor baseline
-A0–A4, including A3 `pooled_shared_plus_recovery` and A4 `memory_fabric`; it
+A0–A4, including A3 `pooled_shared_plus_recovery` and A4 `memgovfabric`; it
 cannot qualify by beating only A0 `no_memory`. The primary contrast uses the
 strongest fair baseline selected on the pilot split and fixed before confirmatory
 execution (ties use the lowest canonical arm index). A7 `oracle` remains

@@ -1,10 +1,13 @@
 """Exact source provenance for newly generated research results."""
 from __future__ import annotations
 
+
 import re
 import subprocess
 from pathlib import Path
 from typing import Any
+
+from .commit_map import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -40,7 +43,7 @@ def validate(data: dict[str, Any], *, root: Path = ROOT) -> list[str]:
     if not isinstance(commit, str) or not SHA.fullmatch(commit):
         issues.append("source commit must be an exact 40-character SHA")
     else:
-        exists = subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"],
+        exists = subprocess.run(["git", "cat-file", "-e", f"{resolve(commit)}^{{commit}}"],
                                 cwd=root, capture_output=True).returncode == 0
         if not exists:
             issues.append("source commit is unknown to this repository")

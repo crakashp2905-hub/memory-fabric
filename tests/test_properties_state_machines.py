@@ -24,16 +24,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.justification import JustificationKind, justification_context
-from memory_fabric.protocol import (
+from memgovfabric.justification import JustificationKind, justification_context
+from memgovfabric.protocol import (
     ALLOWED_TRANSITIONS,
     SETTLED_STATES,
     TERMINAL_STATES,
@@ -143,12 +143,12 @@ class ThePropagationMachineHolds(unittest.TestCase):
     def test_the_outbox_refuses_an_undeclared_transition_rather_than_raising(self) -> None:
         """`advance` returns False rather than throwing, so a late duplicate
         acknowledgement cannot take down a dispatcher."""
-        from memory_fabric.outbox import Outbox, now_ms
+        from memgovfabric.outbox import Outbox, now_ms
 
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)
         outbox: Outbox = fabric.outbox
-        from memory_fabric.protocol import Retraction, new_retraction_id
+        from memgovfabric.protocol import Retraction, new_retraction_id
 
         retraction = Retraction(
             retraction_id=new_retraction_id(),
@@ -425,8 +425,8 @@ class TheLineageGraphHoldsOverRandomShapes(unittest.TestCase):
                     shared, reason="contradicted",
                     recipients=[recipient.store_id], basis="contradicted",
                 )
-                from memory_fabric.dispatcher import Dispatcher
-                from memory_fabric.transport import InProcessTransport
+                from memgovfabric.dispatcher import Dispatcher
+                from memgovfabric.transport import InProcessTransport
 
                 transport = InProcessTransport(
                     {origin.store_id: origin, recipient.store_id: recipient}

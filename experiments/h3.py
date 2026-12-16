@@ -16,11 +16,11 @@ import sys
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.cli import configure_output
-from memory_fabric.estimators import build_estimator
-from memory_fabric.exposure import EpsilonGreedyPolicy, TopKPolicy
-from memory_fabric.federation import describe, imported_from, offer_many
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.cli import configure_output
+from memgovfabric.estimators import build_estimator
+from memgovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
+from memgovfabric.federation import describe, imported_from, offer_many
 
 from . import stats
 from .contexts import build_contexts, true_value_in
@@ -68,7 +68,7 @@ def experiment_firewall():
     memory helps the recipient. The result speaks to whether the rule is asking
     the right question.
     """
-    from memory_fabric.governance.firewall import (
+    from memgovfabric.governance.firewall import (
         Firewall,
         rule_capabilities_must_be_granted,
         rule_evidence_independence,

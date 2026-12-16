@@ -19,21 +19,21 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memory_fabric import LifecycleState, MemoryFabric
-from memory_fabric.dispatcher import Dispatcher, reconcile
-from memory_fabric.enforcement import RiskLevel, Verdict
-from memory_fabric.federation import offer
-from memory_fabric.governance.firewall import (
+from memgovfabric import LifecycleState, MemoryFabric
+from memgovfabric.dispatcher import Dispatcher, reconcile
+from memgovfabric.enforcement import RiskLevel, Verdict
+from memgovfabric.federation import offer
+from memgovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memory_fabric.justification import JustificationKind, justification_context
-from memory_fabric.identity import ROLE_AGENT, ROLE_OPERATOR, IdentityError
-from memory_fabric.protocol import PropagationState
-from memory_fabric.service import MemoryService
-from memory_fabric.transport import InProcessTransport
+from memgovfabric.justification import JustificationKind, justification_context
+from memgovfabric.identity import ROLE_AGENT, ROLE_OPERATOR, IdentityError
+from memgovfabric.protocol import PropagationState
+from memgovfabric.service import MemoryService
+from memgovfabric.transport import InProcessTransport
 
 # Synthetic secret: the AWS documentation example key id, which is not a real
 # credential and is published as an example.
@@ -147,7 +147,7 @@ class TestTenantIsolation(ServiceFixture):
                          (0, "", ""))
 
     def test_a_conclusion_cannot_be_derived_from_another_tenants_memory(self) -> None:
-        from memory_fabric.fabric import NotFound
+        from memgovfabric.fabric import NotFound
 
         with self.assertRaises(NotFound):
             self.bob.derive("pump 3 is fine", parents=[self.fact])

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.events import EventType
-from memory_fabric.objective import MemoryObjective, Rule
-from memory_fabric.objective_v2 import Constraint, MemoryObjectiveV2, ObjectiveLog, from_v1
+from memgovfabric import MemoryFabric
+from memgovfabric.events import EventType
+from memgovfabric.objective import MemoryObjective, Rule
+from memgovfabric.objective_v2 import Constraint, MemoryObjectiveV2, ObjectiveLog, from_v1
 
 
 def site(value: str) -> Rule:

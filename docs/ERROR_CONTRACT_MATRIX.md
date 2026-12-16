@@ -19,3 +19,19 @@ malformed requests and missing methods; refusals from an invoked tool use
 `isError` and structured text.
 See [API.md](API.md), [CLI.md](CLI.md), and [STABILITY.md](STABILITY.md) for
 surface-specific compatibility commitments.
+
+## Request IDs and pagination
+
+Every response from the dashboard server, the agent HTTP API, the gateway
+HTTP API and the federation transport carries an `X-Request-Id` header, on
+success and on every error. A caller may send its own `X-Request-Id`; it is
+echoed back only if it is 1 to 64 characters of letters, digits, `.`, `_`,
+`:` or `-`, and replaced by a server-minted `req_...` value otherwise, so it
+cannot inject headers. The ID is never derived from identity or content.
+Quote it when reporting a failure. `tests/test_request_id.py` covers all
+four servers, the CLI and MCP are not HTTP and have no such header.
+
+List endpoints are bounded and page explicitly: memories use `limit` and
+`offset`, the audit log uses `limit` and `before` (the `next_before` value of
+the previous page, `null` on the last), and every limit has a server-side
+maximum. No endpoint returns an unbounded list.

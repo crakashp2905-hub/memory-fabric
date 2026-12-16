@@ -12,10 +12,10 @@ from __future__ import annotations
 import random
 import unittest
 
-from memory_fabric import MemoryFabric
-from memory_fabric.correction import apply, preview, status
-from memory_fabric.justification import JustificationKind, justification_context
-from memory_fabric.model import LifecycleState, Scope
+from memgovfabric import MemoryFabric
+from memgovfabric.correction import apply, preview, status
+from memgovfabric.justification import JustificationKind, justification_context
+from memgovfabric.model import LifecycleState, Scope
 
 
 def random_graph(fabric: MemoryFabric, rng: random.Random) -> list[str]:
@@ -77,12 +77,12 @@ class IndependentSupportSurvives(unittest.TestCase):
 
 class StoresAreOwedTheRetraction(unittest.TestCase):
     def test_apply_owes_every_store_that_received_it_and_status_follows(self) -> None:
-        from memory_fabric.dispatcher import Dispatcher
-        from memory_fabric.federation import offer
-        from memory_fabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memgovfabric.dispatcher import Dispatcher
+        from memgovfabric.federation import offer
+        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
-        from memory_fabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))
@@ -130,7 +130,7 @@ class StalePreviewsAreRefused(unittest.TestCase):
         self.assertEqual(self.f.get(self.root).lifecycle_state, LifecycleState.QUARANTINED)
 
     def test_a_new_descendant_after_the_preview_refuses_the_apply(self) -> None:
-        from memory_fabric.correction import StalePreview
+        from memgovfabric.correction import StalePreview
 
         shown = preview(self.f, self.root)
         self.f.derive("b", "Line 2 is safe at 4 bar too.", parents=[self.root], scope="team")
@@ -139,7 +139,7 @@ class StalePreviewsAreRefused(unittest.TestCase):
         self.assertEqual(self.f.get(self.root).lifecycle_state, LifecycleState.ACTIVE)
 
     def test_a_revision_after_the_preview_refuses_the_apply(self) -> None:
-        from memory_fabric.correction import StalePreview
+        from memgovfabric.correction import StalePreview
 
         shown = preview(self.f, self.root)
         self.f.revise(self.child, "Line 1 is safe at 4.5 bar.", agent_id="a", reason="re-measured")
@@ -147,7 +147,7 @@ class StalePreviewsAreRefused(unittest.TestCase):
             apply(self.f, self.root, reason="wrong", actor="lead", preview_digest=shown.digest)
 
     def test_a_short_digest_is_not_enough(self) -> None:
-        from memory_fabric.correction import StalePreview
+        from memgovfabric.correction import StalePreview
 
         with self.assertRaises(StalePreview):
             apply(self.f, self.root, reason="wrong", actor="lead", preview_digest="ab")
@@ -158,7 +158,7 @@ class TheCommand(unittest.TestCase):
         import contextlib
         import io
 
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
             main(["not-a-memory-fabric-command"])
@@ -171,8 +171,8 @@ class TheCommand(unittest.TestCase):
         import os
         import tempfile
 
-        from memory_fabric import MemoryFabric, LifecycleState
-        from memory_fabric.cli import main
+        from memgovfabric import MemoryFabric, LifecycleState
+        from memgovfabric.cli import main
 
         with tempfile.TemporaryDirectory() as tmp:
             db = os.path.join(tmp, "store.db")
@@ -210,7 +210,7 @@ class TheCommand(unittest.TestCase):
         import os
         import tempfile
 
-        from memory_fabric.cli import main
+        from memgovfabric.cli import main
 
         with tempfile.TemporaryDirectory() as tmp:
             db = os.path.join(tmp, "s.db")

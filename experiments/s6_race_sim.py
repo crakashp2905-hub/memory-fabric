@@ -51,7 +51,7 @@ ARMS = ("authorize_then_act", "reverify", "fenced", "fenced_overrun")
 
 def retractor(path: str, ids: list[str], seed: int, ready: Any, go: Any, out: Any) -> None:
     """Withdraw every memory once, on a seeded schedule; report commit times."""
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     rng = random.Random(seed * 31 + 7)
     fab = MemoryFabric(path)
@@ -80,7 +80,7 @@ def targeted_retractor(path: str, seed: int, ready: Any, go: Any, signals: Any,
     """Withdraw a just-verified memory, with probability TARGET_P, at once."""
     import queue
 
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     rng = random.Random(seed * 31 + 11)
     fab = MemoryFabric(path)
@@ -111,8 +111,8 @@ def targeted_retractor(path: str, seed: int, ready: Any, go: Any, signals: Any,
 
 
 def run_arm(arm: str, seed: int, timing: str = "targeted") -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
-    from memory_fabric.actions import (EXECUTED, TIMED_OUT, ActionGate, ActionPolicy, ToolRule,
+    from memgovfabric import MemoryFabric
+    from memgovfabric.actions import (EXECUTED, TIMED_OUT, ActionGate, ActionPolicy, ToolRule,
                                        unfenced_changes)
 
     rng = random.Random(seed)

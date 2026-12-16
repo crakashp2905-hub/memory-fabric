@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mf-trust-passport/1",
+  "title": "MemGovFabric trust passport, version 1",
+  "description": "Signed (Ed25519) statement about one memory. The signature covers the canonical JSON of the envelope without 'signature': keys sorted, separators ',' and ':', UTF-8, no floats, no NaN. Times are integer milliseconds since the Unix epoch. A valid passport proves issuer and integrity, not truth, and confers no authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "passport_id",
+    "issuer",
+    "audience",
+    "issued_at_ms",
+    "not_before_ms",
+    "expires_at_ms",
+    "subject",
+    "disclosure",
+    "signature"
+  ],
+  "properties": {
+    "format": {
+      "const": "mf-trust-passport/1"
+    },
+    "passport_id": {
+      "type": "string",
+      "pattern": "^pp_[0-9a-f]{32}$"
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer_id",
+        "key_id",
+        "algorithm"
+      ],
+      "properties": {
+        "issuer_id": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "algorithm": {
+          "const": "ed25519"
+        }
+      }
+    },
+    "audience": {
+      "type": "string",
+      "description": "store id of the one recipient this passport is for"
+    },
+    "issued_at_ms": {
+      "type": "integer"
+    },
+    "not_before_ms": {
+      "type": "integer"
+    },
+    "expires_at_ms": {
+      "type": "integer",
+      "description": "at most 30 days after not_before_ms"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memory_id",
+        "version",
+        "type",
+        "content_sha256",
+        "tenant_id",
+        "scope",
+        "security_class",
+        "origin",
+        "revision",
+        "recorded_at_ms",
+        "valid_time",
+        "derivation",
+        "policy_digest",
+        "receipt_refs",
+        "correction_status"
+      ],
+      "properties": {
+        "memory_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "enum": [
+            "episodic",
+            "semantic",
+            "procedural"
+          ]
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tenant_id": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "private",
+            "team",
+            "federated"
+          ]
+        },
+        "security_class": {
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ]
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "store_id",
+            "created_by_sha256",
+            "method",
+            "federation_root"
+          ],
+          "properties": {
+            "store_id": {
+              "type": "string"
+            },
+            "created_by_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "method": {
+              "type": "string"
+            },
+            "federation_root": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        "revision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seq",
+            "chain_digest"
+          ],
+          "properties": {
+            "seq": {
+              "type": "integer"
+            },
+            "chain_digest": {
+              "type": "string"
+            }
+          }
+        },
+        "recorded_at_ms": {
+          "type": "integer"
+        },
+        "valid_time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valid_from",
+            "valid_to"
+          ],
+          "properties": {
+            "valid_from": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "valid_to": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "derivation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "memory_id",
+              "version",
+              "status"
+            ],
+            "properties": {
+              "memory_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "status": {
+                "enum": [
+                  "present",
+                  "erased",
+                  "unknown"
+                ]
+              },
+              "content_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "policy_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "receipt_refs": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string"
+          }
+        },
+        "correction_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lifecycle_state",
+            "latest_version",
+            "withdrawn",
+            "erased"
+          ],
+          "properties": {
+            "lifecycle_state": {
+              "enum": [
+                "candidate",
+                "active",
+                "contested",
+                "quarantined",
+                "deprecated",
+                "deleted"
+              ]
+            },
+            "latest_version": {
+              "type": "integer"
+            },
+            "withdrawn": {
+              "type": "boolean"
+            },
+            "erased": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "content_permission",
+        "withheld"
+      ],
+      "properties": {
+        "content": {
+          "type": "boolean"
+        },
+        "content_permission": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "withheld": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "string",
+      "description": "present only when disclosure.content is true; its SHA-256 must equal subject.content_sha256"
+    },
+    "signature": {
+      "type": "string",
+      "description": "base64 Ed25519 signature over the canonical bytes"
+    }
+  }
+}

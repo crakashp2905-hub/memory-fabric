@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from memory_fabric_labs.causal_replay.semantic import cache, packets
-from memory_fabric_labs.causal_replay.semantic.advice import Answer, Question
-from memory_fabric_labs.causal_replay.semantic.entities import battery_registry
-from memory_fabric_labs.causal_replay.semantic.observations import Predicate
-from memory_fabric_labs.causal_replay.semantic.verified_observations import cross_check, verify
+from memgovfabric_labs.causal_replay.semantic import cache, packets
+from memgovfabric_labs.causal_replay.semantic.advice import Answer, Question
+from memgovfabric_labs.causal_replay.semantic.entities import battery_registry
+from memgovfabric_labs.causal_replay.semantic.observations import Predicate
+from memgovfabric_labs.causal_replay.semantic.verified_observations import cross_check, verify
 
 T = "tn_plant"
 TA1, TB2 = "pack:p-7/sensor:ta1", "pack:p-7/sensor:tb2"

@@ -23,7 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from experiments import external_bench as sf  # noqa: E402
 from experiments import longmemeval_bench as lme  # noqa: E402
-from memory_fabric.vectors import VectorIndex, fuse  # noqa: E402
+from memgovfabric.vectors import VectorIndex, fuse  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 K = 10
@@ -48,7 +48,7 @@ missing: dict[str, str] = {}
 
 def embedder(name: str):
     if name not in _embedders:
-        from memory_fabric.retrievers import FastEmbedEmbedder
+        from memgovfabric.retrievers import FastEmbedEmbedder
 
         _embedders[name] = FastEmbedEmbedder(EMBEDDERS[name], batch_size=64)
     return _embedders[name]
@@ -56,7 +56,7 @@ def embedder(name: str):
 
 def reranker(name: str):
     if name not in _rerankers:
-        from memory_fabric.retrievers import CrossEncoderReranker
+        from memgovfabric.retrievers import CrossEncoderReranker
 
         _rerankers[name] = CrossEncoderReranker(RERANKERS[name], pool=POOL)
     return _rerankers[name]
@@ -176,7 +176,7 @@ def lme_config(arm: str) -> dict[str, Any] | None:
 
 
 def longmemeval(instances: Sequence[Mapping[str, Any]], arms: Sequence[str]) -> dict[str, Any]:
-    from memory_fabric import MemoryFabric
+    from memgovfabric import MemoryFabric
 
     rows: dict[str, dict[str, list[float]]] = {}
     for arm in ["lexical", *[a for a in arms if a != "lexical"], "oracle"]:
