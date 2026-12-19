@@ -12,21 +12,21 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric.cli import main
+from memorygovfabric.cli import main
 
 DOC = Path(__file__).resolve().parents[1] / "docs" / "FIRST_INCIDENT.md"
 
 
 def doc_commands() -> list[str]:
-    """Every `$ memgovfabric ...` line inside a console block, in order."""
+    """Every `$ memorygovfabric ...` line inside a console block, in order."""
     commands: list[str] = []
     inside = False
     for line in DOC.read_text(encoding="utf-8").splitlines():
         if line.startswith("```"):
             inside = line.strip() == "```console"
             continue
-        if inside and line.startswith("$ memgovfabric "):
-            commands.append(line[len("$ memgovfabric ") :])
+        if inside and line.startswith("$ memorygovfabric "):
+            commands.append(line[len("$ memorygovfabric ") :])
     return commands
 
 
@@ -106,7 +106,7 @@ if __name__ == "__main__":  # pragma: no cover
 
 
 def _events(db: str) -> int:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     f = MemoryFabric(db)
     try:
@@ -119,7 +119,7 @@ class ChangesNeedANamedActor(unittest.TestCase):
     """CP13-06: a CLI change that withdraws, destroys or widens a memory is attributed."""
 
     def test_forget_quarantine_erase_and_share_refuse_the_placeholder_actor(self) -> None:
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         with TemporaryDirectory() as tmp:
             db = str(Path(tmp) / "s.db")
@@ -140,7 +140,7 @@ class ChangesNeedANamedActor(unittest.TestCase):
             self.assertEqual(code, 0)
 
     def test_scan_and_previews_write_nothing(self) -> None:
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         with TemporaryDirectory() as tmp:
             db = str(Path(tmp) / "s.db")

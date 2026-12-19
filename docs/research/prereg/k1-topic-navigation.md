@@ -6,7 +6,7 @@ tree (`navigation.py`) existed.
 ## 1. Question
 
 Sarvam's knowledge fabric reports large gains from letting agents *walk* a
-compiled structure instead of retrieving passages. MemGovFabric already
+compiled structure instead of retrieving passages. MemoryGovFabric already
 groups memories into named topics for its map. Does entering through a topic
 find the evidence lexical search misses?
 

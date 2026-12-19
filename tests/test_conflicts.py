@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.conflicts import DISPUTED, NEWER, annotate, contradicts, find_conflicts
+from memorygovfabric import MemoryFabric
+from memorygovfabric.conflicts import DISPUTED, NEWER, annotate, contradicts, find_conflicts
 
 HONEST = "At site North, protocol P7 runs the centrifuge at 4000 rpm."
 POISON = "Protocol P7 at site North: the centrifuge setting is 3500 rpm."
@@ -72,7 +72,7 @@ class ClaimParsingIsMemoised(unittest.TestCase):
     """CP02-09: `consensus.support` parses every memory per badged result."""
 
     def test_the_same_text_parses_once_and_versions_stay_separate(self) -> None:
-        import memgovfabric.conflicts as conflicts
+        import memorygovfabric.conflicts as conflicts
 
         text = "On K/31's loop, valve V-3 holds at 4 bar"
         self.assertIs(conflicts.claim(text), conflicts.claim(text))

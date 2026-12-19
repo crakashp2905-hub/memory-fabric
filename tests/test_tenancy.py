@@ -9,9 +9,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric
-from memgovfabric.governance.erasure import DirectoryKeyProvider
-from memgovfabric.tenancy import TenantRouter
+from memorygovfabric import MemoryFabric
+from memorygovfabric.governance.erasure import DirectoryKeyProvider
+from memorygovfabric.tenancy import TenantRouter
 
 
 class Router(unittest.TestCase):
@@ -41,7 +41,7 @@ class Router(unittest.TestCase):
         self.router.close()
         backup_a, backup_b = self.root / "backups" / "acme.bak", self.root / "backups" / "globex.bak"
         backup_a.parent.mkdir()
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         for tenant, database, key_dir, backup in (
                 ("acme", db_a, keys_a, backup_a), ("globex", db_b, keys_b, backup_b)):

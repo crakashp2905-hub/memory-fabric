@@ -8,10 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.freshness import FreshnessLease, LeaseBook
-from memgovfabric.governance.erasure import DirectoryKeyProvider
-from memgovfabric.migrate import read_records
+from memorygovfabric import MemoryFabric
+from memorygovfabric.freshness import FreshnessLease, LeaseBook
+from memorygovfabric.governance.erasure import DirectoryKeyProvider
+from memorygovfabric.migrate import read_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class PortablePaths(unittest.TestCase):
     def test_unicode_paths_and_memory_content_survive_reopen(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
-            database = Path(temp) / "MemGovFabric – 東京" / "data store.db"
+            database = Path(temp) / "MemoryGovFabric – 東京" / "data store.db"
             fabric = MemoryFabric(database, auto_activate=True, encrypt_content=False)
             memory_id = fabric.remember("agent-東京", "Crème brûlée – café ☕; 東京.")
             fabric.close()
@@ -34,7 +34,7 @@ class PortablePaths(unittest.TestCase):
 
     def test_external_key_directory_with_spaces_and_unicode_survives_reopen(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp) / "MemGovFabric – 東京"
+            root = Path(temp) / "MemoryGovFabric – 東京"
             database = root / "event store.db"
             keys = root / "content keys – München"
             provider = DirectoryKeyProvider(keys)

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import (
+from memorygovfabric import (
     MemoryFabric,
     ReadOnlyAdvisoryPolicy,
     assess_read_only_advisory,
 )
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule, REFUSED
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule, REFUSED
 
 
 class ReadOnlyAdvisoryTests(unittest.TestCase):

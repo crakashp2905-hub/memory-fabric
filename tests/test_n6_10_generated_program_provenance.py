@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from experiments.n6_10_generated_program_provenance import evaluate
-from memgovfabric.tool_protocol import CodeModePlan
+from memorygovfabric.tool_protocol import CodeModePlan
 
 
 class GeneratedProgramProvenanceTests(unittest.TestCase):

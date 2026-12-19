@@ -1,7 +1,7 @@
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.enforcement import WRONG_TENANT, Verdict
+from memorygovfabric import MemoryFabric
+from memorygovfabric.enforcement import WRONG_TENANT, Verdict
 
 
 class TestTenantEnforcement(unittest.TestCase):

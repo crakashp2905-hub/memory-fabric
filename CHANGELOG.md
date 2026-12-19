@@ -5,15 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-19
+
+Tagged `v0.21.0`; notes in [docs/RELEASE_NOTES_0.21.0.md](docs/RELEASE_NOTES_0.21.0.md). No schema change (the schema stays at 0.20.0).
+
 ### Changed
-- **Renamed the project to MemGovFabric.** The Python package is `memgovfabric`
-  (was `memory_fabric`), the research package is `memgovfabric_labs` and the
-  distributions are `memgovfabric` and `memgovfabric-labs`. The command is
-  `memgovfabric`; `memory-fabric` remains as a deprecated alias for the same
-  entry point. The repository moves to `crakashp2905-hub/memorygovfabric`, the Helm
-  chart to `deploy/helm/memgovfabric` and the MCP server name to `memgovfabric`.
-  Update imports (`from memgovfabric import MemoryFabric`) and any MCP client
-  configuration that names the server.
+- **Renamed the project to MemoryGovFabric.** The Python package is `memorygovfabric`
+  (was `memory_fabric`), the research package is `memorygovfabric_labs` and the
+  distributions are `memorygovfabric` and `memorygovfabric-labs`. The command is
+  `memorygovfabric`; `memgovfabric` and `memory-fabric` remain as deprecated aliases
+  for the same entry point. The repository is `crakashp2905-hub/memorygovfabric`, the
+  Helm chart is `deploy/helm/memorygovfabric` and the MCP server name is
+  `memorygovfabric`. Update imports (`from memorygovfabric import MemoryFabric`) and
+  any MCP client configuration that names the server.
 - **Unchanged on purpose:** data and wire identifiers (schema ids such as
   `memory-fabric-erasure-ledger/1`, the backup format, receipt and incident
   schemas, the default store file name `memory-fabric.db`, `MEMORY_FABRIC_*`

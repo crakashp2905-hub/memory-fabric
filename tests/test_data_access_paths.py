@@ -31,8 +31,8 @@ _UNENFORCED_READ = re.compile(
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.enforcement import RiskLevel, Verdict
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.enforcement import RiskLevel, Verdict
 
 # --- the classification ----------------------------------------------------
 #
@@ -207,7 +207,7 @@ class TheAgentSurfacesCannotReachTheUnenforcedRead(unittest.TestCase):
     """Structural, so the separation cannot erode by convenience."""
 
     def test_the_agent_client_has_no_get(self) -> None:
-        from memgovfabric.sdk import AgentClient
+        from memorygovfabric.sdk import AgentClient
 
         for forbidden in ("get", "state", "history", "audit_trail", "quarantine"):
             with self.subTest(forbidden):
@@ -217,7 +217,7 @@ class TheAgentSurfacesCannotReachTheUnenforcedRead(unittest.TestCase):
                 )
 
     def test_the_tenant_view_has_no_get(self) -> None:
-        from memgovfabric.fabric import TenantView
+        from memorygovfabric.fabric import TenantView
 
         for forbidden in ("get", "state", "explain", "erase_content"):
             with self.subTest(forbidden):
@@ -226,7 +226,7 @@ class TheAgentSurfacesCannotReachTheUnenforcedRead(unittest.TestCase):
     def test_a_session_reaches_get_only_through_an_operator_role(self) -> None:
         """`Session.inspect` is the one route, and it requires the operator
         role *and* stays inside the session's tenant."""
-        from memgovfabric.service import Session
+        from memorygovfabric.service import Session
 
         self.assertTrue(hasattr(Session, "inspect"))
         source = inspect.getsource(Session.inspect)
@@ -238,7 +238,7 @@ class TheAgentSurfacesCannotReachTheUnenforcedRead(unittest.TestCase):
         example code teaching an adapter author to use the unenforced read."""
         root = Path(__file__).resolve().parent.parent
         offenders = []
-        for directory in ("examples", "memgovfabric/adapters"):
+        for directory in ("examples", "memorygovfabric/adapters"):
             path = root / directory
             if not path.exists():
                 continue

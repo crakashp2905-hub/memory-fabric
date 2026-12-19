@@ -10,13 +10,13 @@ import audit_package_assets as audit  # noqa: E402
 
 def test_packaged_secret_fixture_is_rejected() -> None:
     findings = audit.audit_members(
-        [("memgovfabric/unsafe.py", b"password = 'hunter2'\n")], "wheel")
+        [("memorygovfabric/unsafe.py", b"password = 'hunter2'\n")], "wheel")
     assert any(item["kind"] == "secret-finding" for item in findings)
 
 
 def test_unexpected_binary_and_corpus_members_are_rejected() -> None:
     findings = audit.audit_members([
-        ("memgovfabric/model.bin", b"\x00\xff"),
+        ("memorygovfabric/model.bin", b"\x00\xff"),
         ("tests/corpus/credentials.json", b"{}"),
     ], "wheel")
     assert {item["kind"] for item in findings} == {"unexpected-member"}
@@ -24,16 +24,16 @@ def test_unexpected_binary_and_corpus_members_are_rejected() -> None:
 
 def test_declared_text_assets_and_package_metadata_are_accepted() -> None:
     findings = audit.audit_members([
-        ("memgovfabric/core.py", b"value = 1\n"),
-        ("memgovfabric/observability/static/dashboard.html", b"<html></html>"),
-        ("memgovfabric-1.0.dist-info/METADATA", b"Name: memgovfabric\n"),
+        ("memorygovfabric/core.py", b"value = 1\n"),
+        ("memorygovfabric/observability/static/dashboard.html", b"<html></html>"),
+        ("memorygovfabric-1.0.dist-info/METADATA", b"Name: memorygovfabric\n"),
     ], "wheel")
     assert findings == []
 
 
 @pytest.mark.parametrize("kind,name", [
-    ("wheel", "memgovfabric/data.db"),
-    ("sdist", "memgovfabric-1.0/tests/test_data.json"),
+    ("wheel", "memorygovfabric/data.db"),
+    ("sdist", "memorygovfabric-1.0/tests/test_data.json"),
 ])
 def test_unexpected_assets_are_rejected(kind: str, name: str) -> None:
     assert audit.audit_members([(name, b"data")], kind)

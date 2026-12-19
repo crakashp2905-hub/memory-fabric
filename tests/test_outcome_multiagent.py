@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric_labs.outcome_typed.delegation import DelegationRefused, delegate
-from memgovfabric_labs.outcome_typed.episode import default_tools
+from memorygovfabric_labs.outcome_typed.delegation import DelegationRefused, delegate
+from memorygovfabric_labs.outcome_typed.episode import default_tools
 
 
 class Delegation(unittest.TestCase):

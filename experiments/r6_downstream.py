@@ -49,7 +49,7 @@ SYSTEM = (
 
 
 def _client_and_model(model: str):
-    from memgovfabric.adapters.ollama import OllamaClient
+    from memorygovfabric.adapters.ollama import OllamaClient
 
     client = OllamaClient()
     resolved = client.resolve(model, client.available())

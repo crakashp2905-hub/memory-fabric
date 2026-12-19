@@ -11,12 +11,12 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions_typed import (ALREADY_EXECUTED, EXECUTED, IDEMPOTENCY_CONFLICT, REFUSED,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions_typed import (ALREADY_EXECUTED, EXECUTED, IDEMPOTENCY_CONFLICT, REFUSED,
                                    TIMED_OUT, UNCERTAIN, ActionGate, ActionPolicy, ActionRequest,
                                    ToolRule, unfenced_changes)
-from memgovfabric.events import EventType
-from memgovfabric.model import LifecycleState
+from memorygovfabric.events import EventType
+from memorygovfabric.model import LifecycleState
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +30,7 @@ class ApprovalBinding(unittest.TestCase):
     """Freeze plan F02-05 on the typed gate: a stale or unbound approval never runs an effect."""
 
     def test_expired_or_unbound_approvals_are_refused_at_execution(self) -> None:
-        from memgovfabric.actions_typed import Approval, binding_digest
+        from memorygovfabric.actions_typed import Approval, binding_digest
         f = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(f.close)
         cert = f.certify("open-7", [f.remember("ana", "valve 7 is safe below 4 bar", scope="team")], "ops")
@@ -154,7 +154,7 @@ class Fence(unittest.TestCase):
         so it is refused by the certificate check even with no grant check at
         all (found by tools/mutation_check.py).
         """
-        from memgovfabric.actions_typed import TOOL_NOT_GRANTED
+        from memorygovfabric.actions_typed import TOOL_NOT_GRANTED
 
         own = self.f.certify("open-7", [self.m], "mallory")
         decision = self.gate.authorize("open_valve", "mallory", own)
@@ -259,7 +259,7 @@ class AcrossProcesses(unittest.TestCase):
                 marks: dict[str, float] = {}
                 child = subprocess.Popen(
                     [sys.executable, "-c",
-                     "import sys, time; from memgovfabric import MemoryFabric; "
+                     "import sys, time; from memorygovfabric import MemoryFabric; "
                      "f = MemoryFabric(sys.argv[1]); print('ready', flush=True); "
                      "sys.stdin.readline(); f.quarantine(sys.argv[2], reason='wrong', actor='op'); "
                      "print(time.time(), flush=True); f.close()", path, m],

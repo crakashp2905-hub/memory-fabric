@@ -1,4 +1,4 @@
-# Migrating to MemGovFabric
+# Migrating to MemoryGovFabric
 
 This is a complete namespace rename, explicitly authorized to break former
 imports and launch commands. It is not a backward-import compatibility release.
@@ -12,13 +12,13 @@ Build an approved artifact locally until index publication is confirmed:
 ```
 python -m build
 python -m pip install dist/memory-fabric-0.14.0-py3-none-any.whl
-memgovfabric --help
+memorygovfabric --help
 ```
 
 Use the canonical namespace and class:
 
 ```python
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 with MemoryFabric("memory.db") as store:
     mid = store.remember("agent", "Dispatch requires review.", scope="team")
@@ -26,9 +26,9 @@ with MemoryFabric("memory.db") as store:
     result = store.retrieve("agent", "dispatch review")
 ```
 
-Replace the former package imports with `memgovfabric` and the former store class
+Replace the former package imports with `memorygovfabric` and the former store class
 with `MemoryFabric`, including type annotations, dynamic imports and patch targets.
-Replace launch commands with `memgovfabric` or `python -m memgovfabric`. No retired
+Replace launch commands with `memorygovfabric` or `python -m memorygovfabric`. No retired
 namespace aliases ship. Historical Python pickles are not a supported migration
 format; re-create client objects using the supported store API.
 
@@ -39,13 +39,13 @@ Use `MEMORY_FABRIC_DB`, `MEMORY_FABRIC_KEYS`, `MEMORY_FABRIC_TOKEN`, `MEMORY_FAB
 `MEMORY_FABRIC_SHARE_POLICY` where the corresponding setting is needed. Values and
 security defaults are unchanged; retired variable names are not read.
 Update service units, containers, Helm values, secret references and monitoring
-commands. Re-register MCP through `memgovfabric --db memory.db connect <tool>`;
+commands. Re-register MCP through `memorygovfabric --db memory.db connect <tool>`;
 review the output before using `--write`. The MCP server identifier and cookie
-namespace are now MemGovFabric-specific, so browser sessions require sign-in again.
+namespace are now MemoryGovFabric-specific, so browser sessions require sign-in again.
 
 Keep a verified backup of the database and a separate backup of its content
 keys. Open the same database/key locations; do not initialize over them or
-restore erased keys. Run `memgovfabric --db memory.db doctor` before production use.
+restore erased keys. Run `memorygovfabric --db memory.db doctor` before production use.
 No automatic event rewrite or schema bump is part of this rename.
 
 ## Compatibility boundaries

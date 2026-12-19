@@ -1,4 +1,4 @@
-# MemGovFabric publishing
+# MemoryGovFabric publishing
 
 **NO-GO for publication.** Nothing has been uploaded, no release tag has been
 created. The owner approved the GitHub rename to `crakashp2905-hub/memorygovfabric`;
@@ -6,17 +6,17 @@ that rename and the About update are complete. Index accounts remain unchanged.
 
 ## Name investigation — 29 October 2026
 
-The [PyPI JSON endpoint](https://pypi.org/pypi/memgovfabric/json) and
-[TestPyPI JSON endpoint](https://test.pypi.org/pypi/memgovfabric/json) each returned
+The [PyPI JSON endpoint](https://pypi.org/pypi/memorygovfabric/json) and
+[TestPyPI JSON endpoint](https://test.pypi.org/pypi/memorygovfabric/json) each returned
 HTTP 404. This is absence of a visible project, not a reservation, permission to
 register, or trademark clearance. An existing software company identifies its
-brand as MemGovFabric on its [own website](https://memgovfabric.cc/). Domain and product
+brand as MemoryGovFabric on its [own website](https://memorygovfabric.cc/). Domain and product
 usage therefore need owner review. No alternative name is silently substituted.
 GitHub destination links now match the renamed repository. No ownership of a
 domain, organization or mark is claimed.
 
 A second official-index check on the same date also returned HTTP 404 from
-`https://pypi.org/simple/memgovfabric/`; pip's explicit official-index lookup,
+`https://pypi.org/simple/memorygovfabric/`; pip's explicit official-index lookup,
 including prereleases and ignoring Python-version filters, reported no matching
 distribution. The owner subsequently clarified that no conflicting package page
 was known and chose to retain the candidate name. These observations still do
@@ -57,9 +57,9 @@ reacts to tags.
 
 On each index, configure a trusted publisher (or pending publisher) with:
 
-- Project: `memgovfabric`, only if accepted by the index.
+- Project: `memorygovfabric`, only if accepted by the index.
 - Owner: `crakashp2905-hub`.
-- Repository: `memgovfabric`.
+- Repository: `memorygovfabric`.
 - Workflow: `publish-pypi.yml`.
 - Environment: `testpypi` or `pypi`, matching the corresponding index.
 
@@ -81,9 +81,9 @@ TestPyPI comes first. After a verified upload, install that exact version into
 a clean environment with no source checkout on the import path:
 
 ```
-python -m pip install --index-url https://test.pypi.org/simple/ --no-deps memgovfabric==0.14.0
-python -c "import memgovfabric; print(memgovfabric.__file__)"
-memgovfabric --help
+python -m pip install --index-url https://test.pypi.org/simple/ --no-deps memorygovfabric==0.14.0
+python -c "import memorygovfabric; print(memorygovfabric.__file__)"
+memorygovfabric --help
 ```
 
 The core has zero dependencies, so no extra index is needed for this smoke test.

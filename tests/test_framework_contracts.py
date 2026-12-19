@@ -7,9 +7,9 @@ import unittest
 from typing import TypedDict
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.integrations.tools import FabricTools
-from memgovfabric.sdk import agent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.integrations.tools import FabricTools
+from memorygovfabric.sdk import agent
 
 
 class WorkflowState(TypedDict, total=False):
@@ -23,7 +23,7 @@ class LangGraphContract(unittest.TestCase):
     def test_real_graph_rechecks_evidence_after_correction(self):
         from langgraph.graph import END, START, StateGraph
 
-        from memgovfabric.integrations.langchain import fabric_retriever
+        from memorygovfabric.integrations.langchain import fabric_retriever
 
         for correct in (False, True):
             with self.subTest(correct=correct), MemoryFabric(":memory:") as store:

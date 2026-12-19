@@ -8,7 +8,7 @@ development worlds the 0.8B reader **increased unsafe actions**.
 
 ## Install, offline first (VEGA-CDM-176)
 
-The core package needs nothing; `pip install memgovfabric` works without
+The core package needs nothing; `pip install memorygovfabric` works without
 internet and without a model, and every Vega path reports `MODEL_NOT_RUN`.
 
 For the model, use a separate environment the core never imports:
@@ -37,7 +37,7 @@ caller falls back to its deterministic path.
 ## Connect
 
 ```python
-from memgovfabric_labs.adapters.vega_u import VegaClient
+from memorygovfabric_labs.adapters.vega_u import VegaClient
 client = VegaClient("http://127.0.0.1:8011")   # loopback only; proxies are bypassed
 client.handshake()                              # fails closed on any identity mismatch
 ```

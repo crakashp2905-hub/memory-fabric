@@ -12,9 +12,9 @@ import random
 from dataclasses import dataclass, field
 from typing import Mapping, Sequence
 
-from memgovfabric import MemoryFabric
-from memgovfabric.events import EventType
-from memgovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
+from memorygovfabric import MemoryFabric
+from memorygovfabric.events import EventType
+from memorygovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
 
 from .ruleworld import RuleWorld, SeededMemory, WorldConfig, query_for, seed_memories
 

@@ -6,8 +6,8 @@
     python tools/outcome_package_inventory.py --check    # exit 1 if the mapping is stale
 
 Reads source with ``ast`` (nothing is imported or executed) for
-``memgovfabric_labs.agent_outcomes``, ``memgovfabric_labs.outcome_protocol`` and
-``memgovfabric_labs.outcome_typed``. For every public name it records the kind
+``memorygovfabric_labs.agent_outcomes``, ``memorygovfabric_labs.outcome_protocol`` and
+``memorygovfabric_labs.outcome_typed``. For every public name it records the kind
 (class, enum, dataclass, function, constant), the enum members, the dataclass
 fields, the function parameters and any ``schema_id``-style string constants.
 Each name is then classified:
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "labs" / "src" / "memgovfabric_labs"
+SRC = ROOT / "labs" / "src" / "memorygovfabric_labs"
 PACKAGES = ("agent_outcomes", "outcome_protocol", "outcome_typed")
 OUT = ROOT / "docs" / "architecture" / "OUTCOME_PACKAGE_INVENTORY.json"
 CALLSITES = ROOT / "docs" / "architecture" / "OUTCOME_LEGACY_CALLSITES.json"
@@ -100,7 +100,7 @@ def module_surface(path: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
                         surface.setdefault(target.id, {"kind": "constant", "value": literal})
         for child in ast.walk(node):
             if (isinstance(child, ast.Constant) and isinstance(child.value, str)
-                    and child.value.startswith("memgovfabric.") and child.value.count(".") >= 2
+                    and child.value.startswith("memorygovfabric.") and child.value.count(".") >= 2
                     and " " not in child.value):
                 schema_ids.append(child.value)
     return surface, sorted(set(schema_ids))
@@ -112,7 +112,7 @@ def package_surface(package: str, root: Path = SRC) -> dict[str, Any]:
     for path in sorted((root / package).glob("*.py")):
         if path.name == "__init__.py":
             continue
-        module = f"memgovfabric_labs.{package}.{path.stem}"
+        module = f"memorygovfabric_labs.{package}.{path.stem}"
         surface, ids = module_surface(path)
         schema_ids.update(ids)
         for name, shape in surface.items():
@@ -175,7 +175,7 @@ def legacy_callsites(root: Path = ROOT) -> dict[str, list[str]]:
     for directory in SCAN_DIRS:
         for path in sorted((root / directory).rglob("*.py")):
             rel = path.relative_to(root).as_posix()
-            if any(f"labs/src/memgovfabric_labs/{package}/" in rel for package in LEGACY):
+            if any(f"labs/src/memorygovfabric_labs/{package}/" in rel for package in LEGACY):
                 continue
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -190,8 +190,8 @@ def legacy_callsites(root: Path = ROOT) -> dict[str, list[str]]:
                     modules.extend(alias.name for alias in node.names)
                 for module in modules:
                     for package in LEGACY:
-                        if module == f"memgovfabric_labs.{package}" or module.startswith(
-                                f"memgovfabric_labs.{package}."):
+                        if module == f"memorygovfabric_labs.{package}" or module.startswith(
+                                f"memorygovfabric_labs.{package}."):
                             found[package].add(rel)
     return {package: sorted(paths) for package, paths in found.items()}
 

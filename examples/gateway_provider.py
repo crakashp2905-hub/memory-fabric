@@ -11,10 +11,10 @@ from __future__ import annotations
 import os
 import sys
 
-from memgovfabric.fabric import MemoryFabric
-from memgovfabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
+from memorygovfabric.fabric import MemoryFabric
+from memorygovfabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
                                    ProviderRecord, QdrantProvider)
-from memgovfabric.identity import ROLE_OPERATOR
+from memorygovfabric.identity import ROLE_OPERATOR
 
 
 def main() -> int:

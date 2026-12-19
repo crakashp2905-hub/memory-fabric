@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from benchmarks.outcome_agents import OllamaOutcomePlanner
 from benchmarks.outcome_model_status import run_local_model_trial
-from memgovfabric_labs.outcome_protocol.observations import AgentObservation
+from memorygovfabric_labs.outcome_protocol.observations import AgentObservation
 
 
 class MissingServer:

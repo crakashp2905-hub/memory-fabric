@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from memgovfabric_labs.outcome_typed.diagnosis import (
+from memorygovfabric_labs.outcome_typed.diagnosis import (
     Diagnosis, Rung, availability, classify, search_ladder,
 )
 
@@ -46,8 +46,8 @@ GUARD_SENSITIVE = frozenset({"superseded", "withdrawn", "erased", "malformed", "
 
 
 def run_case(label: str, seed: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.certificates import CertificateError, EvidenceCertificate
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.certificates import CertificateError, EvidenceCertificate
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:

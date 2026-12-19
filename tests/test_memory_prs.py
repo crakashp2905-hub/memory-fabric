@@ -10,13 +10,13 @@ import threading
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric import memory_prs as prs
-from memgovfabric.branching import Branches
-from memgovfabric.cli import main
-from memgovfabric.context_receipt import build_context
-from memgovfabric.identity import DEFAULT_TENANT
-from memgovfabric.memory_prs import ProposalLedger, ProposalRefused
+from memorygovfabric import MemoryFabric
+from memorygovfabric import memory_prs as prs
+from memorygovfabric.branching import Branches
+from memorygovfabric.cli import main
+from memorygovfabric.context_receipt import build_context
+from memorygovfabric.identity import DEFAULT_TENANT
+from memorygovfabric.memory_prs import ProposalLedger, ProposalRefused
 
 OLD = "Pump P-4 runs at 30 bar."
 NEW = "Pump P-4 runs at 25 bar."

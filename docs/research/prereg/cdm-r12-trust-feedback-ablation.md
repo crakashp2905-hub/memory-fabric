@@ -43,7 +43,7 @@ failure.
 World generation is deterministic and local. Proposers receive observations,
 the public Bayesian model, policy, and (for the relevant arm) trust scores; the
 latent label is available only to the evaluator after selection and proposal.
-No MemGovFabric lifecycle, authorization or source-truth state is mutated. No
+No MemoryGovFabric lifecycle, authorization or source-truth state is mutated. No
 network, model or tool calls occur. Finite synthetic results do not establish
 population performance, causal effects in physical systems, or deployment
 safety. Protocol changes require a new version and fresh seeds.

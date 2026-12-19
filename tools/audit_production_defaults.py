@@ -24,17 +24,17 @@ socket.socket.bind = watched_bind
 threads_before = {t.ident for t in threading.enumerate()}
 sys.path.insert(0, sys.argv[1])
 import inspect
-import memgovfabric
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.mcp import McpServer
-from memgovfabric.agent_api import build_agent_server
-from memgovfabric.governance.firewall import Firewall
-from memgovfabric.observability.server import build_server as build_dashboard
-from memgovfabric.transport import serve as serve_peers
+import memorygovfabric
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.mcp import McpServer
+from memorygovfabric.agent_api import build_agent_server
+from memorygovfabric.governance.firewall import Firewall
+from memorygovfabric.observability.server import build_server as build_dashboard
+from memorygovfabric.transport import serve as serve_peers
 
 fabric = MemoryFabric(":memory:")
 defaults = {
-    "package_path": str(Path(memgovfabric.__file__).resolve()),
+    "package_path": str(Path(memorygovfabric.__file__).resolve()),
     "claim_checker_off": fabric.claim_checker is None,
     "reranker_off": fabric.rerank is False,
     "firewall_model_screen_off": Firewall().model_screen is None,
@@ -81,10 +81,10 @@ def main() -> int:
     checks = {name: bool(value) for name, value in defaults.items()
               if name != "package_path"}
     input_paths = ["tools/audit_production_defaults.py", "pyproject.toml",
-                   "tests/data/default_features.json", "src/memgovfabric/_fabric/core.py",
-                   "src/memgovfabric/agent_api.py", "src/memgovfabric/adapters/mcp.py",
-                   "src/memgovfabric/governance/firewall.py",
-                   "src/memgovfabric/observability/server.py", "src/memgovfabric/transport.py"]
+                   "tests/data/default_features.json", "src/memorygovfabric/_fabric/core.py",
+                   "src/memorygovfabric/agent_api.py", "src/memorygovfabric/adapters/mcp.py",
+                   "src/memorygovfabric/governance/firewall.py",
+                   "src/memorygovfabric/observability/server.py", "src/memorygovfabric/transport.py"]
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()
     report = {"schema": "memory-fabric-production-defaults-audit/1",

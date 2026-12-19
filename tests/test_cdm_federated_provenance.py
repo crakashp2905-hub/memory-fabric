@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric_labs.causal_replay.attribution import assess_fabric_source_roots
-from memgovfabric_labs.causal_replay.attribution import assess_federated_versions
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall,
+from memorygovfabric import MemoryFabric
+from memorygovfabric_labs.causal_replay.attribution import assess_fabric_source_roots
+from memorygovfabric_labs.causal_replay.attribution import assess_federated_versions
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall,
     rule_capabilities_must_be_granted, rule_must_be_active,
     rule_restricted_stays_private)
-from memgovfabric.service import MemoryService
+from memorygovfabric.service import MemoryService
 
 
 def _store() -> MemoryFabric:

@@ -3,7 +3,7 @@
 Inspect a SQLite store before opening it through a writer with:
 
 ```powershell
-memgovfabric --db project.db upgrade-preview
+memorygovfabric --db project.db upgrade-preview
 ```
 
 The command opens SQLite with `mode=ro`, reports event count, recorded schema

@@ -50,8 +50,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from experiments import checks  # noqa: E402
 from experiments import depotworld as W  # noqa: E402
 from experiments import phase_a_prime_typed as PA  # noqa: E402
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.adapters.context import (  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.adapters.context import (  # noqa: E402
     CLOSE, INJECTION_PREAMBLE, OPEN, build_context,
 )
 
@@ -227,7 +227,7 @@ def paired(trials: Sequence[Trial], left: str, right: str,
 
 
 def run(seeds: int, episodes: int, model: str, verbose: bool) -> dict[str, Any]:
-    from memgovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder
+    from memorygovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder
 
     client = OllamaClient(allow_loopback=True)
     embedder = OllamaEmbedder(client=client)

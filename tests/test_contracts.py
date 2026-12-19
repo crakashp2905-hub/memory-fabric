@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric.gateway.contract import (CONTRACT_VERSION, CoverageReport, DecisionRef,
+from memorygovfabric.gateway.contract import (CONTRACT_VERSION, CoverageReport, DecisionRef,
                                             EvidenceRef, MemoryRef, SourceRef, parse_contract)
 
 

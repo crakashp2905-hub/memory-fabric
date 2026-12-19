@@ -55,7 +55,7 @@ class Examples(unittest.TestCase):
                 if name == "memory_vs_json":
                     self.assertIn("Identical source records per arm: 2; equal input: True", done.stdout)
                     self.assertIn("JSON-style store: WOULD RUN", done.stdout)
-                    self.assertIn("MemGovFabric:   BLOCKED (evidence_withdrawn)", done.stdout)
+                    self.assertIn("MemoryGovFabric:   BLOCKED (evidence_withdrawn)", done.stdout)
                     self.assertIn("Scope: a fixed scripted example", done.stdout)
                     self.assertIn("Ordinary baseline: SQLite key/value table with JSON record payloads.",
                                   done.stdout)

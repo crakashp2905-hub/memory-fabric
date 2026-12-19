@@ -40,7 +40,7 @@ Observation tiers: L1 black box (outputs and external memory counterfactuals); L
 Suggested structure (adapt to repository conventions rather than duplicating existing modules):
 
 ```text
-src/memgovfabric/neural_memory/
+src/memorygovfabric/neural_memory/
   runtime/{base,registry,capabilities,adapters/}
   capture/{hooks,recorder,token_mapping,buffers}
   profiling/{neurons,attention,statistics,clustering}

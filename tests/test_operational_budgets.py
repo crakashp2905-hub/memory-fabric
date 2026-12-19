@@ -3,11 +3,11 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric, LifecycleState
-from memgovfabric.agent_api import RateLimit, WorkerBudget, request_length_allowed
-from memgovfabric.governance.retention import RetentionDecision
-from memgovfabric.limits import LimitExceeded, Limits
-from memgovfabric.cli import build_parser
+from memorygovfabric import MemoryFabric, LifecycleState
+from memorygovfabric.agent_api import RateLimit, WorkerBudget, request_length_allowed
+from memorygovfabric.governance.retention import RetentionDecision
+from memorygovfabric.limits import LimitExceeded, Limits
+from memorygovfabric.cli import build_parser
 
 
 class OperationalBudgets(unittest.TestCase):

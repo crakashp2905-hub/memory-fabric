@@ -19,8 +19,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.compaction import compact_session  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.compaction import compact_session  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-03-compaction-size.json"
 MD_PATH = ROOT / "research" / "results" / "n4-03-compaction-size.md"

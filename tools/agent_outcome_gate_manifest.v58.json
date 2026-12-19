@@ -39,9 +39,9 @@
         "-m",
         "ruff",
         "check",
-        "memgovfabric/agent_outcomes",
-        "memgovfabric/adapters/claude_chat.py",
-        "memgovfabric/adapters/ollama.py",
+        "memorygovfabric/agent_outcomes",
+        "memorygovfabric/adapters/claude_chat.py",
+        "memorygovfabric/adapters/ollama.py",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_confirmatory.py",
         "benchmarks/outcome_matched_arms.py",
@@ -56,7 +56,7 @@
         "tests/test_outcome_oracle_isolation.py",
         "tests/test_outcome_recovery.py",
         "tests/test_outcome_world_engine.py",
-        "memgovfabric/certificates.py",
+        "memorygovfabric/certificates.py",
         "tests/test_outcome_authorization.py",
         "tests/test_action_crash.py",
         "tests/test_outcome_audit.py",
@@ -64,12 +64,12 @@
         "benchmarks/outcome_agents.py",
         "tests/test_outcome_agents.py",
         "tests/test_outcome_model_absence.py",
-        "memgovfabric/agent_outcomes/runtime.py",
+        "memorygovfabric/agent_outcomes/runtime.py",
         "tests/test_outcome_runtime.py",
         "tests/test_outcome_counterfactual.py",
         "tests/test_outcome_confirmatory.py",
         "tests/test_outcome_replay_ablation.py",
-        "memgovfabric/actions.py"
+        "memorygovfabric/actions.py"
       ]
     },
     {
@@ -79,8 +79,8 @@
         "python",
         "-m",
         "mypy",
-        "memgovfabric/agent_outcomes",
-        "memgovfabric/adapters/ollama.py",
+        "memorygovfabric/agent_outcomes",
+        "memorygovfabric/adapters/ollama.py",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_confirmatory.py",
         "benchmarks/outcome_matched_arms.py",
@@ -88,9 +88,9 @@
         "benchmarks/outcome_worlds.py",
         "examples/outcome_recovery_demo.py",
         "tools/agent_outcome_gate.py",
-        "memgovfabric/certificates.py",
+        "memorygovfabric/certificates.py",
         "benchmarks/outcome_agents.py",
-        "memgovfabric/actions.py"
+        "memorygovfabric/actions.py"
       ]
     },
     {

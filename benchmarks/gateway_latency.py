@@ -33,11 +33,11 @@ import uuid
 from pathlib import Path
 from typing import Any, Callable
 
-from memgovfabric.enforcement import RiskLevel
-from memgovfabric.fabric import MemoryFabric
-from memgovfabric.gateway import (FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway,
+from memorygovfabric.enforcement import RiskLevel
+from memorygovfabric.fabric import MemoryFabric
+from memorygovfabric.gateway import (FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway,
                                    Mode, ProviderError, ProviderRecord, QdrantProvider)
-from memgovfabric.identity import ROLE_OPERATOR
+from memorygovfabric.identity import ROLE_OPERATOR
 
 OUT = Path("research/results/cp06-gateway-latency.json")
 WORDS = ("refund invoice shipping warehouse supplier policy customer account approval limit "

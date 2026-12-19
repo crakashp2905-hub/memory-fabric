@@ -16,10 +16,10 @@ signed at send time, so it goes out under k2 and lands.
 
 from __future__ import annotations
 
-from memgovfabric import LifecycleState
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.federation import offer
-from memgovfabric.transport import HttpTransport, Peer, PeerRegistry, TransportError, serve
+from memorygovfabric import LifecycleState
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.federation import offer
+from memorygovfabric.transport import HttpTransport, Peer, PeerRegistry, TransportError, serve
 
 from tests.test_federation_transport import FederationCase
 

@@ -13,21 +13,21 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.blast_radius import impact
-from memgovfabric.events import EventType
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.blast_radius import impact
+from memorygovfabric.events import EventType
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.incidents import (CLOSED, CONTAINED, CORRECTING, DETECTED, INVESTIGATING,
+from memorygovfabric.incidents import (CLOSED, CONTAINED, CORRECTING, DETECTED, INVESTIGATING,
                                      MASS_LIMIT, RECOVERING, VERIFIED, IncidentError,
                                      IncidentLedger)
-from memgovfabric.model import LifecycleState, Scope
+from memorygovfabric.model import LifecycleState, Scope
 
 
 class _Store(unittest.TestCase):
     def setUp(self) -> None:
-        from memgovfabric.federation import offer
+        from memorygovfabric.federation import offer
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))
@@ -59,8 +59,8 @@ class _Store(unittest.TestCase):
         self.ledger = IncidentLedger(f, clock=lambda: next(self.clock))
 
     def deliver(self) -> None:
-        from memgovfabric.dispatcher import Dispatcher
-        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memorygovfabric.dispatcher import Dispatcher
+        from memorygovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         registry = PeerRegistry({self.fabric.store_id: Peer(self.fabric.store_id, "x", b"k")})
         Dispatcher(self.fabric, InProcessTransport({self.peer.store_id: self.peer},
@@ -190,7 +190,7 @@ class Deduplication(_Store):
         import os
         import tempfile
 
-        from memgovfabric.scanner import open_adapter, scan
+        from memorygovfabric.scanner import open_adapter, scan
 
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             path = os.path.join(tmp, "store.db")

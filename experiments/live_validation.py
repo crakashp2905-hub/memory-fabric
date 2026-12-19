@@ -53,9 +53,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memgovfabric.adapters.ollama import OllamaClient, OllamaError
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memorygovfabric.adapters.ollama import OllamaClient, OllamaError
 
 from .live_multi_agent import ACTIONS, parse
 from .p12b_api_load import CLI, ROOT, free_port, post, subprocess_env

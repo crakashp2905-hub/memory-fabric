@@ -26,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memgovfabric.governance.sensitive import (  # noqa: E402
+from memorygovfabric.governance.sensitive import (  # noqa: E402
     _PATTERNS, SensitiveDataDetector,
 )
 
@@ -240,8 +240,8 @@ class TestCurrentKeyFormatsAreQuarantinedOnWrite(unittest.TestCase):
         import os
         import tempfile
 
-        from memgovfabric import MemoryFabric
-        from memgovfabric.model import LifecycleState
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.model import LifecycleState
 
         with tempfile.TemporaryDirectory() as tmp:
             fabric = MemoryFabric(os.path.join(tmp, "store.db"))

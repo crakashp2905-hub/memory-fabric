@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.model import Scope
-from memgovfabric.reach import reach
+from memorygovfabric import MemoryFabric
+from memorygovfabric.model import Scope
+from memorygovfabric.reach import reach
 
 
 class Reach(unittest.TestCase):
@@ -47,8 +47,8 @@ class Reach(unittest.TestCase):
         self.assertEqual(r.seen_by, {"ana": 1})
 
     def test_other_stores_are_listed_with_the_copys_id(self) -> None:
-        from memgovfabric.federation import offer
-        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memorygovfabric.federation import offer
+        from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
 

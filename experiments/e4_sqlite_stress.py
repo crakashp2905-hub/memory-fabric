@@ -22,8 +22,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from memgovfabric.eventlog import EventLog
-from memgovfabric.events import Event
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.events import Event
 
 
 BATCH_SIZES = (1, 5, 10)

@@ -11,12 +11,12 @@ import ast
 import unittest
 from pathlib import Path
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric import auditor as A
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.certificates import CHECK_INDEPENDENT_SUPPORT
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric import auditor as A
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.certificates import CHECK_INDEPENDENT_SUPPORT
 
-ROOT = Path(__file__).resolve().parent.parent / "src" / "memgovfabric"
+ROOT = Path(__file__).resolve().parent.parent / "src" / "memorygovfabric"
 MUTATORS = {"quarantine", "forget", "release", "validate", "erase_content", "revise",
             "remember", "derive", "share", "request_retraction", "receive_retraction",
             "_emit", "append_many", "record_attempt", "advance", "challenge",

@@ -15,7 +15,7 @@ scripted team, worlds and seeds as [SCRIPTED_ARMS_DEV.md](SCRIPTED_ARMS_DEV.md):
 | memory | recovery off | recovery on |
 |---|---:|---:|
 | pooled + recheck | 0.2 | 0.4 (A3) |
-| MemGovFabric + gate | 0.4 (A4) | 0.6 (A5) |
+| MemoryGovFabric + gate | 0.4 (A4) | 0.6 (A5) |
 
 Overall ([rows](../../../../research/results/agent-outcomes/scripted-ablation-dev.json)), the governance main effect is
 +0.2, the recovery main effect is +0.2, and the interaction is 0.0. The

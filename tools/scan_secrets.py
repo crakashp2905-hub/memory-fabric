@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memgovfabric.governance.sensitive import SensitiveDataDetector
+from memorygovfabric.governance.sensitive import SensitiveDataDetector
 
 SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "dist", "build", ".github"}
 SKIP_SUFFIXES = {".db", ".pyc", ".whl"}
@@ -48,8 +48,8 @@ ALLOWED_LINES = {
     # Our own detector's false positives, kept visible rather than silenced:
     # a statistical constant whose digits satisfy the Luhn check, and
     # `token=args.token`, which is code rather than an assignment of a secret.
-    ("src/memgovfabric/estimators.py", "credit_card"),
-    ("src/memgovfabric/cli.py", "password_assignment"),
+    ("src/memorygovfabric/estimators.py", "credit_card"),
+    ("src/memorygovfabric/cli.py", "password_assignment"),
     # Generic bearer-token variables read from a request header and sent by a
     # synthetic protocol benchmark are not embedded credentials.
     ("experiments/n6_05_protocol_equivalence.py", "password_assignment"),
@@ -104,7 +104,7 @@ ALLOWED_LINES = {
     # Deployment templates name where the token comes from (a generated value,
     # a Kubernetes Secret); they never hold one.
     ("docs/DEPLOYMENT.md", "password_assignment"),
-    ("deploy/helm/memgovfabric/templates/deployment.yaml", "password_assignment"),
+    ("deploy/helm/memorygovfabric/templates/deployment.yaml", "password_assignment"),
     ("tests/test_agent_api.py", "password_assignment"),
     ("tests/test_operator_access.py", "password_assignment"),
     # Builds database URLs around a random per-run password to prove the CLI
@@ -164,30 +164,30 @@ ALLOWED_SNIPPETS = {
     # a token from a variable, with no value in it.
     ("docs/GATEWAY.md", "password_assignment", "token = qdrant_scoped_token("),
     ("docs/GATEWAY.md", "password_assignment", "api_key=token"),
-    ("src/memgovfabric/enforcement.py", "password_assignment", "ExposureToken"),
-    ("src/memgovfabric/enforcement.py", "password_assignment", "token.expired"),
+    ("src/memorygovfabric/enforcement.py", "password_assignment", "ExposureToken"),
+    ("src/memorygovfabric/enforcement.py", "password_assignment", "token.expired"),
     # Erasure replay uses a digest-like cache token, never an authentication
     # credential. The API delegates that opaque value to the cache adapter.
-    ("src/memgovfabric/_fabric/core.py", "password_assignment", 'token = event.payload.get("embedding_cache_token")'),
-    ("src/memgovfabric/_fabric/core.py", "password_assignment", "isinstance(token, str) and token"),
-    ("src/memgovfabric/vectors.py", "password_assignment", 'token = getattr(self.embedder, "erasure_token", None)'),
+    ("src/memorygovfabric/_fabric/core.py", "password_assignment", 'token = event.payload.get("embedding_cache_token")'),
+    ("src/memorygovfabric/_fabric/core.py", "password_assignment", "isinstance(token, str) and token"),
+    ("src/memorygovfabric/vectors.py", "password_assignment", 'token = getattr(self.embedder, "erasure_token", None)'),
     # Deliberately unsafe fixture proves the package scanner rejects secrets.
     ("tests/test_package_asset_audit.py", "password_assignment", "password = 'hunter2'"),
-    ("src/memgovfabric/fabric.py", "password_assignment", "ExposureToken"),
+    ("src/memorygovfabric/fabric.py", "password_assignment", "ExposureToken"),
     # The recorded public API of MemoryFabric: a signature, `token: 'ExposureToken'`.
     ("tests/data/memory_fabric_api.json", "password_assignment", "ExposureToken"),
-    ("src/memgovfabric/_fabric/access.py", "password_assignment", "ExposureToken"),
-    ("src/memgovfabric/_fabric/access.py", "password_assignment", "self.enforcer.issue"),
-    ("src/memgovfabric/_fabric/access.py", "password_assignment", "token=token, memory=memory"),
+    ("src/memorygovfabric/_fabric/access.py", "password_assignment", "ExposureToken"),
+    ("src/memorygovfabric/_fabric/access.py", "password_assignment", "self.enforcer.issue"),
+    ("src/memorygovfabric/_fabric/access.py", "password_assignment", "token=token, memory=memory"),
     ("tests/test_enforcement.py", "password_assignment", "enforcer.issue"),
-    ("src/memgovfabric/transport.py", "password_assignment", "retraction.sign"),
-    ("src/memgovfabric/sdk.py", "password_assignment", "ExposureToken"),
-    ("src/memgovfabric/sdk.py", "password_assignment", "read.token"),
+    ("src/memorygovfabric/transport.py", "password_assignment", "retraction.sign"),
+    ("src/memorygovfabric/sdk.py", "password_assignment", "ExposureToken"),
+    ("src/memorygovfabric/sdk.py", "password_assignment", "read.token"),
     # Named dashboard operators: the code parses and passes tokens by name.
-    ("src/memgovfabric/observability/auth.py", "password_assignment", "token=token,"),
-    ("src/memgovfabric/observability/auth.py", "password_assignment", "name, sep, token = line.partition"),
-    ("src/memgovfabric/observability/auth.py", "password_assignment", "name, token = name.strip()"),
-    ("src/memgovfabric/observability/server.py", "password_assignment", "token='<your-token>'"),
+    ("src/memorygovfabric/observability/auth.py", "password_assignment", "token=token,"),
+    ("src/memorygovfabric/observability/auth.py", "password_assignment", "name, sep, token = line.partition"),
+    ("src/memorygovfabric/observability/auth.py", "password_assignment", "name, token = name.strip()"),
+    ("src/memorygovfabric/observability/server.py", "password_assignment", "token='<your-token>'"),
     # The System One client takes an optional bearer token for a remote
     # endpoint. `password_assignment` fires on the two lines that move the
     # caller's parameter into the instance and read it back, neither of which
@@ -196,9 +196,9 @@ ALLOWED_SNIPPETS = {
     # `api_key = <identifier>` would also stop firing on
     # `api_key = "hunter2"`, and weakening a governance rule so that my own
     # file passes the repository scan is the wrong direction.
-    ("labs/src/memgovfabric_labs/adapters/systemone.py", "password_assignment",
+    ("labs/src/memorygovfabric_labs/adapters/systemone.py", "password_assignment",
      "self.api_key = api_key"),
-    ("labs/src/memgovfabric_labs/adapters/systemone.py", "password_assignment",
+    ("labs/src/memorygovfabric_labs/adapters/systemone.py", "password_assignment",
      "if self.api_key:"),
 }
 

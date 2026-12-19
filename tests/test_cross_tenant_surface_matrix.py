@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.agent_api import AgentApi, _ApiError, encode_credential
-from memgovfabric.adapters.mcp import McpServer
-from memgovfabric.fabric import NotFound
-from memgovfabric.observability.control import eligibility
-from memgovfabric.sdk import NotUsable, agent
-from memgovfabric.service import MemoryService
-from memgovfabric.typed_query import select
+from memorygovfabric import MemoryFabric
+from memorygovfabric.agent_api import AgentApi, _ApiError, encode_credential
+from memorygovfabric.adapters.mcp import McpServer
+from memorygovfabric.fabric import NotFound
+from memorygovfabric.observability.control import eligibility
+from memorygovfabric.sdk import NotUsable, agent
+from memorygovfabric.service import MemoryService
+from memorygovfabric.typed_query import select
 
 
 class CrossTenantSurfaceMatrix(unittest.TestCase):
@@ -102,8 +102,8 @@ class CrossTenantSurfaceMatrix(unittest.TestCase):
 
     def test_code_mode_utcp_and_retrieval_cannot_use_another_tenants_evidence(self) -> None:
         # Freeze plan F02-01: the tool-execution surfaces and retrieval.
-        from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-        from memgovfabric.tool_protocol import CodeModePlan, GovernedToolRuntime
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+        from memorygovfabric.tool_protocol import CodeModePlan, GovernedToolRuntime
         fabric = MemoryFabric(":memory:", auto_activate=True)
         service = MemoryService(fabric=fabric)
         self.addCleanup(service.close)

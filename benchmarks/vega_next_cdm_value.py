@@ -30,12 +30,12 @@ import random
 import sys
 from typing import Any, Sequence
 
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.executor import execute
-from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
-from memgovfabric_labs.causal_replay.replay import DeterministicSimulator
-from memgovfabric_labs.causal_replay.state import Observation
-from memgovfabric_labs.causal_replay.verifier import verify_execution
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.executor import execute
+from memorygovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memorygovfabric_labs.causal_replay.replay import DeterministicSimulator
+from memorygovfabric_labs.causal_replay.state import Observation
+from memorygovfabric_labs.causal_replay.verifier import verify_execution
 
 NODES = (BinaryNode("hot", (), {(): 0.2}), BinaryNode("reading_high", ("hot",), {(False,): 0.05, (True,): 0.95}))
 SIM = DeterministicSimulator(NODES)

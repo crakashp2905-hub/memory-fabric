@@ -17,10 +17,10 @@ class ContributionMap(unittest.TestCase):
             self.assertIn(phrase.lower(), text.lower())
 
     def test_prior_mechanism_references_exist(self) -> None:
-        for path in ("src/memgovfabric/lineage.py", "src/memgovfabric/certificates.py",
-                     "tests/test_transitive_retraction.py", "src/memgovfabric/answerability.py",
-                     "src/memgovfabric/actions.py", "tests/test_certificates.py",
-                     "src/memgovfabric/context_map.py", "tests/test_context_map.py"):
+        for path in ("src/memorygovfabric/lineage.py", "src/memorygovfabric/certificates.py",
+                     "tests/test_transitive_retraction.py", "src/memorygovfabric/answerability.py",
+                     "src/memorygovfabric/actions.py", "tests/test_certificates.py",
+                     "src/memorygovfabric/context_map.py", "tests/test_context_map.py"):
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_decision_repair_claim_is_preregistered_and_remains_not_proven(self) -> None:

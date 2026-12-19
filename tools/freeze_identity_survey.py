@@ -54,8 +54,8 @@ def corpora() -> dict[str, dict[str, str]]:
 
 
 def store_round_trip(texts: list[str]) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.cli import main as cli
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.cli import main as cli
 
     with tempfile.TemporaryDirectory() as d:
         src, dst = Path(d) / "store.db", Path(d) / "backup.db"

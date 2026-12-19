@@ -1,7 +1,7 @@
 """An Ollama-compatible HTTP server over llama.cpp, for hosts that cannot run Ollama.
 
 Every live harness in this repository talks to a model through
-`memgovfabric.adapters.ollama.OllamaClient`, i.e. the Ollama HTTP API. Where
+`memorygovfabric.adapters.ollama.OllamaClient`, i.e. the Ollama HTTP API. Where
 the Ollama binary or its registry is unreachable but GGUF weights are not (a
 locked-down CI box, a cloud container that can reach Hugging Face), this serves
 the same API from `llama-cpp-python`, so the harnesses run unchanged:

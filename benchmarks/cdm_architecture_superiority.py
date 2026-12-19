@@ -11,10 +11,10 @@ import random
 from pathlib import Path
 from typing import Any, Callable
 
-from memgovfabric_labs.causal_replay.attribution import exhaustive_shapley, measure_computation, sampled_shapley
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
-from memgovfabric_labs.causal_replay.state import Observation, update
+from memorygovfabric_labs.causal_replay.attribution import exhaustive_shapley, measure_computation, sampled_shapley
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memorygovfabric_labs.causal_replay.state import Observation, update
 
 ROOT = Path(__file__).resolve().parents[1]
 DEVELOPMENT_SEEDS = tuple(range(20261901, 20261906))
@@ -269,10 +269,10 @@ def main() -> int:
         "", *[f"- {item}" for item in result["limitations"]], ""])
     markdown_path.write_text("\n".join(lines), encoding="utf-8")
     dependencies = ("benchmarks/cdm_architecture_superiority.py",
-        "labs/src/memgovfabric_labs/causal_replay/attribution.py",
-        "labs/src/memgovfabric_labs/causal_replay/bayes.py",
-        "labs/src/memgovfabric_labs/causal_replay/policy.py",
-        "labs/src/memgovfabric_labs/causal_replay/state.py")
+        "labs/src/memorygovfabric_labs/causal_replay/attribution.py",
+        "labs/src/memorygovfabric_labs/causal_replay/bayes.py",
+        "labs/src/memorygovfabric_labs/causal_replay/policy.py",
+        "labs/src/memorygovfabric_labs/causal_replay/state.py")
     source_hashes = {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
                      for path in dependencies}
     manifest = {key: value for key, value in result.items() if key != "rows"}

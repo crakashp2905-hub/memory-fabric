@@ -28,8 +28,8 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Sequence
 
-from memgovfabric.adapters.ollama import OllamaClient, OllamaEmbedder, OllamaError
-from memgovfabric.cli import configure_output
+from memorygovfabric.adapters.ollama import OllamaClient, OllamaEmbedder, OllamaError
+from memorygovfabric.cli import configure_output
 
 from . import stats
 from .phase_b import AGENTS, BArm, BDecision, _round, run_seed

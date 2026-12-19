@@ -18,6 +18,6 @@ Measured at source commit `69bf463de2f4e7a6c637e59c555e320a5e1bcb1d` on Windows 
 
 Every dataset's chain verified before scans; every scan returned exactly the expected ordered IDs with matching hashes across repeats. Per-page result size never exceeded the configured bound. WAL mode and checkpoint result are recorded per dataset in the JSON artifact. Database setup and scan time are separate.
 
-The benchmark demonstrates O(N) full-scan work and bounded per-page Python allocation for the event-log cursor. It does not establish bounds for `memgovfabric list`: that operator path currently materializes all projected memories and sorts them before applying its output limit. That failing regime is recorded for follow-up rather than conflated with event-log pagination.
+The benchmark demonstrates O(N) full-scan work and bounded per-page Python allocation for the event-log cursor. It does not establish bounds for `memorygovfabric list`: that operator path currently materializes all projected memories and sorts them before applying its output limit. That failing regime is recorded for follow-up rather than conflated with event-log pagination.
 
 Synthetic fixtures, warm SQLite cache, and one local host limit generalization. Raw measurements and all configuration are in [e4-06-page-scan.json](../../../research/results/e4-06-page-scan.json).

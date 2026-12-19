@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from experiments import fed_scale
-from memgovfabric.protocol import MAX_HOPS
+from memorygovfabric.protocol import MAX_HOPS
 
 
 class Reach(unittest.TestCase):

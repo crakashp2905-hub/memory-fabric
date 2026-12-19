@@ -28,15 +28,15 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.eventlog import EventLog
-from memgovfabric.governance.firewall import (
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memgovfabric.txn import depth, transaction
+from memorygovfabric.txn import depth, transaction
 
 
 def permissive() -> Firewall:
@@ -236,7 +236,7 @@ class RequestRetractionIsAtomic(unittest.TestCase):
         together; if recording the inbox row fails, the withdrawal must go with
         it rather than leaving a store that has forgotten it was told.
         """
-        from memgovfabric.federation import offer
+        from memorygovfabric.federation import offer
 
         other = MemoryFabric(
             Path(self._tmp.name) / "other.db", firewall=permissive(), auto_activate=True
@@ -266,7 +266,7 @@ class RequestRetractionIsAtomic(unittest.TestCase):
 
 
 def _event(type_name: str):
-    from memgovfabric.events import Event
+    from memorygovfabric.events import Event
 
     return Event(type=type_name, ts=0, payload={})
 

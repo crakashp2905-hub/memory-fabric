@@ -7,11 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric_labs.causal_replay.attribution import exhaustive_shapley
-from memgovfabric_labs.causal_replay.certificates import issue
-from memgovfabric_labs.causal_replay.verifier import (verify_minimality_proof,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric_labs.causal_replay.attribution import exhaustive_shapley
+from memorygovfabric_labs.causal_replay.certificates import issue
+from memorygovfabric_labs.causal_replay.verifier import (verify_minimality_proof,
                                                    verify_small_n_shapley)
 
 

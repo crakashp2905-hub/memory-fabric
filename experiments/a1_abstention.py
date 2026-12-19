@@ -21,8 +21,8 @@ from typing import Any
 
 from experiments import stats
 from experiments.d1_downstream import ask
-from memgovfabric import MemoryFabric
-from memgovfabric.answerability import INSUFFICIENT
+from memorygovfabric import MemoryFabric
+from memorygovfabric.answerability import INSUFFICIENT
 
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = ("pump", "compressor", "hoist", "generator", "conveyor", "chiller")

@@ -40,9 +40,9 @@ REQUIRED = ("study", "status", "candidate", "comparators", "primary_contrasts", 
             "holdout", "development_evidence", "models", "caps", "stopping_rule", "exclusions", "code_sha256",
             "design_sha256")
 CODE_FILES = ("benchmarks/vega_next_confirmatory.py", "benchmarks/vega_next_arms.py", "benchmarks/vega_next_worlds.py",
-              "labs/src/memgovfabric_labs/causal_replay/semantic/observations.py",
-              "labs/src/memgovfabric_labs/causal_replay/semantic/verified_observations.py",
-              "labs/src/memgovfabric_labs/outcome_typed/omission.py")
+              "labs/src/memorygovfabric_labs/causal_replay/semantic/observations.py",
+              "labs/src/memorygovfabric_labs/causal_replay/semantic/verified_observations.py",
+              "labs/src/memorygovfabric_labs/outcome_typed/omission.py")
 
 
 def code_digest() -> dict[str, str]:
@@ -116,7 +116,7 @@ def cluster_interval(diffs: Mapping[int, list[float]], *, draws: int, alpha: flo
 
 
 def analyse(reg: Mapping[str, Any], report: Mapping[str, Any]) -> dict[str, Any]:
-    from memgovfabric_labs.outcome_typed.omission import coverage_bound
+    from memorygovfabric_labs.outcome_typed.omission import coverage_bound
 
     rows = report["rows"]
     holdout = reg["holdout"]
@@ -241,7 +241,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps({"refused": "registration is not frozen, its digest does not match, or it no longer validates",
                           "problems": validate(reg)}, indent=1))
         return 2
-    from memgovfabric_labs.adapters.vega_u import VegaClient
+    from memorygovfabric_labs.adapters.vega_u import VegaClient
 
     from . import vega_next_arms as arms
     client = VegaClient(args.vega_url)

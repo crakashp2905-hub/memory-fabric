@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from types import SimpleNamespace
 
-from memgovfabric.governance.firewall import Firewall, FirewallDecision
-from memgovfabric.governance.model_screen import ModelScreen
+from memorygovfabric.governance.firewall import Firewall, FirewallDecision
+from memorygovfabric.governance.model_screen import ModelScreen
 
 
 class FakeCompletion:

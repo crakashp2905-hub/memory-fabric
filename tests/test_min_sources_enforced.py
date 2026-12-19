@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.certificates import INSUFFICIENT_INDEPENDENT_SUPPORT
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.certificates import INSUFFICIENT_INDEPENDENT_SUPPORT
 
 
 class MinSourcesEnforced(unittest.TestCase):

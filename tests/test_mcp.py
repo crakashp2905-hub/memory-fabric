@@ -15,9 +15,9 @@ import sys
 import tempfile
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.mcp import PROTOCOL_VERSIONS, TOOLS, McpServer, serve_stdio
-from memgovfabric.sdk import agent, operator
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.mcp import PROTOCOL_VERSIONS, TOOLS, McpServer, serve_stdio
+from memorygovfabric.sdk import agent, operator
 
 
 def _request(method: str, params: dict | None = None, msg_id: int = 1) -> dict:
@@ -64,10 +64,10 @@ class TestLifecycle(McpCase):
         self.assertEqual(result["protocolVersion"], PROTOCOL_VERSIONS[0])
 
     def test_server_version_is_the_package_version(self) -> None:
-        import memgovfabric
+        import memorygovfabric
 
         result = self.server.handle(_request("initialize", {}))["result"]
-        self.assertEqual(result["serverInfo"]["version"], memgovfabric.__version__)
+        self.assertEqual(result["serverInfo"]["version"], memorygovfabric.__version__)
 
     def test_notifications_get_no_response(self) -> None:
         self.assertIsNone(
@@ -118,7 +118,7 @@ class TestTools(McpCase):
 
     def test_fetch_of_a_retracted_memory_is_a_tool_error_without_content(self) -> None:
         self.operator.retract(self.memory_id, reason="wrong fault", basis="contradicted")
-        from memgovfabric.sdk import NotUsable
+        from memorygovfabric.sdk import NotUsable
         with self.assertRaises(NotUsable) as expected:
             self.server.client.fetch(self.memory_id)
         payload, is_error = self.call("fetch", {"memory_id": self.memory_id})
@@ -242,7 +242,7 @@ class TestCli(unittest.TestCase):
                     "content": "The north gate sticks below freezing."}}, msg_id=2),
             ]
             proc = subprocess.run(
-                [sys.executable, "-m", "memgovfabric", "--db", db, "--create",
+                [sys.executable, "-m", "memorygovfabric", "--db", db, "--create",
                  "mcp", "--agent", "ag_cli"],
                 input="".join(json.dumps(m) + "\n" for m in messages),
                 capture_output=True, text=True, timeout=60,
@@ -260,12 +260,12 @@ class TestVersion(unittest.TestCase):
         import pathlib
         import tomllib
 
-        import memgovfabric
+        import memorygovfabric
 
         root = pathlib.Path(__file__).resolve().parent.parent
         with open(root / "pyproject.toml", "rb") as fh:
             declared = tomllib.load(fh)["project"]["version"]
-        self.assertEqual(memgovfabric.__version__, declared)
+        self.assertEqual(memorygovfabric.__version__, declared)
 
 
 if __name__ == "__main__":

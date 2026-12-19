@@ -10,13 +10,13 @@ from dataclasses import replace
 from typing import Any
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.ollama_typed import OllamaClient
-from memgovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memgovfabric_labs.outcome_typed import AgentObservation, AgentStep
-from memgovfabric_labs.outcome_typed.observations import SCHEMA_ID
-from memgovfabric.identity import ROLE_AGENT
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.ollama_typed import OllamaClient
+from memorygovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memorygovfabric_labs.outcome_typed import AgentObservation, AgentStep
+from memorygovfabric_labs.outcome_typed.observations import SCHEMA_ID
+from memorygovfabric.identity import ROLE_AGENT
+from memorygovfabric.service import MemoryService
 
 from benchmarks.outcome_agents_typed import (
     ActorToolDenied, ExecutorActor, ObserverActor, OllamaAgentAdapter, PlannerActor,

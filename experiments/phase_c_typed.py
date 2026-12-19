@@ -47,11 +47,11 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Sequence
 
-from memgovfabric import EpsilonGreedyPolicy, LifecycleState, MemoryFabric
-from memgovfabric.adapters.context import build_context
-from memgovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder, OllamaError
-from memgovfabric.cli import configure_output
-from memgovfabric.federation import imported_from, offer
+from memorygovfabric import EpsilonGreedyPolicy, LifecycleState, MemoryFabric
+from memorygovfabric.adapters.context import build_context
+from memorygovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder, OllamaError
+from memorygovfabric.cli import configure_output
+from memorygovfabric.federation import imported_from, offer
 
 from . import depotworld as W
 from . import stats

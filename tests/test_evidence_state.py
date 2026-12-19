@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric.evidence_state import EvidenceState, named_states
+from memorygovfabric.evidence_state import EvidenceState, named_states
 
 
 class EvidenceStateLattice(unittest.TestCase):

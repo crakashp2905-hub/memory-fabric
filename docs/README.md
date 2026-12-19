@@ -2,7 +2,7 @@
 
 **New here? Three steps, in order:**
 
-1. `memgovfabric tour` — the idea in sixty seconds, in your terminal.
+1. `memorygovfabric tour` — the idea in sixty seconds, in your terminal.
 2. [QUICKSTART.md](QUICKSTART.md) — ten minutes with your own store.
 3. [Any agent, any model](guides/any-agent-any-model.md): connect your tool and pick your
    model in two commands. Or a guide for your stack: [Claude Code and Desktop](guides/claude.md) ·
@@ -23,12 +23,12 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 |---|---|
 | [../README.md](../README.md) | What it is, why, and a first example |
 | [QUICKSTART.md](QUICKSTART.md) | Ten minutes: install, store, retrieve, inspect, correct, verify |
-| [HOW_TO_USE_MEMGOVFABRIC.md](HOW_TO_USE_MEMGOVFABRIC.md) | A practical memory loop, model/agent setup, correction, and next steps |
+| [HOW_TO_USE_MEMORYGOVFABRIC.md](HOW_TO_USE_MEMORYGOVFABRIC.md) | A practical memory loop, model/agent setup, correction, and next steps |
 | [CONCEPTS.md](CONCEPTS.md) | The ideas: memories, the log, lifecycle, scope, authority, correction |
 | [COOKBOOK.md](COOKBOOK.md) | Task-sized recipes, each run by a test |
 | [FAQ.md](FAQ.md) | Common questions, short answers |
 | [PIPELINE.md](PIPELINE.md) | One memory from write to erasure, with what is and is not measured |
-| [MCP.md](MCP.md) | MemGovFabric as an MCP server for any MCP host: recall, write, flag disagreements, retract, and ask why a memory exists |
+| [MCP.md](MCP.md) | MemoryGovFabric as an MCP server for any MCP host: recall, write, flag disagreements, retract, and ask why a memory exists |
 | [../examples/README.md](../examples/README.md) | Runnable examples |
 
 ## Reference
@@ -134,11 +134,12 @@ status snapshots and old release notes are in [the archive](../archive/README.md
 | document | for |
 |---|---|
 | [../CHANGELOG.md](../CHANGELOG.md) | Every change |
-| [RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md) | 0.20.0, the current source version (not yet tagged, not yet qualified) |
+| [RELEASE_NOTES_0.21.0.md](RELEASE_NOTES_0.21.0.md) | 0.21.0, the current source version, tagged `v0.21.0` (alpha, not on PyPI) |
+| [RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md) | 0.20.0 (not tagged) |
 | [RELEASE_NOTES_0.19.0.md](RELEASE_NOTES_0.19.0.md) | 0.19.0 (not yet tagged) |
 | [RELEASE_EVALUATION.md](RELEASE_EVALUATION.md) | The release gate's evidence, per release |
 | [AGENT_OUTCOME_EVALUATION.md](AGENT_OUTCOME_EVALUATION.md) | Agent outcome contracts: what is measured and what is not |
-| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memgovfabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
+| [OUTCOME_PROTOCOL_EVALUATION.md](OUTCOME_PROTOCOL_EVALUATION.md) | Evaluator-side terminal outcome protocol (`memorygovfabric_labs.outcome_protocol`), kept separate from the agent-outcome contracts until reconciled |
 | [VERSIONING.md](VERSIONING.md) | What a version number promises; supported versions |
 | [SUPPORT.md](SUPPORT.md) | Support, issue reporting, vulnerability disclosure and end-of-life policy |
 
@@ -166,7 +167,7 @@ use the product.
 | [BRANCHES.md](BRANCHES.md) | Branches and how they are protected |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md), [../AGENTS.md](../AGENTS.md) | How to change this repository |
 
-## MemGovFabric 2 roadmap
+## MemoryGovFabric 2 roadmap
 
 - [When ordinary vector retrieval is enough](product/WHEN_TO_USE_MEMORY_FABRIC.md)
 - [Capability maturity matrix and claim gate](product/CAPABILITY_MATURITY.md)
@@ -177,8 +178,8 @@ use the product.
 - [Zero-budget validation and handoff](NO_BUDGET_VALIDATION.md)
 - [Product readiness assessment](PRODUCT_READINESS.md)
 - [Failure policies and external effects](FAILURE_POLICIES.md)
-- [MemGovFabric migration guide](MIGRATING_TO_MEMORY_FABRIC.md)
-- [MemGovFabric release checklist](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
+- [MemoryGovFabric migration guide](MIGRATING_TO_MEMORY_FABRIC.md)
+- [MemoryGovFabric release checklist](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
 - [Package publishing](PYPI_PUBLISHING.md)
 - [Experimental evidence completeness](EVIDENCE_COMPLETENESS.md)
 - [Experimental historical reads](HISTORICAL_READS.md)

@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from examples import quickstart
-from memgovfabric.offline import NetworkAccessDenied, offline_mode
+from memorygovfabric.offline import NetworkAccessDenied, offline_mode
 
 
 class Quickstart(unittest.TestCase):

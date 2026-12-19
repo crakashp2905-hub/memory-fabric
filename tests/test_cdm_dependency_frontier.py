@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from memgovfabric_labs.causal_replay import (
+from memorygovfabric_labs.causal_replay import (
     BinaryNode,
     Observation,
     ThresholdPolicy,
@@ -9,8 +9,8 @@ from memgovfabric_labs.causal_replay import (
     execute_dependency_frontier,
     execute_replay,
 )
-from memgovfabric_labs.causal_replay.replay import DeterministicSimulator
-from memgovfabric_labs.causal_replay.types import CDMError, NonReplayable
+from memorygovfabric_labs.causal_replay.replay import DeterministicSimulator
+from memorygovfabric_labs.causal_replay.types import CDMError, NonReplayable
 
 
 class DependencyFrontierTests(unittest.TestCase):

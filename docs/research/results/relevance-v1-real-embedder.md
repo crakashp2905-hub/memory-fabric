@@ -108,7 +108,7 @@ P1.
 **It is one line to switch**, and the numbers above are the argument:
 
 ```python
-from memgovfabric.adapters.ollama import OllamaEmbedder
+from memorygovfabric.adapters.ollama import OllamaEmbedder
 fabric = MemoryFabric("memory.db", embedder=OllamaEmbedder(allow_loopback=True))
 ```
 

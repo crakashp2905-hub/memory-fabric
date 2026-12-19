@@ -13,9 +13,9 @@
       "status": "available",
       "user_problem": "I need memories stored with provenance, and secrets or injections kept out.",
       "modules": [
-        "src/memgovfabric/_fabric/writes.py",
-        "src/memgovfabric/governance/firewall.py",
-        "src/memgovfabric/governance/sensitive.py"
+        "src/memorygovfabric/_fabric/writes.py",
+        "src/memorygovfabric/governance/firewall.py",
+        "src/memorygovfabric/governance/sensitive.py"
       ],
       "tests": [
         "tests/test_fabric.py",
@@ -39,8 +39,8 @@
       "status": "available",
       "user_problem": "An agent must only see memories it may use now.",
       "modules": [
-        "src/memgovfabric/_fabric/retrieval.py",
-        "src/memgovfabric/model.py"
+        "src/memorygovfabric/_fabric/retrieval.py",
+        "src/memorygovfabric/model.py"
       ],
       "tests": [
         "tests/test_scope_visibility.py",
@@ -63,8 +63,8 @@
       "status": "available",
       "user_problem": "I need to know why the system remembers this.",
       "modules": [
-        "src/memgovfabric/explain.py",
-        "src/memgovfabric/lineage.py"
+        "src/memorygovfabric/explain.py",
+        "src/memorygovfabric/lineage.py"
       ],
       "tests": [
         "tests/test_observability.py",
@@ -86,8 +86,8 @@
       "status": "available",
       "user_problem": "I need to see what was derived from a memory.",
       "modules": [
-        "src/memgovfabric/lineage.py",
-        "src/memgovfabric/observability/report.py"
+        "src/memorygovfabric/lineage.py",
+        "src/memorygovfabric/observability/report.py"
       ],
       "tests": [
         "tests/test_observability.py"
@@ -108,8 +108,8 @@
       "status": "available",
       "user_problem": "I need to see how a memory changed and who changed it.",
       "modules": [
-        "src/memgovfabric/observability/report.py",
-        "src/memgovfabric/eventlog.py"
+        "src/memorygovfabric/observability/report.py",
+        "src/memorygovfabric/eventlog.py"
       ],
       "tests": [
         "tests/test_observability.py",
@@ -129,8 +129,8 @@
       "status": "available",
       "user_problem": "Before withdrawing a memory I need to see what it touches, and the preview must still hold when applied.",
       "modules": [
-        "src/memgovfabric/correction.py",
-        "src/memgovfabric/incident.py"
+        "src/memorygovfabric/correction.py",
+        "src/memorygovfabric/incident.py"
       ],
       "tests": [
         "tests/test_correction.py"
@@ -151,10 +151,10 @@
       "status": "available",
       "user_problem": "A withdrawn memory must not survive in copies or conclusions.",
       "modules": [
-        "src/memgovfabric/lineage.py",
-        "src/memgovfabric/justification.py",
-        "src/memgovfabric/outbox.py",
-        "src/memgovfabric/transport.py"
+        "src/memorygovfabric/lineage.py",
+        "src/memorygovfabric/justification.py",
+        "src/memorygovfabric/outbox.py",
+        "src/memorygovfabric/transport.py"
       ],
       "tests": [
         "tests/test_retraction.py",
@@ -180,7 +180,7 @@
       "status": "available",
       "user_problem": "I need to know what the store has and has not established about a memory.",
       "modules": [
-        "src/memgovfabric/status.py"
+        "src/memorygovfabric/status.py"
       ],
       "tests": [
         "tests/test_status.py"
@@ -201,8 +201,8 @@
       "status": "available",
       "user_problem": "When sources disagree I need both claims, not a silent overwrite.",
       "modules": [
-        "src/memgovfabric/conflicts.py",
-        "src/memgovfabric/adapters/context.py"
+        "src/memorygovfabric/conflicts.py",
+        "src/memorygovfabric/adapters/context.py"
       ],
       "tests": [
         "tests/test_conflicts.py"
@@ -223,9 +223,9 @@
       "status": "available",
       "user_problem": "A memory withdrawn after it was read must not drive an action.",
       "modules": [
-        "src/memgovfabric/actions.py",
-        "src/memgovfabric/enforcement.py",
-        "src/memgovfabric/certificates.py"
+        "src/memorygovfabric/actions.py",
+        "src/memorygovfabric/enforcement.py",
+        "src/memorygovfabric/certificates.py"
       ],
       "tests": [
         "tests/test_action_fence.py",
@@ -249,8 +249,8 @@
       "status": "available",
       "user_problem": "One tenant must never read or infer another's memories.",
       "modules": [
-        "src/memgovfabric/tenancy.py",
-        "src/memgovfabric/identity.py"
+        "src/memorygovfabric/tenancy.py",
+        "src/memorygovfabric/identity.py"
       ],
       "tests": [
         "tests/test_tenancy.py",
@@ -273,9 +273,9 @@
       "status": "available",
       "user_problem": "Before trusting an existing memory store I need to know what in it is stale, duplicated, contradicted, secret-bearing or unattributed, without changing it.",
       "modules": [
-        "src/memgovfabric/scanner/run.py",
-        "src/memgovfabric/scanner/detectors.py",
-        "src/memgovfabric/scanner/report.py"
+        "src/memorygovfabric/scanner/run.py",
+        "src/memorygovfabric/scanner/detectors.py",
+        "src/memorygovfabric/scanner/report.py"
       ],
       "tests": [
         "tests/test_scanner.py",
@@ -299,8 +299,8 @@
       "status": "available",
       "user_problem": "When a memory turns out to be wrong I need to know what rests on it and who was shown it.",
       "modules": [
-        "src/memgovfabric/blast_radius.py",
-        "src/memgovfabric/incidents_cli.py"
+        "src/memorygovfabric/blast_radius.py",
+        "src/memorygovfabric/incidents_cli.py"
       ],
       "tests": [
         "tests/test_blast_radius.py",
@@ -323,9 +323,9 @@
       "status": "available",
       "user_problem": "I need to take a wrong memory out of circulation, fix what rested on it, and show what is and is not recovered.",
       "modules": [
-        "src/memgovfabric/incidents.py",
-        "src/memgovfabric/incident.py",
-        "src/memgovfabric/observability/incident_view.py"
+        "src/memorygovfabric/incidents.py",
+        "src/memorygovfabric/incident.py",
+        "src/memorygovfabric/observability/incident_view.py"
       ],
       "tests": [
         "tests/test_incidents.py",
@@ -349,7 +349,7 @@
       "status": "experimental",
       "user_problem": "A later session cannot read every turn of an earlier one.",
       "modules": [
-        "src/memgovfabric/compaction.py"
+        "src/memorygovfabric/compaction.py"
       ],
       "tests": [
         "tests/test_compaction.py",
@@ -371,7 +371,7 @@
       "status": "available",
       "user_problem": "I need to reproduce and explain exactly what context an agent received.",
       "modules": [
-        "src/memgovfabric/context_receipt.py"
+        "src/memorygovfabric/context_receipt.py"
       ],
       "tests": [
         "tests/test_cli_versioning.py",
@@ -396,7 +396,7 @@
       "status": "experimental",
       "user_problem": "Long histories must fit a token budget without losing their sources or using stale summaries.",
       "modules": [
-        "src/memgovfabric/context_map.py"
+        "src/memorygovfabric/context_map.py"
       ],
       "tests": [
         "tests/test_context_map.py"
@@ -418,7 +418,7 @@
       "status": "experimental",
       "user_problem": "A session needs what is currently known within a fixed budget, without withdrawn or superseded values.",
       "modules": [
-        "src/memgovfabric/decay.py"
+        "src/memorygovfabric/decay.py"
       ],
       "tests": [
         "tests/test_decay.py",
@@ -443,9 +443,9 @@
       "status": "experimental",
       "user_problem": "Agents already use a memory provider; I need writes screened, corrections delivered and reconciled, and protected actions checked against the ledger.",
       "modules": [
-        "src/memgovfabric/gateway/gateway.py",
-        "src/memgovfabric/gateway/serving.py",
-        "src/memgovfabric/gateway/contract.py"
+        "src/memorygovfabric/gateway/gateway.py",
+        "src/memorygovfabric/gateway/serving.py",
+        "src/memorygovfabric/gateway/contract.py"
       ],
       "tests": [
         "tests/test_gateway.py",
@@ -470,8 +470,8 @@
       "status": "experimental",
       "user_problem": "I need the rules for trusting and acting on memory reviewed, versioned and rolled back like code, without a second rule engine that could disagree with the gate.",
       "modules": [
-        "src/memgovfabric/policy_code.py",
-        "src/memgovfabric/policy_cli.py"
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py"
       ],
       "tests": [
         "tests/test_policy_code.py"
@@ -495,8 +495,8 @@
       "status": "experimental",
       "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory \u2014 and see the check fail when a protection is removed.",
       "modules": [
-        "src/memgovfabric/chaos.py",
-        "src/memgovfabric/chaos_cli.py"
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py"
       ],
       "tests": [
         "tests/test_chaos.py"
@@ -519,8 +519,8 @@
       "status": "experimental",
       "user_problem": "After an agent acted, I need to see exactly what it was given, what was left out and why, what authorised it, and which recorded dependency has changed since.",
       "modules": [
-        "src/memgovfabric/time_machine.py",
-        "src/memgovfabric/time_machine_cli.py"
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py"
       ],
       "tests": [
         "tests/test_time_machine.py"
@@ -543,9 +543,9 @@
       "status": "experimental",
       "user_problem": "A correction to shared memory should be proposed, reviewed by someone other than its author, and merged only as reviewed, with a record of who approved what.",
       "modules": [
-        "src/memgovfabric/memory_prs.py",
-        "src/memgovfabric/memory_prs_cli.py",
-        "src/memgovfabric/branching.py"
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py"
       ],
       "tests": [
         "tests/test_memory_prs.py",
@@ -569,8 +569,8 @@
       "status": "experimental",
       "user_problem": "I need to answer who was exposed to a memory, where it came from, which decisions used it, and what needs review, without guessing what a model knows.",
       "modules": [
-        "src/memgovfabric/knowledge_map.py",
-        "src/memgovfabric/observability/server.py"
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py"
       ],
       "tests": [
         "tests/test_knowledge_map.py"
@@ -593,7 +593,7 @@
       "status": "available",
       "user_problem": "I need to try memory changes in isolation and merge them with conflicts surfaced.",
       "modules": [
-        "src/memgovfabric/branching.py"
+        "src/memorygovfabric/branching.py"
       ],
       "tests": [
         "tests/test_branching.py",
@@ -618,9 +618,9 @@
       "status": "available",
       "user_problem": "Stores on different machines must share validated memories and retractions safely.",
       "modules": [
-        "src/memgovfabric/federation.py",
-        "src/memgovfabric/transport.py",
-        "src/memgovfabric/protocol.py"
+        "src/memorygovfabric/federation.py",
+        "src/memorygovfabric/transport.py",
+        "src/memorygovfabric/protocol.py"
       ],
       "tests": [
         "tests/test_federation.py",
@@ -644,8 +644,8 @@
       "status": "available",
       "user_problem": "Deleted personal data must not be recoverable from history.",
       "modules": [
-        "src/memgovfabric/governance/erasure.py",
-        "src/memgovfabric/governance/cipher.py"
+        "src/memorygovfabric/governance/erasure.py",
+        "src/memorygovfabric/governance/cipher.py"
       ],
       "tests": [
         "tests/test_erasure.py",
@@ -667,8 +667,8 @@
       "status": "available",
       "user_problem": "I need to detect a rewritten or truncated history.",
       "modules": [
-        "src/memgovfabric/integrity.py",
-        "src/memgovfabric/eventlog.py"
+        "src/memorygovfabric/integrity.py",
+        "src/memorygovfabric/eventlog.py"
       ],
       "tests": [
         "tests/test_integrity_chain.py",
@@ -690,8 +690,8 @@
       "status": "available",
       "user_problem": "An operator needs to see the store without changing it.",
       "modules": [
-        "src/memgovfabric/observability/server.py",
-        "src/memgovfabric/observability/report.py"
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/report.py"
       ],
       "tests": [
         "tests/test_observability.py",
@@ -753,8 +753,8 @@
       "status": "experimental",
       "user_problem": "An organisation receiving a memory from another needs to check who issued it, that it is unaltered, current and not revoked, without trusting the sender's store, and without the signature itself conferring authority.",
       "modules": [
-        "src/memgovfabric/passport.py",
-        "src/memgovfabric/passport_cli.py"
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py"
       ],
       "tests": [
         "tests/test_passport.py"

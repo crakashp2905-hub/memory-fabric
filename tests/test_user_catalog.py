@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from memgovfabric.models import ModelClient, ModelError, pull_model
-from memgovfabric.user_catalog import AgentManifest, UserCatalog
+from memorygovfabric.models import ModelClient, ModelError, pull_model
+from memorygovfabric.user_catalog import AgentManifest, UserCatalog
 
 
 class TestUserCatalog(unittest.TestCase):

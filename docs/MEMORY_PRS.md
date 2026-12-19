@@ -5,13 +5,13 @@ Status: **experimental** (`memory_prs.py`, `memory_prs_cli.py`; capability
 (`branching.py`).
 
 ```
-memgovfabric --db s.db pr open fix-p4 --actor ana --title "Correct P-4 rating" --evidence mem_...
-memgovfabric --db s.db pr show pr_01J... --actor rev1
-memgovfabric --db s.db pr review pr_01J... --actor rev1 --verdict approve --comment "matches datasheet"
-memgovfabric --db s.db pr resolve pr_01J... --actor rev2 --resolve 0=take_branch
-memgovfabric --db s.db pr merge pr_01J... --actor rev1 --key merge-1
-memgovfabric --db s.db pr revert pr_01J... --actor rev2 --comment "datasheet was for P-5"
-memgovfabric --db s.db pr list [--state open]
+memorygovfabric --db s.db pr open fix-p4 --actor ana --title "Correct P-4 rating" --evidence mem_...
+memorygovfabric --db s.db pr show pr_01J... --actor rev1
+memorygovfabric --db s.db pr review pr_01J... --actor rev1 --verdict approve --comment "matches datasheet"
+memorygovfabric --db s.db pr resolve pr_01J... --actor rev2 --resolve 0=take_branch
+memorygovfabric --db s.db pr merge pr_01J... --actor rev1 --key merge-1
+memorygovfabric --db s.db pr revert pr_01J... --actor rev2 --comment "datasheet was for P-5"
+memorygovfabric --db s.db pr list [--state open]
 ```
 
 Every command except `list` and `show` writes. The registry defaults to

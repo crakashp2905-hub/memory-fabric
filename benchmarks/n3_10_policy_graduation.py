@@ -20,7 +20,7 @@ from benchmarks.n3_08_ood_retention import (
     _target_calibration,
 )
 from experiments.stats import bootstrap_ci, mean
-from memgovfabric.estimators import NaiveUsageEstimator
+from memorygovfabric.estimators import NaiveUsageEstimator
 
 SEEDS = tuple(range(40, 60))
 BOOTSTRAP_ITERATIONS = 10_000

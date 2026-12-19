@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from types import SimpleNamespace
 
-from memgovfabric.adapters.claude_chat import ClaudeChat, make_client
-from memgovfabric.adapters.ollama import OllamaClient
+from memorygovfabric.adapters.claude_chat import ClaudeChat, make_client
+from memorygovfabric.adapters.ollama import OllamaClient
 
 
 class FakeMessages:

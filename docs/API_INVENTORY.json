@@ -4,723 +4,723 @@
   "schema": "memory-fabric-public-api/1",
   "symbols": [
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(path: str | Path = ':memory:', estimator: str | ValueEstimator = 'naive_usage', exposure_policy: str | ExposurePolicy = 'top_k', firewall: Firewall | None = None, retention: RetentionPolicy | None = None, embedder: Embedder | None = None, seed: int | None = None, clock = None, auto_activate: bool = False, encrypt_content: bool = True, key_provider: KeyProvider | None = None, retrieval: str = 'lexical', busy_timeout_ms: int = 5000, recognise_copies: bool = True, rerank: bool | str | Any = False, conceal_cross_tenant: bool = True, limits: Any = None, withhold_hostile_sources: bool = True, hold_suspicious: bool = True, crypto_profile: str | None = None, contest_restatements: bool = True, claim_checker: Any = None)",
-      "symbol": "memgovfabric.fabric.MemoryFabric",
+      "symbol": "memorygovfabric.fabric.MemoryFabric",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(agent_id: str, content: str, type: str | MemoryType = MemoryType.SEMANTIC, context: Mapping[str, Any] | None = None, source_episodes: Sequence[str] = (), parents: Sequence[tuple[str, int]] = (), method: str | ProvenanceMethod = ProvenanceMethod.OBSERVED, structured: Mapping[str, Any] | None = None, security_class: str | SecurityClass = SecurityClass.INTERNAL, capabilities: Sequence[str] = (), scope: str | Scope = Scope.PRIVATE, episode_id: str | None = None, auto_activate: bool | None = None, tenant_id: str = 'tn_default', valid_from: int | None = None, valid_to: int | None = None) -> str",
-      "symbol": "memgovfabric.fabric.MemoryFabric.remember",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.remember",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(agent_id: str, content: str, parents: Sequence[str], type: str | MemoryType = MemoryType.SEMANTIC, method: str | ProvenanceMethod = ProvenanceMethod.CONSOLIDATED, context: Mapping[str, Any] | None = None, tenant_id: str | None = None, security_class: str | SecurityClass | None = None, scope: str | Scope = Scope.PRIVATE, auto_activate: bool | None = None) -> str",
-      "symbol": "memgovfabric.fabric.MemoryFabric.derive",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.derive",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, content: str, agent_id: str, reason: str, method: str | ProvenanceMethod = ProvenanceMethod.CONSOLIDATED, expected_version: int | None = None) -> Memory",
-      "symbol": "memgovfabric.fabric.MemoryFabric.revise",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.revise",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(agent_id: str, query: str, context: Mapping[str, Any] | None = None, k: int = 5, episode_id: str | None = None, pool: int | None = None, include_contested: bool = False, step: int = 0, min_relevance: float = 1e-06, tenant_id: str | None = None, as_of: int | None = None, until: int | None = None, group_by_source_root: bool = True, expand_lineage: int = 1, follow_relations: bool = False, entities: Sequence[str] = (), use_extraction: bool = False, objective: Any = None, profile: str | None = None, method: str | None = None, within: Iterable[str] | None = None) -> RetrievalResult",
-      "symbol": "memgovfabric.fabric.MemoryFabric.retrieve",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.retrieve",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> Memory",
-      "symbol": "memgovfabric.fabric.MemoryFabric.get",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.get",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> list[Memory]",
-      "symbol": "memgovfabric.fabric.MemoryFabric.history",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.history",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> Explanation",
-      "symbol": "memgovfabric.fabric.MemoryFabric.explain",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.explain",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> LineageView",
-      "symbol": "memgovfabric.fabric.MemoryFabric.lineage",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.lineage",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> list[ev.Event]",
-      "symbol": "memgovfabric.fabric.MemoryFabric.audit_trail",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.audit_trail",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(agent_id: str, task_id: str, context: Mapping[str, Any] | None = None, seed: int | None = None) -> Episode",
-      "symbol": "memgovfabric.fabric.MemoryFabric.start_episode",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.start_episode",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(agent_id: str, episode_id: str, memory_id: str, step: int = 0)",
-      "symbol": "memgovfabric.fabric.MemoryFabric.cite",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.cite",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(episode_id: str, outcome: float, verifier_id: str)",
-      "symbol": "memgovfabric.fabric.MemoryFabric.record_outcome",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.record_outcome",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(episode_id: str) -> Episode",
-      "symbol": "memgovfabric.fabric.MemoryFabric.end_episode",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.end_episode",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, actor: str, reason: str = 'validated') -> Memory",
-      "symbol": "memgovfabric.fabric.MemoryFabric.validate",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.validate",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, reason: str, actor: str = 'operator', propagate: bool = True, basis: str | WithdrawalBasis | None = None) -> list[str]",
-      "symbol": "memgovfabric.fabric.MemoryFabric.quarantine",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.quarantine",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, actor: str, reason: str = 'reviewed and released') -> Memory",
-      "symbol": "memgovfabric.fabric.MemoryFabric.release",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.release",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, reason: str, actor: str = 'operator') -> Memory",
-      "symbol": "memgovfabric.fabric.MemoryFabric.forget",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.forget",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, scope: str | Scope, actor: str = 'operator', granted_capabilities: Iterable[str] = ()) -> FirewallRuling",
-      "symbol": "memgovfabric.fabric.MemoryFabric.share",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.share",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_ids: Sequence[str], evidence: str, detector_id: str = 'manual', confidence: float = 1.0, hypothesis_set: str | None = None, actor: str = 'operator') -> str",
-      "symbol": "memgovfabric.fabric.MemoryFabric.challenge",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.challenge",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, reason: str, actor: str = 'operator') -> bool",
-      "symbol": "memgovfabric.fabric.MemoryFabric.erase_content",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.erase_content",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str) -> Any",
-      "symbol": "memgovfabric.fabric.MemoryFabric.authority",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.authority",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, approver: str, reason: str, policy: str = 'manual-review', revoke: bool = False) -> Any",
-      "symbol": "memgovfabric.fabric.MemoryFabric.elevate",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.elevate",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(apply: bool = False, actor: str = 'retention', actions: Iterable[str] | None = None) -> list[RetentionDecision]",
-      "symbol": "memgovfabric.fabric.MemoryFabric.sweep_retention",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.sweep_retention",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(claim_id: str, evidence: Sequence[Any], agent_id: str, tenant_id: str | None = None, required_checks: Sequence[str] = (), min_independent_sources: int = 1, ttl_ms: int | None = 300000, about: Sequence[str] = ()) -> EvidenceCertificate",
-      "symbol": "memgovfabric.fabric.MemoryFabric.certify",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.certify",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(certificate: Any, agent_id: str, tenant_id: str | None = None, risk: RiskLevel = RiskLevel.HIGH, mode: str = 'selective') -> CertificateVerification",
-      "symbol": "memgovfabric.fabric.MemoryFabric.verify_certificate",
+      "symbol": "memorygovfabric.fabric.MemoryFabric.verify_certificate",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.requirement_graph",
+      "module": "memorygovfabric.requirement_graph",
       "signature": "(payload: Mapping[str, Any] | str | bytes, max_nodes: int = 256) -> RequirementGraph",
-      "symbol": "memgovfabric.requirement_graph.parse_requirement_graph",
+      "symbol": "memorygovfabric.requirement_graph.parse_requirement_graph",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.requirement_graph",
+      "module": "memorygovfabric.requirement_graph",
       "signature": "(graph: RequirementGraph) -> tuple[str, ...]",
-      "symbol": "memgovfabric.requirement_graph.requirement_atom_keys",
+      "symbol": "memorygovfabric.requirement_graph.requirement_atom_keys",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.requirement_graph",
+      "module": "memorygovfabric.requirement_graph",
       "signature": "(graph: RequirementGraph, satisfied_requirements: Iterable[str], max_sets: int = 1024) -> tuple[tuple[str, ...], ...]",
-      "symbol": "memgovfabric.requirement_graph.minimal_missing_evidence_sets",
+      "symbol": "memorygovfabric.requirement_graph.minimal_missing_evidence_sets",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.requirement_graph",
+      "module": "memorygovfabric.requirement_graph",
       "signature": "() -> dict[str, Any]",
-      "symbol": "memgovfabric.requirement_graph.RequirementGraph.to_dict",
+      "symbol": "memorygovfabric.requirement_graph.RequirementGraph.to_dict",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.requirement_graph",
+      "module": "memorygovfabric.requirement_graph",
       "signature": "() -> str",
-      "symbol": "memgovfabric.requirement_graph.RequirementGraph.to_json",
+      "symbol": "memorygovfabric.requirement_graph.RequirementGraph.to_json",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(fabric: Any, agent_id: str, tenant_id: str = 'tn_default') -> AgentClient",
-      "symbol": "memgovfabric.sdk.agent",
+      "symbol": "memorygovfabric.sdk.agent",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(query: str, k: int = 5, context: Mapping[str, Any] | None = None, include_contested: bool = False, episode_id: str | None = None, within: Iterable[str] | None = None, operation: EvidenceOperation = EvidenceOperation.READ) -> RecallResult",
-      "symbol": "memgovfabric.sdk.AgentClient.recall",
+      "symbol": "memorygovfabric.sdk.AgentClient.recall",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, risk: RiskLevel | None = None, operation: EvidenceOperation = EvidenceOperation.READ) -> UsableMemory",
-      "symbol": "memgovfabric.sdk.AgentClient.fetch",
+      "symbol": "memorygovfabric.sdk.AgentClient.fetch",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(usable: UsableMemory, risk: RiskLevel = RiskLevel.HIGH) -> AccessDecision",
-      "symbol": "memgovfabric.sdk.AgentClient.verify",
+      "symbol": "memorygovfabric.sdk.AgentClient.verify",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(usable: UsableMemory, risk: RiskLevel = RiskLevel.HIGH) -> AccessDecision",
-      "symbol": "memgovfabric.sdk.AgentClient.require",
+      "symbol": "memorygovfabric.sdk.AgentClient.require",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(content: str, type: str | MemoryType = MemoryType.SEMANTIC, context: Mapping[str, Any] | None = None, source_episodes: Sequence[str] = (), episode_id: str | None = None) -> str",
-      "symbol": "memgovfabric.sdk.AgentClient.remember",
+      "symbol": "memorygovfabric.sdk.AgentClient.remember",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(task_id: str, context: Mapping[str, Any] | None = None)",
-      "symbol": "memgovfabric.sdk.AgentClient.episode",
+      "symbol": "memorygovfabric.sdk.AgentClient.episode",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(episode_id: str, outcome: float, verifier_id: str)",
-      "symbol": "memgovfabric.sdk.AgentClient.record_outcome",
+      "symbol": "memorygovfabric.sdk.AgentClient.record_outcome",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(fabric: Any, actor: str) -> OperatorClient",
-      "symbol": "memgovfabric.sdk.operator",
+      "symbol": "memorygovfabric.sdk.operator",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str) -> Memory",
-      "symbol": "memgovfabric.sdk.OperatorClient.inspect",
+      "symbol": "memorygovfabric.sdk.OperatorClient.inspect",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str)",
-      "symbol": "memgovfabric.sdk.OperatorClient.explain",
+      "symbol": "memorygovfabric.sdk.OperatorClient.explain",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str)",
-      "symbol": "memgovfabric.sdk.OperatorClient.lineage",
+      "symbol": "memorygovfabric.sdk.OperatorClient.lineage",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "()",
-      "symbol": "memgovfabric.sdk.OperatorClient.attention",
+      "symbol": "memorygovfabric.sdk.OperatorClient.attention",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, reason: str, recipients: Sequence[str] = (), basis: str | None = None) -> Retraction",
-      "symbol": "memgovfabric.sdk.OperatorClient.retract",
+      "symbol": "memorygovfabric.sdk.OperatorClient.retract",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, reason: str = 'validated') -> Memory",
-      "symbol": "memgovfabric.sdk.OperatorClient.validate",
+      "symbol": "memorygovfabric.sdk.OperatorClient.validate",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, scope: str = 'team', granted_capabilities: Sequence[str] = ()) -> Any",
-      "symbol": "memgovfabric.sdk.OperatorClient.share",
+      "symbol": "memorygovfabric.sdk.OperatorClient.share",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, reason: str = 'reviewed and released') -> Memory",
-      "symbol": "memgovfabric.sdk.OperatorClient.release",
+      "symbol": "memorygovfabric.sdk.OperatorClient.release",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.sdk",
+      "module": "memorygovfabric.sdk",
       "signature": "(memory_id: str, reason: str) -> bool",
-      "symbol": "memgovfabric.sdk.OperatorClient.erase_content",
+      "symbol": "memorygovfabric.sdk.OperatorClient.erase_content",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(agent_id: str, key: bytes, tenant_id: str, roles: Iterable[str] = ('agent',)) -> Principal",
-      "symbol": "memgovfabric.service.MemoryService.register_agent",
+      "symbol": "memorygovfabric.service.MemoryService.register_agent",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(agent_id: str, ttl_seconds: int = 3600, **kwargs: Any) -> Credential",
-      "symbol": "memgovfabric.service.MemoryService.issue",
+      "symbol": "memorygovfabric.service.MemoryService.issue",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(credential: Credential) -> Session",
-      "symbol": "memgovfabric.service.MemoryService.session",
+      "symbol": "memorygovfabric.service.MemoryService.session",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(credential: Credential | str) -> bool",
-      "symbol": "memgovfabric.service.MemoryService.revoke",
+      "symbol": "memorygovfabric.service.MemoryService.revoke",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(agent_id: str)",
-      "symbol": "memgovfabric.service.MemoryService.revoke_agent",
+      "symbol": "memorygovfabric.service.MemoryService.revoke_agent",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(content: str, collection: str | None = None, **kwargs: Any) -> str",
-      "symbol": "memgovfabric.service.Session.remember",
+      "symbol": "memorygovfabric.service.Session.remember",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(query: str, **kwargs: Any)",
-      "symbol": "memgovfabric.service.Session.retrieve",
+      "symbol": "memorygovfabric.service.Session.retrieve",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(memory_id: str, **kwargs: Any)",
-      "symbol": "memgovfabric.service.Session.use",
+      "symbol": "memorygovfabric.service.Session.use",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(claim_id: str, evidence: Sequence[Any], **kwargs: Any)",
-      "symbol": "memgovfabric.service.Session.certify",
+      "symbol": "memorygovfabric.service.Session.certify",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(memory_id: str, reason: str, basis: str | None = None)",
-      "symbol": "memgovfabric.service.Session.quarantine",
+      "symbol": "memorygovfabric.service.Session.quarantine",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(memory_id: str, reason: str = 'validated')",
-      "symbol": "memgovfabric.service.Session.validate",
+      "symbol": "memorygovfabric.service.Session.validate",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "(memory_id: str)",
-      "symbol": "memgovfabric.service.Session.inspect",
+      "symbol": "memorygovfabric.service.Session.inspect",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.service",
+      "module": "memorygovfabric.service",
       "signature": "() -> list[dict[str, Any]]",
-      "symbol": "memgovfabric.service.Session.export_audit",
+      "symbol": "memorygovfabric.service.Session.export_audit",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.identity",
+      "module": "memorygovfabric.identity",
       "signature": "() -> frozenset[str]",
-      "symbol": "memgovfabric.identity.Principal.permissions",
+      "symbol": "memorygovfabric.identity.Principal.permissions",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.identity",
+      "module": "memorygovfabric.identity",
       "signature": "(permission: str) -> bool",
-      "symbol": "memgovfabric.identity.Principal.can",
+      "symbol": "memorygovfabric.identity.Principal.can",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.tenancy",
+      "module": "memorygovfabric.tenancy",
       "signature": "(tenant_id: str) -> MemoryFabric",
-      "symbol": "memgovfabric.tenancy.TenantRouter.store",
+      "symbol": "memorygovfabric.tenancy.TenantRouter.store",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.tenancy",
+      "module": "memorygovfabric.tenancy",
       "signature": "(tenant_id: str, agent_id: str) -> TenantView",
-      "symbol": "memgovfabric.tenancy.TenantRouter.view",
+      "symbol": "memorygovfabric.tenancy.TenantRouter.view",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.tenancy",
+      "module": "memorygovfabric.tenancy",
       "signature": "() -> list[str]",
-      "symbol": "memgovfabric.tenancy.TenantRouter.tenants",
+      "symbol": "memorygovfabric.tenancy.TenantRouter.tenants",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(tool: str, agent_id: str, certificate: EvidenceCertificate | Mapping[str, Any] | None = None, tenant_id: str | None = None, approval: Approval | None = None, session: Any = None, request: ActionRequest | None = None, grant: Grant | str | None = None, claim_certificates: Mapping[str, EvidenceCertificate | Mapping[str, Any]] | None = None) -> ActionDecision",
-      "symbol": "memgovfabric.actions.ActionGate.authorize",
+      "symbol": "memorygovfabric.actions.ActionGate.authorize",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(tool: str, agent_id: str, run: Callable[[str], Any], certificate: EvidenceCertificate | Mapping[str, Any] | None = None, key: str, lease_s: float = 2.0, tenant_id: str | None = None, approval: Approval | None = None, session: Any = None, retry: bool = False, request: ActionRequest | None = None, grant: Grant | str | None = None, claim_certificates: Mapping[str, EvidenceCertificate | Mapping[str, Any]] | None = None) -> ActionExecution",
-      "symbol": "memgovfabric.actions.ActionGate.execute",
+      "symbol": "memorygovfabric.actions.ActionGate.execute",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(tool: str, agent_id: str, issuer: str, certificate: EvidenceCertificate | None = None, claim_certificates: Mapping[str, EvidenceCertificate] | None = None, request: ActionRequest | None = None, tenant_id: str | None = None, ttl_s: float = 60.0) -> Grant",
-      "symbol": "memgovfabric.actions.ActionGate.issue_grant",
+      "symbol": "memorygovfabric.actions.ActionGate.issue_grant",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(grant_id: str, issuer: str)",
-      "symbol": "memgovfabric.actions.ActionGate.revoke_grant",
+      "symbol": "memorygovfabric.actions.ActionGate.revoke_grant",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(name: str, protected: bool = True, required_checks: tuple[str, ...] = ('authorized_for_caller', 'policy_current', 'evidence_current'), min_independent_sources: int = 1, requires_human_approval: bool = False, min_authority: str = 'unverified', requires_grant: bool = False, refuse_suspicious: bool = True, require_fresh: bool = False, refuse_provisional: bool = False, tool_digest: str | None = None, requirement_graph: RequirementGraph | None = None, claim_predicates: Mapping[str, ClaimPredicate] = <factory>)",
-      "symbol": "memgovfabric.actions.ToolRule",
+      "symbol": "memorygovfabric.actions.ToolRule",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(subject: str, predicate: str, operator: str, value: str | int | float | bool, unit: str | None = None)",
-      "symbol": "memgovfabric.actions.ClaimPredicate",
+      "symbol": "memorygovfabric.actions.ClaimPredicate",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(value: str | int | float | bool, supports_policy: bool, evidence_ids: tuple[str, ...], source_roots: tuple[str, ...])",
-      "symbol": "memgovfabric.actions.ClaimValueEvidence",
+      "symbol": "memorygovfabric.actions.ClaimValueEvidence",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(claim_id: str, subject: str, predicate: str, unit: str | None, alternatives: tuple[ClaimValueEvidence, ...])",
-      "symbol": "memgovfabric.actions.ClaimDispute",
+      "symbol": "memorygovfabric.actions.ClaimDispute",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(target: str, parameters: Mapping[str, Any] = <factory>, provenance: Mapping[str, str] = <factory>)",
-      "symbol": "memgovfabric.actions.ActionRequest",
+      "symbol": "memorygovfabric.actions.ActionRequest",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(allowed: bool, tool: str, agent_id: str, reason_codes: tuple[str, ...], verification: CertificateVerification | None = None, notes: tuple[str, ...] = <factory>, missing_evidence_sets: tuple[tuple[str, ...], ...] = (), disputed_claims: tuple[ClaimDispute, ...] = ())",
-      "symbol": "memgovfabric.actions.ActionDecision",
+      "symbol": "memorygovfabric.actions.ActionDecision",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(approver_id: str, certificate_digest: str, binding: str | None = None, expires_ms: int | None = None)",
-      "symbol": "memgovfabric.actions.Approval",
+      "symbol": "memorygovfabric.actions.Approval",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(tool: str, agent_id: str, tenant_id: str | None, request: ActionRequest | None, certificate: EvidenceCertificate | None, claim_certificates: Mapping[str, EvidenceCertificate] | None = None) -> str",
-      "symbol": "memgovfabric.actions.binding_digest",
+      "symbol": "memorygovfabric.actions.binding_digest",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.actions",
+      "module": "memorygovfabric.actions",
       "signature": "(certificates: Mapping[str, EvidenceCertificate]) -> str",
-      "symbol": "memgovfabric.actions.certificate_set_digest",
+      "symbol": "memorygovfabric.actions.certificate_set_digest",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.authorization_receipt",
+      "module": "memorygovfabric.authorization_receipt",
       "signature": "(schema: str, tool: str, agent_id: str, tenant_id: str | None, policy_id: str, policy_digest: str, requirement_version: str | None, requirement_digest: str | None, action_binding_digest: str, authorization_digest: str, certificate_digest: str, certificates_json: str, evidence: tuple[tuple[str, int], ...], approval_digest: str | None, grant_digest: str | None, allowed: bool, reason_codes: tuple[str, ...], verified_at_watermark: int | None, receipt_digest: str)",
-      "symbol": "memgovfabric.authorization_receipt.AuthorizationProofReceipt",
+      "symbol": "memorygovfabric.authorization_receipt.AuthorizationProofReceipt",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.authorization_receipt",
+      "module": "memorygovfabric.authorization_receipt",
       "signature": "(status: str, valid: bool, reason_codes: tuple[str, ...] = (), current_allowed: bool | None = None)",
-      "symbol": "memgovfabric.authorization_receipt.AuthorizationReceiptVerification",
+      "symbol": "memorygovfabric.authorization_receipt.AuthorizationReceiptVerification",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.authorization_receipt",
+      "module": "memorygovfabric.authorization_receipt",
       "signature": "(gate: ActionGate, tool: str, agent_id: str, certificate: EvidenceCertificate | Mapping[str, Any] | None = None, tenant_id: str | None = None, request: ActionRequest | None = None, approval: Approval | None = None, grant: Grant | str | None = None, claim_certificates: Mapping[str, EvidenceCertificate | Mapping[str, Any]] | None = None) -> tuple[AuthorizationProofReceipt, ActionDecision]",
-      "symbol": "memgovfabric.authorization_receipt.issue_authorization_receipt",
+      "symbol": "memorygovfabric.authorization_receipt.issue_authorization_receipt",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.authorization_receipt",
+      "module": "memorygovfabric.authorization_receipt",
       "signature": "(receipt: AuthorizationProofReceipt | Mapping[str, Any], gate: ActionGate, request: ActionRequest | None = None, approval: Approval | None = None, grant: Grant | str | None = None) -> AuthorizationReceiptVerification",
-      "symbol": "memgovfabric.authorization_receipt.verify_authorization_receipt",
+      "symbol": "memorygovfabric.authorization_receipt.verify_authorization_receipt",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.advisory",
+      "module": "memorygovfabric.advisory",
       "signature": "(policy_id: str, allow_insufficient: bool = False, allow_review: bool = False)",
-      "symbol": "memgovfabric.advisory.ReadOnlyAdvisoryPolicy",
+      "symbol": "memorygovfabric.advisory.ReadOnlyAdvisoryPolicy",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.advisory",
+      "module": "memorygovfabric.advisory",
       "signature": "(policy_id: str, presentation_allowed: bool, evidence: RetrievalAssessment, disclosure: str | None)",
-      "symbol": "memgovfabric.advisory.ReadOnlyAdvisoryDecision",
+      "symbol": "memorygovfabric.advisory.ReadOnlyAdvisoryDecision",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.advisory",
+      "module": "memorygovfabric.advisory",
       "signature": "(result: RetrievalResult, question: str, policy: ReadOnlyAdvisoryPolicy, judge: Any = None) -> ReadOnlyAdvisoryDecision",
-      "symbol": "memgovfabric.advisory.assess_read_only_advisory",
+      "symbol": "memorygovfabric.advisory.assess_read_only_advisory",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.correction",
+      "module": "memorygovfabric.correction",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> CorrectionPreview",
-      "symbol": "memgovfabric.correction.preview",
+      "symbol": "memorygovfabric.correction.preview",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.fabric",
+      "module": "memorygovfabric.fabric",
       "signature": "(memory_id: str, expected_version: int, actual_version: int)",
-      "symbol": "memgovfabric.fabric.RevisionConflictError",
+      "symbol": "memorygovfabric.fabric.RevisionConflictError",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.correction",
+      "module": "memorygovfabric.correction",
       "signature": "(fabric: MemoryFabric, memory_id: str, reason: str, actor: str, basis: str = 'contradicted', preview_digest: str | None = None) -> dict[str, Any]",
-      "symbol": "memgovfabric.correction.apply",
+      "symbol": "memorygovfabric.correction.apply",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.correction",
+      "module": "memorygovfabric.correction",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> list[dict[str, Any]]",
-      "symbol": "memgovfabric.correction.status",
+      "symbol": "memorygovfabric.correction.status",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.response",
+      "module": "memorygovfabric.response",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> dict[str, Any]",
-      "symbol": "memgovfabric.response.verify_recovery",
+      "symbol": "memorygovfabric.response.verify_recovery",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.influence",
+      "module": "memorygovfabric.influence",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> dict[str, Any]",
-      "symbol": "memgovfabric.influence.impact",
+      "symbol": "memorygovfabric.influence.impact",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.influence",
+      "module": "memorygovfabric.influence",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> list[str]",
-      "symbol": "memgovfabric.influence.paraphrases",
+      "symbol": "memorygovfabric.influence.paraphrases",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.authority",
+      "module": "memorygovfabric.authority",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> Authority",
-      "symbol": "memgovfabric.authority.of",
+      "symbol": "memorygovfabric.authority.of",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.validation",
+      "module": "memorygovfabric.validation",
       "signature": "(fabric: MemoryFabric, memory_id: str) -> Assessment",
-      "symbol": "memgovfabric.validation.assess",
+      "symbol": "memorygovfabric.validation.assess",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.validation",
+      "module": "memorygovfabric.validation",
       "signature": "(fabric: MemoryFabric, agent_id: str, content: str, context: Any = None, tenant_id: str | None = None) -> Assessment",
-      "symbol": "memgovfabric.validation.assess_write",
+      "symbol": "memorygovfabric.validation.assess_write",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.validation",
+      "module": "memorygovfabric.validation",
       "signature": "(fabric: MemoryFabric) -> list[Assessment]",
-      "symbol": "memgovfabric.validation.review_queue",
+      "symbol": "memorygovfabric.validation.review_queue",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.consensus",
+      "module": "memorygovfabric.consensus",
       "signature": "() -> dict[str, Any]",
-      "symbol": "memgovfabric.consensus.OriginCluster.to_json",
+      "symbol": "memorygovfabric.consensus.OriginCluster.to_json",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.consensus",
+      "module": "memorygovfabric.consensus",
       "signature": "() -> dict[str, Any]",
-      "symbol": "memgovfabric.consensus.ValueSupport.to_json",
+      "symbol": "memorygovfabric.consensus.ValueSupport.to_json",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.consensus",
+      "module": "memorygovfabric.consensus",
       "signature": "() -> dict[str, Any]",
-      "symbol": "memgovfabric.consensus.Support.to_json",
+      "symbol": "memorygovfabric.consensus.Support.to_json",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.consensus",
+      "module": "memorygovfabric.consensus",
       "signature": "(fabric: MemoryFabric, claim_text: str, tenant_id: str | None = None, exposure_aware: bool = False) -> Support",
-      "symbol": "memgovfabric.consensus.support",
+      "symbol": "memorygovfabric.consensus.support",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(context: Mapping[str, Any]) -> tuple[bool, str]",
-      "symbol": "memgovfabric.objective_v2.MemoryObjectiveV2.eligibility",
+      "symbol": "memorygovfabric.objective_v2.MemoryObjectiveV2.eligibility",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(fabric: MemoryFabric, memory_ids: Sequence[str]) -> list[dict[str, Any]]",
-      "symbol": "memgovfabric.objective_v2.MemoryObjectiveV2.explain",
+      "symbol": "memorygovfabric.objective_v2.MemoryObjectiveV2.explain",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(contents: Sequence[str]) -> list[str]",
-      "symbol": "memgovfabric.objective_v2.MemoryObjectiveV2.omissions",
+      "symbol": "memorygovfabric.objective_v2.MemoryObjectiveV2.omissions",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(reviewer: str) -> MemoryObjectiveV2",
-      "symbol": "memgovfabric.objective_v2.MemoryObjectiveV2.reviewed",
+      "symbol": "memorygovfabric.objective_v2.MemoryObjectiveV2.reviewed",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(objective: MemoryObjectiveV2, proposer: str, evaluation: Mapping[str, float], reason: str) -> str",
-      "symbol": "memgovfabric.objective_v2.ObjectiveLog.propose",
+      "symbol": "memorygovfabric.objective_v2.ObjectiveLog.propose",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.objective_v2",
+      "module": "memorygovfabric.objective_v2",
       "signature": "(digest: str, reviewer: str, baseline: Mapping[str, float], higher_is_better: Sequence[str] = ('accuracy',)) -> MemoryObjectiveV2",
-      "symbol": "memgovfabric.objective_v2.ObjectiveLog.adopt",
+      "symbol": "memorygovfabric.objective_v2.ObjectiveLog.adopt",
       "tier": "experimental"
     },
     {
-      "module": "memgovfabric.compaction",
+      "module": "memorygovfabric.compaction",
       "signature": "(fabric: MemoryFabric, episode_id: str, agent_id: str, summarise: Callable[[Sequence[Memory], Sequence[Sequence[Memory]]], str] | None = None, scope: str | None = None, tenant_id: str = 'tn_default', token_counter: Callable[[str], int] | None = None, tokenizer_provenance: str | None = None, max_summary_tokens: int | None = None) -> CompactionReport",
-      "symbol": "memgovfabric.compaction.compact_session",
+      "symbol": "memorygovfabric.compaction.compact_session",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.compaction",
+      "module": "memorygovfabric.compaction",
       "signature": "() -> dict[str, object]",
-      "symbol": "memgovfabric.compaction.CompactionBudgetExceeded.to_dict",
+      "symbol": "memorygovfabric.compaction.CompactionBudgetExceeded.to_dict",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.compaction",
+      "module": "memorygovfabric.compaction",
       "signature": "(fabric: MemoryFabric, summary_id: str) -> dict[str, object]",
-      "symbol": "memgovfabric.compaction.verify_compaction_certificate",
+      "symbol": "memorygovfabric.compaction.verify_compaction_certificate",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.compaction",
+      "module": "memorygovfabric.compaction",
       "signature": "(fabric: MemoryFabric, episode_id: str) -> Memory | None",
-      "symbol": "memgovfabric.compaction.summary_for",
+      "symbol": "memorygovfabric.compaction.summary_for",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.adapters.transcripts",
+      "module": "memorygovfabric.adapters.transcripts",
       "signature": "(fabric: MemoryFabric, agent_id: str, task_id: str, turns: Iterable[Turn | Mapping[str, Any]], context: Mapping[str, Any] | None = None, outcome: float | None = None, verifier_id: str | None = None, summary: str | None = None, tenant_id: str | None = None) -> dict[str, Any]",
-      "symbol": "memgovfabric.adapters.transcripts.ingest_transcript",
+      "symbol": "memorygovfabric.adapters.transcripts.ingest_transcript",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.federation",
+      "module": "memorygovfabric.federation",
       "signature": "(source: MemoryFabric, memory_id: str, target: MemoryFabric, recipient_agent: str, granted_capabilities: Iterable[str] = (), activate: bool = False, tenant_id: str | None = None) -> OfferResult",
-      "symbol": "memgovfabric.federation.offer",
+      "symbol": "memorygovfabric.federation.offer",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.federation",
+      "module": "memorygovfabric.federation",
       "signature": "(source: MemoryFabric, memory_id: str, transport: Any, recipient_store_id: str, recipient_agent: str, granted_capabilities: Iterable[str] = ()) -> OfferResult",
-      "symbol": "memgovfabric.federation.offer_remote",
+      "symbol": "memorygovfabric.federation.offer_remote",
       "tier": "stable"
     },
     {
-      "module": "memgovfabric.manager",
+      "module": "memorygovfabric.manager",
       "signature": "() -> ManagerReport",
-      "symbol": "memgovfabric.manager.MemoryManager.run_once",
+      "symbol": "memorygovfabric.manager.MemoryManager.run_once",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.manager",
+      "module": "memorygovfabric.manager",
       "signature": "() -> MemoryManager",
-      "symbol": "memgovfabric.manager.MemoryManager.start",
+      "symbol": "memorygovfabric.manager.MemoryManager.start",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.manager",
+      "module": "memorygovfabric.manager",
       "signature": "(timeout: float = 5.0)",
-      "symbol": "memgovfabric.manager.MemoryManager.stop",
+      "symbol": "memorygovfabric.manager.MemoryManager.stop",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.limits",
+      "module": "memorygovfabric.limits",
       "signature": "(max_content_bytes: int = 1048576, writes_per_window: int | None = None, imports_per_window: int | None = None, window_ms: int = 60000, max_memories: int | None = 1000000, max_retention_actions: int | None = 1000)",
-      "symbol": "memgovfabric.limits.Limits",
+      "symbol": "memorygovfabric.limits.Limits",
       "tier": "beta"
     },
     {
-      "module": "memgovfabric.offline",
+      "module": "memorygovfabric.offline",
       "signature": "() -> Iterator[None]",
-      "symbol": "memgovfabric.offline.offline_mode",
+      "symbol": "memorygovfabric.offline.offline_mode",
       "tier": "beta"
     }
   ]

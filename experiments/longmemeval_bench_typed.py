@@ -222,7 +222,7 @@ def run_arm(arm: str, instances: Sequence[Mapping[str, Any]], k: int,
     a finding that can only be reproduced by editing the harness is not
     reproducible.
     """
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     report = ArmReport(arm=arm)
     for instance in instances:
@@ -340,7 +340,7 @@ def real_embedder():
     comparable with the SciFact ones.
     """
     try:
-        from memgovfabric.adapters.ollama_typed import OllamaEmbedder
+        from memorygovfabric.adapters.ollama_typed import OllamaEmbedder
 
         return OllamaEmbedder(allow_loopback=True)
     except Exception as exc:  # pragma: no cover - environment dependent

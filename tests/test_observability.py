@@ -21,7 +21,7 @@ import urllib.request
 from http import HTTPStatus
 from typing import Any
 
-from memgovfabric import (
+from memorygovfabric import (
     SCHEMA_VERSION,
     EpsilonGreedyPolicy,
     LifecycleState,
@@ -29,13 +29,13 @@ from memgovfabric import (
     MemoryType,
     Scope,
 )
-from memgovfabric.cli import G, _strip, clip, main
-from memgovfabric.observability import report
-from memgovfabric.observability.auth import (
+from memorygovfabric.cli import G, _strip, clip, main
+from memorygovfabric.observability import report
+from memorygovfabric.observability.auth import (
     InsecureConfiguration,
     build_config,
 )
-from memgovfabric.observability.server import Api, build_server
+from memorygovfabric.observability.server import Api, build_server
 
 
 def populated(path: str = ":memory:", **kwargs) -> MemoryFabric:
@@ -101,7 +101,7 @@ class TestOverview(unittest.TestCase):
 
             # Same log, read by a session configured with a deterministic policy:
             # the verdict on the *data* must not change.
-            from memgovfabric.exposure import TopKPolicy
+            from memorygovfabric.exposure import TopKPolicy
 
             fabric.policy = TopKPolicy()
             reread = report.overview(fabric)
@@ -214,7 +214,7 @@ class TestAttention(unittest.TestCase):
         """The gate is that a reader can act unaided, which means each finding
         arrives with the command that addresses it."""
         for item in report.attention(self.fabric):
-            self.assertTrue(item.action.startswith("memgovfabric "))
+            self.assertTrue(item.action.startswith("memorygovfabric "))
             self.assertTrue(item.title)
             self.assertTrue(item.detail)
 
@@ -457,7 +457,7 @@ class TestServer(unittest.TestCase):
         status, body, ctype = self.get("/")
         self.assertEqual(status, 200)
         self.assertIn("text/html", ctype)
-        self.assertIn("MemGovFabric", body)
+        self.assertIn("MemoryGovFabric", body)
 
     def test_dashboard_loads_no_third_party_resources(self) -> None:
         """The page must work offline and leak nothing to a CDN."""
@@ -613,7 +613,7 @@ class TestServer(unittest.TestCase):
         """The refusal runs before authentication, so the client picks
         Content-Length; the server must not read past MAX_DRAIN."""
         import socket
-        from memgovfabric.observability.server import MAX_DRAIN
+        from memorygovfabric.observability.server import MAX_DRAIN
 
         with socket.create_connection(("127.0.0.1", self.port), timeout=10) as sock:
             sock.sendall(

@@ -26,11 +26,11 @@ The rest are below.
 
 1. Revoke it. Paste the token on stdin so it does not reach shell history:
    ```bash
-   memgovfabric --db store.db agent-api-revoke --agents-file agents.txt --token -
+   memorygovfabric --db store.db agent-api-revoke --agents-file agents.txt --token -
    ```
    If you do not have the token itself, cut the agent off entirely:
    ```bash
-   memgovfabric --db store.db agent-api-revoke --agents-file agents.txt --agent <agent-id>
+   memorygovfabric --db store.db agent-api-revoke --agents-file agents.txt --agent <agent-id>
    ```
    Revocations are rows in the store. A running `agent-api` on the same store
    refuses the credential **on its next request**; nothing needs restarting
@@ -39,10 +39,10 @@ The rest are below.
    Revoking credentials does not stop the key minting new ones.
 3. Find what it wrote. Every memory records the agent that created it:
    ```bash
-   memgovfabric --db store.db list --agent <agent-id> --limit 0
+   memorygovfabric --db store.db list --agent <agent-id> --limit 0
    ```
    and the full event history of any one of them with
-   `memgovfabric --db store.db audit <memory-id>`.
+   `memorygovfabric --db store.db audit <memory-id>`.
 4. Treat its writes as suspect: §4.
 
 ## 2. Rotating an agent's signing key
@@ -58,7 +58,7 @@ once.
    across the restart.
 3. Issue the agent a new credential:
    ```bash
-   memgovfabric --db store.db agent-api-issue --agents-file agents.txt --agent <agent-id>
+   memorygovfabric --db store.db agent-api-issue --agents-file agents.txt --agent <agent-id>
    ```
 4. Old credentials now fail signature verification and are refused with the same
    401 as any other failure.
@@ -86,7 +86,7 @@ a new key id.
 2. **Origin second.** In the origin's peers file, switch its entry for the
    recipient to `k2` and the new key. Restart it. Retractions still in the
    outbox are signed when they are sent, so they go out under k2.
-3. **Check.** `memgovfabric --db <origin> maintain --status`: no failed
+3. **Check.** `memorygovfabric --db <origin> maintain --status`: no failed
    deliveries to that peer. `doctor` on both stores.
 4. **Retire the old key.** Remove `previous_keys` from the recipient's entry
    and restart it. A message signed with k1, including one from someone who
@@ -103,24 +103,24 @@ conclusions that have independent support.
 
 1. Quarantine it, with the reason:
    ```bash
-   memgovfabric --db store.db quarantine <memory-id> --reason "<what is wrong>" --actor <you>
+   memorygovfabric --db store.db quarantine <memory-id> --reason "<what is wrong>" --actor <you>
    ```
    Quarantine propagates: conclusions that rest *only* on it become contested
    and are withheld; conclusions with independent support stay active. A
    retraction is queued to every store it was shared with.
 2. See what it touched:
    ```bash
-   memgovfabric --db store.db lineage <memory-id>
-   memgovfabric --db store.db attention
+   memorygovfabric --db store.db lineage <memory-id>
+   memorygovfabric --db store.db attention
    ```
 3. Confirm the retraction left: `doctor` reports any delivery that has failed
    permanently; `attention` lists what is still pending.
 4. Follow the guided workflow, which does steps 1–3 in order and records them:
    ```bash
-   memgovfabric --db store.db incident                    # candidates, with why
-   memgovfabric --db store.db incident <memory-id>        # spread, blast radius, actions that used it
-   memgovfabric --db store.db incident <memory-id> --contain --reason "<why>" --actor <you>
-   memgovfabric --db store.db incident <memory-id> --record incident.md
+   memorygovfabric --db store.db incident                    # candidates, with why
+   memorygovfabric --db store.db incident <memory-id>        # spread, blast radius, actions that used it
+   memorygovfabric --db store.db incident <memory-id> --contain --reason "<why>" --actor <you>
+   memorygovfabric --db store.db incident <memory-id> --record incident.md
    ```
    The assessment lists the author's other active memories (a bad source
    rarely writes one bad memory) and every gated action that used this one,
@@ -133,7 +133,7 @@ conclusions that have independent support.
 ## 5. Content keys
 
 - **Moving keys out of the database** (the production default):
-  `memgovfabric --db store.db migrate-keys <dir>`. It copies, proves a full
+  `memorygovfabric --db store.db migrate-keys <dir>`. It copies, proves a full
   replay reads every memory with only the directory, and only then clears the
   database copy. If the proof fails nothing is cleared.
 - **Backing up keys:** the key directory needs its own backup, separate from the
@@ -150,7 +150,7 @@ conclusions that have independent support.
 - **Append-only:** triggers refuse `UPDATE`, `DELETE` and `TRUNCATE` on the
   event log and the hash chain. A role that can disable triggers can still
   rewrite history; the defence against that is an external checkpoint
-  (`memgovfabric --db <url> checkpoint`), kept somewhere that role cannot write.
+  (`memorygovfabric --db <url> checkpoint`), kept somewhere that role cannot write.
 - **Credentials in URLs:** displayed and logged forms are redacted. Prefer a
   password file or the `PGPASSWORD` environment of the service over a URL on
   a command line.
@@ -171,7 +171,7 @@ conclusions that have independent support.
 Take backups with custody of everything needed to read them:
 
 ```bash
-memgovfabric --db store.db --keys ./keys backup /backups/store.bak --with-keys   --include agents.txt --include ./checkpoints
+memorygovfabric --db store.db --keys ./keys backup /backups/store.bak --with-keys   --include agents.txt --include ./checkpoints
 ```
 
 This writes `store.bak`, `store.bak.keys/`, `store.bak.config/` and
@@ -181,8 +181,8 @@ chain head). Keep the key copy as protected as the original.
 To restore:
 
 ```bash
-memgovfabric --db store.db export-erasure-ledger /backups/store.erasures.json
-memgovfabric restore /backups/store.bak ./restored \
+memorygovfabric --db store.db export-erasure-ledger /backups/store.erasures.json
+memorygovfabric restore /backups/store.bak ./restored \
   --erasure-ledger /backups/store.erasures.json
 ```
 
@@ -198,12 +198,12 @@ manifest; it also refuses to write into an existing directory. The backup's
 original chain head is checked before reconciliation, and the resulting chain
 is verified afterward. Then:
 
-1. `memgovfabric --db ./restored/store.db --keys ./restored/keys doctor`
+1. `memorygovfabric --db ./restored/store.db --keys ./restored/keys doctor`
 2. Compare the chain head with your latest off-host checkpoint
    (`--checkpoint-dir`). A restored store *behind* the checkpoint has lost
    events since the backup: say so in the incident record.
 3. Peers may hold retractions the restored store no longer remembers
-   sending. Run `memgovfabric maintain --once` with `--peers` so the
+   sending. Run `memorygovfabric maintain --once` with `--peers` so the
    outbox is re-dispatched; delivery is idempotent at the recipient.
 
 The drill is `tests/test_backup_custody.py`, which runs on every CI build.
@@ -223,13 +223,13 @@ The drill is `tests/test_backup_custody.py`, which runs on every CI build.
    python -m pytest -q tests/test_authority.py tests/test_vega_next_security.py
    ```
 2. Quarantine the carrier memory so no later retrieval exposes it:
-   `memgovfabric --db store.db quarantine <memory-id> --reason "prompt injection" --actor <you>`.
+   `memorygovfabric --db store.db quarantine <memory-id> --reason "prompt injection" --actor <you>`.
    Its derivatives are contested automatically; review them (§4).
 3. Set the semantic advisor to `OFF` (it is `OFF` by default; `SHADOW` writes
    nothing either). Confirm the switch changes no output:
    `python tools/vega_killswitch.py --verify`.
 4. List what the agent did after the injection with
-   `memgovfabric --db store.db audit <memory-id>` and the action receipts for the
+   `memorygovfabric --db store.db audit <memory-id>` and the action receipts for the
    episode; an executed effect is reconciled against the target system, never
    assumed (OPERATIONS.md §3).
 

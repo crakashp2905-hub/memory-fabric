@@ -19,14 +19,14 @@
  "decision": "DESCRIPTIVE",
  "environment": {
   "logical_cpus": 4,
-  "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "os": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
   "process_count": 1,
   "python": "3.13.18",
   "sqlite": "3.53.1",
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/compaction.py": "d334425d3570bfacba858ec0da2278e855ce54c17e622365596b094107ec4457"
+  "benchmarks/compaction.py": "d1d571edaf6a69cb7c635b86a1a76ceb99a288fdaff5284496f5d2a19eef566c"
  },
  "model": {
   "id": null,
@@ -34,7 +34,7 @@
  },
  "prereg": null,
  "reason": "descriptive: no improvement claim registered",
- "repo_commit": "46eda16ae82a",
+ "repo_commit": "5e99fb814713",
  "results": {
   "invariants": {
    "checks": 120,
@@ -74,7 +74,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "46eda16ae82a87ab3c5673c81b2bbce710406360",
+  "commit": "5e99fb814713bf2b429fc13ae7f4d2872f7e4323",
   "dirty": false
  },
  "suite": "INT-04",

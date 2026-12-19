@@ -7,8 +7,8 @@ import unittest
 from dataclasses import dataclass, replace
 from typing import Callable, Literal
 
-from memgovfabric.actions_typed import ActionRequest
-from memgovfabric_labs.outcome_typed import AgentObservation
+from memorygovfabric.actions_typed import ActionRequest
+from memorygovfabric_labs.outcome_typed import AgentObservation
 from benchmarks.outcome_matched_arms_typed import (
     CANONICAL_AGENT_ARM_SPECS,
     MatchedAgentArm,

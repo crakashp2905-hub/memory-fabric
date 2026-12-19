@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric, correction, sdk, validation
-from memgovfabric.actions import EVIDENCE_SUSPICIOUS, ActionGate, ActionPolicy, ToolRule
-from memgovfabric.model import LifecycleState
+from memorygovfabric import MemoryFabric, correction, sdk, validation
+from memorygovfabric.actions import EVIDENCE_SUSPICIOUS, ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.model import LifecycleState
 
 
 class Clock:
@@ -102,7 +102,7 @@ class PendingConflicts(unittest.TestCase):
     """Found by the staging run: a batch review let a contradiction through."""
 
     def test_two_pending_writes_that_disagree_are_both_flagged_for_review(self) -> None:
-        from memgovfabric.validation import assess
+        from memorygovfabric.validation import assess
 
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)
@@ -113,7 +113,7 @@ class PendingConflicts(unittest.TestCase):
         self.assertTrue(assess(f, poison).suspicious)
 
     def test_agreeing_pending_writes_are_not_flagged(self) -> None:
-        from memgovfabric.validation import assess
+        from memorygovfabric.validation import assess
 
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)
@@ -133,7 +133,7 @@ class NamedServices(unittest.TestCase):
     """A service named without digits is a subject, and its different facts are different claims."""
 
     def test_different_attributes_of_one_service_are_not_one_claim(self) -> None:
-        from memgovfabric.validation import assess
+        from memorygovfabric.validation import assess
 
         f = MemoryFabric(":memory:")
         self.addCleanup(f.close)
@@ -142,7 +142,7 @@ class NamedServices(unittest.TestCase):
         self.assertFalse(assess(f, cap).suspicious)
 
     def test_a_contradicting_port_is_seen(self) -> None:
-        from memgovfabric.conflicts import contradicts
+        from memorygovfabric.conflicts import contradicts
 
         self.assertTrue(contradicts("billing-api listens on port 8443.",
                                     "billing-api listens on port 8554."))

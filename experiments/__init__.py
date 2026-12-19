@@ -1,6 +1,6 @@
 """Research harness. Not part of the installable package.
 
-Imports from `memgovfabric`; the core never imports from here (AGENTS.md).
+Imports from `memorygovfabric`; the core never imports from here (AGENTS.md).
 """
 
 import sys

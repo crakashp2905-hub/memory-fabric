@@ -126,7 +126,7 @@ TABLES = {"sqlite": "memories", "jsonl": None, "postgres": "mf_bench_memories"}
 def _child(provider: str, source: str, mapping: str, spill: str = "-") -> None:
     import resource
 
-    from memgovfabric.scanner import open_adapter, scan
+    from memorygovfabric.scanner import open_adapter, scan
     with open(mapping, encoding="utf-8") as fh:
         m = json.load(fh)
     # The benchmark builds its table as the owner, so it accepts that credential

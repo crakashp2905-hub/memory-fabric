@@ -14,8 +14,8 @@ import urllib.parse
 import urllib.request
 from http import HTTPStatus
 
-from memgovfabric import MemoryFabric
-from memgovfabric.observability.auth import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.observability.auth import (
     COOKIE_NAME,
     AuthConfig,
     Authenticator,
@@ -26,7 +26,7 @@ from memgovfabric.observability.auth import (
     host_without_port,
     redact_token,
 )
-from memgovfabric.observability.server import build_server
+from memorygovfabric.observability.server import build_server
 
 TOKEN = "test-token-abcdefghijklmnop"
 

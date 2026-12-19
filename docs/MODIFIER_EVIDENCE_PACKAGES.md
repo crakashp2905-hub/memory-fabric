@@ -1,7 +1,7 @@
 # Answer-modifying evidence packages
 
 A fact can change an answer without restating the question or serving as a
-derivation premise. MemGovFabric represents that relation explicitly:
+derivation premise. MemoryGovFabric represents that relation explicitly:
 
 ```text
 modifier --QUALIFIES--> selected answer/rule

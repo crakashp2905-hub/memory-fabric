@@ -1,7 +1,7 @@
-# SPEC.md — MemGovFabric Specification v0
+# SPEC.md — MemoryGovFabric Specification v0
 
 - **Schema version:** `0.20.0`
-- **Status:** implemented. Where this document and `memgovfabric/` disagree,
+- **Status:** implemented. Where this document and `memorygovfabric/` disagree,
   the code is authoritative and the disagreement is a bug in this file.
 
 Words in the glossary in [AGENTS.md](../AGENTS.md) are used with those meanings.
@@ -183,7 +183,7 @@ Default rules:
 
 ### 0.20.0 — incident lifecycle events
 
-Adds `IncidentOpened` and `IncidentChanged` ([`incidents.py`](../src/memgovfabric/incidents.py),
+Adds `IncidentOpened` and `IncidentChanged` ([`incidents.py`](../src/memorygovfabric/incidents.py),
 schema `memory-fabric-incident/1`). An incident is a projection of these two
 events: `IncidentOpened` carries the tenant, reporter, trigger, severity, owner,
 affected memory versions and the evidence that opened it; each `IncidentChanged`
@@ -380,7 +380,7 @@ unchanged, and a 0.11.0 reader skips all seven.
   recipient.
 
 Behaviour: `serve`, `agent-api` and `mcp` start the manager unless
-`--no-maintain` is given. `memgovfabric maintain` runs it on its own.
+`--no-maintain` is given. `memorygovfabric maintain` runs it on its own.
 Retention deletions are applied only with `--retention-delete`.
 
 ### 0.11.0 — the action fence, exposure records and the provenance chain

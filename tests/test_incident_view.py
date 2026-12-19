@@ -6,7 +6,7 @@ import json
 import unittest
 from pathlib import Path
 
-from memgovfabric.observability import incident_view
+from memorygovfabric.observability import incident_view
 from tests.test_incidents import _Store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ class BlastView(_Store):
         self.assertIn("decision", kinds)
         self.assertIn("record", kinds)
         self.assertEqual(kinds[-1], "unknown")
-        self.assertTrue(all(q["action"].startswith("memgovfabric") for q in view["queue"]
+        self.assertTrue(all(q["action"].startswith("memorygovfabric") for q in view["queue"]
                             if q["action"]))
 
     def test_filters_follow_only_the_asked_confidence(self) -> None:
@@ -94,7 +94,7 @@ class IncidentViews(_Store):
             incident_view.incident_detail(self.fabric, "inc_" + "0" * 20)
 
     def test_the_control_center_routes_and_tabs(self) -> None:
-        from memgovfabric.observability.server import Api, ApiError
+        from memorygovfabric.observability.server import Api, ApiError
 
         iid = self.open_and_investigate()
         api = Api(self.fabric)
@@ -109,7 +109,7 @@ class IncidentViews(_Store):
                     "/api/blast/" + "0" * 26):
             with self.assertRaises(ApiError):
                 api.handle(bad, {})
-        html = (ROOT / "src/memgovfabric/observability/static/dashboard.html").read_text(
+        html = (ROOT / "src/memorygovfabric/observability/static/dashboard.html").read_text(
             encoding="utf-8")
         for tab in ("blast", "incidents"):
             self.assertIn(f'data-tab="{tab}"', html)

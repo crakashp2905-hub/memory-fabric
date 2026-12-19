@@ -18,11 +18,11 @@ results remain published in [the research scorecard](../../docs/research/SCORECA
 | Acceptance item | State | Evidence |
 |---|---|---|
 | Formal lifecycle, authority, causality, and deletion invariants | COMPLETE | [INVARIANTS.md](../../docs/INVARIANTS.md), [SPEC.md](../../docs/SPEC.md), `tests/test_lifecycle.py`, `tests/test_authority.py`, `tests/test_erasure.py` |
-| Explicit memory transition state machines | COMPLETE | [PROTOCOL.md](../../docs/PROTOCOL.md#4-two-state-machines-deliberately-separate), `src/memgovfabric/model.py`, `src/memgovfabric/protocol.py`, `tests/test_properties_state_machines.py` |
+| Explicit memory transition state machines | COMPLETE | [PROTOCOL.md](../../docs/PROTOCOL.md#4-two-state-machines-deliberately-separate), `src/memorygovfabric/model.py`, `src/memorygovfabric/protocol.py`, `tests/test_properties_state_machines.py` |
 | Append-only log integrity, replay, tamper, and crash recovery | COMPLETE | `tests/test_eventlog.py`, `tests/test_integrity_chain.py`, `tests/test_verified_recovery.py`, `tests/test_multiprocess_crash.py` |
 | Idempotent externally retried operations | COMPLETE | `tests/test_duplicates.py`, `tests/test_retraction_protocol.py`, `tests/test_import_preview.py`, `tests/test_action_crash.py` |
 | Concurrent corrections and contradictory updates | COMPLETE | [documented conflict semantics](../../docs/CONCEPTS.md), `tests/test_concurrency.py`, `tests/test_conflicts.py`, `tests/test_concurrent_requests.py` |
-| TOCTOU protection | COMPLETE | transactional evidence boundary in `src/memgovfabric/enforcement.py`; `tests/test_action_fence.py`, `tests/test_visibility_at_action.py` |
+| TOCTOU protection | COMPLETE | transactional evidence boundary in `src/memorygovfabric/enforcement.py`; `tests/test_action_fence.py`, `tests/test_visibility_at_action.py` |
 | Exact action-gate guarantee | COMPLETE | [SAFETY_AND_SECURITY.md](../../docs/SAFETY_AND_SECURITY.md), `tests/test_enforcement.py`, `tests/test_action_receipt.py`, `tests/test_action_crash.py` |
 | Schema, event, and cryptographic compatibility | COMPLETE | [VERSIONING.md](../../docs/VERSIONING.md), `tests/test_version_skew.py`, `tests/test_vectors.py`, `tests/test_key_migration.py`, `experiments/rollback_drill.py` |
 | Property-based and stateful adversarial testing | COMPLETE | deterministic generated properties in `tests/test_properties.py`, `tests/test_properties_authz.py`, and `tests/test_properties_state_machines.py`; no third-party test dependency is required |
@@ -36,7 +36,7 @@ results remain published in [the research scorecard](../../docs/research/SCORECA
 | Contradictory and withdrawn evidence surfaced | COMPLETE | `tests/test_conflicts.py`, `tests/test_withdrawal_basis.py`, `tests/test_abstention_premise.py` |
 | Relevance separated from authority | COMPLETE | [RELEVANCE_SPEC.md](../../docs/RELEVANCE_SPEC.md), `tests/test_relevance_contract.py`, `tests/test_authority.py` |
 | Independent supporting sources survive one withdrawal | COMPLETE | `tests/test_independence.py`, `tests/test_min_sources_enforced.py`, `tests/test_transitive_retraction.py` |
-| Derivation confidence and source uncertainty | COMPLETE | `src/memgovfabric/typedclaims.py`, `tests/test_typedclaims.py`, `tests/test_reasons.py`; limitations are reported in `docs/research/results/x2-typed-confidence.md` |
+| Derivation confidence and source uncertainty | COMPLETE | `src/memorygovfabric/typedclaims.py`, `tests/test_typedclaims.py`, `tests/test_reasons.py`; limitations are reported in `docs/research/results/x2-typed-confidence.md` |
 | Safe abstention and escalation states | COMPLETE | `tests/test_answerability.py`, `tests/test_abstention_premise.py`, `docs/research/results/a1-abstention.md` |
 | Provenance-preserving summarization/compression | COMPLETE | [LOSSLESS_COMPACTION.md](../../docs/LOSSLESS_COMPACTION.md), `tests/test_lossless_compaction.py`, `tests/test_compaction.py` |
 | Held-out 3–6 hop dependency chains | COMPLETE | `tests/test_chains.py`, `tests/test_evidence_completeness.py`, `docs/research/results/p1-evidence-chain-reconstruction.md` |
@@ -48,7 +48,7 @@ results remain published in [the research scorecard](../../docs/research/SCORECA
 | Acceptance item | State | Evidence |
 |---|---|---|
 | Consistency and failure semantics | COMPLETE | [PROTOCOL.md](../../docs/PROTOCOL.md), [REFERENCE_DEPLOYMENT.md](../../docs/REFERENCE_DEPLOYMENT.md), [LIMITATIONS.md](../../docs/LIMITATIONS.md) |
-| Durable outbox/inbox delivery, acknowledgement, and retry | COMPLETE | `src/memgovfabric/outbox.py`, `src/memgovfabric/dispatcher.py`, `tests/test_retraction_protocol.py` |
+| Durable outbox/inbox delivery, acknowledgement, and retry | COMPLETE | `src/memorygovfabric/outbox.py`, `src/memorygovfabric/dispatcher.py`, `tests/test_retraction_protocol.py` |
 | Duplicate and reordered application | COMPLETE | `tests/test_federation_transport.py`, `tests/test_catch_up.py`, `tests/test_retraction_protocol.py` |
 | Correction freshness budget and stale-action policy | COMPLETE | `tests/test_freshness.py`, `tests/test_action_fence.py`, [DEPLOYMENT.md](../../docs/DEPLOYMENT.md) |
 | Partition, reconnect, and split-brain recovery | COMPLETE | `experiments/faultsim.py`, `experiments/multihost.py`, `tests/test_federation_world.py` |
@@ -96,7 +96,7 @@ results remain published in [the research scorecard](../../docs/research/SCORECA
 | PyPI wheel/sdist with Trusted Publishing | GATED | `.github/workflows/publish-pypi.yml`, [PYPI_PUBLISHING.md](../../docs/PYPI_PUBLISHING.md); publication requires owner approval and index/name readiness |
 | Legacy `Memory Fabric` migration window | COMPLETE | [MIGRATING_TO_MEMORY_FABRIC.md](../../docs/MIGRATING_TO_MEMORY_FABRIC.md), `tests/test_memory-fabric_migration.py`, `tests/test_verify_unfetched.py` |
 | Public API and semantic versioning | COMPLETE | [API.md](../../docs/API.md), [VERSIONING.md](../../docs/VERSIONING.md), `tests/test_sdk.py`, `tests/test_cli_versioning.py` |
-| Typed SDK and stable errors | COMPLETE | `src/memgovfabric/py.typed`, typed public interfaces, `tests/test_sdk.py`, CI `mypy` |
+| Typed SDK and stable errors | COMPLETE | `src/memorygovfabric/py.typed`, typed public interfaces, `tests/test_sdk.py`, CI `mypy` |
 | Python/MCP/HTTP conformance | COMPLETE | `tools/conformance_audit.py`, `tests/test_mcp_extended.py`, `tests/test_multihop_http.py`, `research/results/local-conformance-audit.json` |
 | Supported OS/Python matrix | COMPLETE | CI tests Python 3.11–3.13 on Linux, macOS, and Windows |
 | SBOM, provenance, and vulnerability controls | COMPLETE | `tools/release_bundle.py`, CI `release-evidence`, pinned release actions, secret and adversarial gates |

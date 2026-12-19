@@ -22,11 +22,11 @@ import random
 import sqlite3
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memgovfabric.enforcement import Verdict
-from memgovfabric.justification import JustificationKind, justification_context
-from memgovfabric.model import BLOCKED_STATES, EXPOSABLE_STATES
-from memgovfabric.protocol import (
+from memorygovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memorygovfabric.enforcement import Verdict
+from memorygovfabric.justification import JustificationKind, justification_context
+from memorygovfabric.model import BLOCKED_STATES, EXPOSABLE_STATES
+from memorygovfabric.protocol import (
     PropagationState,
     Retraction,
     can_transition,

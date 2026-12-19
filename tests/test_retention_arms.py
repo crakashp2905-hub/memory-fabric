@@ -12,8 +12,8 @@ import unittest
 from experiments.h2 import H2_WORLD, _play, _rngs
 from experiments.retention_arms import ARMS, active_memories, make_oracle, prune
 from experiments.ruleworld import RuleWorld, seed_memories
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.exposure import EpsilonGreedyPolicy, TopKPolicy
 
 BUDGET = 20
 

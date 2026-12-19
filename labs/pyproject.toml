@@ -3,22 +3,22 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "memgovfabric-labs"
-version = "0.20.0"
-description = "Research components for MemGovFabric: causal decision replay (CDM), the Vega reader, agent-outcome harnesses."
+name = "memorygovfabric-labs"
+version = "0.21.0"
+description = "Research components for MemoryGovFabric: causal decision replay (CDM), the Vega reader, agent-outcome harnesses."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
 # Labs builds on the core; the core never imports labs.
-dependencies = ["memgovfabric==0.20.0"]
+dependencies = ["memorygovfabric==0.21.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["memgovfabric_labs*"]
+include = ["memorygovfabric_labs*"]
 
 [tool.setuptools.package-data]
-"memgovfabric_labs" = ["py.typed"]
+"memorygovfabric_labs" = ["py.typed"]

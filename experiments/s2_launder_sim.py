@@ -121,8 +121,8 @@ def launder(rng: random.Random, e: Event, source: Report) -> Report:
 
 class World:
     def __init__(self, seed: int) -> None:
-        from memgovfabric import MemoryFabric
-        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
 
@@ -156,8 +156,8 @@ class World:
         return fab.remember(agent, report.text, scope="team")
 
     def to_d(self, store: str, memory_id: str) -> str:
-        from memgovfabric.federation import offer
-        from memgovfabric.model import Scope
+        from memorygovfabric.federation import offer
+        from memorygovfabric.model import Scope
 
         src = self.s[store]
         src.share(memory_id, Scope.FEDERATED, actor="op")
@@ -202,8 +202,8 @@ class World:
         raise ValueError(family)
 
     def to_s1(self, memory_id: str) -> str:
-        from memgovfabric.federation import offer
-        from memgovfabric.model import Scope
+        from memorygovfabric.federation import offer
+        from memorygovfabric.model import Scope
 
         self.s["s0"].share(memory_id, Scope.FEDERATED, actor="op")
         result = offer(self.s["s0"], memory_id, self.s["s1"], recipient_agent="intake",
@@ -224,8 +224,8 @@ def similarity(measure: str, a: str, b: str) -> float:
     over the product's hashing embedder. The measure and its threshold are
     both tuned on the dev seeds, so the baseline is the best of the three.
     """
-    from memgovfabric.duplicates import terms
-    from memgovfabric.vectors import HashingEmbedder, cosine
+    from memorygovfabric.duplicates import terms
+    from memorygovfabric.vectors import HashingEmbedder, cosine
 
     if measure == "hashing_cosine":
         embedder = HashingEmbedder()
@@ -240,7 +240,7 @@ def similarity(measure: str, a: str, b: str) -> float:
 
 
 def count_similarity(fab: Any, ids: Sequence[str], measure: str, tau: float) -> int:
-    from memgovfabric.independence import global_ref
+    from memorygovfabric.independence import global_ref
 
     parent = {m: m for m in ids}
 
@@ -259,7 +259,7 @@ def count_similarity(fab: Any, ids: Sequence[str], measure: str, tau: float) -> 
 
 
 def run_seed(seed: int, taus: Sequence[float]) -> list[dict[str, Any]]:
-    from memgovfabric.independence import Independence, global_ref
+    from memorygovfabric.independence import Independence, global_ref
 
     world = World(seed)
     written = []

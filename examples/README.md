@@ -28,7 +28,7 @@ independent compliance validation.
 | [live_memory_os.py](live_memory_os.py) | The whole layer driven by real local models: governed writes, semantic retrieval, federation, retraction | Ollama with `qwen2.5:3b` and `nomic-embed-text` |
 | [live_memory_os_typed.py](live_memory_os_typed.py) | The same live layer through the typed Ollama adapter | Ollama with `qwen2.5:3b` and `nomic-embed-text` |
 | [outcome_recovery_demo.py](outcome_recovery_demo.py) | Three scripted roles recover safely after a correction, scored by a separate evaluator | the research package: `pip install ./labs` |
-| [outcome_recovery_demo_typed.py](outcome_recovery_demo_typed.py) | Typed-query outcome demo on the `memgovfabric_labs.outcome_typed` package | the research package: `pip install ./labs` |
+| [outcome_recovery_demo_typed.py](outcome_recovery_demo_typed.py) | Typed-query outcome demo on the `memorygovfabric_labs.outcome_typed` package | the research package: `pip install ./labs` |
 | [vega_cdm_demo.py](vega_cdm_demo.py) | A suggested cause, checked by deterministic replay, then a repaired decision (scripted advisor by default) | the research package: `pip install ./labs` |
 | [vega_next_demo.py](vega_next_demo.py) | A model proposal never lowers a verified hazard; inaction needs verified negative readings | the research package: `pip install ./labs` |
 | [gateway_provider.py](gateway_provider.py) | The Memory Security Gateway in front of a provider: governed write, an out-of-band record withheld in enforce mode, a correction, a refused action, reconcile and coverage | nothing (set `MF_QDRANT_URL` to use a real Qdrant) |

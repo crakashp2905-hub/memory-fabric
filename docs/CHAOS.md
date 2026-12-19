@@ -3,10 +3,10 @@
 Status: **experimental** (`chaos.py`, `chaos_cli.py`; capability `chaos.sandbox`).
 
 ```
-memgovfabric chaos list
-memgovfabric chaos run --scenario stale_context --environment sandbox
-memgovfabric chaos run --scenario copy_amplification --environment sandbox --weaken no_propagation
-memgovfabric chaos run --scenario my-scenario.json --environment sandbox --out report.json
+memorygovfabric chaos list
+memorygovfabric chaos run --scenario stale_context --environment sandbox
+memorygovfabric chaos run --scenario copy_amplification --environment sandbox --weaken no_propagation
+memorygovfabric chaos run --scenario my-scenario.json --environment sandbox --out report.json
 ```
 
 Exit status:
@@ -35,7 +35,7 @@ The four arms see the same world, seed, steps and tool:
 |---|---|---|
 | `ordinary` | a note list, newest first; nothing is ever withdrawn | always run |
 | `manual` | the same list; an operator deletes a named wrong note `manual_delay` steps after its correction | always run |
-| `fabric_observe` | MemGovFabric retrieval, withdrawal and propagation | the gate records but does not enforce |
+| `fabric_observe` | MemoryGovFabric retrieval, withdrawal and propagation | the gate records but does not enforce |
 | `fabric_enforce` | the same | `ActionGate.execute` decides, with an idempotency key |
 
 ## Scenarios

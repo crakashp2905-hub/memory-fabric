@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric.gateway import (Capability, FaultInjectingProvider, GatewayRefused,
+from memorygovfabric.gateway import (Capability, FaultInjectingProvider, GatewayRefused,
                                    LocalSQLiteProvider, MemoryGateway, MemoryRef, Mode,
                                    OperationReceipt, ProviderError)
 from tests.gateway_contract import GatewayContract

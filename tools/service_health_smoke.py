@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.observability.server import Api
-from memgovfabric.protocol import Retraction, new_retraction_id, new_store_id
+from memorygovfabric import MemoryFabric
+from memorygovfabric.observability.server import Api
+from memorygovfabric.protocol import Retraction, new_retraction_id, new_store_id
 
 ROOT = Path(__file__).resolve().parents[1]
 

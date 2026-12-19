@@ -8,14 +8,14 @@ import random
 import time
 from typing import Any
 
-from memgovfabric_labs.causal_replay.attribution import measure_computation
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.intervention import create
-from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
-from memgovfabric_labs.causal_replay.replay import deterministic_simulator, replay
-from memgovfabric_labs.causal_replay.scheduler import Candidate, ReplayBudget, check_budget, select_priority
-from memgovfabric_labs.causal_replay.state import Observation, update
-from memgovfabric_labs.causal_replay.types import BeliefReference, digest_json
+from memorygovfabric_labs.causal_replay.attribution import measure_computation
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.intervention import create
+from memorygovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memorygovfabric_labs.causal_replay.replay import deterministic_simulator, replay
+from memorygovfabric_labs.causal_replay.scheduler import Candidate, ReplayBudget, check_budget, select_priority
+from memorygovfabric_labs.causal_replay.state import Observation, update
+from memorygovfabric_labs.causal_replay.types import BeliefReference, digest_json
 
 ARMS = (
     "random", "recency", "exact_dependence", "leave_one_out", "shapley",

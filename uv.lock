@@ -1069,8 +1069,8 @@ wheels = [
 ]
 
 [[package]]
-name = "memgovfabric"
-version = "0.20.0"
+name = "memorygovfabric"
+version = "0.21.0"
 source = { editable = "." }
 
 [package.optional-dependencies]

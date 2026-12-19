@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.events import EventType
-from memgovfabric.model import LifecycleState
-from memgovfabric.consensus import support
+from memorygovfabric import MemoryFabric
+from memorygovfabric.events import EventType
+from memorygovfabric.model import LifecycleState
+from memorygovfabric.consensus import support
 
 
 class HypothesisPreservation(unittest.TestCase):

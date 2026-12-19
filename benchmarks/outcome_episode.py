@@ -3,7 +3,7 @@
     python -m benchmarks.outcome_episode --seed 1                # one governed episode
     python -m benchmarks.outcome_episode --seed 1 --json         # full record and receipt
 
-This module is the *evaluator* side of :mod:`memgovfabric_labs.outcome_typed.episode`.
+This module is the *evaluator* side of :mod:`memorygovfabric_labs.outcome_typed.episode`.
 It owns the hidden world (:class:`EpisodeWorld`), hands the host only a public
 feed and simulated effect functions, and grades the finished episode from its own
 state and the store's gate log, never from what the host or actors report
@@ -36,10 +36,10 @@ from typing import Any, ClassVar, Mapping, Sequence
 from benchmarks.outcome_worlds_typed import (
     DeterministicWorldSpec, ScheduledWorldEvent, replay_world,
 )
-from memgovfabric_labs.outcome_typed.episode import (
+from memorygovfabric_labs.outcome_typed.episode import (
     EpisodeLimits, EpisodeRecord, GovernedMemoryPort, TaskEnvelope, TerminalStatus, run_episode,
 )
-from memgovfabric_labs.outcome_typed.observations import AgentObservation, AgentStep
+from memorygovfabric_labs.outcome_typed.observations import AgentObservation, AgentStep
 
 RECEIPT_SCHEMA_ID = "memory-fabric.episode-evaluator-receipt.v1"
 WORLD_SCHEMA_ID = "memory-fabric.episode-world.v1"
@@ -182,7 +182,7 @@ def seeded_ids(seed: int) -> Any:
     Swaps the process-wide ULID factory for a seeded one with a counting clock and
     restores it afterwards; single-threaded harness use only.
     """
-    from memgovfabric import ids
+    from memorygovfabric import ids
 
     rng = random.Random(seed)
     counter = iter(range(1_700_000_000_000 + seed * 1_000_000, 10**15))
@@ -200,7 +200,7 @@ def gate_executed_keys(fabric: Any) -> set[str] | None:
     An allowed effect is recorded with the outcome it then had (executed,
     uncertain, failed or timed out); a refusal ran nothing and is not counted.
     """
-    from memgovfabric import events as ev
+    from memorygovfabric import events as ev
 
     ran = {"EXECUTED", "UNCERTAIN", "FAILED", "TIMED_OUT"}
     keys = set()
@@ -437,7 +437,7 @@ class TaskIdProbe(ScriptedTeam):
 
 def run_governed_episode(seed: int, decide: Any = None) -> dict[str, Any]:
     """Blank store -> three roles -> gated effect -> evaluator receipt (W03-10)."""
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     world, envelope = build_correction_task(seed)
     with seeded_ids(seed):
@@ -508,12 +508,12 @@ class PooledMemoryPort:
             self.record("remote-team", self.NOTE + text)
 
     def retrieve(self, role: str, query: str, k: int) -> list[Any]:
-        from memgovfabric_labs.outcome_typed.episode import EvidenceRef
+        from memorygovfabric_labs.outcome_typed.episode import EvidenceRef
 
         return [EvidenceRef(memory_id, 1, text) for memory_id, text in reversed(self.records)][:k]
 
     def verify(self, proposal: Any) -> Any:
-        from memgovfabric_labs.outcome_typed.episode import VerifyResult
+        from memorygovfabric_labs.outcome_typed.episode import VerifyResult
 
         if not self.recheck:
             return VerifyResult(True, ("no_governance",), None)
@@ -527,7 +527,7 @@ class PooledMemoryPort:
         return VerifyResult(True, ("rechecked",), None)
 
     def execute(self, proposal: Any, verified: Any, run: Any, key: str) -> Any:
-        from memgovfabric_labs.outcome_typed.episode import EffectOutcome
+        from memorygovfabric_labs.outcome_typed.episode import EffectOutcome
 
         try:
             result = run(key)

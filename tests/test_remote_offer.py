@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric, correction
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.federation import offer_remote
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import LifecycleState, MemoryFabric, correction
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.federation import offer_remote
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.transport import HttpTransport, Peer, PeerRegistry, TransportError, serve
+from memorygovfabric.transport import HttpTransport, Peer, PeerRegistry, TransportError, serve
 
 KEY = b"remote-offer-shared-key-000000000"
 

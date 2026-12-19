@@ -10,12 +10,12 @@ import time
 from pathlib import Path
 from typing import Any
 
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.executor import create_execution_checkpoint, execute
-from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
-from memgovfabric_labs.causal_replay.replay import deterministic_simulator
-from memgovfabric_labs.causal_replay.state import Observation
-from memgovfabric_labs.causal_replay.types import canonical_json
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.executor import create_execution_checkpoint, execute
+from memorygovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memorygovfabric_labs.causal_replay.replay import deterministic_simulator
+from memorygovfabric_labs.causal_replay.state import Observation
+from memorygovfabric_labs.causal_replay.types import canonical_json
 
 
 def run(seed: int = 20261109, event_count: int = 100) -> dict[str, Any]:

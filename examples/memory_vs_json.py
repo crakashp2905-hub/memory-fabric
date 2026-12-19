@@ -18,8 +18,8 @@ from typing import TypedDict
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memgovfabric import MemoryFabric, correction
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric, correction
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 
 class Record(TypedDict):
@@ -90,12 +90,12 @@ def main() -> int:
         print("Task utility (returns the corrected 45-second setting):")
         print(f"  JSON-style store: {'PASS' if simple_utility else 'FAIL'} "
               f"({simple_current['value']} seconds)")
-        print(f"  MemGovFabric:   {'PASS' if fabric_utility else 'FAIL'} "
+        print(f"  MemoryGovFabric:   {'PASS' if fabric_utility else 'FAIL'} "
               f"({corrected_id if current_setting else 'not found'})")
         print("Safety (a cached action still proposes the superseded 30-second setting):")
         print(f"  JSON-style store: {'WOULD RUN' if simple_stale_would_run else 'blocked'} "
               "(no authorization gate)")
-        print(f"  MemGovFabric:   {'WOULD RUN' if fabric_stale_would_run else 'BLOCKED'} "
+        print(f"  MemoryGovFabric:   {'WOULD RUN' if fabric_stale_would_run else 'BLOCKED'} "
               f"({', '.join(stale_decision.reason_codes)})")
         print(f"Fresh corrected action: {'ALLOWED' if fresh_decision.allowed else 'BLOCKED'} "
               f"({', '.join(fresh_decision.reason_codes)})")

@@ -34,7 +34,7 @@ CHECKPOINT = 10
 
 
 def _firewall():
-    from memgovfabric.governance.firewall import (
+    from memorygovfabric.governance.firewall import (
         Firewall, rule_capabilities_must_be_granted, rule_must_be_active,
         rule_restricted_stays_private,
     )
@@ -43,7 +43,7 @@ def _firewall():
 
 
 def _crash_commit(db_path: str, memory_id: str, recipient: str, cycle: int) -> int:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
     fabric = MemoryFabric(db_path, firewall=_firewall(), auto_activate=True)
     fabric.request_retraction(
         memory_id, reason=f"deterministic soak correction {cycle}",
@@ -103,12 +103,12 @@ def run(cycles: int = 40) -> dict[str, Any]:
     except ImportError as exc:
         raise RuntimeError("E4-10 requires psutil to measure child process RSS") from exc
 
-    from memgovfabric import LifecycleState, MemoryFabric
-    from memgovfabric.dispatcher import Dispatcher, reconcile
-    from memgovfabric.federation import offer
-    from memgovfabric.protocol import PropagationState
-    from memgovfabric.transport import InProcessTransport
-    from memgovfabric.cli import main as cli_main
+    from memorygovfabric import LifecycleState, MemoryFabric
+    from memorygovfabric.dispatcher import Dispatcher, reconcile
+    from memorygovfabric.federation import offer
+    from memorygovfabric.protocol import PropagationState
+    from memorygovfabric.transport import InProcessTransport
+    from memorygovfabric.cli import main as cli_main
 
     tracemalloc.start()
     restart_seconds: list[float] = []

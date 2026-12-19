@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import (
     CREDENTIAL_INVALID,
     FAILED,
     REFUSED,
@@ -11,8 +11,8 @@ from memgovfabric.actions import (
     ActionPolicy,
     ToolRule,
 )
-from memgovfabric.identity import IdentityError
-from memgovfabric.service import MemoryService
+from memorygovfabric.identity import IdentityError
+from memorygovfabric.service import MemoryService
 
 
 class CredentialRotationAndActionRetry(unittest.TestCase):

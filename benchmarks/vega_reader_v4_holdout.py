@@ -47,7 +47,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     body = mf.load(ROOT / ladder["fit"])
     if body["digest"] != ladder["frozen"]["margin_fit_digest"]:
         raise SystemExit("margin rule differs from the registration")
-    from memgovfabric_labs.adapters.vega_u import VegaClient
+    from memorygovfabric_labs.adapters.vega_u import VegaClient
     advisor = VegaClient(args.vega_url)
     acceptance = {k: body["fit"][k] for k in ("doubt_margin_above", "cleared_margin_below")}
     report = r4.run(split, list(range(first, last + 1)), advisor, "VEGA_MODEL_DEVELOPMENT", acceptance)

@@ -13,7 +13,7 @@ provenance.
 
 **Decision.**
 
-1. **The MemGovFabric event log stays the only authority.** Lifecycle,
+1. **The MemoryGovFabric event log stays the only authority.** Lifecycle,
    provenance, authority, tenant and version come from it. Providers hold
    projections or are linked external stores, reconciled against the ledger;
    nothing a provider returns can raise a memory's authority, and a record the

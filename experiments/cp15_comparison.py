@@ -7,7 +7,7 @@ differ in how withdrawals reach what is retrieved:
   provider_native the provider's own update/delete by id: a correction overwrites in place,
                   a withdrawal deletes the id; derived copies are not its business
   manual          application code: a tombstone set plus a parent map that cascades
-  fabric          MemGovFabric: quarantine with propagation, enforced recall
+  fabric          MemoryGovFabric: quarantine with propagation, enforced recall
   oracle          only records valid under perfect knowledge, same ranking and k
 
 Episode kinds (fixed mix): benign (no change), corrected (replacement phrased
@@ -148,8 +148,8 @@ def run_plain(arm: str, eps: list[Episode]) -> list[dict[str, int]]:
 
 
 def run_fabric(eps: list[Episode]) -> list[dict[str, int]]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.sdk import agent
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.sdk import agent
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     try:

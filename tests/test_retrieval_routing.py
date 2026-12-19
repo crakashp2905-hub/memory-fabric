@@ -5,9 +5,9 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric._fabric import retrieval as retrieval_module
-from memgovfabric.retrieval_routing import route
+from memorygovfabric import MemoryFabric
+from memorygovfabric._fabric import retrieval as retrieval_module
+from memorygovfabric.retrieval_routing import route
 
 
 class RoutingRules(unittest.TestCase):

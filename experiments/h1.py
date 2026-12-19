@@ -16,8 +16,8 @@ import sys
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memgovfabric.estimators import build_estimator
-from memgovfabric.model import UNKNOWN_VALUE
+from memorygovfabric.estimators import build_estimator
+from memorygovfabric.model import UNKNOWN_VALUE
 
 from . import stats
 from .runner import (

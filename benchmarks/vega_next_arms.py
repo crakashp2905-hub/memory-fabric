@@ -33,12 +33,12 @@ import sys
 import time
 from typing import Any, Mapping, Sequence
 
-from memgovfabric_labs.causal_replay.semantic import packets
-from memgovfabric_labs.causal_replay.semantic.advice import Advisor, Question
-from memgovfabric_labs.causal_replay.semantic.entities import battery_registry
-from memgovfabric_labs.causal_replay.semantic.observations import Predicate
-from memgovfabric_labs.causal_replay.semantic.verified_observations import Verification, verify
-from memgovfabric_labs.outcome_typed.omission import HazardPolicy, assess, guard, terminal_action
+from memorygovfabric_labs.causal_replay.semantic import packets
+from memorygovfabric_labs.causal_replay.semantic.advice import Advisor, Question
+from memorygovfabric_labs.causal_replay.semantic.entities import battery_registry
+from memorygovfabric_labs.causal_replay.semantic.observations import Predicate
+from memorygovfabric_labs.causal_replay.semantic.verified_observations import Verification, verify
+from memorygovfabric_labs.outcome_typed.omission import HazardPolicy, assess, guard, terminal_action
 
 from . import vega_cdm_matched_arms as old
 from . import vega_next_worlds as worlds
@@ -96,7 +96,7 @@ def rule_doubt(texts: Sequence[str]) -> str | None:
 
 def _notes(bundle: packets.PacketBundle) -> list[packets.SemanticEvidencePacket]:
     """Packets about TA1 that carry no reading: where a calibration doubt could be."""
-    from memgovfabric_labs.causal_replay.semantic.observations import extract
+    from memorygovfabric_labs.causal_replay.semantic.observations import extract
     out = []
     for p in bundle.packets:
         if REGISTRY.resolve(p.visible_text).canonical == TA1 and not extract(p.visible_text, default_unit="C"):
@@ -312,10 +312,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         fit_digest = body["digest"]
     advisor: Advisor | None
     if args.advisor == "vega":
-        from memgovfabric_labs.adapters.vega_u import VegaClient
+        from memorygovfabric_labs.adapters.vega_u import VegaClient
         advisor, level = VegaClient(args.vega_url), "VEGA_MODEL_DEVELOPMENT"
     elif args.advisor == "scripted":
-        from memgovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+        from memorygovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
         advisor, level = ScriptedAdvisor(), "SCRIPTED"
     else:
         advisor, level = None, "NO_ADVISOR"

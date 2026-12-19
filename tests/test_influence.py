@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric, influence
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric, influence
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 
 class Influence(unittest.TestCase):

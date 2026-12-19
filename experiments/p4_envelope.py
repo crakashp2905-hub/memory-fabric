@@ -46,13 +46,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memgovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
 
 WRITER = textwrap.dedent(
     """
     import json, sys
     sys.path.insert(0, {root!r})
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     path, label, count, timeout = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     fabric = MemoryFabric(path, auto_activate=True, encrypt_content=False,

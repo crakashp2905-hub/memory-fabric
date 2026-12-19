@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from memgovfabric import LifecycleState, MemoryFabric, PolicyViolation
-from memgovfabric.branching import Branches, StalePreview
-from memgovfabric.governance.erasure import ERASED_MARKER
+from memorygovfabric import LifecycleState, MemoryFabric, PolicyViolation
+from memorygovfabric.branching import Branches, StalePreview
+from memorygovfabric.governance.erasure import ERASED_MARKER
 
 ROOT = Path(__file__).resolve().parents[1]
 

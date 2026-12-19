@@ -1,6 +1,6 @@
 """Append throughput: SQLite against PostgreSQL, by number of writers.
 
-`src/memgovfabric/storage/postgres.py` serialises appends on one row lock, and
+`src/memorygovfabric/storage/postgres.py` serialises appends on one row lock, and
 its docstring needs a measured figure for what that costs rather than an
 assertion. This is that figure.
 
@@ -30,8 +30,8 @@ from typing import Any, Callable, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from memgovfabric.eventlog import EventLog  # noqa: E402
-from memgovfabric.events import Event  # noqa: E402
+from memorygovfabric.eventlog import EventLog  # noqa: E402
+from memorygovfabric.events import Event  # noqa: E402
 
 
 def event() -> Event:
@@ -98,7 +98,7 @@ def run(writer_counts: Sequence[int], seconds: float) -> dict[str, Any]:
     dsn = os.environ.get("MEMORY_FABRIC_TEST_PG")
     if dsn:
         import psycopg
-        from memgovfabric.storage.postgres import PostgresEventLog
+        from memorygovfabric.storage.postgres import PostgresEventLog
 
         for writers in writer_counts:
             schema = "tp_" + uuid.uuid4().hex[:10]

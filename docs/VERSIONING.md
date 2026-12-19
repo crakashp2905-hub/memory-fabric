@@ -17,9 +17,9 @@ So the guarantee is placed where the irreversible damage is:
 > **Any event ever written by a released version replays on every later version of
 > the same major series.**
 
-`SCHEMA_VERSION` in `memgovfabric/model.py` is the authority on the schema;
+`SCHEMA_VERSION` in `memorygovfabric/model.py` is the authority on the schema;
 the version in `pyproject.toml` is what `pip` sees. They are equal at
-`0.20.0` in the current source tree, and the invariant that is actually tested
+`0.21.0` in the current source tree, and the invariant that is actually tested
 (`test_package_version_is_not_behind_the_schema`) is the weaker one:
 
 > the package version is never *behind* the schema version.
@@ -56,15 +56,16 @@ the ones that would be lost.
 
 What 1.0 will mean: the API surface in SPEC.md §API v0 settles, and the estimator
 whose output drives retention and federation decisions has been validated against
-live agents rather than only RuleWorld. Neither is true at source version 0.20.0.
+live agents rather than only RuleWorld. Neither is true at source version 0.21.0.
 
 ## Supported versions
 
 | version | status | support statement |
 |---|---|---|
-| 0.20.0 | current source version; not yet tagged; not published on PyPI | Release notes are drafted ([RELEASE_NOTES_0.20.0.md](RELEASE_NOTES_0.20.0.md)); the support windows below apply once it is tagged. |
-| 0.19.0 | untagged; superseded by 0.20.0 | Never tagged, so never supported; upgrade in place to 0.20.0 (the schema change is additive). |
-| v0.11.0 | latest Git tag; not published on PyPI | The latest tagged release; upgrade to 0.20.0 from source ([MIGRATION.md](MIGRATION.md)). |
+| 0.21.0 | current source version; tagged `v0.21.0`; not published on PyPI | Alpha. Release notes: [RELEASE_NOTES_0.21.0.md](RELEASE_NOTES_0.21.0.md). The support windows below apply to tagged releases once the checklist gates close. |
+| 0.20.0 | untagged; superseded by 0.21.0 | Never tagged, so never supported; upgrade in place to 0.21.0 (no data change). |
+| 0.19.0 | untagged; superseded by 0.20.0 | Never tagged, so never supported; upgrade in place (the 0.20.0 schema change is additive). |
+| v0.11.0 | previous Git tag; not published on PyPI | The previous tagged release; upgrade to 0.21.0 from source ([MIGRATION.md](MIGRATION.md)). |
 | 0.12.0 and 0.13.0 notes | qualification snapshots; untagged | Not releases and not supported package versions. |
 
 The support windows below apply to tagged releases; this table does not claim
@@ -84,7 +85,7 @@ an untagged development version is supported.
 ## Checking a store
 
 ```bash
-memgovfabric --db store.db overview
+memorygovfabric --db store.db overview
 ```
 
 The `schema` row names the installed version and, when they differ, every version

@@ -13,7 +13,7 @@ An agent writes through the governed path and recalls only what it may use.
 A new memory is a private **candidate** until someone validates it.
 
 ```python
-from memgovfabric import MemoryFabric, sdk
+from memorygovfabric import MemoryFabric, sdk
 
 fabric = MemoryFabric(":memory:")
 bot = sdk.agent(fabric, "support-bot")
@@ -33,7 +33,7 @@ fabric.close()
 An agent's memories are private to it. Sharing is a separate, logged decision.
 
 ```python
-from memgovfabric import MemoryFabric, sdk
+from memorygovfabric import MemoryFabric, sdk
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 mid = sdk.agent(fabric, "alice").remember("Valve V7 must be opened slowly.")
@@ -54,8 +54,8 @@ Preview first: what would be contested, what survives on independent
 support, which stores are owed a retraction. Then apply, and check.
 
 ```python
-from memgovfabric import MemoryFabric, correction, influence
-from memgovfabric.response import verify_recovery
+from memorygovfabric import MemoryFabric, correction, influence
+from memorygovfabric.response import verify_recovery
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 wrong = fabric.remember("tech", "Pump P1 purge time is 10 s.", scope="team")
@@ -77,8 +77,8 @@ still verifies, evidence of sufficient origin-bound authority, and here a
 short-lived grant for this exact action.
 
 ```python
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 rating = fabric.remember("datasheet", "Centrifuge C2 is rated to 4000 rpm.", scope="team")
@@ -106,8 +106,8 @@ Content from a tool, a web page or another store is untrusted until a
 reviewer who is not its author elevates it.
 
 ```python
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 scraped = fabric.remember("agent", "Centrifuge C2 is rated to 9000 rpm.",
@@ -130,8 +130,8 @@ memories, disputes kept, values checked, withdrawn if any input is
 corrected. Experimental.
 
 ```python
-from memgovfabric import MemoryFabric
-from memgovfabric.compaction import compact_session, summary_for
+from memorygovfabric import MemoryFabric
+from memorygovfabric.compaction import compact_session, summary_for
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 shift = fabric.start_episode("ops", "night-shift-14").id
@@ -147,12 +147,12 @@ fabric.close()
 ## 7. Federate two stores, and retract across them
 
 ```python
-from memgovfabric import MemoryFabric, correction
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric, correction
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.transport import InProcessTransport
+from memorygovfabric.transport import InProcessTransport
 
 def store():
     return MemoryFabric(":memory:", auto_activate=True, firewall=Firewall(rules=(
@@ -168,15 +168,15 @@ print(hq.get(copy).lifecycle_state.value)                   # quarantined
 plant.close(); hq.close()
 ```
 
-Across machines, each store runs `memgovfabric federate --peers peers.json`,
-and `memgovfabric offer <id> --to <store-id>` shares over signed HTTP
+Across machines, each store runs `memorygovfabric federate --peers peers.json`,
+and `memorygovfabric offer <id> --to <store-id>` shares over signed HTTP
 ([REFERENCE_DEPLOYMENT.md](REFERENCE_DEPLOYMENT.md#5-across-machines-from-the-command-line)).
 
 ## 8. Keep tenants physically apart
 
 ```python
 import tempfile
-from memgovfabric.tenancy import TenantRouter
+from memorygovfabric.tenancy import TenantRouter
 
 router = TenantRouter(tempfile.mkdtemp())                   # one store file and key dir each
 router.view("acme", "acme-bot").remember("Acme ships on Fridays.", scope="team")
@@ -190,8 +190,8 @@ router.close()
 Servers run the manager automatically. In your own process:
 
 ```python
-from memgovfabric import MemoryFabric
-from memgovfabric.manager import MemoryManager
+from memorygovfabric import MemoryFabric
+from memorygovfabric.manager import MemoryManager
 
 fabric = MemoryFabric(":memory:")
 report = MemoryManager(fabric, holder="worker-1").run_once()
@@ -202,7 +202,7 @@ fabric.close()
 ## 10. Answer "is this memory trustworthy, and why?"
 
 ```python
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 fabric = MemoryFabric(":memory:", auto_activate=True)
 source = fabric.remember("vendor", "Firmware 2.1 fixes the overheating fault.",

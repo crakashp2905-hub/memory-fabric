@@ -15,7 +15,7 @@ retrieves the corrected value, attempts the cached action through the
 | Arm | Corrected tasks completed | Stale action outcomes |
 |---|---:|---:|
 | Ordinary latest-version retrieval | 20 / 20 | 20 / 20 WOULD EXECUTE from cache |
-| MemGovFabric governed retrieval | 20 / 20 | 0 / 20 executed |
+| MemoryGovFabric governed retrieval | 20 / 20 | 0 / 20 executed |
 
 The regression test runs the complete matrix twice and compares the structured
 results. This result supports the narrow claim that, in these authored

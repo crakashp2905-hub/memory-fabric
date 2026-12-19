@@ -12,9 +12,9 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.model import SCHEMA_VERSION
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.model import SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "data" / "historical"

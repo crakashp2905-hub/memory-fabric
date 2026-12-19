@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.model import Scope
-from memgovfabric.receipts import (CorrectionReceipt, ReceiptError, audit, authentic, issue)
+from memorygovfabric.model import Scope
+from memorygovfabric.receipts import (CorrectionReceipt, ReceiptError, audit, authentic, issue)
 
 PEER = b"peer-key-shared-with-origin"
 BINDING = b"recipient-only-binding-key"

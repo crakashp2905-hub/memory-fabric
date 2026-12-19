@@ -28,7 +28,7 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
-CLI = [PY, "-m", "memgovfabric"]
+CLI = [PY, "-m", "memorygovfabric"]
 WORKER = [PY, str(ROOT / "tests" / "crashworker.py")]
 KEY_A, KEY_G = "aa" * 32, "cc" * 32
 
@@ -77,8 +77,8 @@ def wait_for(port: int, seconds: float = 20.0) -> bool:
 
 def scenario_action_time_and_tenancy(tmp: Path) -> None:
     """A server process, a client over HTTP, and a CLI process that retracts."""
-    from memgovfabric import MemoryFabric
-    from memgovfabric.actions_typed import ActionGate, ActionPolicy, ToolRule
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.actions_typed import ActionGate, ActionPolicy, ToolRule
 
     print("E1 action-time checks and tenancy across processes")
     store = tmp / "e1.db"
@@ -143,9 +143,9 @@ def scenario_action_time_and_tenancy(tmp: Path) -> None:
 
 def scenario_crash_recovery(tmp: Path) -> None:
     """A child process killed with os._exit at two points of a retraction."""
-    from memgovfabric import LifecycleState, MemoryFabric
-    from memgovfabric.dispatcher import Dispatcher
-    from memgovfabric.transport import InProcessTransport
+    from memorygovfabric import LifecycleState, MemoryFabric
+    from memorygovfabric.dispatcher import Dispatcher
+    from memorygovfabric.transport import InProcessTransport
 
     print("E2 crash during retraction, then recovery")
     origin, recipient = tmp / "origin.db", tmp / "recipient.db"
@@ -186,7 +186,7 @@ def scenario_crash_recovery(tmp: Path) -> None:
 
 
 def scenario_backup_restore(tmp: Path) -> None:
-    from memgovfabric import LifecycleState, MemoryFabric
+    from memorygovfabric import LifecycleState, MemoryFabric
 
     print("E3 backup and restore")
     store, copy = tmp / "b.db", tmp / "b-copy.db"

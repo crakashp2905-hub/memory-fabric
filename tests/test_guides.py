@@ -7,10 +7,10 @@ import re
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.integrations.tools import FabricTools
-from memgovfabric.sdk import agent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.integrations.tools import FabricTools
+from memorygovfabric.sdk import agent
 
 GUIDES = Path(__file__).resolve().parents[1] / "docs" / "guides"
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import EVIDENCE_PROVISIONAL, ActionGate, ActionPolicy, ToolRule
-from memgovfabric.validation import assess
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import EVIDENCE_PROVISIONAL, ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.validation import assess
 
 
 class RevisesValidated(unittest.TestCase):

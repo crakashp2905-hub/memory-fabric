@@ -1,6 +1,6 @@
 """Extraction: the structural half, with no model in the loop.
 
-`memgovfabric/extraction.py` has two halves. One calls a model; the other
+`memorygovfabric/extraction.py` has two halves. One calls a model; the other
 turns its output into relations and applicability, and that half is pure. Every
 test here exercises the pure half, using `StubExtractor` or hand-built records.
 
@@ -20,12 +20,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.extraction import (  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.extraction import (  # noqa: E402
     Extracted, StubExtractor, _entities, applicable_defaults, infer_relations,
     parse,
 )
-from memgovfabric.relations import RelationKind  # noqa: E402
+from memorygovfabric.relations import RelationKind  # noqa: E402
 
 RULE = "All yard vehicles run 3.9 bar in winter, except at the harbour and quarry sites."
 MARGIN = "At the depot-12 site, add 0.35 bar to the axle-set figure as a salt-corrosion margin."

@@ -12,9 +12,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.compaction import CompactionBudgetExceeded, compact_session  # noqa: E402
-from memgovfabric.summary_dependencies import verify_stored_dependency_map  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.compaction import CompactionBudgetExceeded, compact_session  # noqa: E402
+from memorygovfabric.summary_dependencies import verify_stored_dependency_map  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n4-06-budgeted-compaction.json"
 MD_PATH = ROOT / "research" / "results" / "n4-06-budgeted-compaction.md"

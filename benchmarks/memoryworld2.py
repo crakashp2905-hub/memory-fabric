@@ -34,9 +34,9 @@ KEYS, PERIODS, WRONG_SHARE = 20, ((0, 100), (100, 200), (200, None)), 0.3
 
 
 def run_seed(seed: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.incident import replay_until
-    from memgovfabric.model import EXPOSABLE_STATES
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.incident import replay_until
+    from memorygovfabric.model import EXPOSABLE_STATES
 
     rng = random.Random(seed)
     f = MemoryFabric(":memory:", auto_activate=True, recognise_copies=False, retrieval="lexical",

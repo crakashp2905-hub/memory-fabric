@@ -30,7 +30,7 @@ _URL = os.environ.get("MF_TEST_POSTGRES_URL")
 if _URL:  # pragma: no cover - only under the Postgres CI job
     import psycopg
 
-    from memgovfabric import eventlog
+    from memorygovfabric import eventlog
 
     _counter = itertools.count()
     _schemas: list[str] = []

@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "research/results/h2-03-action-idempotency.json"
 JUNIT = ROOT / "research/results/h2-03-idempotency-tests.xml"
 SOURCES = (
-    "src/memgovfabric/actions.py",
-    "src/memgovfabric/events.py",
+    "src/memorygovfabric/actions.py",
+    "src/memorygovfabric/events.py",
     "tests/test_action_fence.py",
     "tests/test_action_crash.py",
     "docs/ACTION_IDEMPOTENCY.md",

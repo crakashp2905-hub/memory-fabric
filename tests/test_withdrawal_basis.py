@@ -18,14 +18,14 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import (
+from memorygovfabric import (
     WEAK_BASES,
     LifecycleState,
     MemoryFabric,
     WithdrawalBasis,
 )
-from memgovfabric.events import EventType, lifecycle_changed
-from memgovfabric.observability import report
+from memorygovfabric.events import EventType, lifecycle_changed
+from memorygovfabric.observability import report
 
 
 def store(**kwargs) -> MemoryFabric:

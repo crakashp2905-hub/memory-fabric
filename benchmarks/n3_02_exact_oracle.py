@@ -8,10 +8,10 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from memgovfabric import events as ev
-from memgovfabric.estimators import IPSEstimator
-from memgovfabric.eventlog import EventLog
-from memgovfabric.projections import Projection
+from memorygovfabric import events as ev
+from memorygovfabric.estimators import IPSEstimator
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.projections import Projection
 
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 1e-12

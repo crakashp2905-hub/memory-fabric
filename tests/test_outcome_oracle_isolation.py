@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from dataclasses import FrozenInstanceError
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import (
     REFUSED, ActionGate, ActionPolicy, ActionRequest, Approval, ToolRule,
 )
-from memgovfabric.certificates import EvidenceCertificate
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric.certificates import EvidenceCertificate
+from memorygovfabric_labs.outcome_protocol import (
     AgentObservation,
     AgentRuntime,
     AgentStep,
@@ -15,7 +15,7 @@ from memgovfabric_labs.outcome_protocol import (
     ToolOutput,
     grade_after_episode,
 )
-from memgovfabric_labs.outcome_protocol.outcomes import (
+from memorygovfabric_labs.outcome_protocol.outcomes import (
     OracleTask, OutcomeAssessment, OutcomeStatus, TerminalResult,
 )
 

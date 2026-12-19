@@ -9,9 +9,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.governance.erasure import DirectoryKeyProvider
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.governance.erasure import DirectoryKeyProvider
 
 
 def quiet(*argv: str) -> int:

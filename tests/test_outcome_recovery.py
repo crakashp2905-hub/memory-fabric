@@ -7,21 +7,21 @@ from pathlib import Path
 
 import pytest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule, reconciliation_ledger
-from memgovfabric.decision_records import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule, reconciliation_ledger
+from memorygovfabric.decision_records import (
     DecisionEdge, DecisionLedger, DecisionOption, DecisionReevaluationReceipt,
     DecisionRecord, EvidenceVersion,
 )
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric_labs.outcome_protocol import (
     RecoveryEpisode,
     classify_evidence_failure,
     classify_recovery_failure,
     RecoveryFailureClass,
 )
-from memgovfabric_labs.outcome_protocol.metrics import operator_trace
-from memgovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
-from memgovfabric.exposure import AlwaysExposePolicy
+from memorygovfabric_labs.outcome_protocol.metrics import operator_trace
+from memorygovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memorygovfabric.exposure import AlwaysExposePolicy
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -248,9 +248,9 @@ def test_checkpoint_survives_process_crash_and_reconciles_idempotently(tmp_path:
         import os, sys
         from pathlib import Path
         sys.path.insert(0, {str(ROOT / 'src')!r})
-        from memgovfabric import MemoryFabric
-        from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-        from memgovfabric_labs.outcome_protocol import RecoveryEpisode
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+        from memorygovfabric_labs.outcome_protocol import RecoveryEpisode
         fabric = MemoryFabric({str(database)!r})
         certificate = fabric.certify("pressure_safe", [{memory_id!r}], "operator")
         gate = ActionGate(fabric, ActionPolicy(

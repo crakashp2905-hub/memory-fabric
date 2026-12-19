@@ -78,8 +78,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from experiments import checks  # noqa: E402
 from experiments import relevance_bench as rb  # noqa: E402
-from memgovfabric import extraction as extracting  # noqa: E402
-from memgovfabric.relations import RelationKind  # noqa: E402
+from memorygovfabric import extraction as extracting  # noqa: E402
+from memorygovfabric.relations import RelationKind  # noqa: E402
 
 FAMILIES = {
     "relevance_v2": ("multi_hop_4",),
@@ -123,11 +123,11 @@ class Cost:
 def build_extractor(model: str, cache: str | None = None,
                     trace: str | None = None,
                     constrained: bool = False) -> tuple[Any, Cost]:
-    from memgovfabric.adapters.ollama import OllamaClient
+    from memorygovfabric.adapters.ollama import OllamaClient
 
     client = OllamaClient()
     if trace:
-        from memgovfabric.adapters.tracing import JsonlSink
+        from memorygovfabric.adapters.tracing import JsonlSink
 
         client.add_sink(JsonlSink(trace))
     extractor = extracting.ModelExtractor(

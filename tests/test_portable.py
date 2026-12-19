@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.portable import export_events, import_events
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.portable import export_events, import_events
 
 
 def snapshot(f: MemoryFabric) -> dict:

@@ -10,8 +10,8 @@ from typing import Any
 
 from benchmarks.completeness_data import CONFIG, SPLITS, digest, generate
 from benchmarks.manifest import Manifest, head, write
-from memgovfabric import MemoryFabric
-from memgovfabric.evidence_completeness import classify, exhaustive
+from memorygovfabric import MemoryFabric
+from memorygovfabric.evidence_completeness import classify, exhaustive
 
 ARMS = ("lexical", "typed", "typed+fallback", "selective", "oracle")
 ROOT = Path(__file__).resolve().parents[1]

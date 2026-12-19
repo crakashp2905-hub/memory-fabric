@@ -20,7 +20,7 @@ x-store: &store
   # user, so the variable is cleared.
   environment:
     MEMORY_FABRIC_KEYS: ""
-  entrypoint: ["memgovfabric"]
+  entrypoint: ["memorygovfabric"]
 
 services:
   a:

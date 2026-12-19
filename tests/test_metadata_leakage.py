@@ -11,8 +11,8 @@ from __future__ import annotations
 import unittest
 from typing import Any, Callable
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 CONFIDENTIAL = "Tenant A plans to acquire Contoso for 4.2 billion in Q3."
 MINE = "Tenant B notes: Contoso is a supplier of valves."

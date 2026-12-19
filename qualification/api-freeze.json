@@ -23,6 +23,12 @@
    "inventory_sha256": "ddde30d48a87063f6156f48ef9a0cb8615c982824f50499d0caf7b3c59a3e353",
    "justification": "naming, not behaviour: no signature, output shape or test expectation changed except module paths. Requested by the project owner.",
    "test_or_threat": "CHANGELOG.md (Unreleased, Changed); tests/test_standing_constraints.py; AGENTS.md principle 10 (schema and data identifiers are unchanged, so no migration is needed)"
+  },
+  {
+   "change": "project renamed to MemoryGovFabric to match the repository name: the importable package memgovfabric is now memorygovfabric (and memgovfabric_labs is memorygovfabric_labs); the console script memorygovfabric is added and memgovfabric and memory-fabric are kept as aliases; package version 0.21.0",
+   "inventory_sha256": "254e9665ca6642f2e8aeeef425fac9a8be127ff08ca4c5f1b2de50e07d8f8204",
+   "justification": "naming and version, not behaviour: no signature, output shape or test expectation changed except module paths and the version string. Requested by the project owner.",
+   "test_or_threat": "CHANGELOG.md [0.21.0], Changed; docs/RELEASE_NOTES_0.21.0.md; AGENTS.md principle 10 (schema and data identifiers are unchanged, so no migration is needed)"
   }
  ],
  "freeze_base_sha": "4c3ed1ff70806f08ee1bc04ce64bac1157fce306",

@@ -2,7 +2,7 @@
 
 Each `MemoryFabric` folds its own writes into an in-memory projection. Before
 this was fixed, nothing folded anyone else's: an operator ran
-`memgovfabric quarantine` from a terminal while an MCP server, an app or the
+`memorygovfabric quarantine` from a terminal while an MCP server, an app or the
 dashboard was running, and the running process went on recalling the withdrawn
 memory until it restarted. A fresh process said `quarantined`; the live one
 served it. That breaks the guarantee the project is built on -- a known-invalid
@@ -22,16 +22,16 @@ import sys
 import tempfile
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.enforcement import RiskLevel
-from memgovfabric.sdk import agent, operator
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.enforcement import RiskLevel
+from memorygovfabric.sdk import agent, operator
 
 CONTENT = "E01 at coastal sites: swap the pilot cable before anything else."
 
 
 def _cli(db: str, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "memgovfabric", "--db", db, *args],
+        [sys.executable, "-m", "memorygovfabric", "--db", db, *args],
         capture_output=True, text=True, timeout=60,
     )
 

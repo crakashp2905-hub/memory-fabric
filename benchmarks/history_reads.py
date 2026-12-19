@@ -6,9 +6,9 @@ from pathlib import Path
 import random
 
 from benchmarks.manifest import head
-from memgovfabric import MemoryFabric
-from memgovfabric.identity import DEFAULT_TENANT
-from memgovfabric.history_query import query
+from memorygovfabric import MemoryFabric
+from memorygovfabric.identity import DEFAULT_TENANT
+from memorygovfabric.history_query import query
 
 SEEDS = (401, 409, 419, 421, 431)
 ROOT = Path(__file__).resolve().parents[1]

@@ -6,7 +6,7 @@ import tempfile
 import threading
 import unittest
 
-from memgovfabric import MemoryFabric, RevisionConflictError
+from memorygovfabric import MemoryFabric, RevisionConflictError
 
 TEMP_ROOT = Path(__file__).resolve().parents[1] / ".test-tmp"
 TEMP_ROOT.mkdir(exist_ok=True)

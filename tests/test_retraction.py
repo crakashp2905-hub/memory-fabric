@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric
+from memorygovfabric import LifecycleState, MemoryFabric
 
 
 def snapshot(fabric: MemoryFabric) -> str:
@@ -235,7 +235,7 @@ class TestRebuildDeterminism(unittest.TestCase):
 
     def test_unknown_event_types_do_not_break_replay(self) -> None:
         """Forward compatibility: an older reader meeting a newer schema."""
-        from memgovfabric.events import Event
+        from memorygovfabric.events import Event
 
         f = MemoryFabric(auto_activate=True)
         try:

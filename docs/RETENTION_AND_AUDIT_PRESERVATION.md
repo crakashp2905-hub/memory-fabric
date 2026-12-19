@@ -1,6 +1,6 @@
 # Retention and audit preservation
 
-MemGovFabric retention applies to memory records according to lifecycle state,
+MemoryGovFabric retention applies to memory records according to lifecycle state,
 age and explicit protection rules. A deprecated record becomes eligible for
 deletion when its age in milliseconds is greater than or equal to the configured
 `deprecated_grace_days`; quarantined records use `quarantine_grace_days`, and
@@ -10,7 +10,7 @@ unused candidates use `unused_candidate_days`. A dry run is the default;
 Retention of memory content is separate from event and audit history. Deleting a
 memory does not promise deletion of append-only event history, backups, exported
 audit records, or deployment logs. Operators must apply their legal hold and
-records schedule to those systems separately. MemGovFabric does not infer or
+records schedule to those systems separately. MemoryGovFabric does not infer or
 enforce jurisdiction-specific legal preservation requirements.
 
 The local tests cover zero grace, immediately before and at the eligibility
@@ -22,7 +22,7 @@ validation.
 
 A database backup made before a content key was destroyed can restore both the
 ciphertext and its key. Keep a current, content-free erasure ledger separately
-from backups: run `memgovfabric --db STORE export-erasure-ledger ledger.json`
+from backups: run `memorygovfabric --db STORE export-erasure-ledger ledger.json`
 after erasures, then pass `--erasure-ledger ledger.json` to `restore`. Restore
 requires this ledger, binds it to the backup's store ID, and applies its erased
 memory IDs before reporting success. It appends `ContentErased` audit events and

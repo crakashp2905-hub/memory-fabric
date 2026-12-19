@@ -13,21 +13,21 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.events import EventType
-from memgovfabric.actions_typed import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.events import EventType
+from memorygovfabric.actions_typed import (
     GRANT_MISMATCH, REFUSED, UNCERTAIN, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memgovfabric_labs.outcome_typed import (
+from memorygovfabric_labs.outcome_typed import (
     AgentObservation, AgentStep, RecoveryAction, RecoveryCause, RecoveryEpisode,
     RecoveryStatus, ReportedTaskStatus, diagnose_certificate, explain_task_failure,
 )
-from memgovfabric_labs.outcome_typed.eligibility import EvidenceFailureCode
-from memgovfabric.certificates import (
+from memorygovfabric_labs.outcome_typed.eligibility import EvidenceFailureCode
+from memorygovfabric.certificates import (
     EVIDENCE_OUTSIDE_CURRENT_VALIDITY, EVIDENCE_VERSION_MOVED,
 )
-from memgovfabric.identity import ROLE_AGENT
-from memgovfabric.service import MemoryService
+from memorygovfabric.identity import ROLE_AGENT
+from memorygovfabric.service import MemoryService
 from benchmarks.outcome_agents_typed import (
     AgentOutputFailure, ExecutorActor, ObserverActor, OllamaAgentAdapter, PlannerActor,
 )
@@ -39,7 +39,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 _RACE_CORRECTOR = textwrap.dedent("""
     import os, sys, time
     sys.path.insert(0, sys.argv[1])
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
     fabric = MemoryFabric(sys.argv[2])
     deadline = time.monotonic() + 20
     while not os.path.exists(sys.argv[4]):
@@ -53,9 +53,9 @@ _RACE_CORRECTOR = textwrap.dedent("""
 _RACE_ACTOR = textwrap.dedent("""
     import json, os, sys, time
     sys.path.insert(0, sys.argv[1])
-    from memgovfabric import MemoryFabric
-    from memgovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-    from memgovfabric.certificates import EvidenceCertificate
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
+    from memorygovfabric.certificates import EvidenceCertificate
     fabric = MemoryFabric(sys.argv[2])
     gate = ActionGate(fabric, ActionPolicy(
         tools={"set_target": ToolRule("set_target")},

@@ -4,7 +4,7 @@ End to end, as an operator would run it: the background manager writes a
 checkpoint per cycle to a directory off the store's disk; someone with write
 access to the database then edits an event, drops the append-only triggers
 and recomputes every chain link, so the store verifies against itself; and
-`memgovfabric checkpoint --verify` against the independent file fails.
+`memorygovfabric checkpoint --verify` against the independent file fails.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.eventlog import EventLog
-from memgovfabric.integrity import GENESIS, event_digest, link
-from memgovfabric.manager import MemoryManager
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.integrity import GENESIS, event_digest, link
+from memorygovfabric.manager import MemoryManager
 
 
 def run(*argv: str) -> int:

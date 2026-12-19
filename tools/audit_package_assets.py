@@ -14,7 +14,7 @@ from typing import Iterable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
-from memgovfabric.governance.sensitive import SensitiveDataDetector  # noqa: E402
+from memorygovfabric.governance.sensitive import SensitiveDataDetector  # noqa: E402
 from scan_secrets import ALLOWED_SNIPPETS, is_allowed  # noqa: E402
 
 TEXT_SUFFIXES = {".py", ".pyi", ".json", ".html", ".txt", ".md", ".toml",
@@ -34,18 +34,18 @@ def allowed_member(name: str, kind: str) -> bool:
         return False
     suffix = Path(name).suffix.lower()
     if kind == "wheel":
-        return ((len(parts) >= 2 and parts[0] == "memgovfabric"
+        return ((len(parts) >= 2 and parts[0] == "memorygovfabric"
                  and (suffix in TEXT_SUFFIXES or parts[-1] == "py.typed"))
                 or (len(parts) >= 2 and parts[0].endswith(".dist-info")
                     and parts[-1] in {"METADATA", "WHEEL", "RECORD", "top_level.txt",
                                       "entry_points.txt", "LICENSE"}))
     if kind == "sdist":
-        if len(parts) < 2 or not parts[0].startswith("memgovfabric-"):
+        if len(parts) < 2 or not parts[0].startswith("memorygovfabric-"):
             return False
         rel = parts[1:]
         if len(rel) == 1 and rel[0] in SDIST_ROOT_FILES:
             return True
-        if rel[0] == "src" and len(rel) >= 3 and rel[1] == "memgovfabric":
+        if rel[0] == "src" and len(rel) >= 3 and rel[1] == "memorygovfabric":
             return suffix in TEXT_SUFFIXES or rel[-1] == "py.typed"
         return (len(rel) >= 2 and rel[0] == "src" and rel[1].endswith(".egg-info")
                 and len(rel) == 3 and rel[2] in SDIST_META_FILES)
@@ -71,7 +71,7 @@ def audit_members(members: Iterable[tuple[str, bytes]], kind: str) -> list[dict[
             issues.append({"member": normalized, "kind": "unapproved-file-type"})
             continue
         source_path = normalized
-        if kind == "wheel" and source_path.startswith("memgovfabric/"):
+        if kind == "wheel" and source_path.startswith("memorygovfabric/"):
             source_path = "src/" + source_path
         elif kind == "sdist":
             prefix, _, source_path = source_path.partition("/")

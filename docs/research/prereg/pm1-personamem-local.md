@@ -16,7 +16,7 @@ is answered against its shared context up to `end_index_in_shared_context`.
 
 ## Model and budget
 
-`ollama:qwen2.5:3b`, temperature as served, through `memgovfabric.models.ModelClient` (every call
+`ollama:qwen2.5:3b`, temperature as served, through `memorygovfabric.models.ModelClient` (every call
 logged with prompt hash and tokens). Every arm gets the same **1,200-word** context budget and the
 same instruction: answer with the option letter.
 

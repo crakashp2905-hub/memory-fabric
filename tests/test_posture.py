@@ -7,9 +7,9 @@ import os
 import tempfile
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.integrity import Checkpoint
-from memgovfabric.posture import ACCEPTED_GAPS, export_audit, posture
+from memorygovfabric import MemoryFabric
+from memorygovfabric.integrity import Checkpoint
+from memorygovfabric.posture import ACCEPTED_GAPS, export_audit, posture
 
 DISTINCTIVE = "the vendor's 2024 pricing page listed tier 3 at $400 per month"
 
@@ -68,7 +68,7 @@ class AuditExport(unittest.TestCase):
     def test_every_kind_is_there_with_actors(self) -> None:
         manifest = export_audit(self.fabric, self.path)
         rows = self.lines()
-        self.assertEqual(rows[0]["export"], "memgovfabric audit")
+        self.assertEqual(rows[0]["export"], "memorygovfabric audit")
         self.assertEqual(set(manifest["counts"]), {"decisions", "changes", "access", "deletions"})
         erased = [r for r in rows[1:-1] if r.get("type") == "ContentErased"]
         self.assertEqual(erased[0]["actor"], "dpo")

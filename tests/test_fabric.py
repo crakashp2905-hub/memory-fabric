@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import unittest
-from memgovfabric.governance.firewall import FirewallRuling
+from memorygovfabric.governance.firewall import FirewallRuling
 
-from memgovfabric import (
+from memorygovfabric import (
     EpsilonGreedyPolicy,
     FirewallDecision,
     LifecycleState,

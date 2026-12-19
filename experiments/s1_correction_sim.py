@@ -91,11 +91,11 @@ def text(fid: str, value: int) -> str:
 
 class FabricArm:
     def __init__(self, mode: str, seed: int) -> None:
-        from memgovfabric import MemoryFabric
-        from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                        rule_must_be_active,
                                                        rule_restricted_stays_private)
-        from memgovfabric.transport import InProcessTransport, PeerRegistry
+        from memorygovfabric.transport import InProcessTransport, PeerRegistry
 
         rules = (rule_restricted_stays_private, rule_must_be_active,
                  rule_capabilities_must_be_granted)
@@ -113,7 +113,7 @@ class FabricArm:
         self.offline: set[str] = set()
 
     def _offer(self, fid: str, frm: str, to: str) -> None:
-        from memgovfabric.federation import offer
+        from memorygovfabric.federation import offer
 
         if to in self.offline or frm in self.offline:
             return
@@ -134,7 +134,7 @@ class FabricArm:
         return self._origins[fid]
 
     def setup(self, p: Plan) -> None:
-        from memgovfabric.justification import JustificationKind, justification_context
+        from memorygovfabric.justification import JustificationKind, justification_context
 
         self._origins = dict(p.origin)
         for fid in sorted(p.origin):
@@ -179,8 +179,8 @@ class FabricArm:
 
     def step(self) -> None:
         """Deliver what is due, shuffled, with duplicates; then re-offer current versions."""
-        from memgovfabric.dispatcher import DispatchReport, Dispatcher
-        from memgovfabric.outbox import now_ms
+        from memorygovfabric.dispatcher import DispatchReport, Dispatcher
+        from memorygovfabric.outbox import now_ms
 
         self.transport.offline = {self.f[s].store_id for s in self.offline}
         for name in STORES:
@@ -236,7 +236,7 @@ class FabricArm:
         that count are the recipient's imports of whichever local memory at
         the sender stood for (origin, memory, version).
         """
-        from memgovfabric.events import EventType
+        from memorygovfabric.events import EventType
 
         def origin_of(memory: Any) -> dict[str, Any]:
             record = memory.context.get("federation")

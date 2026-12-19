@@ -54,7 +54,7 @@ from typing import Any, Mapping, Sequence
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from experiments import relevance_bench_typed as rb  # noqa: E402
-from memgovfabric import extraction as extracting  # noqa: E402
+from memorygovfabric import extraction as extracting  # noqa: E402
 
 FILLERS_PER_FAMILY = 8
 
@@ -171,7 +171,7 @@ def run(models: Sequence[str], split: str = "dev",
         constrained: bool = False, warm: bool = True,
         trace: str | None = None,
         think: bool | None = False) -> dict[str, Any]:
-    from memgovfabric.adapters.ollama_typed import OllamaClient
+    from memorygovfabric.adapters.ollama_typed import OllamaClient
 
     statements = sample(split)
     results: list[ModelResult] = []
@@ -181,7 +181,7 @@ def run(models: Sequence[str], split: str = "dev",
             # Metadata only. `JsonlSink` sends no content unless asked, and
             # this comparison has no reason to ask: what it needs from a trace
             # is latency and token counts per model.
-            from memgovfabric.adapters.tracing import JsonlSink
+            from memorygovfabric.adapters.tracing import JsonlSink
 
             client.add_sink(JsonlSink(trace))
         extractor = extracting.ModelExtractor(

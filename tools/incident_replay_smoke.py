@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.events import EventType
-from memgovfabric.observability.incident_export import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.events import EventType
+from memorygovfabric.observability.incident_export import (
     export_incident, replay_redacted_incident,
 )
 

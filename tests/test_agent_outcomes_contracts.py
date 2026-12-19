@@ -7,7 +7,7 @@ import hashlib
 import unittest
 
 from benchmarks.outcome_report import canonical_report, zero_event_upper_bound
-from memgovfabric_labs.agent_outcomes import (
+from memorygovfabric_labs.agent_outcomes import (
     AgentObservation, AgentStep, EpisodeOutcome, RecoveryEpisode, RecoveryStatus,
 )
 

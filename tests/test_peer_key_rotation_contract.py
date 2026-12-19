@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from memgovfabric.transport import Peer, PeerRegistry, sign_body, verify_body
+from memorygovfabric.transport import Peer, PeerRegistry, sign_body, verify_body
 
 
 def test_peer_rotation_overlap_switch_and_retirement_contract():

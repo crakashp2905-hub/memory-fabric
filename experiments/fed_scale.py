@@ -27,15 +27,15 @@ import subprocess
 import time
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.events import EventType
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.events import EventType
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.model import EXPOSABLE_STATES
-from memgovfabric.protocol import MAX_HOPS
-from memgovfabric.transport import InProcessTransport
+from memorygovfabric.model import EXPOSABLE_STATES
+from memorygovfabric.protocol import MAX_HOPS
+from memorygovfabric.transport import InProcessTransport
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results" / "fed-scale.json"
@@ -69,7 +69,7 @@ def run(name: str, n: int, edges_of: "callable", seed: int = 7) -> dict:  # type
     # A correction, not a bare quarantine: `quarantine` withdraws locally and
     # owes nothing, so the first run of this harness moved no retraction at
     # all and reported every copy still live.
-    from memgovfabric import correction
+    from memorygovfabric import correction
 
     correction.apply(stores[0], origin, reason="wrong", actor="op")
     transport = InProcessTransport(by_id)

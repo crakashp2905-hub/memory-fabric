@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric.eventlog import EventLog
-from memgovfabric.events import Event
-from memgovfabric.ids import UlidFactory, new_ulid, ulid_time_ms
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.events import Event
+from memorygovfabric.ids import UlidFactory, new_ulid, ulid_time_ms
 
 
 class TestUlid(unittest.TestCase):

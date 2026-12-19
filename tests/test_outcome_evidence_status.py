@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric_labs.outcome_typed.evidence import (
+from memorygovfabric_labs.outcome_typed.evidence import (
     EvidenceBoundaryError, EvidenceType, GateEvidence, OutcomeEvidenceStatus, Population,
     RELEASE_MATRIX_GATES, ResultPopulation, UnpairedComparisonError, from_legacy_gate_status,
     release_evidence_matrix, validate_paired_comparison,

@@ -17,8 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memgovfabric import MemoryFabric, duplicates  # noqa: E402
-from memgovfabric.model import LifecycleState  # noqa: E402
+from memorygovfabric import MemoryFabric, duplicates  # noqa: E402
+from memorygovfabric.model import LifecycleState  # noqa: E402
 
 BULLETIN = ("Contractor bulletin CB-9: the inland quay is limited to 26 tonnes "
             "per square metre pending re-survey.")
@@ -289,14 +289,14 @@ class EncodingNoise(unittest.TestCase):
     }
 
     def test_each_variant_is_recognised_as_the_document(self) -> None:
-        from memgovfabric.duplicates import is_copy
+        from memorygovfabric.duplicates import is_copy
 
         for name, variant in self.VARIANTS.items():
             with self.subTest(name):
                 self.assertTrue(is_copy(self.DOC, variant))
 
     def test_a_reingested_variant_of_a_withdrawn_document_arrives_contested(self) -> None:
-        from memgovfabric import LifecycleState, MemoryFabric
+        from memorygovfabric import LifecycleState, MemoryFabric
 
         for name, variant in self.VARIANTS.items():
             with self.subTest(name):
@@ -312,7 +312,7 @@ class EncodingNoise(unittest.TestCase):
 
     def test_a_corrected_value_is_not_a_copy(self) -> None:
         """Normalisation must never merge distinct words: a correction stays new."""
-        from memgovfabric.duplicates import is_copy
+        from memorygovfabric.duplicates import is_copy
 
         self.assertFalse(is_copy(self.DOC, self.DOC.replace("450", "420")))
 

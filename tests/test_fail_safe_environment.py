@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.governance import cipher
+from memorygovfabric import MemoryFabric
+from memorygovfabric.governance import cipher
 
 
 class FailSafeEnvironment(unittest.TestCase):

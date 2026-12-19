@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 import unittest
 
-from memgovfabric_labs.causal_replay.semantic.observations import (Predicate, evaluate, extract, verify_span,
+from memorygovfabric_labs.causal_replay.semantic.observations import (Predicate, evaluate, extract, verify_span,
                                                               words_to_number)
 
 HOT = Predicate("temperature", "gt", 50.0)
@@ -132,7 +132,7 @@ class AnnotatedFixtures(unittest.TestCase):
                             .read_text(encoding="utf-8"))
 
     def test_every_annotated_sentence_reads_as_annotated(self) -> None:
-        from memgovfabric_labs.causal_replay.semantic.observations import Predicate, evaluate, extract
+        from memorygovfabric_labs.causal_replay.semantic.observations import Predicate, evaluate, extract
         hot = Predicate("temperature", "gt", 50.0)
         wrong = []
         for case in self.fx["cases"]:
@@ -149,11 +149,11 @@ class AnnotatedFixtures(unittest.TestCase):
         self.assertEqual(wrong, [])
 
     def test_only_fully_supported_packets_can_be_verified_clear(self) -> None:
-        from memgovfabric_labs.causal_replay.semantic import packets
-        from memgovfabric_labs.causal_replay.semantic.entities import battery_registry
-        from memgovfabric_labs.causal_replay.semantic.observations import Predicate
-        from memgovfabric_labs.causal_replay.semantic.verified_observations import verify
-        from memgovfabric_labs.outcome_typed.omission import HazardPolicy, assess
+        from memorygovfabric_labs.causal_replay.semantic import packets
+        from memorygovfabric_labs.causal_replay.semantic.entities import battery_registry
+        from memorygovfabric_labs.causal_replay.semantic.observations import Predicate
+        from memorygovfabric_labs.causal_replay.semantic.verified_observations import verify
+        from memorygovfabric_labs.outcome_typed.omission import HazardPolicy, assess
         ta1, tb2 = "pack:p-7/sensor:ta1", "pack:p-7/sensor:tb2"
         policy = HazardPolicy("p7", (ta1, tb2))
         for case in self.fx["packets"]:

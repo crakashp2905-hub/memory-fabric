@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.compaction import compact_hierarchy, compact_session, verify_hierarchical_summary
-from memgovfabric.model import LifecycleState
-from memgovfabric.summary_dependencies import verify_stored_dependency_map
-from memgovfabric.validation import review_queue
+from memorygovfabric import MemoryFabric
+from memorygovfabric.compaction import compact_hierarchy, compact_session, verify_hierarchical_summary
+from memorygovfabric.model import LifecycleState
+from memorygovfabric.summary_dependencies import verify_stored_dependency_map
+from memorygovfabric.validation import review_queue
 
 
 class ContestedCompactionFacts(unittest.TestCase):

@@ -17,11 +17,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.agent_api import load_agents
-from memgovfabric.cli import main
-from memgovfabric.governance.erasure import DirectoryKeyProvider
-from memgovfabric.posture import posture
+from memorygovfabric import MemoryFabric
+from memorygovfabric.agent_api import load_agents
+from memorygovfabric.cli import main
+from memorygovfabric.governance.erasure import DirectoryKeyProvider
+from memorygovfabric.posture import posture
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -58,7 +58,7 @@ class Init(unittest.TestCase):
             self.assertEqual(main(["init", self.dir]), 2)
 
     def test_init_works_in_a_unicode_path_with_spaces(self) -> None:
-        root = Path(self.dir) / "Mémoire – 東京" / "MemGovFabric"
+        root = Path(self.dir) / "Mémoire – 東京" / "MemoryGovFabric"
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = main(["init", str(root), "--agent", "helper-東京"])
@@ -76,7 +76,7 @@ class Init(unittest.TestCase):
 
     def test_the_printed_mcp_configuration_works(self) -> None:
         config = json.loads(self.output[self.output.index("{"):self.output.index("\nNext:")])
-        args = config["mcpServers"]["memgovfabric"]["args"]
+        args = config["mcpServers"]["memorygovfabric"]["args"]
         messages = [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize",
              "params": {"protocolVersion": "2025-06-18", "capabilities": {},
@@ -85,7 +85,7 @@ class Init(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
         ]
         proc = subprocess.run(
-            [sys.executable, "-m", "memgovfabric", *args],
+            [sys.executable, "-m", "memorygovfabric", *args],
             input="\n".join(json.dumps(m) for m in messages) + "\n",
             capture_output=True, text=True, timeout=60, cwd=str(ROOT))
         replies = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
@@ -95,7 +95,7 @@ class Init(unittest.TestCase):
 
 class DoctorAlwaysSaysWhatToDo(unittest.TestCase):
     def test_every_warning_and_failure_carries_a_fix(self) -> None:
-        tree = ast.parse((ROOT / "src" / "memgovfabric" / "cli.py").read_text(encoding="utf-8"))
+        tree = ast.parse((ROOT / "src" / "memorygovfabric" / "cli.py").read_text(encoding="utf-8"))
         missing = []
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "Finding":

@@ -16,12 +16,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from memgovfabric.agent_api import encode_credential
-from memgovfabric.fabric import MemoryFabric
-from memgovfabric.gateway import FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway
-from memgovfabric.gateway.serving import (GATEWAY_TOOLS, MAX_BODY, GatewayApi,
+from memorygovfabric.agent_api import encode_credential
+from memorygovfabric.fabric import MemoryFabric
+from memorygovfabric.gateway import FaultInjectingProvider, LocalSQLiteProvider, MemoryGateway
+from memorygovfabric.gateway.serving import (GATEWAY_TOOLS, MAX_BODY, GatewayApi,
                                            build_gateway_mcp, build_gateway_server, snapshot)
-from memgovfabric.identity import ROLE_OPERATOR
+from memorygovfabric.identity import ROLE_OPERATOR
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -215,7 +215,7 @@ class Snapshot(unittest.TestCase):
         self.assertTrue(snap["read_only"])
         dead = [r for r in snap["needs_attention"] if r["state"] == "dead_letter"]
         self.assertEqual(len(dead), 1)
-        self.assertEqual(dead[0]["action"], f"memgovfabric gateway retry --row {dead[0]['row']}")
+        self.assertEqual(dead[0]["action"], f"memorygovfabric gateway retry --row {dead[0]['row']}")
         (ns,) = snap["namespaces"]
         self.assertEqual(ns["counts"]["missing"], 1)
         self.assertTrue(snap["unobserved_paths"])
@@ -236,7 +236,7 @@ class Snapshot(unittest.TestCase):
             fabric.close()
 
     def test_the_control_center_route(self) -> None:
-        from memgovfabric.observability.server import Api
+        from memorygovfabric.observability.server import Api
 
         fabric, bot, _ = _fabric()
         with tempfile.TemporaryDirectory() as tmp:
@@ -257,7 +257,7 @@ class Snapshot(unittest.TestCase):
             fabric.close()
         self.assertTrue(view["configured"])
         self.assertEqual(view["outbox"], {"acknowledged": 1})
-        html = (ROOT / "src/memgovfabric/observability/static/dashboard.html").read_text(
+        html = (ROOT / "src/memorygovfabric/observability/static/dashboard.html").read_text(
             encoding="utf-8")
         self.assertIn('data-tab="gateway"', html)
         self.assertIn('api("/api/gateway")', html)
@@ -270,7 +270,7 @@ class Cli(unittest.TestCase):
                 ) -> subprocess.CompletedProcess[str]:
         env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
         env.pop("MF_PROVIDER_API_KEY", None)
-        return subprocess.run([sys.executable, "-m", "memgovfabric", "--db",
+        return subprocess.run([sys.executable, "-m", "memorygovfabric", "--db",
                                os.path.join(tmp, "s.db"), "--create", "gateway", *args],
                               capture_output=True, text=True, input=stdin, timeout=60,
                               cwd=tmp, env=env)
@@ -326,7 +326,7 @@ class Cli(unittest.TestCase):
         replies = [json.loads(line) for line in done.stdout.splitlines()]
         self.assertEqual([r["id"] for r in replies], [1, 2, 3])
         self.assertEqual(len(replies[2]["result"]["structuredContent"]["hits"]), 1)
-        self.assertIn("memgovfabric gateway mcp:", done.stderr)
+        self.assertIn("memorygovfabric gateway mcp:", done.stderr)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ from __future__ import annotations
 import unittest
 from types import SimpleNamespace
 
-from memgovfabric.validation import _newer_version_of
+from memorygovfabric.validation import _newer_version_of
 
 
 def copy(store: str, mid: str, version: int | None) -> SimpleNamespace:

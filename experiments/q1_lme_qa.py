@@ -1,4 +1,4 @@
-"""Q1 — end-to-end answers on real chat histories: MemGovFabric against a vector store.
+"""Q1 — end-to-end answers on real chat histories: MemoryGovFabric against a vector store.
 
 Registration: docs/research/prereg/q1-lme-end-to-end.md. Every number LongMemEval
 has produced in this project so far is retrieval recall, and every one of
@@ -38,7 +38,7 @@ from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from memgovfabric.adapters.ollama import OllamaClient
+from memorygovfabric.adapters.ollama import OllamaClient
 
 from . import lme_live as L
 from .longmemeval_bench import parse_date
@@ -65,7 +65,7 @@ def select(arm: str, instance: Mapping[str, Any], rows: Sequence[dict[str, Any]]
         top = L.cosine_top(cache.query(instance["question"]), vectors, K)
         return [rows[i] for i in top]
     if arm == "fabric":
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         fabric = MemoryFabric(":memory:", auto_activate=True, encrypt_content=False,
                               recognise_copies=False)

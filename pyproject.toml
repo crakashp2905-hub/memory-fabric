@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "memgovfabric"
-version = "0.20.0"
+name = "memorygovfabric"
+version = "0.21.0"
 description = "Trust infrastructure for collective intelligence."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -42,7 +42,7 @@ claude = ["anthropic>=0.40"]
 # Optional storage backend for writers on more than one machine. The core and
 # SQLite, the default, need nothing.
 postgres = ["psycopg>=3.1"]
-# A LangChain retriever (memgovfabric.integrations.langchain).
+# A LangChain retriever (memorygovfabric.integrations.langchain).
 langchain = ["langchain-core>=0.3"]
 # AES-256-GCM from a maintained library; required by the production crypto
 # profile (MEMORY_FABRIC_CRYPTO_PROFILE=production).
@@ -51,15 +51,16 @@ crypto = ["cryptography>=42"]
 oauth = ["PyJWT[crypto]>=2.10,<3"]
 # PDF import (knowledge_compiler.compile_pdf): the text layer, no OCR.
 pdf = ["pypdf>=4"]
-# Trained retrieval (memgovfabric.retrievers): ONNX models on CPU, no PyTorch.
+# Trained retrieval (memorygovfabric.retrievers): ONNX models on CPU, no PyTorch.
 retrieval = ["fastembed>=0.5"]
 # The same with sentence-transformers, for teams already on PyTorch or a GPU.
 retrieval-torch = ["sentence-transformers>=3"]
 
 [project.scripts]
-memgovfabric = "memgovfabric.cli:main"
-# Deprecated alias for the previous name; same entry point.
-memory-fabric = "memgovfabric.cli:main"
+memorygovfabric = "memorygovfabric.cli:main"
+# Deprecated aliases for the previous names; same entry point.
+memgovfabric = "memorygovfabric.cli:main"
+memory-fabric = "memorygovfabric.cli:main"
 
 [project.urls]
 Repository = "https://github.com/crakashp2905-hub/memorygovfabric"
@@ -73,18 +74,18 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-# memgovfabric only: research code is the memgovfabric-labs distribution (labs/).
-include = ["memgovfabric", "memgovfabric.*"]
+# memorygovfabric only: research code is the memorygovfabric-labs distribution (labs/).
+include = ["memorygovfabric", "memorygovfabric.*"]
 
 [tool.setuptools.package-data]
 # The dashboard is served from disk at runtime, so it has to ship inside the
 # wheel; without this the web UI 500s on a pip-installed copy. `doctor` checks
 # for it, because that failure only shows up when an operator opens the page.
-"memgovfabric.observability" = ["static/*.html", "static/*.json"]
+"memorygovfabric.observability" = ["static/*.html", "static/*.json"]
 # PEP 561. The public APIs carry type hints (AGENTS.md requires it), and
 # without this marker no type checker in a consuming project reads them: the
 # hints exist and are invisible, which is the worst of both.
-"memgovfabric" = ["py.typed"]
+"memorygovfabric" = ["py.typed"]
 
 # Lint and type checking, enforced by the `lint` CI job. Scoped to the shipped
 # packages: experiments and tests are research code and are compiled, not
@@ -95,14 +96,14 @@ include = ["memgovfabric", "memgovfabric.*"]
 # archive/ holds retired code and documents; it is kept for history, not maintained.
 extend-exclude = ["archive"]
 line-length = 100
-include = ["src/memgovfabric/**/*.py", "memeval/**/*.py"]
+include = ["src/memorygovfabric/**/*.py", "memeval/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/memgovfabric", "labs/src/memgovfabric_labs", "memeval", "benchmarks"]
+files = ["src/memorygovfabric", "labs/src/memorygovfabric_labs", "memeval", "benchmarks"]
 mypy_path = "src:labs/src"
 # psycopg, anthropic and cryptography are optional; their absence must not
 # fail a check of the zero-dependency core.

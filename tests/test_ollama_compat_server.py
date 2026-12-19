@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import ollama_compat_server as srv  # noqa: E402
 
-from memgovfabric.adapters.ollama import OllamaClient, OllamaError  # noqa: E402
+from memorygovfabric.adapters.ollama import OllamaClient, OllamaError  # noqa: E402
 
 TOOL = {"type": "function", "function": {
     "name": "recall", "description": "search memory",

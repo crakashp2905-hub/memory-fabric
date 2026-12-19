@@ -12,12 +12,12 @@ TIERS = ("stable", "beta", "experimental")
 
 def declared() -> dict[str, str]:
     out = {}
-    for path in sorted((ROOT / "src" / "memgovfabric").rglob("*.py")):
+    for path in sorted((ROOT / "src" / "memorygovfabric").rglob("*.py")):
         if path.name == "__main__.py":
             continue
-        rel = path.relative_to(ROOT / "src" / "memgovfabric").with_suffix("").as_posix()
+        rel = path.relative_to(ROOT / "src" / "memorygovfabric").with_suffix("").as_posix()
         match = re.search(r'^__stability__ = "(\w+)"', path.read_text(encoding="utf-8"), re.M)
-        out["memgovfabric." + rel.replace("/", ".")] = match.group(1) if match else ""
+        out["memorygovfabric." + rel.replace("/", ".")] = match.group(1) if match else ""
     return out
 
 
@@ -41,7 +41,7 @@ class Stability(unittest.TestCase):
         entrypoints = ("__init__.py", "fabric.py", "service.py", "agent_api.py", "session.py",
                        "sdk.py", "presets.py", "cli.py", "adapters/mcp.py")
         for relative in entrypoints:
-            text = (ROOT / "src" / "memgovfabric" / relative).read_text(encoding="utf-8")
+            text = (ROOT / "src" / "memorygovfabric" / relative).read_text(encoding="utf-8")
             top = [line for line in text.splitlines()
                    if line.startswith(("from .", "import "))]
             hits = [line for line in top if any(

@@ -16,8 +16,8 @@ import tempfile
 import unittest
 import uuid
 
-from memgovfabric.gateway import Capability, ProviderError, ProviderRecord
-from memgovfabric.gateway.graphiti_provider import (GraphitiProvider, installed_version,
+from memorygovfabric.gateway import Capability, ProviderError, ProviderRecord
+from memorygovfabric.gateway.graphiti_provider import (GraphitiProvider, installed_version,
                                                      qualified_graphiti_factory)
 from tests.gateway_contract import GatewayContract
 

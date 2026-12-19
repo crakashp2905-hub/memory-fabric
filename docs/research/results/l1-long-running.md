@@ -1,4 +1,4 @@
-# L1 — a long-running task: a plain vector store against MemGovFabric
+# L1 — a long-running task: a plain vector store against MemoryGovFabric
 
 Registered in [l1-long-running-task.md](../prereg/l1-long-running-task.md) before the
 harness existed. Produced by `python -m experiments.l1_long_running` at commit

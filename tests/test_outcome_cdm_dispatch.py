@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric_labs.outcome_typed.cdm_dispatch import (
+from memorygovfabric_labs.outcome_typed.cdm_dispatch import (
     NON_REPLAYABLE, REPLAYED, RESOLVED_BY_ALTERNATE_SOURCE, SKIP_BUDGET, SKIP_INDEPENDENT,
     SKIP_NO_ALTERNATIVE, DecisionRecord, always_on, dispatch, utility_ledger,
 )

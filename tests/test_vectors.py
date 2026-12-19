@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric.vectors import HashingEmbedder, VectorIndex, cosine
+from memorygovfabric.vectors import HashingEmbedder, VectorIndex, cosine
 
 
 class TestHashingEmbedder(unittest.TestCase):

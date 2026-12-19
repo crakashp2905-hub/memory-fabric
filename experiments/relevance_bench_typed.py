@@ -49,8 +49,8 @@ from typing import Any, Callable, Mapping, Sequence
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from experiments.stats import report_ceiling  # noqa: E402
-from memgovfabric.relevance import ReasonCode  # noqa: E402
-from memgovfabric.vectors import HashingEmbedder, VectorIndex  # noqa: E402
+from memorygovfabric.relevance import ReasonCode  # noqa: E402
+from memorygovfabric.vectors import HashingEmbedder, VectorIndex  # noqa: E402
 
 BENCH_DIR = pathlib.Path(__file__).resolve().parent.parent / "research" / "bench"
 BENCHMARK = "relevance_v1"
@@ -208,7 +208,7 @@ def real_embedder():
         return _REAL_EMBEDDER
     _REAL_EMBEDDER_TRIED = True
     try:
-        from memgovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder
+        from memorygovfabric.adapters.ollama_typed import OllamaClient, OllamaEmbedder
 
         client = OllamaClient(allow_loopback=True)
         available = client.available()
@@ -382,8 +382,8 @@ def arm_current(case: Mapping[str, Any], k: int) -> list[str]:
     quietly diverge from the product. Memories are written with their labelled
     lifecycle state, so the store's own eligibility filter runs too.
     """
-    from memgovfabric import MemoryFabric
-    from memgovfabric.model import LifecycleState
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.model import LifecycleState
 
     fabric = MemoryFabric(
         ":memory:", auto_activate=True, encrypt_content=False,
@@ -458,7 +458,7 @@ def _build_fabric(case: Mapping[str, Any], retrieval: str | None = None):
     inside the loop meant a retracted parent had no children yet to propagate
     to, so the store was left in a state the product never produces.
     """
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     fabric = MemoryFabric(
         ":memory:", auto_activate=True, encrypt_content=False,

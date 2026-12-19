@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 try:
-    import memgovfabric_labs  # noqa: F401
+    import memorygovfabric_labs  # noqa: F401
 except ModuleNotFoundError:
     sys.exit("This demo needs the research package: run `pip install ./labs` from the repository root.")
-from memgovfabric_labs.outcome_typed.demo import main, run_demo
+from memorygovfabric_labs.outcome_typed.demo import main, run_demo
 
 __all__ = ["main", "run_demo"]
 

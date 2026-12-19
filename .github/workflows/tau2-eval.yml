@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install tau2 and MemGovFabric
+      - name: Install tau2 and MemoryGovFabric
         run: |
           git clone --depth 1 https://github.com/sierra-research/tau2-bench.git tau2
           (cd tau2 && git log -1 --format="%H" && pip install -q -e ".[knowledge]")

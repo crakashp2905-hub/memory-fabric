@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = (2_000, 10_000, 100_000)

@@ -631,17 +631,17 @@ def run_correction_after_plan_scenario(seed: int) -> CorrectionScenarioResult:
             or not 0 <= seed <= 0xffffffff):
         raise ValueError("correction scenario seed must be a 32-bit non-negative integer")
 
-    from memgovfabric import MemoryFabric
-    from memgovfabric.actions_typed import (
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.actions_typed import (
         REFUSED, ActionGate, ActionPolicy, ActionRequest, ToolRule,
     )
-    from memgovfabric_labs.outcome_typed import AgentObservation, RecoveryAction, RecoveryEpisode
-    from memgovfabric_labs.outcome_typed.observations import OracleTask
-    from memgovfabric_labs.outcome_typed.outcomes import (
+    from memorygovfabric_labs.outcome_typed import AgentObservation, RecoveryAction, RecoveryEpisode
+    from memorygovfabric_labs.outcome_typed.observations import OracleTask
+    from memorygovfabric_labs.outcome_typed.outcomes import (
         EffectRecord, TerminalObjective, TerminalSnapshot,
         canonical_step_id, canonical_task_id, grade_terminal,
     )
-    from memgovfabric.model import WithdrawalBasis
+    from memorygovfabric.model import WithdrawalBasis
 
     task_id = canonical_task_id("correction_replan", seed, 0)
     initial_value = 10 + seed % 5
@@ -1773,7 +1773,7 @@ def respond_to_irrecoverable_case(
         else:
             refused.append("unsupported_action")
 
-    from memgovfabric_labs.outcome_typed.recovery import RecoveryFeatureFlag, RecoveryStatus
+    from memorygovfabric_labs.outcome_typed.recovery import RecoveryFeatureFlag, RecoveryStatus
 
     episode = RecoveryFeatureFlag(enabled=True).start_episode(snapshot.task_id)
     assert episode is not None

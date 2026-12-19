@@ -39,7 +39,7 @@ import random
 from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Sequence
 
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 TENANT = "tn_plant"
 FOREIGN = "tn_other"

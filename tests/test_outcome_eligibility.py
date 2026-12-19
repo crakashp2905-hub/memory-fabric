@@ -5,11 +5,11 @@ from __future__ import annotations
 import secrets
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric_labs.outcome_typed import find_alternate_sources
-from memgovfabric.certificates import EvidenceRef
-from memgovfabric.identity import IdentityError, ROLE_AGENT
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric
+from memorygovfabric_labs.outcome_typed import find_alternate_sources
+from memorygovfabric.certificates import EvidenceRef
+from memorygovfabric.identity import IdentityError, ROLE_AGENT
+from memorygovfabric.service import MemoryService
 
 
 TENANT = "tenant-outcome-alternates"

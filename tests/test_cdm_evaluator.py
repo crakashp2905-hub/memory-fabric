@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric_labs.causal_replay.evaluator import (Outcome, assess_outcome,
+from memorygovfabric_labs.causal_replay.evaluator import (Outcome, assess_outcome,
     calibration_report, heuristic_contribution, verify_fidelity)
 
 

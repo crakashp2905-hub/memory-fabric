@@ -220,7 +220,7 @@ up from 118); 0 known failures.**
   `migrate_v1_to_v2`): nine checklist receipt kinds, the full binding-field list (tenant, model
   hash, event revision, target memory, component, experiment, score, effect, controls,
   uncertainty, coverage), HMAC-SHA256 signing reusing this repository's own
-  `src/memgovfabric/receipts.py` primitive (not a new one), and expiry/revocation/`supersedes`
+  `src/memorygovfabric/receipts.py` primitive (not a new one), and expiry/revocation/`supersedes`
   dependency tracking. `authority=none` reconfirmed under the new schema.
 * **Label-injection screening (NMO-180)** — `profiling/semantic_roles.py`'s
   `screen_model_generated_label()` rejects governance-authority vocabulary in any label a model
@@ -949,7 +949,7 @@ authorization shape — two of the six named contracts were genuinely reused, ju
 cross-referenced back to this item.
 
 A third piece was reusable but had not been: the tenancy contract's id-format rule.
-`src/memgovfabric/tenancy.py`'s `TenantRouter` restricts tenant ids to
+`src/memorygovfabric/tenancy.py`'s `TenantRouter` restricts tenant ids to
 `[a-z0-9][a-z0-9_-]{0,63}` because an id becomes a directory name and must not escape its
 root. `TenantCredential` had no such check at all — any string was accepted.
 
@@ -995,9 +995,9 @@ NMO-276: the thing they ask for already held, just not as a checkable fact.
 
 * **Release separation (NMO-267)** — "separate core release, experimental observatory release
   and scientifically qualified capabilities." The three already are separate distributions
-  (`memory-fabric`, `memory-fabric-neural`, `memory-fabric-labs`), and `src/memgovfabric/
+  (`memory-fabric`, `memory-fabric-neural`, `memory-fabric-labs`), and `src/memorygovfabric/
   _labs_redirect.py`'s own docstring already states "the core never imports" the other two — but
-  nothing tested it. Added an AST scan over every file in `src/memgovfabric/` (excluding that
+  nothing tested it. Added an AST scan over every file in `src/memorygovfabric/` (excluding that
   one deliberate, dynamic compatibility shim) asserting none statically imports
   `memory_fabric_neural` or `memory_fabric_labs`, plus a check that all three `pyproject.toml`
   files declare distinct names. "Scientifically qualified capabilities" (Vega's SHADOW/QUALIFIED

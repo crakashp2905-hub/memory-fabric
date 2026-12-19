@@ -22,8 +22,8 @@ import random
 from dataclasses import dataclass, field
 from typing import Iterable, Mapping, Sequence
 
-from memgovfabric import MemoryFabric, MemoryType
-from memgovfabric.model import Memory
+from memorygovfabric import MemoryFabric, MemoryType
+from memorygovfabric.model import Memory
 
 CLAIM = "claim"
 DISTRACTOR = "distractor"

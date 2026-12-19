@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric import knowledge_map as km
-from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
-from memgovfabric.context_receipt import build_context
+from memorygovfabric import MemoryFabric
+from memorygovfabric import knowledge_map as km
+from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memorygovfabric.context_receipt import build_context
 
 A, B = "tn_alpha", "tn_beta"
 SECRET_B = "Beta plant compressor C-9 bypass code path"
@@ -66,7 +66,7 @@ class Knowledge(Base):
         self.assertTrue(a["needs_review"])
 
     def test_what_left_the_store_is_marked_unknown_after(self) -> None:
-        from memgovfabric import events as ev
+        from memorygovfabric import events as ev
         self.f._emit(ev.memory_shared(self.f.now(), self.m1, 1, "store-x", "imp-1", "ana"))
         m = km.build(self.f, A)
         self.assertEqual(km.answer(m, self.m1)["left_this_store_unknown_after"], ["store:store-x"])
@@ -95,7 +95,7 @@ class Leakage(Base):
         self.assertNotIn("30 bar", json.dumps(km.export(with_labels)))
 
     def test_the_dashboard_route_is_tenant_scoped(self) -> None:
-        from memgovfabric.observability.server import Api
+        from memorygovfabric.observability.server import Api
 
         api = Api(self.f)
         out = api.handle("/api/agent-map", {"tenant": [A], "view": ["agent"]})

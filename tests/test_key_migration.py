@@ -20,15 +20,15 @@ import sys
 import tempfile
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.governance.erasure import DirectoryKeyProvider, KeyUnavailable
+from memorygovfabric import MemoryFabric
+from memorygovfabric.governance.erasure import DirectoryKeyProvider, KeyUnavailable
 
 
 def _cli(*args: str, env: dict | None = None) -> subprocess.CompletedProcess:
     full_env = dict(os.environ)
     full_env.pop("MEMORY_FABRIC_KEYS", None)
     full_env.update(env or {})
-    return subprocess.run([sys.executable, "-m", "memgovfabric", *args],
+    return subprocess.run([sys.executable, "-m", "memorygovfabric", *args],
                           capture_output=True, text=True, timeout=120, env=full_env)
 
 

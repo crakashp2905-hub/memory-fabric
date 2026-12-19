@@ -11,14 +11,14 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric import authority
-from memgovfabric.actions import AUTHORITY_INSUFFICIENT, ActionGate, ActionPolicy, ToolRule
-from memgovfabric.adapters.transcripts import ingest_transcript
-from memgovfabric.certificates import INDEPENDENCE_UNKNOWN, INSUFFICIENT_INDEPENDENT_SUPPORT
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric import authority
+from memorygovfabric.actions import AUTHORITY_INSUFFICIENT, ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.adapters.transcripts import ingest_transcript
+from memorygovfabric.certificates import INDEPENDENCE_UNKNOWN, INSUFFICIENT_INDEPENDENT_SUPPORT
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.independence import (AUTHOR_EXPOSED, EXPOSURE_UNOBSERVED, SAME_ORIGIN,
+from memorygovfabric.independence import (AUTHOR_EXPOSED, EXPOSURE_UNOBSERVED, SAME_ORIGIN,
                                         Corroboration, Independence)
 
 TOOL_OUTPUT = "Valve V7 relief setting: 30 bar, per vendor note."

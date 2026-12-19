@@ -17,12 +17,12 @@ import unittest
 import urllib.error
 import urllib.request
 
-from memgovfabric import MemoryFabric
-from memgovfabric.observability.auth import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.observability.auth import (
     AuthConfig, Authenticator, InsecureConfiguration, build_config,
     default_allowed_hosts, load_operators,
 )
-from memgovfabric.observability.server import build_server
+from memorygovfabric.observability.server import build_server
 
 ALICE = "alice-" + "a" * 40
 BOB = "bob-" + "b" * 40

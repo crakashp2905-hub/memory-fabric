@@ -11,13 +11,13 @@ Receipts set `reevaluation_required=true` and `action_authorized=false`; callers
 must perform their ordinary authorization and execution checks independently.
 Receipt generation is a read-only projection and does not add an event.
 
-`memgovfabric.DecisionRecord` is an immutable, JSON-serializable contract for
+`memorygovfabric.DecisionRecord` is an immutable, JSON-serializable contract for
 recording a goal, candidate options, the selected option, evidence versions,
 constraints, and lifecycle status. Each option can carry its own evidence
 version references, so discarded alternatives retain their basis.
 
 ```python
-from memgovfabric import DecisionOption, DecisionRecord, EvidenceVersion
+from memorygovfabric import DecisionOption, DecisionRecord, EvidenceVersion
 
 pressure = EvidenceVersion(memory_id="mem-123", version=2)
 record = DecisionRecord(

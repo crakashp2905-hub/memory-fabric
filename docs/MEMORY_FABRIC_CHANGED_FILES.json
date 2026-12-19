@@ -72,543 +72,543 @@
     },
     {
       "change": "R095",
-      "path": "memgovfabric/__init__.py"
+      "path": "memorygovfabric/__init__.py"
     },
     {
       "change": "R071",
-      "path": "memgovfabric/__main__.py"
+      "path": "memorygovfabric/__main__.py"
     },
     {
       "change": "A",
-      "path": "memgovfabric/_fabric/__init__.py"
+      "path": "memorygovfabric/_fabric/__init__.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/_fabric/access.py"
+      "path": "memorygovfabric/_fabric/access.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/_fabric/common.py"
+      "path": "memorygovfabric/_fabric/common.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/_fabric/core.py"
+      "path": "memorygovfabric/_fabric/core.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/_fabric/federation.py"
+      "path": "memorygovfabric/_fabric/federation.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/_fabric/lifecycle.py"
+      "path": "memorygovfabric/_fabric/lifecycle.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/_fabric/retrieval.py"
+      "path": "memorygovfabric/_fabric/retrieval.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/_fabric/sealing.py"
+      "path": "memorygovfabric/_fabric/sealing.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/_fabric/sharing.py"
+      "path": "memorygovfabric/_fabric/sharing.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/_fabric/writes.py"
+      "path": "memorygovfabric/_fabric/writes.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/action_receipt.py"
+      "path": "memorygovfabric/action_receipt.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/actions.py"
+      "path": "memorygovfabric/actions.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/adapters/__init__.py"
+      "path": "memorygovfabric/adapters/__init__.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/adapters/claude.py"
+      "path": "memorygovfabric/adapters/claude.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/adapters/claude_chat.py"
+      "path": "memorygovfabric/adapters/claude_chat.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/adapters/context.py"
+      "path": "memorygovfabric/adapters/context.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/adapters/mcp.py"
+      "path": "memorygovfabric/adapters/mcp.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/adapters/ollama.py"
+      "path": "memorygovfabric/adapters/ollama.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/adapters/systemone.py"
+      "path": "memorygovfabric/adapters/systemone.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/adapters/tracing.py"
+      "path": "memorygovfabric/adapters/tracing.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/adapters/transcripts.py"
+      "path": "memorygovfabric/adapters/transcripts.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/agent_api.py"
+      "path": "memorygovfabric/agent_api.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/answerability.py"
+      "path": "memorygovfabric/answerability.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/auditor.py"
+      "path": "memorygovfabric/auditor.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/authority.py"
+      "path": "memorygovfabric/authority.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/branching.py"
+      "path": "memorygovfabric/branching.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/certificates.py"
+      "path": "memorygovfabric/certificates.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/chains.py"
+      "path": "memorygovfabric/chains.py"
     },
     {
       "change": "R090",
-      "path": "memgovfabric/claimcheck.py"
+      "path": "memorygovfabric/claimcheck.py"
     },
     {
       "change": "R093",
-      "path": "memgovfabric/cli.py"
+      "path": "memorygovfabric/cli.py"
     },
     {
       "change": "R094",
-      "path": "memgovfabric/compaction.py"
+      "path": "memorygovfabric/compaction.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/conflicts.py"
+      "path": "memorygovfabric/conflicts.py"
     },
     {
       "change": "R082",
-      "path": "memgovfabric/connect.py"
+      "path": "memorygovfabric/connect.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/consensus.py"
+      "path": "memorygovfabric/consensus.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/context_map.py"
+      "path": "memorygovfabric/context_map.py"
     },
     {
       "change": "R094",
-      "path": "memgovfabric/context_receipt.py"
+      "path": "memorygovfabric/context_receipt.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/correction.py"
+      "path": "memorygovfabric/correction.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/dbtypes.py"
+      "path": "memorygovfabric/dbtypes.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/decay.py"
+      "path": "memorygovfabric/decay.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/demo.py"
+      "path": "memorygovfabric/demo.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/dependence.py"
+      "path": "memorygovfabric/dependence.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/dispatcher.py"
+      "path": "memorygovfabric/dispatcher.py"
     },
     {
       "change": "R094",
-      "path": "memgovfabric/docsource.py"
+      "path": "memorygovfabric/docsource.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/document_formats.py"
+      "path": "memorygovfabric/document_formats.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/duplicates.py"
+      "path": "memorygovfabric/duplicates.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/enforcement.py"
+      "path": "memorygovfabric/enforcement.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/estimators.py"
+      "path": "memorygovfabric/estimators.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/eventlog.py"
+      "path": "memorygovfabric/eventlog.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/events.py"
+      "path": "memorygovfabric/events.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/evidence_completeness.py"
+      "path": "memorygovfabric/evidence_completeness.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/explain.py"
+      "path": "memorygovfabric/explain.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/exposure.py"
+      "path": "memorygovfabric/exposure.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/extraction.py"
+      "path": "memorygovfabric/extraction.py"
     },
     {
       "change": "R094",
-      "path": "memgovfabric/fabric.py"
+      "path": "memorygovfabric/fabric.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/federation.py"
+      "path": "memorygovfabric/federation.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/freshness.py"
+      "path": "memorygovfabric/freshness.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/__init__.py"
+      "path": "memorygovfabric/governance/__init__.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/governance/cipher.py"
+      "path": "memorygovfabric/governance/cipher.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/directive.py"
+      "path": "memorygovfabric/governance/directive.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/erasure.py"
+      "path": "memorygovfabric/governance/erasure.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/firewall.py"
+      "path": "memorygovfabric/governance/firewall.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/injection.py"
+      "path": "memorygovfabric/governance/injection.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/governance/model_screen.py"
+      "path": "memorygovfabric/governance/model_screen.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/retention.py"
+      "path": "memorygovfabric/governance/retention.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/governance/sensitive.py"
+      "path": "memorygovfabric/governance/sensitive.py"
     },
     {
       "change": "R092",
-      "path": "memgovfabric/hindsight.py"
+      "path": "memorygovfabric/hindsight.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/history_query.py"
+      "path": "memorygovfabric/history_query.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/identity.py"
+      "path": "memorygovfabric/identity.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/ids.py"
+      "path": "memorygovfabric/ids.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/import_preview.py"
+      "path": "memorygovfabric/import_preview.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/incident.py"
+      "path": "memorygovfabric/incident.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/independence.py"
+      "path": "memorygovfabric/independence.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/influence.py"
+      "path": "memorygovfabric/influence.py"
     },
     {
       "change": "R088",
-      "path": "memgovfabric/integrations/__init__.py"
+      "path": "memorygovfabric/integrations/__init__.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/integrations/langchain.py"
+      "path": "memorygovfabric/integrations/langchain.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/integrations/tools.py"
+      "path": "memorygovfabric/integrations/tools.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/integrity.py"
+      "path": "memorygovfabric/integrity.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/justification.py"
+      "path": "memorygovfabric/justification.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/knowledge_compiler.py"
+      "path": "memorygovfabric/knowledge_compiler.py"
     },
     {
       "change": "R089",
-      "path": "memgovfabric/lifecycle.py"
+      "path": "memorygovfabric/lifecycle.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/limits.py"
+      "path": "memorygovfabric/limits.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/lineage.py"
+      "path": "memorygovfabric/lineage.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/lossless_compaction.py"
+      "path": "memorygovfabric/lossless_compaction.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/manager.py"
+      "path": "memorygovfabric/manager.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/mental_models.py"
+      "path": "memorygovfabric/mental_models.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/migrate.py"
+      "path": "memorygovfabric/migrate.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/model.py"
+      "path": "memorygovfabric/model.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/models.py"
+      "path": "memorygovfabric/models.py"
     },
     {
       "change": "R092",
-      "path": "memgovfabric/navigation.py"
+      "path": "memorygovfabric/navigation.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/objective.py"
+      "path": "memorygovfabric/objective.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/objective_v2.py"
+      "path": "memorygovfabric/objective_v2.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/observability/__init__.py"
+      "path": "memorygovfabric/observability/__init__.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/observability/auth.py"
+      "path": "memorygovfabric/observability/auth.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/observability/control.py"
+      "path": "memorygovfabric/observability/control.py"
     },
     {
       "change": "R084",
-      "path": "memgovfabric/observability/logs.py"
+      "path": "memorygovfabric/observability/logs.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/observability/metrics.py"
+      "path": "memorygovfabric/observability/metrics.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/observability/report.py"
+      "path": "memorygovfabric/observability/report.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/observability/server.py"
+      "path": "memorygovfabric/observability/server.py"
     },
     {
       "change": "R088",
-      "path": "memgovfabric/observability/static/capabilities.json"
+      "path": "memorygovfabric/observability/static/capabilities.json"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/observability/static/dashboard.html"
+      "path": "memorygovfabric/observability/static/dashboard.html"
     },
     {
       "change": "R087",
-      "path": "memgovfabric/observability/static/limitations.json"
+      "path": "memorygovfabric/observability/static/limitations.json"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/outbox.py"
+      "path": "memorygovfabric/outbox.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/pgcompat.py"
+      "path": "memorygovfabric/pgcompat.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/pilot.py"
+      "path": "memorygovfabric/pilot.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/posture.py"
+      "path": "memorygovfabric/posture.py"
     },
     {
       "change": "R092",
-      "path": "memgovfabric/presets.py"
+      "path": "memorygovfabric/presets.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/projections.py"
+      "path": "memorygovfabric/projections.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/protocol.py"
+      "path": "memorygovfabric/protocol.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/py.typed"
+      "path": "memorygovfabric/py.typed"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/reach.py"
+      "path": "memorygovfabric/reach.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/reasons.py"
+      "path": "memorygovfabric/reasons.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/receipts.py"
+      "path": "memorygovfabric/receipts.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/relations.py"
+      "path": "memorygovfabric/relations.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/relevance.py"
+      "path": "memorygovfabric/relevance.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/rerank.py"
+      "path": "memorygovfabric/rerank.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/response.py"
+      "path": "memorygovfabric/response.py"
     },
     {
       "change": "R095",
-      "path": "memgovfabric/retrieval_profiles.py"
+      "path": "memorygovfabric/retrieval_profiles.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/retrievers.py"
+      "path": "memorygovfabric/retrievers.py"
     },
     {
       "change": "R094",
-      "path": "memgovfabric/review.py"
+      "path": "memorygovfabric/review.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/rulebook.py"
+      "path": "memorygovfabric/rulebook.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/sdk.py"
+      "path": "memorygovfabric/sdk.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/service.py"
+      "path": "memorygovfabric/service.py"
     },
     {
       "change": "R096",
-      "path": "memgovfabric/session.py"
+      "path": "memorygovfabric/session.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/status.py"
+      "path": "memorygovfabric/status.py"
     },
     {
       "change": "R093",
-      "path": "memgovfabric/tenancy.py"
+      "path": "memorygovfabric/tenancy.py"
     },
     {
       "change": "R091",
-      "path": "memgovfabric/tour.py"
+      "path": "memorygovfabric/tour.py"
     },
     {
       "change": "R099",
-      "path": "memgovfabric/transport.py"
+      "path": "memorygovfabric/transport.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/trust.py"
+      "path": "memorygovfabric/trust.py"
     },
     {
       "change": "R098",
-      "path": "memgovfabric/txn.py"
+      "path": "memorygovfabric/txn.py"
     },
     {
       "change": "R092",
-      "path": "memgovfabric/typed_query.py"
+      "path": "memorygovfabric/typed_query.py"
     },
     {
       "change": "R093",
-      "path": "memgovfabric/typedclaims.py"
+      "path": "memorygovfabric/typedclaims.py"
     },
     {
       "change": "R097",
-      "path": "memgovfabric/validation.py"
+      "path": "memorygovfabric/validation.py"
     },
     {
       "change": "R100",
-      "path": "memgovfabric/vectors.py"
+      "path": "memorygovfabric/vectors.py"
     },
     {
       "change": "M",
@@ -652,35 +652,35 @@
     },
     {
       "change": "A",
-      "path": "deploy/helm/memgovfabric/Chart.yaml"
+      "path": "deploy/helm/memorygovfabric/Chart.yaml"
     },
     {
       "change": "R066",
-      "path": "deploy/helm/memgovfabric/templates/NOTES.txt"
+      "path": "deploy/helm/memorygovfabric/templates/NOTES.txt"
     },
     {
       "change": "A",
-      "path": "deploy/helm/memgovfabric/templates/_helpers.tpl"
+      "path": "deploy/helm/memorygovfabric/templates/_helpers.tpl"
     },
     {
       "change": "R078",
-      "path": "deploy/helm/memgovfabric/templates/deployment.yaml"
+      "path": "deploy/helm/memorygovfabric/templates/deployment.yaml"
     },
     {
       "change": "R072",
-      "path": "deploy/helm/memgovfabric/templates/pvc.yaml"
+      "path": "deploy/helm/memorygovfabric/templates/pvc.yaml"
     },
     {
       "change": "R068",
-      "path": "deploy/helm/memgovfabric/templates/secret.yaml"
+      "path": "deploy/helm/memorygovfabric/templates/secret.yaml"
     },
     {
       "change": "R066",
-      "path": "deploy/helm/memgovfabric/templates/service.yaml"
+      "path": "deploy/helm/memorygovfabric/templates/service.yaml"
     },
     {
       "change": "R096",
-      "path": "deploy/helm/memgovfabric/values.yaml"
+      "path": "deploy/helm/memorygovfabric/values.yaml"
     },
     {
       "change": "removed",

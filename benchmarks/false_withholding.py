@@ -13,7 +13,7 @@ from benchmarks.manifest import capture_environment, head
 from benchmarks.stats import wilson
 from experiments.p3b_teams import extract
 from experiments.teamworld import build_memory, build_world
-from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
 
 SEEDS = (101, 102, 103, 104, 105)
 AGENTS = 50
@@ -81,7 +81,7 @@ def run_seed(seed: int) -> dict[str, Any]:
         raise ValueError("seed is not preregistered")
     world = build_world(seed, agents=AGENTS, rounds=60)
     # The blanket arm is a positive control. The diagnostic corpus itself is
-    # made only from task traces where the current MemGovFabric backend held
+    # made only from task traces where the current MemoryGovFabric backend held
     # the exact current fact but did not return it.
     cases: list[dict[str, Any]] = []
     arm_rows: dict[str, list[dict[str, Any]]] = {}

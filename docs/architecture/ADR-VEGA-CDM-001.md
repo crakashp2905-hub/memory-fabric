@@ -7,10 +7,10 @@ implemented on top of the agent-validation work (`research/results/agent-outcome
 ## Decision
 
 vega-U is reached only through a new loopback client,
-`memgovfabric_labs.adapters.vega_u`, and only produces typed proposals consumed by
-`memgovfabric_labs.causal_replay.semantic`. Governance, retrieval authorization,
+`memorygovfabric_labs.adapters.vega_u`, and only produces typed proposals consumed by
+`memorygovfabric_labs.causal_replay.semantic`. Governance, retrieval authorization,
 `ActionGate`, erasure, retraction, certificates and the event log are unchanged.
-The canonical outcome runtime stays `memgovfabric_labs.outcome_typed`; the advisor
+The canonical outcome runtime stays `memorygovfabric_labs.outcome_typed`; the advisor
 is an opt-in annotation there (`outcome_typed.semantic_advisory`), not a fourth
 outcome package. Default mode is `OFF`.
 

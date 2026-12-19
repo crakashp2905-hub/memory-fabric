@@ -11,9 +11,9 @@ from __future__ import annotations
 import unittest
 from typing import Any, Mapping, Sequence
 
-from memgovfabric import LifecycleState, MemoryFabric, MemoryType
-from memgovfabric.adapters.context import OPEN
-from memgovfabric.adapters.ollama import (
+from memorygovfabric import LifecycleState, MemoryFabric, MemoryType
+from memorygovfabric.adapters.context import OPEN
+from memorygovfabric.adapters.ollama import (
     REMEMBER_TOOL,
     OllamaEmbedder,
     OllamaMemoryAgent,
@@ -224,7 +224,7 @@ if __name__ == "__main__":
 
 
 def test_ollama_host_follows_ollamas_own_variable(monkeypatch):
-    from memgovfabric.adapters.ollama import DEFAULT_HOST, OllamaClient
+    from memorygovfabric.adapters.ollama import DEFAULT_HOST, OllamaClient
 
     monkeypatch.delenv("OLLAMA_HOST", raising=False)
     assert OllamaClient().host == DEFAULT_HOST

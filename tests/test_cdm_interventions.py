@@ -5,17 +5,17 @@ from __future__ import annotations
 import unittest
 from dataclasses import replace
 
-from memgovfabric import MemoryFabric
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.intervention import (ReplacementFixture,
+from memorygovfabric import MemoryFabric
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.intervention import (ReplacementFixture,
     SensitivityFixture, compose, create)
-from memgovfabric_labs.causal_replay.capture import capture
-from memgovfabric_labs.causal_replay.replay import (deterministic_simulator, replay,
+from memorygovfabric_labs.causal_replay.capture import capture
+from memorygovfabric_labs.causal_replay.replay import (deterministic_simulator, replay,
                                                 replay_captured)
-from memgovfabric_labs.causal_replay.state import Observation
-from memgovfabric_labs.causal_replay.types import (BeliefReference, InvalidIntervention,
+from memorygovfabric_labs.causal_replay.state import Observation
+from memorygovfabric_labs.causal_replay.types import (BeliefReference, InvalidIntervention,
     Erased, ReplayContext, ReplayStatus)
-from memgovfabric.service import MemoryService
+from memorygovfabric.service import MemoryService
 
 
 class TestInterventions(unittest.TestCase):

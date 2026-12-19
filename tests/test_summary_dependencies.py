@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.compaction import CompactionRefused, compact_session
-from memgovfabric.conflicts import claim
-from memgovfabric.model import LifecycleState
-from memgovfabric.summary_dependencies import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.compaction import CompactionRefused, compact_session
+from memorygovfabric.conflicts import claim
+from memorygovfabric.model import LifecycleState
+from memorygovfabric.summary_dependencies import (
     DependencyMapRefused,
     reconstruct_dependency_map,
     verify_stored_dependency_map,

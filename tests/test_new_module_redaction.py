@@ -10,9 +10,9 @@ CANARY = "CANARY-7f3a-do-not-leak"
 
 class NoContentInReports(unittest.TestCase):
     def test_model_actor_logs_hash_the_prompt_and_keep_no_text(self) -> None:
-        from memgovfabric_labs.outcome_typed.episode import EpisodeBudget, EpisodeLimits
-        from memgovfabric_labs.outcome_typed.model_actor import ModelActor, ModelConfig
-        from memgovfabric_labs.outcome_typed.observations import AgentObservation
+        from memorygovfabric_labs.outcome_typed.episode import EpisodeBudget, EpisodeLimits
+        from memorygovfabric_labs.outcome_typed.model_actor import ModelActor, ModelConfig
+        from memorygovfabric_labs.outcome_typed.observations import AgentObservation
 
         class Echo:
             def chat(self, model, messages, **options):
@@ -39,11 +39,11 @@ class NoContentInReports(unittest.TestCase):
         self.assertNotIn("pressure limit is", json.dumps(diagnosis(seeds=1)))
 
     def test_delegation_cache_and_dispatch_outputs_hold_no_content(self) -> None:
-        from memgovfabric import MemoryFabric
-        from memgovfabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
-        from memgovfabric_labs.outcome_typed.delegation import delegate
-        from memgovfabric_labs.outcome_typed.episode import default_tools
-        from memgovfabric_labs.outcome_typed.retrieval_cache import RetrievalCache
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
+        from memorygovfabric_labs.outcome_typed.delegation import delegate
+        from memorygovfabric_labs.outcome_typed.episode import default_tools
+        from memorygovfabric_labs.outcome_typed.retrieval_cache import RetrievalCache
 
         fabric = MemoryFabric(":memory:", auto_activate=True)
         self.addCleanup(fabric.close)

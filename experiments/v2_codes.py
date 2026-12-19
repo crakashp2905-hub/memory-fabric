@@ -20,8 +20,8 @@ from pathlib import Path
 from typing import Any, Callable
 from unittest import mock
 
-from memgovfabric import MemoryFabric, conflicts
-from memgovfabric.validation import assess
+from memorygovfabric import MemoryFabric, conflicts
+from memorygovfabric.validation import assess
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEDS = range(600, 605)
@@ -104,7 +104,7 @@ def one_case(family: str, rng: random.Random) -> bool:
 def run(parser: Callable[..., Any] | None = None) -> dict[str, Any]:
     import contextlib
 
-    import memgovfabric.validation as validation
+    import memorygovfabric.validation as validation
 
     out: dict[str, Any] = {}
     with contextlib.ExitStack() as stack:
@@ -125,7 +125,7 @@ _OLD_TOKEN = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 
 def old_claim(content: str) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
     """The parser before the fix, verbatim, as the baseline."""
-    from memgovfabric.vectors import _STOPWORDS
+    from memorygovfabric.vectors import _STOPWORDS
 
     identifiers, words, values = set(), set(), set()
     for token in _OLD_TOKEN.findall(content.lower()):

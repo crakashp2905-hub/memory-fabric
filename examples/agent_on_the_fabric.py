@@ -20,14 +20,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 # Windows consoles default to a legacy code page that cannot encode the
 # punctuation below; this reconfigures stdout the way the CLI does.
-from memgovfabric.cli import configure_output
+from memorygovfabric.cli import configure_output
 
 configure_output()
 
-from memgovfabric.sdk import operator
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters import ingest_transcript
-from memgovfabric.adapters.claude import ClaudeMemoryAgent
+from memorygovfabric.sdk import operator
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters import ingest_transcript
+from memorygovfabric.adapters.claude import ClaudeMemoryAgent
 
 
 # --- a scripted stand-in for the model --------------------------------------
@@ -170,7 +170,7 @@ def main() -> None:
     health = fabric.health()
     print(f"  memories {health.total}  by state {health.by_state}")
     print(f"  episodes {health.episodes} ({health.episodes_with_outcome} with a verified outcome)")
-    print(f"\n  memgovfabric --db <path> attention   # to review the candidate")
+    print(f"\n  memorygovfabric --db <path> attention   # to review the candidate")
 
     fabric.close()
     print()

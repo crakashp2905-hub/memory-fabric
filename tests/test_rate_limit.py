@@ -12,13 +12,13 @@ import urllib.error
 import urllib.request
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric import agent_api
-from memgovfabric.agent_api import (AgentApi, RateLimit, RateLimiter, _ApiError,
+from memorygovfabric import MemoryFabric
+from memorygovfabric import agent_api
+from memorygovfabric.agent_api import (AgentApi, RateLimit, RateLimiter, _ApiError,
                                      build_agent_server, encode_credential, load_agents,
                                      register_all)
-from memgovfabric.sdk import agent, operator
-from memgovfabric.service import MemoryService
+from memorygovfabric.sdk import agent, operator
+from memorygovfabric.service import MemoryService
 
 KEY_A, KEY_B = "aa" * 32, "bb" * 32
 

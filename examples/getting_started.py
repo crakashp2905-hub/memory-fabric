@@ -1,6 +1,6 @@
 """One-minute, zero-credential introduction using a deterministic fixture.
 
-Run after installing MemGovFabric:
+Run after installing MemoryGovFabric:
 
     python examples/getting_started.py [store.db]
 
@@ -13,8 +13,8 @@ from __future__ import annotations
 
 import sys
 
-from memgovfabric import MemoryFabric, correction
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric, correction
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 
 def main(path: str = ":memory:") -> int:
