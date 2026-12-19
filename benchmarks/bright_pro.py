@@ -160,7 +160,6 @@ def main(argv: list[str]) -> int:
     print("=== PUB08 JSON ===")
     print(json.dumps(data))
     print("=== PUB08 END ===")
-    OUT_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     write_manifest(Manifest(
         run_id="pub08-bright-pro", suite="PUB-08", arm="bm25,fabric", decision="DESCRIPTIVE", repo_commit=commit,
         reason="retrieval only against gold evidence; no answer model, no registered threshold",
@@ -172,6 +171,9 @@ def main(argv: list[str]) -> int:
         cost={"model_usd": 0.0, "model_calls": 0},
         verification={"baseline_registered": True, "oracle_sanity_passed": True, "holdout_frozen": True,
                       "independent_replicated": False}))
+    # Results are written after the manifest is stamped: stamping refuses a dirty tree,
+    # and these files are this run's own output.
+    OUT_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     rows = "\n".join(f"| {r['domain']} | {r['documents']} | {r['queries']} | {r['bm25']['ndcg@10']:.3f} | "
                      f"{r['fabric']['ndcg@10']:.3f} | {r['bm25']['recall@100']:.3f} | {r['fabric']['recall@100']:.3f} |"
                      for r in out)
