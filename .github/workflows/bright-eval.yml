@@ -27,4 +27,6 @@ jobs:
             done
           done
           du -sh bright/*
+          # downloaded data is untracked input, not source; keep the provenance dirty-tree check meaningful
+          echo 'bright/' >> .git/info/exclude
       - run: python -m benchmarks.bright_pro --data bright
