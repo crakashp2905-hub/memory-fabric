@@ -101,6 +101,9 @@ def run_domain(data: Path, domain: str, max_docs: int | None) -> dict[str, Any]:
     bm25 = BM25(docs)
     f = MemoryFabric(":memory:", auto_activate=True, encrypt_content=False, recognise_copies=False,
                      retrieval="lexical")
+    # The corpus has one author and is read by that author. A different reader would see
+    # nothing once the author is flagged for injection (real documents trip the scanner),
+    # which scored the arm 0.000 and measured the protection, not retrieval.
     id_of: dict[str, str] = {}
     try:
         for did, text in docs.items():
@@ -110,9 +113,9 @@ def run_domain(data: Path, domain: str, max_docs: int | None) -> dict[str, Any]:
         print("diagnose:", domain, "lifecycle", dict(_C(m.lifecycle_state.value for m in f.state.memories.values())),
               flush=True)
         for e in examples[:2]:
-            r = f.retrieve("reader", e["query"], k=100, min_relevance=0.0)
+            r = f.retrieve("corpus", e["query"], k=100, min_relevance=0.0)
             raw = f._search(e["query"], 400, f._eligible_ids(include_contested=False, tenant_id=None,
-                                                            agent_id="reader"), 0.0)
+                                                            agent_id="corpus"), 0.0)
             print("diagnose: exposed", len(r.exposed), "withheld", len(r.withheld), "raw hits", len(raw),
                   "known ids", sum(m.id in id_of for m in r.exposed), flush=True)
         rows = []
@@ -121,7 +124,7 @@ def run_domain(data: Path, domain: str, max_docs: int | None) -> dict[str, Any]:
             if not gold:
                 continue
             ranked_bm25 = bm25.search(e["query"], 100)
-            ranked_fabric = [id_of[m.id] for m in f.retrieve("reader", e["query"], k=100,
+            ranked_fabric = [id_of[m.id] for m in f.retrieve("corpus", e["query"], k=100,
                                                               min_relevance=0.0).exposed if m.id in id_of]
             rows.append({arm: {"ndcg@10": ndcg(r, gold), "recall@10": recall(r, gold, 10),
                                "recall@100": recall(r, gold, 100)}
@@ -160,7 +163,6 @@ def main(argv: list[str]) -> int:
     print("=== PUB08 JSON ===")
     print(json.dumps(data))
     print("=== PUB08 END ===")
-    OUT_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     write_manifest(Manifest(
         run_id="pub08-bright-pro", suite="PUB-08", arm="bm25,fabric", decision="DESCRIPTIVE", repo_commit=commit,
         reason="retrieval only against gold evidence; no answer model, no registered threshold",
@@ -172,6 +174,9 @@ def main(argv: list[str]) -> int:
         cost={"model_usd": 0.0, "model_calls": 0},
         verification={"baseline_registered": True, "oracle_sanity_passed": True, "holdout_frozen": True,
                       "independent_replicated": False}))
+    # Results are written after the manifest is stamped: stamping refuses a dirty tree,
+    # and these files are this run's own output.
+    OUT_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     rows = "\n".join(f"| {r['domain']} | {r['documents']} | {r['queries']} | {r['bm25']['ndcg@10']:.3f} | "
                      f"{r['fabric']['ndcg@10']:.3f} | {r['bm25']['recall@100']:.3f} | {r['fabric']['recall@100']:.3f} |"
                      for r in out)
