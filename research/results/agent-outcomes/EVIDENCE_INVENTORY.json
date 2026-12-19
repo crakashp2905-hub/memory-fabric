@@ -639,7 +639,7 @@
   },
   {
    "file": "research/results/e1-exhaustive-enumeration.json",
-   "git_sha": "c5c7540c8572",
+   "git_sha": "135cee7ad222",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1065,7 +1065,7 @@
   },
   {
    "file": "research/results/ecv1-test.json",
-   "git_sha": "e14a043f4902da6d39450267b27c335854db29ef",
+   "git_sha": "d79095626d0cd72fe1ccaeb7965d01c30c013b0a",
    "missing": [
     "model_id",
     "prereg",
@@ -1785,7 +1785,7 @@
   },
   {
    "file": "research/results/int01-memoryworld2.json",
-   "git_sha": "133fee09717c",
+   "git_sha": "e672a5cf8235",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1797,7 +1797,7 @@
   },
   {
    "file": "research/results/int02-federation-world.json",
-   "git_sha": "75ac6740dab165ac949d3d8df4633104bd126a79",
+   "git_sha": "c034d68352952118ca9eddabe4938ef1c018a479",
    "missing": [
     "dataset_digest",
     "model_id",
@@ -1810,7 +1810,7 @@
   },
   {
    "file": "research/results/int04-compaction-drilldown.json",
-   "git_sha": "46eda16ae82a",
+   "git_sha": "5e99fb814713",
    "missing": [
     "dataset_digest",
     "model_id",

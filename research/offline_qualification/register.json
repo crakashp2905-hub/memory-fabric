@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "46797b8c1d3c9d5a0864aefa08c7d0f29afe52f1",
+    "commit": "11c79d6ea06fbc502c40450392654bcc53c03a00",
     "dirty": true
   },
   "summary": {
@@ -166,7 +166,7 @@
         "benchmarks/evidence_completeness.py": "2eef97b2db2fe7b45e01bdff6f721f4208a5990ae047959ba4af355be7d026cb",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
         "docs/BENCHMARK_MANIFEST_ENVIRONMENT.md": "14f4f28bdc355d7e92d8584766f46133fabdfff173841a4c719a8c00e49ac7c5",
-        "docs/research/results/BENCHMARK_SCOREBOARD.md": "ba146b28eecd86b431d30ad58abea79585048b88f0945a33d09f7cf4cfe69ae1",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md": "c22efaffd0430abfaa8299916e260a1d051c02ef4b225213fa9219304d5c2c8b",
         "research/results/e1-05-input-digests.json": "984e98089ae492280025ec52e46b877a13856256da5cea52a202e7ed5f3627ae",
         "research/results/e1-05-input-digests.xml": "1f5685ff159cc0de5616273af57cc14e262225ca662c2811d7295e8b40910dea"
       },
@@ -1532,8 +1532,8 @@
         "benchmarks/scoreboard.py": "c0e2279fbcd3113ff7bf0d268a12dae17ce959191a69917fb9aad65ab7325c71",
         "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "695708a8aee6e255ea859a9599e5d661f792c13ae5d5073c678aa5a06750c9c2",
-        "docs/research/results/BENCHMARK_SCOREBOARD.md": "ba146b28eecd86b431d30ad58abea79585048b88f0945a33d09f7cf4cfe69ae1",
+        "research/results/MANIFEST.json": "996f7bd858ca35db30976c6f1ee7fc72e85dccb190f771725475033ea2ec56f6",
+        "docs/research/results/BENCHMARK_SCOREBOARD.md": "c22efaffd0430abfaa8299916e260a1d051c02ef4b225213fa9219304d5c2c8b",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
       "evidence_issues": {},
