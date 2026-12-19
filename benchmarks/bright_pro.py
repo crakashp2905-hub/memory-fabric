@@ -167,7 +167,11 @@ def main(argv: list[str]) -> int:
         run_id="pub08-bright-pro", suite="PUB-08", arm="bm25,fabric", decision="DESCRIPTIVE", repo_commit=commit,
         reason="retrieval only against gold evidence; no answer model, no registered threshold",
         dataset={"name": "BRIGHT-Pro", "license_review": "MIT (dataset card)",
-                 "domains": [r["domain"] for r in out], "subsampled": any(r["subsampled"] for r in out)},
+                 "domains": [r["domain"] for r in out], "subsampled": any(r["subsampled"] for r in out),
+                 # The parquet inputs are digested into the manifest; they must sit inside the checkout.
+                 "input_files": [(args.data.resolve() / part / f"{r['domain']}.parquet").relative_to(ROOT).as_posix()
+                                 for r in out for part in ("documents", "examples")],
+                 "generator": "benchmarks/bright_pro.py"},
         seeds=[1], counts={"attempted": sum(r["queries"] for r in out), "completed": sum(r["queries"] for r in out),
                            "solved": 0, "skipped": 0, "failed": 0},
         results={"primary_metric": "ndcg@10", "paired_fabric_minus_bm25": paired},
