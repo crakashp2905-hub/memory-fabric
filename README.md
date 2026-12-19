@@ -16,6 +16,8 @@ acts on evidence that stopped being true.
 pip install . && memgovfabric tour      # the whole idea in sixty seconds, nothing leaves your machine
 ```
 
+[Quickstart](docs/QUICKSTART.md) · [Concepts](docs/CONCEPTS.md) · [Integrations](docs/INTEGRATIONS.md) · [Deployment](docs/DEPLOYMENT.md) · [Security](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [All docs](docs/README.md)
+
 **Why teams adopt it**
 
 | You need to | MemGovFabric gives you |
@@ -26,6 +28,15 @@ pip install . && memgovfabric tour      # the whole idea in sixty seconds, nothi
 | Pass an audit | An append-only, hash-chained log that replays every memory, exposure and action |
 | Keep tenants apart | Seven separate permissions, or a physical store per tenant, with encrypted content |
 | Adopt without a rewrite | Zero runtime dependencies, any MCP client, any model, any framework |
+
+**Choose your path**
+
+| I want to | Start here | Time |
+|---|---|---|
+| See the idea | `memgovfabric tour` | one minute |
+| Try it on my own agent | [Quickstart](docs/QUICKSTART.md), then `memgovfabric connect <tool> --write` | ten minutes |
+| Judge whether to trust it | [Limitations](docs/LIMITATIONS.md), [Security](SECURITY.md), [Stability](docs/STABILITY.md) | a short read |
+| Run it for a team | [Deployment](docs/DEPLOYMENT.md), [Operations](docs/OPERATIONS.md), [Pilot kit](docs/PILOT_KIT.md) | an afternoon |
 
 ---
 
@@ -76,6 +87,36 @@ memgovfabric sandbox          # opens the dashboard on localhost
 | the story of one fact | the knowledge map |
 |---|---|
 | ![The story of one fact](docs/images/control-center.png) | ![The knowledge map](docs/images/knowledge-map.png) |
+
+## How a correction travels
+
+```mermaid
+sequenceDiagram
+    participant A as Agent A
+    participant F as MemGovFabric
+    participant B as Agent B (another store)
+    participant G as Action gate
+    A->>F: remember(fact), with its source
+    F-->>B: fact shared, provenance attached
+    B->>F: derive(plan) from the fact
+    Note over F: someone finds the fact was wrong
+    F->>F: withdraw once, in the event log
+    F-->>B: retraction reaches every copy
+    F->>F: conclusions built on it are re-checked
+    B->>G: act on the plan
+    G-->>B: blocked: evidence withdrawn, with the reason
+```
+
+## Beside a plain vector store
+
+| | A vector store alone | With MemGovFabric beside it |
+|---|---|---|
+| Find similar text | Yes | Yes, it does not replace your retriever |
+| Say where a memory came from | Only if you built it | Every memory, and every conclusion's origins |
+| Withdraw a wrong memory | Delete one row; copies and summaries remain | Withdrawn in every store it reached, dependants re-checked |
+| Stop an action on stale evidence | No | Re-verified inside the action's transaction |
+| Replay what an agent knew | No | The event log replays memories, exposures and actions |
+| Rank answers by accuracy | Your retriever's job | Not its job: it governs, it does not out-retrieve ([limitations](docs/LIMITATIONS.md)) |
 
 ## Where it fits
 
