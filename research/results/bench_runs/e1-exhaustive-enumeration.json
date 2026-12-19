@@ -26,14 +26,14 @@
  "decision": "FAIL",
  "environment": {
   "logical_cpus": 4,
-  "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "os": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
   "process_count": 1,
   "python": "3.13.18",
   "sqlite": "3.53.1",
   "thread_count": 1
  },
  "input_digests": {
-  "benchmarks/enumeration.py": "7a0f64959eb7200fea743e8d7451bf4a21db9e6fc288d51ef9fc58e45237c00f"
+  "benchmarks/enumeration.py": "55713898707a4bd4aa7fd0077b9e3d74a8d95911a9992954d6fafba7b9f6c58d"
  },
  "model": {
   "id": null,
@@ -41,7 +41,7 @@
  },
  "prereg": "research/prereg/e1-exhaustive-enumeration.md",
  "reason": "",
- "repo_commit": "c5c7540c8572",
+ "repo_commit": "135cee7ad222",
  "results": {
   "bar": 0.768,
   "lexical": 0.6133,
@@ -59,7 +59,7 @@
  ],
  "source": {
   "classification": "QUALIFIED",
-  "commit": "c5c7540c8572b05bd583748fb3c668f916e5034d",
+  "commit": "135cee7ad2222da137115c8b947caba2d96d9899",
   "dirty": false
  },
  "suite": "INT-03",
