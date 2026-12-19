@@ -5,7 +5,7 @@ not grant authority.
 
 ## Deterministic boundary
 
-`memgovfabric.decision_models` defines typed options, probability-bearing
+`memorygovfabric.decision_models` defines typed options, probability-bearing
 proposals, explicit abstention, calibration scoring, and risk-sensitive
 System 1 to System 2 escalation. Every proposal is validated: probabilities
 must be finite, cover exactly the declared options, and sum to one. Ties in the

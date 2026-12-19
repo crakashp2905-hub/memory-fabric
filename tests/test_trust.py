@@ -5,13 +5,13 @@ from __future__ import annotations
 import random
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.exposure import Candidate, TransferGatePolicy
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.exposure import Candidate, TransferGatePolicy
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.model import Scope, ValueEstimate
-from memgovfabric.trust import DEFAULT, TransferTrust, origin_of
+from memorygovfabric.model import Scope, ValueEstimate
+from memorygovfabric.trust import DEFAULT, TransferTrust, origin_of
 
 
 def store() -> MemoryFabric:

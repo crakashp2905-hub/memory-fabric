@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.events import EventType
-from memgovfabric.projections import Projection
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.events import EventType
+from memorygovfabric.projections import Projection
 
 
 class WriteFaultInjection(unittest.TestCase):

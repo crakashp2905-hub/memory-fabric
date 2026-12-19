@@ -18,18 +18,18 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric import certificates as C
-from memgovfabric.actions import (
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric import certificates as C
+from memorygovfabric.actions import (
     ActionGate,
     ActionPolicy,
     Approval,
     ToolRule,
 )
-from memgovfabric.certificates import CertificateVerifier, EvidenceCertificate
-from memgovfabric.identity import ROLE_AGENT, ROLE_OPERATOR
-from memgovfabric.justification import JustificationKind, justification_context
-from memgovfabric.service import MemoryService
+from memorygovfabric.certificates import CertificateVerifier, EvidenceCertificate
+from memorygovfabric.identity import ROLE_AGENT, ROLE_OPERATOR
+from memorygovfabric.justification import JustificationKind, justification_context
+from memorygovfabric.service import MemoryService
 
 
 class Fixture(unittest.TestCase):

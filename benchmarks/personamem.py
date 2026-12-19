@@ -82,8 +82,8 @@ def prompt(question: str, opts: list[str], ctx: str) -> str:
 
 
 def run(data: Path, model: str, limit: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.models import CallLog, ModelClient
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.models import CallLog, ModelClient
 
     rows = list(csv.DictReader(open(data / "questions_32k.csv", encoding="utf-8")))
     contexts: dict[str, list[dict[str, str]]] = {}

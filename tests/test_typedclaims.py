@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.typedclaims import TypedClaimChecker, contradicts, proposition
+from memorygovfabric import MemoryFabric
+from memorygovfabric.typedclaims import TypedClaimChecker, contradicts, proposition
 
 
 class Contradicts(unittest.TestCase):
@@ -59,7 +59,7 @@ if __name__ == "__main__":  # pragma: no cover
 
 class PresetDefault(unittest.TestCase):
     def test_personal_and_team_check_typed_claims_regulated_does_not(self) -> None:
-        from memgovfabric.presets import store_settings
+        from memorygovfabric.presets import store_settings
 
         for mode in ("personal", "team"):
             self.assertIsInstance(store_settings(mode)["claim_checker"], TypedClaimChecker)

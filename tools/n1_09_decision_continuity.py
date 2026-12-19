@@ -22,7 +22,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric import (  # noqa: E402
+from memorygovfabric import (  # noqa: E402
     DecisionEdge,
     DecisionLedger,
     DecisionOption,

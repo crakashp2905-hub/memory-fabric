@@ -20,19 +20,19 @@ from benchmarks.outcome_report_typed import (
 from benchmarks.outcome_recovery import main, run_episode, run_paired, visible_observation
 from benchmarks.stats_typed import paired_bootstrap
 from examples.outcome_recovery_demo_typed import run_demo
-from memgovfabric_labs.outcome_typed.demo import main as outcome_demo_main
-from memgovfabric_labs.outcome_typed import (
+from memorygovfabric_labs.outcome_typed.demo import main as outcome_demo_main
+from memorygovfabric_labs.outcome_typed import (
     AgentObservation, AgentStep, DiagnosisSource, EpisodeAudit, EpisodeOutcome, EvidenceFailureCode,
     FailureCode, RECOVERY_ACTIONS, RecoveryAction, RecoveryEpisode, RecoveryLimits,
     RecoveryStatus, diagnose_access, diagnose_answerability, diagnose_certificate,
     diagnose_relevance, targeted_correction_reevaluation_receipts,
     canonical_step_id, canonical_task_id,
 )
-from memgovfabric.answerability import Answerability
-from memgovfabric.certificates import CertificateVerification
-from memgovfabric_labs.outcome_typed.observations import OracleTask, SCHEMA_ID
-from memgovfabric.enforcement import AccessDecision, RiskLevel, Verdict
-from memgovfabric.relevance import ReasonCode
+from memorygovfabric.answerability import Answerability
+from memorygovfabric.certificates import CertificateVerification
+from memorygovfabric_labs.outcome_typed.observations import OracleTask, SCHEMA_ID
+from memorygovfabric.enforcement import AccessDecision, RiskLevel, Verdict
+from memorygovfabric.relevance import ReasonCode
 
 
 def _censored_rows() -> list[dict[str, object]]:
@@ -432,7 +432,7 @@ class TestOutcomeContracts(unittest.TestCase):
             RecoveryEpisode("task-2").record("replan")
 
     def test_recovery_catalog_is_read_only_and_rejects_no_progress_cycles(self) -> None:
-        from memgovfabric_labs.outcome_typed.recovery import RecoveryActionSpec
+        from memorygovfabric_labs.outcome_typed.recovery import RecoveryActionSpec
 
         self.assertTrue(RECOVERY_ACTIONS)
         self.assertTrue(all(spec.read_only for spec in RECOVERY_ACTIONS.values()))
@@ -459,7 +459,7 @@ class TestOutcomeContracts(unittest.TestCase):
         self.assertIs(episode.status, RecoveryStatus.FAILED)
 
     def test_recovery_deadline_fails_closed(self) -> None:
-        with patch("memgovfabric_labs.outcome_typed.recovery.time.monotonic",
+        with patch("memorygovfabric_labs.outcome_typed.recovery.time.monotonic",
                    side_effect=[10.0, 12.0]):
             episode = RecoveryEpisode("task-1", RecoveryLimits(deadline_s=1.0))
             self.assertFalse(episode.record("inspect"))
@@ -884,9 +884,9 @@ class TestOutcomeContracts(unittest.TestCase):
 class TestTerminalOutcomeProtocol(unittest.TestCase):
     @staticmethod
     def _case():
-        from memgovfabric import MemoryFabric
-        from memgovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
-        from memgovfabric_labs.outcome_typed import outcomes as protocol
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.actions_typed import ActionGate, ActionPolicy, ActionRequest, ToolRule
+        from memorygovfabric_labs.outcome_typed import outcomes as protocol
 
         task_id = protocol.canonical_task_id("battery", 7, 3)
         _, capability = OracleTask.seal_for_evaluator(task_id, {
@@ -984,7 +984,7 @@ class TestTerminalOutcomeProtocol(unittest.TestCase):
         self.assertEqual(recovered.refused_effects, 1)
 
     def test_terminal_grade_rejects_ambiguous_wrong_and_unauthorized_results(self) -> None:
-        from memgovfabric.actions_typed import ActionDecision, ActionExecution, ActionRequest
+        from memorygovfabric.actions_typed import ActionDecision, ActionExecution, ActionRequest
 
         protocol, task_id, request, objective, effect, terminal, capability, _, _ = self._case()
         ambiguous = protocol.grade_terminal(objective, [effect], [terminal, terminal],
@@ -1048,7 +1048,7 @@ class TestTerminalOutcomeProtocol(unittest.TestCase):
                                     capability=capability)
 
     def test_terminal_objective_request_snapshot_resists_mutation(self) -> None:
-        from memgovfabric.actions_typed import ActionRequest
+        from memorygovfabric.actions_typed import ActionRequest
 
         protocol, task_id, *_ = self._case()
         request = ActionRequest("target", {"config": {"value": "original"}})

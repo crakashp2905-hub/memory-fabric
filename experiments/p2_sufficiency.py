@@ -297,7 +297,7 @@ class Context:
 
 
 def build_context(case: Mapping[str, Any]) -> Context:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True, encrypt_content=False,
                           retrieval="lexical")

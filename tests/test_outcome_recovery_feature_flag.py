@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
+from memorygovfabric_labs.outcome_protocol import (
     RecoveryEpisode,
     RecoveryStatus,
     classify_evidence_failure,

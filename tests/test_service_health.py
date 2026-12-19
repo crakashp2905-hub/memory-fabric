@@ -6,10 +6,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from memgovfabric import MemoryFabric
-from memgovfabric.protocol import Retraction, new_retraction_id, new_store_id
-from memgovfabric.observability.health import classify
-from memgovfabric.observability.server import Api
+from memorygovfabric import MemoryFabric
+from memorygovfabric.protocol import Retraction, new_retraction_id, new_store_id
+from memorygovfabric.observability.health import classify
+from memorygovfabric.observability.server import Api
 
 
 class ServiceHealth(unittest.TestCase):

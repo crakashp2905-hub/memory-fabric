@@ -27,7 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric.conflicts import claim, contradicts  # noqa: E402
+from memorygovfabric.conflicts import claim, contradicts  # noqa: E402
 
 
 def _same(a: tuple, b: tuple) -> bool:
@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tenant")
     parser.add_argument("--out")
     args = parser.parse_args(argv)
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     fabric = MemoryFabric(args.store)
     try:

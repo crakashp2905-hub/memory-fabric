@@ -1,5 +1,5 @@
 {
-"schema": "memgovfabric.commit-map/1",
+"schema": "memorygovfabric.commit-map/1",
 "note": "Maps each commit id cited before the history rewrite to the commit that replaced it. Trees are identical for every pair; only author, committer and message trailers changed.",
 "commits": {
 "004c9312324d689bee7d88884ebc25c98110ce33": "377b3856909ad1dc13bb885e8171f2d295665b01",

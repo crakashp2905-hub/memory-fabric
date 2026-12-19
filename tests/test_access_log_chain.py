@@ -9,8 +9,8 @@ import unittest
 from io import StringIO
 from unittest import mock
 
-from memgovfabric.cli import main
-from memgovfabric.observability.server import AccessLog, verify_access_log
+from memorygovfabric.cli import main
+from memorygovfabric.observability.server import AccessLog, verify_access_log
 
 
 class AccessLogChain(unittest.TestCase):

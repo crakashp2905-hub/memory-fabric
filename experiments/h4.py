@@ -15,7 +15,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memgovfabric.cli import configure_output
+from memorygovfabric.cli import configure_output
 
 from . import stats
 from .banditworld import TOPOLOGY_ORDER, BanditConfig, RunOutcome, simulate

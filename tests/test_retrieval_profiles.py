@@ -6,9 +6,9 @@ import inspect
 import unittest
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric._fabric import retrieval as R
-from memgovfabric.retrieval_profiles import PROFILES, RetrievalProfile, resolve
+from memorygovfabric import MemoryFabric
+from memorygovfabric._fabric import retrieval as R
+from memorygovfabric.retrieval_profiles import PROFILES, RetrievalProfile, resolve
 
 
 class Profiles(unittest.TestCase):

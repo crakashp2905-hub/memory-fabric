@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.state import Observation, update
-from memgovfabric_labs.causal_replay.visualization import timeline
-from memgovfabric_labs.causal_replay.viewer import render
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.state import Observation, update
+from memorygovfabric_labs.causal_replay.visualization import timeline
+from memorygovfabric_labs.causal_replay.viewer import render
 
 
 class TestVisualization(unittest.TestCase):
@@ -27,7 +27,7 @@ class TestVisualization(unittest.TestCase):
         self.assertNotIn("</script><x>", page)
         self.assertNotIn("https://", page)
         self.assertIn("application/json", page)
-        self.assertIn("How to use MemGovFabric", page)
+        self.assertIn("How to use MemoryGovFabric", page)
         self.assertIn("Traceable evidence", page)
         self.assertIn("Proposal only · no action executed", page)
 

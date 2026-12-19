@@ -1,6 +1,6 @@
 # Scanner throughput
 
-How fast `memgovfabric scanner` reads a store, and how much memory it takes, at
+How fast `memorygovfabric scanner` reads a store, and how much memory it takes, at
 10k, 100k and 1M records. **One host; a local measurement, not a capacity
 guarantee.**
 

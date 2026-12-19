@@ -1,12 +1,12 @@
 # Memory Security Gateway
 
-`memgovfabric.gateway` puts governed reads and writes in front of an existing
-memory provider. The MemGovFabric ledger stays the authority; the provider
+`memorygovfabric.gateway` puts governed reads and writes in front of an existing
+memory provider. The MemoryGovFabric ledger stays the authority; the provider
 holds copies. **Stability: experimental.** It has a Python API, an HTTP API,
 an MCP (stdio) server and a CLI (see "Serving it" below).
 
 ```python
-from memgovfabric.gateway import MemoryGateway, QdrantProvider, Mode
+from memorygovfabric.gateway import MemoryGateway, QdrantProvider, Mode
 
 gateway = MemoryGateway(fabric, QdrantProvider("http://127.0.0.1:6333"),
                         path="gateway.sqlite")
@@ -136,7 +136,7 @@ Where Mem0 is not Qdrant, the connector says so instead of hiding it:
   on it. Deployments with an egress policy should expect the attempt.
 
 ```python
-from memgovfabric.gateway.mem0_provider import (Mem0Provider, installed_version,
+from memorygovfabric.gateway.mem0_provider import (Mem0Provider, installed_version,
                                                  qualified_memory_factory)
 
 factory = qualified_memory_factory(qdrant_host="127.0.0.1", qdrant_port=6333,
@@ -230,13 +230,13 @@ secret, server-only), with an optional fourth field of roles:
 `ops:acme:<hex>:agent,operator`. Administrative commands need `operator`.
 
 ```bash
-memgovfabric --db store.db gateway serve --agents-file agents --gateway-db gw.db
-memgovfabric --db store.db gateway issue --agents-file agents --agent bot   # a credential
-memgovfabric --db store.db gateway mcp   --agents-file agents --agent bot --gateway-db gw.db
-memgovfabric --db store.db gateway status    --gateway-db gw.db
-memgovfabric --db store.db gateway reconcile --agents-file agents --agent ops --gateway-db gw.db --repair
-memgovfabric --db store.db gateway retry     --agents-file agents --agent ops --gateway-db gw.db --row 7
-memgovfabric --db store.db gateway mode enforce --reason "qualified" --agents-file agents --agent ops --gateway-db gw.db
+memorygovfabric --db store.db gateway serve --agents-file agents --gateway-db gw.db
+memorygovfabric --db store.db gateway issue --agents-file agents --agent bot   # a credential
+memorygovfabric --db store.db gateway mcp   --agents-file agents --agent bot --gateway-db gw.db
+memorygovfabric --db store.db gateway status    --gateway-db gw.db
+memorygovfabric --db store.db gateway reconcile --agents-file agents --agent ops --gateway-db gw.db --repair
+memorygovfabric --db store.db gateway retry     --agents-file agents --agent ops --gateway-db gw.db --row 7
+memorygovfabric --db store.db gateway mode enforce --reason "qualified" --agents-file agents --agent ops --gateway-db gw.db
 ```
 
 Every command takes `--provider local --provider-db PATH` (the default) or
@@ -265,7 +265,7 @@ capped at 64 KiB, and every authentication failure is one identical 401.
 three tools, `gateway_write`, `gateway_search` and `gateway_correct`.
 Reconcile, retry and mode are not tools: a model is not the operator.
 
-**Reconciliation view.** `memgovfabric --db store.db serve --gateway-db gw.db`
+**Reconciliation view.** `memorygovfabric --db store.db serve --gateway-db gw.db`
 adds a *Gateway* tab to the Control Center: mode, outbox by state, every
 dead-lettered, ambiguous or pending delivery with the command that acts on it,
 the last reconcile of each namespace with what it found, the paths the gateway
@@ -285,7 +285,7 @@ gives each namespace its own provider and its own credential instead, and is
 passed to `MemoryGateway` wherever a single provider would be:
 
 ```python
-from memgovfabric.gateway import QdrantProvider, TenantProviders, qdrant_scoped_token
+from memorygovfabric.gateway import QdrantProvider, TenantProviders, qdrant_scoped_token
 
 def per_tenant(namespace: str) -> QdrantProvider:
     token = qdrant_scoped_token(signing_key, [f"mf_{namespace}"],

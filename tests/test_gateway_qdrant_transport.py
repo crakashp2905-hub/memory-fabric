@@ -15,9 +15,9 @@ import threading
 import unittest
 from typing import Any
 
-from memgovfabric.gateway import ProviderError
-from memgovfabric.gateway import qdrant as qdrant_module
-from memgovfabric.gateway.qdrant import QdrantProvider
+from memorygovfabric.gateway import ProviderError
+from memorygovfabric.gateway import qdrant as qdrant_module
+from memorygovfabric.gateway.qdrant import QdrantProvider
 
 FAKE_KEY = "-".join(("k", "test", "not", "a", "secret"))  # built at runtime: not a credential
 

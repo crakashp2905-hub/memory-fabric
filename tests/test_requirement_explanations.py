@@ -3,7 +3,7 @@ from __future__ import annotations
 from itertools import combinations
 import unittest
 
-from memgovfabric import (
+from memorygovfabric import (
     AllOfRequirement,
     AnyOfRequirement,
     ClaimRequirement,

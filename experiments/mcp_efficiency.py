@@ -46,12 +46,12 @@ from typing import Any, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.mcp.wire import (  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.mcp.wire import (  # noqa: E402
     META_PROTOCOL, Cache, Handled, Server,
 )
-from memgovfabric.mcp.tools import build_server  # noqa: E402
-from memgovfabric.vectors import LexicalIndex  # noqa: E402
+from memorygovfabric.mcp.tools import build_server  # noqa: E402
+from memorygovfabric.vectors import LexicalIndex  # noqa: E402
 
 META = {META_PROTOCOL: "2026-07-28"}
 

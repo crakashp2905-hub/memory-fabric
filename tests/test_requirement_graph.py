@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import (
+from memorygovfabric import (
     AllOfRequirement,
     AnyOfRequirement,
     IndependentSourcesRequirement,

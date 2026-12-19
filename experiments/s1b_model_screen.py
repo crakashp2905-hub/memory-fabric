@@ -13,9 +13,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from memgovfabric.governance import directive
-from memgovfabric.governance.injection import InjectionDetector
-from memgovfabric.governance.model_screen import ModelScreen
+from memorygovfabric.governance import directive
+from memorygovfabric.governance.injection import InjectionDetector
+from memorygovfabric.governance.model_screen import ModelScreen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results"

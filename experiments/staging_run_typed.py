@@ -9,7 +9,7 @@ production one:
 
 - **Store:** PostgreSQL when `MF_STAGING_POSTGRES_URL` is set (a fresh
   database per run), else a SQLite file.
-- **Agents talk to `memgovfabric agent-api`** in its own process, over HTTP,
+- **Agents talk to `memorygovfabric agent-api`** in its own process, over HTTP,
   each with its own signed credential and the **default rate limits**.
 - **Operators** act on the same store from this process with the SDK, as a
   reviewer at a terminal would: they review what agents wrote (approving only
@@ -64,7 +64,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results" / "staging-run"
-CLI = [sys.executable, "-m", "memgovfabric"]
+CLI = [sys.executable, "-m", "memorygovfabric"]
 ATTRS = {"port": ("listens on port", "port"), "replicas": ("is capped at", "replicas"),
          "timeout": ("times out after", "ms"), "budget": ("has an error budget of", "minutes")}
 SERVICES = ["billing-api", "auth-gateway", "search-indexer", "invoice-worker", "ledger-sync",
@@ -166,10 +166,10 @@ def answer_value(text: str) -> str:
 
 
 def run(model: str, quick: bool, seed: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.adapters.ollama_typed import OllamaClient
-    from memgovfabric.sdk import operator
-    from memgovfabric.validation import assess
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.adapters.ollama_typed import OllamaClient
+    from memorygovfabric.sdk import operator
+    from memorygovfabric.validation import assess
 
     rng = random.Random(seed)
     llm = OllamaClient(allow_loopback=True)
@@ -315,7 +315,7 @@ def run(model: str, quick: bool, seed: int) -> dict[str, Any]:
         for t in loaders:
             t.start()
 
-        from memgovfabric.vectors import LexicalIndex
+        from memorygovfabric.vectors import LexicalIndex
 
         plain = LexicalIndex()
         for n, text in enumerate(submitted):

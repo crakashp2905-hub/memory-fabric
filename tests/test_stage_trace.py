@@ -8,16 +8,16 @@ import time
 import unittest
 import urllib.request
 
-from memgovfabric import MemoryFabric
-from memgovfabric.agent_api import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.agent_api import (
     AgentApi,
     AgentEntry,
     build_agent_server,
     encode_credential,
     register_all,
 )
-from memgovfabric.service import MemoryService
-from memgovfabric.stage_trace import STAGES, StageTrace, StageTraceRecorder
+from memorygovfabric.service import MemoryService
+from memorygovfabric.stage_trace import STAGES, StageTrace, StageTraceRecorder
 
 
 class StageTraceContracts(unittest.TestCase):

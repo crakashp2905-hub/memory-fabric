@@ -15,8 +15,8 @@ import os
 import unittest
 import uuid
 
-from memgovfabric.gateway import Capability, ProviderError, ProviderRecord
-from memgovfabric.gateway.letta_provider import LettaProvider
+from memorygovfabric.gateway import Capability, ProviderError, ProviderRecord
+from memorygovfabric.gateway.letta_provider import LettaProvider
 from tests.gateway_contract import GatewayContract
 
 URL = os.environ.get("MF_TEST_LETTA_URL", "")

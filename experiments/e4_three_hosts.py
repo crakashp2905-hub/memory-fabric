@@ -30,7 +30,7 @@ HOSTS = ("origin", "recipient-a", "recipient-b")
 
 
 def _fixture_firewall():
-    from memgovfabric.governance.firewall import (
+    from memorygovfabric.governance.firewall import (
         Firewall, rule_capabilities_must_be_granted, rule_must_be_active,
         rule_restricted_stays_private,
     )
@@ -52,9 +52,9 @@ def _env() -> dict[str, str]:
 
 
 def _node(path: str, peers_path: str, port: int) -> int:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.manager import load_peers
-    from memgovfabric.transport import build_federation_server
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.manager import load_peers
+    from memorygovfabric.transport import build_federation_server
 
     fabric = MemoryFabric(path, busy_timeout_ms=30_000,
                           firewall=_fixture_firewall())
@@ -105,12 +105,12 @@ def _stop(process: subprocess.Popen[str]) -> None:
 
 
 def run() -> dict[str, Any]:
-    from memgovfabric import LifecycleState, MemoryFabric
-    from memgovfabric.dispatcher import Dispatcher
-    from memgovfabric.federation import prepare_offer
-    from memgovfabric.manager import load_peers
-    from memgovfabric.protocol import PropagationState
-    from memgovfabric.transport import HttpTransport
+    from memorygovfabric import LifecycleState, MemoryFabric
+    from memorygovfabric.dispatcher import Dispatcher
+    from memorygovfabric.federation import prepare_offer
+    from memorygovfabric.manager import load_peers
+    from memorygovfabric.protocol import PropagationState
+    from memorygovfabric.transport import HttpTransport
 
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)

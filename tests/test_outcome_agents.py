@@ -9,8 +9,8 @@ from benchmarks.outcome_agents import (
     PlannerActor,
     ToolDeclaration,
 )
-from memgovfabric import MemoryFabric
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric
+from memorygovfabric.service import MemoryService
 
 
 def test_three_roles_use_distinct_sessions_tools_and_logged_steps() -> None:

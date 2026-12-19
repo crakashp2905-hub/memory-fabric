@@ -19,11 +19,11 @@ import unittest
 import urllib.error
 import urllib.request
 
-from memgovfabric import MemoryFabric
-from memgovfabric.agent_api import (AgentApi, build_agent_server, encode_credential,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.agent_api import (AgentApi, build_agent_server, encode_credential,
                                      load_agents, register_all)
-from memgovfabric.cli import main
-from memgovfabric.service import MemoryService
+from memorygovfabric.cli import main
+from memorygovfabric.service import MemoryService
 
 
 class RevokeFromTheCommandLine(unittest.TestCase):
@@ -86,7 +86,7 @@ class RevokeFromTheCommandLine(unittest.TestCase):
         self.assertEqual((self.status(a1), self.status(a2), self.status(b)), (401, 401, 200))
 
     def test_what_an_agent_wrote_can_be_listed(self) -> None:
-        from memgovfabric.sdk import agent
+        from memorygovfabric.sdk import agent
 
         mine = agent(self.fabric, "ag_a", "tn_default").remember("valve 7 sticks when cold")
         agent(self.fabric, "ag_b", "tn_default").remember("pump 3 needs a new seal")

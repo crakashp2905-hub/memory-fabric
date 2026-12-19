@@ -1,4 +1,4 @@
-# MemGovFabric release checklist
+# MemoryGovFabric release checklist
 
 Current decision: **NO-GO for external publication**. Local migration evidence
 does not satisfy independent review, real pilot or index/account readiness.
@@ -6,7 +6,7 @@ does not satisfy independent review, real pilot or index/account readiness.
 | Gate | Acceptance |
 |---|---|
 | Namespace | Current tracked text and file paths contain only the canonical branding |
-| API/CLI | `import memgovfabric`, `from memgovfabric import MemoryFabric`, `memgovfabric --help` work |
+| API/CLI | `import memorygovfabric`, `from memorygovfabric import MemoryFabric`, `memorygovfabric --help` work |
 | Stored data | Prior-store identity, exact event digest, decryption and chain pass |
 | Governance | Full regression suite plus negative isolation/retraction/action/erasure checks pass |
 | Evidence | Generated references and manifests match the current tree; original commits retained |
@@ -24,10 +24,10 @@ Validation commands:
 python tools/check.py --full
 python -m build
 python -m twine check --strict dist/*
-python tools/fresh_machine.py dist/memgovfabric-*-py3-none-any.whl
+python tools/fresh_machine.py dist/memorygovfabric-*-py3-none-any.whl
 ```
 
 Run `doctor` with a real initialized database, not an unrelated empty path.
-`memgovfabric init ./memory` prepares one; `memgovfabric --db ./memory/store.db --keys
-./memory/keys doctor` checks it. `memgovfabric sandbox --help` describes the separate
-seeded sandbox, and `memgovfabric tour` provides the interactive introduction.
+`memorygovfabric init ./memory` prepares one; `memorygovfabric --db ./memory/store.db --keys
+./memory/keys doctor` checks it. `memorygovfabric sandbox --help` describes the separate
+seeded sandbox, and `memorygovfabric tour` provides the interactive introduction.

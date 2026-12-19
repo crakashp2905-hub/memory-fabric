@@ -11,27 +11,27 @@ import random
 import json
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.service import MemoryService
-from memgovfabric_labs.causal_replay.bayes import BinaryNode
-from memgovfabric_labs.causal_replay.capture import (capture, capture_rng_state,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.service import MemoryService
+from memorygovfabric_labs.causal_replay.bayes import BinaryNode
+from memorygovfabric_labs.causal_replay.capture import (capture, capture_rng_state,
     record_decision, verify_decision_record)
-from memgovfabric_labs.causal_replay.executor import (create_execution_checkpoint,
+from memorygovfabric_labs.causal_replay.executor import (create_execution_checkpoint,
     execute, execute_from_checkpoint, execute_full_suffix, execute_step_intervention,
     execute_recorded, execute_captured,
     first_divergence)
-from memgovfabric_labs.causal_replay.certificates import (issue_verified_recorded_replay,
+from memorygovfabric_labs.causal_replay.certificates import (issue_verified_recorded_replay,
     verify as verify_replay_certificate)
-from memgovfabric_labs.causal_replay.intervention import create as create_intervention
-from memgovfabric_labs.causal_replay.policy import ThresholdPolicy
-from memgovfabric_labs.causal_replay.replay import deterministic_simulator
-from memgovfabric_labs.causal_replay.state import (Observation,
+from memorygovfabric_labs.causal_replay.intervention import create as create_intervention
+from memorygovfabric_labs.causal_replay.policy import ThresholdPolicy
+from memorygovfabric_labs.causal_replay.replay import deterministic_simulator
+from memorygovfabric_labs.causal_replay.state import (Observation,
     generated_belief_state_schema, update, validate_belief_state_record)
-from memgovfabric_labs.causal_replay.types import (BudgetExceeded, Erased, NonReplayable,
+from memorygovfabric_labs.causal_replay.types import (BudgetExceeded, Erased, NonReplayable,
     SimulatorForbidden, Unauthorized, ReplayStatus, digest_json)
-from memgovfabric_labs.causal_replay.verifier import verify_execution
+from memorygovfabric_labs.causal_replay.verifier import verify_execution
 from dataclasses import replace
-from memgovfabric_labs.causal_replay.types import (BeliefReference, DecisionRecord, ReplayContext,
+from memorygovfabric_labs.causal_replay.types import (BeliefReference, DecisionRecord, ReplayContext,
     ToolObservation, parse_record, serialize_record)
 
 
@@ -152,7 +152,7 @@ class TestReplay(unittest.TestCase):
             execute(prefix, simulator=self.simulator, policy=self.policy),
             simulator=self.simulator, policy=self.policy)
         cold = execute((*prefix, *suffix), simulator=self.simulator, policy=self.policy)
-        with patch("memgovfabric_labs.causal_replay.executor.execute",
+        with patch("memorygovfabric_labs.causal_replay.executor.execute",
                    side_effect=AssertionError("prefix replay must be skipped")):
             resumed = execute_from_checkpoint(checkpoint, suffix,
                 simulator=self.simulator, policy=self.policy, verify_prefix=False)
@@ -243,8 +243,8 @@ class TestReplay(unittest.TestCase):
         service.register_agent("projection-agent", b"projection-key", tenant_id="projection")
         session = service.session(service.issue("projection-agent"))
         memory_id = session.remember("historical replay evidence")
-        from memgovfabric_labs.causal_replay.capture import capture
-        from memgovfabric_labs.causal_replay.types import ReplayContext, SimulatorForbidden
+        from memorygovfabric_labs.causal_replay.capture import capture
+        from memorygovfabric_labs.causal_replay.types import ReplayContext, SimulatorForbidden
         captured = capture(fabric, session, [memory_id],
                            context=ReplayContext(fabric.log.head_seq))
         with self.assertRaises(SimulatorForbidden):

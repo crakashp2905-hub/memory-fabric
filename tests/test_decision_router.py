@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric.decision_router import ABSTAIN, SYSTEM1, SYSTEM2, RoutingFeatures, route_system
+from memorygovfabric.decision_router import ABSTAIN, SYSTEM1, SYSTEM2, RoutingFeatures, route_system
 
 
 class LocalSystemRouterTests(unittest.TestCase):

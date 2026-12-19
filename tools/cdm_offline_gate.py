@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
         "import socket;\n"
         "def fail(*a, **k): raise AssertionError('network attempted')\n"
         "socket.socket = fail\n"
-        "import memgovfabric_labs.causal_replay\n"
+        "import memorygovfabric_labs.causal_replay\n"
         "print('PASS: imported without socket construction')\n"]))
     passed = all(step["returncode"] == 0 for step in steps)
     git_state = _git_state()

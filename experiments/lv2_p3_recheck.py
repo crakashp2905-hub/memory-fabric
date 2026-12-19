@@ -14,8 +14,8 @@ import collections
 import json
 import pathlib
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 from experiments import lme_live as L
 from experiments.live_validation import act
@@ -66,7 +66,7 @@ def main() -> int:
 
 def fabric_log_reasons() -> dict[str, int]:
     """Reason codes on every refused ActionGated event in the store, recheck included."""
-    from memgovfabric.events import EventType
+    from memorygovfabric.events import EventType
     fabric = MemoryFabric(str(STORES / "run" / "governed.db"), auto_activate=True)
     try:
         counts: collections.Counter[str] = collections.Counter()

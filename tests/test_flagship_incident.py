@@ -1,4 +1,4 @@
-"""The §19 flagship scenario, with and without MemGovFabric, on matched data (CP13-04)."""
+"""The §19 flagship scenario, with and without MemoryGovFabric, on matched data (CP13-04)."""
 
 from __future__ import annotations
 

@@ -20,20 +20,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "product" / "capabilities.json").read_text(encoding="utf-8"))
 # Subcommands registered by their own modules (`add_parsers`) count too.
-CLI = "\n".join((ROOT / "src" / "memgovfabric" / rel).read_text(encoding="utf-8") for rel in (
+CLI = "\n".join((ROOT / "src" / "memorygovfabric" / rel).read_text(encoding="utf-8") for rel in (
     "cli.py", "scanner/cli.py", "incidents_cli.py", "gateway/cli.py",
     "policy_cli.py", "chaos_cli.py", "time_machine_cli.py", "memory_prs_cli.py",
     "passport_cli.py"))
-MCP = (ROOT / "src" / "memgovfabric" / "adapters" / "mcp.py").read_text(encoding="utf-8")
-SERVER = (ROOT / "src" / "memgovfabric" / "observability" / "server.py").read_text(encoding="utf-8")
+MCP = (ROOT / "src" / "memorygovfabric" / "adapters" / "mcp.py").read_text(encoding="utf-8")
+SERVER = (ROOT / "src" / "memorygovfabric" / "observability" / "server.py").read_text(encoding="utf-8")
 
 
 def _resolve_sdk(name: str) -> object:
     owner, _, attr = name.rpartition(".")
     if owner == "MemoryFabric":
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
         return getattr(MemoryFabric, attr)
-    return getattr(importlib.import_module(f"memgovfabric.{owner}"), attr)
+    return getattr(importlib.import_module(f"memorygovfabric.{owner}"), attr)
 
 
 class Registry(unittest.TestCase):
@@ -52,7 +52,7 @@ class Registry(unittest.TestCase):
                 for path in c["modules"] + c["tests"]:
                     self.assertTrue((ROOT / path).exists(), path)
                 for module in c["modules"]:
-                    if not module.startswith("memgovfabric/"):
+                    if not module.startswith("memorygovfabric/"):
                         continue
                     text = (ROOT / module).read_text(encoding="utf-8")
                     tier = re.search(r'__stability__ = "(\w+)"', text)
@@ -81,7 +81,7 @@ class Registry(unittest.TestCase):
                     self.assertIn(f'"{head}"', SERVER)
 
     def test_product_views_show_their_registered_limits(self) -> None:
-        html = (ROOT / "src" / "memgovfabric" / "observability" / "static" /
+        html = (ROOT / "src" / "memorygovfabric" / "observability" / "static" /
                 "dashboard.html").read_text(encoding="utf-8")
         by_id = {c["id"]: c for c in DATA["capabilities"]}
         slots = re.findall(r'<section id="tab-([a-z-]+)".*?</section>', html, flags=re.S)

@@ -29,8 +29,8 @@ try:
 except ImportError:  # pragma: no cover - depends on the environment
     anthropic = None
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.claude import DEFAULT_MODEL, FALLBACK_BETA, ClaudeMemoryAgent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.claude import DEFAULT_MODEL, FALLBACK_BETA, ClaudeMemoryAgent
 
 
 # Placeholder: the transport is stubbed, so no request leaves the process.

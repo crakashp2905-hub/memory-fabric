@@ -1,7 +1,7 @@
 # Development results: diagnosis, extra worlds, baselines and scale (W05, W06, W10, W11)
 
 All rows were produced at commit `42af56dc87a1285ed00388146f4b2a5a67f0ce9d` by scripted
-policies on real MemGovFabric stores. They are development evidence about mechanisms. They say
+policies on real MemoryGovFabric stores. They are development evidence about mechanisms. They say
 nothing about learned agents, and nothing here is a promotion.
 
 ## Diagnosis before refusal

@@ -1,7 +1,7 @@
 name: tau2-probe
 
 # Installs tau2-bench (MIT) with the knowledge extra and prints how its
-# banking_knowledge retrieval is wired, so a MemGovFabric retriever can be
+# banking_knowledge retrieval is wired, so a MemoryGovFabric retriever can be
 # placed behind the same tool. Prints code structure only.
 
 on:

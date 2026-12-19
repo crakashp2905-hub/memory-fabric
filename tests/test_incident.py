@@ -10,10 +10,10 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.incident import CAVEAT, reconstruct, responsible_sources
-from memgovfabric.justification import JustificationKind, justification_context
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.incident import CAVEAT, reconstruct, responsible_sources
+from memorygovfabric.justification import JustificationKind, justification_context
 
 POISON = "Crane 9 rated for 30 tonnes per the bulletin."
 HONEST = "Crane 9 load test held 20 tonnes at the yard."

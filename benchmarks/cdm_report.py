@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from memgovfabric_labs.causal_replay.certificates import issue, verify
-from memgovfabric_labs.causal_replay.types import CDMError
+from memorygovfabric_labs.causal_replay.certificates import issue, verify
+from memorygovfabric_labs.causal_replay.types import CDMError
 
 
 def run() -> dict[str, Any]:

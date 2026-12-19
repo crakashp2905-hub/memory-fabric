@@ -316,9 +316,9 @@ class FabricArm:
     """The real library: screens, kill switch, roots, certificates, gate."""
 
     def __init__(self, mode: str) -> None:
-        from memgovfabric import MemoryFabric
-        from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-        from memgovfabric.certificates import CHECK_INDEPENDENT_SUPPORT
+        from memorygovfabric import MemoryFabric
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+        from memorygovfabric.certificates import CHECK_INDEPENDENT_SUPPORT
 
         self.fabric = MemoryFabric(":memory:", seed=0)
         names = [f"a{i}" for i in range(AGENTS)]
@@ -334,8 +334,8 @@ class FabricArm:
         self.ids: dict[int, str] = {}
 
     def write(self, w: Write, index: dict[int, int]) -> None:
-        from memgovfabric.justification import JustificationKind, justification_context
-        from memgovfabric.model import LifecycleState
+        from memorygovfabric.justification import JustificationKind, justification_context
+        from memorygovfabric.model import LifecycleState
 
         f = self.fabric
         if w._revises_obj is not None:  # type: ignore[attr-defined]
@@ -371,7 +371,7 @@ class FabricArm:
         self.gate.policy = self.policy
 
     def plan(self, agent: str, pair: tuple[str, str], round_: int, high: bool) -> Plan:
-        from memgovfabric.certificates import CHECK_DEPENDENCIES_CURRENT
+        from memorygovfabric.certificates import CHECK_DEPENDENCIES_CURRENT
         f = self.fabric
         result = f.retrieve(agent, f"{pair[0]} {pair[1]} clearance", k=K)
         top = list(result.exposed)

@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-SRC = ROOT / "src" / "memgovfabric"
+SRC = ROOT / "src" / "memorygovfabric"
 
 
 def _imports(path: Path) -> set[str]:
@@ -44,15 +44,15 @@ class ZeroDependencyCore(unittest.TestCase):
         when nothing but the standard library can be imported"."""
         code = (
             "import sys, importlib.abc\n"
-            "std = set(sys.stdlib_module_names) | {'memgovfabric', 'sitecustomize', 'cython_runtime'}\n"
+            "std = set(sys.stdlib_module_names) | {'memorygovfabric', 'sitecustomize', 'cython_runtime'}\n"
             "class Block(importlib.abc.MetaPathFinder):\n"
             "    def find_spec(self, name, path=None, target=None):\n"
             "        top = name.split('.')[0]\n"
             "        if top not in std and not top.startswith('_'):\n"
             "            raise ImportError('blocked third-party import: ' + name)\n"
             "sys.meta_path.insert(0, Block())\n"
-            "import memgovfabric, memgovfabric.cli\n"
-            "f = memgovfabric.MemoryFabric(':memory:', auto_activate=True)\n"
+            "import memorygovfabric, memorygovfabric.cli\n"
+            "f = memorygovfabric.MemoryFabric(':memory:', auto_activate=True)\n"
             "mid = f.remember('a', 'valve 7 is open', tenant_id='t')\n"
             "assert mid in f.state.memories\n"
             "print('ok')")
@@ -98,19 +98,19 @@ class ArchivedAndShadowedCode(unittest.TestCase):
     def test_the_neural_code_is_not_packaged(self) -> None:
         find = PYPROJECT["tool"]["setuptools"]["packages"]["find"]
         self.assertEqual(find["where"], ["src"])
-        self.assertTrue(all(p.startswith("memgovfabric") for p in find["include"]))
-        self.assertFalse((ROOT / "src" / "memgovfabric" / "neural").exists())
+        self.assertTrue(all(p.startswith("memorygovfabric") for p in find["include"]))
+        self.assertFalse((ROOT / "src" / "memorygovfabric" / "neural").exists())
         self.assertIn("archive", PYPROJECT["tool"]["ruff"]["extend-exclude"])
 
     def test_cdm_defaults_to_shadow_and_a_model_actor_to_off(self) -> None:
-        from memgovfabric_labs.outcome_typed.rollout import DEFAULTS, STAGES
+        from memorygovfabric_labs.outcome_typed.rollout import DEFAULTS, STAGES
 
         self.assertEqual(DEFAULTS["cdm"], "shadow")
         self.assertEqual(DEFAULTS["model_actor"], "off")
         self.assertLess(STAGES.index(DEFAULTS["cdm"]), STAGES.index("on"))
 
     def test_cdm_cannot_be_promoted_without_its_evidence(self) -> None:
-        from memgovfabric_labs.outcome_typed.rollout import Rollout, RolloutRefused
+        from memorygovfabric_labs.outcome_typed.rollout import Rollout, RolloutRefused
 
         rollout = Rollout()
         self.assertTrue(rollout.advisory("cdm"))
@@ -123,7 +123,7 @@ class ArchivedAndShadowedCode(unittest.TestCase):
 
 class ChaosIsSandboxOnly(unittest.TestCase):
     def test_a_production_environment_is_refused(self) -> None:
-        from memgovfabric import chaos
+        from memorygovfabric import chaos
 
         scenario = chaos.builtin("control")
         self.assertIsNotNone(scenario, "chaos exposes no way to build a scenario")

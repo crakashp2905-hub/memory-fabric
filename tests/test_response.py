@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.model import LifecycleState, Scope
-from memgovfabric.response import assess, candidates, contain, record, record_markdown
+from memorygovfabric.model import LifecycleState, Scope
+from memorygovfabric.response import assess, candidates, contain, record, record_markdown
 
 
 class APoisoning(unittest.TestCase):
     def setUp(self) -> None:
-        from memgovfabric.federation import offer
+        from memorygovfabric.federation import offer
 
         permissive = Firewall(rules=(rule_restricted_stays_private, rule_must_be_active,
                                      rule_capabilities_must_be_granted))
@@ -60,8 +60,8 @@ class APoisoning(unittest.TestCase):
         self.assertTrue(again["already_quarantined"])
 
     def test_the_record_shows_who_did_what_and_what_is_outstanding(self) -> None:
-        from memgovfabric.dispatcher import Dispatcher
-        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memorygovfabric.dispatcher import Dispatcher
+        from memorygovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         contain(self.fabric, self.poison, reason="fabricated rating", actor="sec-lead")
         data = record(self.fabric, self.poison)

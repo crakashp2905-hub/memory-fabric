@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from experiments.h4c_live_retest import final_answer, read
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 
 class Scripted:

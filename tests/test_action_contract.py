@@ -14,11 +14,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import (ALREADY_EXECUTED, ALLOWED, EXECUTED, GRANT_REPLAYED,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import (ALREADY_EXECUTED, ALLOWED, EXECUTED, GRANT_REPLAYED,
                                          REFUSED, ActionGate, ActionPolicy, ActionRequest,
                                          Approval, ToolRule, binding_digest)
-from memgovfabric.certificates import EVIDENCE_VERSION_MOVED, EVIDENCE_WITHDRAWN
+from memorygovfabric.certificates import EVIDENCE_VERSION_MOVED, EVIDENCE_WITHDRAWN
 
 
 def gate(fabric: MemoryFabric, **rule: object) -> ActionGate:

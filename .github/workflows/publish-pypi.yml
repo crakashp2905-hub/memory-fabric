@@ -1,4 +1,4 @@
-name: Publish approved MemGovFabric distributions
+name: Publish approved MemoryGovFabric distributions
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: memgovfabric-publish-${{ inputs.index }}-${{ github.ref }}
+  group: memorygovfabric-publish-${{ inputs.index }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,11 +40,11 @@ jobs:
       - name: Tag matches both distribution and package versions
         run: |
           python - <<'PY'
-          import os, tomllib, memgovfabric
+          import os, tomllib, memorygovfabric
           project = tomllib.load(open('pyproject.toml', 'rb'))['project']
-          assert project['name'] == 'memgovfabric'
+          assert project['name'] == 'memorygovfabric'
           assert os.environ['GITHUB_REF_NAME'] == 'v' + project['version']
-          assert memgovfabric.__version__ == project['version']
+          assert memorygovfabric.__version__ == project['version']
           PY
       - run: python -m unittest discover -s tests -t .
       - run: python -m pip install build twine
@@ -53,14 +53,14 @@ jobs:
           python -m build
           python tools/audit_package_assets.py dist/*.whl dist/*.tar.gz
           python -m twine check --strict dist/*
-          python tools/fresh_machine.py dist/memgovfabric-*.whl
-          python -m venv /tmp/memgovfabric-sdist
-          /tmp/memgovfabric-sdist/bin/pip install dist/memgovfabric-*.tar.gz
+          python tools/fresh_machine.py dist/memorygovfabric-*.whl
+          python -m venv /tmp/memorygovfabric-sdist
+          /tmp/memorygovfabric-sdist/bin/pip install dist/memorygovfabric-*.tar.gz
           cd /tmp
-          /tmp/memgovfabric-sdist/bin/memgovfabric --help
+          /tmp/memorygovfabric-sdist/bin/memorygovfabric --help
       - uses: actions/upload-artifact@v4
         with:
-          name: approved-memgovfabric-distributions
+          name: approved-memorygovfabric-distributions
           path: dist/*
           if-no-files-found: error
 
@@ -75,7 +75,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: approved-memgovfabric-distributions
+          name: approved-memorygovfabric-distributions
           path: dist/
       - name: Publish to TestPyPI
         if: inputs.index == 'testpypi'
@@ -91,4 +91,4 @@ jobs:
       - name: Record publication target
         env:
           TARGET: ${{ inputs.index }}
-        run: echo "Approved MemGovFabric artifacts submitted to $TARGET from $GITHUB_SHA. Check the index for acceptance." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Approved MemoryGovFabric artifacts submitted to $TARGET from $GITHUB_SHA. Check the index for acceptance." >> "$GITHUB_STEP_SUMMARY"

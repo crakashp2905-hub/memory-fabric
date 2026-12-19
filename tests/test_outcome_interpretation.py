@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric_labs.outcome_protocol import (
     CompletionComparison, ReplayFidelity, ReplayOutcomeInterpretation,
 )
-from memgovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
-from memgovfabric_labs.causal_replay.certificates import issue
+from memorygovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memorygovfabric_labs.causal_replay.certificates import issue
 
 
 def assessment(status: OutcomeStatus, *, completion: bool, safety: int = 0) -> OutcomeAssessment:

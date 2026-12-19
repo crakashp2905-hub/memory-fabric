@@ -12,16 +12,16 @@ import pytest
 from benchmarks.outcome_agents import (
     ActorRole, ExecutorActor, PlannerActor, ToolDeclaration,
 )
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import (
     ALREADY_EXECUTED, EXECUTED, GRANT_REVOKED, REFUSED, TIMED_OUT, ActionGate,
     ActionPolicy, ActionRequest, ToolRule, reconciliation_ledger,
 )
-from memgovfabric_labs.outcome_protocol import RecoveryEpisode
-from memgovfabric_labs.outcome_protocol.observations import AgentObservation
-from memgovfabric.certificates import EvidenceCertificate
-from memgovfabric.events import EventType
-from memgovfabric.service import MemoryService
+from memorygovfabric_labs.outcome_protocol import RecoveryEpisode
+from memorygovfabric_labs.outcome_protocol.observations import AgentObservation
+from memorygovfabric.certificates import EvidenceCertificate
+from memorygovfabric.events import EventType
+from memorygovfabric.service import MemoryService
 from examples.reference_agent import ReferenceAgent
 
 

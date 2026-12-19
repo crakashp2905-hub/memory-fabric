@@ -13,7 +13,7 @@ import random
 import unittest
 from collections import Counter
 
-from memgovfabric.exposure import (
+from memorygovfabric.exposure import (
     AlwaysExposePolicy,
     Candidate,
     EpsilonGreedyPolicy,
@@ -21,7 +21,7 @@ from memgovfabric.exposure import (
     TopKPolicy,
     build_policy,
 )
-from memgovfabric.model import ValueEstimate
+from memorygovfabric.model import ValueEstimate
 
 
 def candidate(name: str, relevance: float, value: float = 0.0) -> Candidate:

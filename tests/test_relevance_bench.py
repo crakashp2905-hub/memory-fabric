@@ -305,7 +305,7 @@ class TheProductArmImproved(unittest.TestCase):
         )
 
     def test_an_unknown_retrieval_mode_is_refused(self) -> None:
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         fabric = MemoryFabric(":memory:", retrieval="magic")
         self.addCleanup(fabric.close)
@@ -439,7 +439,7 @@ class TheRealEmbedderArmsAreHonest(unittest.TestCase):
 
         import experiments.relevance_bench as bench
 
-        with patch.object(bench, "_REAL_EMBEDDER", None),              patch.object(bench, "_REAL_EMBEDDER_TRIED", False),              patch.dict("sys.modules", {"memgovfabric.adapters.ollama": None}):
+        with patch.object(bench, "_REAL_EMBEDDER", None),              patch.object(bench, "_REAL_EMBEDDER_TRIED", False),              patch.dict("sys.modules", {"memorygovfabric.adapters.ollama": None}):
             self.assertIsNone(bench.real_embedder())
 
     def test_the_arm_raises_rather_than_scoring_a_hash(self) -> None:

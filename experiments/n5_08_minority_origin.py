@@ -14,9 +14,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.consensus import support
-from memgovfabric.evidence_status import DecisionReadiness, EvidenceValidity
+from memorygovfabric import MemoryFabric
+from memorygovfabric.consensus import support
+from memorygovfabric.evidence_status import DecisionReadiness, EvidenceValidity
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))

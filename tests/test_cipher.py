@@ -23,8 +23,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric, PolicyViolation
-from memgovfabric.governance.cipher import (
+from memorygovfabric import MemoryFabric, PolicyViolation
+from memorygovfabric.governance.cipher import (
     ETM_PREFIX,
     _keystream,
     LEGACY_PREFIX,
@@ -39,7 +39,7 @@ from memgovfabric.governance.cipher import (
     is_sealed,
     suite_for,
 )
-from memgovfabric.governance.erasure import (
+from memorygovfabric.governance.erasure import (
     ERASED_MARKER,
     CallbackKeyProvider,
     ContentVault,
@@ -138,7 +138,7 @@ class Tamper(unittest.TestCase):
         original = b"pressure is 3.5 bar"
         forged_text = b"pressure is 9.9 bar"
         # v1 cannot be written any more, so build the envelope by hand.
-        from memgovfabric.governance.cipher import _keystream
+        from memorygovfabric.governance.cipher import _keystream
 
         nonce = bytes(range(16))
         stream = _keystream(KEY, nonce, len(original))
@@ -382,8 +382,8 @@ class TheErasureScopeIsHonest(unittest.TestCase):
     def test_a_federated_copy_is_named(self) -> None:
         """A recipient holds its own key. A retraction withdraws the copy from
         use; it does not destroy the content."""
-        from memgovfabric.federation import offer
-        from memgovfabric.governance.firewall import (
+        from memorygovfabric.federation import offer
+        from memorygovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
@@ -544,7 +544,7 @@ class TheDoctorReportsTheCipher(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         buffer = StringIO()
         with patch("sys.stdout", buffer):
@@ -561,7 +561,7 @@ class TheDoctorReportsTheCipher(unittest.TestCase):
         """`ok` where AES-GCM works or is simply not installed. On a host
         where `cryptography` is installed but broken, the right answer is a
         warning naming why, which `BrokenCryptography` pins on every host."""
-        from memgovfabric.governance.cipher import aead_status
+        from memorygovfabric.governance.cipher import aead_status
 
         available, reason = aead_status()
         if available or reason == "not installed":
@@ -647,7 +647,7 @@ class TheDoctorReportsTheCipher(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric import cli
+        from memorygovfabric import cli
 
         original = cli.MemoryFabric
         buffer = StringIO()
@@ -674,7 +674,7 @@ class TheDoctorReportsTheCipher(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         keys = Path(self._tmp.name) / "keys"
         fabric = MemoryFabric(self.path, key_provider=DirectoryKeyProvider(keys))
@@ -715,7 +715,7 @@ class BrokenCryptography(unittest.TestCase):
     def setUp(self) -> None:
         import builtins
 
-        from memgovfabric.governance import cipher
+        from memorygovfabric.governance import cipher
 
         self.cipher = cipher
         self.real_import = builtins.__import__
@@ -804,7 +804,7 @@ class BrokenCryptography(unittest.TestCase):
         self.assertEqual(len(calls), 1)
 
     def test_doctor_names_the_fallback(self) -> None:
-        from memgovfabric import cli
+        from memorygovfabric import cli
 
         self.break_import(_Panic("Python API call failed"))
         fabric = MemoryFabric(encrypt_content=True)

@@ -5,8 +5,8 @@ import hashlib
 import json
 import random
 
-from memgovfabric import MemoryFabric
-from memgovfabric.branching import Branches
+from memorygovfabric import MemoryFabric
+from memorygovfabric.branching import Branches
 
 
 def canonical(fabric: MemoryFabric) -> str:

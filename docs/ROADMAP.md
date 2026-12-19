@@ -86,7 +86,7 @@ To close it: `pip install anthropic`, set credentials, and run `examples/agent_o
 
 ### Postgres deferred out of P2 — then built as an option (2026-10-16)
 
-**Update.** Built as an optional backend (`memgovfabric[postgres]`), not a
+**Update.** Built as an optional backend (`memorygovfabric[postgres]`), not a
 replacement: SQLite stays the default and the core stays dependency-free. It
 earns its place for writers on more than one machine, which SQLite cannot
 serve; it does not add throughput, because writers still serialise for the
@@ -95,7 +95,7 @@ making it a P2 deliverable still stands.
 
 P2 listed a Postgres backend. It was dropped from the milestone because it does not serve the gate — observability is about what the surfaces can explain, not where the bytes live — and because a driver (`psycopg`) would be the project's first runtime dependency, costing the zero-dependency property for no gain at current scale. Postgres belongs with the first deployment that actually needs concurrent writers or a store larger than one machine's SQLite file; the storage seam already exists (ARCHITECTURE.md §4).
 
-**Update 2026-10-15: the event log is built, the rest is not.** Built at the project owner's request rather than because a deployment needed it, which principle 9 should record. The driver is an optional extra (`memgovfabric[postgres]`), so the zero-dependency property holds. [storage/postgres.py](../src/memgovfabric/storage/postgres.py) passes the same 25-test conformance contract as SQLite against PostgreSQL 16.2, keeping commit order (gapless `seq`) and one linear hash chain under concurrent writers. It also carries a falsification test: a naive implementation without the head-row lock fails that contract. Measured ([pg-throughput.json](../research/results/pg-throughput.json), one machine, single-event transactions): SQLite is faster at 1–2 writers (1,081 and 1,332/s against 657 and 694/s), Postgres at 4–8 (769 and 720/s against 585 and 463/s). So the gain is in contention, not in speed. **Not built, and it means `Fabric` can't use it yet:** `Fabric` opens the SQLite `EventLog` itself, and its content vault and federation outbox share that SQLite connection. Until both have Postgres implementations and `Fabric` accepts a log, the backend is a conformant, tested event log that no product path reaches. A remote-network measurement is also missing.
+**Update 2026-10-15: the event log is built, the rest is not.** Built at the project owner's request rather than because a deployment needed it, which principle 9 should record. The driver is an optional extra (`memorygovfabric[postgres]`), so the zero-dependency property holds. [storage/postgres.py](../src/memorygovfabric/storage/postgres.py) passes the same 25-test conformance contract as SQLite against PostgreSQL 16.2, keeping commit order (gapless `seq`) and one linear hash chain under concurrent writers. It also carries a falsification test: a naive implementation without the head-row lock fails that contract. Measured ([pg-throughput.json](../research/results/pg-throughput.json), one machine, single-event transactions): SQLite is faster at 1–2 writers (1,081 and 1,332/s against 657 and 694/s), Postgres at 4–8 (769 and 720/s against 585 and 463/s). So the gain is in contention, not in speed. **Not built, and it means `Fabric` can't use it yet:** `Fabric` opens the SQLite `EventLog` itself, and its content vault and federation outbox share that SQLite connection. Until both have Postgres implementations and `Fabric` accepts a log, the backend is a conformant, tested event log that no product path reaches. A remote-network measurement is also missing.
 
 ## The next sequence: contextual relevance (R0–R9)
 
@@ -333,7 +333,7 @@ removed rather than the mechanism, and the reasoning is in §5 of the result.
 
 **[P1](research/results/p1-evidence-chain-reconstruction.md) answers the
 question the previous three experiments located and missed its own bar doing
-it.** `MemGovFabric.reconstruct()` searches for a connected set of currently
+it.** `MemoryGovFabric.reconstruct()` searches for a connected set of currently
 valid memories that jointly cover a query, rather than ranking candidates
 individually.
 
@@ -589,6 +589,6 @@ population **worse** (−0.042 [−0.081, −0.005]).
 3. **LLM for the agent tier**, and the budget for LLM-agent runs (see CRITICAL_REVIEW §2.1 for the scale).
 4. **Real benchmark** for validation at P4 (ALFWorld, WebShop, τ-bench, a SWE-style set).
 5. **Memory types in v0:** all three, or semantic + procedural with episodic left as the raw log. *(P1 implements all three; the question is which the product surfaces.)*
-6. **Project name**, given the MemOS / MemoryOS collision — **and now a release blocker**: the former distribution name was occupied at the historical 2026-10-16 check. MemGovFabric is the new target; HTTP 404 responses on 2026-10-29 do not prove registration rights or trademark clearance.
+6. **Project name**, given the MemOS / MemoryOS collision — **and now a release blocker**: the former distribution name was occupied at the historical 2026-10-16 check. MemoryGovFabric is the new target; HTTP 404 responses on 2026-10-29 do not prove registration rights or trademark clearance.
 7. **Numeric thresholds** for H1–H5 — the numbers above are proposals and must be pre-registered before P4 starts.
 8. **Embedding model.** P1 ships a deterministic, dependency-free hashing embedder so tests are reproducible. A real model is swappable behind the `Embedder` protocol; choosing one is a P2/P3 decision.

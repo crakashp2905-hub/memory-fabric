@@ -3,7 +3,7 @@
 P12 measured agents as separate processes, each opening the store, and found
 throughput collapses (214 → 4 ops/s from 1 to 100 agents). Its recommendation
 was to serve many agents from one process, but that was not measured. This
-measures it. One `memgovfabric agent-api` server runs in its own process. N
+measures it. One `memorygovfabric agent-api` server runs in its own process. N
 agents, each with its own credential, are client threads in another process.
 They wait at a barrier, then each runs the same mix over HTTP:
 
@@ -52,7 +52,7 @@ from typing import Any
 from experiments.p12_load import SEED_MEMORIES, _pct
 
 ROOT = Path(__file__).resolve().parent.parent
-CLI = [sys.executable, "-m", "memgovfabric"]
+CLI = [sys.executable, "-m", "memorygovfabric"]
 AGENT_COUNTS = (1, 10, 50, 100)
 OPS_PER_AGENT = 20
 TOPICS = ("pump", "valve", "hoist", "compressor", "conveyor", "generator")
@@ -153,7 +153,7 @@ def agent_loop(port: int, bearer: str, seed: int, barrier: threading.Barrier,
 
 
 def create_seed_database(path: str) -> None:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     seed = MemoryFabric(path, auto_activate=True)
     rng = random.Random(0)
@@ -413,7 +413,7 @@ the shed column counts those responses.
 
 Latency, CPU, I/O and RSS come from the untraced pass. Allocation peaks come
 from a separate `tracemalloc` pass with the same clients and workload size.
-Lock wait measures the process-local MemGovFabric lock. OS I/O counters can
+Lock wait measures the process-local MemoryGovFabric lock. OS I/O counters can
 omit writes served from the OS cache; RSS is sampled every 10 ms and may miss
 shorter peaks.
 

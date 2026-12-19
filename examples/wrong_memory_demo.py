@@ -22,10 +22,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.branching import Branches  # noqa: E402
-from memgovfabric.context_receipt import build_context, explain_receipt  # noqa: E402
-from memgovfabric.correction import apply, preview  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.branching import Branches  # noqa: E402
+from memorygovfabric.context_receipt import build_context, explain_receipt  # noqa: E402
+from memorygovfabric.correction import apply, preview  # noqa: E402
 
 
 def show(title: str) -> None:

@@ -40,7 +40,7 @@ class ScenarioSet(unittest.TestCase):
         self.assertEqual(s["closed"], sum(r["closed"] for r in rows))
 
     def test_a_containment_that_overreaches_is_counted_as_a_false_block(self) -> None:
-        from memgovfabric.incidents import IncidentLedger
+        from memorygovfabric.incidents import IncidentLedger
         real = IncidentLedger.contain
 
         def overreach(self, *a, **k):  # type: ignore[no-untyped-def]

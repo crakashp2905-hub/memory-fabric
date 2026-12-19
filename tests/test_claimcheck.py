@@ -6,9 +6,9 @@ import json
 import types
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.claimcheck import ModelClaimChecker, parse
-from memgovfabric.models import ModelClient
+from memorygovfabric import MemoryFabric
+from memorygovfabric.claimcheck import ModelClaimChecker, parse
+from memorygovfabric.models import ModelClient
 
 
 def model(reply: str | None):

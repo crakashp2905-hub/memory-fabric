@@ -21,26 +21,26 @@ def main() -> int:
     env = {key: value for key, value in os.environ.items()
            if key not in {"PYTHONPATH", "PYTHONHOME"}}
     env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
-    with tempfile.TemporaryDirectory(prefix="memgovfabric-types-") as directory:
+    with tempfile.TemporaryDirectory(prefix="memorygovfabric-types-") as directory:
         root = Path(directory)
         venv = root / "venv"
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, env=env, cwd=root)
         python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         subprocess.run([str(python), "-m", "pip", "install", "--no-deps", str(wheel)],
                        check=True, env=env, cwd=root, capture_output=True)
-        check = "import memgovfabric; from pathlib import Path; "
-        check += f"assert Path(memgovfabric.__file__).resolve().is_relative_to(Path({str(venv)!r}).resolve())"
+        check = "import memorygovfabric; from pathlib import Path; "
+        check += f"assert Path(memorygovfabric.__file__).resolve().is_relative_to(Path({str(venv)!r}).resolve())"
         subprocess.run([str(python), "-c", check], check=True, env=env, cwd=root)
         positive = root / "positive.py"
         positive.write_text(
-            'from typing import assert_type\nfrom memgovfabric import MemoryFabric\n'
-            'from memgovfabric.sdk import agent\n'
+            'from typing import assert_type\nfrom memorygovfabric import MemoryFabric\n'
+            'from memorygovfabric.sdk import agent\n'
             'with MemoryFabric(":memory:") as store:\n'
             '    assert_type(store.remember("agent", "A reviewed fact."), str)\n'
             '    assert_type(agent(store, "agent").agent_id, str)\n', encoding="utf-8")
         negative = root / "negative.py"
         negative.write_text(
-            'from memgovfabric import MemoryFabric\nwith MemoryFabric(":memory:") as store:\n'
+            'from memorygovfabric import MemoryFabric\nwith MemoryFabric(":memory:") as store:\n'
             '    wrong: int = store.remember("agent", "A reviewed fact.")\n', encoding="utf-8")
         command = [sys.executable, "-m", "mypy", "--strict", "--follow-imports=silent",
                    "--python-executable", str(python)]

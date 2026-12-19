@@ -30,10 +30,10 @@ import time
 from pathlib import Path
 from typing import Any, Sequence
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.incident import reconstruct
-from memgovfabric.justification import JustificationKind, justification_context
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.incident import reconstruct
+from memorygovfabric.justification import JustificationKind, justification_context
 
 WRITERS = ("ana", "ben", "cho", "dev", "mallory")
 NOUNS = ("pump", "valve", "crane", "hoist", "winch", "tug", "genset", "loader")

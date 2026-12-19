@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from benchmarks.manifest import capture_environment, head
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 SEEDS = (801, 809, 811)
 PHASES = ("before_discovery", "before_planning", "before_action")

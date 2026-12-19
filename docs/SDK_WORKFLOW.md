@@ -12,7 +12,7 @@ does not use a hosted model or perform an external effect. CI runs it through
 |---|---|---|
 | Add and recall | `sdk.AgentClient.remember`, `recall`, `fetch` | Agent writes are private by default; reads are enforced and carry exposure tokens |
 | Explain and review | `sdk.OperatorClient.explain`, `inspect`, `validate`, `share` | Operator inspection can see withdrawn content and must not be handed to an agent |
-| Correct | `memgovfabric.correction.preview`, `apply` | Preview exposes the affected lineage; applying records the correction and invalidates dependent use |
+| Correct | `memorygovfabric.correction.preview`, `apply` | Preview exposes the affected lineage; applying records the correction and invalidates dependent use |
 | Decide | `decision_models.DecisionModel`, `DecisionContext`, `DecisionProposal` | A validated proposal is not authorization; the caller must still use the action gate |
 | Execute safely | `actions.ActionGate.execute` | Verifies current evidence and authorization in the execution fence immediately before the tool effect |
 

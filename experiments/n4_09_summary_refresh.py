@@ -13,8 +13,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.compaction import compact_session, recompact  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.compaction import compact_session, recompact  # noqa: E402
 
 SEEDS = (13, 29, 43, 61, 79)
 SESSION_COUNT = 6

@@ -29,14 +29,14 @@ world, never against the spent v1-v3 holdout.
 ## Decision
 
 **NMO is a separate, optional distribution: `memory-fabric-neural`**, a second package next to
-`memgovfabric-labs`, both built on the `memgovfabric` core. Not a subpackage of
-`memgovfabric_labs` and not a subpackage of the core.
+`memorygovfabric-labs`, both built on the `memorygovfabric` core. Not a subpackage of
+`memorygovfabric_labs` and not a subpackage of the core.
 
 Reasons, each tied to a checklist requirement:
 
 * "Preserve the zero-dependency core" (§1) and "use an optional extra or separate worker process"
-  (§1): NMO needs a tensor runtime (`transformers`, `torch`) that neither `memgovfabric` nor
-  `memgovfabric-labs` currently requires (labs' own `dependencies = ["memgovfabric==0.19.0"]`
+  (§1): NMO needs a tensor runtime (`transformers`, `torch`) that neither `memorygovfabric` nor
+  `memorygovfabric-labs` currently requires (labs' own `dependencies = ["memorygovfabric==0.19.0"]`
   has no tensor library; Vega's adapter talks to a model over HTTP, it does not load one
   in-process). Adding NMO to labs would make every labs feature pull in a tensor runtime it does
   not need, which is exactly the problem the labs split fixed one layer up — repeating the
@@ -48,12 +48,12 @@ Reasons, each tied to a checklist requirement:
   attack surface (§8.2: "malicious ... trace files", "reject executable/untrusted checkpoint
   formats") that benefits from being unable to reach the governed store except through the
   receipt-and-authority-none path in §8.3, not by sharing a process.
-* Separating it keeps `memgovfabric-labs` honestly scoped (causal replay, Vega, agent-outcome
+* Separating it keeps `memorygovfabric-labs` honestly scoped (causal replay, Vega, agent-outcome
   harnesses — all now qualified or on a qualification ladder) instead of becoming a dumping
   ground for every future experimental idea, which is the drift AGENTS.md principle 9
   ("infrastructure follows measured need") exists to prevent.
 
-`memory-fabric-neural` depends on `memgovfabric` (never on `memgovfabric-labs`, to avoid a third
+`memory-fabric-neural` depends on `memorygovfabric` (never on `memorygovfabric-labs`, to avoid a third
 package's experimental state gating a second package's). It does not get its own
 `_labs_redirect`-style compatibility shim: this is new code with no prior import path to preserve.
 
@@ -61,7 +61,7 @@ package's experimental state gating a second package's). It does not get its own
 
 ```
 archive/neural/
-  pyproject.toml            # name = "memory-fabric-neural"; depends on memgovfabric
+  pyproject.toml            # name = "memory-fabric-neural"; depends on memorygovfabric
   src/memory_fabric_neural/
     __init__.py              # __stability__ = "experimental"
     runtime/                 # base.py, registry.py, capabilities.py, adapters/
@@ -69,13 +69,13 @@ archive/neural/
     profiling/
     causality/
     provenance/
-    integration/             # imports memgovfabric (core) and, where a study needs it,
-                              # memgovfabric_labs (Vega/CDM) -- never the reverse
+    integration/             # imports memorygovfabric (core) and, where a study needs it,
+                              # memorygovfabric_labs (Vega/CDM) -- never the reverse
     api.py config.py schemas.py
 ```
 
 Tests live in the root `tests/` directory (`tests/test_neural_*.py`), matching how
-`memgovfabric_labs` is tested, not under `archive/neural/`: this repo's CI and tooling (`count_tests.py`,
+`memorygovfabric_labs` is tested, not under `archive/neural/`: this repo's CI and tooling (`count_tests.py`,
 `status_at_head.py`) already assume one `tests/` tree.
 
 ### Trust boundary (§1, §8.2, §8.3 enforced structurally, not by convention)
@@ -93,7 +93,7 @@ Tests live in the root `tests/` directory (`tests/test_neural_*.py`), matching h
    own schema validator, not left to callers to remember.
 3. **Disabled by default.** Importing `memory_fabric_neural` has no effect until a caller
    explicitly constructs a `NeuralRuntime` and attaches it to a capture session; nothing in
-   `memgovfabric` or `memgovfabric_labs` imports it.
+   `memorygovfabric` or `memorygovfabric_labs` imports it.
 4. **Sensitive-data rule extends to tensors.** AGENTS.md: "Secrets and PII never enter memory
    content." Activation tensors and derived features are not memory content, but §8.2 ("evaluate
    sensitive information recoverability from activations") requires the same posture: raw
@@ -118,7 +118,7 @@ Gates G0-G8 from the checklist's §12 map onto this repo's existing qualificatio
 Execution, trace, component, intervention and receipt schemas are versioned strings
 (`"schema_id": "memory-fabric-neural.<name>.v<N>"`), matching every other schema in this repo.
 A schema version is never silently reinterpreted; `memory_fabric_neural.schemas` carries a
-migration function per version bump, tested the same way `memgovfabric.migrate` is tested.
+migration function per version bump, tested the same way `memorygovfabric.migrate` is tested.
 
 ## What this ADR does not decide
 
@@ -134,5 +134,5 @@ own gate on real evidence, never speculatively.
   alternative (folding a tensor-runtime dependency into an existing package) is a worse trade,
   for the same reason the labs split itself was worth making.
 * Every NMO claim about Vega, CDM, or memory provenance is additive evidence on top of what
-  `memgovfabric_labs` already measured — it can diagnose *why* a result looked the way it did,
+  `memorygovfabric_labs` already measured — it can diagnose *why* a result looked the way it did,
   it cannot retroactively change what the sealed holdout already showed.

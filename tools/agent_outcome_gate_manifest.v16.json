@@ -30,7 +30,7 @@
         "-m",
         "ruff",
         "check",
-        "memgovfabric/agent_outcomes",
+        "memorygovfabric/agent_outcomes",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_recovery.py",
         "benchmarks/outcome_worlds.py",
@@ -43,7 +43,7 @@
         "tests/test_outcome_oracle_isolation.py",
         "tests/test_outcome_recovery.py",
         "tests/test_outcome_world_engine.py",
-        "memgovfabric/certificates.py",
+        "memorygovfabric/certificates.py",
         "tests/test_outcome_authorization.py"
       ]
     },
@@ -54,13 +54,13 @@
         "python",
         "-m",
         "mypy",
-        "memgovfabric/agent_outcomes",
+        "memorygovfabric/agent_outcomes",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_recovery.py",
         "benchmarks/outcome_worlds.py",
         "examples/outcome_recovery_demo.py",
         "tools/agent_outcome_gate.py",
-        "memgovfabric/certificates.py"
+        "memorygovfabric/certificates.py"
       ]
     },
     {

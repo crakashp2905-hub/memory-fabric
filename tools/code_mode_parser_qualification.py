@@ -15,7 +15,7 @@ RESULT = ROOT / "research/results/h2-05-code-mode-parser.json"
 BOUNDS_RESULT = ROOT / "research/results/h2-06-code-mode-bounds.json"
 JUNIT = ROOT / "research/results/h2-05-code-mode-parser-tests.xml"
 SOURCES = (
-    "src/memgovfabric/tool_protocol.py",
+    "src/memorygovfabric/tool_protocol.py",
     "tests/data/code_mode_malicious_plans.json",
     "tests/test_code_mode_fuzz.py",
     "tests/test_tool_protocol.py",

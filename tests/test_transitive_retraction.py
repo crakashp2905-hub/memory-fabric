@@ -27,19 +27,19 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.federation import offer
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.events import EventType
-from memgovfabric.model import MemoryType, ProvenanceMethod
-from memgovfabric.outbox import now_ms
-from memgovfabric.governance.firewall import (
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.federation import offer
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.events import EventType
+from memorygovfabric.model import MemoryType, ProvenanceMethod
+from memorygovfabric.outbox import now_ms
+from memorygovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memgovfabric.protocol import MAX_HOPS, PropagationState, RejectionCode
+from memorygovfabric.protocol import MAX_HOPS, PropagationState, RejectionCode
 
 
 def permissive() -> Firewall:
@@ -96,7 +96,7 @@ class TransitiveRetractionTests(unittest.TestCase):
         return fabric
 
     def _transport(self):
-        from memgovfabric.transport import InProcessTransport
+        from memorygovfabric.transport import InProcessTransport
 
         return InProcessTransport(self.stores)
 
@@ -420,7 +420,7 @@ class InboxMigrationTests(unittest.TestCase):
     def test_an_existing_inbox_gains_the_target_key(self) -> None:
         import sqlite3
 
-        from memgovfabric.outbox import Outbox
+        from memorygovfabric.outbox import Outbox
 
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "old.db"

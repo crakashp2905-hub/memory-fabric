@@ -1,8 +1,8 @@
-# MemGovFabric
+# MemoryGovFabric
 
 ### The memory layer your agents can be held accountable for.
 
-MemGovFabric sits between your AI agents and what they remember. Every memory
+MemoryGovFabric sits between your AI agents and what they remember. Every memory
 carries its source. A wrong one is withdrawn everywhere it spread. And no agent
 acts on evidence that stopped being true.
 
@@ -13,14 +13,14 @@ acts on evidence that stopped being true.
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
 ```bash
-pip install . && memgovfabric tour      # the whole idea in sixty seconds, nothing leaves your machine
+pip install . && memorygovfabric tour      # the whole idea in sixty seconds, nothing leaves your machine
 ```
 
 [Quickstart](docs/QUICKSTART.md) · [Concepts](docs/CONCEPTS.md) · [Integrations](docs/INTEGRATIONS.md) · [Deployment](docs/DEPLOYMENT.md) · [Security](SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [All docs](docs/README.md)
 
 **Why teams adopt it**
 
-| You need to | MemGovFabric gives you |
+| You need to | MemoryGovFabric gives you |
 |---|---|
 | Trust what an agent remembers | Provenance on every memory: source, author, parents, lifecycle |
 | Fix a mistake once | A withdrawal that reaches every store the memory travelled to, and re-checks every conclusion built on it |
@@ -33,8 +33,8 @@ pip install . && memgovfabric tour      # the whole idea in sixty seconds, nothi
 
 | I want to | Start here | Time |
 |---|---|---|
-| See the idea | `memgovfabric tour` | one minute |
-| Try it on my own agent | [Quickstart](docs/QUICKSTART.md), then `memgovfabric connect <tool> --write` | ten minutes |
+| See the idea | `memorygovfabric tour` | one minute |
+| Try it on my own agent | [Quickstart](docs/QUICKSTART.md), then `memorygovfabric connect <tool> --write` | ten minutes |
 | Judge whether to trust it | [Limitations](docs/LIMITATIONS.md), [Security](SECURITY.md), [Stability](docs/STABILITY.md) | a short read |
 | Run it for a team | [Deployment](docs/DEPLOYMENT.md), [Operations](docs/OPERATIONS.md), [Pilot kit](docs/PILOT_KIT.md) | an afternoon |
 
@@ -55,7 +55,7 @@ when that memory is **shared**, kept for **months**, and **acted on**:
   The agent still has the old value, and the tool call goes through.
 
 Most memory systems are built to *find* things, not to answer for what they
-found. MemGovFabric is the governance layer that answers for them.
+found. MemoryGovFabric is the governance layer that answers for them.
 
 ## See it
 
@@ -79,7 +79,7 @@ One fact, four agents, one correction, and the unsafe action stopped. Then open
 the **Memory Control Center** and replay everything that happened:
 
 ```bash
-memgovfabric sandbox          # opens the dashboard on localhost
+memorygovfabric sandbox          # opens the dashboard on localhost
 ```
 
 ![The Memory Control Center](docs/images/control-center-home.png)
@@ -93,7 +93,7 @@ memgovfabric sandbox          # opens the dashboard on localhost
 ```mermaid
 sequenceDiagram
     participant A as Agent A
-    participant F as MemGovFabric
+    participant F as MemoryGovFabric
     participant B as Agent B (another store)
     participant G as Action gate
     A->>F: remember(fact), with its source
@@ -109,7 +109,7 @@ sequenceDiagram
 
 ## Beside a plain vector store
 
-| | A vector store alone | With MemGovFabric beside it |
+| | A vector store alone | With MemoryGovFabric beside it |
 |---|---|---|
 | Find similar text | Yes | Yes, it does not replace your retriever |
 | Say where a memory came from | Only if you built it | Every memory, and every conclusion's origins |
@@ -165,12 +165,12 @@ restore and a `doctor` that tells you whether to trust an installation.
 
 ## Works with your stack
 
-MemGovFabric is a governance layer. It sits beside your retriever and your
+MemoryGovFabric is a governance layer. It sits beside your retriever and your
 models; it does not replace them.
 
 - **Any MCP client**: Claude Code, Claude Desktop, Cursor, Windsurf, VS Code,
   Cline, Gemini CLI, Zed, Codex and Continue. One command:
-  `memgovfabric connect <tool> --write`.
+  `memorygovfabric connect <tool> --write`.
 - **Any model**: Anthropic, OpenAI, Azure, Gemini, Groq, OpenRouter, and local
   models through Ollama, vLLM or any OpenAI-compatible server. Small open models
   on a laptop CPU work: [running live agents locally](docs/LIVE_AGENTS.md).
@@ -190,11 +190,11 @@ models; it does not replace them.
 git clone https://github.com/crakashp2905-hub/memorygovfabric.git
 cd memorygovfabric
 pip install .
-memgovfabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
+memorygovfabric init ./memory        # a store, keys kept outside it, one agent, MCP config, health check
 ```
 
 **2. Connect an agent.** Paste the MCP configuration that `init` printed, or run
-`memgovfabric connect <tool> --write`. The agent gets four tools: `recall`,
+`memorygovfabric connect <tool> --write`. The agent gets four tools: `recall`,
 `fetch`, `verify` and `remember`. Each recalled memory comes with a one-line
 trust summary. Its identity is fixed at launch, and it cannot read withdrawn
 memories, widen who sees a memory, or grade its own work.
@@ -202,8 +202,8 @@ memories, widen who sees a memory, or grade its own work.
 **3. Store, recall, trace, correct, verify** from Python:
 
 ```python
-from memgovfabric import MemoryFabric, correction
-from memgovfabric.response import verify_recovery
+from memorygovfabric import MemoryFabric, correction
+from memorygovfabric.response import verify_recovery
 
 fabric = MemoryFabric("memory.db", auto_activate=True)
 
@@ -263,7 +263,7 @@ and [schema](docs/SPEC.md).
   multi-session chat histories with local open models, its governance
   guarantees held: no withdrawn memory was recalled and no action ran on
   withdrawn evidence.
-- **Honest about its edges.** MemGovFabric governs what agents remember; it
+- **Honest about its edges.** MemoryGovFabric governs what agents remember; it
   does not make a model answer more accurately than a good vector store.
   [What it does not do](docs/LIMITATIONS.md) is written down, starting with:
   - A plain false claim from a source with a clean record looks true until
@@ -277,9 +277,9 @@ and [schema](docs/SPEC.md).
 
 ## Status
 
-> **Alpha (source version 0.20.0), not yet tagged: [release notes](docs/RELEASE_NOTES_0.20.0.md).** The latest Git tag is v0.11.0; not on PyPI.
+> **Alpha (source version 0.21.0), tagged `v0.21.0`: [release notes](docs/RELEASE_NOTES_0.21.0.md).** Not on PyPI.
 > Publication waits on [the release checklist](docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md):
-> independent review, a real pilot and clearance of the MemGovFabric name. Which parts are
+> independent review, a real pilot and clearance of the MemoryGovFabric name. Which parts are
 > stable and which are experimental: [stability](docs/STABILITY.md). Upgrading
 > from v0.11.0: [migration](docs/MIGRATING_TO_MEMORY_FABRIC.md).
 
@@ -288,9 +288,9 @@ Interested in a pilot? Start with the [pilot kit](docs/PILOT_KIT.md).
 ## Run it in production
 
 ```bash
-docker build -t memgovfabric .
+docker build -t memorygovfabric .
 docker run -p 8765:8765 -v mf-data:/data -v mf-keys:/keys \
-  -e MEMORY_FABRIC_TOKEN=<token> memgovfabric
+  -e MEMORY_FABRIC_TOKEN=<token> memorygovfabric
 ```
 
 [Deployment](docs/DEPLOYMENT.md) · [operations](docs/OPERATIONS.md) ·

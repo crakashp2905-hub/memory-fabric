@@ -13,12 +13,12 @@ import os
 import unittest
 from typing import Any, Callable
 
-from memgovfabric import MemoryFabric, sdk
-from memgovfabric.adapters.mcp import McpServer
-from memgovfabric.agent_api import AgentApi, encode_credential
-from memgovfabric.identity import IdentityError
-from memgovfabric.integrations.tools import FabricTools
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric, sdk
+from memorygovfabric.adapters.mcp import McpServer
+from memorygovfabric.agent_api import AgentApi, encode_credential
+from memorygovfabric.identity import IdentityError
+from memorygovfabric.integrations.tools import FabricTools
+from memorygovfabric.service import MemoryService
 
 QUERY = "valve V7 opens bar"
 TENANT, OTHER = "tn_a", "tn_b"
@@ -160,7 +160,7 @@ class Matrix(unittest.TestCase):
 
 
 def api_cred(token: str) -> Any:
-    from memgovfabric.agent_api import decode_credential
+    from memorygovfabric.agent_api import decode_credential
 
     return decode_credential(token)
 

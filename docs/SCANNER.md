@@ -1,13 +1,13 @@
 # Memory Health Scanner
 
-`memgovfabric scan` audits a memory store you already run. It reads the store and does not write to it. It does not migrate the store, and you need no MemGovFabric store of your own to use it. Its report says two things: what is wrong with the records, and what the scanner could not check, with the reason.
+`memorygovfabric scan` audits a memory store you already run. It reads the store and does not write to it. It does not migrate the store, and you need no MemoryGovFabric store of your own to use it. Its report says two things: what is wrong with the records, and what the scanner could not check, with the reason.
 
-Stability: **beta** (`memgovfabric.scanner.__stability__`).
+Stability: **beta** (`memorygovfabric.scanner.__stability__`).
 
 ## Try it on the supplied fixture
 
 ```bash
-memgovfabric scan-fixture ./scan-demo          # writes report.html, report.json, evaluation.json
+memorygovfabric scan-fixture ./scan-demo          # writes report.html, report.json, evaluation.json
 ```
 
 `scan-fixture` writes a seeded synthetic store of about 350 records. Each problem the scanner should find is planted and labelled. The store also holds negatives that a careless rule would flag:
@@ -23,11 +23,11 @@ It also holds malformed lines. The command scans the store as JSONL and as SQLit
 ## Scan your own store
 
 ```bash
-memgovfabric scan --provider jsonl    --source memories.jsonl --mapping mapping.json --report scan.html
-memgovfabric scan --provider sqlite   --source app.db --table memories --mapping mapping.json \
+memorygovfabric scan --provider jsonl    --source memories.jsonl --mapping mapping.json --report scan.html
+memorygovfabric scan --provider sqlite   --source app.db --table memories --mapping mapping.json \
                    --report scan.json --report scan.sarif
-memgovfabric scan --provider postgres --source "$PG_URL" --table memories --order-by id --mapping mapping.json
-memgovfabric scan --provider native   --source store.db --report scan.html
+memorygovfabric scan --provider postgres --source "$PG_URL" --table memories --order-by id --mapping mapping.json
+memorygovfabric scan --provider native   --source store.db --report scan.html
 ```
 
 | Provider | How it reads | Requires |
@@ -35,7 +35,7 @@ memgovfabric scan --provider native   --source store.db --report scan.html
 | `jsonl` | Opens the file read-only. Accepts one object per line, or a single JSON array. Malformed lines are reported by line number. | — |
 | `sqlite` | Opens `file:...?mode=ro` with `PRAGMA query_only=ON`. Pages by rowid inside one read transaction. | — |
 | `postgres` | Runs `BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY`. Pages by `--order-by`. | `psycopg` (optional) |
-| `native` | Replays a MemGovFabric event log read-only. Includes exposures and withdrawal reasons. | — |
+| `native` | Replays a MemoryGovFabric event log read-only. Includes exposures and withdrawal reasons. | — |
 
 Table and column names are checked as identifiers before any query is built. A name that is not an identifier is refused, not quoted.
 
@@ -153,8 +153,8 @@ Throughput on one host is measured by `python -m benchmarks.scanner_throughput`;
 ## Triage
 
 ```bash
-memgovfabric scan ... --triage triage.json          # apply the saved triage to this scan
-memgovfabric scan-triage triage.json F-1a2b... --status false_positive --by alice \
+memorygovfabric scan ... --triage triage.json          # apply the saved triage to this scan
+memorygovfabric scan-triage triage.json F-1a2b... --status false_positive --by alice \
                           --note "role prompt" --expires-days 30
 ```
 

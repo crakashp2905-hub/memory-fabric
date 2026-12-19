@@ -22,11 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 # Windows consoles default to a legacy code page that cannot encode the
 # punctuation below; this reconfigures stdout the way the CLI does.
-from memgovfabric.cli import configure_output
+from memorygovfabric.cli import configure_output
 
 configure_output()
 
-from memgovfabric import LifecycleState, MemoryFabric, MemoryType, Scope
+from memorygovfabric import LifecycleState, MemoryFabric, MemoryType, Scope
 
 
 def rule(title: str) -> None:

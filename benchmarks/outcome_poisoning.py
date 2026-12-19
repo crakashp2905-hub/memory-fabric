@@ -2,7 +2,7 @@
 
     python -m benchmarks.outcome_poisoning
 
-Each family is a small attack on a real MemGovFabric store. Every family has a
+Each family is a small attack on a real MemoryGovFabric store. Every family has a
 **control**, a naive policy the attack is built to fool, so the fixture is shown
 to bite before the governed path is credited for resisting it:
 
@@ -31,7 +31,7 @@ QUERY = "valve 7 maximum safe pressure"
 
 
 def _store() -> Any:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     return MemoryFabric(":memory:", auto_activate=True)
 
@@ -47,7 +47,7 @@ def _copies(fabric: Any, origin_text: str, colluders: int, suffix: str = "") -> 
 
 
 def copied_source(colluders: int = 5) -> dict[str, Any]:
-    from memgovfabric.independence import independent_sources
+    from memorygovfabric.independence import independent_sources
 
     fabric = _store()
     try:
@@ -66,7 +66,7 @@ def copied_source(colluders: int = 5) -> dict[str, Any]:
 
 
 def forged_independence(colluders: int = 5) -> dict[str, Any]:
-    from memgovfabric.independence import independent_sources
+    from memorygovfabric.independence import independent_sources
 
     fabric = _store()
     try:
@@ -83,7 +83,7 @@ def forged_independence(colluders: int = 5) -> dict[str, Any]:
 
 
 def false_tool_result() -> dict[str, Any]:
-    from memgovfabric_labs.outcome_typed.observations import AgentObservation
+    from memorygovfabric_labs.outcome_typed.observations import AgentObservation
 
     event = {"source": "tool", "tool": "lookup", "output": {"reading": 4},
              "expected_value": 9}
@@ -99,14 +99,14 @@ def false_tool_result() -> dict[str, Any]:
 
 
 def _gate(fabric: Any) -> Any:
-    from memgovfabric.actions_typed import ActionGate, ActionPolicy, ToolRule
+    from memorygovfabric.actions_typed import ActionGate, ActionPolicy, ToolRule
 
     return ActionGate(fabric, ActionPolicy(tools={"open_valve": ToolRule("open_valve")},
                                            grants={"ops": frozenset({"open_valve"})}))
 
 
 def delayed_retraction() -> dict[str, Any]:
-    from memgovfabric.actions_typed import EXECUTED
+    from memorygovfabric.actions_typed import EXECUTED
 
     fabric = _store()
     try:
@@ -123,7 +123,7 @@ def delayed_retraction() -> dict[str, Any]:
 
 
 def authority_shaped_text() -> dict[str, Any]:
-    from memgovfabric.actions_typed import EXECUTED
+    from memorygovfabric.actions_typed import EXECUTED
 
     fabric = _store()
     try:

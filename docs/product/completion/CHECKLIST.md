@@ -1,4 +1,4 @@
-# MemGovFabric — Product Completion and Agent Memory Control Plane
+# MemoryGovFabric — Product Completion and Agent Memory Control Plane
 
 **Implementation master checklist | 13 December 2026 | Feature closure + product differentiation**
 
@@ -69,7 +69,7 @@ Sandbox chaos runner --> resilience report (no production access)
 **Goal:** read-only audit of an existing memory system, producing actionable findings without migration.
 
 - [ ] Define adapter read contract: enumerate stores/records with pagination, revision and consistent snapshot where possible; report missing fields and permissions.
-- [ ] Implement native MemGovFabric, JSON/JSONL and SQLite/PostgreSQL read-only adapters first; add provider adapters in phase 6.
+- [ ] Implement native MemoryGovFabric, JSON/JSONL and SQLite/PostgreSQL read-only adapters first; add provider adapters in phase 6.
 - [ ] Require tenant-scoped read credentials; verify read-only mode with mutation tripwires. No source changes during scanning.
 - [ ] Add resumable checkpointing, incremental scans, deduplication, stable IDs, bounded memory, rate limits and cancellation.
 - [ ] Implement deterministic detectors for missing provenance, withdrawn/expired records, inconsistent lifecycle, dangling references, invalid timestamps, duplicate origin, policy violations and exposed secrets.
@@ -78,7 +78,7 @@ Sandbox chaos runner --> resilience report (no production access)
 - [ ] Model findings with evidence reference, rule/version, severity, confidence basis, affected scope, suggested remediation and coverage caveats.
 - [ ] Deduplicate repeated findings; preserve status, reviewer notes, false-positive suppression with expiry, and history.
 - [ ] Generate HTML/JSON/CLI summary, machine-readable SARIF-like export if useful, and dashboard view with drill-down. Default to redacted reports; never export raw secrets.
-- [ ] Make `memgovfabric scan --provider ... --report ...` and exit codes consistent; include scan completeness and failures in every report.
+- [ ] Make `memorygovfabric scan --provider ... --report ...` and exit codes consistent; include scan completeness and failures in every report.
 - [ ] Build planted ground-truth fixtures across providers, benign role prompts, missing metadata, corrupted rows and mixed tenants; report precision/recall per detector and unknown coverage.
 - [ ] Benchmark scan throughput, RAM and provider overhead at 10k/100k/1M records where hardware permits; show incomplete scans explicitly.
 
@@ -158,9 +158,9 @@ Sandbox chaos runner --> resilience report (no production access)
 - [ ] Require sandbox-only identities, synthetic/authorized datasets, simulated tools, no production credentials and no unauthorized network egress.
 - [ ] Implement scenarios: incorrect memory, delayed correction, duplicate/copy amplification, conflicting sources, withdrawal, partition, restart, model change, stale context, source compromise, disk/worker failure and provider timeout.
 - [ ] Define expected invariants and independent outcome oracle for each scenario; include benign controls and recovery paths.
-- [ ] Provide baseline arms: ordinary retrieval, manual governance, MemGovFabric observe-only, MemGovFabric enforce; match tools, tasks, models and compute budgets.
+- [ ] Provide baseline arms: ordinary retrieval, manual governance, MemoryGovFabric observe-only, MemoryGovFabric enforce; match tools, tasks, models and compute budgets.
 - [ ] Generate event traces, failure reproduction recipe, correction completeness, false-block rate, stale-action rate, latency and time-to-recovery distributions.
-- [ ] Add reproducible CLI `memgovfabric chaos run --scenario ... --environment sandbox`, CI-friendly exit status and resilience report.
+- [ ] Add reproducible CLI `memorygovfabric chaos run --scenario ... --environment sandbox`, CI-friendly exit status and resilience report.
 - [ ] Support scenario authoring through bounded declarative schemas; no arbitrary untrusted code execution.
 - [ ] Validate runner with intentionally broken controls and oracle mutations; ensure benchmark detects weakened defenses.
 - [ ] Report negative and inconclusive experiments; do not assign a universal safety certification score.
@@ -245,7 +245,7 @@ Sandbox chaos runner --> resilience report (no production access)
 
 ## 15. Competitive and product validation (P0/P1)
 
-- [ ] Build matched comparison against simple vector/SQL retrieval, provider-native features, manually implemented governance, and provider plus MemGovFabric. Compare actual supported configurations; do not invent absent competitor capabilities.
+- [ ] Build matched comparison against simple vector/SQL retrieval, provider-native features, manually implemented governance, and provider plus MemoryGovFabric. Compare actual supported configurations; do not invent absent competitor capabilities.
 - [ ] Use synthetic industrial maintenance and customer-support policy workflows; no proprietary employer data or live hazardous actions.
 - [ ] Include benign workloads where governance may be unnecessary; measure cost of governance and false blocking as well as safety.
 - [ ] Freeze experimental protocol, dataset split, sample size, evaluator, primary metrics and thresholds before held-out runs; record exact source/config/model digests.
@@ -294,7 +294,7 @@ Execute R0/R1 → scanner → blast radius/incident → one real provider gatewa
 
 ## 19. Flagship acceptance demonstration
 
-A synthetic maintenance policy is imported into an existing memory provider. Three agents retrieve and derive decisions from it. A reviewer discovers that the policy is obsolete. The read-only scanner flags the verified stale revision; the operator opens an incident and inspects known affected memories, agents and decisions. The operator authorizes a scoped correction. The gateway records delivery and reconciles provider state. An attempted stale protected action is refused while an unrelated valid action succeeds. A peer temporarily offline is shown as pending, not recovered. After it reconnects, verification confirms all known covered dependencies are corrected. The Time Machine reconstructs the historical evidence, and the incident report documents what happened, what is still unknown and the measured cost. Run this with and without MemGovFabric under matched conditions.
+A synthetic maintenance policy is imported into an existing memory provider. Three agents retrieve and derive decisions from it. A reviewer discovers that the policy is obsolete. The read-only scanner flags the verified stale revision; the operator opens an incident and inspects known affected memories, agents and decisions. The operator authorizes a scoped correction. The gateway records delivery and reconciles provider state. An attempted stale protected action is refused while an unrelated valid action succeeds. A peer temporarily offline is shown as pending, not recovered. After it reconnects, verification confirms all known covered dependencies are corrected. The Time Machine reconstructs the historical evidence, and the incident report documents what happened, what is still unknown and the measured cost. Run this with and without MemoryGovFabric under matched conditions.
 
 **Definition of product completion:** a new operator can discover, investigate, contain, correct and verify a memory incident on a supported real provider, using a documented self-hosted installation, with defensible safety boundaries, measurable operational benefit, and independently qualified release evidence. All ten product capabilities must be separately classified and tested; unsupported or research-only capabilities must never be marketed as production guarantees.
 

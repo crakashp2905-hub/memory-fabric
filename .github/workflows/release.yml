@@ -11,7 +11,7 @@ name: Release
 #    and so needs its dedicated SDK job. Main also requires CI checks
 #    (docs/BRANCHES.md); tags independently verify the exact source commit.
 # 1. The tag must equal the version in pyproject.toml *and* in
-#    memgovfabric.__version__. They drifted once (0.8.0 vs 0.7.0) and a
+#    memorygovfabric.__version__. They drifted once (0.8.0 vs 0.7.0) and a
 #    release is the worst place to find out.
 # 2. The full suite runs with nothing installed, and the wheel is installed
 #    clean and exercised, as in CI. A release is not cut from a red tree.
@@ -64,10 +64,10 @@ jobs:
           python - <<'EOF'
           import os, sys, tomllib
           sys.path.insert(0, "src")
-          import memgovfabric
+          import memorygovfabric
           tag = os.environ["GITHUB_REF_NAME"].removeprefix("v")
           declared = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
-          found = {"tag": tag, "pyproject": declared, "__version__": memgovfabric.__version__}
+          found = {"tag": tag, "pyproject": declared, "__version__": memorygovfabric.__version__}
           print(found)
           sys.exit(0 if len(set(found.values())) == 1 else 1)
           EOF
@@ -87,8 +87,8 @@ jobs:
           python -m venv /tmp/v
           /tmp/v/bin/pip install --quiet dist/*.whl
           cd /tmp
-          /tmp/v/bin/memgovfabric --db /tmp/r.db demo
-          /tmp/v/bin/memgovfabric --db /tmp/r.db doctor
+          /tmp/v/bin/memorygovfabric --db /tmp/r.db demo
+          /tmp/v/bin/memorygovfabric --db /tmp/r.db doctor
 
       - uses: actions/upload-artifact@v4
         with:
@@ -130,7 +130,7 @@ jobs:
           subject-path: "dist/*"
           sbom-path: sbom.spdx.json
 
-      - run: cp sbom.spdx.json dist/memgovfabric.spdx.json
+      - run: cp sbom.spdx.json dist/memorygovfabric.spdx.json
 
       - name: Create the release with the built artifacts
         env:

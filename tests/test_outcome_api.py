@@ -11,11 +11,11 @@ from pathlib import Path
 
 from benchmarks.outcome_arms import build_task
 from benchmarks.outcome_episode import ScriptedTeam
-from memgovfabric import MemoryFabric
-from memgovfabric_labs.outcome_typed.api import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric_labs.outcome_typed.api import (
     AUTHORITY_FIELDS, ERRORS, OutcomeAPI, OutcomeApiError, _diagnose, validate_request,
 )
-from memgovfabric_labs.outcome_typed.episode import AgentStep, HostOutcome
+from memorygovfabric_labs.outcome_typed.episode import AgentStep, HostOutcome
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "docs" / "schemas" / "outcome-api.v1.json").read_text())

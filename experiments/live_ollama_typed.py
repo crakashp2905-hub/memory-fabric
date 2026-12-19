@@ -32,14 +32,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.ollama_typed import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.ollama_typed import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
     OllamaMemoryAgent,
 )
-from memgovfabric.cli import configure_output
+from memorygovfabric.cli import configure_output
 
 from . import stats
 

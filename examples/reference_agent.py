@@ -21,8 +21,8 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule  # noqa: E402
 
 TRUE_LIMITS = {"P1": 30, "P2": 45}
 

@@ -7,10 +7,10 @@ import json
 import random
 from pathlib import Path
 
-from memgovfabric import events as ev
-from memgovfabric.estimators import IPSEstimator
-from memgovfabric.eventlog import EventLog
-from memgovfabric.projections import Projection
+from memorygovfabric import events as ev
+from memorygovfabric.estimators import IPSEstimator
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.projections import Projection
 
 EPISODES = 4_000
 SEED = 3_404

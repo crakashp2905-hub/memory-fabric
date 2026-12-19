@@ -1,4 +1,4 @@
-# MemGovFabric over MCP
+# MemoryGovFabric over MCP
 
 Give any MCP host — Claude Code, Claude Desktop, Cursor, and the rest — a
 governed memory: recall, write, flag disagreements, retract, and ask why a
@@ -6,7 +6,7 @@ memory exists. Adopting it means adding a server, not rewriting a memory
 layer.
 
 ```bash
-memgovfabric mcp --db ~/.memory/agent.db --agent-id my-agent --create
+memorygovfabric mcp --db ~/.memory/agent.db --agent-id my-agent --create
 ```
 
 ---
@@ -19,7 +19,7 @@ stdio. One server process is bound to **one agent and one store**.
 **Claude Code**
 
 ```bash
-claude mcp add memgovfabric -- memgovfabric mcp --db ~/.memory/agent.db --agent-id claude-code --create
+claude mcp add memorygovfabric -- memorygovfabric mcp --db ~/.memory/agent.db --agent-id claude-code --create
 ```
 
 **Claude Desktop** — `claude_desktop_config.json` · **Cursor** — `.cursor/mcp.json` · **any `.mcp.json`**
@@ -27,8 +27,8 @@ claude mcp add memgovfabric -- memgovfabric mcp --db ~/.memory/agent.db --agent-
 ```json
 {
   "mcpServers": {
-    "memgovfabric": {
-      "command": "memgovfabric",
+    "memorygovfabric": {
+      "command": "memorygovfabric",
       "args": ["mcp", "--db", "/absolute/path/agent.db",
                "--agent-id", "my-agent", "--create"]
     }

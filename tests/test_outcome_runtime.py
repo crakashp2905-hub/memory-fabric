@@ -6,7 +6,7 @@ import json
 import unittest
 from collections.abc import Mapping
 
-from memgovfabric_labs.outcome_typed import (
+from memorygovfabric_labs.outcome_typed import (
     AgentObservation, AgentStep, CounterfactualReplayReason,
     CounterfactualReplayStatus, ReplayBudget, ReplayLimits, RuntimeStatus, RuntimeTool,
     dispatch_counterfactual_replay, run_agent_json_loop, run_agent_loop,

@@ -10,10 +10,10 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.mcp import EXTENDED_TOOLS, McpServer
-from memgovfabric.branching import Branches
-from memgovfabric.sdk import agent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.mcp import EXTENDED_TOOLS, McpServer
+from memorygovfabric.branching import Branches
+from memorygovfabric.sdk import agent
 
 
 class Extended(unittest.TestCase):
@@ -52,7 +52,7 @@ class Extended(unittest.TestCase):
         self.assertTrue(all(s["admissible_now"] for s in explained["selected"]))
 
     def test_another_agents_receipt_is_not_readable(self) -> None:
-        from memgovfabric.context_receipt import build_context
+        from memorygovfabric.context_receipt import build_context
 
         rid = build_context(self.f, "other", "pump").receipt["receipt_id"]
         out, err = self.call("explain_context", receipt_id=rid)

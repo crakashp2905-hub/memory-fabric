@@ -12,10 +12,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.events import EventType  # noqa: E402
-from memgovfabric.model import LifecycleState  # noqa: E402
-from memgovfabric.consensus import support  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.events import EventType  # noqa: E402
+from memorygovfabric.model import LifecycleState  # noqa: E402
+from memorygovfabric.consensus import support  # noqa: E402
 
 JSON_PATH = ROOT / "research" / "results" / "n5-02-hypothesis-preservation.json"
 MD_PATH = ROOT / "research" / "results" / "n5-02-hypothesis-preservation.md"

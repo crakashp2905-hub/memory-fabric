@@ -198,7 +198,7 @@ def withholding(out: str, lme_path: str, limit: str = "60") -> int:
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(ROOT))
     from experiments import longmemeval_bench as lme
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     lme.DATA = Path(lme_path).parent
     lme.SPLITS["s"] = Path(lme_path).name

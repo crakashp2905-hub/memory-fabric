@@ -14,9 +14,9 @@ pip install ".[langchain]" langgraph
 from langchain_core.tools import tool
 from langgraph.prebuilt import create_react_agent
 
-from memgovfabric import MemoryFabric
-from memgovfabric.integrations.tools import FabricTools
-from memgovfabric.sdk import agent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.integrations.tools import FabricTools
+from memorygovfabric.sdk import agent
 
 fabric = MemoryFabric("memory/store.db")
 mem = FabricTools(agent(fabric, "planner"))
@@ -43,7 +43,7 @@ def remember(content: str) -> dict:
 ## A guarded action
 
 ```python
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
 gate = ActionGate(fabric, ActionPolicy(
     tools={"set_relief_valve": ToolRule("set_relief_valve")},
@@ -67,7 +67,7 @@ and the model reads why.
 
 ## Retrieval-augmented chains
 
-`memgovfabric.integrations.langchain.fabric_retriever(agent(fabric, "rag"))`
+`memorygovfabric.integrations.langchain.fabric_retriever(agent(fabric, "rag"))`
 is a LangChain retriever: same eligibility, same exposure log.
 
 ## Reproduce the graph contract

@@ -34,9 +34,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.context_map import estimate_tokens
-from memgovfabric.decay import DecayView, SummaryRejected
+from memorygovfabric import MemoryFabric
+from memorygovfabric.context_map import estimate_tokens
+from memorygovfabric.decay import DecayView, SummaryRejected
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "results" / "decay-view.json"
@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     arms = ("R", "oracle") if args.pilot else ARMS + (("M",) if args.model else ())
     client = None
     if args.model:
-        from memgovfabric.adapters.ollama import OllamaClient
+        from memorygovfabric.adapters.ollama import OllamaClient
 
         client = OllamaClient()
     runs = [run_seed(s, arms, args.budget, client, args.model or "") for s in seeds]

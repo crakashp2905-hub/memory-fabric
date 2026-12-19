@@ -8,18 +8,18 @@ import math
 import unittest
 from tempfile import TemporaryDirectory
 
-from memgovfabric import MemoryFabric
-from memgovfabric import certificates as certificate_codes
-from memgovfabric.actions_typed import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric import certificates as certificate_codes
+from memorygovfabric.actions_typed import (
     ALREADY_EXECUTED, REFUSED, UNCERTAIN, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memgovfabric_labs.outcome_typed import (
+from memorygovfabric_labs.outcome_typed import (
     AgentObservation, AgentStep, RECOVERY_ACTIONS, RecoveryAction, RecoveryCause,
     RecoveryEpisode, RecoveryFailureClass, RecoveryFeatureFlag, RecoveryLimits,
     RecoveryNextAction, RecoveryResolution, RecoveryStatus,
 )
-from memgovfabric.justification import JustificationKind, justification_context
-from memgovfabric.service import MemoryService
+from memorygovfabric.justification import JustificationKind, justification_context
+from memorygovfabric.service import MemoryService
 
 
 class TestVersionedOutcomeRequests(unittest.TestCase):

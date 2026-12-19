@@ -1,6 +1,6 @@
 # Local core build and dependency provenance
 
-The MemGovFabric core has no runtime dependencies. The repository commits
+The MemoryGovFabric core has no runtime dependencies. The repository commits
 `uv.lock`, which resolves the test and every declared optional extra. The lock
 contains exact versions and artifact hashes; `research/results/h5-01-dependency-provenance.json`
 records the resolved package inventory and lock digest.
@@ -13,7 +13,7 @@ reproduce them with the recorded Python, `build`, and `setuptools` versions:
 ```powershell
 $env:SOURCE_DATE_EPOCH = "0"
 python -m build --no-isolation --wheel --sdist --outdir dist
-python tools/normalize_sdist.py dist/memgovfabric-0.19.0.tar.gz
+python tools/normalize_sdist.py dist/memorygovfabric-0.19.0.tar.gz
 Remove-Item Env:SOURCE_DATE_EPOCH
 ```
 

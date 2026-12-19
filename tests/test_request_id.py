@@ -5,8 +5,8 @@ from __future__ import annotations
 import threading
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.request_id import HEADER, new_request_id, request_id_from
+from memorygovfabric import MemoryFabric
+from memorygovfabric.request_id import HEADER, new_request_id, request_id_from
 
 
 class Helper(unittest.TestCase):
@@ -38,7 +38,7 @@ def _get(port: int, path: str, method: str = "GET", supplied: str | None = None)
 
 class Dashboard(unittest.TestCase):
     def test_ids_are_echoed_on_success_and_on_errors(self) -> None:
-        from memgovfabric.observability.server import build_server
+        from memorygovfabric.observability.server import build_server
 
         fabric = MemoryFabric(":memory:")
         self.addCleanup(fabric.close)
@@ -71,8 +71,8 @@ class AgentApi(unittest.TestCase):
 class Gateway(unittest.TestCase):
     def test_ids_are_echoed(self) -> None:
         from tests.test_gateway_serving import _fabric
-        from memgovfabric.gateway import LocalSQLiteProvider, MemoryGateway
-        from memgovfabric.gateway.serving import GatewayApi, build_gateway_server
+        from memorygovfabric.gateway import LocalSQLiteProvider, MemoryGateway
+        from memorygovfabric.gateway.serving import GatewayApi, build_gateway_server
 
         fabric, _bot, _ops = _fabric()
         self.addCleanup(fabric.close)

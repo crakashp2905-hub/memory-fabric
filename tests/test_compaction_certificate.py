@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.compaction import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.compaction import (
     CompactionRefused,
     compact_session,
     verify_compaction_certificate,

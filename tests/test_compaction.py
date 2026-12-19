@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric, authority, correction, influence
-from memgovfabric.compaction import CompactionRefused, compact_session
-from memgovfabric.model import LifecycleState
+from memorygovfabric import MemoryFabric, authority, correction, influence
+from memorygovfabric.compaction import CompactionRefused, compact_session
+from memorygovfabric.model import LifecycleState
 
 
 class Session(unittest.TestCase):

@@ -34,27 +34,27 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Sequence
 
-from memgovfabric import (
+from memorygovfabric import (
     EpsilonGreedyPolicy,
     LifecycleState,
     MemoryFabric,
     MemoryType,
     TopKPolicy,
 )
-from memgovfabric.adapters.context import (
+from memorygovfabric.adapters.context import (
     CLOSE as CONTEXT_CLOSE,
     INJECTION_PREAMBLE,
     OPEN as CONTEXT_OPEN,
     MemoryBlock,
     build_context,
 )
-from memgovfabric.adapters.ollama import (
+from memorygovfabric.adapters.ollama import (
     OllamaClient,
     OllamaEmbedder,
     OllamaError,
 )
-from memgovfabric.cli import configure_output
-from memgovfabric.vectors import VectorIndex
+from memorygovfabric.cli import configure_output
+from memorygovfabric.vectors import VectorIndex
 
 from . import stats
 from . import depotworld as W

@@ -1,6 +1,6 @@
 # Control Center
 
-`memgovfabric --db STORE serve` starts the Control Center: one read-only web
+`memorygovfabric --db STORE serve` starts the Control Center: one read-only web
 page over the store. It shows what the CLI and SDK do; it changes nothing.
 Every view that would lead to a change prints the command that makes it,
 which needs an operator credential.
@@ -10,7 +10,7 @@ which needs an operator credential.
 | You want | Tab | Notes |
 |---|---|---|
 | Overview | Start here, Your impact | Setup progress, the guide, the frozen withholding reference (labelled as synthetic, not this store) |
-| Findings | Health scan | A `memgovfabric scan` report, with `serve --scan-report` |
+| Findings | Health scan | A `memorygovfabric scan` report, with `serve --scan-report` |
 | Incidents | Incidents, Blast radius | Lifecycle, waiting items, redacted export |
 | Graph | Knowledge map | Lineage and the agent knowledge map |
 | Decisions | Actions, Replay | Protected actions, receipts, reconciliation; decision replay |

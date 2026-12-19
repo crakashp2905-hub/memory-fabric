@@ -36,7 +36,7 @@ class Sbom(unittest.TestCase):
                 self.assertEqual(component["hashes"][0]["content"], sdist.split(":", 1)[1])
 
     def test_every_direct_extra_dependency_is_listed_under_its_extra(self) -> None:
-        extras = {c["name"]: {p["value"] for p in c["properties"] if p["name"] == "memgovfabric:extra"}
+        extras = {c["name"]: {p["value"] for p in c["properties"] if p["name"] == "memorygovfabric:extra"}
                   for c in self.bom["components"]}
         root = self.lock[sbom._norm(self.project["name"])]
         for extra, deps in root["optional-dependencies"].items():
@@ -65,14 +65,14 @@ class Sbom(unittest.TestCase):
 
     def test_provenance_names_the_wheel_by_digest_and_is_marked_unsigned(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            wheel = Path(tmp) / "memgovfabric-0-py3-none-any.whl"
+            wheel = Path(tmp) / "memorygovfabric-0-py3-none-any.whl"
             wheel.write_bytes(b"not really a wheel")
             statement = sbom.provenance([wheel], command="x", commit="a" * 40, dirty=False,
                                         started="2026-01-01T00:00:00Z")
         self.assertEqual(statement["subject"][0]["digest"]["sha256"],
                          sbom.hashlib.sha256(b"not really a wheel").hexdigest())
         meta = statement["predicate"]["runDetails"]["metadata"]
-        self.assertIs(meta["memgovfabric:signed"], False)
+        self.assertIs(meta["memorygovfabric:signed"], False)
         self.assertEqual(statement["predicate"]["buildDefinition"]["resolvedDependencies"][0]
                          ["digest"]["gitCommit"], "a" * 40)
         json.dumps(statement)

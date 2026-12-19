@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from memgovfabric_labs.causal_replay.tempfiles import temporary_workspace
+from memorygovfabric_labs.causal_replay.tempfiles import temporary_workspace
 
 
 def run(timeout_seconds: float = 0.1) -> dict[str, Any]:

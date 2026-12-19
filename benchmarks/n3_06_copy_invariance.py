@@ -9,11 +9,11 @@ import math
 from collections.abc import Callable
 from pathlib import Path
 
-from memgovfabric import events as ev
-from memgovfabric.estimators import IPSEstimator
-from memgovfabric.eventlog import EventLog
-from memgovfabric.model import Memory, MemoryType, Provenance
-from memgovfabric.projections import Projection
+from memorygovfabric import events as ev
+from memorygovfabric.estimators import IPSEstimator
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.model import Memory, MemoryType, Provenance
+from memorygovfabric.projections import Projection
 
 COPY_COUNTS = (0, 1, 2, 4, 8)
 TOLERANCE = 1e-12

@@ -1,10 +1,10 @@
 # OAuth 2.0 / OpenID Connect for the agent API
 
-MemGovFabric can act as an OAuth 2.0 resource server for JWT access tokens.
+MemoryGovFabric can act as an OAuth 2.0 resource server for JWT access tokens.
 This is optional; the existing locally issued credentials continue to work.
 
 ```console
-pip install "memgovfabric[oauth]"
+pip install "memorygovfabric[oauth]"
 ```
 
 Create a server-only `oidc.json`:
@@ -15,7 +15,7 @@ Create a server-only `oidc.json`:
   "audience": "https://memory.example.com/",
   "jwks_uri": "https://id.example.com/.well-known/jwks.json",
   "algorithms": ["RS256"],
-  "required_scopes": ["memgovfabric"],
+  "required_scopes": ["memorygovfabric"],
   "leeway_seconds": 30,
   "subjects": {"00u-provider-subject": "research-agent"}
 }
@@ -23,10 +23,10 @@ Create a server-only `oidc.json`:
 
 The mapped agent must also exist in `--agents-file`; that server-side file is
 the authority for tenant and roles. Token `roles`, `groups`, `tenant`, and
-`entitlements` claims never grant MemGovFabric permissions.
+`entitlements` claims never grant MemoryGovFabric permissions.
 
 ```console
-memgovfabric --db fabric.db agent-api --agents-file agents.txt \
+memorygovfabric --db fabric.db agent-api --agents-file agents.txt \
   --oidc-config oidc.json --host 127.0.0.1
 ```
 
@@ -38,6 +38,6 @@ Local whole-agent revocation applies on the next request. Individual OAuth
 token revocation remains the identity provider's responsibility, so deployments
 should use short access-token lifetimes and provider-side revocation.
 
-MemGovFabric validates access tokens; it does not issue them. Authorization
+MemoryGovFabric validates access tokens; it does not issue them. Authorization
 Code + PKCE, client credentials, device flow, consent, and MFA belong at the
 configured identity provider.

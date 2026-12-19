@@ -7,8 +7,8 @@ from unittest.mock import patch
 import pytest
 
 from benchmarks.outcome_agents import InvalidModelStep, OllamaOutcomePlanner
-from memgovfabric_labs.outcome_protocol.observations import AgentObservation
-from memgovfabric.adapters.ollama import OllamaClient
+from memorygovfabric_labs.outcome_protocol.observations import AgentObservation
+from memorygovfabric.adapters.ollama import OllamaClient
 
 
 class StubOllama:

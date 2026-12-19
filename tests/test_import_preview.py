@@ -6,9 +6,9 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric.docsource import import_document
-from memgovfabric.import_preview import plan_batch, apply_batch
+from memorygovfabric import MemoryFabric
+from memorygovfabric.docsource import import_document
+from memorygovfabric.import_preview import plan_batch, apply_batch
 
 
 def doc(identity="guide", text="Unit P1 limit is 10 bar.", version="1"):
@@ -24,7 +24,7 @@ class ImportPreview(unittest.TestCase):
             initial.close()
             source = Path(directory) / "batch.json"
             source.write_text(json.dumps([doc("one"), doc("two")]), encoding="utf-8")
-            command = [sys.executable, "-m", "memgovfabric", "--db", str(database),
+            command = [sys.executable, "-m", "memorygovfabric", "--db", str(database),
                        "--json", "import-docs", str(source), "--batch"]
             preview = subprocess.run(command + ["--dry-run"], capture_output=True, text=True)
             self.assertEqual(preview.returncode, 0, preview.stderr)
@@ -42,7 +42,7 @@ class ImportPreview(unittest.TestCase):
 
     def test_preview_is_read_only_and_reports_potential_downstream_impact(self):
         initial = import_document(self.f, doc(), activate=True)
-        from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
         gate = ActionGate(self.f, ActionPolicy(tools={"inspect": ToolRule("inspect")},
             grants={"reader": frozenset({"inspect"})}, approvers=frozenset({"reviewer"})))
         self.f.elevate(initial.added[0], approver="reviewer", reason="checked source")
@@ -68,7 +68,7 @@ class ImportPreview(unittest.TestCase):
         self.assertEqual(self.f.log.head_seq, head)
 
     def test_partial_batch_failure_rolls_back_log_and_projection_then_retry_is_idempotent(self):
-        from memgovfabric import import_preview
+        from memorygovfabric import import_preview
         original = import_preview.import_document
         calls = 0
 

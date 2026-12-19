@@ -30,11 +30,11 @@ from experiments.n6_03_router_comparison import (  # noqa: E402
     _features,
     _score,
 )
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.compaction import compact_session  # noqa: E402
-from memgovfabric.decision_router import route_system  # noqa: E402
-from memgovfabric.model import LifecycleState  # noqa: E402
-from memgovfabric.summary_dependencies import (  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.compaction import compact_session  # noqa: E402
+from memorygovfabric.decision_router import route_system  # noqa: E402
+from memorygovfabric.model import LifecycleState  # noqa: E402
+from memorygovfabric.summary_dependencies import (  # noqa: E402
     DependencyMapRefused,
     verify_stored_dependency_map,
 )

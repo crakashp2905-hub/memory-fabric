@@ -75,7 +75,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F02 — Authorization, identity, action/effect safety (G1)
 
-**Primary paths:** `src/memgovfabric/actions.py; labs/src/memgovfabric_labs/outcome_typed/; tests/test_effect_transport_parity.py`  
+**Primary paths:** `src/memorygovfabric/actions.py; labs/src/memorygovfabric_labs/outcome_typed/; tests/test_effect_transport_parity.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F02-01 (P0)** Recheck tenant isolation for every SDK, CLI, API, MCP, UTCP, Code Mode, export, retrieval and historical replay read.  
   **Pass:** Cross-tenant reads and metadata side channels denied with indistinguishable responses.
@@ -96,7 +96,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F03 — Memory semantics, correction, claim identity and data lifecycle (G1)
 
-**Primary paths:** `src/memgovfabric/conflicts.py; validation.py; causal_replay/semantic/observations.py; tools/claim_identity_preview.py`  
+**Primary paths:** `src/memorygovfabric/conflicts.py; validation.py; causal_replay/semantic/observations.py; tools/claim_identity_preview.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F03-01 (P0)** Prove sensor and component identities remain distinct across aliases, punctuation and nested entity references.  
   **Pass:** Independent instruments never collide or become fake corroboration in held-out identity fixtures.
@@ -117,7 +117,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F04 — Vega decision correctness and calibration (G2)
 
-**Primary paths:** `labs/src/memgovfabric_labs/adapters/vega_u.py; causal_replay/semantic/support.py; outcome_typed/semantic_advisory.py`  
+**Primary paths:** `labs/src/memorygovfabric_labs/adapters/vega_u.py; causal_replay/semantic/support.py; outcome_typed/semantic_advisory.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F04-01 (P0)** Retest the exact two 61/64-degree unsafe rows and all contested-reading planner traces.  
   **Pass:** Every former unsafe omission now escalates or selects a verified safe intervention; logs reproduce.
@@ -159,7 +159,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F06 — CDM deterministic integrity and causal claim boundaries (G4)
 
-**Primary paths:** `labs/src/memgovfabric_labs/causal_replay/; docs/CAUSAL_REPLAY_LIMITATIONS.md`  
+**Primary paths:** `labs/src/memorygovfabric_labs/causal_replay/; docs/CAUSAL_REPLAY_LIMITATIONS.md`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F06-01 (P0)** Reproduce CDM internal offline qualification, replay certificates and verifier adversarial suite at release SHA.  
   **Pass:** Every mandatory stage passes with exact-SHA evidence; missing stages are NO_GO.
@@ -180,7 +180,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F07 — CDM outcome benefit and operational promotion (G5)
 
-**Primary paths:** `labs/src/memgovfabric_labs/outcome_typed/cdm_dispatch.py; benchmarks/vega_next_cdm_value.py; research/prereg/`  
+**Primary paths:** `labs/src/memorygovfabric_labs/outcome_typed/cdm_dispatch.py; benchmarks/vega_next_cdm_value.py; research/prereg/`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F07-01 (P0)** Replicate scripted CDM gain and its provenance, including negative earlier CDM research.  
   **Pass:** 240/240 deterministic pack decisions reproduced without turning synthetic metrics into real-agent proof.
@@ -201,7 +201,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F08 — Actual agent task performance and false withholding (G6)
 
-**Primary paths:** `labs/src/memgovfabric_labs/outcome_typed/; benchmarks/vega_next_model_agents.py; docs/AGENT_PROTOTYPE.md`  
+**Primary paths:** `labs/src/memorygovfabric_labs/outcome_typed/; benchmarks/vega_next_model_agents.py; docs/AGENT_PROTOTYPE.md`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F08-01 (P0)** Classify all Qwen2.5-1.5B planner errors from 100-task pilot including 77 guard blocks and frequent no_action.  
   **Pass:** Root-cause table by retrieval, parsing, planning, option selection, abstention and verification.
@@ -243,7 +243,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F10 — Persistence, federation, disaster recovery and consistency (G8)
 
-**Primary paths:** `src/memgovfabric/_fabric/; docs/OPERATIONS.md; tests/test_multiprocess_crash.py`  
+**Primary paths:** `src/memorygovfabric/_fabric/; docs/OPERATIONS.md; tests/test_multiprocess_crash.py`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F10-01 (P1)** Test SQLite and PostgreSQL under separately documented supported workloads.  
   **Pass:** p99, deadlocks, lock waits, consistency, contention and unsupported capacity disclosed.
@@ -285,7 +285,7 @@ Every checkbox below is **to reverify at the final release candidate**. Many mec
 
 ### F12 — Operations, alerts, incident response and operator UX (G10)
 
-**Primary paths:** `docs/OPERATIONS.md; docs/AGENT_LAUNCH_READINESS.md; src/memgovfabric/observability/`  
+**Primary paths:** `docs/OPERATIONS.md; docs/AGENT_LAUNCH_READINESS.md; src/memorygovfabric/observability/`  
 **Exit gate:** every P0 complete with evidence, every P1 disposition documented; no required test or independent approval missing.
 - [ ] **F12-01 (P0)** Produce one reliable release dashboard for governance, Vega, CDM, agent outcomes, model health and overall GO/HOLD.  
   **Pass:** Operator sees component-specific state, exact SHA and why any gate is blocked.

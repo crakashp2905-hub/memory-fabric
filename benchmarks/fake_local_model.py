@@ -17,7 +17,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
-from memgovfabric_labs.outcome_typed.observations import AgentObservation
+from memorygovfabric_labs.outcome_typed.observations import AgentObservation
 
 from .outcome_episode import ScriptedTeam
 

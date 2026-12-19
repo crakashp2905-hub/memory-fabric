@@ -7,14 +7,14 @@ import unittest
 import itertools
 import random
 
-from memgovfabric_labs.causal_replay.attribution import (assess_source_roots, compare_effect, distributional_effect,
+from memorygovfabric_labs.causal_replay.attribution import (assess_source_roots, compare_effect, distributional_effect,
     measure_computation,
     exhaustive_shapley,
     paired_bootstrap_interval, paired_common_random_estimate, pairwise_interaction_screen,
     prune_candidates_by_lineage, sampled_shapley,
     total_variation, wilson_interval)
-from memgovfabric_labs.causal_replay.verifier import VerificationResult
-from memgovfabric_labs.causal_replay.types import CDMError
+from memorygovfabric_labs.causal_replay.verifier import VerificationResult
+from memorygovfabric_labs.causal_replay.types import CDMError
 
 
 class TestAttribution(unittest.TestCase):

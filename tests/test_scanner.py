@@ -20,13 +20,13 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.scanner import SourceError, open_adapter, scan
-from memgovfabric.scanner import report as fmt
-from memgovfabric.scanner import triage
-from memgovfabric.scanner.contract import Mapping_, Page
-from memgovfabric.scanner.fixtures import MAPPING, NOW_MS, build, evaluate, write
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.scanner import SourceError, open_adapter, scan
+from memorygovfabric.scanner import report as fmt
+from memorygovfabric.scanner import triage
+from memorygovfabric.scanner.contract import Mapping_, Page
+from memorygovfabric.scanner.fixtures import MAPPING, NOW_MS, build, evaluate, write
 
 DETERMINISTIC = ("MF-PROV-001", "MF-TIME-001", "MF-LIFE-001", "MF-LIFE-002", "MF-LIFE-003",
                  "MF-POL-001", "MF-POL-002", "MF-REF-001", "MF-ORIG-001", "MF-STALE-001",
@@ -293,7 +293,7 @@ class ResumeAndIncremental(_Fixture):
         self.assertEqual(spilled["completeness"]["findings_in_report"], 7)
 
     def test_failing_findings_beyond_a_spilled_report_still_fail_the_scan(self) -> None:
-        from memgovfabric.scanner.cli import _exit_code
+        from memorygovfabric.scanner.cli import _exit_code
 
         spilled = self.run_scan(spill=self.dir / "spill", report_findings=1)
         # Only a critical finding is in the report; the window hides the rest, and
@@ -404,7 +404,7 @@ class Native(unittest.TestCase):
         self.assertIn("unknown, not safe", rules["MF-COV-002"]["summary"])
 
     def _store_with_decisions(self, db: str) -> tuple[str, str]:
-        from memgovfabric.decision_records import (DecisionEdge, DecisionLedger,
+        from memorygovfabric.decision_records import (DecisionEdge, DecisionLedger,
                                                     DecisionOption, DecisionRecord,
                                                     EvidenceVersion)
 
@@ -613,7 +613,7 @@ class HostileImports(unittest.TestCase):
         self.assertEqual(done["records_read"], 2)
 
     def test_an_oversized_row_is_reported_without_being_parsed(self) -> None:
-        from memgovfabric.scanner import adapters
+        from memorygovfabric.scanner import adapters
 
         original = adapters.MAX_ROW_BYTES
         adapters.MAX_ROW_BYTES = 256

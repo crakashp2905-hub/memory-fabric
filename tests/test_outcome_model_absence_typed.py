@@ -20,9 +20,9 @@ from benchmarks.outcome_report_typed import (
     RealAgentStatus,
     run_real_agent_gate,
 )
-from memgovfabric.adapters.ollama_typed import CallRecord, OllamaClient, OllamaError
-from memgovfabric_labs.outcome_typed import AgentObservation, AgentStep
-from memgovfabric_labs.outcome_typed.observations import SCHEMA_ID
+from memorygovfabric.adapters.ollama_typed import CallRecord, OllamaClient, OllamaError
+from memorygovfabric_labs.outcome_typed import AgentObservation, AgentStep
+from memorygovfabric_labs.outcome_typed.observations import SCHEMA_ID
 from tools.agent_outcome_gate_typed import local_model_evidence_result
 
 
@@ -55,7 +55,7 @@ class TestOutcomeModelAbsence(unittest.TestCase):
         client.add_sink(lambda *args: sink_calls.append(args))
         with patch.object(urllib.request.OpenerDirector, "open", side_effect=AssertionError(
                 "offline mode attempted network access")) as network_open:
-            with patch("memgovfabric.adapters.ollama_typed.urllib.request.urlopen",
+            with patch("memorygovfabric.adapters.ollama_typed.urllib.request.urlopen",
                        side_effect=AssertionError("offline mode used urlopen")) as urlopen:
                 with self.assertRaises(OllamaError):
                     client.available()
@@ -367,7 +367,7 @@ class TestOutcomeModelAbsence(unittest.TestCase):
         adapter = OllamaAgentAdapter("observer", model="qwen2.5:1.5b", client=client)
         with patch.object(client, "model_metadata",
                           return_value=self._metadata("qwen2.5:1.5b")):
-            with patch("memgovfabric.adapters.ollama_typed.time.sleep"):
+            with patch("memorygovfabric.adapters.ollama_typed.time.sleep"):
                 with patch.object(client._opener, "open",
                                   side_effect=urllib.error.URLError("offline")):
                     report = run_real_agent_gate(adapter, self.observation)

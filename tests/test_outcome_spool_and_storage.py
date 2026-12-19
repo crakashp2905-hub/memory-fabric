@@ -5,7 +5,7 @@ from __future__ import annotations
 import threading
 import unittest
 
-from memgovfabric_labs.outcome_typed.spool import DEAD, DONE, READY, JobSpool, SpoolFull
+from memorygovfabric_labs.outcome_typed.spool import DEAD, DONE, READY, JobSpool, SpoolFull
 
 
 class Spool(unittest.TestCase):

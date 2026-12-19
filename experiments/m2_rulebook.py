@@ -75,7 +75,7 @@ class Store:
     """One world's memories in a fresh store, for retrieval."""
 
     def __init__(self, w: dict[str, Any]) -> None:
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         self.fab = MemoryFabric(":memory:", auto_activate=True)
         self.w = w
@@ -83,7 +83,7 @@ class Store:
             self.fab.remember("staff", m["text"], scope="team", context=m["context"])
 
     def notes(self, question: str, objective: Any = None) -> list[Any]:
-        from memgovfabric.objective import sanity
+        from memorygovfabric.objective import sanity
 
         if objective is not None and (not (objective.include or objective.exclude) or sanity(
                 objective, [m["context"] for m in self.w["memories"]])):
@@ -122,7 +122,7 @@ def misses_text(results: list[dict[str, Any]]) -> str:
 
 def reflect_rules(client: Any, model: str, cache: Any, current: Any,
                   results: list[dict[str, Any]]) -> Any:
-    from memgovfabric.objective import SCHEMA, MemoryObjective, validate
+    from memorygovfabric.objective import SCHEMA, MemoryObjective, validate
 
     described = "\n".join(f"- {k}: one of {sorted(map(str, v))}" for k, v in sorted(FIELDS.items()))
     system = REFLECT.format(fields=described)
@@ -163,8 +163,8 @@ def rules_prompt(objective: Any) -> str:
 
 
 def run_seed(seed: int, client: Any, model: str, cache: Any) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.rulebook import Rulebook
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.rulebook import Rulebook
 
     rng = random.Random(seed)
     test_world = world(seed)
@@ -264,7 +264,7 @@ def analyse(seeds: list[dict[str, Any]]) -> dict[str, Any]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     from experiments.g4_labnet import Cache
-    from memgovfabric.adapters.ollama import OllamaClient
+    from memorygovfabric.adapters.ollama import OllamaClient
 
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--split", choices=sorted(SPLITS), default="dev")

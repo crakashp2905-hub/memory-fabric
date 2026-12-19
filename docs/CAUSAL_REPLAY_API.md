@@ -1,7 +1,7 @@
 # Causal replay API (experimental proposal)
 
 The v1 facade is additive and opt-in. It uses only the Python standard
-library and existing MemGovFabric APIs. No network access, model call, external
+library and existing MemoryGovFabric APIs. No network access, model call, external
 tool execution, or database schema change is required.
 
 ## Contract
@@ -125,7 +125,7 @@ is refused:
 
 ```python
 import json
-from memgovfabric_labs.causal_replay.types import DecisionRecord, parse_record, serialize_record
+from memorygovfabric_labs.causal_replay.types import DecisionRecord, parse_record, serialize_record
 
 record = parse_record(DecisionRecord, json.loads(example_json))
 assert parse_record(DecisionRecord, serialize_record(record)) == record
@@ -179,7 +179,7 @@ python -m benchmarks.cdm_trace_world --seed 20261108
 
 These commands use the checked-out source and Python standard library. The
 battery example is synthetic and does not connect to a physical device. For
-the normal memory loop, see [How to use MemGovFabric](HOW_TO_USE_MEMGOVFABRIC.md).
+the normal memory loop, see [How to use MemoryGovFabric](HOW_TO_USE_MEMORYGOVFABRIC.md).
 
 ## Stable refusal codes
 
@@ -217,7 +217,7 @@ memory/action records. Existing stores open without CDM configuration.
 
 Existing event logs remain readable because the new decision event is additive
 and projections skip unknown event types. Existing clients can continue using
-the regular MemGovFabric APIs unchanged. Consumers that opt into CDM should
+the regular MemoryGovFabric APIs unchanged. Consumers that opt into CDM should
 parse only the current compatible schema major/minor and handle
 `UNAUTHORIZED`, `ERASED`, `BUDGET_EXCEEDED`, `TRACE_INCOMPLETE`, and
 `NON_REPLAYABLE` as whole-operation refusals; they must not retry with broader

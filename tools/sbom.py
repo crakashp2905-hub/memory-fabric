@@ -88,8 +88,8 @@ def sbom(lock_path: Path | None = None, pyproject: Path | None = None, *,
             "name": name, "version": pkg["version"], "purl": f"pkg:pypi/{name}@{pkg['version']}",
             "scope": "required" if name in required else "optional",
             "hashes": hashes,
-            "properties": [{"name": "memgovfabric:extra", "value": e} for e in extras]
-            + [{"name": "memgovfabric:locked-wheels",
+            "properties": [{"name": "memorygovfabric:extra", "value": e} for e in extras]
+            + [{"name": "memorygovfabric:locked-wheels",
                 "value": str(len(pkg.get("wheels", [])))}],
         })
     main_component: dict[str, Any] = {
@@ -101,7 +101,7 @@ def sbom(lock_path: Path | None = None, pyproject: Path | None = None, *,
     return {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
             "metadata": {"timestamp": timestamp or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                          "component": main_component,
-                         "properties": [{"name": "memgovfabric:source", "value": "uv.lock"}]},
+                         "properties": [{"name": "memorygovfabric:source", "value": "uv.lock"}]},
             "components": components}
 
 
@@ -139,8 +139,8 @@ def provenance(wheels: list[Path], *, command: str, commit: str | None = None,
             "runDetails": {"builder": {"id": "unsigned-local-or-ci"},
                            "metadata": {"startedOn": started or time.strftime(
                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                        "memgovfabric:tree-dirty": dirty,
-                                        "memgovfabric:signed": False}},
+                                        "memorygovfabric:tree-dirty": dirty,
+                                        "memorygovfabric:signed": False}},
         },
     }
 

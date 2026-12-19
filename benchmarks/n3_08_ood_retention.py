@@ -9,11 +9,11 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import events as ev
-from memgovfabric.estimators import IPSEstimator, NaiveUsageEstimator
-from memgovfabric.eventlog import EventLog
-from memgovfabric.model import Memory, MemoryType, Provenance
-from memgovfabric.projections import Projection
+from memorygovfabric import events as ev
+from memorygovfabric.estimators import IPSEstimator, NaiveUsageEstimator
+from memorygovfabric.eventlog import EventLog
+from memorygovfabric.model import Memory, MemoryType, Provenance
+from memorygovfabric.projections import Projection
 from experiments.stats import bootstrap_ci, mean
 
 SEEDS = tuple(range(10))

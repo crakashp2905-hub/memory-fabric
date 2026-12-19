@@ -29,9 +29,9 @@ import sys
 import time
 from typing import Any, Mapping, Sequence
 
-from memgovfabric_labs.causal_replay.semantic import packets
-from memgovfabric_labs.causal_replay.semantic.advice import Advisor, Question
-from memgovfabric_labs.causal_replay.semantic.support import exact_guard
+from memorygovfabric_labs.causal_replay.semantic import packets
+from memorygovfabric_labs.causal_replay.semantic.advice import Advisor, Question
+from memorygovfabric_labs.causal_replay.semantic.support import exact_guard
 
 from . import vega_cdm_worlds as worlds
 
@@ -227,10 +227,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     advisor: Advisor | None
     if args.advisor == "vega":
-        from memgovfabric_labs.adapters.vega_u import VegaClient
+        from memorygovfabric_labs.adapters.vega_u import VegaClient
         advisor, level = VegaClient(args.vega_url), "VEGA_MODEL_DEVELOPMENT"
     elif args.advisor == "scripted":
-        from memgovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+        from memorygovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
         advisor, level = ScriptedAdvisor(), "SCRIPTED"
     else:
         advisor, level = None, "NO_ADVISOR"

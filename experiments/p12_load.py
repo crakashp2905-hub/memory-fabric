@@ -52,8 +52,8 @@ def _pct(values: Sequence[float], q: float) -> float:
 
 
 def _worker(url: str, agent: str, ops: int, seed: int, barrier: Any, out: Any) -> None:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
 
     rng = random.Random(seed)
     records: list[tuple[str, float, str]] = []
@@ -92,7 +92,7 @@ def _worker(url: str, agent: str, ops: int, seed: int, barrier: Any, out: Any) -
 
 
 def _prepare(backend: str, base_url: str | None) -> tuple[str, Any]:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     if backend == "sqlite":
         tmp = tempfile.TemporaryDirectory()

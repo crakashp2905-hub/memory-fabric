@@ -13,7 +13,7 @@ selection differs:
 ``full_context``     every memory, newest first, until the character budget is full
                      (no item cap: it is the character-budgeted "show everything" arm)
 ``summary``          a first-party summary: the latest statement per subject
-``governed``         MemGovFabric governed retrieval (withdrawn memories excluded)
+``governed``         MemoryGovFabric governed retrieval (withdrawn memories excluded)
 
 These are first-party implementations written for this harness, not
 reproductions of any published system. The report records the items and
@@ -36,7 +36,7 @@ NUMBER = re.compile(r"reading is (\d+)")
 
 
 def world(seed: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
+    from memorygovfabric import MemoryFabric
 
     fabric = MemoryFabric(":memory:", auto_activate=True)
     initial, corrected = 40 + seed, 60 + seed

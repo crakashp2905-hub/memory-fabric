@@ -7,20 +7,20 @@ import json
 import pickle
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions_typed import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions_typed import (
     ActionDecision, ActionExecution, ActionGate, ActionPolicy, ActionRequest, ToolRule,
 )
-from memgovfabric.certificates import (
+from memorygovfabric.certificates import (
     EVIDENCE_NOT_FOUND, INSUFFICIENT_INDEPENDENT_SUPPORT,
 )
-from memgovfabric_labs.outcome_typed.observations import (
+from memorygovfabric_labs.outcome_typed.observations import (
     AgentObservation,
     AgentStep,
     EvaluatorCapability,
     OracleTask,
 )
-from memgovfabric_labs.outcome_typed.outcomes import (
+from memorygovfabric_labs.outcome_typed.outcomes import (
     EpisodeAudit,
     EffectRecord,
     TerminalObjective,

@@ -18,8 +18,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from experiments import longmemeval_bench as lme  # noqa: E402
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.navigation import navigate  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.navigation import navigate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 K = 10

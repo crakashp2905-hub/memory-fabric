@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from memgovfabric.adapters.ollama import DEFAULT_HOST, OllamaClient, OllamaError  # noqa: E402
+from memorygovfabric.adapters.ollama import DEFAULT_HOST, OllamaClient, OllamaError  # noqa: E402
 
 SCHEMA_ID = "memory-fabric.model-preflight.v1"
 EXIT_AVAILABLE, EXIT_ERROR, EXIT_NOT_RUN = 0, 1, 3

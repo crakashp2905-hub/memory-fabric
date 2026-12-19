@@ -19,10 +19,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric, policy_code, presets
-from memgovfabric.actions import (ALLOWED, GRANT_MISMATCH, TOOL_NOT_GRANTED, ActionGate,
+from memorygovfabric import MemoryFabric, policy_code, presets
+from memorygovfabric.actions import (ALLOWED, GRANT_MISMATCH, TOOL_NOT_GRANTED, ActionGate,
                                    ActionPolicy, ActionRequest, ToolRule)
-from memgovfabric.policy_code import (AMBIGUOUS_PRECEDENCE, EXPIRED, INVALID_DURATION,
+from memorygovfabric.policy_code import (AMBIGUOUS_PRECEDENCE, EXPIRED, INVALID_DURATION,
                                        INVALID_TYPE, INVALID_VALUE, LOOSENING_NOT_ACKNOWLEDGED,
                                        MALFORMED, NO_ACTIVE_POLICY, NOT_APPROVED,
                                        SELF_APPROVAL, SIGNATURE_INVALID, UNDEFINED_TOOL,
@@ -382,7 +382,7 @@ if __name__ == "__main__":
 
 
 class CommandLine(unittest.TestCase):
-    """`memgovfabric policy ...` drives the same registry, and refuses with codes."""
+    """`memorygovfabric policy ...` drives the same registry, and refuses with codes."""
 
     def setUp(self) -> None:
         self.dir = Path(tempfile.mkdtemp())
@@ -402,7 +402,7 @@ class CommandLine(unittest.TestCase):
                 os.environ[k] = v
 
     def run_cli(self, *argv: str) -> tuple[int, object]:
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -463,7 +463,7 @@ class DashboardView(unittest.TestCase):
                 os.environ[key] = value
 
     def test_the_route_and_the_tab(self) -> None:
-        from memgovfabric.observability.server import Api
+        from memorygovfabric.observability.server import Api
 
         fabric = MemoryFabric(str(self.dir / "store.db"))
         self.addCleanup(fabric.close)
@@ -486,7 +486,7 @@ class DashboardView(unittest.TestCase):
         self.assertEqual(len(view["proposals"]), 1)
         self.assertFalse(view["proposals"][0]["loosens"])
         self.assertEqual(view["pending_grants"], [])
-        html = (Path(__file__).resolve().parents[1] / "src" / "memgovfabric" / "observability"
+        html = (Path(__file__).resolve().parents[1] / "src" / "memorygovfabric" / "observability"
                 / "static" / "dashboard.html").read_text(encoding="utf-8")
         for needle in ('id="tab-policies"', 'data-capability="policy.code"',
                        "policies: loadPolicies", '"/api/policies"'):

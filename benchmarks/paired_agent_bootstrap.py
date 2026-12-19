@@ -124,7 +124,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
         "split_identity": {"name": "registered matched-agent v1 seeds",
                             "seeds": list(SEEDS), "agent_count": AGENT_COUNT,
                             "task_cases": task_ids},
-        "method": {"estimand": "mean per-task success-rate difference (MemGovFabric minus baseline)",
+        "method": {"estimand": "mean per-task success-rate difference (MemoryGovFabric minus baseline)",
                    "interval": "paired percentile bootstrap, 95%",
                    "resamples": RESAMPLES, "seed": BOOTSTRAP_SEED,
                    "primary_outcome": PRIMARY_OUTCOME,

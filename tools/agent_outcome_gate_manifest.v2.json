@@ -20,7 +20,7 @@
       "required_for_scripted_qualification": true,
       "command": [
         "python", "-m", "ruff", "check",
-        "memgovfabric/agent_outcomes",
+        "memorygovfabric/agent_outcomes",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_recovery.py",
         "benchmarks/outcome_worlds.py",
@@ -36,7 +36,7 @@
       "required_for_scripted_qualification": true,
       "command": [
         "python", "-m", "mypy",
-        "memgovfabric/agent_outcomes",
+        "memorygovfabric/agent_outcomes",
         "benchmarks/outcome_report.py",
         "benchmarks/outcome_recovery.py",
         "benchmarks/outcome_worlds.py",

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric, skills
-from memgovfabric.actions import ActionPolicy, ToolRule
+from memorygovfabric import LifecycleState, MemoryFabric, skills
+from memorygovfabric.actions import ActionPolicy, ToolRule
 
 
 class Skills(unittest.TestCase):

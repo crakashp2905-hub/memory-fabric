@@ -1,4 +1,4 @@
-# MemGovFabric 0.19.0 — release notes
+# MemoryGovFabric 0.19.0 — release notes
 
 **Not yet tagged.** These notes describe source version 0.19.0 on `main`,
 where the full suite, CI on every job of the exact commit, `twine check
@@ -11,27 +11,27 @@ since v0.11.0 is listed in the [CHANGELOG](../CHANGELOG.md).
 
 ## Upgrading from v0.11.0
 
-1. **Take a backup first**: `memgovfabric --db <store> backup <file>
+1. **Take a backup first**: `memorygovfabric --db <store> backup <file>
    --with-keys`. It is the only way back past a schema version.
 2. **The package namespace changed** (breaking for callers, not for stores).
    Imports, the command and environment variables all moved to
-   `memgovfabric` / `memgovfabric` / `MEMORY_FABRIC_*`, and no aliases ship.
+   `memorygovfabric` / `memorygovfabric` / `MEMORY_FABRIC_*`, and no aliases ship.
    Follow [MIGRATING_TO_MEMORY_FABRIC.md](MIGRATING_TO_MEMORY_FABRIC.md),
-   then re-register MCP clients with `memgovfabric connect <tool>`.
+   then re-register MCP clients with `memorygovfabric connect <tool>`.
 3. **Stores upgrade on open.** Schema 0.12.0 through 0.19.0 are additive or
    replayed from the log on open; read the rows you cross in
    [MIGRATION.md](MIGRATION.md). 0.12.0 is the one with a behaviour change:
    servers start the background manager, and protected tools refuse evidence
    below `unverified` authority unless the rule says otherwise.
-4. Run `memgovfabric --db <store> doctor` before production use.
+4. Run `memorygovfabric --db <store> doctor` before production use.
 
 ## New since v0.11.0
 
-- **The Memory Control Center** (`memgovfabric sandbox`, or `serve` for a real store): the
+- **The Memory Control Center** (`memorygovfabric sandbox`, or `serve` for a real store): the
   story of each fact, a knowledge map, replay, agents, actions and their
   evidence, review, lifecycle and security posture, all read from the log.
-- **A sixty-second tour** (`memgovfabric tour`) and one-command setup
-  (`memgovfabric init`, `memgovfabric connect <tool>` for ten MCP clients).
+- **A sixty-second tour** (`memorygovfabric tour`) and one-command setup
+  (`memorygovfabric init`, `memorygovfabric connect <tool>` for ten MCP clients).
 - **The background memory manager**: retraction delivery, notices,
   retention, contradiction scans and integrity checkpoints.
 - **Origin-bound authority and exact-action grants**: untrusted content cannot
@@ -47,7 +47,7 @@ since v0.11.0 is listed in the [CHANGELOG](../CHANGELOG.md).
 - **Federation across machines**, PostgreSQL for several writers, and a Helm
   chart.
 - **Optional packages**, versioned separately and not needed by the core:
-  `memgovfabric-labs` (research and evaluation) and `memory-fabric-neural`
+  `memorygovfabric-labs` (research and evaluation) and `memory-fabric-neural`
   0.1.0 (the Neural Memory Observatory, whose release gates beyond
   architecture remain on HOLD: [NMO status](../archive/docs/NMO_FINAL_STATUS_2026-11-29.md)).
 

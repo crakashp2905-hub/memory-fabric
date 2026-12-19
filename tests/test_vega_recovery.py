@@ -7,11 +7,11 @@ import unittest
 
 from benchmarks.outcome_arms import build_task
 from benchmarks.outcome_episode import ScriptedTeam
-from memgovfabric import MemoryFabric
-from memgovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
-from memgovfabric_labs.outcome_typed import semantic_advisory as sa
-from memgovfabric_labs.outcome_typed.api import OutcomeAPI
-from memgovfabric_labs.outcome_typed.episode import AgentStep
+from memorygovfabric import MemoryFabric
+from memorygovfabric_labs.causal_replay.semantic.scripted import ScriptedAdvisor
+from memorygovfabric_labs.outcome_typed import semantic_advisory as sa
+from memorygovfabric_labs.outcome_typed.api import OutcomeAPI
+from memorygovfabric_labs.outcome_typed.episode import AgentStep
 
 
 def blocked(mode: str, advisor=None):
@@ -83,7 +83,7 @@ class Modes(unittest.TestCase):
                 self.assertEqual(api.inspect_failure(result.task_id)["semantic_advisory"]["status"], "UNAVAILABLE")
 
     def test_every_runtime_diagnosis_maps_to_one_authoritative_cause(self):
-        from memgovfabric_labs.outcome_typed.api import NEXT_STEPS
+        from memorygovfabric_labs.outcome_typed.api import NEXT_STEPS
         for code in NEXT_STEPS:
             self.assertIn(sa.failure_cause(code), sa.FAILURE_CAUSES)
         self.assertIsNone(sa.failure_cause(None))

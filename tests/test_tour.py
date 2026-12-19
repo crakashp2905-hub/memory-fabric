@@ -1,12 +1,12 @@
-"""`memgovfabric tour` tells the story and its claims hold."""
+"""`memorygovfabric tour` tells the story and its claims hold."""
 
 from __future__ import annotations
 
 import io
 import unittest
 
-from memgovfabric.cli import main
-from memgovfabric.tour import run
+from memorygovfabric.cli import main
+from memorygovfabric.tour import run
 
 
 class TestTour(unittest.TestCase):

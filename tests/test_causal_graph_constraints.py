@@ -5,8 +5,8 @@ from __future__ import annotations
 import dataclasses
 import unittest
 
-from memgovfabric_labs.causal_replay.semantic import graph
-from memgovfabric_labs.causal_replay.semantic.graph import CandidateGraph, Edge, GraphError, Node
+from memorygovfabric_labs.causal_replay.semantic import graph
+from memorygovfabric_labs.causal_replay.semantic.graph import CandidateGraph, Edge, GraphError, Node
 
 T = "tn_plant"
 R = "r" * 64

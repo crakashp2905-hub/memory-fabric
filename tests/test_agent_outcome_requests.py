@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric_labs.outcome_protocol import (
     MAX_TOOL_REQUEST_BYTES,
     AgentObservation,
     AgentRuntime,

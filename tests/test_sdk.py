@@ -14,12 +14,12 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
-from memgovfabric.enforcement import (EvidenceOperation, RiskLevel, Verdict,
+from memorygovfabric import LifecycleState, MemoryFabric, WithdrawalBasis
+from memorygovfabric.enforcement import (EvidenceOperation, RiskLevel, Verdict,
                                        risk_for_operation)
-from memgovfabric.justification import JustificationKind, justification_context
-from memgovfabric.protocol import PropagationState
-from memgovfabric.sdk import (
+from memorygovfabric.justification import JustificationKind, justification_context
+from memorygovfabric.protocol import PropagationState
+from memorygovfabric.sdk import (
     NotUsable,
     SdkError,
     agent,
@@ -244,15 +244,15 @@ class TestEndToEndDemonstration(unittest.TestCase):
         from pathlib import Path
         from tempfile import TemporaryDirectory
 
-        from memgovfabric.dispatcher import Dispatcher, reconcile
-        from memgovfabric.federation import offer
-        from memgovfabric.governance.firewall import (
+        from memorygovfabric.dispatcher import Dispatcher, reconcile
+        from memorygovfabric.federation import offer
+        from memorygovfabric.governance.firewall import (
             Firewall,
             rule_capabilities_must_be_granted,
             rule_must_be_active,
             rule_restricted_stays_private,
         )
-        from memgovfabric.transport import InProcessTransport, Peer, PeerRegistry
+        from memorygovfabric.transport import InProcessTransport, Peer, PeerRegistry
 
         def permissive() -> Firewall:
             return Firewall(

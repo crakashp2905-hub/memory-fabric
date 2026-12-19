@@ -7,7 +7,7 @@ import math
 from dataclasses import asdict
 from typing import Any, Iterable
 
-from memgovfabric_labs.agent_outcomes import EpisodeOutcome
+from memorygovfabric_labs.agent_outcomes import EpisodeOutcome
 
 
 def zero_event_upper_bound(events: int, trials: int, confidence: float = 0.95) -> float:

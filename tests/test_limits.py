@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.limits import LimitExceeded, Limits
-from memgovfabric.model import Scope
+from memorygovfabric.limits import LimitExceeded, Limits
+from memorygovfabric.model import Scope
 
 
 class Clock:

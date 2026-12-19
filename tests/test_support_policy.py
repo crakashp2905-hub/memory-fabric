@@ -6,8 +6,8 @@ import re
 import unittest
 from pathlib import Path
 
-import memgovfabric
-from memgovfabric.model import SCHEMA_VERSION
+import memorygovfabric
+from memorygovfabric.model import SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,8 +31,8 @@ class SupportPolicy(unittest.TestCase):
         table = text.split("## Supported versions", 1)[1].split("\n\n", 2)[1]
         current = [row for row in table.splitlines() if "current source version" in row]
         self.assertEqual(len(current), 1, table)
-        self.assertIn(f"| {memgovfabric.__version__} |", current[0])
-        self.assertIn("not yet tagged", current[0])
+        self.assertIn(f"| {memorygovfabric.__version__} |", current[0])
+        self.assertIn(f"tagged `v{memorygovfabric.__version__}`", current[0])
 
     def test_the_migration_table_reaches_the_schema_version(self) -> None:
         text = (ROOT / "docs" / "MIGRATION.md").read_text(encoding="utf-8")

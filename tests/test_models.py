@@ -9,7 +9,7 @@ import types
 import unittest
 from unittest import mock
 
-from memgovfabric.models import CallLog, ModelClient, ModelError, ModelSpec, configured
+from memorygovfabric.models import CallLog, ModelClient, ModelError, ModelSpec, configured
 
 
 def fake_http(seen):

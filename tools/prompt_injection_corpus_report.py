@@ -8,9 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from memgovfabric import LifecycleState, MemoryFabric  # noqa: E402
-from memgovfabric.governance.firewall import Firewall  # noqa: E402
-from memgovfabric.governance.injection import InjectionDetector  # noqa: E402
+from memorygovfabric import LifecycleState, MemoryFabric  # noqa: E402
+from memorygovfabric.governance.firewall import Firewall  # noqa: E402
+from memorygovfabric.governance.injection import InjectionDetector  # noqa: E402
 
 CORPUS = ROOT / "tests" / "data" / "prompt_injection_corpus.json"
 OUT = ROOT / "research" / "results" / "h1-10-injection-outcomes.json"

@@ -8,9 +8,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from memgovfabric import MemoryFabric, LifecycleState
-from memgovfabric.document_formats import compile_csv, compile_html, compile_file, compile_docx, compile_pdf
-from memgovfabric.docsource import import_document
+from memorygovfabric import MemoryFabric, LifecycleState
+from memorygovfabric.document_formats import compile_csv, compile_html, compile_file, compile_docx, compile_pdf
+from memorygovfabric.docsource import import_document
 
 
 class FormatTests(unittest.TestCase):

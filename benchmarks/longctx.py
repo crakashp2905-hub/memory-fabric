@@ -107,8 +107,8 @@ def items_aalcr(data: Path, limit: int) -> Iterator[tuple[str, str, list[str], s
 
 
 def run(suite: str, data: Path, model: str, limit: int) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.models import CallLog, ModelClient
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.models import CallLog, ModelClient
 
     log = CallLog()
     client = ModelClient(model, log=log, timeout=900)

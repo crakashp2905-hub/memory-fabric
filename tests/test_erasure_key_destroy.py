@@ -3,7 +3,7 @@ import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from memgovfabric.governance.erasure import CallbackKeyProvider, ContentVault
+from memorygovfabric.governance.erasure import CallbackKeyProvider, ContentVault
 
 
 class TestExternalKeyErasure(unittest.TestCase):

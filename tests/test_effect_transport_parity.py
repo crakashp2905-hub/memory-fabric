@@ -12,11 +12,11 @@ from __future__ import annotations
 import os
 import unittest
 
-from memgovfabric import MemoryFabric, sdk
-from memgovfabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
-from memgovfabric.integrations.tools import FabricTools
-from memgovfabric.service import MemoryService
-from memgovfabric.tool_protocol import GovernedToolCall, GovernedToolRuntime
+from memorygovfabric import MemoryFabric, sdk
+from memorygovfabric.actions import EXECUTED, ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.integrations.tools import FabricTools
+from memorygovfabric.service import MemoryService
+from memorygovfabric.tool_protocol import GovernedToolCall, GovernedToolRuntime
 
 TENANT = "tn_default"
 DIGEST = "a" * 64

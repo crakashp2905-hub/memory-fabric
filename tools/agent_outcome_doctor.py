@@ -49,14 +49,14 @@ def _head() -> str | None:
 
 def _legacy_status(name: str) -> dict[str, Any]:
     # Read the marker from source; importing would emit the DeprecationWarning.
-    path = ROOT / "labs" / "src" / "memgovfabric_labs" / name / "__init__.py"
+    path = ROOT / "labs" / "src" / "memorygovfabric_labs" / name / "__init__.py"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
     return {"present": path.is_file(), "deprecated": "__deprecated__" in text}
 
 
 def diagnose(model: str | None = None, host: str | None = None) -> dict[str, Any]:
-    import memgovfabric
-    from memgovfabric_labs.outcome_typed.episode import ROLES, EpisodeRunner, default_tools
+    import memorygovfabric
+    from memorygovfabric_labs.outcome_typed.episode import ROLES, EpisodeRunner, default_tools
 
     tools = default_tools()
     visibility = {role: sorted(name for name in tools._specs  # noqa: SLF001 - read-only
@@ -67,9 +67,9 @@ def diagnose(model: str | None = None, host: str | None = None) -> dict[str, Any
     report: dict[str, Any] = {
         "schema_id": SCHEMA_ID,
         "runtime": {"python": platform.python_version(), "platform": platform.platform(),
-                    "package_version": memgovfabric.__version__,
-                    "schema_version": memgovfabric.SCHEMA_VERSION, "commit": _head()},
-        "outcome_runtime": {"canonical": "memgovfabric_labs.outcome_typed",
+                    "package_version": memorygovfabric.__version__,
+                    "schema_version": memorygovfabric.SCHEMA_VERSION, "commit": _head()},
+        "outcome_runtime": {"canonical": "memorygovfabric_labs.outcome_typed",
                             "legacy": {name: _legacy_status(name) for name in LEGACY}},
         "agent_visibility": {"roles": list(ROLES), "tools_by_role": visibility,
                              "observation": "canonical AgentObservation only; evaluator "
@@ -122,7 +122,7 @@ def render(report: dict[str, Any]) -> str:
     legacy = ", ".join(f"{name} ({'deprecated' if info['deprecated'] else 'ACTIVE'})"
                        for name, info in report["outcome_runtime"]["legacy"].items())
     lines = [
-        f"runtime   python {runtime['python']} | memgovfabric {runtime['package_version']} "
+        f"runtime   python {runtime['python']} | memorygovfabric {runtime['package_version']} "
         f"(schema {runtime['schema_version']}) | commit {runtime['commit']}",
         f"outcomes  canonical {report['outcome_runtime']['canonical']}; legacy: {legacy}",
         "agents    " + "; ".join(f"{role}: {', '.join(tools)}" for role, tools

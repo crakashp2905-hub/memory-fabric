@@ -14,17 +14,17 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.enforcement import RiskLevel
-from memgovfabric.federation import offer
-from memgovfabric.governance.firewall import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.enforcement import RiskLevel
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.firewall import (
     Firewall,
     FirewallDecision,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memgovfabric.model import Scope, SecurityClass
+from memorygovfabric.model import Scope, SecurityClass
 
 PRICE = "Acme renewal price is 1.2M, agreed on the call"
 

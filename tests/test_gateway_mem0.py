@@ -16,8 +16,8 @@ import unittest
 import urllib.parse
 import uuid
 
-from memgovfabric.gateway import Capability, ProviderError, ProviderRecord
-from memgovfabric.gateway.mem0_provider import (Mem0Provider, installed_version,
+from memorygovfabric.gateway import Capability, ProviderError, ProviderRecord
+from memorygovfabric.gateway.mem0_provider import (Mem0Provider, installed_version,
                                                  qualified_memory_factory)
 from tests.gateway_contract import GatewayContract
 

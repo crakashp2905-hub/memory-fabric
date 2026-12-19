@@ -1,6 +1,6 @@
 """MemoryFabric's structure: one facade over a core and cohesive services, API recorded.
 
-`memgovfabric/fabric.py` composes `memgovfabric/_fabric/`: a `FabricCore`
+`memorygovfabric/fabric.py` composes `memorygovfabric/_fabric/`: a `FabricCore`
 (identity, log, refresh, transactions, replay) and one mixin per service
 (federation, sealing, retrieval, lifecycle, sharing, access, writes). These
 tests keep that shape honest:
@@ -21,10 +21,10 @@ import json
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
+from memorygovfabric import MemoryFabric
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "src" / "memgovfabric" / "_fabric"
+PKG = ROOT / "src" / "memorygovfabric" / "_fabric"
 SERVICES = ("federation", "sealing", "retrieval", "lifecycle", "sharing", "access", "writes")
 
 
@@ -61,7 +61,7 @@ class PublicApi(unittest.TestCase):
                                   .read_text(encoding="utf-8")))
         public = {n for n, v in vars(MemoryFabric).items() if callable(v) and not n.startswith("_")}
         for base in MemoryFabric.__mro__[1:]:
-            if base.__module__.startswith("memgovfabric._fabric"):
+            if base.__module__.startswith("memorygovfabric._fabric"):
                 public |= {n for n, v in vars(base).items()
                            if callable(v) and not n.startswith("_")}
         self.assertEqual(sorted(public - recorded), [],
@@ -88,7 +88,7 @@ class Structure(unittest.TestCase):
 
     def test_no_module_grows_back_into_a_monolith(self) -> None:
         sizes = {p.name: len(p.read_text(encoding="utf-8").splitlines())
-                 for p in [ROOT / "src" / "memgovfabric" / "fabric.py", *PKG.glob("*.py")]}
+                 for p in [ROOT / "src" / "memorygovfabric" / "fabric.py", *PKG.glob("*.py")]}
         self.assertLess(sizes["fabric.py"], 300, sizes)
         self.assertEqual({k: v for k, v in sizes.items() if v > 1200}, {})
 

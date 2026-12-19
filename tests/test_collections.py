@@ -5,12 +5,12 @@ from __future__ import annotations
 import secrets
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.events import EventType
-from memgovfabric.fabric import PolicyViolation
-from memgovfabric.identity import ROLE_AGENT, IdentityError
-from memgovfabric.model import LifecycleState
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric
+from memorygovfabric.events import EventType
+from memorygovfabric.fabric import PolicyViolation
+from memorygovfabric.identity import ROLE_AGENT, IdentityError
+from memorygovfabric.model import LifecycleState
+from memorygovfabric.service import MemoryService
 
 
 def ids(fabric: MemoryFabric, agent: str, query: str) -> list[str]:
@@ -65,7 +65,7 @@ class Attachment(unittest.TestCase):
                          {"members": [self.mid], "grants": {"ben": ["read"]}})
 
     def test_reach_names_the_collection_readers(self) -> None:
-        from memgovfabric.reach import reach
+        from memorygovfabric.reach import reach
 
         self.fabric.collection_add("winter", self.mid, actor="lead")
         self.fabric.collection_grant("winter", "ben", ["read"], actor="lead")

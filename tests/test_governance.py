@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric.governance.firewall import (
+from memorygovfabric.governance.firewall import (
     Firewall,
     FirewallRequest,
     strictest,
 )
-from memgovfabric.governance.retention import (
+from memorygovfabric.governance.retention import (
     RetentionPolicy,
     expected_value,
     should_keep_for_rarity,
 )
-from memgovfabric.governance.sensitive import SensitiveDataDetector, shannon_entropy
-from memgovfabric.model import (
+from memorygovfabric.governance.sensitive import SensitiveDataDetector, shannon_entropy
+from memorygovfabric.model import (
     FirewallDecision,
     LifecycleState,
     Memory,

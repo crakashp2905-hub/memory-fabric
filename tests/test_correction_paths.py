@@ -18,10 +18,10 @@ import threading
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.correction import StalePreview, apply, preview
-from memgovfabric.model import LifecycleState
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.correction import StalePreview, apply, preview
+from memorygovfabric.model import LifecycleState
 
 
 class ConcurrentCorrections(unittest.TestCase):
@@ -45,7 +45,7 @@ class ConcurrentCorrections(unittest.TestCase):
         self.assertEqual(len(retractions), 1)
 
     def test_two_concurrent_revisions_of_one_version_conflict(self) -> None:
-        from memgovfabric import RevisionConflictError
+        from memorygovfabric import RevisionConflictError
 
         version = self.f.get(self.root).version
         self.f.revise(self.root, "Pump P1 runs at 3.5 bar.", agent_id="a", reason="bulletin",

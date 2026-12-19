@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterator
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "src" / "memgovfabric" / "agent_api.py"
+SOURCE = ROOT / "src" / "memorygovfabric" / "agent_api.py"
 
 
 def local_nodes(node: ast.AST) -> Iterator[ast.AST]:

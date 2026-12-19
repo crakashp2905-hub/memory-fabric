@@ -1,8 +1,8 @@
 # Optional phrase-dictionary compaction (experimental)
 
 ```python
-from memgovfabric.compaction import compact_session
-from memgovfabric.lossless_compaction import dictionary_summary
+from memorygovfabric.compaction import compact_session
+from memorygovfabric.lossless_compaction import dictionary_summary
 
 report = compact_session(fabric, episode_id, "writer", summarise=dictionary_summary)
 ```

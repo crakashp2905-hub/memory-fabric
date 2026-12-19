@@ -11,9 +11,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import StringIO
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric import cli
-from memgovfabric.cli import Finding, main
+from memorygovfabric import MemoryFabric
+from memorygovfabric import cli
+from memorygovfabric.cli import Finding, main
 
 
 class Sink:

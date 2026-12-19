@@ -6,8 +6,8 @@ import math
 import random
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.vectors import LexicalIndex
+from memorygovfabric import MemoryFabric
+from memorygovfabric.vectors import LexicalIndex
 
 WORDS = "pump valve boiler seal bar pressure leak rotterdam porto night shift handover p1 p2 p3 v7".split()
 

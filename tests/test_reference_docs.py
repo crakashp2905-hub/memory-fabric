@@ -9,7 +9,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from memgovfabric.cli import build_parser
+from memorygovfabric.cli import build_parser
 
 ROOT = Path(__file__).resolve().parents[1]
 

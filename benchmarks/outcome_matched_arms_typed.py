@@ -14,7 +14,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from memgovfabric_labs.outcome_typed import AgentObservation
+from memorygovfabric_labs.outcome_typed import AgentObservation
 
 from .outcome_agents_typed import OLLAMA_AGENT_SYSTEM_SHA256
 

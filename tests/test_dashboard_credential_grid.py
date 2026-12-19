@@ -13,8 +13,8 @@ import inspect
 import re
 import unittest
 
-from memgovfabric.observability import server as server_module
-from memgovfabric.observability.auth import COOKIE_NAME, AuthConfig, default_allowed_hosts
+from memorygovfabric.observability import server as server_module
+from memorygovfabric.observability.auth import COOKIE_NAME, AuthConfig, default_allowed_hosts
 
 from tests.test_auth import TOKEN, ServerCase
 

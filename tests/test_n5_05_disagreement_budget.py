@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.context_map import ContextMap
-from memgovfabric.context_receipt import build_context, explain_receipt
+from memorygovfabric import MemoryFabric
+from memorygovfabric.context_map import ContextMap
+from memorygovfabric.context_receipt import build_context, explain_receipt
 
 
 def open_set(fabric: MemoryFabric, left: str, right: str, *, agent: str = "ops") -> str:
@@ -149,7 +149,7 @@ class DisagreementBudgetTests(unittest.TestCase):
         self.assertEqual(bundle.receipt["disagreement_tokens_estimated"], 0)
 
     def test_legacy_v1_context_receipt_remains_readable(self) -> None:
-        from memgovfabric import events
+        from memorygovfabric import events
 
         legacy = {
             "receipt_id": "ctx_legacy_v1",

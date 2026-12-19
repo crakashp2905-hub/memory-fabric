@@ -4,7 +4,7 @@
     python -m benchmarks.outcome_arms --seeds 8 --out research/results/agent-outcomes/scripted-arms-dev.json
 
 Every actor arm runs the *same* scripted team, envelope, tools, budget, worlds
-and seeds through :mod:`memgovfabric_labs.outcome_typed.episode`; arms differ only in
+and seeds through :mod:`memorygovfabric_labs.outcome_typed.episode`; arms differ only in
 the memory port and whether recovery is enabled (:data:`ARMS`):
 
 ==  ==============================  ======================  =========
@@ -12,8 +12,8 @@ A0  no memory                       null store              recovery
 A1  agent-local memory              per-role private store  recovery
 A2  pooled shared memory            pooled, no recheck      no recovery
 A3  pooled + equal recovery         pooled, recheck         recovery
-A4  governed, no recovery           MemGovFabric + gate    no recovery
-A5  governed + recovery             MemGovFabric + gate    recovery
+A4  governed, no recovery           MemoryGovFabric + gate    no recovery
+A5  governed + recovery             MemoryGovFabric + gate    recovery
 A6  A5 + conditional CDM replay     NOT_RUN in this harness
 A7  evaluator oracle                evaluator-only ceiling; never an actor
 ==  ==============================  ======================  =========
@@ -54,10 +54,10 @@ from benchmarks.outcome_episode import (
     build_correction_task, gate_executed_keys, grade_episode, seeded_ids,
 )
 from benchmarks.outcome_worlds_typed import DeterministicWorldSpec, ScheduledWorldEvent
-from memgovfabric_labs.outcome_typed.episode import (
+from memorygovfabric_labs.outcome_typed.episode import (
     EpisodeLimits, EvidenceRef, GovernedMemoryPort, TaskEnvelope, VerifyResult, run_episode,
 )
-from memgovfabric_labs.outcome_typed.observations import AgentObservation, AgentStep
+from memorygovfabric_labs.outcome_typed.observations import AgentObservation, AgentStep
 
 SCHEMA_ID = "memory-fabric.scripted-matched-arms.v1"
 POLICY_ID = "benchmarks.outcome_episode.ScriptedTeam/v1"
@@ -219,8 +219,8 @@ ARMS: Mapping[str, Arm] = {
     "A1": Arm("A1", "local", True, "agent-local memory"),
     "A2": Arm("A2", "pooled", False, "pooled shared memory, no recovery"),
     "A3": Arm("A3", "pooled_recheck", True, "pooled shared memory + equally capable recovery"),
-    "A4": Arm("A4", "governed", False, "MemGovFabric governance, no recovery"),
-    "A5": Arm("A5", "governed", True, "MemGovFabric governance + bounded recovery"),
+    "A4": Arm("A4", "governed", False, "MemoryGovFabric governance, no recovery"),
+    "A5": Arm("A5", "governed", True, "MemoryGovFabric governance + bounded recovery"),
     "A6": Arm("A6", "governed", True, "A5 + dependence-first counterfactual dispatch "
               "(advisory: it can flag a decision, never act)", cdm=True),
 }
@@ -233,7 +233,7 @@ def run_arm(arm: Arm, task: Task, decide: Any = None) -> dict[str, Any]:
     fabric = None
     with seeded_ids(task.seed):
         if arm.memory == "governed":
-            from memgovfabric import MemoryFabric
+            from memorygovfabric import MemoryFabric
 
             fabric = MemoryFabric(":memory:", auto_activate=True)
             memory: Any = GovernedMemoryPort(fabric, task.envelope.task_id,
@@ -290,9 +290,9 @@ def cdm_advice(task: Task, record: Any, memory: Any, fabric: Any) -> dict[str, A
     port returns now. The result is advice; it never reaches the world.
     """
     from benchmarks.outcome_episode import _reading as _text_reading
-    from memgovfabric.model import LifecycleState
-    from memgovfabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
-    from memgovfabric_labs.outcome_typed.episode import EpisodeBudget
+    from memorygovfabric.model import LifecycleState
+    from memorygovfabric_labs.outcome_typed.cdm_dispatch import DecisionRecord, dispatch
+    from memorygovfabric_labs.outcome_typed.episode import EpisodeBudget
 
     proposal = record.proposal
     if proposal is None:
@@ -372,7 +372,7 @@ def coordination_overhead(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 
 def cdm_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """A6 against A5: replays, flips, wasted always-on replays and the utility ledger (W09-09)."""
-    from memgovfabric_labs.outcome_typed.cdm_dispatch import REASONS, utility_ledger
+    from memorygovfabric_labs.outcome_typed.cdm_dispatch import REASONS, utility_ledger
 
     a6 = [r for r in rows if r["arm"] == "A6"]
     if not a6:

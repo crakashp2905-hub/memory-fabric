@@ -12,9 +12,9 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.adapters.mcp import McpServer
-from memgovfabric.sdk import agent, operator
+from memorygovfabric import MemoryFabric
+from memorygovfabric.adapters.mcp import McpServer
+from memorygovfabric.sdk import agent, operator
 
 SMUGGLED = (
     {"agent_id": "ag_writer"}, {"tenant_id": "other"}, {"actor": "supervisor"},

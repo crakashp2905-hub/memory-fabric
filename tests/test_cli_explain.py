@@ -4,9 +4,9 @@ import contextlib
 import io
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric.cli import build_parser, cmd_explain, main
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric.cli import build_parser, cmd_explain, main
 
 
 class TestExplainCommand(unittest.TestCase):

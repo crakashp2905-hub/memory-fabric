@@ -237,7 +237,7 @@
     "archive/neural/tests/test_neural_permissions.py::TenantIdReusesTheCoresFormatRule"
    ],
    "verified_sha": null,
-   "notes": "Pass 30: the prior note ('no NMO code exists yet to reuse these contracts with') was itself stale by the time this item was re-checked -- receipts.py already reuses the core's exact HMAC-SHA256 signing/_canonical pattern (src/memgovfabric/receipts.py) and its authority='none' discipline mirrors ActionGate's own; permissions.py's capability separation parallels the core's authorization shape. What genuinely was not reused: the tenancy contract's id-format rule. TenantCredential now validates its tenant field against memory_fabric.tenancy.TENANT_ID -- the exact regex TenantRouter enforces because a tenant id becomes a directory name there -- so a tenant id this package accepts is always one the core would also accept later. What remains genuinely unreused: the event log (no persistent state exists in this package at all), storage (same reason) and the dashboard contract (no dashboard surface exists for this package to appear in). Not promoted to DONE: 3 of 6 named contracts (event log, storage, dashboard) have nothing here to reuse them with yet."
+   "notes": "Pass 30: the prior note ('no NMO code exists yet to reuse these contracts with') was itself stale by the time this item was re-checked -- receipts.py already reuses the core's exact HMAC-SHA256 signing/_canonical pattern (src/memorygovfabric/receipts.py) and its authority='none' discipline mirrors ActionGate's own; permissions.py's capability separation parallels the core's authorization shape. What genuinely was not reused: the tenancy contract's id-format rule. TenantCredential now validates its tenant field against memory_fabric.tenancy.TENANT_ID -- the exact regex TenantRouter enforces because a tenant id becomes a directory name there -- so a tenant id this package accepts is always one the core would also accept later. What remains genuinely unreused: the event log (no persistent state exists in this package at all), storage (same reason) and the dashboard contract (no dashboard surface exists for this package to appear in). Not promoted to DONE: 3 of 6 named contracts (event log, storage, dashboard) have nothing here to reuse them with yet."
   },
   {
    "id": "NMO-018",
@@ -2433,7 +2433,7 @@
     "archive/neural/tests/test_neural_receipts.py"
    ],
    "verified_sha": "bf03a5724ca2b3f1bf2226b6b33a38d6f5234316",
-   "notes": "receipts.sign/verify (HMAC-SHA256, matching src/memgovfabric/receipts.py's own primitive) detect tampering, forgery (no valid signature without the key) and cross-tenant substitution (tenant is part of the signed body)."
+   "notes": "receipts.sign/verify (HMAC-SHA256, matching src/memorygovfabric/receipts.py's own primitive) detect tampering, forgery (no valid signature without the key) and cross-tenant substitution (tenant is part of the signed body)."
   },
   {
    "id": "NMO-180",
@@ -3522,7 +3522,7 @@
    "status": "DONE",
    "evidence": [
     "tests/test_release_guards.py::ReleaseSeparation",
-    "src/memgovfabric/_labs_redirect.py",
+    "src/memorygovfabric/_labs_redirect.py",
     "pyproject.toml",
     "archive/neural/pyproject.toml",
     "labs/pyproject.toml"
@@ -3531,7 +3531,7 @@
     "tests/test_release_guards.py::ReleaseSeparation"
    ],
    "verified_sha": "2fdf4392d8a6a8444fa01154bf3cab4998bc0a6e",
-   "notes": "Pass 32: the three releases checklist 12 asks to be kept separate already are -- separate distributions (memory-fabric, memory-fabric-neural, memory-fabric-labs), with a one-way dependency the core's own module (_labs_redirect.py) states in its own docstring ('The core never imports them'). Added a static-import AST scan over every file in src/memgovfabric/ (excluding that one deliberate dynamic redirect shim) asserting none statically imports memory_fabric_neural or memory_fabric_labs, plus a check that all three pyproject.toml files declare distinct distribution names. 'Scientifically qualified capabilities' (Vega's SHADOW/QUALIFIED status) already lives in its own separate checklist/evidence matrix (research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md, docs/VEGA_NEXT_GUIDE.md), independent of both releases."
+   "notes": "Pass 32: the three releases checklist 12 asks to be kept separate already are -- separate distributions (memory-fabric, memory-fabric-neural, memory-fabric-labs), with a one-way dependency the core's own module (_labs_redirect.py) states in its own docstring ('The core never imports them'). Added a static-import AST scan over every file in src/memorygovfabric/ (excluding that one deliberate dynamic redirect shim) asserting none statically imports memory_fabric_neural or memory_fabric_labs, plus a check that all three pyproject.toml files declare distinct distribution names. 'Scientifically qualified capabilities' (Vega's SHADOW/QUALIFIED status) already lives in its own separate checklist/evidence matrix (research/checklist/VEGA_CDM_EVIDENCE_MATRIX.md, docs/VEGA_NEXT_GUIDE.md), independent of both releases."
   },
   {
    "id": "NMO-268",

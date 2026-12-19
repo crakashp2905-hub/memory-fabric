@@ -14,8 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import MemoryFabric
-from memgovfabric.claimcheck import ModelClaimChecker
+from memorygovfabric import MemoryFabric
+from memorygovfabric.claimcheck import ModelClaimChecker
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEDS = (1, 2, 3, 4, 5)

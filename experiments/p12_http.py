@@ -45,10 +45,10 @@ def _serve(path: str, agents_file: str, port_out: Any, issued_out: Any,
            agent_ids: list[str], stop: Any) -> None:
     import threading
 
-    from memgovfabric import MemoryFabric
-    from memgovfabric.agent_api import (AgentApi, build_agent_server, encode_credential,
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.agent_api import (AgentApi, build_agent_server, encode_credential,
                                          load_agents, register_all)
-    from memgovfabric.service import MemoryService
+    from memorygovfabric.service import MemoryService
 
     fabric = MemoryFabric(path, auto_activate=True)
     service = MemoryService(fabric=fabric)
@@ -104,9 +104,9 @@ def _agent(port: int, token: str, name: str, ops: int, seed: int, barrier: Any,
 
 
 def run_one(agents: int, ops: int = OPS_PER_AGENT) -> dict[str, Any]:
-    from memgovfabric import MemoryFabric
-    from memgovfabric.sdk import agent as sdk_agent
-    from memgovfabric.sdk import operator as sdk_operator
+    from memorygovfabric import MemoryFabric
+    from memorygovfabric.sdk import agent as sdk_agent
+    from memorygovfabric.sdk import operator as sdk_operator
 
     with tempfile.TemporaryDirectory() as tmp:
         path = str(Path(tmp) / "http.db")

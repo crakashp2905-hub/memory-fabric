@@ -30,16 +30,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.dispatcher import Dispatcher
-from memgovfabric.governance.firewall import (
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.dispatcher import Dispatcher
+from memorygovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memgovfabric.protocol import PropagationState
-from memgovfabric.transport import InProcessTransport
+from memorygovfabric.protocol import PropagationState
+from memorygovfabric.transport import InProcessTransport
 
 WORKER = Path(__file__).resolve().parent / "crashworker.py"
 CRASHED = 70
@@ -194,7 +194,7 @@ class CrashInsideATransaction(MultiProcessCase):
         self.assertEqual(len(origin.state.memories), 1, "uncommitted writes are gone")
         # And the log still replays to the same state, which is the actual
         # integrity claim rather than "it opened".
-        from memgovfabric.projections import Projection
+        from memorygovfabric.projections import Projection
 
         rebuilt = Projection.rebuild(origin.log, unsealer=origin._unseal_content)
         self.assertEqual(
@@ -364,7 +364,7 @@ class EveryCoreLifecycleWriteBoundary(MultiProcessCase):
         try:
             mid = fabric.remember("ag", "valve 7 is upstream of the pump")
             if operation == "merge":
-                from memgovfabric.branching import Branches
+                from memorygovfabric.branching import Branches
 
                 branches = Branches(fabric)
                 branches.create("crash-trial", owner="ag", reviewers=("lead",))
@@ -397,7 +397,7 @@ class EveryCoreLifecycleWriteBoundary(MultiProcessCase):
                     self.assertIs(memory.lifecycle_state, LifecycleState.ACTIVE)
                     self.assertEqual(memory.content, "valve 7 is upstream of the pump")
                     if operation == "branch":
-                        from memgovfabric.branching import Branches
+                        from memorygovfabric.branching import Branches
 
                         with self.assertRaises(KeyError):
                             Branches(fabric).get("crash-trial")
@@ -427,7 +427,7 @@ class EveryCoreLifecycleWriteBoundary(MultiProcessCase):
                 elif operation == "erase":
                     self.assertIn(mid, fabric.state.erased)
                 elif operation == "branch":
-                    from memgovfabric.branching import Branches
+                    from memorygovfabric.branching import Branches
 
                     self.assertEqual(len(Branches(fabric).history("crash-trial")), 1)
                 else:

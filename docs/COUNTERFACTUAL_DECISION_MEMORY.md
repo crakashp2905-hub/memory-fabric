@@ -203,8 +203,8 @@ external, physical-world, or efficacy validation.
 
 ## Rollback
 
-CDM is additive under `memgovfabric_labs.causal_replay` and is disabled unless an
+CDM is additive under `memorygovfabric_labs.causal_replay` and is disabled unless an
 experimental API is explicitly invoked. If a privacy, erasure, real-side-effect,
 forged-certificate, tenant-isolation, or deterministic-fidelity invariant fails,
-remove/disable the CDM entry point and keep existing MemGovFabric state and
+remove/disable the CDM entry point and keep existing MemoryGovFabric state and
 stable APIs untouched.

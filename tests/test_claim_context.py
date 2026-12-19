@@ -14,9 +14,9 @@ import subprocess
 import sys
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.conflicts import claim
-from memgovfabric.validation import _same_claim
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.conflicts import claim
+from memorygovfabric.validation import _same_claim
 
 
 class Parser(unittest.TestCase):

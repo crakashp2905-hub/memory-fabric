@@ -3,14 +3,14 @@
   "claims": [
     {
       "id": "claim.correction-governance",
-      "text": "MemGovFabric provides correction-aware evidence and action checks.",
+      "text": "MemoryGovFabric provides correction-aware evidence and action checks.",
       "capabilities": ["governance.correction.preview", "governance.action.fence"],
       "evidence": ["docs/product/CAPABILITY_REGISTRY.md", "tests/test_capability_registry.py"],
       "qualification": "Behavior is implemented and covered by repository tests; effectiveness is workload-dependent."
     },
     {
       "id": "claim.provenance-inspection",
-      "text": "MemGovFabric records inspectable provenance and memory lineage.",
+      "text": "MemoryGovFabric records inspectable provenance and memory lineage.",
       "capabilities": ["memory.provenance.inspect", "memory.lineage.graph"],
       "evidence": ["docs/product/CAPABILITY_REGISTRY.md", "tests/test_capability_registry.py"],
       "qualification": "Only provenance supplied to and recorded by the system can be shown."

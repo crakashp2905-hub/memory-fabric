@@ -405,7 +405,7 @@ class FabricMemory:
     """MemoryFabric at its defaults."""
 
     def __init__(self) -> None:
-        from memgovfabric import MemoryFabric
+        from memorygovfabric import MemoryFabric
 
         self.fabric = MemoryFabric(
             ":memory:", auto_activate=True, encrypt_content=False,
@@ -427,7 +427,7 @@ class FabricMemory:
             memory = self.fabric.state.memories.get(mid)
             if memory is None:
                 continue
-            from memgovfabric.model import LifecycleState
+            from memorygovfabric.model import LifecycleState
 
             if memory.lifecycle_state is LifecycleState.QUARANTINED:
                 continue
@@ -444,7 +444,7 @@ class FabricMemory:
                    for m in self.fabric.state.memories.values())
 
     def miss_reason(self, agent: str, statement: str, returned) -> str:
-        from memgovfabric.model import LifecycleState, visible_to
+        from memorygovfabric.model import LifecycleState, visible_to
 
         exact = [m for m in self.fabric.state.memories.values()
                  if m.content == statement]
@@ -483,7 +483,7 @@ class AuthorityFabricMemory(FabricMemory):
 
     def confirm(self, memory_id: str, reason: str) -> None:
         memory = self.fabric.state.memories[memory_id]
-        from memgovfabric.model import LifecycleState
+        from memorygovfabric.model import LifecycleState
 
         was_contested = memory.lifecycle_state is LifecycleState.CONTESTED
         if memory.lifecycle_state in {
@@ -509,7 +509,7 @@ class AuthorityFabricMemory(FabricMemory):
         if not ids:
             return self.write(agent, fact.statement(), fact.key)
         canonical = ids[0]
-        from memgovfabric.model import LifecycleState
+        from memorygovfabric.model import LifecycleState
 
         for mid in ids[1:]:
             memory = self.fabric.state.memories.get(mid)

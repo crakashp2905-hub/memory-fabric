@@ -10,10 +10,10 @@ from __future__ import annotations
 import json
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.context_map import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.context_map import (
     ContextMap, SummaryRefused, build_l1, estimate_tokens, subject)
-from memgovfabric.context_receipt import build_context, explain_receipt, receipts
+from memorygovfabric.context_receipt import build_context, explain_receipt, receipts
 
 
 def fabric() -> MemoryFabric:
@@ -52,7 +52,7 @@ class Builder(unittest.TestCase):
         self.assertEqual(len(node.disputes), 1)
 
     def test_a_summary_that_would_drop_a_fact_is_refused(self) -> None:
-        import memgovfabric.context_map as cm
+        import memorygovfabric.context_map as cm
 
         ms = [self._mem("Pump P4 runs at 4 bar."), self._mem("Pump P4 seal is not leaking.")]
         original = cm._carries_fact
@@ -295,8 +295,8 @@ class BudgetIncludesFlags(unittest.TestCase):
                        scope="team")
         for mode in ("compact", "balanced", "evidence-first", "exact"):
             bundle = build_context(f, "a", "boiler lyon plant", budget=45, mode=mode)
-            from memgovfabric.context_map import estimate_tokens
-            from memgovfabric.context_receipt import rendered_items
+            from memorygovfabric.context_map import estimate_tokens
+            from memorygovfabric.context_receipt import rendered_items
 
             used = sum(estimate_tokens(t) for t in rendered_items(bundle.plan))
             self.assertLessEqual(used, 45, mode)

@@ -3,7 +3,7 @@
 The `agent-api` command exposes the store and server budgets directly:
 
 ```powershell
-memgovfabric --db team.db agent-api --agents-file agents.txt `
+memorygovfabric --db team.db agent-api --agents-file agents.txt `
   --max-memories 1000000 --max-retention-actions 1000 `
   --max-request-bytes 65536 --max-workers 32
 ```

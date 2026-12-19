@@ -2,7 +2,7 @@
 
 Read [AGENTS.md](AGENTS.md) first; its rules are binding.
 
-The implementation uses `src/memgovfabric`. Use `python -m pip install -e .` for
+The implementation uses `src/memorygovfabric`. Use `python -m pip install -e .` for
 interactive development. Source test packages add that source root explicitly;
 clean-wheel acceptance clears source-path overrides and runs outside the checkout.
 
@@ -10,12 +10,12 @@ clean-wheel acceptance clears source-path overrides and runs outside the checkou
 
 | folder | what it holds |
 |---|---|
-| [`src/memgovfabric/`](src/memgovfabric/) | The product: library, CLI, servers and dashboard. The only code in the `memgovfabric` wheel |
+| [`src/memorygovfabric/`](src/memorygovfabric/) | The product: library, CLI, servers and dashboard. The only code in the `memorygovfabric` wheel |
 | [`tests/`](tests/) | The test suite for the product, the tools and the research harnesses |
 | [`docs/`](docs/README.md) | Every current document: guides, reference, operations, architecture, the schema spec and the roadmap |
 | [`examples/`](examples/README.md) | Runnable integration examples |
 | [`deploy/`](deploy/), `Dockerfile` | Docker, Compose and Helm |
-| [`labs/`](labs/README.md) | `memgovfabric-labs`, the separately released research package (causal replay, Vega) |
+| [`labs/`](labs/README.md) | `memorygovfabric-labs`, the separately released research package (causal replay, Vega) |
 | [`memeval/`](memeval/), [`benchmarks/`](benchmarks/) | The evaluation library and the benchmark harnesses |
 | [`experiments/`](experiments/) | Registered experiment harnesses. Each writes its raw rows to `research/results/` |
 | [`research/`](research/) | Research data: raw result rows, JSON records, registrations in machine form |
@@ -75,8 +75,8 @@ including the CHANGELOG.
 2. If it changes the memory schema or event types, update [docs/SPEC.md](docs/SPEC.md), bump `schema_version`, and add a migration.
 3. Add unit tests. For estimators or policies, also add known-answer tests on RuleWorld.
 4. A change to the store's behaviour goes in the service that owns it
-   (`memgovfabric/_fabric/`, table in docs/ARCHITECTURE.md §6), not in
-   `fabric.py`. A new public `MemGovFabric` method is added to
+   (`memorygovfabric/_fabric/`, table in docs/ARCHITECTURE.md §6), not in
+   `fabric.py`. A new public `MemoryGovFabric` method is added to
    `tests/data/memory-fabric_api.json`, deliberately.
 5. A new security guard (a tenant, visibility, signature, grant or limit
    check) gets a mutant in `tools/mutation_check.py` naming the tests that

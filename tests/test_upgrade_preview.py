@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.cli import main
-from memgovfabric.upgrade_preview import preview_upgrade
+from memorygovfabric import MemoryFabric
+from memorygovfabric.cli import main
+from memorygovfabric.upgrade_preview import preview_upgrade
 
 ROOT = Path(__file__).resolve().parents[1]
 

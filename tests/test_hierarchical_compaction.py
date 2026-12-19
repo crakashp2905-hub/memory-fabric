@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.compaction import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.compaction import (
     CompactionRefused,
     compact_hierarchy,
     verify_hierarchical_summary,
 )
-from memgovfabric.model import LifecycleState
+from memorygovfabric.model import LifecycleState
 
 
 class HierarchicalCompaction(unittest.TestCase):

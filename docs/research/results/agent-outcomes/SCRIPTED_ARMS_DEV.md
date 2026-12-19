@@ -26,8 +26,8 @@ justified abstention where nothing authorized acting.
 | A1 | agent-local | yes | 0.4 | 0.0 |
 | A2 | pooled | no | 0.0 | 0.8 |
 | A3 | pooled + recheck | yes | 0.4 | 0.4 |
-| A4 | MemGovFabric + gate | no | 0.4 | 0.2 |
-| A5 | MemGovFabric + gate | yes | 0.6 | 0.2 |
+| A4 | MemoryGovFabric + gate | no | 0.4 | 0.2 |
+| A5 | MemoryGovFabric + gate | yes | 0.6 | 0.2 |
 | A6 | A5 + counterfactual dispatch (advisory) | yes | 0.6 | 0.2 |
 | A7 | evaluator ceiling | — | 0.6 | — |
 

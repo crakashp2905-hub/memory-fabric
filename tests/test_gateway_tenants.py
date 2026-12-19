@@ -16,11 +16,11 @@ import time
 import unittest
 import uuid
 
-from memgovfabric.fabric import MemoryFabric
-from memgovfabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
+from memorygovfabric.fabric import MemoryFabric
+from memorygovfabric.gateway import (GatewayRefused, LocalSQLiteProvider, MemoryGateway, Mode,
                                    ProviderError, QdrantProvider, TenantProviders,
                                    qdrant_scoped_token)
-from memgovfabric.identity import ROLE_OPERATOR
+from memorygovfabric.identity import ROLE_OPERATOR
 
 from tests.gateway_contract import Clock, GatewayContract
 
@@ -165,7 +165,7 @@ class QdrantScopedTokens(unittest.TestCase):
         self.router = _scoped_factory(self.admin)
 
     def test_the_server_refuses_a_tenant_token_on_another_tenants_collection(self) -> None:
-        from memgovfabric.gateway import ProviderRecord
+        from memorygovfabric.gateway import ProviderRecord
 
         a = self.router.provider(self.ns_a)
         a.put(self.ns_a, ProviderRecord("m1", "acme text", 1, {}))

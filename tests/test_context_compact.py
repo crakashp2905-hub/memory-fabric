@@ -18,8 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from memgovfabric import MemoryFabric  # noqa: E402
-from memgovfabric.adapters import context as C  # noqa: E402
+from memorygovfabric import MemoryFabric  # noqa: E402
+from memorygovfabric.adapters import context as C  # noqa: E402
 
 
 class Base(unittest.TestCase):

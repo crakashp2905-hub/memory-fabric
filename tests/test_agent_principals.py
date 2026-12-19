@@ -21,8 +21,8 @@ def matrix() -> dict[str, dict[str, str]]:
 
 class PermissionMatrix(unittest.TestCase):
     def test_every_exposed_endpoint_is_in_the_matrix(self) -> None:
-        from memgovfabric.adapters.mcp import EXTENDED_TOOLS, TOOLS
-        from memgovfabric_labs.outcome_typed.episode import default_tools
+        from memorygovfabric.adapters.mcp import EXTENDED_TOOLS, TOOLS
+        from memorygovfabric_labs.outcome_typed.episode import default_tools
 
         rows = matrix()
         names = lambda tools: [t["name"] if isinstance(t, dict) else t.name for t in tools]  # noqa: E731

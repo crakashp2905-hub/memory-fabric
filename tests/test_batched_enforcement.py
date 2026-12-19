@@ -5,8 +5,8 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
-from memgovfabric import MemoryFabric
-from memgovfabric.sdk import agent
+from memorygovfabric import MemoryFabric
+from memorygovfabric.sdk import agent
 
 
 class BatchedEnforcement(unittest.TestCase):

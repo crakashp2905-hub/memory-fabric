@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.governance.retention import RetentionPolicy, DAY_MS
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.governance.retention import RetentionPolicy, DAY_MS
 
 
 class RetentionBoundaryTests(unittest.TestCase):

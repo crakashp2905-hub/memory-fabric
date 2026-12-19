@@ -3,14 +3,14 @@
 #
 #     sh tools/backup.sh [directory]     (default: ../Memory-backups)
 #
-# Restore with:  git clone <bundle> memgovfabric
+# Restore with:  git clone <bundle> memorygovfabric
 set -e
 root=$(git rev-parse --show-toplevel)
 dest=${1:-"$root/../Memory-backups"}
 mkdir -p "$dest"
 git fetch --all --prune --quiet
 stamp=$(date +%Y-%m-%dT%H%M)
-bundle="$dest/memgovfabric-$stamp.bundle"
+bundle="$dest/memorygovfabric-$stamp.bundle"
 # Remote-tracking refs too, so branches never checked out here are included.
 git bundle create "$bundle" HEAD --branches --tags --remotes --quiet
 git bundle verify "$bundle" >/dev/null

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.consensus import support
+from memorygovfabric import MemoryFabric
+from memorygovfabric.consensus import support
 
 CLAIM = "Compressor K-31: the relief pressure is 14 bar."
 

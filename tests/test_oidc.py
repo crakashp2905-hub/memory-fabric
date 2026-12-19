@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.agent_api import AgentApi
-from memgovfabric.identity import IdentityError
-from memgovfabric.oidc import OidcConfig, OidcJwtVerifier
-from memgovfabric.service import MemoryService
+from memorygovfabric import MemoryFabric
+from memorygovfabric.agent_api import AgentApi
+from memorygovfabric.identity import IdentityError
+from memorygovfabric.oidc import OidcConfig, OidcJwtVerifier
+from memorygovfabric.service import MemoryService
 
 
 class FakeOidc:
@@ -74,11 +74,11 @@ def test_oidc_config_is_fail_closed(tmp_path: Path) -> None:
         "jwks_uri": "https://id.example.com/.well-known/jwks.json",
         "subjects": {"provider-subject": "ag_oauth"},
         "algorithms": ["RS256"],
-        "required_scopes": ["memgovfabric"],
+        "required_scopes": ["memorygovfabric"],
     }), encoding="utf-8")
     config = OidcConfig.load(str(path))
     assert config.subjects["provider-subject"] == "ag_oauth"
-    assert config.required_scopes == ("memgovfabric",)
+    assert config.required_scopes == ("memorygovfabric",)
     path.write_text(path.read_text(encoding="utf-8").replace("https://", "http://"),
                     encoding="utf-8")
     with pytest.raises(IdentityError, match="HTTPS"):
@@ -108,14 +108,14 @@ class FakeJwtLibrary:
     def decode(self, token: str, key: str, **kwargs) -> dict:
         self.decode_call = kwargs
         return {"iss": "https://id.example/", "sub": "sub-1", "aud": "memory-api",
-                "exp": 9999999999, "iat": 1, "scope": "memgovfabric read"}
+                "exp": 9999999999, "iat": 1, "scope": "memorygovfabric read"}
 
 
 def verifier(library: FakeJwtLibrary) -> OidcJwtVerifier:
     instance = object.__new__(OidcJwtVerifier)
     instance.config = OidcConfig(
         "https://id.example/", "memory-api", "https://id.example/jwks",
-        {"sub-1": "ag_oauth"}, required_scopes=("memgovfabric",))
+        {"sub-1": "ag_oauth"}, required_scopes=("memorygovfabric",))
     instance._jwt = library
     instance._keys = FakeKeyClient()
     return instance

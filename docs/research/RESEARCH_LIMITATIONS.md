@@ -15,7 +15,7 @@ test does not move a claim into an external or real-world evidence class.
 Retain failures and abandoned hypotheses with their original denominators and
 conditions. In particular, an oracle ceiling with no headroom, a failed
 performance threshold, or a baseline that already reaches the primary metric
-is a design or deployment finding, not a successful MemGovFabric result.
+is a design or deployment finding, not a successful MemoryGovFabric result.
 Historical H2, PA and PB1 outcomes remain part of the research record; do not
 replace them with a later favorable result or imply that one workload repairs
 their generalization limits.

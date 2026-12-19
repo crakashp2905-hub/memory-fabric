@@ -23,18 +23,18 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from memgovfabric import LifecycleState, MemoryFabric
-from memgovfabric.federation import offer
-from memgovfabric.governance.cipher import ETM_PREFIX, LEGACY_PREFIX
-from memgovfabric.governance.firewall import (
+from memorygovfabric import LifecycleState, MemoryFabric
+from memorygovfabric.federation import offer
+from memorygovfabric.governance.cipher import ETM_PREFIX, LEGACY_PREFIX
+from memorygovfabric.governance.firewall import (
     Firewall,
     rule_capabilities_must_be_granted,
     rule_must_be_active,
     rule_restricted_stays_private,
 )
-from memgovfabric.identity import DEFAULT_TENANT
-from memgovfabric.model import SCHEMA_VERSION, Memory
-from memgovfabric.protocol import PROTOCOL_VERSION, PropagationState, Retraction
+from memorygovfabric.identity import DEFAULT_TENANT
+from memorygovfabric.model import SCHEMA_VERSION, Memory
+from memorygovfabric.protocol import PROTOCOL_VERSION, PropagationState, Retraction
 
 
 def permissive() -> Firewall:
@@ -174,7 +174,7 @@ class AnOlderStoreOpensOnNewerCode(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         self._write_legacy("0.3.0", strip=("tenant_id", "valid_from", "valid_to"))
         buffer = StringIO()
@@ -196,7 +196,7 @@ class AnOlderStoreOpensOnNewerCode(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric.cli import main
+        from memorygovfabric.cli import main
 
         self._write_legacy("99.0.0")
         buffer = StringIO()
@@ -240,7 +240,7 @@ class CiphertextGenerationsCoexist(unittest.TestCase):
                 reopened.close()
 
     def test_a_legacy_envelope_is_still_recognised(self) -> None:
-        from memgovfabric.governance.cipher import is_sealed
+        from memorygovfabric.governance.cipher import is_sealed
 
         self.assertTrue(is_sealed(LEGACY_PREFIX + "00:00"))
         self.assertTrue(is_sealed(ETM_PREFIX + "00:00:00"))
@@ -318,7 +318,7 @@ class TheProtocolIsStableAcrossVersions(unittest.TestCase):
         )
 
     def test_an_unsupported_protocol_version_is_refused(self) -> None:
-        from memgovfabric.protocol import ProtocolError
+        from memorygovfabric.protocol import ProtocolError
 
         origin, _ = self._pair()
         memory_id = origin.remember(agent_id="ag", content="valve 7 is upstream")
@@ -357,8 +357,8 @@ class EveryShippedVersionUpgradesThenBacksUp(AnOlderStoreOpensOnNewerCode):
         from io import StringIO
         from unittest.mock import patch
 
-        from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-        from memgovfabric.cli import main
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+        from memorygovfabric.cli import main
 
         for version in self.VERSIONS:
             with self.subTest(version):

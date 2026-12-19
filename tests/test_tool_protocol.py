@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from memgovfabric.tool_protocol import (
+from memorygovfabric.tool_protocol import (
     CodeModePlan,
     GovernedToolRuntime,
     ToolProtocolError,
@@ -14,7 +14,7 @@ from memgovfabric.tool_protocol import (
     utcp_tool_to_descriptor,
     validate_utcp_redirect,
 )
-from memgovfabric.adapters.mcp import EXTENDED_TOOLS, TOOLS
+from memorygovfabric.adapters.mcp import EXTENDED_TOOLS, TOOLS
 
 
 class RecordingGate:

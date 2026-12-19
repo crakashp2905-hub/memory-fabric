@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.federation import imported_from, offer
-from memgovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
+from memorygovfabric import MemoryFabric
+from memorygovfabric.federation import imported_from, offer
+from memorygovfabric.governance.firewall import (Firewall, rule_capabilities_must_be_granted,
                                                rule_must_be_active, rule_restricted_stays_private)
-from memgovfabric.model import Scope
+from memorygovfabric.model import Scope
 
 
 def permissive() -> Firewall:
@@ -53,7 +53,7 @@ class EchoImport(unittest.TestCase):
         memory = self.b.get(at_b)
         legacy = dict(memory.context)
         legacy["federation"] = {k: v for k, v in legacy["federation"].items() if k != "chain"}
-        from memgovfabric.federation import _chain
+        from memorygovfabric.federation import _chain
         self.assertEqual(_chain(memory.evolve(context=legacy)), [self.a.store_id])
 
 

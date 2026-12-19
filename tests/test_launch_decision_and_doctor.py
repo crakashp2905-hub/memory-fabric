@@ -104,7 +104,7 @@ class NoOverclaimedIntegrity(unittest.TestCase):
         self.assertIn(gate_tool.SIGNATURE, gate_tool.render_markdown(report))
 
     def test_no_view_or_report_calls_a_hash_an_attestation(self) -> None:
-        texts = {"dashboard": (ROOT / "src/memgovfabric/observability/static/dashboard.html")
+        texts = {"dashboard": (ROOT / "src/memorygovfabric/observability/static/dashboard.html")
                  .read_text(encoding="utf-8")}
         for path in sorted((ROOT / "research/results/agent-outcomes").glob("**/*.md")):
             if "LAUNCH" in path.name or "REPORT" in path.name:
@@ -117,7 +117,7 @@ class NoOverclaimedIntegrity(unittest.TestCase):
 class Doctor(unittest.TestCase):
     def test_reports_the_canonical_runtime_roles_and_ledger(self) -> None:
         report = doctor.diagnose()
-        self.assertEqual(report["outcome_runtime"]["canonical"], "memgovfabric_labs.outcome_typed")
+        self.assertEqual(report["outcome_runtime"]["canonical"], "memorygovfabric_labs.outcome_typed")
         self.assertTrue(all(v["deprecated"] for v in report["outcome_runtime"]["legacy"].values()))
         self.assertEqual(report["agent_visibility"]["tools_by_role"]["executor"], ["execute_proposal"])
         self.assertTrue(report["recovery"]["enabled_by_default"])

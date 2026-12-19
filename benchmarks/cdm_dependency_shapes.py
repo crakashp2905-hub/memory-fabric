@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from memgovfabric_labs.causal_replay.scheduler import dependency_frontier
-from memgovfabric_labs.causal_replay.state import Observation
+from memorygovfabric_labs.causal_replay.scheduler import dependency_frontier
+from memorygovfabric_labs.causal_replay.state import Observation
 
 
 def _graph(shape: str, size: int) -> dict[str, tuple[str, ...]]:

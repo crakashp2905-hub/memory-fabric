@@ -6,9 +6,9 @@ import os
 import tempfile
 import unittest
 
-from memgovfabric import MemoryFabric
-from memgovfabric.demo import seed_sandbox
-from memgovfabric.observability.server import Api, ApiError
+from memorygovfabric import MemoryFabric
+from memorygovfabric.demo import seed_sandbox
+from memorygovfabric.observability.server import Api, ApiError
 
 
 class ControlCenter(unittest.TestCase):

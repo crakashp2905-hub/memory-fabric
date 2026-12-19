@@ -12,10 +12,10 @@ from __future__ import annotations
 import unittest
 from typing import Callable
 
-from memgovfabric.fabric import MemoryFabric
-from memgovfabric.gateway import (Capability, GatewayRefused, MemoryGateway, Mode,
+from memorygovfabric.fabric import MemoryFabric
+from memorygovfabric.gateway import (Capability, GatewayRefused, MemoryGateway, Mode,
                                    Provider, ProviderRecord)
-from memgovfabric.identity import ROLE_AGENT, ROLE_OPERATOR
+from memorygovfabric.identity import ROLE_AGENT, ROLE_OPERATOR
 
 
 class Clock:
@@ -197,7 +197,7 @@ class GatewayContract:
                                       target="customer-42")
 
     def test_protected_action_proxy_needs_the_gateway_and_the_gate(self) -> None:
-        from memgovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
+        from memorygovfabric.actions import ActionGate, ActionPolicy, ActionRequest, ToolRule
 
         t: unittest.TestCase = self  # type: ignore[assignment]
         gate = ActionGate(self.fabric, ActionPolicy(tools={"refund": ToolRule("refund")},

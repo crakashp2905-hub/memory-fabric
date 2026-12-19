@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import hashlib
 
-from memgovfabric import MemoryFabric
-from memgovfabric.actions import ActionGate, ActionPolicy, ToolRule
-from memgovfabric_labs.outcome_protocol import (
+from memorygovfabric import MemoryFabric
+from memorygovfabric.actions import ActionGate, ActionPolicy, ToolRule
+from memorygovfabric_labs.outcome_protocol import (
     RecoveryEpisode, explain_task_outcome, operator_trace,
 )
-from memgovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
+from memorygovfabric_labs.outcome_protocol.outcomes import OutcomeAssessment, OutcomeStatus
 
 
 def test_operator_trace_shows_failure_recovery_reauthorization_and_separate_verdict() -> None:

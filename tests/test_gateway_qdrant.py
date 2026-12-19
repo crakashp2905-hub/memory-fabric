@@ -11,7 +11,7 @@ import os
 import unittest
 import uuid
 
-from memgovfabric.gateway import Capability, ProviderError, ProviderRecord, QdrantProvider
+from memorygovfabric.gateway import Capability, ProviderError, ProviderRecord, QdrantProvider
 from tests.gateway_contract import GatewayContract
 
 URL = os.environ.get("MF_TEST_QDRANT_URL", "")

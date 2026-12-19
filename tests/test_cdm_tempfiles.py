@@ -3,8 +3,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from memgovfabric_labs.causal_replay.tempfiles import allowed_root, temporary_workspace, validate_parent
-from memgovfabric_labs.causal_replay.types import CDMError
+from memorygovfabric_labs.causal_replay.tempfiles import allowed_root, temporary_workspace, validate_parent
+from memorygovfabric_labs.causal_replay.types import CDMError
 
 
 class TemporaryWorkspaceTests(unittest.TestCase):

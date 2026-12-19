@@ -12,7 +12,7 @@ import importlib.util
 from pathlib import Path
 from typing import Any
 
-from memgovfabric import LifecycleState, MemoryFabric
+from memorygovfabric import LifecycleState, MemoryFabric
 
 ROOT = Path(__file__).resolve().parents[1]
 DRILLS = {

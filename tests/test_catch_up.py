@@ -20,10 +20,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from memgovfabric import MemoryFabric
-from memgovfabric.fabric import FabricError
-from memgovfabric.governance.erasure import ERASED_MARKER
-from memgovfabric.model import LifecycleState
+from memorygovfabric import MemoryFabric
+from memorygovfabric.fabric import FabricError
+from memorygovfabric.governance.erasure import ERASED_MARKER
+from memorygovfabric.model import LifecycleState
 
 OPS = ("remember", "remember", "remember", "validate", "quarantine", "release",
        "forget", "revise", "derive", "challenge", "erase", "retrieve", "retrieve",
